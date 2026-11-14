@@ -70,7 +70,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 02 | Audit and prepare macOS dependencies | PASS |
 | 03 | Define units, frames and project schemas | PASS |
 | 04 | Create the FreeCAD workbench shell | PASS |
-| 05 | Implement read-only inspection commands | PENDING |
+| 05 | Implement read-only inspection commands | PASS |
 | 06 | Add transactional editing and undo | PENDING |
 | 07 | Implement airfoil generation and import | PENDING |
 | 08 | Build the first parameterized wing | PENDING |
@@ -275,3 +275,38 @@ in this bounded sequence; that does not establish all future GUI stability.
 The weekly is a development runtime, not a production packaging selection.
 
 Next eligible prompt: 05 - read-only inspection commands.
+
+## Prompt 05 - Read-only inspection commands
+
+Date: 2026-11-14. Status: PASS.
+
+Changed: typed host-free inspection requests/results/port/dispatcher, read-only
+FreeCAD adapter, GUI Inspect selection routed through the dispatcher, contract
+tests, live plate-with-holes acceptance macro, evidence and command documentation.
+
+- PASS (core): 17 tests on developer Python 3.13.0 and host Python 3.13.18;
+  includes FreeCAD/Qt-free imports, canonical UUID/revision/intent validation,
+  structured failures, unexpected exception redaction and minimal log fields.
+- PASS (live FreeCAD console): 80 x 40 x 6 mm plate, through holes radii 3 and
+  5 mm, world bounds (10,-15,3)..(90,25,9) mm. Independent net-volume oracle and
+  measured result both 18559.11509866768 mm3, 1e-8 mm3 tolerance; dimensions
+  agree exactly, declared tolerance 1e-9 mm. Unit tags and revision/UUID checked.
+- PASS (read-only): before/after uncompressed FCStd payload hashes and touched,
+  saved, filename, undo/redo and object states match; zero observed mutation or
+  recompute events. Separately dirty document state also remains unchanged.
+- PASS (live geometry/errors): real invalid open-shell solid and null shape,
+  intentional open surface accepted only when requested, no fictitious surface
+  volume/mass, unsupported/unmanaged objects, deleted/missing object, empty
+  selection, stale UUID revision and rejected worker-thread call.
+- PASS (native GUI): real saved-plate tree selection returns the dispatcher
+  result, same stable ID and measurements; empty selection is structured error.
+  The native document label is clean before and after; it closes with no save
+  dialog. Console-injected selection is recorded separately from this GUI pass.
+- PASS (static): Ruff lint/format. Live tests use actual installed host APIs and
+  docstrings/source tests; primary runtime commit is recorded in evidence.
+
+Evidence: `docs/evidence/prompt05-console.json`, `prompt05-gui.json`; API contracts,
+reproduction and limits: `docs/inspection-commands.md`. No mass, network transport,
+manual-edit revision synchronization or physical/engineering acceptance claimed.
+
+Next eligible prompt: 06 - transactional editing and undo.

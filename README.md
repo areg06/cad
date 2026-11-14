@@ -7,6 +7,8 @@ playbook; see [progress](docs/progress.md) for actual supported capabilities.
 
 The core currently supports validated project/wing schemas, explicit units and
 frames, stable IDs and JSON round trips. See [units and frames](docs/units-and-frames.md).
+Typed read-only commands provide measured shape inspection, revision checks and
+structured errors; see [inspection commands](docs/inspection-commands.md).
 The workbench shell is installed for development, with a tested sample-block
 backend and completed live GUI acceptance. Follow the
 [launch and GUI checks](docs/acceptance/prompt04-workbench.md). Parametric wings

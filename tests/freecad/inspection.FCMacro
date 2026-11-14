@@ -1,0 +1,222 @@
+"""Live kernel acceptance, with injected selection only in console mode.
+
+AWB_SOURCE_ROOT, AWB_EVIDENCE_FILE and AWB_FIXTURE_DIR are required.
+Run on freecadcmd's main thread with isolated configuration and empty stdin.
+"""
+
+import hashlib
+import io
+import json
+import math
+import os
+import sys
+import traceback
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import Part
+
+import FreeCAD as App
+
+sys.path.insert(0, str(Path(os.environ["AWB_SOURCE_ROOT"]) / "src"))
+
+from aeroworkbench.adapters.freecad.host import create_sample_document, diagnostics
+from aeroworkbench.adapters.freecad.inspection import FreeCADInspection
+from aeroworkbench.commands.inspection import (
+    Dispatcher,
+    ErrorCode,
+    GetProjectState,
+    InspectSelection,
+    MeasureObject,
+    ValidateGeometry,
+)
+from aeroworkbench.domain.model import Project
+from aeroworkbench.domain.validation import new_id
+
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+fixture_dir = Path(os.environ["AWB_FIXTURE_DIR"])
+fixture_dir.mkdir(parents=True, exist_ok=True)
+report = {"status": "FAIL", "kind": "live FreeCAD console", "gui_selection": False}
+doc = None
+
+
+def snapshot(document):
+    # Compare uncompressed payloads, not ZIP metadata timestamps.
+    content = document.dumpContent(9)
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        payload = {
+            name: hashlib.sha256(archive.read(name)).hexdigest()
+            for name in sorted(archive.namelist())
+        }
+    return {
+        "payload": payload,
+        "touched": document.isTouched(),
+        "saved": document.isSaved(),
+        "filename": document.FileName,
+        "undo": (document.UndoCount, document.RedoCount),
+        "states": [(obj.Name, list(obj.State)) for obj in document.Objects],
+    }
+
+
+class ReadObserver:
+    def __init__(self):
+        self.events = []
+
+    def changed(self, *args):
+        self.events.append(True)
+
+    slotChangedObject = changed
+    slotChangedDocument = changed
+    slotCreatedObject = changed
+    slotDeletedObject = changed
+    slotRecomputedDocument = changed
+
+
+def add_shape(name, shape):
+    obj = doc.addObject("Part::Feature", name)
+    obj.addProperty("App::PropertyString", "StableId", "AeroWorkbench")
+    obj.StableId = new_id()
+    obj.Shape = shape
+    return obj
+
+
+def ok(request):
+    result = dispatcher.execute(request)
+    assert result.status == "ok", result.to_dict()
+    json.dumps(result.to_dict(), allow_nan=False)
+    return result.data
+
+
+def error(request, code):
+    result = dispatcher.execute(request)
+    assert result.status == "error" and result.error.code == code, result.to_dict()
+
+
+try:
+    report["diagnostics"] = diagnostics()
+    report["source_revision"] = App.Version()[-1]
+    doc = create_sample_document()
+    plate = doc.getObject("SampleBlock")
+    plate.Label = "Inspection plate with two through holes"
+    shape = Part.makeBox(80, 40, 6)
+    for x, radius in ((15, 3), (65, 5)):
+        shape = shape.cut(Part.makeCylinder(radius, 8, App.Vector(x, 20, -1)))
+    plate.Shape = shape
+    plate.Placement.Base = App.Vector(10, -15, 3)
+    doc.recompute()
+    fixture_path = fixture_dir / "inspection-plate.FCStd"
+    doc.saveAs(str(fixture_path))
+    project = Project.from_json(doc.getObject("AeroProject").ProjectJSON)
+    revision = project.geometry.id
+    selection = []
+    dispatcher = Dispatcher(FreeCADInspection(lambda: doc, lambda: selection))
+    expected_volume = 80 * 40 * 6 - math.pi * (3**2 + 5**2) * 6
+
+    before = snapshot(doc)
+    observer = ReadObserver()
+    App.addDocumentObserver(observer)
+    try:
+        state = ok(GetProjectState(expected_revision=revision))
+        assert len(state.objects) == 1 and not state.unsupported_objects
+        measured = ok(MeasureObject(plate.StableId, expected_revision=revision))
+        assert measured.dimensions == (80.0, 40.0, 6.0)
+        assert measured.bounding_box.minimum == (10.0, -15.0, 3.0)
+        assert measured.bounding_box.maximum == (90.0, 25.0, 9.0)
+        assert measured.dimension_unit == measured.bounding_box.unit == "mm"
+        assert measured.bounding_box.frame == "cad_flu"
+        assert measured.volume.unit == "mm^3"
+        assert abs(measured.volume.value - expected_volume) <= 1e-8
+        assert measured.solid_count == 1 and measured.kernel_valid
+        assert measured.topology == "closed_solid"
+        assert measured.revision.id == revision and measured.revision.number == 0
+        assert ok(ValidateGeometry(plate.StableId)).accepted
+        error(InspectSelection(), ErrorCode.INVALID_SELECTION)
+        selection[:] = [plate]
+        assert ok(InspectSelection()).objects == (measured,)
+        selection.clear()
+        error(MeasureObject(new_id()), ErrorCode.MISSING_OBJECT)
+        error(GetProjectState(expected_revision=new_id()), ErrorCode.STALE_REVISION)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            off_thread = pool.submit(dispatcher.execute, GetProjectState()).result(5)
+        assert off_thread.error.code == ErrorCode.WRONG_THREAD
+        after = snapshot(doc)
+        assert before == after, (before, after)
+        assert not observer.events, "Read commands emitted mutation/recompute events"
+    finally:
+        App.removeDocumentObserver(observer)
+
+    report.update(
+        plate=measured.__dict__,
+        expected_volume_mm3=expected_volume,
+        measured_volume_mm3=measured.volume.value,
+        volume_abs_tolerance_mm3=1e-8,
+        dimensions_abs_tolerance_mm=1e-9,
+        unchanged_document_payload=True,
+        mutation_or_recompute_events=0,
+        empty_selection="PASS",
+        missing_object="PASS",
+        stale_revision="PASS",
+        wrong_thread="PASS",
+    )
+    # These are real host shapes, not mocked invalid-geometry responses.
+    surface = add_shape("OpenSurface", Part.makePlane(20, 10))
+    invalid = add_shape(
+        "InvalidSolid", Part.makeSolid(Part.makeShell([Part.makePlane(5, 5)]))
+    )
+    empty = add_shape("EmptyShape", Part.Shape())
+    unsupported = doc.addObject("App::FeaturePython", "Unsupported")
+    unsupported.addProperty("App::PropertyString", "StableId", "AeroWorkbench")
+    unsupported.StableId = new_id()
+    unmanaged = doc.addObject("Part::Feature", "Unmanaged")
+    unmanaged.Shape = Part.makeBox(1, 1, 1)
+    deleted = add_shape("Deleted", Part.makeBox(1, 1, 1))
+    deleted_id = deleted.StableId
+    doc.removeObject(deleted.Name)
+    doc.recompute()
+    dirty_before = snapshot(doc)
+    open_result = ok(ValidateGeometry(surface.StableId, allow_open_surface=True))
+    assert open_result.accepted and open_result.inspection.topology == "open_surface"
+    assert open_result.inspection.volume is None
+    assert not ok(ValidateGeometry(surface.StableId)).accepted
+    invalid_result = ok(ValidateGeometry(invalid.StableId))
+    assert not invalid_result.accepted and not invalid_result.inspection.kernel_valid
+    assert "kernel_invalid" in invalid_result.inspection.findings
+    assert invalid_result.inspection.volume is None
+    empty_result = ok(ValidateGeometry(empty.StableId))
+    assert not empty_result.accepted and empty_result.inspection.topology == "empty"
+    assert empty_result.inspection.bounding_box is None
+    error(MeasureObject(unsupported.StableId), ErrorCode.UNSUPPORTED_OBJECT_TYPE)
+    selection[:] = [unmanaged]
+    error(InspectSelection(), ErrorCode.UNSUPPORTED_OBJECT_TYPE)
+    selection.clear()
+    error(MeasureObject(deleted_id), ErrorCode.MISSING_OBJECT)
+    assert len(ok(GetProjectState()).unsupported_objects) == 2
+    assert dirty_before == snapshot(doc)
+    report.update(
+        real_invalid_solid="PASS",
+        null_shape="PASS",
+        intentional_open_surface="PASS",
+        unsupported_type="PASS",
+        unmanaged_selection="PASS",
+        deleted_object="PASS",
+        unchanged_dirty_document=True,
+        fixture_path=str(fixture_path),
+        plate=measured,
+        status="PASS",
+    )
+except Exception:
+    report["error"] = traceback.format_exc()
+finally:
+    if doc is not None:
+        App.closeDocument(doc.Name)
+    from dataclasses import asdict, is_dataclass
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(
+        json.dumps(
+            report, indent=2, default=lambda x: asdict(x) if is_dataclass(x) else str(x)
+        )
+        + "\n"
+    )
+    print("AWB_INSPECTION_ACCEPTANCE", report["status"])

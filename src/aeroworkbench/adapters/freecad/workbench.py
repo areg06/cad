@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from .host import create_sample_document, ensure_main_thread, selection_summary
+from .host import create_sample_document, ensure_main_thread
 
 COMMANDS = ("Aero_CreateSample", "Aero_InspectSelection", "Aero_ShowProject")
 RESOURCES = Path(__file__).with_name("resources")
@@ -22,12 +22,14 @@ def _create_sample():
 
 def _inspect_selection():
     ensure_main_thread()
-    import FreeCADGui as Gui
 
+    from aeroworkbench.commands.inspection import Dispatcher, InspectSelection
+
+    from .inspection import FreeCADInspection
     from .panel import show_panel
 
-    selected = selection_summary(Gui.Selection.getSelection())
-    show_panel(json.dumps(selected, indent=2) if selected else "Selection: empty")
+    result = Dispatcher(FreeCADInspection()).execute(InspectSelection())
+    show_panel(json.dumps(result.to_dict(), indent=2))
 
 
 class _Command:

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "kind": "live native GUI through Computer Use",
+  "runtime": "FreeCAD 27.1.0dev / Python 3.13.18 / Qt 6.11.3 arm64",
+  "fixture": "tmp/prompt05/inspection-plate.FCStd",
+  "selection": "actual native tree row",
+  "command": "inspect_selection",
+  "object_id": "ba8190bd-fccd-4f7d-8054-0e8f3ab29a33",
+  "dimensions_mm": [
+    80,
+    40,
+    6
+  ],
+  "volume_mm3": 18559.11509866768,
+  "empty_selection_error": "invalid_selection",
+  "native_window_menu_before": [
+    "2 inspection-plate : 1"
+  ],
+  "native_window_menu_after": [
+    "2 inspection-plate : 1"
+  ],
+  "dirty_asterisk_before": false,
+  "dirty_asterisk_after": false,
+  "closed_without_save_prompt": true,
+  "notes": "No GUI edit or save performed; initial checker was corrected to use actual filename label rather than embedded project name."
+}

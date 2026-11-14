@@ -119,3 +119,20 @@ one coalesced, single-shot Qt timer owned by the dock to refresh after document
 events settle. Stop pending refreshes and remove the observer on deactivation;
 never reopen a user-hidden panel during refresh. No recurring polling is needed.
 Ten activation cycles and close-all regression passed after this change.
+
+## 2026-11-14 - Prompt 05 inspection boundary
+
+Use typed requests/results and a host-free dispatcher/port with the FreeCAD
+adapter executing synchronously on the host main thread. Reject worker calls;
+future transports must schedule through the adapter. The GUI selection command
+uses this dispatcher. Public revisions are stored UUIDs plus human-readable
+numbers; reads may require an exact UUID. Do not derive IDs from host object names
+or mutate unmanaged objects during inspection. Inventory unsupported objects
+explicitly and reject invalid/duplicate stored identities.
+
+Report CAD-frame mm bounds/dimensions and mm^3 volume only for valid closed-solid
+topology. Surface intent is explicit, kernel validity and acceptance are separate,
+and no mass is assumed. Minimal command/duration/status logging excludes request
+and result contents. The [inspection contract](inspection-commands.md) and live
+evidence distinguish console-injected selection from actual native GUI selection
+and prove that reads preserve clean and dirty document state.
