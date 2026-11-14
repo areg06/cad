@@ -11,6 +11,8 @@ Typed read-only commands provide measured shape inspection, revision checks and
 structured errors; see [inspection commands](docs/inspection-commands.md).
 Simple box edits use typed native transactions with rollback and managed
 undo/redo; see [editing and revision policy](docs/transactional-editing.md).
+Normalized NACA profiles and preserved coordinate imports now produce validated
+closed section wires; see [airfoils and preview](docs/airfoils.md).
 The workbench shell is installed for development, with a tested sample-block
 backend and completed live GUI acceptance. Follow the
 [launch and GUI checks](docs/acceptance/prompt04-workbench.md). Parametric wings

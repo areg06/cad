@@ -48,8 +48,11 @@ integer revision number. View changes do not change geometry identity/number.
 Analysis references record source project/revision IDs, a method label and an
 opaque result URI; they do not assert results exist. A revision-ID mismatch makes
 the reference stale. Cross-project references and duplicate component/reference
-IDs are rejected. Transaction/undo revision allocation is implemented in prompt
-06; callers must not advertise it as functioning at this stage.
+IDs are rejected. Prompt 06 implements the restored-snapshot revision policy in
+[transactional editing](transactional-editing.md). Prompt 07 defines normalized
+airfoil aft/up coordinates `(u,v)` separately from dimensions; at chord c the
+section adapter maps these to CAD `(-c*u,0,c*v)`. Nominal chord references and
+small cambered-section normal-offset overshoots are documented in [airfoils](airfoils.md).
 
 Schema version 1 requires every defined field and rejects unknown fields. JSON
 serialization is deterministic, uses no pickle, and preserves the complete
@@ -59,7 +62,8 @@ snapshot. File persistence, atomic writes and migration are later tasks.
 
 - Wing span and each chord: 1 to 100,000 mm; span means full left-to-right span.
 - Sweep: -60 to +60 degrees; dihedral: -45 to +45; tip twist: -30 to +30.
-- Initial airfoil identifier: NACA 0012 only. Profile generation is prompt 07.
+- Initial wing airfoil identifier: NACA 0012 only. Normalized profile generation
+  and import are implemented in prompt 07.
 - Component Euler angles: -360 to +360 degrees. Translation: any finite value.
 - View zoom: 1e-6 to 1e6. Revision numbers: integers from 0 through 2^63-1.
 

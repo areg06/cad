@@ -158,3 +158,23 @@ commit and abort does not restore it. Reject edits with pending redo unless
 discard_redo=True explicitly permits branch-history loss, even on a failed branch
 attempt. This makes the observed host behavior part of the command contract,
 rather than silently losing redo. See [transaction policy/evidence](transactional-editing.md).
+
+## 2026-11-14 - Prompt 07 profiles and section representation
+
+Keep normalized airfoil contours/provenance independent of chord and wing
+placement. Use cosine samples and explicit polygon edges, default 41 samples per
+surface (80 sharp-profile edges). Avoid implicit spline fitting or smoothing of
+imported geometry. Support one strict documented AWB-AIRFOIL 1 format first;
+reject other formats rather than guessing. Retain exact provided text/hash and
+original coordinates, reporting only duplicate/order normalization.
+
+Default NACA trailing edge is the sharp zero-sum coefficient variant -.1036;
+offer the original -.1015 finite-gap convention separately. Neither establishes
+a manufacturing edge minimum. Require CCW, nonintersecting contours with positive
+piecewise-linear thickness and explicit nominal chord references. Source and
+sampling/host tolerances are in [airfoil contracts](airfoils.md).
+
+Map profile aft/up coordinates to CAD (-X,+Z) at chord scale, with span placement
+left to prompt 08. Live wires, exact import-area/loft answers and reproducible
+BREP pass without creating a document. The preview uses existing host matplotlib
+only; it is not a new core dependency or an aerodynamic simulation.

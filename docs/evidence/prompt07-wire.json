@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "kind": "live FreeCAD console shapes",
+  "gui_observed": false,
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "api_makeLoft": "makeLoft(list of wires,[solid=False,ruled=False,closed=False,maxDegree=5]) -- Create a loft shape.",
+  "profiles": [
+    {
+      "name": "NACA 0012",
+      "trailing_edge": "sharp",
+      "points": 80,
+      "valid_closed_wire": true,
+      "brep_reproducible": true,
+      "face_area_mm2": 3264.8812334081995,
+      "expected_face_area_mm2": 3264.8812334081995,
+      "loft_valid_solid_count": 1,
+      "loft_volume_mm3": 761805.6211285797,
+      "expected_loft_volume_mm3": 761805.62112858,
+      "source_sha256": "eba48c16689aebf85d6336383605fefbde7d661dce0a97be8e197face9ae8eb1"
+    },
+    {
+      "name": "NACA 0012",
+      "trailing_edge": "original_finite_gap",
+      "points": 81,
+      "valid_closed_wire": true,
+      "brep_reproducible": true,
+      "face_area_mm2": 3285.072297080635,
+      "expected_face_area_mm2": 3285.072297080635,
+      "loft_valid_solid_count": 1,
+      "loft_volume_mm3": 766516.8693188148,
+      "expected_loft_volume_mm3": 766516.869318815,
+      "source_sha256": "b89a037d77c2f7be06eb56ab28103c3dbae466e5c232b9c4231b99b4856dd91a"
+    },
+    {
+      "name": "Diamond import fixture",
+      "trailing_edge": "sharp",
+      "points": 4,
+      "valid_closed_wire": true,
+      "brep_reproducible": true,
+      "face_area_mm2": 2400.000000000001,
+      "expected_face_area_mm2": 2400.0,
+      "loft_valid_solid_count": 1,
+      "loft_volume_mm3": 560000.0000000001,
+      "expected_loft_volume_mm3": 560000.0,
+      "source_sha256": "e1f82ae8bbb33fa4454407b55fcb1fa13203294936eda0a914fb1f0adc5503d9"
+    }
+  ],
+  "tolerances": {
+    "bounds_mm": 1e-09,
+    "face_area_mm2": 1e-06,
+    "loft_volume_mm3": 1e-05
+  },
+  "document_created": false
+}

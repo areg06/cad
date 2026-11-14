@@ -72,7 +72,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 04 | Create the FreeCAD workbench shell | PASS |
 | 05 | Implement read-only inspection commands | PASS |
 | 06 | Add transactional editing and undo | PASS |
-| 07 | Implement airfoil generation and import | PENDING |
+| 07 | Implement airfoil generation and import | PASS |
 | 08 | Build the first parameterized wing | PENDING |
 | 09 | Connect manual parameter editing | PENDING |
 | 10 | Make persistence and references durable | PENDING |
@@ -353,3 +353,36 @@ Evidence: `prompt06-console.json`, `prompt06-gui-api.json`,
 capability is claimed.
 
 Next eligible prompt: 07 - airfoil generation and import.
+
+## Prompt 07 - Airfoil generation and import
+
+Date: 2026-11-14. Status: PASS.
+
+Changed: pure normalized NACA four-digit generator/importer/provenance records,
+main-thread FreeCAD section-wire adapter, original coordinate fixture, focused
+core/live checks, documented equation/input format and rendered preview.
+
+- PASS (core/static): 26 tests on developer Python 3.13.0 and host Python
+  3.13.18; host-free imports and Ruff lint/format. Exact rational thickness
+  oracle .118815 at x=.25, finite-gap oracle .00252, symmetry/camber, normalized
+  chord references, cosine spacing, CCW winding, source hashes/points preserved,
+  exact duplicate handling, reordered/reversed input and malformed geometry.
+- PASS (sampling): sharp 0012 polygon area error against independent continuous
+  .081706 integral decreases from 8.3969164795e-5 to 2.0998188561e-5 at 41/81
+  points per surface. Sampled maximum thickness uses a declared band rather than
+  false exact continuous equality.
+- PASS (live FreeCAD shapes): sharp/finite-gap 0012 and imported diamond each
+  form a valid closed wire, reproducible BREP, face and single-solid ruled loft.
+  Exact diamond expectations: 2400 mm2 face and 560000 mm3 loft; measured loft
+  560000.0000000001 mm3. Tolerances 1e-9 mm bounds, 1e-6 mm2 area, 1e-5 mm3 volume.
+  This is console geometry evidence, not a native GUI observation.
+- PASS (preview): actual polygon coordinates plotted with existing bundled
+  matplotlib 3.11.2/Agg; PNG visually inspected for labels/contours and unsmoothed
+  import. No document mutation or new dependency installation.
+
+Evidence: `docs/evidence/prompt07-wire.json`; contracts, primary NASA equation
+source, supported AWB-AIRFOIL 1 text format, provenance and preview in
+`docs/airfoils.md`. Sharp and original finite-gap TE representations are distinct;
+neither is claimed printable or flight validated. No aerodynamic results exist.
+
+Next eligible prompt: 08 - first parameterized wing.

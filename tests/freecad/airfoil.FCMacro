@@ -1,0 +1,86 @@
+"""Live wire/face/loft checks. AWB_SOURCE_ROOT and AWB_EVIDENCE_FILE required."""
+
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+import Part
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+
+from aeroworkbench.adapters.freecad.airfoil import section_wire
+from aeroworkbench.adapters.freecad.host import diagnostics
+from aeroworkbench.domain.airfoil import import_airfoil, naca4
+
+report = {
+    "status": "FAIL",
+    "kind": "live FreeCAD console shapes",
+    "gui_observed": False,
+}
+try:
+    report["diagnostics"] = diagnostics()
+    report["api_makeLoft"] = Part.makeLoft.__doc__
+    profiles = (
+        naca4(),
+        naca4(trailing_edge="original_finite_gap"),
+        import_airfoil(
+            (root / "tests/fixtures/diamond.awbfoil").read_bytes().decode("utf-8"),
+            "diamond.awbfoil",
+        ),
+    )
+    records = []
+    for profile in profiles:
+        wire = section_wire(profile, 200)
+        repeated = section_wire(profile, 200)
+        assert wire.exportBrepToString() == repeated.exportBrepToString()
+        assert wire.isValid() and wire.isClosed() and len(wire.Wires) == 1
+        assert len(wire.Edges) == len(profile.points)
+        assert len(wire.Solids) == 0
+        assert abs(wire.BoundBox.XMin + 200) <= 1e-9
+        assert abs(wire.BoundBox.XMax) <= 1e-9
+        face = Part.Face(wire)
+        assert face.isValid()
+        expected_area = profile.area * 200**2
+        if profile.source.kind == "imported":
+            expected_area = 2400.0  # Exact diamond area .5 * chord * full thickness.
+        assert abs(face.Area - expected_area) <= 1e-6
+        tip = section_wire(profile, 100)
+        tip.translate(App.Vector(0, 400, 0))
+        loft = Part.makeLoft([wire, tip], True, True)
+        assert loft.isValid() and len(loft.Solids) == 1
+        expected_volume = profile.area * 400 * (200**2 + 200 * 100 + 100**2) / 3
+        if profile.source.kind == "imported":
+            expected_volume = 560000.0
+        assert abs(loft.Volume - expected_volume) <= 1e-5
+        records.append(
+            {
+                "name": profile.name,
+                "trailing_edge": profile.trailing_edge,
+                "points": len(profile.points),
+                "valid_closed_wire": True,
+                "brep_reproducible": True,
+                "face_area_mm2": face.Area,
+                "expected_face_area_mm2": expected_area,
+                "loft_valid_solid_count": len(loft.Solids),
+                "loft_volume_mm3": loft.Volume,
+                "expected_loft_volume_mm3": expected_volume,
+                "source_sha256": profile.source.sha256,
+            }
+        )
+    report.update(
+        status="PASS",
+        profiles=records,
+        tolerances={"bounds_mm": 1e-9, "face_area_mm2": 1e-6, "loft_volume_mm3": 1e-5},
+        document_created=False,
+    )
+except Exception:
+    report["error"] = traceback.format_exc()
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_text(json.dumps(report, indent=2) + "\n")
+print("AWB_AIRFOIL_ACCEPTANCE", report["status"])
