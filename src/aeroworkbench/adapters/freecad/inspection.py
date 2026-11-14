@@ -123,7 +123,8 @@ class FreeCADInspection:
         else:
             if not valid:
                 findings.append("kernel_invalid")
-            bb = shape.BoundBox
+            # Display triangulation can under-bound curved native geometry.
+            bb = shape.optimalBoundingBox(False, False)
             minimum = tuple(number(v, "bound") for v in (bb.XMin, bb.YMin, bb.ZMin))
             maximum = tuple(number(v, "bound") for v in (bb.XMax, bb.YMax, bb.ZMax))
             if any(hi < lo for lo, hi in zip(minimum, maximum)):

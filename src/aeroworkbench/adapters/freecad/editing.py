@@ -6,15 +6,18 @@ from dataclasses import replace
 
 from aeroworkbench.commands.editing import (
     CreateBox,
+    CreateRecipe,
     CreateWing,
     CreateWingDatum,
     DeleteObject,
     EditBox,
+    EditRecipe,
     EditWing,
     MutationOutcome,
 )
 from aeroworkbench.commands.inspection import CommandFailure, ErrorCode, Revision
 from aeroworkbench.domain.model import GeometryRevision, Project
+from aeroworkbench.domain.recipes import RecipeComponent
 from aeroworkbench.domain.references import UnresolvedReference
 
 from .host import ensure_main_thread
@@ -117,6 +120,17 @@ class FreeCADCommands(FreeCADInspection):
         obj.Height = dimensions.height_mm
 
     def _apply(self, doc, action):
+        if type(action) is CreateRecipe:
+            from .recipes import create_recipe_object
+
+            if any(
+                getattr(o, "StableId", None) == action.object_id for o in doc.Objects
+            ):
+                raise CommandFailure(
+                    ErrorCode.INVALID_REQUEST, "Object identity already exists"
+                )
+            create_recipe_object(doc, action.component)
+            return "created"
         if type(action) is CreateWingDatum:
             from .datum import create_datum
 
@@ -151,6 +165,14 @@ class FreeCADCommands(FreeCADInspection):
             self._set_dimensions(obj, action.dimensions)
             return "created"
         obj = self._find(doc, action.object_id)
+        if type(action) is EditRecipe:
+            from .recipes import update_recipe_object
+
+            try:
+                update_recipe_object(obj, action.component)
+            except ValueError as exc:
+                raise CommandFailure(ErrorCode.INVALID_REQUEST, str(exc)) from None
+            return "edited"
         if type(action) is EditWing:
             from .wing import WingProxy, update_wing_object
 
@@ -168,6 +190,11 @@ class FreeCADCommands(FreeCADInspection):
             self._set_dimensions(obj, action.dimensions)
             return "edited"
         if type(action) is DeleteObject:
+            from .recipes import RecipeProxy, delete_recipe
+
+            if isinstance(getattr(obj, "Proxy", None), RecipeProxy):
+                delete_recipe(obj)
+                return "deleted"
             if not obj.isDerivedFrom("Part::Feature") or obj.InList:
                 raise CommandFailure(
                     ErrorCode.UNSUPPORTED_OBJECT_TYPE,
@@ -213,6 +240,14 @@ class FreeCADCommands(FreeCADInspection):
                     ErrorCode.GEOMETRY_INVALID, "Managed solid validation failed"
                 )
         from .datum import validate_datums
+        from .recipes import RecipeProxy, component_from_object, validate_recipe
+
+        for obj in doc.Objects:
+            if isinstance(getattr(obj, "Proxy", None), RecipeProxy):
+                try:
+                    validate_recipe(obj, component_from_object(obj))
+                except ValueError as exc:
+                    raise CommandFailure(ErrorCode.GEOMETRY_INVALID, str(exc)) from None
 
         try:
             validate_datums(doc, project)
@@ -248,7 +283,7 @@ class FreeCADCommands(FreeCADInspection):
             try:
                 for action in request.actions:
                     changes[self._apply(doc, action)].append(action.object_id)
-                    if type(action) in (CreateWing, EditWing):
+                    if type(action) in (CreateWing, EditWing, CreateRecipe, EditRecipe):
                         components[action.object_id] = action.component
                     elif type(action) is DeleteObject:
                         components.pop(action.object_id, None)
@@ -256,6 +291,9 @@ class FreeCADCommands(FreeCADInspection):
                 self._validate(doc, project)
                 updated = replace(
                     project,
+                    schema_version=max(project.schema_version, 2)
+                    if any(isinstance(c, RecipeComponent) for c in components.values())
+                    else project.schema_version,
                     geometry=GeometryRevision(
                         number=project.geometry.number + 1,
                         components=tuple(components.values()),

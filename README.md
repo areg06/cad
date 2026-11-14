@@ -29,6 +29,10 @@ fresh-process reopening and moved folders pass. See
 Opt-in recovery checkpoints and process diagnostics now measure actual wing
 rebuilds and mesh bytes, with bounded cache/log retention. See
 [recovery and measured baseline](docs/recovery-diagnostics.md).
+Native mechanical recipes now provide a dimensioned plate, hollow circular-station
+fuselage and revolved sleeve, with reopened feature graphs and independent
+geometry checks. See [recipes](docs/mechanical-recipes.md) and
+[example files](examples/recipes/README.md).
 Codex integration is a later task. FreeCAD and solver packages are not
 Python dependencies of the core.
 

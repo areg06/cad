@@ -1,0 +1,43 @@
+"""Actual schema-1 delivered wing remains readable after schema-2 integration."""
+
+import hashlib
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import OpenProject
+
+path = root / "examples/durable-wing/wing.FCStd"
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+report = {"status": "FAIL", "kind": "live native legacy-file regression"}
+try:
+    before = hashlib.sha256(path.read_bytes()).hexdigest()
+    service = create_dispatcher()
+    opened = service.execute(OpenProject(str(path)))
+    assert opened.status == "ok", opened.to_dict()
+    doc = App.ActiveDocument
+    assert json.loads(doc.AeroProject.ProjectJSON)["schema_version"] == 1
+    state = service.execute(GetProjectState())
+    assert state.status == "ok", state.to_dict()
+    assert state.data.components[0].parameters.total_span_mm == 1200
+    assert len(state.data.objects) == 1 and state.data.objects[0].kernel_valid
+    App.closeDocument(doc.Name)
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == before
+    report.update(status="PASS", schema_version_preserved=1,
+                  original_native_sha256_unchanged=True,
+                  dimensions_mm=state.data.objects[0].dimensions)
+except Exception:
+    report["error"] = traceback.format_exc()
+finally:
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    output.write_text(json.dumps(report, indent=2) + "\n")
+    print("P12_LEGACY", report["status"])

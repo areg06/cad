@@ -1,4 +1,4 @@
-# Units, frames and schema version 1
+# Units, frames and project schemas
 
 ## External boundary and internal units
 
@@ -54,9 +54,13 @@ airfoil aft/up coordinates `(u,v)` separately from dimensions; at chord c the
 section adapter maps these to CAD `(-c*u,0,c*v)`. Nominal chord references and
 small cambered-section normal-offset overshoots are documented in [airfoils](airfoils.md).
 
-Schema version 1 requires every defined field and rejects unknown fields. JSON
+Schemas 1 and 2 require every defined field and reject unknown fields. JSON
 serialization is deterministic, uses no pickle, and preserves the complete
-snapshot. File persistence, atomic writes and migration are later tasks.
+snapshot. Prompt 10 implements linked persistence. Prompt 12 introduces schema 2
+for explicit mechanical recipe variants; existing schema-1 wing projects retain
+their version until adding a recipe. Future versions reject. Recipe coordinates,
+dimensional limits and supported transformations are documented in
+[mechanical recipes](mechanical-recipes.md).
 
 ## Supported numeric ranges and tolerances
 

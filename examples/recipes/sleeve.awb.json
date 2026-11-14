@@ -1,0 +1,54 @@
+{
+  "native_filename": "sleeve.FCStd",
+  "native_sha256": "4a9e13b0db57826f79837a733f71346ea23ed616ea8f3333e13c2146b714adb1",
+  "objects": [
+    {
+      "dimensions_mm": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "id": "d2140000-0000-4000-8000-000000000003",
+      "native_name": "RecipePart",
+      "native_type": "Part::FeaturePython",
+      "volume_mm3": 32986.72286269281
+    }
+  ],
+  "project": {
+    "analyses": [],
+    "frames": {
+      "aircraft": "aircraft_frd",
+      "cad": "cad_flu"
+    },
+    "geometry": {
+      "components": [
+        {
+          "id": "d2140000-0000-4000-8000-000000000003",
+          "kind": "recipe",
+          "name": "Sleeve",
+          "parameters": {
+            "inner_radius_mm": 15.0,
+            "length_mm": 60.0,
+            "outer_radius_mm": 20.0
+          },
+          "recipe_type": "sleeve"
+        }
+      ],
+      "id": "6b26d10d-80b4-469b-9408-dbeaea7e7b6e",
+      "number": 1
+    },
+    "id": "effea65e-6d9a-4d76-b77e-d625ea45a83b",
+    "name": "Recipe_sleeve",
+    "schema_version": 2,
+    "units": {
+      "angle": "deg",
+      "length": "mm"
+    },
+    "view": {
+      "display_mode": "shaded",
+      "zoom": 1.0
+    }
+  },
+  "references": [],
+  "schema_version": 1
+}

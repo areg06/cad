@@ -64,7 +64,7 @@ class WingEditSession:
     def _loaded(state, object_id, elapsed_ms=0.0):
         component = next((c for c in state.components if c.id == object_id), None)
         measured = next((o for o in state.objects if o.object_id == object_id), None)
-        if component is None or measured is None:
+        if not isinstance(component, WingComponent) or measured is None:
             raise CommandFailure(ErrorCode.INVALID_SELECTION, "Select one managed wing")
         if (
             not measured.kernel_valid

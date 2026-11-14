@@ -1,0 +1,317 @@
+"""Real native recipe graphs, independent dimensions, and fresh-process edits."""
+
+import hashlib
+import io
+import json
+import math
+import os
+import sys
+import traceback
+import zipfile
+from dataclasses import replace
+from pathlib import Path
+
+import Part
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+from aeroworkbench.adapters.freecad.recipes import RecipeProxy, validate_recipe
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.commands.editing import (
+    ApplyEdits,
+    CreateRecipe,
+    DeleteObject,
+    EditRecipe,
+    Redo,
+    Undo,
+)
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import OpenProject, SaveProject
+from aeroworkbench.domain.recipes import (
+    FuselageRecipe,
+    PlateRecipe,
+    RecipeComponent,
+    SleeveRecipe,
+)
+
+folder = Path(os.environ["AWB_FIXTURE_DIR"])
+folder.mkdir(parents=True, exist_ok=True)
+work = Path(os.environ["AWB_WORK_DIR"])
+work.mkdir(parents=True, exist_ok=True)
+phase = os.environ["AWB_PHASE"]
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+report = {
+    "status": "FAIL",
+    "kind": "live native console",
+    "phase": phase,
+    "pid": os.getpid(),
+    "host": diagnostics(),
+    "checks": [],
+    "measurements": [],
+}
+service = create_dispatcher()
+
+
+def execute(request, using=None):
+    result = (using or service).execute(request)
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def state():
+    return execute(GetProjectState())
+
+
+def payload(doc):
+    with zipfile.ZipFile(io.BytesIO(doc.dumpContent(9))) as archive:
+        return {
+            n: hashlib.sha256(archive.read(n)).hexdigest() for n in archive.namelist()
+        }
+
+
+def check(part, component):
+    validate_recipe(part, component)
+    assert isinstance(part.Proxy, RecipeProxy)
+    assert (
+        part.Shape.isValid() and part.Shape.isClosed() and len(part.Shape.Solids) == 1
+    )
+    recipe = component.recipe
+    bb = part.Shape.BoundBox
+    data = {
+        "recipe": component.recipe_type,
+        "id": component.id,
+        "volume_mm3": part.Shape.Volume,
+        "bounds_mm": [bb.XLength, bb.YLength, bb.ZLength],
+        "native_feature_types": [o.TypeId for o in part.OwnedFeatures],
+    }
+    if isinstance(recipe, PlateRecipe):
+        # Independent numeric oracle for the delivered base plate.
+        expected = (
+            recipe.length_mm * recipe.width_mm
+            - 4 * math.pi * (recipe.hole_diameter_mm / 2) ** 2
+            - (4 - math.pi) * recipe.corner_radius_mm**2
+        ) * recipe.thickness_mm
+        assert math.isclose(part.Shape.Volume, expected, rel_tol=1e-10, abs_tol=1e-5)
+        circles = part.OwnedFeatures[3].Geometry
+        data["hole_centers_mm"] = [[c.Location.x, c.Location.y] for c in circles]
+        data["analytic_volume_mm3"] = expected
+        assert not part.Shape.isInside(
+            App.Vector(
+                recipe.edge_inset_mm, recipe.edge_inset_mm, recipe.thickness_mm / 2
+            ),
+            1e-7,
+            False,
+        )
+        assert part.Shape.isInside(
+            App.Vector(
+                recipe.length_mm / 2, recipe.width_mm / 2, recipe.thickness_mm / 2
+            ),
+            1e-7,
+            False,
+        )
+        assert abs(bb.ZLength - recipe.thickness_mm) < 1e-8
+    elif isinstance(recipe, FuselageRecipe):
+        # Sections and normal distances are measured from actual OCC solids.
+        outer, inner = part.Result.Base, part.Result.Tool
+        data["inner_bounds_mm"] = [
+            inner.Shape.BoundBox.XLength,
+            inner.Shape.BoundBox.YLength,
+            inner.Shape.BoundBox.ZLength,
+        ]
+        section_measurements = []
+        for a, b in zip(recipe.stations, recipe.stations[1:]):
+            x = (a.x_mm + b.x_mm) / 2
+            radius = (a.radius_mm + b.radius_mm) / 2
+            rings = part.Shape.slice(App.Vector(1, 0, 0), x)
+            actual_radii = sorted(w.BoundBox.YLength / 2 for w in rings)
+            assert len(actual_radii) == 2, actual_radii
+            assert abs(actual_radii[1] - radius) < 1e-6
+            assert abs(actual_radii[0] - (radius - recipe.radial_wall_mm)) < 1e-6
+            normal = inner.Shape.distToShape(Part.Vertex(App.Vector(x, radius, 0)))[0]
+            expected_normal = recipe.radial_wall_mm / math.sqrt(
+                1 + ((b.radius_mm - a.radius_mm) / (b.x_mm - a.x_mm)) ** 2
+            )
+            assert abs(normal - expected_normal) < 1e-6, (normal, expected_normal)
+            assert not part.Shape.isInside(App.Vector(x, 0, 0), 1e-7, False)
+            assert part.Shape.isInside(
+                App.Vector(x, radius - recipe.radial_wall_mm / 2, 0), 1e-7, False
+            )
+            section_measurements.append(
+                {
+                    "x_mm": x,
+                    "measured_radii_mm": actual_radii,
+                    "measured_normal_wall_mm": normal,
+                    "expected_normal_wall_mm": expected_normal,
+                }
+            )
+        data["sections"] = section_measurements
+        assert (
+            abs(
+                outer.Shape.BoundBox.YLength
+                - 2 * max(s.radius_mm for s in recipe.stations)
+            )
+            < 1e-6
+        )
+        assert (
+            abs(
+                inner.Shape.BoundBox.YLength
+                - 2
+                * (max(s.radius_mm for s in recipe.stations) - recipe.radial_wall_mm)
+            )
+            < 1e-6
+        )
+    else:
+        expected = (
+            math.pi
+            * (recipe.outer_radius_mm**2 - recipe.inner_radius_mm**2)
+            * recipe.length_mm
+        )
+        assert math.isclose(part.Shape.Volume, expected, rel_tol=1e-10)
+        data["analytic_volume_mm3"] = expected
+    report["measurements"].append(data)
+
+
+try:
+    recipes = {
+        "plate": PlateRecipe(),
+        "fuselage": FuselageRecipe(),
+        "sleeve": SleeveRecipe(),
+    }
+    for index, (name, recipe) in enumerate(recipes.items(), 1):
+        target = folder / f"{name}.FCStd"
+        if phase == "create":
+            doc = create_project_document("Recipe_" + name)
+            component = RecipeComponent(
+                id=f"d2140000-0000-4000-8000-{index:012d}",
+                name=name.title(),
+                recipe=recipe,
+            )
+            execute(
+                ApplyEdits(
+                    (CreateRecipe(component),), expected_revision=state().revision.id
+                )
+            )
+            part = doc.getObject("RecipePart")
+            check(part, component)
+            execute(SaveProject(str(target), state().revision.id))
+            report["checks"].append(f"{name}: native graph and linked pair created")
+        elif phase == "reopen":
+            before_hash = hashlib.sha256(target.read_bytes()).hexdigest()
+            execute(OpenProject(str(target)))
+            doc = App.ActiveDocument
+            part = doc.getObject("RecipePart")
+            component = state().components[0]
+            assert component.recipe == recipe
+            for node in part.OwnedFeatures:
+                node.touch()
+            doc.recompute()
+            check(part, component)
+            original_revision = state().revision.id
+            names = [o.Name for o in part.OwnedFeatures]
+            expressions = (
+                list(part.OwnedFeatures[3].ExpressionEngine)
+                if name == "plate"
+                else None
+            )
+            changed_recipe = (
+                replace(recipe, length_mm=140)
+                if name == "plate"
+                else replace(recipe, radial_wall_mm=3)
+                if name == "fuselage"
+                else replace(recipe, length_mm=75)
+            )
+            changed = replace(component, recipe=changed_recipe)
+            execute(
+                ApplyEdits((EditRecipe(changed),), expected_revision=original_revision)
+            )
+            check(part, changed)
+            assert [o.Name for o in part.OwnedFeatures] == names
+            if name == "plate":
+                assert list(part.OwnedFeatures[3].ExpressionEngine) == expressions
+                assert abs(part.OwnedFeatures[3].Geometry[1].Location.x - 125) < 1e-7
+                assert abs(part.OwnedFeatures[3].Geometry[2].Location.x - 125) < 1e-7
+                report["checks"].append(
+                    "plate length120->140 drives hole constraints105->125; same IDs"
+                )
+            execute(Undo(expected_revision=state().revision.id))
+            assert state().revision.id == original_revision
+            check(part, component)
+            execute(Redo(expected_revision=state().revision.id))
+            check(part, changed)
+            execute(
+                SaveProject(str(work / f"{name}-edited.FCStd"), state().revision.id)
+            )
+            if name == "fuselage":
+                saved = (payload(doc), doc.UndoCount, doc.RedoCount)
+                fired = []
+
+                def fail_cut(document):
+                    if not fired:
+                        document.RecipePart.Result.Tool = None
+                        fired.append(True)
+                    document.recompute()
+
+                failing = create_dispatcher(recompute=fail_cut)
+                result = failing.execute(
+                    ApplyEdits(
+                        (EditRecipe(component),), expected_revision=state().revision.id
+                    )
+                )
+                assert result.status == "error", result.to_dict()
+                after = (payload(doc), doc.UndoCount, doc.RedoCount)
+                report["fault_injection"] = {
+                    "result": result.to_dict(),
+                    "fired": bool(fired),
+                    "before_history": saved[1:],
+                    "after_history": after[1:],
+                    "payload_differences": [
+                        name
+                        for name in set(saved[0]) | set(after[0])
+                        if saved[0].get(name) != after[0].get(name)
+                    ],
+                }
+                assert fired and after[1:] == saved[1:]
+                assert all(
+                    name.endswith(".Map.txt")
+                    for name in report["fault_injection"]["payload_differences"]
+                ), report["fault_injection"]
+                assert not doc.isTouched() and not any(
+                    "Invalid" in o.State for o in doc.Objects
+                )
+                check(part, changed)
+                report["checks"].append(
+                    "missing cut tool rejects; parameters/BREP/history restored; "
+                    "native topology maps regenerated"
+                )
+            if name == "plate":
+                execute(
+                    ApplyEdits(
+                        (DeleteObject(component.id),),
+                        expected_revision=state().revision.id,
+                    )
+                )
+                assert len(doc.Objects) == 1 and not state().components
+                execute(Undo(expected_revision=state().revision.id))
+                check(doc.getObject("RecipePart"), changed)
+                report["checks"].append(
+                    "delete removes owned graph; one Undo restores it and parameters"
+                )
+            assert hashlib.sha256(target.read_bytes()).hexdigest() == before_hash
+            report["checks"].append(
+                f"{name}: fresh reopen, force-recompute, typed edit/Undo/Redo/Save As"
+            )
+        else:
+            raise ValueError("Unknown native acceptance phase")
+        App.closeDocument(doc.Name)
+    report["status"] = "PASS"
+except Exception:
+    report["error"] = traceback.format_exc()
+finally:
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2) + "\n")
+    print("P12_RECIPES", phase, report["status"])

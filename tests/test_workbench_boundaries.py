@@ -7,6 +7,7 @@ from pathlib import Path
 
 from aeroworkbench.adapters.freecad.dev_install import install_link, remove_link
 from aeroworkbench.adapters.freecad.host import ensure_main_thread
+from aeroworkbench.adapters.freecad.recipes import RecipeProxy
 
 
 class WorkbenchBoundaryTests(unittest.TestCase):
@@ -44,6 +45,8 @@ class WorkbenchBoundaryTests(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=1) as pool:
             with self.assertRaisesRegex(RuntimeError, "main thread"):
                 pool.submit(ensure_main_thread).result(timeout=5)
+            with self.assertRaisesRegex(RuntimeError, "main thread"):
+                pool.submit(RecipeProxy().execute, None).result(timeout=5)
 
 
 if __name__ == "__main__":

@@ -15,6 +15,10 @@ COMMANDS = (
     "Aero_SaveProject",
     "Aero_SaveProjectAs",
     "Aero_OpenProject",
+    "Aero_CreatePlate",
+    "Aero_CreateFuselage",
+    "Aero_CreateSleeve",
+    "Aero_EditRecipe",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -65,6 +69,14 @@ def _create_wing():
     from aeroworkbench.commands.editing import CreateWing
 
     _create_geometry(CreateWing(), "AeroWorkbenchWing")
+
+
+def _create_recipe(kind):
+    from aeroworkbench.commands.editing import CreateRecipe
+    from aeroworkbench.domain.recipes import RECIPES, RecipeComponent
+
+    component = RecipeComponent(name=kind.title(), recipe=RECIPES[kind]())
+    _create_geometry(CreateRecipe(component), "AeroWorkbench" + kind.title())
 
 
 def _inspect_selection():
@@ -197,6 +209,7 @@ def register_commands():
     import FreeCADGui as Gui
 
     from .panel import show_panel
+    from .recipe_panel import edit_selected_recipe
 
     definitions = (
         _Command(
@@ -253,6 +266,31 @@ def register_commands():
             "Open and verify a native document and its manifest",
             "create.svg",
             _open_project,
+        ),
+        _Command(
+            "Create plate",
+            "Create dimensioned four-hole plate with corner fillets",
+            "create.svg",
+            lambda: _create_recipe("plate"),
+        ),
+        _Command(
+            "Create fuselage section",
+            "Create hollow ruled circular-station section",
+            "wing.svg",
+            lambda: _create_recipe("fuselage"),
+        ),
+        _Command(
+            "Create revolved sleeve",
+            "Create a dimensioned revolved hollow sleeve",
+            "create.svg",
+            lambda: _create_recipe("sleeve"),
+        ),
+        _Command(
+            "Edit selected recipe…",
+            "Edit bounded recipe dimensions in one transaction",
+            "panel.svg",
+            edit_selected_recipe,
+            True,
         ),
     )
     existing = set(Gui.listCommands())

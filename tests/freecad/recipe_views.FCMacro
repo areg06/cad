@@ -1,0 +1,149 @@
+"""Native GUI-API rendering test, separate from manual Computer Use controls."""
+
+import json
+import os
+import sys
+import traceback
+from dataclasses import replace
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad.host import create_project_document
+from aeroworkbench.adapters.freecad.recipes import RecipeViewProvider
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.commands.editing import ApplyEdits, CreateRecipe, EditRecipe, Undo
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import OpenProject, SaveProject
+from aeroworkbench.domain.recipes import FuselageRecipe, PlateRecipe, RecipeComponent
+
+work = Path(os.environ["AWB_WORK_DIR"])
+work.mkdir(parents=True, exist_ok=True)
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+report = {
+    "status": "FAIL",
+    "kind": "native GUI API; not manual controls",
+    "pid": os.getpid(),
+    "checks": [],
+}
+
+
+def measured_recompute(doc):
+    doc.recompute()
+    part = doc.getObject("RecipePart")
+    if part is not None and not part.Shape.isNull():
+        bb = part.Shape.BoundBox
+        details = {
+            "label": part.Label,
+            "bounds": [bb.XLength, bb.YLength, bb.ZLength],
+            "volume": part.Shape.Volume,
+        }
+        if hasattr(part.Shape, "optimalBoundingBox"):
+            details["optimal_doc"] = part.Shape.optimalBoundingBox.__doc__
+            optimal = part.Shape.optimalBoundingBox(False, False)
+            details["geometric_bounds"] = [
+                optimal.XLength,
+                optimal.YLength,
+                optimal.ZLength,
+            ]
+        report.setdefault("recompute_details", []).append(details)
+
+
+service = create_dispatcher(recompute=measured_recompute)
+
+
+def execute(request):
+    result = service.execute(request)
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def verify(doc, name):
+    Gui.updateGui()
+    part = doc.getObject("RecipePart")
+    assert isinstance(part.ViewObject.Proxy, RecipeViewProvider)
+    report.setdefault("visibility", {})[name] = {
+        o.Name: bool(o.ViewObject.Visibility) for o in [part] + list(part.OwnedFeatures)
+    }
+    assert part.ViewObject.Visibility and all(
+        not o.ViewObject.Visibility for o in part.OwnedFeatures
+    ), report["visibility"][name]
+    view = Gui.activeDocument().activeView()
+    view.viewAxonometric()
+    view.fitAll()
+    Gui.updateGui()
+    path = work / f"{name}.png"
+    view.saveImage(str(path), 1000, 700, "White")
+    if "fuselage" in name:
+        view.viewRight()
+        view.fitAll()
+        Gui.updateGui()
+        view.saveImage(str(work / f"{name}-end.png"), 1000, 700, "White")
+    assert path.is_file() and path.stat().st_size > 5000
+    report["checks"].append(
+        {
+            "case": name,
+            "view_provider": type(part.ViewObject.Proxy).__name__,
+            "visible": True,
+            "rendered_image_bytes": path.stat().st_size,
+        }
+    )
+
+
+def run():
+    try:
+        for name, recipe in (("plate", PlateRecipe()), ("fuselage", FuselageRecipe())):
+            doc = create_project_document("View_" + name)
+            execute(
+                ApplyEdits(
+                    (CreateRecipe(RecipeComponent(name=name, recipe=recipe)),),
+                    expected_revision=execute(GetProjectState()).revision.id,
+                )
+            )
+            verify(doc, "new-" + name)
+            App.closeDocument(doc.Name)
+            execute(OpenProject(str(root / f"examples/recipes/{name}.FCStd")))
+            verify(App.ActiveDocument, "reopened-" + name)
+            state = execute(GetProjectState())
+            component = state.components[0]
+            edited = replace(
+                component,
+                recipe=replace(
+                    component.recipe,
+                    **(
+                        {"length_mm": 140} if name == "plate" else {"radial_wall_mm": 3}
+                    ),
+                ),
+            )
+            execute(
+                ApplyEdits((EditRecipe(edited),), expected_revision=state.revision.id)
+            )
+            verify(App.ActiveDocument, "edited-" + name)
+            saved = execute(
+                SaveProject(
+                    str(work / f"{name}-gui-api.FCStd"),
+                    execute(GetProjectState()).revision.id,
+                )
+            )
+            report.setdefault("saved_pairs", []).append(saved.__dict__)
+            execute(Undo(expected_revision=execute(GetProjectState()).revision.id))
+            verify(App.ActiveDocument, "undone-" + name)
+            App.closeDocument(App.ActiveDocument.Name)
+        report["status"] = "PASS"
+    except Exception:
+        report["error"] = traceback.format_exc()
+    finally:
+        for name in list(App.listDocuments()):
+            App.closeDocument(name)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(report, indent=2) + "\n")
+        print("P12_GUI_API_VIEWS", report["status"])
+        QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+QtCore.QTimer.singleShot(500, run)

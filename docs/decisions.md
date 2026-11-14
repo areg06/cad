@@ -345,3 +345,46 @@ this is not proof for arbitrary assemblies. Actual Terra controls confirm timed
 autosave, checkpoint, recovery, Save As and one timer after three workbench
 cycles. Original UI preferences were restored exactly. Proceed to prompt 12.
 See [recovery contracts, limits and measurements](recovery-diagnostics.md).
+
+## 2026-11-15 - Native recipe graphs, schema 2 and curved measurements
+
+Implement a bounded catalog with real native sketches, constraints, expression
+dependencies, extrusions, revolution, cut, ruled lofts and a restricted corner
+fillet. Keep recipe parameter/command contracts host-free. A lightweight managed
+result preserves its stable ID and references the native graph; updating a
+dimension changes existing dependencies in one transaction. Retain host tools
+without recreating their full UI. Source properties remain managed; arbitrary
+feature graph rewiring is not silently imported as a recipe.
+
+Introduce project schema 2 for explicit recipe component variants. Continue to
+read and preserve schema-1 wing projects, upgrading only when a recipe is added.
+Reject future versions and recipe data mislabeled schema 1. Keep independently
+versioned manifest/recovery wrappers unchanged. Original delivered wing files
+remain untouched.
+
+Use outer-minus-inner solid ruled lofts for hollow circular-station fuselages,
+with declared radial offset rather than a claimed uniform normal wall. Measure
+normal thickness independently on the supported tapered fixture. Restrict
+station count/topology and slopes; do not silently substitute a solid if the
+inner cut fails. Native failure injection rejects and restores parameters, BREP
+geometry and history, but FreeCAD regenerates its internal topology-map bytes.
+Do not infer durable arbitrary face attachments from that rollback.
+
+Actual GUI rendering exposed two failures absent in console: a missing result
+view provider and triangulation-dependent curved bounds. Add the standard
+FeaturePython view provider, restore visibility, and use the source-verified
+optimalBoundingBox(False, False) for inspection/recipe validation. Console and
+GUI saved dimensions now agree within declared kernel tolerances. Native GUI
+create/reopen/edit/save/Undo renders pass after fixes. Use normal main-window
+closure in the GUI test harness; direct QApplication.quit caused a shutdown
+mutex abort after one earlier render run, and is not counted as a clean pass.
+
+Accept prompt 12's stated geometry/editability gate from distinct native
+processes plus live GUI-API edits/rendering. Keep Computer Use manual dialog
+checks separately BLOCKED by the observed locked macOS session; they are not
+claimed passed and do not replace the gate evidence. The initial blank viewport
+is retained and superseded by the rendered fix. The generated-only UI process
+was terminated after controls became inaccessible; exact original preferences
+were restored. No personal document was open in that test. Continue to 13;
+resume Terra manual checks when the session unlocks.
+See [recipes, measurements and limits](mechanical-recipes.md).

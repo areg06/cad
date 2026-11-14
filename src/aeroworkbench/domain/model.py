@@ -4,6 +4,7 @@ import json
 from dataclasses import asdict, dataclass, field
 
 from .frames import Frame, Transform
+from .recipes import RecipeComponent
 from .units import UnitSystem
 from .validation import (
     UnsupportedSchema,
@@ -18,7 +19,7 @@ from .validation import (
     text,
 )
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 @dataclass(frozen=True)
@@ -94,7 +95,7 @@ class GeometryRevision:
     def __post_init__(self):
         stable_id(self.id)
         integer(self.number, "geometry revision")
-        records(self.components, WingComponent, "components")
+        records(self.components, (WingComponent, RecipeComponent), "components")
 
     def to_dict(self):
         return {
@@ -107,7 +108,12 @@ class GeometryRevision:
     def from_dict(cls, data):
         data = fields(data, {"id", "number", "components"}, "geometry revision")
         components = tuple(
-            WingComponent.from_dict(c) for c in array(data["components"], "components")
+            (
+                RecipeComponent.from_dict(c)
+                if isinstance(c, dict) and c.get("kind") == "recipe"
+                else WingComponent.from_dict(c)
+            )
+            for c in array(data["components"], "components")
         )
         return cls(data["id"], data["number"], components)
 
@@ -170,7 +176,13 @@ class Project:
     def __post_init__(self):
         stable_id(self.id)
         text(self.name, "project name")
-        integer(self.schema_version, "schema version", SCHEMA_VERSION, SCHEMA_VERSION)
+        integer(self.schema_version, "schema version", 1, SCHEMA_VERSION)
+        if (
+            self.schema_version == 1
+            and isinstance(self.geometry, GeometryRevision)
+            and any(isinstance(c, RecipeComponent) for c in self.geometry.components)
+        ):
+            raise ValidationError("Mechanical recipes require project schema 2")
         for name, cls in (
             ("geometry", GeometryRevision),
             ("view", ViewSettings),
@@ -221,9 +233,7 @@ class Project:
             },
             "project",
         )
-        integer(
-            data["schema_version"], "schema version", SCHEMA_VERSION, SCHEMA_VERSION
-        )
+        integer(data["schema_version"], "schema version", 1, SCHEMA_VERSION)
         frame_data = fields(data["frames"], {"aircraft", "cad"}, "frames")
         if frame_data != {"aircraft": Frame.AIRCRAFT.value, "cad": Frame.CAD.value}:
             raise ValidationError("Project frame declarations are incompatible")

@@ -72,7 +72,12 @@ def fields(value, required, name):
 
 def records(value, cls, name):
     if not isinstance(value, tuple) or any(not isinstance(v, cls) for v in value):
-        raise ValidationError(f"{name} must be a tuple of {cls.__name__}")
+        label = (
+            " or ".join(c.__name__ for c in cls)
+            if isinstance(cls, tuple)
+            else cls.__name__
+        )
+        raise ValidationError(f"{name} must be a tuple of {label}")
     ids = [v.id for v in value]
     if len(ids) != len(set(ids)):
         raise ValidationError(f"{name} contains duplicate IDs")

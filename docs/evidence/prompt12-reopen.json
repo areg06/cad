@@ -1,0 +1,550 @@
+{
+  "status": "PASS",
+  "kind": "live native console",
+  "phase": "reopen",
+  "pid": 7294,
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "checks": [
+    "plate length120->140 drives hole constraints105->125; same IDs",
+    "delete removes owned graph; one Undo restores it and parameters",
+    "plate: fresh reopen, force-recompute, typed edit/Undo/Redo/Save As",
+    "missing cut tool rejects; parameters/BREP/history restored; native topology maps regenerated",
+    "fuselage: fresh reopen, force-recompute, typed edit/Undo/Redo/Save As",
+    "sleeve: fresh reopen, force-recompute, typed edit/Undo/Redo/Save As"
+  ],
+  "measurements": [
+    {
+      "recipe": "plate",
+      "id": "d2140000-0000-4000-8000-000000000001",
+      "volume_mm3": 56839.008881569236,
+      "bounds_mm": [
+        120.0,
+        80.0,
+        6.0
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Part::Cut",
+        "Part::Fillet"
+      ],
+      "hole_centers_mm": [
+        [
+          15.0,
+          15.0
+        ],
+        [
+          105.0,
+          15.0
+        ],
+        [
+          105.0,
+          65.0
+        ],
+        [
+          15.0,
+          65.0
+        ]
+      ],
+      "analytic_volume_mm3": 56839.00888156923
+    },
+    {
+      "recipe": "plate",
+      "id": "d2140000-0000-4000-8000-000000000001",
+      "volume_mm3": 66439.0088815692,
+      "bounds_mm": [
+        140.0,
+        80.0,
+        6.0
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Part::Cut",
+        "Part::Fillet"
+      ],
+      "hole_centers_mm": [
+        [
+          15.0,
+          15.0
+        ],
+        [
+          125.0,
+          15.0
+        ],
+        [
+          125.0,
+          65.0
+        ],
+        [
+          15.0,
+          65.0
+        ]
+      ],
+      "analytic_volume_mm3": 66439.00888156923
+    },
+    {
+      "recipe": "plate",
+      "id": "d2140000-0000-4000-8000-000000000001",
+      "volume_mm3": 56839.008881569236,
+      "bounds_mm": [
+        120.0,
+        80.0,
+        6.0
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Part::Cut",
+        "Part::Fillet"
+      ],
+      "hole_centers_mm": [
+        [
+          15.0,
+          15.0
+        ],
+        [
+          105.0,
+          15.0
+        ],
+        [
+          105.0,
+          65.0
+        ],
+        [
+          15.0,
+          65.0
+        ]
+      ],
+      "analytic_volume_mm3": 56839.00888156923
+    },
+    {
+      "recipe": "plate",
+      "id": "d2140000-0000-4000-8000-000000000001",
+      "volume_mm3": 66439.0088815692,
+      "bounds_mm": [
+        140.0,
+        80.0,
+        6.0
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Part::Cut",
+        "Part::Fillet"
+      ],
+      "hole_centers_mm": [
+        [
+          15.0,
+          15.0
+        ],
+        [
+          125.0,
+          15.0
+        ],
+        [
+          125.0,
+          65.0
+        ],
+        [
+          15.0,
+          65.0
+        ]
+      ],
+      "analytic_volume_mm3": 66439.00888156923
+    },
+    {
+      "recipe": "plate",
+      "id": "d2140000-0000-4000-8000-000000000001",
+      "volume_mm3": 66439.0088815692,
+      "bounds_mm": [
+        140.0,
+        80.0,
+        6.0
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Part::Cut",
+        "Part::Fillet"
+      ],
+      "hole_centers_mm": [
+        [
+          15.0,
+          15.0
+        ],
+        [
+          125.0,
+          15.0
+        ],
+        [
+          125.0,
+          65.0
+        ],
+        [
+          15.0,
+          65.0
+        ]
+      ],
+      "analytic_volume_mm3": 66439.00888156923
+    },
+    {
+      "recipe": "fuselage",
+      "id": "d2140000-0000-4000-8000-000000000002",
+      "volume_mm3": 346831.82895631343,
+      "bounds_mm": [
+        400.0,
+        160.0,
+        160.00000000000006
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Part::Cut"
+      ],
+      "inner_bounds_mm": [
+        400.0,
+        156.0,
+        156.00000000000006
+      ],
+      "sections": [
+        {
+          "x_mm": 100.0,
+          "measured_radii_mm": [
+            68.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 1.990074380419974,
+          "expected_normal_wall_mm": 1.9900743804199785
+        },
+        {
+          "x_mm": 300.0,
+          "measured_radii_mm": [
+            68.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 1.9900743804199754,
+          "expected_normal_wall_mm": 1.9900743804199785
+        }
+      ]
+    },
+    {
+      "recipe": "fuselage",
+      "id": "d2140000-0000-4000-8000-000000000002",
+      "volume_mm3": 516477.8322501625,
+      "bounds_mm": [
+        400.0,
+        160.0,
+        160.00000000000006
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Part::Cut"
+      ],
+      "inner_bounds_mm": [
+        400.0,
+        154.0,
+        154.00000000000006
+      ],
+      "sections": [
+        {
+          "x_mm": 100.0,
+          "measured_radii_mm": [
+            67.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 2.9851115706299645,
+          "expected_normal_wall_mm": 2.9851115706299676
+        },
+        {
+          "x_mm": 300.0,
+          "measured_radii_mm": [
+            67.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 2.9851115706299645,
+          "expected_normal_wall_mm": 2.9851115706299676
+        }
+      ]
+    },
+    {
+      "recipe": "fuselage",
+      "id": "d2140000-0000-4000-8000-000000000002",
+      "volume_mm3": 346831.82895631343,
+      "bounds_mm": [
+        400.0,
+        160.0,
+        160.00000000000006
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Part::Cut"
+      ],
+      "inner_bounds_mm": [
+        400.0,
+        156.0,
+        156.00000000000006
+      ],
+      "sections": [
+        {
+          "x_mm": 100.0,
+          "measured_radii_mm": [
+            68.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 1.990074380419974,
+          "expected_normal_wall_mm": 1.9900743804199785
+        },
+        {
+          "x_mm": 300.0,
+          "measured_radii_mm": [
+            68.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 1.9900743804199754,
+          "expected_normal_wall_mm": 1.9900743804199785
+        }
+      ]
+    },
+    {
+      "recipe": "fuselage",
+      "id": "d2140000-0000-4000-8000-000000000002",
+      "volume_mm3": 516477.8322501625,
+      "bounds_mm": [
+        400.0,
+        160.0,
+        160.00000000000006
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Part::Cut"
+      ],
+      "inner_bounds_mm": [
+        400.0,
+        154.0,
+        154.00000000000006
+      ],
+      "sections": [
+        {
+          "x_mm": 100.0,
+          "measured_radii_mm": [
+            67.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 2.9851115706299645,
+          "expected_normal_wall_mm": 2.9851115706299676
+        },
+        {
+          "x_mm": 300.0,
+          "measured_radii_mm": [
+            67.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 2.9851115706299645,
+          "expected_normal_wall_mm": 2.9851115706299676
+        }
+      ]
+    },
+    {
+      "recipe": "fuselage",
+      "id": "d2140000-0000-4000-8000-000000000002",
+      "volume_mm3": 516477.8322501625,
+      "bounds_mm": [
+        400.0,
+        160.0,
+        160.00000000000006
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Part::Cut"
+      ],
+      "inner_bounds_mm": [
+        400.0,
+        154.0,
+        154.00000000000006
+      ],
+      "sections": [
+        {
+          "x_mm": 100.0,
+          "measured_radii_mm": [
+            67.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 2.9851115706299645,
+          "expected_normal_wall_mm": 2.9851115706299676
+        },
+        {
+          "x_mm": 300.0,
+          "measured_radii_mm": [
+            67.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 2.9851115706299645,
+          "expected_normal_wall_mm": 2.9851115706299676
+        }
+      ]
+    },
+    {
+      "recipe": "sleeve",
+      "id": "d2140000-0000-4000-8000-000000000003",
+      "volume_mm3": 32986.72286269281,
+      "bounds_mm": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Revolution"
+      ],
+      "analytic_volume_mm3": 32986.722862692826
+    },
+    {
+      "recipe": "sleeve",
+      "id": "d2140000-0000-4000-8000-000000000003",
+      "volume_mm3": 41233.40357836603,
+      "bounds_mm": [
+        40.0,
+        40.0,
+        75.0
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Revolution"
+      ],
+      "analytic_volume_mm3": 41233.40357836603
+    },
+    {
+      "recipe": "sleeve",
+      "id": "d2140000-0000-4000-8000-000000000003",
+      "volume_mm3": 32986.72286269281,
+      "bounds_mm": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Revolution"
+      ],
+      "analytic_volume_mm3": 32986.722862692826
+    },
+    {
+      "recipe": "sleeve",
+      "id": "d2140000-0000-4000-8000-000000000003",
+      "volume_mm3": 41233.40357836603,
+      "bounds_mm": [
+        40.0,
+        40.0,
+        75.0
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Revolution"
+      ],
+      "analytic_volume_mm3": 41233.40357836603
+    }
+  ],
+  "fault_injection": {
+    "result": {
+      "command": "apply_edits",
+      "status": "error",
+      "data": null,
+      "error": {
+        "code": "recompute_failed",
+        "message": "Document did not recompute cleanly"
+      }
+    },
+    "fired": true,
+    "before_history": [
+      1,
+      0
+    ],
+    "after_history": [
+      1,
+      0
+    ],
+    "payload_differences": [
+      "OuterStation001.Shape.Map.txt",
+      "InnerStation002.Shape.Map.txt",
+      "OuterStation.InternalShape.Map.txt",
+      "InnerStation.Shape.Map.txt",
+      "InnerStation002.InternalShape.Map.txt",
+      "OuterStation002.Shape.Map.txt",
+      "OuterStation001.InternalShape.Map.txt",
+      "OuterLoft.Shape.Map.txt",
+      "OuterStation002.InternalShape.Map.txt",
+      "InnerStation.InternalShape.Map.txt",
+      "InnerLoft.Shape.Map.txt",
+      "OuterStation.Shape.Map.txt",
+      "RecipePart.Shape.Map.txt",
+      "InnerStation001.Shape.Map.txt",
+      "InnerStation001.InternalShape.Map.txt",
+      "HollowFuselage.Shape.Map.txt"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "kind": "live native console",
+  "phase": "create",
+  "pid": 7293,
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "checks": [
+    "plate: native graph and linked pair created",
+    "fuselage: native graph and linked pair created",
+    "sleeve: native graph and linked pair created"
+  ],
+  "measurements": [
+    {
+      "recipe": "plate",
+      "id": "d2140000-0000-4000-8000-000000000001",
+      "volume_mm3": 56839.008881569236,
+      "bounds_mm": [
+        120.0,
+        80.0,
+        6.0
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Sketcher::SketchObject",
+        "Part::Extrusion",
+        "Part::Cut",
+        "Part::Fillet"
+      ],
+      "hole_centers_mm": [
+        [
+          15.0,
+          15.0
+        ],
+        [
+          105.0,
+          15.0
+        ],
+        [
+          105.0,
+          65.0
+        ],
+        [
+          15.0,
+          65.0
+        ]
+      ],
+      "analytic_volume_mm3": 56839.00888156923
+    },
+    {
+      "recipe": "fuselage",
+      "id": "d2140000-0000-4000-8000-000000000002",
+      "volume_mm3": 346831.82895631343,
+      "bounds_mm": [
+        400.0,
+        160.0,
+        160.00000000000006
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Sketcher::SketchObject",
+        "Part::Loft",
+        "Part::Cut"
+      ],
+      "inner_bounds_mm": [
+        400.0,
+        156.0,
+        156.00000000000006
+      ],
+      "sections": [
+        {
+          "x_mm": 100.0,
+          "measured_radii_mm": [
+            68.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 1.990074380419974,
+          "expected_normal_wall_mm": 1.9900743804199785
+        },
+        {
+          "x_mm": 300.0,
+          "measured_radii_mm": [
+            68.0,
+            70.0
+          ],
+          "measured_normal_wall_mm": 1.9900743804199754,
+          "expected_normal_wall_mm": 1.9900743804199785
+        }
+      ]
+    },
+    {
+      "recipe": "sleeve",
+      "id": "d2140000-0000-4000-8000-000000000003",
+      "volume_mm3": 32986.72286269281,
+      "bounds_mm": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "native_feature_types": [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Revolution"
+      ],
+      "analytic_volume_mm3": 32986.722862692826
+    }
+  ]
+}

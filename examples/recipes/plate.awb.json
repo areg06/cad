@@ -1,0 +1,57 @@
+{
+  "native_filename": "plate.FCStd",
+  "native_sha256": "a818f12a0c555cb4bdd49cff24acde99fed1fa31e29de3cd97b3f2d3c6616376",
+  "objects": [
+    {
+      "dimensions_mm": [
+        120.0,
+        80.0,
+        6.0
+      ],
+      "id": "d2140000-0000-4000-8000-000000000001",
+      "native_name": "RecipePart",
+      "native_type": "Part::FeaturePython",
+      "volume_mm3": 56839.008881569236
+    }
+  ],
+  "project": {
+    "analyses": [],
+    "frames": {
+      "aircraft": "aircraft_frd",
+      "cad": "cad_flu"
+    },
+    "geometry": {
+      "components": [
+        {
+          "id": "d2140000-0000-4000-8000-000000000001",
+          "kind": "recipe",
+          "name": "Plate",
+          "parameters": {
+            "corner_radius_mm": 4.0,
+            "edge_inset_mm": 15.0,
+            "hole_diameter_mm": 6.0,
+            "length_mm": 120.0,
+            "thickness_mm": 6.0,
+            "width_mm": 80.0
+          },
+          "recipe_type": "plate"
+        }
+      ],
+      "id": "86ed2378-675c-4c32-bbfe-9ad193b4e435",
+      "number": 1
+    },
+    "id": "04eb35bf-8f77-4d3f-b5aa-f069f9573197",
+    "name": "Recipe_plate",
+    "schema_version": 2,
+    "units": {
+      "angle": "deg",
+      "length": "mm"
+    },
+    "view": {
+      "display_mode": "shaded",
+      "zoom": 1.0
+    }
+  },
+  "references": [],
+  "schema_version": 1
+}

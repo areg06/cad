@@ -22,9 +22,10 @@ from .host import ensure_main_thread
 def register_proxy_types():
     """Load only this addon's known lightweight proxy modules before restore."""
     from .datum import DatumProxy
+    from .recipes import RecipeProxy
     from .wing import WingProxy
 
-    return ProjectProxy, WingProxy, DatumProxy
+    return ProjectProxy, WingProxy, DatumProxy, RecipeProxy
 
 
 class ProjectProxy:
@@ -96,7 +97,10 @@ def file_sha256(path):
 
 
 def saved_objects(doc, project):
+    from aeroworkbench.domain.recipes import RecipeComponent
+
     from .inspection import FreeCADInspection
+    from .recipes import validate_recipe
     from .wing import WingProxy, component_from_object
 
     components = {c.id: c for c in project.geometry.components}
@@ -114,9 +118,12 @@ def saved_objects(doc, project):
         ):
             raise ValidationError("A saved managed solid is invalid or unrecomputed")
         if obj.StableId in components:
-            if not isinstance(obj.Proxy, WingProxy):
+            component = components[obj.StableId]
+            if isinstance(component, RecipeComponent):
+                validate_recipe(obj, component)
+            elif not isinstance(obj.Proxy, WingProxy):
                 raise ValidationError("Wing Python proxy was not restored")
-            if component_from_object(obj) != components[obj.StableId]:
+            elif component_from_object(obj) != component:
                 raise ValidationError(
                     "Native wing parameters disagree with project metadata"
                 )
@@ -136,7 +143,7 @@ def saved_objects(doc, project):
         )
     records(tuple(objects), SavedObject, "saved objects")
     if not set(components) <= {o.id for o in objects}:
-        raise ValidationError("Project metadata references a missing wing")
+        raise ValidationError("Project metadata references a missing component")
     from .datum import validate_datums
 
     validate_datums(doc, project)

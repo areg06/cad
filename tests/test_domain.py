@@ -117,7 +117,7 @@ class ProjectSchemaTests(unittest.TestCase):
         for key, value in [
             ("units", {"length": "m", "angle": "deg"}),
             ("units", {"length": "mm"}),
-            ("schema_version", 2),
+            ("schema_version", 3),
             ("schema_version", True),
             ("frames", {}),
         ]:

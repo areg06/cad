@@ -16,8 +16,9 @@ class ImportBoundaryTests(unittest.TestCase):
             import pkgutil
             import sys
 
-            blocked = {'FreeCAD', 'FreeCADGui', 'Part', 'Mesh', 'MeshPart', 'PySide',
-                       'PySide2', 'PySide6', 'PyQt5', 'PyQt6', 'pivy'}
+            blocked = {'FreeCAD', 'FreeCADGui', 'Part', 'Sketcher', 'Mesh',
+                       'MeshPart', 'PySide', 'PySide2', 'PySide6', 'PyQt5',
+                       'PyQt6', 'pivy'}
 
             class RejectHost(importlib.abc.MetaPathFinder):
                 def find_spec(self, fullname, path=None, target=None):

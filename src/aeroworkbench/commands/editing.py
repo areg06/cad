@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 from aeroworkbench.domain.model import WingComponent
 from aeroworkbench.domain.primitives import BoxDimensions
+from aeroworkbench.domain.recipes import RecipeComponent
 from aeroworkbench.domain.references import WingDatum
 from aeroworkbench.domain.validation import new_id, stable_id, text
 
@@ -61,6 +62,24 @@ class EditWing(CreateWing):
 
 
 @dataclass(frozen=True)
+class CreateRecipe:
+    component: RecipeComponent
+
+    def __post_init__(self):
+        if not isinstance(self.component, RecipeComponent):
+            raise ValueError("A validated RecipeComponent is required")
+
+    @property
+    def object_id(self):
+        return self.component.id
+
+
+@dataclass(frozen=True)
+class EditRecipe(CreateRecipe):
+    pass
+
+
+@dataclass(frozen=True)
 class CreateWingDatum:
     reference: WingDatum
 
@@ -84,7 +103,14 @@ class HistoryRequest:
 @dataclass(frozen=True)
 class ApplyEdits(HistoryRequest):
     actions: tuple[
-        CreateBox | EditBox | DeleteObject | CreateWing | EditWing | CreateWingDatum,
+        CreateBox
+        | EditBox
+        | DeleteObject
+        | CreateWing
+        | EditWing
+        | CreateWingDatum
+        | CreateRecipe
+        | EditRecipe,
         ...,
     ]
     discard_redo: bool = False
@@ -105,6 +131,8 @@ class ApplyEdits(HistoryRequest):
                     CreateWing,
                     EditWing,
                     CreateWingDatum,
+                    CreateRecipe,
+                    EditRecipe,
                 )
                 for a in self.actions
             )

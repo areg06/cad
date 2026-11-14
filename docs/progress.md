@@ -701,3 +701,73 @@ is checked after native write, not an OS disk quota. GUI work remains synchronou
 The host default-layout Qt defect remains; supported temporary profile used.
 
 Next eligible prompt: 12 - mechanical parts and fuselage sections.
+
+## Prompt 12 - Mechanical parts and fuselage sections
+
+Date: 2026-11-15. Status: PASS for the stated native geometry/editability gate.
+Prerequisite 11 passed. Additional manual dialog checks remain separately
+BLOCKED by the locked macOS session; they are not counted as live control passes.
+
+Changed: host-free plate/fuselage/sleeve recipe catalog; project schema 2 with
+schema-1 compatibility; CreateRecipe/EditRecipe in shared ApplyEdits; native
+constrained sketch and expression graphs using extrusion, revolution, cut,
+four-hole pattern, restricted fillet and ruled loft; recipe proxy/view provider,
+owned-graph deletion/validation, four workbench commands and bounded edit dialog;
+geometry-based bounds for shared inspection; fixtures, tests and recipe docs.
+
+- PASS (core/static): 50 tests on developer Python 3.13.0 and host Python 3.13.18,
+  including schema-2 roundtrip/legacy preservation, explicit units/ranges,
+  clearance/normal-wall known answers and worker-thread refusal. Ruff lint/format
+  for 65 Python files; targeted lint for native macros. Host-free imports forbid
+  Sketcher/Part/MeshPart/Qt. No third-party runtime dependency added.
+- PASS (distinct native processes): PID 7293 creates all three feature graphs and
+  linked pairs; PID 7294 reopens, force-recomputes, edits, Undo/Redo and Save As.
+  Graph feature names, expression constraints and stable IDs persist. Recipe
+  delete/Undo restores the entire owned graph. Delivered source bytes unchanged.
+- MEASURED (plate): 120×80×6 mm, four diameter 6 through holes at 15 mm inset,
+  radius 4 vertical corner fillets. OCC volume 56839.0088815692 mm³ agrees with the
+  analytic net volume within 1e-5 mm³ / 1e-10 relative test tolerance. Length 140
+  gives 66439.0088815692 mm³; existing right-hole constraints drive X 105→125 mm.
+- MEASURED (fuselage): explicit (X,radius) stations (0,60),(200,80),(400,60) mm.
+  Outer dimensions 400×160×160, inner 400×156×156 mm. At X 100/300, measured radii
+  70/68 mm and normal wall 1.99007438042 mm match independent expectations within
+  1e-6 mm. Radial wall is 2 mm, not constant normal thickness. Centreline void and
+  wall material point tests pass. Wall 3 edit/Undo/Redo remains hollow and valid.
+- PASS (revolution supplement): sleeve outer/inner radii 20/15, length 60 mm;
+  volume 32986.7228626928 mm³ agrees with pi*(20²-15²)*60; fresh edit to 75 works.
+- PASS (native fault injection): missing inner-cut tool produces recompute error,
+  not a solid fallback. Native abort restores exact project/parameter document,
+  BREP hashes and Undo/Redo counts; regenerated .Map.txt topology metadata differs
+  and is explicitly excluded from a byte-identical rollback claim. Restored
+  graph, valid hollow geometry and wall measurements rechecked.
+- PASS (native GUI API, not manual controls): actual new and reopened delivered
+  plate/fuselage render, edit, save a verified new pair, Undo and render again
+  (eight states, plus end views). Rendered artifacts visually inspected. Process
+  exits 0 through normal main-window closure. Initial missing view provider and
+  approximate curved BoundBox failures were fixed. Inspection now excludes
+  display triangulation using optimalBoundingBox(False,False); GUI/console pair
+  verification agrees within tolerance. An earlier direct QApplication.quit
+  harness abort is not counted as a clean pass.
+- PASS (focused live regressions): previous native editing and inspection macros;
+  persistence producer/fresh reopen/moved reopen/rejections all pass after the
+  shared metrology and schema changes.
+- BLOCKED (additional Terra manual controls): first plate command reached
+  revision 1 but blank viewport before the view-provider fix. macOS then locked;
+  Computer Use returned cgWindowNotFound after reset/rebind. No recipe dialog,
+  fuselage control or File dialog pass is claimed. Generated test process was
+  terminated, original configuration restored exactly, temporary profile
+  inactive. Later native GUI API evidence proves the visual/geometry fixes;
+  actual manual controls await an unlocked session.
+
+Delivered: examples/recipes/{plate,fuselage,sleeve}.{FCStd,awb.json}, previews and
+fixture-checks.json. Evidence: docs/evidence/prompt12-{create,reopen,processes,
+gui-api-views,gui-controls,shared-regressions,persistence-regression}.json.
+Docs: docs/mechanical-recipes.md; repro runner scripts/check_recipes.py.
+
+Limits: circular ruled stations and fixed topology/count; only declared plate
+corner fillets and four-hole pattern. No arbitrary shelling, offset surfaces or
+topological naming guarantee. Recipes remain anchored in CAD axes. Digital
+geometry checks establish no manufacturing tolerances, strength or airworthiness.
+Default-layout Qt accessibility remains unresolved; manual controls use Terra.
+
+Next eligible prompt: 13 - project-owned MCP command service.

@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-15",
+  "type": "manual native controls via Computer Use",
+  "status": "BLOCKED",
+  "profile_limitation": "Temporary startup profile omitted native Model/tree/property views; no default-profile accessibility stability claim.",
+  "observations": [
+    "Created plate; project panel showed revision 1. Screenshot showed blank viewport rather than plate, including after attempted Fit All; not a visual pass.",
+    "Subsequent Computer Use returned cgWindowNotFound, including after session reset and full-path rebind. No recipe edit, fuselage, save or cleanup result is claimed."
+  ],
+  "pending": [
+    "Manual plate/fuselage recipe dialog and File dialog checks when session unlocks"
+  ],
+  "blocker": "macOS session locked; Computer Use cgWindowNotFound after reset/rebind",
+  "implementation_followup": "Missing recipe view provider and display-mesh bounds fixed. Separate native GUI API create/reopen/edit/Undo/Save/render checks now pass; no later manual-control pass is inferred.",
+  "cleanup": {
+    "generated_test_process": "terminated with SIGTERM after native controls became inaccessible; only generated unsaved plate existed",
+    "original_preferences_restored": true,
+    "temporary_profile_active": false
+  }
+}
