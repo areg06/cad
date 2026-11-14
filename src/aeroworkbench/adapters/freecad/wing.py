@@ -79,6 +79,9 @@ def build_wing(component):
 
 
 class WingProxy:
+    def onDocumentRestored(self, obj):
+        protect_property_editors(obj)
+
     def execute(self, obj):
         shape, stations = build_wing(component_from_object(obj))
         obj.Shape = shape
@@ -138,6 +141,13 @@ def create_wing_object(doc, component):
     obj.setEditorMode("StationDefinitions", 1)
     obj.Proxy = WingProxy()
     update_wing_object(obj, component)
+    protect_property_editors(obj)
     if App.GuiUp:
         obj.ViewObject.Proxy = WingViewProvider()
     return obj
+
+
+def protect_property_editors(obj):
+    """All supported manual changes use the parameter panel's edit command."""
+    for name in [spec[0] for spec in PARAMETERS.values()] + ["Airfoil"]:
+        obj.setEditorMode(name, 1)

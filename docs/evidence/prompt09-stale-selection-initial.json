@@ -1,0 +1,50 @@
+{
+  "status": "FAIL",
+  "kind": "live console with injected selection",
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "checks": [
+    {
+      "case": "invalid dimensions preserve full state",
+      "status": "PASS"
+    },
+    {
+      "case": "one grouped Apply, one undo, redo",
+      "status": "PASS"
+    },
+    {
+      "case": "selection changed to different object",
+      "status": "PASS",
+      "unchanged_document": true
+    },
+    {
+      "case": "revision changed after load",
+      "status": "PASS",
+      "unchanged_document": true
+    },
+    {
+      "case": "active document switched",
+      "status": "PASS",
+      "unchanged_document": true
+    },
+    {
+      "case": "same file reopened is a new document session",
+      "status": "PASS",
+      "unchanged_document": true
+    },
+    {
+      "case": "load and edit reopened existing wing",
+      "status": "PASS"
+    }
+  ],
+  "rebuild_time_ms": 591.1727920174599,
+  "native_property_editor_mode": [
+    "ReadOnly"
+  ],
+  "error": "Traceback (most recent call last):\n  File \"tests/freecad/manual.FCMacro\", line 73, in rejected\n    call()\n    ~~~~^^\n  File \"tests/freecad/manual.FCMacro\", line 169, in <lambda>\n    rejected(lambda:reopened.apply(WingParameters(total_span_mm=1400)),ErrorCode.INVALID_SELECTION,\"deleted selected wing\")\n                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/manual.py\", line 131, in apply\n    self.check_current()\n    ~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/manual.py\", line 120, in check_current\n    state = self._state(self.loaded.revision.id)\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/manual.py\", line 45, in _state\n    raise CommandFailure(result.error.code, result.error.message)\naeroworkbench.commands.inspection.CommandFailure: Project revision changed\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"tests/freecad/manual.FCMacro\", line 169, in <module>\n    rejected(lambda:reopened.apply(WingParameters(total_span_mm=1400)),ErrorCode.INVALID_SELECTION,\"deleted selected wing\")\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"tests/freecad/manual.FCMacro\", line 75, in rejected\n    assert exc.error.code==code,exc.error\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError: CommandError(code=<ErrorCode.STALE_REVISION: 'stale_revision'>, message='Project revision changed')\n"
+}

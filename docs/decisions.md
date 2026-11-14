@@ -197,3 +197,27 @@ A real impossible loft exposed Invalid surviving abort. Recompute restored valid
 parameters when necessary, verify recovery, then restore flags. Reject initially
 invalid documents before mutation. Read validation reports host invalid/pending
 state alongside kernel validity. Preserve original failure and recovery evidence.
+
+## 2026-11-14 - Prompt 09 manual editor and current visual blocker
+
+Use explicit grouped Apply through the shared typed command service; no
+per-keystroke geometry work. Bind each loaded form to the actual native document
+session, project/wing/revision UUIDs and live selection. Require reload after
+context changes, including reopening the same file. Present stored parameters
+separately from measured CAD dimensions. Preserve float round-trip precision.
+Offer only supported NACA 0012, and the existing explicit discard-redo policy
+as an unchecked branch checkbox enabled when redo exists.
+
+Make ordinary native wing parameter editors read-only on creation/restoration
+to keep supported manual changes on the command/revision path. This is an editor
+policy, not a sandbox against Python API changes. Load rejects component/native
+parameter disagreement. Keep camera pose/projection and selection; allow native
+automatic clipping planes to adjust. A diagnostic test caught an overly broad
+whole-camera comparison; the corrected comparison excludes only near/far planes.
+
+Native console and GUI API session checks pass. Actual panel control/layout
+observation is pending because Computer Use returns cgWindowNotFound and the
+macOS session explicitly reports a locked screen. Do not call this a permission
+failure or change security settings. Keep prompt 09 BLOCKED until the desktop is
+unlocked and the documented native checklist passes. Prompt 10 remains pending.
+See [manual editor evidence and checklist](manual-wing-editing.md).

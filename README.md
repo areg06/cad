@@ -17,8 +17,10 @@ The first parametric wing rebuilds through transactional commands; open the
 [baseline sample](examples/baseline-wing.FCStd) and see [wing conventions](docs/wing.md).
 The workbench shell is installed for development, with a tested sample-block
 backend and completed live GUI acceptance. Follow the
-[launch and GUI checks](docs/acceptance/prompt04-workbench.md). Manual editing UI
-and Codex integration are later tasks. FreeCAD and solver packages are not
+[launch and GUI checks](docs/acceptance/prompt04-workbench.md). The
+[manual wing editor](docs/manual-wing-editing.md) is implemented with passing
+native session checks; its visual acceptance is pending an unlocked desktop.
+Codex integration is a later task. FreeCAD and solver packages are not
 Python dependencies of the core.
 
 ## Develop the core

@@ -34,7 +34,7 @@ face and edge indices are not durable references.
 
 Typed CreateWing/EditWing actions update native properties and the immutable
 component snapshot in one existing transaction. Properties TotalSpan, RootChord,
-TipChord, Sweep, Dihedral, TipTwist and Airfoil are editable. Read-only metadata
+TipChord, Sweep, Dihedral, TipTwist and Airfoil are set by those commands. Read-only metadata
 stores StableId, component transform and station definitions. WingProxy.execute
 validates WingParameters, constructs the candidate locally and assigns it only
 after the one-solid checks pass. Stateless dumps/loads store no live references;
@@ -50,9 +50,10 @@ that state, then restores touched and GUI Modified flags. The original failure
 record remains. Inspection also reports invalid/pending native state rather than
 accepting an old valid BREP as the current parameter result.
 
-Manual property/revision synchronization is prompt 09. This gate tests dimensional
-editing through EditWing. Raw property editing can rebuild geometry but is not
-yet advertised as synchronized with the project revision/command history.
+Prompt 08 tested dimensional editing through EditWing. The prompt 09
+[manual parameter panel](manual-wing-editing.md) now routes supported manual
+edits through that command and makes the ordinary native parameter property
+editors read-only. Its native panel observation is still pending; see progress.
 
 ## Evidence
 

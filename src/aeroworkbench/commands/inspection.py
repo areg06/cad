@@ -8,6 +8,7 @@ from enum import Enum
 from time import perf_counter
 from typing import TYPE_CHECKING, Protocol
 
+from aeroworkbench.domain.model import WingComponent
 from aeroworkbench.domain.validation import integer, stable_id
 
 if TYPE_CHECKING:
@@ -143,6 +144,9 @@ class ProjectState:
     revision: Revision
     objects: tuple[ObjectInspection, ...]
     unsupported_objects: tuple[UnsupportedObject, ...]
+    components: tuple[WingComponent, ...] = ()
+    undo_count: int = 0
+    redo_count: int = 0
 
 
 @dataclass(frozen=True)

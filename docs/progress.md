@@ -74,7 +74,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 06 | Add transactional editing and undo | PASS |
 | 07 | Implement airfoil generation and import | PASS |
 | 08 | Build the first parameterized wing | PASS |
-| 09 | Connect manual parameter editing | PENDING |
+| 09 | Connect manual parameter editing | BLOCKED |
 | 10 | Make persistence and references durable | PENDING |
 | 11 | Add recovery and memory instrumentation | PENDING |
 | 12 | Add mechanical parts and fuselage sections | PENDING |
@@ -421,3 +421,51 @@ docs/wing.md. Manual revision synchronization is prompt 09. No flight, solver
 or physical manufacturing result is claimed.
 
 Next eligible prompt: 09 - manual parameter editing.
+
+## Prompt 09 - Manual parameter editing
+
+Date: 2026-11-14. Status: BLOCKED at native panel observation; implementation
+and focused command/session integration pass. Prompt 08 is complete.
+
+Changed: session-bound WingEditSession and Qt parameter form in the project
+dock; shared typed EditWing/ApplyEdits path, grouped Apply, explicit redo branch
+checkbox, units/ranges/errors, measured dimensions/revision/timing, read-only
+native parameter editors on creation/restoration; native integration macro,
+evidence and manual checklist in docs/manual-wing-editing.md. ProjectState now
+exposes the component snapshot and native undo/redo counts.
+
+- PASS (core/static): 29 tests on Python 3.13.0 and embedded 3.13.18; lazy host
+  imports, Ruff lint/format (38 Python files). No new runtime dependency.
+- PASS (live console, injected selection): actual geometry and transactions,
+  full document payload/history preserved on invalid 0/-1/NaN, grouped
+  1200/240/140 edit, one undo restoring 1000/200/120, redo and explicit branching.
+- PASS (live GUI API): real native selection/camera/Modified state, same tests
+  plus unchanged camera pose/projection and stable selected UUID. Only native
+  automatic clipping distances change. This does not prove panel button wiring
+  or visual layout; no Computer Use panel pass is claimed.
+- PASS (both native runs): changed object, deleted proxy, revision change,
+  active-document switch and close/reopen of the same file reject stale edits
+  without document mutation. A newly loaded reopened wing edits successfully.
+  Native getEditorMode reports ReadOnly after reopen.
+- FAIL then PASS (deleted proxy guard): stale wrappers retained document/UUID
+  while Name became None. Check live native lookup/identity and safe Name type;
+  the original failure remains in prompt09-stale-selection-initial.json.
+- FAIL then PASS (test assertion): exact whole camera text compared automatic
+  near/far planes. Diagnostic before/after showed unchanged pose/projection.
+  Exclude only those two native clipping properties; preserve original report.
+- MEASURED (actual M2 / 8 GiB): baseline forced recompute 502.708 ms console,
+  576.311 ms GUI API; complete grouped Apply 583.534 / 658.231 ms. Individual
+  observations, not latency guarantees.
+- BLOCKED (native visual controls): Computer Use repeatedly returns
+  `cgWindowNotFound` selecting the adopted FreeCAD app. Read-only macOS session
+  diagnostics explicitly report `CGSSessionScreenIsLocked=Yes`. Resetting the
+  Computer Use session does not resolve a locked desktop. No permission change
+  or security bypass attempted. Unlock the desktop, then execute the seven-step
+  native panel checklist, fix any observed issue and record actual evidence.
+
+Evidence: docs/evidence/prompt09-console.json, prompt09-gui-api.json and retained
+initial failure JSON; sanitized UI blocker record. No fresh-process durability,
+solver, flight or manufacturing result is claimed. Prompt 10 depends on 09 and
+has not started.
+
+Next eligible prompt: finish 09 native panel acceptance, then 10.

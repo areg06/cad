@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED",
+  "kind": "native GUI controls through Computer Use",
+  "runtime": "FreeCAD 27.1.0dev / Python 3.13.18 / Qt 6.11.3 arm64",
+  "completed_panel_observations": [],
+  "computer_use_error": "cgWindowNotFound",
+  "read_only_session_diagnostic": {
+    "CGSSessionScreenIsLocked": true
+  },
+  "recovery_attempts": [
+    "Select adopted app by full path",
+    "Retry after startup and inspect running process",
+    "Reset Computer Use session and select app again"
+  ],
+  "remaining_action": "Unlock desktop and run docs/manual-wing-editing.md native panel checklist",
+  "notes": "No panel click or visual layout pass claimed. Console and GUI API integration evidence is separate. No security settings changed."
+}

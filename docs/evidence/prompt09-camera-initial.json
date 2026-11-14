@@ -1,0 +1,22 @@
+{
+  "status": "FAIL",
+  "kind": "live GUI API",
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": true
+  },
+  "checks": [
+    {
+      "case": "invalid dimensions preserve full state",
+      "status": "PASS"
+    }
+  ],
+  "baseline_rebuild_time_ms": 596.4574998943135,
+  "rebuild_time_ms": 648.667834000662,
+  "camera_before": "#Inventor V2.1 ascii\n\n\nOrthographicCamera {\n  viewportMapping ADJUST_CAMERA\n  position 194.4736 -294.47345 294.47348\n  orientation 0.74290609 0.30772209 0.59447283  1.2171158\n  nearDistance 0\n  farDistance 1020.0861\n  aspectRatio 1\n  focalDistance 510.04306\n  height 1020.0861\n\n}\n",
+  "camera_after": "#Inventor V2.1 ascii\n\n\nOrthographicCamera {\n  viewportMapping ADJUST_CAMERA\n  position 194.4736 -294.47345 294.47348\n  orientation 0.74290609 0.30772209 0.59447283  1.2171158\n  nearDistance 155.55038\n  farDistance 865.24457\n  aspectRatio 1\n  focalDistance 510.04306\n  height 1020.0861\n\n}\n",
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/manual.FCMacro\", line 127, in <module>\n    assert view.getCamera()==camera_before\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

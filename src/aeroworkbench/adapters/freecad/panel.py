@@ -5,6 +5,7 @@ from .host import diagnostics, document_summary, ensure_main_thread
 PANEL_ID = "AeroWorkbenchProjectPanel"
 SUMMARY_ID = "AeroWorkbenchProjectSummary"
 _observer = None
+_form = None
 
 
 def _render(dock, detail=""):
@@ -55,6 +56,8 @@ class _DocumentObserver:
         ensure_main_thread()
         if self.attached and self.dock.isVisible():
             _render(self.dock)
+            if _form is not None:
+                _form.refresh_context()
 
     def _schedule(self, doc):
         if self.attached and not self.timer.isActive():
@@ -68,7 +71,7 @@ class _DocumentObserver:
 
 
 def show_panel(detail=""):
-    global _observer
+    global _observer, _form
     ensure_main_thread()
     import FreeCADGui as Gui
     from PySide import QtCore, QtWidgets
@@ -78,10 +81,18 @@ def show_panel(detail=""):
     if dock is None:
         dock = QtWidgets.QDockWidget("AeroWorkbench project", window)
         dock.setObjectName(PANEL_ID)
-        summary = QtWidgets.QPlainTextEdit(dock)
+        container = QtWidgets.QWidget(dock)
+        layout = QtWidgets.QVBoxLayout(container)
+        summary = QtWidgets.QPlainTextEdit(container)
         summary.setObjectName(SUMMARY_ID)
         summary.setReadOnly(True)
-        dock.setWidget(summary)
+        summary.setMinimumHeight(100)
+        layout.addWidget(summary, 1)
+        from .manual_panel import WingParameterForm
+
+        _form = WingParameterForm(container)
+        layout.addWidget(_form.widget)
+        dock.setWidget(container)
         window.addDockWidget(QtCore.Qt.RightDockWidgetArea, dock)
     if _observer is None:
         _observer = _DocumentObserver(dock)

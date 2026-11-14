@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "kind": "live console with injected selection",
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "checks": [
+    {
+      "case": "invalid dimensions preserve full state",
+      "status": "PASS"
+    },
+    {
+      "case": "pending redo requires explicit branch",
+      "status": "PASS",
+      "unchanged_document": true
+    },
+    {
+      "case": "one grouped Apply, one undo, redo",
+      "status": "PASS"
+    },
+    {
+      "case": "explicit manual branch discards redo",
+      "status": "PASS"
+    },
+    {
+      "case": "selection changed to different object",
+      "status": "PASS",
+      "unchanged_document": true
+    },
+    {
+      "case": "revision changed after load",
+      "status": "PASS",
+      "unchanged_document": true
+    },
+    {
+      "case": "active document switched",
+      "status": "PASS",
+      "unchanged_document": true
+    },
+    {
+      "case": "same file reopened is a new document session",
+      "status": "PASS",
+      "unchanged_document": true
+    },
+    {
+      "case": "load and edit reopened existing wing",
+      "status": "PASS"
+    },
+    {
+      "case": "deleted selected wing",
+      "status": "PASS",
+      "unchanged_document": true
+    }
+  ],
+  "baseline_rebuild_time_ms": 502.707791980356,
+  "rebuild_time_ms": 583.5344169754535,
+  "native_property_editor_mode": [
+    "ReadOnly"
+  ]
+}

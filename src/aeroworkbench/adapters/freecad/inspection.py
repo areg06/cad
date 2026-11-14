@@ -179,6 +179,9 @@ class FreeCADInspection:
             Revision(project.geometry.id, project.geometry.number),
             tuple(objects),
             tuple(unsupported),
+            project.geometry.components,
+            doc.UndoCount,
+            doc.RedoCount,
         )
 
     def inspect_selection(self, request):
