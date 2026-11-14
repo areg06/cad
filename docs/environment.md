@@ -77,7 +77,7 @@ passed. No signature or operating-system security checks were disabled.
 Source-verified smoke APIs: `FreeCAD.Version`, `getUserAppDataDir`,
 `newDocument` and `Part.makeBox` were checked against release 1.1.4 source
 (`src/App/ApplicationPy.cpp`, `src/Mod/Part/App/AppPartPy.cpp`). The live check
-will also exercise the installed implementation.
+also exercised the installed implementation.
 
 The Python 3.13 developer interpreter must not be used to import FreeCAD's
 Python 3.11 native modules. The workbench will use the host interpreter and its

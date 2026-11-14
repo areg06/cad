@@ -5,9 +5,10 @@ independent Python domain/command layer, an embedded Codex assistant and a real
 terminal. The project is being implemented through the supplied numbered
 playbook; see [progress](docs/progress.md) for actual supported capabilities.
 
-The initial repository is a skeleton. It does not yet create CAD geometry or
-connect to Codex. FreeCAD and solver packages are not Python dependencies of
-the core.
+The core currently supports validated project/wing schemas, explicit units and
+frames, stable IDs and JSON round trips. See [units and frames](docs/units-and-frames.md).
+Workbench geometry and Codex integration are not implemented yet. FreeCAD and
+solver packages are not Python dependencies of the core.
 
 ## Develop the core
 

@@ -69,3 +69,12 @@ These observations supersede the unresolved runtime/hardware entries above; see
 evidence and sources. Printer/material, engine family and source licensing are
 still unresolved. GUI observation remains unavailable because Computer Use access
 to FreeCAD was not approved; console passes do not satisfy later GUI gates.
+
+## 2026-11-14 - Prompt 03 domain contracts
+
+Adopt schema version 1, explicit mm/deg public declarations, UUID identities,
+separate immutable geometry/view records, and aircraft FRD to CAD FLU rotation
+`diag(1,-1,-1)`. Component placement uses active Rz(yaw) Ry(pitch) Rx(roll).
+[Units and frames](units-and-frames.md) specifies signs, ranges and tolerances.
+Solver transforms remain adapter-specific future requirements; no solver or
+physics result is implemented. Revision allocation and undo policy are prompt 06.

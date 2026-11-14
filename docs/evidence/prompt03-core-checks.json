@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "test_count_per_interpreter": 11,
+  "interpreters": [
+    "3.13.0 developer venv",
+    "3.11.14 selected FreeCAD Python"
+  ],
+  "checks": [
+    "known-answer units and rotation signs",
+    "100 seeded coordinate/transform round trips",
+    "strict versioned JSON and stable IDs",
+    "invalid units, ranges and non-finite numbers",
+    "host-free import boundary",
+    "Ruff lint/format"
+  ],
+  "scope": "pure Python; not a live GUI or solver check"
+}

@@ -1,0 +1,72 @@
+# Units, frames and schema version 1
+
+## External boundary and internal units
+
+Project JSON must declare `units: {length: "mm", angle: "deg"}` and the two frame
+identifiers. Missing declarations, unknown fields, wrong dimensions, unsupported
+schema versions, duplicate JSON keys, NaN and infinities are rejected. All
+geometry/component translations are in millimeters; public angles are degrees.
+Bare internal dataclass constructors follow their unit-suffixed field names;
+external transports must pass through validated, unit-declared contracts.
+
+`convert(value, source, target)` supports mm/m and deg/rad explicitly. Physics
+adapters must convert length to meters and angles to radians and declare SI
+inputs/outputs. Solver axes and reference quantities must be specified separately
+by each future adapter. No solver exists yet, and no solver-frame transform is
+assumed before that solver and its conventions are selected.
+
+## Right-handed coordinate frames
+
+Aircraft (`aircraft_frd`): X forward, Y right, Z down. CAD (`cad_flu`): X forward,
+Y left, Z up. Both have the same origin. The matrix aircraft-to-CAD is
+`diag(1, -1, -1)`, a proper rotation with determinant +1; its inverse is itself.
+This matrix applies to positions, displacements, forces and moments about that
+common origin. It does not change units. A moment about a different origin must
+include the lever-arm cross force term in a future load adapter.
+
+Positive active aircraft rotations follow the right-hand rule: roll about X
+moves the right wing down; pitch about Y moves the nose up; yaw about Z moves
+the nose right. `Transform` maps component-local to aircraft-project coordinates
+using column vectors: `p_project = Rz(yaw) Ry(pitch) Rx(roll) p_local + translation`.
+Inverse application subtracts translation and multiplies by the transpose.
+Translations are expressed in project aircraft axes. Convert to CAD after this
+component placement. Positive CAD rotations also follow its own right-hand axes;
+do not reuse aircraft pitch/yaw signs without the frame rotation.
+
+Positive aircraft forces point forward/right/down; positive moments have the
+roll/pitch/yaw senses above. Use newtons and newton-meters in physics adapters.
+For aligned forward motion, upward lift has negative Fz and rearward drag has
+negative Fx. These are sign conventions, not an aerodynamic model.
+
+## Identity, revisions and serialization
+
+Frozen dataclasses represent projects, wing components, wing parameters,
+component transforms, geometry revisions, view settings and analysis references.
+Stable identifiers are canonical UUID strings, preserved through JSON round trips
+and independent of display names. Geometry has its own UUID and nonnegative
+integer revision number. View changes do not change geometry identity/number.
+Analysis references record source project/revision IDs, a method label and an
+opaque result URI; they do not assert results exist. A revision-ID mismatch makes
+the reference stale. Cross-project references and duplicate component/reference
+IDs are rejected. Transaction/undo revision allocation is implemented in prompt
+06; callers must not advertise it as functioning at this stage.
+
+Schema version 1 requires every defined field and rejects unknown fields. JSON
+serialization is deterministic, uses no pickle, and preserves the complete
+snapshot. File persistence, atomic writes and migration are later tasks.
+
+## Supported numeric ranges and tolerances
+
+- Wing span and each chord: 1 to 100,000 mm; span means full left-to-right span.
+- Sweep: -60 to +60 degrees; dihedral: -45 to +45; tip twist: -30 to +30.
+- Initial airfoil identifier: NACA 0012 only. Profile generation is prompt 07.
+- Component Euler angles: -360 to +360 degrees. Translation: any finite value.
+- View zoom: 1e-6 to 1e6. Revision numbers: integers from 0 through 2^63-1.
+
+These are initial software input limits, not a validated geometry envelope or
+operational aircraft limits. Future loft checks can reject geometry within them.
+Round-trip coordinate tests use 1e-9 mm absolute error for samples up to 100,000 mm;
+this is above double-precision arithmetic noise and far below CAD/model fidelity.
+Known-answer unit/angle conversions use 1e-12 m/rad absolute tolerance, and
+round trips use 1e-9 in the original units. These are arithmetic test tolerances;
+kernel, mesh, solver and physical validation need their own declared tolerances.

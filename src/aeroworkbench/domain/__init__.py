@@ -1,1 +1,1 @@
-"""Pure-Python project, units, frame and geometry schemas (prompt 03)."""
+"""Pure-Python validated project, units, frame and geometry schemas."""

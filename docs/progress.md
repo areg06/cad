@@ -68,7 +68,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 00 | Establish the project working rules | PASS |
 | 01 | Bootstrap scope and repository | PASS |
 | 02 | Audit and prepare macOS dependencies | PASS |
-| 03 | Define units, frames and project schemas | PENDING |
+| 03 | Define units, frames and project schemas | PASS |
 | 04 | Create the FreeCAD workbench shell | PENDING |
 | 05 | Implement read-only inspection commands | PENDING |
 | 06 | Add transactional editing and undo | PENDING |
@@ -160,3 +160,28 @@ Date: 2026-11-14. Status: PASS - actual host audit and both live smoke checks co
 - No second Qt, solvers, login or paid service installation was performed.
 
 Next eligible prompt after this gate: 03.
+
+## Prompt 03 - Define units, frames and project schemas
+
+Date: 2026-11-14. Status: PASS.
+
+Changed: `domain/validation.py`, `units.py`, `frames.py`, `model.py`, domain package
+documentation, `tests/test_domain.py`, README and `docs/units-and-frames.md`.
+
+- PASS (automated pure core): 11 tests total on Python 3.13.0 and the selected
+  host Python 3.11.14. Commands: `make test PYTHON=.venv/bin/python` and
+  `PYTHONPATH=src ~/Applications/FreeCAD.app/Contents/Resources/bin/python
+  -m unittest discover -s tests -v`. Both exited 0.
+- Checks cover mm/m and deg/rad known answers, 100 deterministic frame/component
+  coordinate round trips, independent 90-degree rotation/sign oracles, exact
+  schema/ID/parameter/reference serialization, view independence, stale revision
+  references, invalid ranges, NaN/infinities, bad units, unknown/missing fields,
+  future schemas, duplicate JSON keys and duplicate component IDs.
+- PASS (import boundary): all package modules import with FreeCAD/Qt forbidden.
+- PASS (lint/format): `make lint PYTHON=.venv/bin/python`. Initial formatting
+  findings were corrected before the passing final check.
+- Limitations: no CAD rebuilds, physics/solver adapters, disk persistence or
+  transaction/undo allocator yet. Input limits are software bounds, not a verified
+  geometry or operating envelope.
+
+Next eligible prompt: 04.
