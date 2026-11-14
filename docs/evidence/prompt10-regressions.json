@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "kind": "focused native console regressions",
+  "checks": {
+    "editing": {
+      "status": "PASS",
+      "kind": "live native console",
+      "diagnostics": {
+        "freecad": "27.1.0",
+        "python": "3.13.18",
+        "qt": "6.11.3",
+        "architecture": "arm64",
+        "gui_up": false
+      },
+      "source_macro": "tests/freecad/editing.FCMacro"
+    },
+    "manual": {
+      "status": "PASS",
+      "kind": "live console with injected selection",
+      "diagnostics": {
+        "freecad": "27.1.0",
+        "python": "3.13.18",
+        "qt": "6.11.3",
+        "architecture": "arm64",
+        "gui_up": false
+      },
+      "source_macro": "tests/freecad/manual.FCMacro"
+    }
+  }
+}

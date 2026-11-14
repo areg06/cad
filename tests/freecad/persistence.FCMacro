@@ -1,0 +1,406 @@
+"""Run create/reopen/rejections in separate native processes; no solver results."""
+
+import hashlib
+import io
+import json
+import os
+import shutil
+import sys
+import traceback
+import zipfile
+from dataclasses import asdict, replace
+from pathlib import Path
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import persistence as persistence_host
+from aeroworkbench.adapters.freecad.datum import DatumProxy
+from aeroworkbench.adapters.freecad.durability import (
+    ProjectProxy,
+    file_sha256,
+    saved_objects,
+    sidecar_path,
+)
+from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.adapters.freecad.wing import WingProxy
+from aeroworkbench.commands.editing import (
+    ApplyEdits,
+    CreateWing,
+    CreateWingDatum,
+    DeleteObject,
+    EditWing,
+    Undo,
+)
+from aeroworkbench.commands.inspection import ErrorCode, GetProjectState
+from aeroworkbench.commands.persistence import OpenProject, SaveProject
+from aeroworkbench.domain.model import (
+    AnalysisReference,
+    Project,
+    WingComponent,
+    WingParameters,
+)
+from aeroworkbench.domain.references import WingDatum
+
+phase = os.environ["AWB_PHASE"]
+folder = Path(os.environ["AWB_FIXTURE_DIR"])
+folder.mkdir(parents=True, exist_ok=True)
+path = folder / "wing.FCStd"
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+report = {
+    "status": "FAIL",
+    "kind": "live native console",
+    "phase": phase,
+    "pid": os.getpid(),
+    "diagnostics": diagnostics(),
+    "checks": [],
+}
+service = create_dispatcher()
+
+
+def execute(request):
+    result = service.execute(request)
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def revision():
+    return execute(GetProjectState()).revision.id
+
+
+def project(doc):
+    return Project.from_json(doc.AeroProject.ProjectJSON)
+
+
+def snapshot(doc):
+    p = project(doc)
+    point = doc.WingDatum.Shape.Vertexes[0].Point
+    return json.loads(
+        json.dumps(
+            {
+                "project": p.to_dict(),
+                "objects": [asdict(o) for o in saved_objects(doc, p)],
+                "reference": json.loads(doc.WingDatum.ReferenceJSON),
+                "point_mm": [point.x, point.y, point.z],
+                "source_geometry_revision": doc.WingDatum.SourceGeometryRevision,
+                "proxy_types": [
+                    type(o.Proxy).__module__ + "." + type(o.Proxy).__name__
+                    for o in (doc.AeroProject, doc.Wing, doc.WingDatum)
+                ],
+            }
+        )
+    )
+
+
+def payload(doc):
+    with zipfile.ZipFile(io.BytesIO(doc.dumpContent(9))) as z:
+        data = {n: hashlib.sha256(z.read(n)).hexdigest() for n in sorted(z.namelist())}
+    return data, doc.UndoCount, doc.RedoCount, doc.isTouched()
+
+
+def rejected_unchanged(request, code, label):
+    doc = App.ActiveDocument
+    before = payload(doc)
+    result = service.execute(request)
+    assert result.status == "error" and result.error.code == code, result.to_dict()
+    assert payload(doc) == before, label
+    report["checks"].append(
+        {"case": label, "status": "PASS", "unchanged_payload_history": True}
+    )
+
+
+try:
+    assert not App.GuiUp and not App.listDocuments(), "Use an isolated console process"
+    if phase == "create":
+        assert not path.exists(), "Protect existing fixture"
+        doc = create_project_document("DurableWing")
+        wing = WingComponent(id="f10e8823-773e-4df9-8bef-909aa923b150")
+        execute(ApplyEdits((CreateWing(wing),), expected_revision=revision()))
+        reference = WingDatum(
+            wing.id, "left_tip", id="b4b03c31-2abc-4e56-8f9e-57888f3d0281"
+        )
+        execute(ApplyEdits((CreateWingDatum(reference),), expected_revision=revision()))
+        assert snapshot(doc)["point_mm"] == [-30, 500, 0]
+        p = project(doc)
+        pointer = AnalysisReference(
+            "53fc4d74-8156-45bf-8439-a8bfd9f20727",
+            p.id,
+            p.geometry.id,
+            "persistence-fixture-pointer-only-no-solver",
+            "results/missing.json",
+        )
+        doc.openTransaction("QA optional pointer metadata; no result file")
+        doc.AeroProject.ProjectJSON = replace(p, analyses=(pointer,)).to_json()
+        doc.recompute()
+        doc.commitTransaction()
+        result = execute(SaveProject(str(path), revision()))
+        assert result.warnings == ("optional_result_missing:" + pointer.id,)
+        old_manifest = sidecar_path(path).read_bytes()
+        edited = replace(
+            wing,
+            parameters=WingParameters(
+                total_span_mm=1200, root_chord_mm=240, tip_chord_mm=140
+            ),
+        )
+        execute(ApplyEdits((EditWing(edited),), expected_revision=revision()))
+        assert snapshot(doc)["point_mm"] == [-35, 600, 0]
+        execute(SaveProject(str(path), revision()))
+        assert Path(str(sidecar_path(path)) + ".bak").read_bytes() == old_manifest
+        report["checks"].append(
+            {
+                "case": "semantic point follows wing and saved revision; "
+                "last-good manifest backup",
+                "status": "PASS",
+            }
+        )
+        rejected_unchanged(
+            ApplyEdits(
+                (CreateWingDatum(WingDatum(wing.id, "Face12")),),
+                expected_revision=revision(),
+            ),
+            ErrorCode.UNRESOLVED_REFERENCE,
+            "no numeric-face fallback after parameter edit",
+        )
+        rejected_unchanged(
+            ApplyEdits((DeleteObject(wing.id),), expected_revision=revision()),
+            ErrorCode.UNSUPPORTED_OBJECT_TYPE,
+            "dependent datum protects source wing deletion",
+        )
+
+        changed = replace(
+            edited, parameters=replace(edited.parameters, total_span_mm=1300)
+        )
+        changed_result = execute(
+            ApplyEdits((EditWing(changed),), expected_revision=revision())
+        )
+        before = sidecar_path(path).read_bytes()
+        original_writer = persistence_host.write_manifest
+
+        def fail_after_native_save(*args):
+            raise OSError("injected sidecar failure")
+
+        persistence_host.write_manifest = fail_after_native_save
+        try:
+            failed = service.execute(SaveProject(str(path), changed_result.revision.id))
+        finally:
+            persistence_host.write_manifest = original_writer
+        assert (
+            failed.status == "error"
+            and failed.error.code == ErrorCode.PERSISTENCE_FAILED
+        ), failed.to_dict()
+        assert sidecar_path(path).read_bytes() == before
+        blocked = service.execute(GetProjectState())
+        assert (
+            blocked.status == "error"
+            and blocked.error.code == ErrorCode.MANIFEST_MISMATCH
+        ), blocked.to_dict()
+        execute(
+            SaveProject(str(path), changed_result.revision.id, repair_manifest=True)
+        )
+        execute(Undo(expected_revision=revision()))
+        assert snapshot(doc)["point_mm"] == [-35, 600, 0]
+        execute(SaveProject(str(path), revision()))
+        report["checks"].append(
+            {
+                "case": "injected sidecar failure after real native save "
+                "preserves manifest and reports mismatch; "
+                "explicit native-authoritative repair",
+                "status": "PASS",
+                "fault_injection": True,
+                "physical_disk_full": False,
+            }
+        )
+        expected = snapshot(doc)
+        (folder / "round-trip.json").write_text(json.dumps(expected, indent=2) + "\n")
+        report["native_sha256"] = file_sha256(path)
+        report["project_id"] = project(doc).id
+        report["geometry_revision_id"] = project(doc).geometry.id
+        report["checks"].append(
+            {
+                "case": "native wing/project/datum proxies saved "
+                "with explicit linked manifest",
+                "status": "PASS",
+            }
+        )
+    elif phase == "reopen":
+        outcome = execute(OpenProject(str(path)))
+        doc = App.ActiveDocument
+        assert isinstance(doc.AeroProject.Proxy, ProjectProxy)
+        assert isinstance(doc.Wing.Proxy, WingProxy)
+        assert isinstance(doc.WingDatum.Proxy, DatumProxy)
+        expected = json.loads((folder / "round-trip.json").read_text())
+        current = snapshot(doc)
+        assert current == expected, (current, expected)
+        assert outcome.warnings == (
+            "optional_result_missing:53fc4d74-8156-45bf-8439-a8bfd9f20727",
+        )
+        doc.Wing.touch()
+        doc.WingDatum.touch()
+        doc.recompute()
+        regenerated = snapshot(doc)
+        assert regenerated == expected, (regenerated, expected)
+        report["checks"].append(
+            {
+                "case": "fresh process restores proxies, identities, parameters, "
+                "dimensions and revision links; forced recompute agrees",
+                "status": "PASS",
+            }
+        )
+        p = project(doc)
+        component = p.geometry.components[0]
+        changed = replace(
+            component, parameters=replace(component.parameters, total_span_mm=1400)
+        )
+        execute(ApplyEdits((EditWing(changed),), expected_revision=revision()))
+        assert snapshot(doc)["point_mm"] == [-35, 700, 0]
+        execute(Undo(expected_revision=revision()))
+        assert snapshot(doc) == expected
+        report["checks"].append(
+            {
+                "case": "fresh-session native wing remains editable and undoable; "
+                "dependent point updates",
+                "status": "PASS",
+            }
+        )
+        report["native_sha256"] = file_sha256(path)
+        report["project_id"] = p.id
+        report["geometry_revision_id"] = p.geometry.id
+    elif phase == "proxy-guard":
+        doc = create_project_document("ForeignProxyAdmissionFixture")
+
+        class ForeignProxy:
+            tag = "preserve-this-test-proxy"
+
+            def execute(self, obj):
+                pass
+
+            def dumps(self):
+                return None
+
+            def loads(self, value):
+                pass
+
+        proxy = ForeignProxy()
+        doc.AeroProject.Proxy = proxy
+        doc.recompute()
+        before = payload(doc)
+        result = service.execute(SaveProject(str(path), project(doc).geometry.id))
+        assert (
+            result.status == "error" and result.error.code == ErrorCode.INVALID_PROJECT
+        )
+        assert (
+            doc.AeroProject.Proxy is proxy and proxy.tag == "preserve-this-test-proxy"
+        )
+        assert payload(doc) == before and not path.exists()
+        report["checks"].append(
+            {
+                "case": "illustrative foreign Python proxy on a real native object "
+                "is refused without replacing it, changing payload or writing files",
+                "status": "PASS",
+                "boundary_fixture": True,
+            }
+        )
+    elif phase == "fixture":
+        execute(OpenProject(str(path)))
+        doc = App.ActiveDocument
+        expected = json.loads((folder / "round-trip.json").read_text())
+        assert snapshot(doc) == expected
+        reference_id = expected["reference"]["id"]
+        execute(ApplyEdits((DeleteObject(reference_id),), expected_revision=revision()))
+        assert doc.getObject("WingDatum") is None
+        assert json.loads(doc.AeroProject.ReferencesJSON) == []
+        execute(Undo(expected_revision=revision()))
+        assert snapshot(doc) == expected
+        report["checks"].append(
+            {
+                "case": "delivered fixture validates; native datum delete/undo "
+                "restores semantic identity and geometry-revision links",
+                "status": "PASS",
+            }
+        )
+        report["native_sha256"] = file_sha256(path)
+    elif phase == "rejections":
+        control = create_project_document("PersistenceControl")
+        cases = folder / "negative-cases"
+        cases.mkdir()
+
+        def copied(name):
+            target = cases / name
+            target.mkdir()
+            shutil.copy2(path, target / path.name)
+            shutil.copy2(sidecar_path(path), target / sidecar_path(path).name)
+            return target / path.name
+
+        def bad_open(target, code, label):
+            App.setActiveDocument(control.Name)
+            before = set(App.listDocuments())
+            result = service.execute(OpenProject(str(target)))
+            assert result.status == "error" and result.error.code == code, (
+                result.to_dict()
+            )
+            assert set(App.listDocuments()) == before
+            assert App.ActiveDocument == control
+            report["checks"].append(
+                {"case": label, "status": "PASS", "existing_document_preserved": True}
+            )
+
+        target = copied("missing-manifest")
+        sidecar_path(target).unlink()
+        bad_open(target, ErrorCode.MISSING_MANIFEST, "missing required manifest")
+        target = copied("future-manifest")
+        data = json.loads(sidecar_path(target).read_text())
+        data["schema_version"] = 99
+        sidecar_path(target).write_text(json.dumps(data))
+        bad_open(
+            target, ErrorCode.UNSUPPORTED_SCHEMA, "unsupported future manifest schema"
+        )
+        target = copied("mismatched-project")
+        data = json.loads(sidecar_path(target).read_text())
+        data["project"]["name"] = "Deliberately mismatched fixture metadata"
+        sidecar_path(target).write_text(json.dumps(data))
+        bad_open(
+            target,
+            ErrorCode.MANIFEST_MISMATCH,
+            "native metadata and manifest disagreement",
+        )
+        for name, code in (
+            ("future-native", ErrorCode.UNSUPPORTED_SCHEMA),
+            ("missing-native-metadata", ErrorCode.INVALID_PROJECT),
+            ("unresolved-reference", ErrorCode.UNRESOLVED_REFERENCE),
+        ):
+            target = copied(name)
+            poisoned = App.openDocument(str(target))
+            if name == "future-native":
+                data = json.loads(poisoned.AeroProject.ProjectJSON)
+                data["schema_version"] = 99
+                poisoned.AeroProject.ProjectJSON = json.dumps(data)
+            elif name == "missing-native-metadata":
+                poisoned.AeroProject.removeProperty("ProjectJSON")
+            else:
+                refs = json.loads(poisoned.AeroProject.ReferencesJSON)
+                refs[0]["station"] = "Face12"
+                poisoned.AeroProject.ReferencesJSON = json.dumps(refs)
+                poisoned.WingDatum.ReferenceJSON = json.dumps(refs[0])
+            # Serialize deliberately negative metadata without rebuilding geometry.
+            poisoned.purgeTouched()
+            poisoned.saveAs(str(target))
+            App.closeDocument(poisoned.Name)
+            data = json.loads(sidecar_path(target).read_text())
+            data["native_sha256"] = file_sha256(target)
+            if name == "unresolved-reference":
+                data["references"][0]["station"] = "Face12"
+            sidecar_path(target).write_text(json.dumps(data))
+            bad_open(target, code, name)
+    else:
+        raise AssertionError("Unknown acceptance phase")
+    report["status"] = "PASS"
+except Exception:
+    report["error"] = traceback.format_exc()
+finally:
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2) + "\n")
+    print("AWB_PERSISTENCE_ACCEPTANCE", phase, report["status"])

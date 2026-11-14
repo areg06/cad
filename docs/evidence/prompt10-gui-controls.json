@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-15",
+  "type": "manual native controls via Computer Use",
+  "status": "PASS",
+  "profile": "Temporary startup profile prevented construction of native Model, tree and property item views. This test does not establish default-profile Qt accessibility stability.",
+  "observations": [
+    "Startup AX and screenshot showed AeroWorkbench and no Model, tree or property view. Created a generated wing, selected via viewport, loaded and applied 1200/240/140. Revision 2 measured 240 x 1200 x 28.7944 mm.",
+    "Actual Aero_SaveProjectAs opened a native save dialog. Saved manual-durable.FCStd under tmp/prompt10/gui-save. Geometry remained revision 2. Independent parent read-only check found matching sibling manifest and native SHA, revision 2 and parameters.",
+    "Closed generated document without saving further changes. Actual Aero_OpenProject opened the saved pair. Viewport selection and Load returned revision 2 and 1200/240/140.",
+    "Applied span 1300: revision 3 and measured 240 x 1300 x 28.7944 mm. One Undo and Load restored revision 2/span 1200; Redo and Load restored revision 3/span 1300.",
+    "Actual Aero_SaveProject completed without a dialog and left geometry revision 3. Independent parent check found matching native and manifest SHA and revision 3/span 1300; manifest backup retained revision 2/span 1200.",
+    "Closed and reopened through Aero_OpenProject, selected and loaded the wing: revision 3/span 1300 and ready status. Closed all; panel showed No document. Native Quit invoked."
+  ],
+  "limitations": "Same GUI process reopen only; distinct-process checks are separately recorded by the parent. Original startup profile restoration is performed by parent after confirming process exit.",
+  "profile_restoration": {
+    "host_closed_guard_passed": true,
+    "original_configuration_bytes_restored": true,
+    "original_hash_verified": true
+  },
+  "saved_pair_filesystem_checks": {
+    "status": "PASS",
+    "native_hash_matches_manifest": true,
+    "current_geometry_revision": 3,
+    "current_span_mm": 1300,
+    "backup_geometry_revision": 2,
+    "backup_span_mm": 1200,
+    "project_identity_preserved": true
+  },
+  "qualification": "Native controls in the supported startup profile; same-GUI-process reopen. Fresh-process evidence is separate."
+}

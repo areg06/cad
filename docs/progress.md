@@ -75,7 +75,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 07 | Implement airfoil generation and import | PASS |
 | 08 | Build the first parameterized wing | PASS |
 | 09 | Connect manual parameter editing | PASS |
-| 10 | Make persistence and references durable | PENDING |
+| 10 | Make persistence and references durable | PASS |
 | 11 | Add recovery and memory instrumentation | PENDING |
 | 12 | Add mechanical parts and fuselage sections | PENDING |
 | 13 | Expose the command service through MCP | PENDING |
@@ -579,3 +579,67 @@ configuration. The host's default item-view accessibility stability is not
 claimed. Future Computer Use checks use the documented temporary profile.
 
 Next eligible prompt: 10 - persistence and durable references.
+
+## Prompt 10 - Persistence and durable references
+
+Date: 2026-11-15. Status: PASS. Prerequisite 09 passed in its documented
+startup UI profile before this implementation began.
+
+Changed: host-free manifest/semantic-reference schemas and typed SaveProject,
+OpenProject/CreateWingDatum contracts; native project/datum proxy persistence,
+saved-pair verification, shared service/transaction integration, atomic sidecar
+IO with last-good backup, three workbench Save/Save As/Open actions, process
+acceptance runner, focused tests, durable FCStd/manifest/round-trip fixture and
+docs/persistence.md. Native project data is authoritative; conflicting manifests
+are never silently applied to geometry.
+
+- PASS (core/static): 38 tests on developer Python 3.13.0 and embedded 3.13.18;
+  GUI-free imports, strict schemas/paths/IDs, semantic known answers and real
+  sidecar IO. Ruff lint/format passes 49 Python files and targeted macro checks.
+  No third-party runtime dependency added.
+- PASS (distinct live native processes): producer PID 3216 saves/exits; PID 3218
+  reopens, restores ProjectProxy/WingProxy/DatumProxy, force-recomputes and
+  edits/undoes. The entire saved folder moves; PID 3219 repeats successfully.
+  Parameters, dimensions, identities, datum/revision links and disk hash match.
+  Runner checks exit code and written PASS JSON, one native process at a time.
+- PASS (native semantic dependency): left-tip quarter chord changes from
+  (-30,500,0) to (-35,600,0) CAD FLU mm when span/root/tip change from
+  1000/200/120 to 1200/240/140. Reference and parent IDs persist. Source deletion
+  refuses while the point depends on it. Delivered-fixture datum delete/undo
+  restores reference, point geometry and revision links.
+- PASS (native negative metadata): missing manifest, future manifest/native
+  schemas, conflicting project metadata and missing native project content
+  refuse while preserving the existing document. A supplemental negative test
+  changes persisted semantic definitions to Face12: reopening returns the
+  explicit unresolved-reference error instead of using an old face index.
+  An illustrative foreign-proxy admission fixture on a real native object also
+  refuses without replacing the proxy, changing payload or writing a file.
+- PASS (optional results): a deliberately missing project-relative result
+  pointer warns but does not block opening/editing. It is labeled metadata only,
+  with no solver output or assumed aerodynamic value.
+- PASS (fault injection, not hardware): actual native save followed by injected
+  sidecar failure retains the old manifest and yields a detected mismatch.
+  Explicit native-authoritative repair succeeds. Separate real-file unit tests
+  inject replace/fsync failures before replacement and verify retained head and
+  valid last-good backup. No power-loss or physical disk-full test is claimed.
+- PASS (native GUI controls, Terra): actual Save As creates the pair at
+  revision 2; Open restores 1200/240/140. Span 1300 edit/undo/redo works, Save
+  preserves revision 3, and Open restores it. Native-file hash matches manifest;
+  .bak retains revision 2/span1200. This GUI reopening is same-process; distinct
+  process proof is recorded separately above. Temporary profile used, then host
+  closed and original preferences restored exactly.
+- PASS (focused native regressions): previous editing and manual-session macros
+  retain their actual live-console passes after service/validation changes.
+
+Evidence: docs/evidence/prompt10-{create,fresh-reopen,moved-reopen,rejections,
+process-roundtrip,reference-rejection,proxy-guard,delivered-fixture,gui-controls,
+regressions}.json.
+Delivered example: examples/durable-wing/{wing.FCStd,wing.awb.json,round-trip.json}.
+
+Limits: native save and sidecar update are not one cross-file atomic commit;
+failure can leave a reported mismatch. Verification is cached per open session,
+not a filesystem watcher. Numeric face/edge naming is not solved. Standard host
+Save is not the linked-pair workflow. The default-layout Qt accessibility defect
+remains; the supported Computer Use profile and Terra are still required.
+
+Next eligible prompt: 11 - recovery and memory instrumentation.

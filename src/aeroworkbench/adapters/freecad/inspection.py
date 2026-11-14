@@ -13,7 +13,12 @@ from aeroworkbench.commands.inspection import (
     UnsupportedObject,
 )
 from aeroworkbench.domain.model import Project
-from aeroworkbench.domain.validation import ValidationError, number, stable_id
+from aeroworkbench.domain.validation import (
+    UnsupportedSchema,
+    ValidationError,
+    number,
+    stable_id,
+)
 
 from .host import ensure_main_thread
 
@@ -41,7 +46,7 @@ class FreeCADInspection:
         self._document = document_source or _active_document
         self._selection = selection_source or _selection
 
-    def _context(self, request):
+    def _context(self, request, *, check_durability=True):
         try:
             ensure_main_thread()
         except RuntimeError:
@@ -58,10 +63,16 @@ class FreeCADInspection:
             raise CommandFailure(ErrorCode.INVALID_PROJECT, "No project record")
         try:
             project = Project.from_json(metadata.ProjectJSON)
+        except UnsupportedSchema as exc:
+            raise CommandFailure(ErrorCode.UNSUPPORTED_SCHEMA, str(exc)) from None
         except ValidationError:
             raise CommandFailure(
                 ErrorCode.INVALID_PROJECT, "Invalid project record"
             ) from None
+        if check_durability:
+            from .durability import verify_document
+
+            verify_document(doc, project)
         if (
             request.expected_revision is not None
             and request.expected_revision != project.geometry.id

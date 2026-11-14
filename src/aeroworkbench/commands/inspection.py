@@ -13,6 +13,7 @@ from aeroworkbench.domain.validation import integer, stable_id
 
 if TYPE_CHECKING:
     from .editing import MutationOutcome
+    from .persistence import PersistenceOutcome
 
 LOG = logging.getLogger("aeroworkbench.commands")
 
@@ -36,6 +37,10 @@ class ErrorCode(str, Enum):
     HISTORY_UNAVAILABLE = "history_unavailable"
     REDO_PENDING = "redo_pending"
     RECOVERY_FAILED = "recovery_failed"
+    MISSING_MANIFEST = "missing_manifest"
+    MANIFEST_MISMATCH = "manifest_mismatch"
+    UNSUPPORTED_SCHEMA = "unsupported_schema"
+    UNRESOLVED_REFERENCE = "unresolved_reference"
 
 
 @dataclass(frozen=True)
@@ -170,7 +175,7 @@ InspectionData = (
 class CommandResult:
     command: str
     status: str
-    data: InspectionData | MutationOutcome | None = None
+    data: InspectionData | MutationOutcome | PersistenceOutcome | None = None
     error: CommandError | None = None
 
     def to_dict(self):

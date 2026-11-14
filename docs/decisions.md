@@ -279,3 +279,33 @@ as an explicit host limitation. This does not assert that Qt was fixed or that
 the existing default layout is safe for Computer Use. Future native Computer
 Use checks use the temporary profile helper and Terra, with restoration after
 each session. See [profile procedure](acceptance/computer-use-profile.md).
+
+## 2026-11-15 - Durable pair authority, atomicity and references
+
+Keep native ProjectJSON/parameters/geometry authoritative and mutually checked;
+the schema-1 manifest is a derived saved snapshot linked by a relative native
+ManifestFile basename and SHA256. Reject mismatches, unknown future schemas and
+missing required metadata, preserving previously open documents. Save As creates
+a new pair; explicit repair_manifest is available for a missing/stale manifest
+of the same project. Do not silently repair, read unknown future data or replace
+another project's manifest. Legacy native-only files remain readable for
+compatibility and are upgraded by explicit Save; strict Open requires a pair.
+
+Save native first, then atomically write/fsync/replace the sidecar and preserve
+the previous valid manifest bytes in .bak. This is not cross-file atomicity or
+a complete project backup. Failures between files are detected as mismatches;
+power-loss/disk-full behavior has not been physically tested. Cache successful
+pair verification per open native session so expected unsaved edits can proceed;
+reopen/Save rechecks, without adding a file watcher in this task.
+
+Represent dependent wing points by source UUID, explicit side/station and chord
+fraction, with actual native source/project links and source-revision provenance.
+Do not persist face indices as durable references. Unknown/ambiguous references
+produce unresolved_reference. This supports declared chord datums, not arbitrary
+topological naming. Datums have reference IDs and are validated separately from
+closed-solid IDs/volume. Manifest and native point definitions must agree.
+
+Distinct-process reopen/recompute/edit, whole-folder move, negative schema/data,
+last-good sidecar handling and actual GUI Save/Open controls pass. Accept prompt
+10, retaining the documented native UI-profile restriction. See
+[persistence contracts and evidence](persistence.md).

@@ -7,6 +7,7 @@ from dataclasses import replace
 from aeroworkbench.commands.editing import (
     CreateBox,
     CreateWing,
+    CreateWingDatum,
     DeleteObject,
     EditBox,
     EditWing,
@@ -14,6 +15,7 @@ from aeroworkbench.commands.editing import (
 )
 from aeroworkbench.commands.inspection import CommandFailure, ErrorCode, Revision
 from aeroworkbench.domain.model import GeometryRevision, Project
+from aeroworkbench.domain.references import UnresolvedReference
 
 from .host import ensure_main_thread
 from .inspection import FreeCADInspection
@@ -57,7 +59,7 @@ class FreeCADCommands(FreeCADInspection):
         self._recompute_document = recompute or _recompute
 
     @contextmanager
-    def _exclusive(self, request):
+    def _exclusive(self, request, *, check_durability=True):
         try:
             ensure_main_thread()
         except RuntimeError:
@@ -69,7 +71,9 @@ class FreeCADCommands(FreeCADInspection):
         try:
             import FreeCAD as App
 
-            doc, project, index = self._context(request)
+            doc, project, index = self._context(
+                request, check_durability=check_durability
+            )
             if (
                 App.getActiveTransaction() is not None
                 or doc.HasPendingTransaction
@@ -99,7 +103,10 @@ class FreeCADCommands(FreeCADInspection):
     @staticmethod
     def _find(doc, object_id):
         for obj in doc.Objects:
-            if getattr(obj, "StableId", None) == object_id:
+            if object_id in (
+                getattr(obj, "StableId", None),
+                getattr(obj, "ReferenceId", None),
+            ):
                 return obj
         raise CommandFailure(ErrorCode.MISSING_OBJECT, "Object no longer exists")
 
@@ -110,6 +117,14 @@ class FreeCADCommands(FreeCADInspection):
         obj.Height = dimensions.height_mm
 
     def _apply(self, doc, action):
+        if type(action) is CreateWingDatum:
+            from .datum import create_datum
+
+            try:
+                create_datum(doc, action.reference)
+            except UnresolvedReference as exc:
+                raise CommandFailure(ErrorCode.UNRESOLVED_REFERENCE, str(exc)) from None
+            return "created"
         if type(action) is CreateWing:
             from .wing import create_wing_object
 
@@ -158,6 +173,18 @@ class FreeCADCommands(FreeCADInspection):
                     ErrorCode.UNSUPPORTED_OBJECT_TYPE,
                     "Object is unsupported or has dependents",
                 )
+            if "ReferenceId" in obj.PropertiesList:
+                from .durability import references_from_metadata, write_references
+
+                metadata = doc.getObject("AeroProject")
+                write_references(
+                    metadata,
+                    tuple(
+                        r
+                        for r in references_from_metadata(metadata)
+                        if r.id != action.object_id
+                    ),
+                )
             doc.removeObject(obj.Name)
             return "deleted"
         raise CommandFailure(ErrorCode.INVALID_REQUEST, "Unsupported edit action")
@@ -185,6 +212,12 @@ class FreeCADCommands(FreeCADInspection):
                 raise CommandFailure(
                     ErrorCode.GEOMETRY_INVALID, "Managed solid validation failed"
                 )
+        from .datum import validate_datums
+
+        try:
+            validate_datums(doc, project)
+        except UnresolvedReference as exc:
+            raise CommandFailure(ErrorCode.UNRESOLVED_REFERENCE, str(exc)) from None
 
     @staticmethod
     def _restore_flags(doc, gui, modified):

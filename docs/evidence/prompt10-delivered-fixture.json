@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "kind": "live native console",
+  "phase": "fixture",
+  "pid": 3812,
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "checks": [
+    {
+      "case": "delivered fixture validates; native datum delete/undo restores semantic identity and geometry-revision links",
+      "status": "PASS"
+    }
+  ],
+  "native_sha256": "e670cebf48c4679884cc91f59bc78499a842b4d4016f192eed18394ec83c2891"
+}

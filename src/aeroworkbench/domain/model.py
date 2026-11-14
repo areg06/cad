@@ -6,6 +6,7 @@ from dataclasses import asdict, dataclass, field
 from .frames import Frame, Transform
 from .units import UnitSystem
 from .validation import (
+    UnsupportedSchema,
     ValidationError,
     array,
     fields,
@@ -200,6 +201,12 @@ class Project:
 
     @classmethod
     def from_dict(cls, data):
+        if (
+            isinstance(data, dict)
+            and type(data.get("schema_version")) is int
+            and data["schema_version"] > SCHEMA_VERSION
+        ):
+            raise UnsupportedSchema("Unsupported future project schema")
         data = fields(
             data,
             {

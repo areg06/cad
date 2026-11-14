@@ -1,0 +1,87 @@
+{
+  "project": {
+    "schema_version": 1,
+    "id": "3f2ebcb5-1d0e-45e0-b8e0-1efd70528ad1",
+    "name": "DurableWing",
+    "units": {
+      "length": "mm",
+      "angle": "deg"
+    },
+    "frames": {
+      "aircraft": "aircraft_frd",
+      "cad": "cad_flu"
+    },
+    "geometry": {
+      "id": "bf53d146-74c5-4f61-b65b-7ded83a20ae9",
+      "number": 3,
+      "components": [
+        {
+          "id": "f10e8823-773e-4df9-8bef-909aa923b150",
+          "name": "Wing",
+          "parameters": {
+            "total_span_mm": 1200.0,
+            "root_chord_mm": 240.0,
+            "tip_chord_mm": 140.0,
+            "sweep_deg": 0.0,
+            "dihedral_deg": 0.0,
+            "twist_deg": 0.0,
+            "airfoil": "0012"
+          },
+          "transform": {
+            "translation_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "roll_deg": 0.0,
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.0
+          }
+        }
+      ]
+    },
+    "view": {
+      "display_mode": "shaded",
+      "zoom": 1.0
+    },
+    "analyses": [
+      {
+        "id": "53fc4d74-8156-45bf-8439-a8bfd9f20727",
+        "project_id": "3f2ebcb5-1d0e-45e0-b8e0-1efd70528ad1",
+        "geometry_revision_id": "bd013ffc-792b-47bd-9649-9a80263cdb22",
+        "method": "persistence-fixture-pointer-only-no-solver",
+        "result_uri": "results/missing.json"
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "f10e8823-773e-4df9-8bef-909aa923b150",
+      "native_name": "Wing",
+      "native_type": "Part::FeaturePython",
+      "dimensions_mm": [
+        240.0,
+        1200.0,
+        28.794448071008635
+      ],
+      "volume_mm3": 3617488.4066162845
+    }
+  ],
+  "reference": {
+    "chord_fraction": 0.25,
+    "component_id": "f10e8823-773e-4df9-8bef-909aa923b150",
+    "id": "b4b03c31-2abc-4e56-8f9e-57888f3d0281",
+    "station": "left_tip"
+  },
+  "point_mm": [
+    -35.0,
+    600.0,
+    0.0
+  ],
+  "source_geometry_revision": "bf53d146-74c5-4f61-b65b-7ded83a20ae9",
+  "proxy_types": [
+    "aeroworkbench.adapters.freecad.durability.ProjectProxy",
+    "aeroworkbench.adapters.freecad.wing.WingProxy",
+    "aeroworkbench.adapters.freecad.datum.DatumProxy"
+  ]
+}

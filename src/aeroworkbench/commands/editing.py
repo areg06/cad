@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 from aeroworkbench.domain.model import WingComponent
 from aeroworkbench.domain.primitives import BoxDimensions
+from aeroworkbench.domain.references import WingDatum
 from aeroworkbench.domain.validation import new_id, stable_id, text
 
 from .inspection import Revision
@@ -59,6 +60,19 @@ class EditWing(CreateWing):
     pass
 
 
+@dataclass(frozen=True)
+class CreateWingDatum:
+    reference: WingDatum
+
+    def __post_init__(self):
+        if not isinstance(self.reference, WingDatum):
+            raise ValueError("A validated semantic WingDatum is required")
+
+    @property
+    def object_id(self):
+        return self.reference.id
+
+
 @dataclass(frozen=True, kw_only=True)
 class HistoryRequest:
     expected_revision: str
@@ -69,7 +83,10 @@ class HistoryRequest:
 
 @dataclass(frozen=True)
 class ApplyEdits(HistoryRequest):
-    actions: tuple[CreateBox | EditBox | DeleteObject | CreateWing | EditWing, ...]
+    actions: tuple[
+        CreateBox | EditBox | DeleteObject | CreateWing | EditWing | CreateWingDatum,
+        ...,
+    ]
     discard_redo: bool = False
 
     def __post_init__(self):
@@ -80,7 +97,15 @@ class ApplyEdits(HistoryRequest):
             not isinstance(self.actions, tuple)
             or not 1 <= len(self.actions) <= 100
             or any(
-                type(a) not in (CreateBox, EditBox, DeleteObject, CreateWing, EditWing)
+                type(a)
+                not in (
+                    CreateBox,
+                    EditBox,
+                    DeleteObject,
+                    CreateWing,
+                    EditWing,
+                    CreateWingDatum,
+                )
                 for a in self.actions
             )
         ):

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "kind": "live native console",
+  "phase": "reopen",
+  "pid": 3219,
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "checks": [
+    {
+      "case": "fresh process restores proxies, identities, parameters, dimensions and revision links; forced recompute agrees",
+      "status": "PASS"
+    },
+    {
+      "case": "fresh-session native wing remains editable and undoable; dependent point updates",
+      "status": "PASS"
+    }
+  ],
+  "native_sha256": "e670cebf48c4679884cc91f59bc78499a842b4d4016f192eed18394ec83c2891",
+  "project_id": "3f2ebcb5-1d0e-45e0-b8e0-1efd70528ad1",
+  "geometry_revision_id": "bf53d146-74c5-4f61-b65b-7ded83a20ae9"
+}

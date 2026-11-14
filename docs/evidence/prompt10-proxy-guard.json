@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "kind": "live native console",
+  "phase": "proxy-guard",
+  "pid": 4324,
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "checks": [
+    {
+      "case": "illustrative foreign Python proxy on a real native object is refused without replacing it, changing payload or writing files",
+      "status": "PASS",
+      "boundary_fixture": true
+    }
+  ]
+}

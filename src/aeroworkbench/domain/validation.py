@@ -8,6 +8,10 @@ class ValidationError(ValueError):
     """Input violates the domain contract."""
 
 
+class UnsupportedSchema(ValidationError):
+    """A newer schema needs a compatible reader, never a guessed migration."""
+
+
 def number(value, name, lower=None, upper=None):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValidationError(f"{name} must be a finite number")

@@ -22,6 +22,10 @@ backend and completed live GUI acceptance. Follow the
 Apply, undo/redo and reopened-file checks. Computer Use uses a documented
 [temporary UI profile](docs/acceptance/computer-use-profile.md) because the host's
 default item views expose a Qt accessibility crash.
+Explicit Save/Save As/Open verifies linked native documents and manifests;
+fresh-process reopening and moved folders pass. See
+[persistence and semantic datums](docs/persistence.md) and the
+[durable sample](examples/durable-wing/README.md).
 Codex integration is a later task. FreeCAD and solver packages are not
 Python dependencies of the core.
 

@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "kind": "live native console",
+  "phase": "rejections",
+  "pid": 4213,
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "checks": [
+    {
+      "case": "missing required manifest",
+      "status": "PASS",
+      "existing_document_preserved": true
+    },
+    {
+      "case": "unsupported future manifest schema",
+      "status": "PASS",
+      "existing_document_preserved": true
+    },
+    {
+      "case": "native metadata and manifest disagreement",
+      "status": "PASS",
+      "existing_document_preserved": true
+    },
+    {
+      "case": "future-native",
+      "status": "PASS",
+      "existing_document_preserved": true
+    },
+    {
+      "case": "missing-native-metadata",
+      "status": "PASS",
+      "existing_document_preserved": true
+    },
+    {
+      "case": "unresolved-reference",
+      "status": "PASS",
+      "existing_document_preserved": true
+    }
+  ]
+}

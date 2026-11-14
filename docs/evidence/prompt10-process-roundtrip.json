@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "kind": "sequential native processes and filesystem move",
+  "runs": [
+    {
+      "phase": "create",
+      "exit_code": 0,
+      "status": "PASS",
+      "native_pid": 3216,
+      "elapsed_seconds": 5.0130085840355605
+    },
+    {
+      "phase": "fresh-reopen",
+      "exit_code": 0,
+      "status": "PASS",
+      "native_pid": 3218,
+      "elapsed_seconds": 2.358004124951549
+    },
+    {
+      "phase": "moved-reopen",
+      "exit_code": 0,
+      "status": "PASS",
+      "native_pid": 3219,
+      "elapsed_seconds": 2.4413247919874266
+    },
+    {
+      "phase": "rejections",
+      "exit_code": 0,
+      "status": "PASS",
+      "native_pid": 3223,
+      "elapsed_seconds": 0.34868041693698615
+    }
+  ],
+  "project_folder_moved": true,
+  "distinct_native_processes": true
+}

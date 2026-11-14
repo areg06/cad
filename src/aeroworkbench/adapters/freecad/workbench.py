@@ -12,6 +12,9 @@ COMMANDS = (
     "Aero_Undo",
     "Aero_Redo",
     "Aero_CreateWing",
+    "Aero_SaveProject",
+    "Aero_SaveProjectAs",
+    "Aero_OpenProject",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -92,6 +95,73 @@ def _history(redo=False):
     show_panel(json.dumps(result.to_dict(), indent=2))
 
 
+def _save_project(save_as=False):
+    import FreeCADGui as Gui
+    from PySide import QtWidgets
+
+    import FreeCAD as App
+    from aeroworkbench.commands.inspection import GetProjectState
+    from aeroworkbench.commands.persistence import SaveProject
+
+    from .panel import show_panel
+    from .service import create_dispatcher
+
+    dispatcher = create_dispatcher()
+    # Save can repair a missing sidecar only through the explicit API option.
+    # A new Save As path preserves the old pair and is available in the UI.
+    state = dispatcher.execute(GetProjectState())
+    if state.status != "ok":
+        from aeroworkbench.domain.model import Project
+
+        doc = App.ActiveDocument
+        metadata = doc.getObject("AeroProject") if doc is not None else None
+        if not save_as or metadata is None:
+            show_panel(json.dumps(state.to_dict(), indent=2))
+            return
+        expected = Project.from_json(metadata.ProjectJSON).geometry.id
+    else:
+        expected = state.data.revision.id
+    doc = App.ActiveDocument
+    path = doc.FileName
+    if save_as or not path:
+        path, _ = QtWidgets.QFileDialog.getSaveFileName(
+            Gui.getMainWindow(),
+            "Save AeroWorkbench project",
+            path or "project.FCStd",
+            "FreeCAD document (*.FCStd)",
+        )
+        if not path:
+            return
+        if not path.lower().endswith(".fcstd"):
+            path += ".FCStd"
+    result = dispatcher.execute(SaveProject(str(path), expected))
+    show_panel(json.dumps(result.to_dict(), indent=2))
+
+
+def _open_project():
+    import FreeCADGui as Gui
+    from PySide import QtWidgets
+
+    from aeroworkbench.commands.persistence import OpenProject
+
+    from .panel import show_panel
+    from .service import create_dispatcher
+
+    path, _ = QtWidgets.QFileDialog.getOpenFileName(
+        Gui.getMainWindow(),
+        "Open AeroWorkbench project",
+        "",
+        "FreeCAD document (*.FCStd)",
+    )
+    if not path:
+        return
+    result = create_dispatcher().execute(OpenProject(str(path)))
+    if result.status == "ok":
+        Gui.activeDocument().activeView().viewAxonometric()
+        Gui.activeDocument().activeView().fitAll()
+    show_panel(json.dumps(result.to_dict(), indent=2))
+
+
 class _Command:
     def __init__(self, title, tooltip, icon, callback, requires_document=False):
         self.title = title
@@ -163,6 +233,26 @@ def register_commands():
             "Create the baseline 1000 mm full-span NACA 0012 wing",
             "wing.svg",
             _create_wing,
+        ),
+        _Command(
+            "Save project",
+            "Save native document and linked manifest",
+            "panel.svg",
+            _save_project,
+            True,
+        ),
+        _Command(
+            "Save project as…",
+            "Save to a new native document and linked manifest",
+            "panel.svg",
+            lambda: _save_project(True),
+            True,
+        ),
+        _Command(
+            "Open project…",
+            "Open and verify a native document and its manifest",
+            "create.svg",
+            _open_project,
         ),
     )
     existing = set(Gui.listCommands())
