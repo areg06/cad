@@ -1,6 +1,7 @@
 """Compose the one command path used by the GUI and future transports."""
 
 from aeroworkbench.commands.editing import ApplyEdits, Redo, Undo
+from aeroworkbench.commands.exporting import ExportPart
 from aeroworkbench.commands.inspection import Dispatcher
 from aeroworkbench.commands.persistence import OpenProject, SaveProject
 from aeroworkbench.commands.runtime import (
@@ -27,4 +28,5 @@ def create_dispatcher(document_source=None, selection_source=None, **dependencie
         RecoverCheckpoint, "recover_checkpoint", backend.recover_checkpoint
     )
     dispatcher.register(RunDiagnostics, "run_diagnostics", backend.run_diagnostics)
+    dispatcher.register(ExportPart, "export_part", backend.export_part)
     return dispatcher

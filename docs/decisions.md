@@ -388,3 +388,40 @@ was terminated after controls became inaccessible; exact original preferences
 were restored. No personal document was open in that test. Continue to 13;
 resume Terra manual checks when the session unlocks.
 See [recipes, measurements and limits](mechanical-recipes.md).
+
+## 2026-11-15 - External MCP SDK and bounded native queue
+
+Select official MCP Python SDK 2.3.0, verified as current stable before runtime
+selection. Use external developer Python 3.13.0 in a pinned .venv-mcp environment
+(50 MiB observed), with no SDK in embedded FreeCAD. v2 API/annotations/structured
+results were checked against official docs and installed signatures. Keep core
+and host code free of SDK dependencies. Confirm current Codex stdio TOML and CLI
+syntax, delivering a merge example and verifying per-process configuration
+without changing existing user configuration or credentials.
+
+Use an explicitly enabled private Unix socket, short random owner-only directory,
+owner-only discovery/socket files and no TCP listener. Bound private JSON frames,
+depth, clients, queue and recent IDs; validate finite values and exact envelopes.
+One owned Qt timer executes every CAD read/write through the common dispatcher
+on the GUI thread. Bind operations to a live document-session UUID as well as
+the restored-snapshot geometry revision. Expose eight declared tools, explicit
+mm/deg and narrow numeric wing parameters; no arbitrary code/path interface.
+
+Cancel expired/disconnected pending requests before start. A running native
+operation cannot safely be preempted; report unknown outcome on such a timeout
+and require state refresh, with no automatic mutation retry. Treat Python
+deadlines as admission/scheduling behavior, not a precise kernel execution cap.
+Stop removes only owned endpoints and releases timers, socket workers and the
+single native document reference. All CAD remains serialized.
+
+Digital STEP/STL exports use a trusted owned destination, bounded post-write file
+size, measured bytes/hash and explicit unit provenance. STEP reimport checks
+native dimensions/volume. STL coordinates are mm but its format is unitless.
+Successful exports remain local; manufacturing_validated stays false.
+
+Actual external stdio SDK calls against GUI host PID 7862 pass all eight tools,
+native mutation/Undo and structured rejection, deadline/disconnect/closed-doc
+checks. Test GUI stalls are simulated but the socket/client/queue/CAD are real.
+One timer and zero worker/client/document references after shutdown are observed;
+host exits 0. Protocol-only socket/SDK tests remain labelled separately. Accept 13
+and proceed to actual Codex integration 14. See [MCP contracts/evidence](mcp-service.md).

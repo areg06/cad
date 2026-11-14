@@ -33,7 +33,9 @@ Native mechanical recipes now provide a dimensioned plate, hollow circular-stati
 fuselage and revolved sleeve, with reopened feature graphs and independent
 geometry checks. See [recipes](docs/mechanical-recipes.md) and
 [example files](examples/recipes/README.md).
-Codex integration is a later task. FreeCAD and solver packages are not
+An external [MCP command service](docs/mcp-service.md) now controls the live host
+through a private GUI-thread bridge; all eight tools passed actual SDK/FreeCAD
+checks. The embedded Codex assistant is the next task. FreeCAD and solver packages are not
 Python dependencies of the core.
 
 ## Develop the core

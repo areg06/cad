@@ -1,0 +1,10 @@
+# Replace /ABS/PATH/TO/CAD and /Users/YOU with this installation's absolute paths.
+# Merge into trusted project .codex/config.toml or use equivalent CLI -c overrides.
+# Do not replace the user's whole configuration or include credentials.
+[mcp_servers.aeroworkbench]
+command = "/ABS/PATH/TO/CAD/.venv-mcp/bin/python"
+args = ["/ABS/PATH/TO/CAD/integrations/mcp/server.py", "--endpoint", "/Users/YOU/Library/Application Support/FreeCAD/v27-1/AeroWorkbench/bridge/endpoint.json"]
+cwd = "/ABS/PATH/TO/CAD"
+startup_timeout_sec = 10
+tool_timeout_sec = 40
+enabled = true

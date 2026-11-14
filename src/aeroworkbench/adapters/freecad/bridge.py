@@ -1,0 +1,265 @@
+"""Explicit local bridge; one Qt timer marshals every CAD read/write to GUI."""
+
+from dataclasses import replace
+from pathlib import Path
+
+from aeroworkbench.adapters.local_bridge import CallQueue, LocalServer, error_result
+from aeroworkbench.commands.editing import ApplyEdits, CreateWing, EditWing, Undo
+from aeroworkbench.commands.exporting import ExportPart
+from aeroworkbench.commands.inspection import (
+    GetProjectState,
+    InspectSelection,
+    MeasureObject,
+    ProjectState,
+    ValidateGeometry,
+)
+from aeroworkbench.domain.model import WingComponent, WingParameters
+from aeroworkbench.domain.validation import fields, new_id, number, stable_id
+
+from .host import ensure_main_thread
+from .service import create_dispatcher
+
+PARAMETER_UNITS = {
+    "total_span_mm": "mm",
+    "root_chord_mm": "mm",
+    "tip_chord_mm": "mm",
+    "sweep_deg": "deg",
+    "dihedral_deg": "deg",
+    "twist_deg": "deg",
+}
+_controller = None
+
+
+class NativeCommands:
+    def __init__(self):
+        self.dispatcher = create_dispatcher()
+        self.document = None
+        self.session_id = None
+
+    def sync(self):
+        ensure_main_thread()
+        import FreeCAD as App
+
+        current = App.ActiveDocument
+        if current is not self.document:
+            self.document = current
+            self.session_id = new_id() if current is not None else None
+        return current
+
+    def clear(self):
+        self.document = None
+        self.session_id = None
+
+    def handle(self, request):
+        ensure_main_thread()
+        import FreeCAD as App
+
+        doc = self.sync()
+        base = {
+            "document_session_id": self.session_id,
+            "host_main_thread": True,
+            "host_gui_up": bool(App.GuiUp),
+        }
+        if doc is None:
+            return {
+                **base,
+                **error_result(request.method, "missing_project", "No active project"),
+            }
+        if request.session_id is not None and request.session_id != self.session_id:
+            return {
+                **base,
+                **error_result(
+                    request.method,
+                    "wrong_session",
+                    "Document session changed; inspect again",
+                ),
+            }
+        try:
+            args = request.arguments
+            expected = args.get("expected_revision")
+            if request.method != "get_project_state" or expected is not None:
+                stable_id(expected, "expected revision")
+            operation = request.method
+            if operation in (
+                "get_project_state",
+                "inspect_selection",
+                "undo_transaction",
+            ):
+                fields(args, ("expected_revision",), "command arguments")
+                command = {
+                    "get_project_state": GetProjectState,
+                    "inspect_selection": InspectSelection,
+                    "undo_transaction": Undo,
+                }[operation](expected_revision=expected)
+            elif operation == "measure_object":
+                fields(args, ("expected_revision", "object_id"), "command arguments")
+                command = MeasureObject(args["object_id"], expected_revision=expected)
+            elif operation == "validate_geometry":
+                fields(
+                    args,
+                    ("expected_revision", "object_id", "allow_open_surface"),
+                    "command arguments",
+                )
+                command = ValidateGeometry(
+                    args["object_id"],
+                    expected_revision=expected,
+                    allow_open_surface=args["allow_open_surface"],
+                )
+            elif operation == "create_wing":
+                fields(
+                    args,
+                    (
+                        "expected_revision",
+                        "parameters",
+                        "length_unit",
+                        "angle_unit",
+                        "discard_redo",
+                    ),
+                    "command arguments",
+                )
+                if args["length_unit"] != "mm" or args["angle_unit"] != "deg":
+                    raise ValueError("Wing parameters require explicit mm and deg")
+                command = ApplyEdits(
+                    (
+                        CreateWing(
+                            WingComponent(
+                                parameters=WingParameters.from_dict(args["parameters"])
+                            )
+                        ),
+                    ),
+                    expected_revision=expected,
+                    discard_redo=args["discard_redo"],
+                )
+            elif operation == "set_parameter":
+                fields(
+                    args,
+                    (
+                        "expected_revision",
+                        "object_id",
+                        "parameter",
+                        "value",
+                        "unit",
+                        "discard_redo",
+                    ),
+                    "command arguments",
+                )
+                name = args["parameter"]
+                if (
+                    not isinstance(name, str)
+                    or name not in PARAMETER_UNITS
+                    or args["unit"] != PARAMETER_UNITS[name]
+                ):
+                    raise ValueError(
+                        "Use a supported wing parameter and its mm/deg unit"
+                    )
+                value = number(args["value"], name)
+                state = self.dispatcher.execute(
+                    GetProjectState(expected_revision=expected)
+                )
+                if state.status != "ok":
+                    return {**base, **state.to_dict(), "command": operation}
+                stable_id(args["object_id"], "wing object")
+                component = next(
+                    (c for c in state.data.components if c.id == args["object_id"]),
+                    None,
+                )
+                if not isinstance(component, WingComponent):
+                    return {
+                        **base,
+                        **error_result(
+                            operation,
+                            "unsupported_object_type",
+                            "set_parameter currently supports managed wings",
+                        ),
+                    }
+                parameters = replace(component.parameters, **{name: value})
+                command = ApplyEdits(
+                    (EditWing(replace(component, parameters=parameters)),),
+                    expected_revision=expected,
+                    discard_redo=args["discard_redo"],
+                )
+            elif operation == "export_part":
+                fields(
+                    args,
+                    ("expected_revision", "object_id", "format", "length_unit"),
+                    "command arguments",
+                )
+                command = ExportPart(
+                    args["object_id"], expected, args["format"], args["length_unit"]
+                )
+            else:
+                raise ValueError("Unsupported command")
+            result = self.dispatcher.execute(command)
+            encoded = result.to_dict()
+            encoded["command"] = operation
+            if result.status == "ok" and isinstance(result.data, ProjectState):
+                encoded["data"]["components"] = [
+                    c.to_dict() for c in result.data.components
+                ]
+                encoded["data"]["units"] = {"length": "mm", "angle": "deg"}
+            return {**base, **encoded}
+        except ValueError as exc:
+            return {**base, **error_result(request.method, "invalid_request", str(exc))}
+
+
+class BridgeController:
+    def __init__(self, parent):
+        ensure_main_thread()
+        from PySide import QtCore
+
+        import FreeCAD as App
+
+        self.context = NativeCommands()
+        self.calls = CallQueue()
+        self.endpoint = (
+            Path(App.getUserAppDataDir()) / "AeroWorkbench" / "bridge" / "endpoint.json"
+        )
+        self.server = LocalServer(self.endpoint, self.calls)
+        self.closed = False
+        self.timer = QtCore.QTimer(parent)
+        self.timer.setObjectName("AeroWorkbenchCommandBridgeTimer")
+        self.timer.setInterval(20)
+        self.timer.timeout.connect(self.pump)
+        self.timer.start()
+        self.application = QtCore.QCoreApplication.instance()
+        self.application.aboutToQuit.connect(self.stop)
+
+    def pump(self):
+        ensure_main_thread()
+        if not self.closed:
+            self.context.sync()
+            self.calls.drain(self.context.handle)
+
+    def stop(self):
+        global _controller
+        ensure_main_thread()
+        if self.closed:
+            return
+        self.closed = True
+        self.timer.stop()
+        self.timer.timeout.disconnect(self.pump)
+        self.timer.deleteLater()
+        self.server.close()
+        self.context.clear()
+        try:
+            self.application.aboutToQuit.disconnect(self.stop)
+        except (RuntimeError, TypeError):
+            pass
+        if _controller is self:
+            _controller = None
+
+
+def start_bridge():
+    global _controller
+    ensure_main_thread()
+    import FreeCADGui as Gui
+
+    if _controller is None:
+        _controller = BridgeController(Gui.getMainWindow())
+    return _controller.endpoint
+
+
+def stop_bridge():
+    ensure_main_thread()
+    if _controller is not None:
+        _controller.stop()

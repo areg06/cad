@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "kind": "installed Codex CLI configuration parse, per-process overrides only",
+  "global_or_project_config_written": false,
+  "exit_code": 0,
+  "config": {
+    "name": "aeroworkbench",
+    "enabled": true,
+    "disabled_reason": null,
+    "transport": {
+      "type": "stdio",
+      "command": "/Users/aregkhachatryan/Desktop/CAD/.venv-mcp/bin/python",
+      "args": [
+        "/Users/aregkhachatryan/Desktop/CAD/integrations/mcp/server.py",
+        "--endpoint",
+        "/Users/aregkhachatryan/Library/Application Support/FreeCAD/v27-1/AeroWorkbench/bridge/endpoint.json"
+      ],
+      "env": null,
+      "env_vars": [],
+      "cwd": "/Users/aregkhachatryan/Desktop/CAD"
+    },
+    "enabled_tools": null,
+    "disabled_tools": null,
+    "startup_timeout_sec": 10.0,
+    "tool_timeout_sec": 40.0
+  }
+}

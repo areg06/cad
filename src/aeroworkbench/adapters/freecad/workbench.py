@@ -19,6 +19,8 @@ COMMANDS = (
     "Aero_CreateFuselage",
     "Aero_CreateSleeve",
     "Aero_EditRecipe",
+    "Aero_StartBridge",
+    "Aero_StopBridge",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -174,6 +176,18 @@ def _open_project():
     show_panel(json.dumps(result.to_dict(), indent=2))
 
 
+def _bridge(start):
+    from .bridge import start_bridge, stop_bridge
+    from .panel import show_panel
+
+    if start:
+        path = start_bridge()
+        show_panel(f"Local command bridge enabled. Private discovery file:\n{path}")
+    else:
+        stop_bridge()
+        show_panel("Local command bridge stopped.")
+
+
 class _Command:
     def __init__(self, title, tooltip, icon, callback, requires_document=False):
         self.title = title
@@ -292,6 +306,18 @@ def register_commands():
             edit_selected_recipe,
             True,
         ),
+        _Command(
+            "Start command bridge",
+            "Enable the private local MCP adapter channel",
+            "panel.svg",
+            lambda: _bridge(True),
+        ),
+        _Command(
+            "Stop command bridge",
+            "Disconnect clients and stop the local command queue",
+            "panel.svg",
+            lambda: _bridge(False),
+        ),
     )
     existing = set(Gui.listCommands())
     for name, command in zip(COMMANDS, definitions):
@@ -325,8 +351,10 @@ def register_workbench():
             show_panel()
 
         def Deactivated(self):
+            from .bridge import stop_bridge
             from .panel import hide_panel
 
+            stop_bridge()
             hide_panel()
 
         def GetClassName(self):

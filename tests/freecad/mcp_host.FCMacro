@@ -1,0 +1,124 @@
+"""Actual GUI host for external MCP acceptance; marker controls are test-only."""
+
+import json
+import os
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import bridge as bridge_module
+from aeroworkbench.adapters.freecad.bridge import start_bridge, stop_bridge
+from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+
+work = Path(os.environ["AWB_WORK_DIR"])
+work.mkdir(parents=True, exist_ok=True)
+report = {
+    "status": "FAIL",
+    "kind": "live native GUI host for external MCP",
+    "pid": os.getpid(),
+    "host": diagnostics(),
+    "test_controls": [],
+}
+started = time.monotonic()
+timer = None
+document = None
+selected = False
+
+
+def finish():
+    if timer is not None:
+        timer.stop()
+    controller = bridge_module._controller
+    stop_bridge()
+    if controller is not None:
+        report["socket_thread_stopped"] = not controller.server.thread.is_alive()
+        report["socket_worker_refs"] = len(controller.server.workers)
+        report["socket_clients"] = len(controller.server.clients)
+        report["native_document_reference_released"] = (
+            controller.context.document is None
+        )
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    report["bridge_endpoint_removed"] = not (
+        Path(App.getUserAppDataDir()) / "AeroWorkbench/bridge/endpoint.json"
+    ).exists()
+    (work / "host-result.json").write_text(json.dumps(report, indent=2) + "\n")
+    QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+def poll():
+    global document, selected
+    try:
+        if time.monotonic() - started > 150:
+            raise TimeoutError("Bounded native harness exceeded its deadline")
+        if (work / "finish").exists():
+            report["status"] = "PASS"
+            finish()
+            return
+        if (work / "stall").exists():
+            (work / "stall").unlink()
+            (work / "stall-started").write_text("GUI test stall started")
+            time.sleep(0.6)
+            report["test_controls"].append(
+                "simulated 600 ms GUI stall; actual socket queue/client"
+            )
+            (work / "stall-finished").write_text("GUI resumed")
+        if (work / "close-document").exists():
+            (work / "close-document").unlink()
+            if document is not None:
+                App.closeDocument(document.Name)
+                document = None
+            (work / "document-closed").write_text(
+                "generated document closed on main thread"
+            )
+        if document is not None and not selected:
+            wing = document.getObject("Wing")
+            if wing is not None:
+                Gui.Selection.clearSelection()
+                Gui.Selection.addSelection(document.Name, wing.Name)
+                selected = True
+                (work / "selection-ready").write_text(wing.StableId)
+    except Exception:
+        report["error"] = traceback.format_exc()
+        finish()
+
+
+def start():
+    global document, timer
+    try:
+        Gui.activateWorkbench("AeroWorkbench")
+        document = create_project_document("MCPAcceptance")
+        endpoint = start_bridge()
+        assert start_bridge() == endpoint
+        report["owned_bridge_timer_count"] = len(
+            Gui.getMainWindow().findChildren(
+                QtCore.QTimer, "AeroWorkbenchCommandBridgeTimer"
+            )
+        )
+        assert report["owned_bridge_timer_count"] == 1
+        import importlib.util
+
+        report["sdk_importable_in_embedded_host"] = (
+            importlib.util.find_spec("mcp") is not None
+        )
+        timer = QtCore.QTimer(Gui.getMainWindow())
+        timer.setInterval(10)
+        timer.timeout.connect(poll)
+        timer.start()
+        (work / "ready.json").write_text(
+            json.dumps({"endpoint": str(endpoint), "host_pid": os.getpid()})
+        )
+    except Exception:
+        report["error"] = traceback.format_exc()
+        finish()
+
+
+QtCore.QTimer.singleShot(500, start)

@@ -771,3 +771,65 @@ geometry checks establish no manufacturing tolerances, strength or airworthiness
 Default-layout Qt accessibility remains unresolved; manual controls use Terra.
 
 Next eligible prompt: 13 - project-owned MCP command service.
+
+## Prompt 13 - Expose the command service through MCP
+
+Date: 2026-11-15. Status: PASS. Prerequisite 12's native geometry/editability gate
+passed. Its additional manual dialog tests remain separately blocked by session
+lock, without blocking this API-based live workbench gate.
+
+Changed: isolated SDK 2.3.0 stdio server with eight tool schemas/annotations;
+protected Unix socket transport, bounded request queue/deadlines/cleanup and
+live document-session guards; one GUI-thread host controller and explicit
+Start/Stop bridge commands; typed local digital STEP/STL export with measured
+provenance; protocol/SDK/live runners, pinned dependencies, Codex config example,
+docs/mcp-service.md and integration README. No arbitrary Python/shell/path tool.
+
+- PASS (runtime/source selection): official current MCP SDK 2.3.0 and v2 docs
+  checked before choosing external Python 3.13.0. Installed pinned environment
+  50 MiB, pip check clean; embedded host reports SDK not importable. SDK is not
+  a core/FreeCAD dependency. Installed Codex CLI help and official stdio config
+  docs checked; equivalent per-process config parse exits 0. User configuration
+  and credentials were neither read nor changed; no model turn claimed yet.
+- PASS (core/protocol): 54 tests on developer Python 3.13.0 and host 3.13.18.
+  Real private socket IO uses fake handlers and is labelled protocol-only;
+  checks permissions, bounded/deep/duplicate/nonfinite frames, queue bounds,
+  pending expiry, running-job uncertainty, disconnect and resource cleanup.
+  Separate external SDK protocol test checks eight schemas/read-write hints,
+  required units/session/revision and structured offline/invalid-input errors.
+  Ruff lint/format includes external integration files; native macro checked.
+- PASS (live external MCP -> actual GUI workbench, PID 7862): get_project_state,
+  create_wing, inspect_selection, set_parameter, measure_object,
+  validate_geometry, export_part and undo_transaction all execute through the
+  native main thread. New wing span 1000→1100 mm is measured, not mocked;
+  stale revision, wrong parameter unit and wrong live document session reject.
+  One Undo restores the preceding revision. Closed document reports
+  missing_project. Every native response reports actual GUI/main-thread context.
+- PASS (live local digital exports): STEP 474852 bytes / STL 39884 bytes; actual
+  disk length and SHA256 match results. STEP reimports as a valid closed solid
+  with checked bounds/volume. Model mm and STEP-declared/unitless-STL provenance
+  explicit; manufacturing_validated=false. Original designs are not uploaded.
+- PASS (actual queue with simulated stall): deliberate 600 ms GUI stall lets a
+  valid 100 ms queued mutation expire as timeout_not_started; after resuming,
+  revision and 1100 mm span are unchanged. A second real queued peer disconnect
+  also skips the mutation. Running-job uncertainty is a separate protocol
+  state-machine check, not a claimed native preemption test.
+- PASS (live lifecycle): repeated Start yields one bridge timer. Stop removes
+  discovery, stops socket thread, leaves zero clients/worker references and
+  releases native document reference. Generated GUI host closes normally with
+  exit 0. Original user preferences untouched; isolated test configuration used.
+
+Evidence: docs/evidence/prompt13-live-mcp.json and prompt13-codex-config.json.
+Reproduce: .venv-mcp/bin/python scripts/check_mcp.py with a new work directory.
+The first live export attempt found an adapter solid_count field typo; fixed
+before the complete accepted run. Earlier failed runs remain under ignored tmp.
+
+Limits: local same-user trust boundary and one active bridge per discovery file;
+no public service. Private frame/queue caps do not impose an OS/cross-process
+memory cap. No safe preemption of executing CAD work. Large project state can
+exceed the explicit response bound and must be reduced; no pagination yet.
+set_parameter covers declared wing numbers only. Digital exports establish no
+physical print/structural acceptance. Manual Computer Use is not inferred from
+the SDK/GUI-API harness. No global Codex configuration or account change.
+
+Next eligible prompt: 14 - integrate the supported Codex client.

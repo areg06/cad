@@ -1,0 +1,248 @@
+"""External MCP 2.3 stdio adapter. Never imports FreeCAD or executes Python input."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Annotated, Literal
+
+import anyio
+from mcp.server import MCPServer
+from mcp.types import CallToolResult, TextContent, ToolAnnotations
+from pydantic import BaseModel, ConfigDict, Field
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+from aeroworkbench.adapters.local_bridge import call_local, error_result  # noqa: E402
+
+UUID = Annotated[
+    str,
+    Field(
+        pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+        min_length=36,
+        max_length=36,
+    ),
+]
+Timeout = Annotated[int, Field(ge=100, le=30000, strict=True)]
+Boolean = Annotated[bool, Field(strict=True)]
+Parameter = Literal[
+    "total_span_mm",
+    "root_chord_mm",
+    "tip_chord_mm",
+    "sweep_deg",
+    "dihedral_deg",
+    "twist_deg",
+]
+Finite = Annotated[float, Field(strict=True, allow_inf_nan=False)]
+
+
+class WingInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+    total_span_mm: float = Field(default=1000, ge=1, le=100000)
+    root_chord_mm: float = Field(default=200, ge=1, le=100000)
+    tip_chord_mm: float = Field(default=120, ge=1, le=100000)
+    sweep_deg: float = Field(default=0, ge=-60, le=60)
+    dihedral_deg: float = Field(default=0, ge=-45, le=45)
+    twist_deg: float = Field(default=0, ge=-30, le=30)
+    airfoil: Literal["0012"] = "0012"
+
+
+def build_server(endpoint):
+    server = MCPServer(
+        "AeroWorkbench",
+        version="0.1.0",
+        log_level="CRITICAL",
+        instructions=(
+            "Inspect get_project_state first. Use its live document_session_id and "
+            "geometry revision UUID for subsequent calls. Lengths are mm; angles deg. "
+            "Refresh after stale/session/timeout errors; do not retry a mutation "
+            "with unknown outcome. One CAD operation runs at a time. Exports are local "
+            "digital files with no manufacturing qualification. No arbitrary code tool."
+        ),
+    )
+
+    def annotation(read_only, destructive=False):
+        return ToolAnnotations(
+            read_only_hint=read_only,
+            destructive_hint=destructive,
+            idempotent_hint=read_only,
+            open_world_hint=False,
+        )
+
+    async def invoke(method, arguments, session_id, timeout_ms):
+        try:
+            value = await anyio.to_thread.run_sync(
+                call_local, endpoint, method, arguments, session_id, timeout_ms
+            )
+        except ValueError:
+            value = {
+                "version": 1,
+                "request_id": None,
+                "document_session_id": None,
+                **error_result(
+                    method, "invalid_request", "Invalid bounded command input"
+                ),
+            }
+        return CallToolResult(
+            content=[TextContent(type="text", text=json.dumps(value, allow_nan=False))],
+            structured_content=value,
+            is_error=value["status"] != "ok",
+        )
+
+    @server.tool(annotations=annotation(True))
+    async def get_project_state(
+        expected_revision: UUID | None = None,
+        document_session_id: UUID | None = None,
+        timeout_ms: Timeout = 10000,
+    ) -> CallToolResult:
+        """Inspect project, parameters, units and live document session."""
+        return await invoke(
+            "get_project_state",
+            {"expected_revision": expected_revision},
+            document_session_id,
+            timeout_ms,
+        )
+
+    @server.tool(annotations=annotation(True))
+    async def inspect_selection(
+        document_session_id: UUID, expected_revision: UUID, timeout_ms: Timeout = 10000
+    ) -> CallToolResult:
+        """Read actual current GUI selection, with a session and revision guard."""
+        return await invoke(
+            "inspect_selection",
+            {"expected_revision": expected_revision},
+            document_session_id,
+            timeout_ms,
+        )
+
+    @server.tool(annotations=annotation(False))
+    async def create_wing(
+        document_session_id: UUID,
+        expected_revision: UUID,
+        parameters: WingInput,
+        length_unit: Literal["mm"],
+        angle_unit: Literal["deg"],
+        discard_redo: Boolean = False,
+        timeout_ms: Timeout = 10000,
+    ) -> CallToolResult:
+        """Create a validated NACA0012 wing; span is full span. Native Undo enabled."""
+        return await invoke(
+            "create_wing",
+            {
+                "expected_revision": expected_revision,
+                "parameters": parameters.model_dump(),
+                "length_unit": length_unit,
+                "angle_unit": angle_unit,
+                "discard_redo": discard_redo,
+            },
+            document_session_id,
+            timeout_ms,
+        )
+
+    @server.tool(annotations=annotation(False))
+    async def set_parameter(
+        document_session_id: UUID,
+        expected_revision: UUID,
+        object_id: UUID,
+        parameter: Parameter,
+        value: Finite,
+        unit: Literal["mm", "deg"],
+        discard_redo: Boolean = False,
+        timeout_ms: Timeout = 10000,
+    ) -> CallToolResult:
+        """Set one managed wing numeric parameter through validation and native Undo."""
+        return await invoke(
+            "set_parameter",
+            {
+                "expected_revision": expected_revision,
+                "object_id": object_id,
+                "parameter": parameter,
+                "value": value,
+                "unit": unit,
+                "discard_redo": discard_redo,
+            },
+            document_session_id,
+            timeout_ms,
+        )
+
+    @server.tool(annotations=annotation(True))
+    async def measure_object(
+        document_session_id: UUID,
+        expected_revision: UUID,
+        object_id: UUID,
+        timeout_ms: Timeout = 10000,
+    ) -> CallToolResult:
+        """Measure actual native geometric bounds and enclosed volume in mm/mm^3."""
+        return await invoke(
+            "measure_object",
+            {"expected_revision": expected_revision, "object_id": object_id},
+            document_session_id,
+            timeout_ms,
+        )
+
+    @server.tool(annotations=annotation(True))
+    async def validate_geometry(
+        document_session_id: UUID,
+        expected_revision: UUID,
+        object_id: UUID,
+        allow_open_surface: Boolean = False,
+        timeout_ms: Timeout = 10000,
+    ) -> CallToolResult:
+        """Check native geometry; closed solids required by default."""
+        return await invoke(
+            "validate_geometry",
+            {
+                "expected_revision": expected_revision,
+                "object_id": object_id,
+                "allow_open_surface": allow_open_surface,
+            },
+            document_session_id,
+            timeout_ms,
+        )
+
+    @server.tool(annotations=annotation(False))
+    async def export_part(
+        document_session_id: UUID,
+        expected_revision: UUID,
+        object_id: UUID,
+        format: Literal["step", "stl"],
+        length_unit: Literal["mm"],
+        timeout_ms: Timeout = 10000,
+    ) -> CallToolResult:
+        """Export local digital STEP/STL. No arbitrary path or manufacturing claim."""
+        return await invoke(
+            "export_part",
+            {
+                "expected_revision": expected_revision,
+                "object_id": object_id,
+                "format": format,
+                "length_unit": length_unit,
+            },
+            document_session_id,
+            timeout_ms,
+        )
+
+    @server.tool(annotations=annotation(False, True))
+    async def undo_transaction(
+        document_session_id: UUID, expected_revision: UUID, timeout_ms: Timeout = 10000
+    ) -> CallToolResult:
+        """Undo one managed geometry transaction, guarded by live revision."""
+        return await invoke(
+            "undo_transaction",
+            {"expected_revision": expected_revision},
+            document_session_id,
+            timeout_ms,
+        )
+
+    return server
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--endpoint", type=Path, required=True)
+    args = parser.parse_args()
+    build_server(args.endpoint).run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

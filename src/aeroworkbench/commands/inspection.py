@@ -14,6 +14,7 @@ from aeroworkbench.domain.validation import integer, stable_id
 
 if TYPE_CHECKING:
     from .editing import MutationOutcome
+    from .exporting import ExportOutcome
     from .persistence import PersistenceOutcome
     from .runtime import CheckpointOutcome, DiagnosticOutcome
 
@@ -181,6 +182,7 @@ class CommandResult:
     data: (
         InspectionData
         | MutationOutcome
+        | ExportOutcome
         | PersistenceOutcome
         | CheckpointOutcome
         | DiagnosticOutcome
