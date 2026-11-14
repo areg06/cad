@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-14",
+  "status": "BLOCKED",
+  "kind": "primary-source runtime investigation; no alternate live-host pass",
+  "installed_runtime": {
+    "freecad": "27.1.0dev build 20261110",
+    "qt": "6.11.3",
+    "pyside": "6.11.3",
+    "architecture": "arm64"
+  },
+  "upstream": {
+    "issue": "QTBUG-149612",
+    "url": "https://qt-project.atlassian.net/browse/QTBUG-149612",
+    "observed_tracker_status": "Closed",
+    "fix_versions": ["6.8.10", "6.12.1", "6.13.0 FF"],
+    "relationship": "Matching accessibilitySelectedChildren path; identical local ownership history not independently proven",
+    "qt_6_12_1_schedule": "2026-11-17; scheduled, not an available or verified FreeCAD fix",
+    "schedule_source": "https://wiki.qt.io/Qt_6.12_Release"
+  },
+  "alternate_asset": {
+    "release": "weekly-2026.11.11",
+    "name": "FreeCAD_weekly-2026.11.11-macOS11-arm64.dmg",
+    "size_bytes": 601115314,
+    "official_expected_sha256": "d513af6a9650a5f8c023c6997042d01a044f466e5560656bff28b1e356d641b3",
+    "download_complete": false,
+    "checksum_verified": false,
+    "installed": false,
+    "executed": false,
+    "disposition": "Download stopped after build-source audit showed both ARM deployment targets use the same locked Qt/PySide 6.11.3 packages",
+    "source_evidence": [
+      "https://github.com/FreeCAD/FreeCAD/blob/weekly-2026.11.11/.github/workflows/build_release.yml",
+      "https://github.com/FreeCAD/FreeCAD/blob/weekly-2026.11.11/package/bundle/build.sh",
+      "https://github.com/FreeCAD/FreeCAD/blob/weekly-2026.11.11/pixi.toml",
+      "https://github.com/FreeCAD/FreeCAD/blob/weekly-2026.11.11/pixi.lock"
+    ]
+  },
+  "vendor_library_changes": false,
+  "security_setting_changes": false,
+  "external_diagnostic_publication": false,
+  "remaining": "Complete native prompt09 checklist on a viable runtime, with appropriate compatibility checks before accepting a replacement"
+}

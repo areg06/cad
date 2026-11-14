@@ -1,0 +1,208 @@
+{
+  "status": "FAIL",
+  "kind": "native macOS crash reports, sanitized",
+  "reports": [
+    {
+      "report_name": "freecad-2026-11-14-232821.ips",
+      "runtime": "FreeCAD 27.1.0dev / Qt 6.11.3 arm64",
+      "exception_type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "termination_code": 11,
+      "main_thread": true,
+      "frames": [
+        {
+          "image": "libsystem_kernel.dylib",
+          "symbol": "__pthread_kill",
+          "symbol_offset": 8
+        },
+        {
+          "image": "libsystem_pthread.dylib",
+          "symbol": "pthread_kill",
+          "symbol_offset": 296
+        },
+        {
+          "image": "libsystem_c.dylib",
+          "symbol": "raise",
+          "symbol_offset": 32
+        },
+        {
+          "image": "libFreeCADBase.dylib",
+          "symbol": "crashHandler(int, __siginfo*, void*)",
+          "symbol_offset": 1084
+        },
+        {
+          "image": "libsystem_platform.dylib",
+          "symbol": "_sigtramp",
+          "symbol_offset": 56
+        },
+        {
+          "image": "libqcocoa.dylib",
+          "symbol": "-[QMacAccessibilityElement accessibilitySelectedChildren]",
+          "symbol_offset": 280
+        },
+        {
+          "image": "AppKit",
+          "symbol": "-[NSAccessibilityAttributeAccessorInfo getAttributeValue:forObject:]",
+          "symbol_offset": 60
+        },
+        {
+          "image": "AppKit",
+          "symbol": "___NSAccessibilityEntryPointValueForAttribute_block_invoke.773",
+          "symbol_offset": 1520
+        },
+        {
+          "image": "AppKit",
+          "symbol": "NSAccessibilityPerformEntryPointObject",
+          "symbol_offset": 44
+        },
+        {
+          "image": "AppKit",
+          "symbol": "_NSAccessibilityEntryPointValueForAttribute",
+          "symbol_offset": 224
+        },
+        {
+          "image": "AppKit",
+          "symbol": "-[NSObject(NSObjectAccessibilityAttributeAccessAdditions) accessibilityArrayAttributeCount:]",
+          "symbol_offset": 76
+        },
+        {
+          "image": "AppKit",
+          "symbol": "-[NSObject(NSAccessibilityInternal) _accessibilityArrayAttributeCount:clientError:]",
+          "symbol_offset": 120
+        },
+        {
+          "image": "AppKit",
+          "symbol": "GetAttributeValueCount",
+          "symbol_offset": 180
+        },
+        {
+          "image": "HIServices",
+          "symbol": "__AXCopyAttributeValueForHierarchy",
+          "symbol_offset": 156
+        },
+        {
+          "image": "HIServices",
+          "symbol": "_AXXMIGCopyHierarchy",
+          "symbol_offset": 1588
+        },
+        {
+          "image": "HIServices",
+          "symbol": "_XCopyHierarchy",
+          "symbol_offset": 588
+        },
+        {
+          "image": "HIServices",
+          "symbol": "mshMIGPerform",
+          "symbol_offset": 208
+        },
+        {
+          "image": "CoreFoundation",
+          "symbol": "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__",
+          "symbol_offset": 60
+        }
+      ]
+    },
+    {
+      "report_name": "freecad-2026-11-14-232842.ips",
+      "runtime": "FreeCAD 27.1.0dev / Qt 6.11.3 arm64",
+      "exception_type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "termination_code": 11,
+      "main_thread": true,
+      "frames": [
+        {
+          "image": "libsystem_kernel.dylib",
+          "symbol": "__pthread_kill",
+          "symbol_offset": 8
+        },
+        {
+          "image": "libsystem_pthread.dylib",
+          "symbol": "pthread_kill",
+          "symbol_offset": 296
+        },
+        {
+          "image": "libsystem_c.dylib",
+          "symbol": "raise",
+          "symbol_offset": 32
+        },
+        {
+          "image": "libFreeCADBase.dylib",
+          "symbol": "crashHandler(int, __siginfo*, void*)",
+          "symbol_offset": 1084
+        },
+        {
+          "image": "libsystem_platform.dylib",
+          "symbol": "_sigtramp",
+          "symbol_offset": 56
+        },
+        {
+          "image": "libqcocoa.dylib",
+          "symbol": "-[QMacAccessibilityElement accessibilitySelectedChildren]",
+          "symbol_offset": 280
+        },
+        {
+          "image": "AppKit",
+          "symbol": "-[NSAccessibilityAttributeAccessorInfo getAttributeValue:forObject:]",
+          "symbol_offset": 60
+        },
+        {
+          "image": "AppKit",
+          "symbol": "___NSAccessibilityEntryPointValueForAttribute_block_invoke.773",
+          "symbol_offset": 1520
+        },
+        {
+          "image": "AppKit",
+          "symbol": "NSAccessibilityPerformEntryPointObject",
+          "symbol_offset": 44
+        },
+        {
+          "image": "AppKit",
+          "symbol": "_NSAccessibilityEntryPointValueForAttribute",
+          "symbol_offset": 224
+        },
+        {
+          "image": "AppKit",
+          "symbol": "-[NSObject(NSObjectAccessibilityAttributeAccessAdditions) accessibilityArrayAttributeCount:]",
+          "symbol_offset": 76
+        },
+        {
+          "image": "AppKit",
+          "symbol": "-[NSObject(NSAccessibilityInternal) _accessibilityArrayAttributeCount:clientError:]",
+          "symbol_offset": 120
+        },
+        {
+          "image": "AppKit",
+          "symbol": "GetAttributeValueCount",
+          "symbol_offset": 180
+        },
+        {
+          "image": "HIServices",
+          "symbol": "__AXCopyAttributeValueForHierarchy",
+          "symbol_offset": 156
+        },
+        {
+          "image": "HIServices",
+          "symbol": "_AXXMIGCopyHierarchy",
+          "symbol_offset": 1588
+        },
+        {
+          "image": "HIServices",
+          "symbol": "_XCopyHierarchy",
+          "symbol_offset": 588
+        },
+        {
+          "image": "HIServices",
+          "symbol": "mshMIGPerform",
+          "symbol_offset": 208
+        },
+        {
+          "image": "CoreFoundation",
+          "symbol": "__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__",
+          "symbol_offset": 60
+        }
+      ]
+    }
+  ],
+  "interpretation": "Both show Qt Cocoa accessibilitySelectedChildren during native AX hierarchy queries. A matching upstream Qt defect is a lead; root cause is not independently proven.",
+  "original_reports_preserved_outside_repository": true
+}

@@ -469,3 +469,47 @@ solver, flight or manufacturing result is claimed. Prompt 10 depends on 09 and
 has not started.
 
 Next eligible prompt: finish 09 native panel acceptance, then 10.
+
+### Prompt 09 continuation - unlocked desktop, Terra observations
+
+Status: BLOCKED, with a new native host failure; the locked-screen condition is
+resolved. The user requested Terra for Computer Use, now recorded in AGENTS.md.
+
+- PASS (native controls, partial): baseline six fields, units/ranges, NACA 0012,
+  revision 1 and measured 200 x 1000 x 23.9954 mm; readable dock and selected wing
+  confirmed in a native screenshot after raising the window.
+- PASS (native controls, partial): invalid span 0 reports a meaningful bounds
+  error with unchanged displayed dimensions/revision. Typing 1200/240/140 does
+  not rebuild before Apply. Apply produces revision 2 and measured
+  240 x 1200 x 28.7944 mm, preserving visible selection/useful view. Its displayed
+  command duration was 4084 ms; this separate observation does not replace the
+  earlier API timings or establish a latency distribution.
+- FAIL (native host): after an undo click and during another editing attempt,
+  processes terminated. Delayed macOS reports confirm EXC_BAD_ACCESS/SIGSEGV in
+  Qt 6.11.3's QMacAccessibilityElement accessibilitySelectedChildren, followed
+  by native accessibility hierarchy-query frames. No undo/redo panel pass is
+  claimed. Transient noWindowsAvailable alone was not treated as crash proof.
+- BLOCKED (workaround attempt): closing the Model/property dock through native
+  controls did not yield a completed stable test configuration. Native undo,
+  redo, stale-context checks and copied-fixture editing remain pending.
+- INVESTIGATION: official Qt tracker QTBUG-149612 is Closed/Fixed with fix
+  versions 6.8.10, 6.12.1 and 6.13.0 FF. The matching ownership-path defect is a
+  candidate explanation, not an independently demonstrated local root cause.
+  The current official FreeCAD weekly remains 2026.11.11. Its alternate official
+  macOS11-arm64 asset was considered, but the release workflow uses the same
+  locked osx-arm64 Qt/PySide 6.11.3 dependencies for both deployment targets.
+  Only FreeCAD/QuickLook deployment choices differ. The partial alternate
+  download was stopped; no alternate app was installed or executed. This is
+  source/build-recipe evidence, not a live probe of that alternate bundle.
+
+Evidence: prompt09-gui-controls.json (partial Terra observations),
+prompt09-gui-native-crash.json (sanitized crash frames). Original reports remain
+outside the repository. No vendor libraries or security settings were modified.
+Prompt 10 remains pending behind the incomplete 09 gate.
+
+Current remaining prerequisite: a viable native UI test environment with the
+accessibility defect fixed, followed by the remaining manual checklist and
+appropriate host compatibility checks. The official Qt 6.12 schedule currently
+targets 6.12.1 for November 17; that schedule is not an available FreeCAD package
+or a promised resolution date. The blocked acceptance gate cannot be advanced
+solely because the independent console/API checks pass.

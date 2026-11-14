@@ -221,3 +221,40 @@ macOS session explicitly reports a locked screen. Do not call this a permission
 failure or change security settings. Keep prompt 09 BLOCKED until the desktop is
 unlocked and the documented native checklist passes. Prompt 10 remains pending.
 See [manual editor evidence and checklist](manual-wing-editing.md).
+
+## 2026-11-14 - Terra for Computer Use
+
+The user requested Terra for Computer Use. Route native UI actions and visual
+acceptance checks to a Terra agent; keep implementation in the primary agent.
+This model routing does not change acceptance requirements or authorize extra
+external actions. The desktop is now unlocked; prompt 09 visual verification
+has resumed on Terra.
+
+## 2026-11-14 - Prompt 09 Qt accessibility crash after partial native pass
+
+The unlocked desktop removed the initial blocker. Terra observed the parameter
+panel and successful validation/grouped Apply, but native processes later
+terminated with signal 11. Delayed crash reports resolve the fault to Qt Cocoa
+accessibilitySelectedChildren during AX hierarchy queries. Retain partial passes
+and sanitized failures separately; do not infer a CAD undo defect or claim an
+undo control pass from the existing API result.
+
+Official [QTBUG-149612](https://qt-project.atlassian.net/browse/QTBUG-149612)
+describes the same accessibility path and lists fixes in 6.8.10, 6.12.1 and
+6.13.0 FF. A related
+[Computer Use report](https://github.com/openai/codex/issues/41374) identifies
+the signature in other Qt applications. These support investigation, not proof
+of an identical local ownership history. A reversible Model-dock closure attempt
+did not complete reliably. Evaluate an official alternative host asset before
+concluding that no available supported runtime can complete the visual gate.
+Preserve current/stable installations. Do not replace Qt within a signed bundle,
+change system accessibility permissions or publish diagnostics as a workaround.
+
+The alternate current macOS11-arm64 build was ruled out as a distinct Qt
+candidate by the official release sources, before installation: both ARM matrix
+entries use the same locked pixi environment, with Qt/PySide 6.11.3. Deployment
+target controls FreeCAD/QuickLook packaging. The partially downloaded image was
+not run and no claim is made about its observed runtime. Preserve the existing
+hosts and block dependent prompt 10 until native prompt 09 acceptance can finish
+on a viable environment. A Qt release schedule is not an available fixed
+FreeCAD package. See the sanitized runtime-investigation evidence for sources.

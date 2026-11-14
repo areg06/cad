@@ -1,8 +1,10 @@
 # Manual wing parameter editing
 
 Prompt 09, 2026-11-14. Implementation and native command/session checks are
-complete. Native panel observation remains pending while the desktop is locked;
-the prompt's overall gate is BLOCKED, not PASS.
+complete. The unlocked desktop allowed partial native panel checks, but a native
+Qt accessibility crash prevents completing the checklist. The prompt's overall
+gate is BLOCKED, not PASS. See [partial Terra observations](evidence/prompt09-gui-controls.json)
+and [sanitized crash frames](evidence/prompt09-gui-native-crash.json).
 
 Select one managed wing, open the AeroWorkbench project dock, and choose
 **Load selected wing**. Edit the fields, then choose **Apply**. Typing does not
@@ -79,6 +81,13 @@ claimed.
   distribution or a general latency guarantee.
 - 29 core tests pass on developer Python 3.13.0 and host Python 3.13.18; Ruff
   lint/format passes. Host imports remain lazy. No dependency was added.
+- Native panel observations on Terra confirm readable controls/layout, baseline
+  values/dimensions, the span-0 error and grouped 1200/240/140 Apply. The displayed
+  Apply duration was 4084 ms in this separate interactive run. Undo/redo and
+  existing-file editing through the controls remain unverified after native
+  process failures in Qt Cocoa accessibilitySelectedChildren. Closing the Model
+  dock did not produce a completed reliable workaround. The committed FCStd and
+  disposable copy remain byte-identical to the committed sample.
 
 Runtime: official FreeCAD weekly-2026.11.11, 27.1.0dev commit
 e140bd89c38a1822d5584348355489cb5515e33a, Python 3.13.18, Qt/PySide 6.11.3 arm64.
@@ -90,7 +99,9 @@ getEditorMode returning ReadOnly, and official Qt
 
 ## Required native panel checklist
 
-Status: PENDING. Run on an unlocked desktop using the adopted host. Use generated
+Status: PARTIAL / BLOCKED. Initial fields, layout, invalid span and Apply were
+observed. Complete undo/redo, context and existing-file steps on a viable runtime.
+Use generated
 documents and a copy of the committed sample under tmp; discard test edits.
 Record actual observations separately from the API runs.
 

@@ -117,3 +117,10 @@ For reproducible CLI checks set `PYTHONDONTWRITEBYTECODE=1`: the application can
 otherwise generate extra bytecode inside its signed bundle. Added generated
 bytecode was preserved outside the bundle and deep/strict signature verification
 passed again after relocation. No vendor resource or Qt installation was changed.
+
+Prompt 09 later exposed a native Qt 6.11.3 accessibility crash during Computer
+Use after partial wing-panel checks. The earlier bounded prompt 04 pass remains
+historical evidence, not a claim of general Qt accessibility stability. Native
+console/GUI API checks still pass; the manual-control gate remains incomplete.
+See [current progress](progress.md) and
+[sanitized crash reports](evidence/prompt09-gui-native-crash.json).

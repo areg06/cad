@@ -1,17 +1,29 @@
 {
+  "date": "2026-11-14",
+  "type": "manual observation through native Computer Use",
   "status": "BLOCKED",
-  "kind": "native GUI controls through Computer Use",
-  "runtime": "FreeCAD 27.1.0dev / Python 3.13.18 / Qt 6.11.3 arm64",
-  "completed_panel_observations": [],
-  "computer_use_error": "cgWindowNotFound",
-  "read_only_session_diagnostic": {
-    "CGSSessionScreenIsLocked": true
-  },
-  "recovery_attempts": [
-    "Select adopted app by full path",
-    "Retry after startup and inspect running process",
-    "Reset Computer Use session and select app again"
+  "historical_blocker": "Earlier attempt could not locate the window while the desktop was locked.",
+  "observed": [
+    "Created a generated baseline wing, selected its tree row, and loaded the panel. Six numeric controls showed 1000, 200, 120, 0, 0, 0; NACA 0012 and documented bounds were visible. Revision 1 measured 200 x 1000 x 23.9954 mm.",
+    "Applying span 0 displayed Full span (mm) must be >= 1; revision and displayed dimensions remained unchanged. No independent undo-stack comparison was observed.",
+    "Typing 1200, 240, 140 left displayed geometry unchanged before Apply. Apply produced revision 2 and measured 240 x 1200 x 28.7944 mm; the selected wing and useful view remained visible. Last Apply displayed 4084 ms.",
+    "A native screenshot after raising the window showed all panel fields, bounds, checkbox, buttons and status readable at the actual display size, with a visible selected wing.",
+    "After clicking Undo geometry, Computer Use returned noWindowsAvailable. No successful undo result was observed. A later file-dialog transition produced the same error; that process was still running and rebinding recovered its window, so this error alone does not establish a crash.",
+    "A second generated wing was created and loaded; a batched three-field change and Apply returned noWindowsAvailable. Subsequent binding showed a fresh start screen. The precise failing action and process state require independent diagnosis.",
+    "A retry on a fresh empty app attempted to hide the Model dock via its exposed Close control before creating a wing. The dock remained visible in the screenshot; a subsequent coordinate click returned noWindowsAvailable. No successful workaround or remaining checklist result was observed."
   ],
-  "remaining_action": "Unlock desktop and run docs/manual-wing-editing.md native panel checklist",
-  "notes": "No panel click or visual layout pass claimed. Console and GUI API integration evidence is separate. No security settings changed."
+  "pending": [
+    "Native undo and redo with reload",
+    "Selection and active-document stale guards",
+    "Open, edit and undo a disposable copy of the baseline file",
+    "Complete generated-document cleanup and verify fixture preservation"
+  ],
+  "limitations": "These observations do not replace the separately recorded GUI API checks. No full panel acceptance is claimed.",
+  "model": "Terra (user-requested Computer Use model)",
+  "diagnosis_update": "Subsequent sanitized macOS crash reports confirm two processes terminated with SIGSEGV in Qt Cocoa accessibilitySelectedChildren during AX hierarchy queries; see prompt09-gui-native-crash.json. A transient noWindowsAvailable alone was not used as crash proof.",
+  "fixture_preservation": {
+    "committed_sample_unchanged": true,
+    "disposable_copy_unchanged": true,
+    "sha256": "869a7a2d9a95dc05b2ac3286ef4e270e21e48d273c0dfb50b6a00f320ac0d531"
+  }
 }

@@ -27,6 +27,9 @@ audit; prompt 02 must record the actual installed hardware and software.
 
 ## Implementation and execution
 
+- Use Terra for Computer Use actions and native UI verification, as requested by
+  the user. Keep implementation work in the primary agent unless otherwise
+  instructed.
 - Use current primary documentation and APIs verified for the installed version.
   Record the versions and sources used when implementing an integration. Never
   invent API names, solver results or unavailable capabilities.

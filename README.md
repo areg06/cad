@@ -19,7 +19,8 @@ The workbench shell is installed for development, with a tested sample-block
 backend and completed live GUI acceptance. Follow the
 [launch and GUI checks](docs/acceptance/prompt04-workbench.md). The
 [manual wing editor](docs/manual-wing-editing.md) is implemented with passing
-native session checks; its visual acceptance is pending an unlocked desktop.
+native session checks; visual acceptance is incomplete because of a native Qt
+accessibility crash during Computer Use. Partial panel observations are recorded.
 Codex integration is a later task. FreeCAD and solver packages are not
 Python dependencies of the core.
 
