@@ -53,7 +53,8 @@ accepting an old valid BREP as the current parameter result.
 Prompt 08 tested dimensional editing through EditWing. The prompt 09
 [manual parameter panel](manual-wing-editing.md) now routes supported manual
 edits through that command and makes the ordinary native parameter property
-editors read-only. Its native panel observation is still pending; see progress.
+editors read-only. Native panel acceptance passes in the documented startup
+profile; the default-layout Qt accessibility issue remains a host limitation.
 
 ## Evidence
 
@@ -110,4 +111,4 @@ PYTHONDONTWRITEBYTECODE=1 AWB_SOURCE_ROOT="$PWD" \
 Existing outputs are protected. Geometry/component ID are reproducible;
 project/revision UUIDs and file timestamps are new per generation. Geometry
 checks establish no aerodynamic, structural or manufacturing result.
-Next eligible prompt: 09.
+Next eligible prompt: 10.

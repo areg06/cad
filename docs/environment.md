@@ -124,3 +124,10 @@ historical evidence, not a claim of general Qt accessibility stability. Native
 console/GUI API checks still pass; the manual-control gate remains incomplete.
 See [current progress](progress.md) and
 [sanitized crash reports](evidence/prompt09-gui-native-crash.json).
+
+Prompt 09 functional UI acceptance subsequently passed with supported startup
+preferences preventing Model/tree/property item-view creation before Computer
+Use traversal. Viewport selection, actual form history/guards and copied-file
+editing pass. The original preferences were restored exactly after quitting.
+This is a bounded test configuration, not a Qt fix or a replacement host; see
+the [profile procedure](acceptance/computer-use-profile.md).

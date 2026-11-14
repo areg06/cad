@@ -18,9 +18,10 @@ The first parametric wing rebuilds through transactional commands; open the
 The workbench shell is installed for development, with a tested sample-block
 backend and completed live GUI acceptance. Follow the
 [launch and GUI checks](docs/acceptance/prompt04-workbench.md). The
-[manual wing editor](docs/manual-wing-editing.md) is implemented with passing
-native session checks; visual acceptance is incomplete because of a native Qt
-accessibility crash during Computer Use. Partial panel observations are recorded.
+[manual wing editor](docs/manual-wing-editing.md) passes native validation,
+Apply, undo/redo and reopened-file checks. Computer Use uses a documented
+[temporary UI profile](docs/acceptance/computer-use-profile.md) because the host's
+default item views expose a Qt accessibility crash.
 Codex integration is a later task. FreeCAD and solver packages are not
 Python dependencies of the core.
 

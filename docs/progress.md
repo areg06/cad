@@ -74,7 +74,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 06 | Add transactional editing and undo | PASS |
 | 07 | Implement airfoil generation and import | PASS |
 | 08 | Build the first parameterized wing | PASS |
-| 09 | Connect manual parameter editing | BLOCKED |
+| 09 | Connect manual parameter editing | PASS |
 | 10 | Make persistence and references durable | PENDING |
 | 11 | Add recovery and memory instrumentation | PENDING |
 | 12 | Add mechanical parts and fuselage sections | PENDING |
@@ -513,3 +513,69 @@ appropriate host compatibility checks. The official Qt 6.12 schedule currently
 targets 6.12.1 for November 17; that schedule is not an available FreeCAD package
 or a promised resolution date. The blocked acceptance gate cannot be advanced
 solely because the independent console/API checks pass.
+
+### Prompt 09 continuation - startup profile experiment
+
+The user requested continuation. A distinct supported-configuration experiment
+is in progress: prevent the host item-view docks from being constructed before
+the first native accessibility read. Source review of the exact release's
+src/Gui/MainWindow.cpp confirms that Preferences/DockWindows/ComboView,
+TreeView and PropertyView Enabled=false skip widget creation. Earlier attempts
+closed already-created widgets after accessibility interfaces had been exposed.
+
+The selected host is closed before editing its temporary test preferences.
+Original v27-1 user.cfg is backed up byte-for-byte under the ignored
+tmp/prompt09/startup-profile directory; state.json records its original hash and
+active status. The test also disables the Start page and autoloads AeroWorkbench.
+Terra will select wings in the viewport and test the real parameter panel.
+No vendor libraries, Qt accessibility implementation or security settings change.
+The original preferences must be restored after the host closes, even if the
+experiment fails. No new native-control result is claimed yet.
+
+### Prompt 09 completion - supported startup profile
+
+Date: 2026-11-14. Status: PASS for manual editing in the documented native test
+profile. The default-layout Qt accessibility defect remains an external host
+limitation; the previous failures remain recorded and are not relabeled passed.
+
+- PASS (native controls, Terra): verified no Model/tree/property widgets before
+  geometry, selected the actual wing in the viewport, loaded the form, grouped
+  1200/240/140 Apply -> revision 2 and measured 240 x 1200 x 28.7944 mm.
+- PASS (native history controls): one Undo/reload restores all 1000/200/120
+  parameters and revision 1, with unchecked branch checkbox enabled. Redo/reload
+  restores the grouped edit/revision 2 and disables that checkbox.
+- PASS (native guards): clearing selection then Apply reports Selection changed
+  with unchanged displayed revision/dimensions. Switching to a new active
+  document disables Apply and requests reload.
+- PASS (native copied-file controls): open a disposable baseline FCStd copy,
+  viewport-select/load, edit span 1100 -> revision 2 / measured 1100 mm span;
+  one Undo/reload restores revision 1 / span 1000. Ordinary native property-editor
+  ReadOnly flags remain separately proven by GUI API, not the hidden property
+  view in this profile.
+- PASS (cleanup/preservation): close all generated documents without saving,
+  confirm No document and quit. Restore original user.cfg bytes/mode with its
+  verified original hash. Committed FCStd and disposable copy are byte-identical
+  to the committed fixture. Profile state is inactive after restoration.
+- PASS (file/config and core checks): 32 tests on developer Python 3.13.0 and
+  embedded Python 3.13.18, Ruff lint/format (40 Python files). Three new tests
+  exercise exact configuration restoration after a simulated host rewrite,
+  corrupt-backup refusal, malformed input/reuse and file-mode preservation.
+  A live attempt while the GUI was running refused before changing preferences.
+- MEASURED (native form): displayed Apply 721 ms in this bounded run. Earlier
+  console/GUI API 503-658 ms and default-profile 4084 ms observations remain;
+  no benchmark distribution or general latency guarantee is inferred.
+
+Transient capture/rebinding errors occurred and recovered. Native sample of the
+still-running process showed the normal event loop; these were distinguished
+from the earlier confirmed Qt crashes. File Open succeeded by navigating to the
+directory and selecting the file row, rather than treating a disabled Open as
+success.
+
+Changed additionally: scripts/freecad_ui_profile.py, tests/test_ui_profile.py,
+docs/acceptance/computer-use-profile.md, startup-profile GUI evidence and updated
+records. Functional manual edits are now demonstrated reversible, validated and
+consistent with regenerated CAD, satisfying prompt 09's gate in this supported
+configuration. The host's default item-view accessibility stability is not
+claimed. Future Computer Use checks use the documented temporary profile.
+
+Next eligible prompt: 10 - persistence and durable references.

@@ -258,3 +258,24 @@ not run and no claim is made about its observed runtime. Preserve the existing
 hosts and block dependent prompt 10 until native prompt 09 acceptance can finish
 on a viable environment. A Qt release schedule is not an available fixed
 FreeCAD package. See the sanitized runtime-investigation evidence for sources.
+
+## 2026-11-14 - Test the supported startup dock-creation controls
+
+The current release's MainWindow.cpp provides Enabled preferences that prevent
+ComboView/TreeView/PropertyView creation. Test those before the first Computer
+Use accessibility read, rather than closing already-exposed item-view widgets.
+This is a new bounded native test configuration, not a Qt patch or a claim that
+the default layout is fixed. Use viewport selection and the actual parameter
+form. Back up the selected host's original user.cfg and restore its exact bytes
+after the GUI exits. A successful bounded run must state this configuration and
+retain the earlier default-layout failures.
+
+The bounded startup-profile run completed actual grouped Apply, one-step Undo,
+Redo, selection/document guards and edit/undo after opening a copied existing
+wing. Restore original configuration bytes/mode after quitting; both native
+fixture files remain unchanged. Accept prompt 09's functional gate on this
+supported configuration and keep the default-layout Qt accessibility failure
+as an explicit host limitation. This does not assert that Qt was fixed or that
+the existing default layout is safe for Computer Use. Future native Computer
+Use checks use the temporary profile helper and Terra, with restoration after
+each session. See [profile procedure](acceptance/computer-use-profile.md).

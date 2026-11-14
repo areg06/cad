@@ -1,10 +1,12 @@
 # Manual wing parameter editing
 
-Prompt 09, 2026-11-14. Implementation and native command/session checks are
-complete. The unlocked desktop allowed partial native panel checks, but a native
-Qt accessibility crash prevents completing the checklist. The prompt's overall
-gate is BLOCKED, not PASS. See [partial Terra observations](evidence/prompt09-gui-controls.json)
-and [sanitized crash frames](evidence/prompt09-gui-native-crash.json).
+Prompt 09, 2026-11-14: PASS for functional manual editing in the documented
+[startup UI profile](acceptance/computer-use-profile.md). Actual Apply, one-step
+undo/redo, context guards and copied-file edit/undo pass. The default-layout Qt
+accessibility crash remains unresolved; the profile prevents host item-view
+construction before traversal. See [completed Terra observations](evidence/prompt09-startup-profile-gui.json),
+[earlier partial observations](evidence/prompt09-gui-controls.json) and
+[sanitized crash frames](evidence/prompt09-gui-native-crash.json).
 
 Select one managed wing, open the AeroWorkbench project dock, and choose
 **Load selected wing**. Edit the fields, then choose **Apply**. Typing does not
@@ -79,15 +81,16 @@ claimed.
   took **583.534 ms** and **658.231 ms** respectively, including command checks
   and metadata update. These are individual observations, not a benchmark
   distribution or a general latency guarantee.
-- 29 core tests pass on developer Python 3.13.0 and host Python 3.13.18; Ruff
+- 32 core/config tests pass on developer Python 3.13.0 and host Python 3.13.18; Ruff
   lint/format passes. Host imports remain lazy. No dependency was added.
 - Native panel observations on Terra confirm readable controls/layout, baseline
   values/dimensions, the span-0 error and grouped 1200/240/140 Apply. The displayed
-  Apply duration was 4084 ms in this separate interactive run. Undo/redo and
-  existing-file editing through the controls remain unverified after native
+  Apply duration was 4084 ms in the initial interactive run, before native
   process failures in Qt Cocoa accessibilitySelectedChildren. Closing the Model
-  dock did not produce a completed reliable workaround. The committed FCStd and
-  disposable copy remain byte-identical to the committed sample.
+  dock did not produce a completed reliable workaround. Preventing its creation
+  at startup then allowed the remaining controls to pass; displayed Apply was
+  721 ms. Exact original configuration bytes/mode were restored after quitting.
+  The committed FCStd and disposable copy remain byte-identical to the sample.
 
 Runtime: official FreeCAD weekly-2026.11.11, 27.1.0dev commit
 e140bd89c38a1822d5584348355489cb5515e33a, Python 3.13.18, Qt/PySide 6.11.3 arm64.
@@ -99,9 +102,9 @@ getEditorMode returning ReadOnly, and official Qt
 
 ## Required native panel checklist
 
-Status: PARTIAL / BLOCKED. Initial fields, layout, invalid span and Apply were
-observed. Complete undo/redo, context and existing-file steps on a viable runtime.
-Use generated
+Status: completed with the supported startup-profile qualification. Ordinary
+property-editor ReadOnly flags are covered by the native GUI API check; that
+property table is intentionally absent from the Computer Use profile. Use generated
 documents and a copy of the committed sample under tmp; discard test edits.
 Record actual observations separately from the API runs.
 
@@ -134,4 +137,4 @@ Use the GUI binary for the separately labeled GUI API run. Check JSON status;
 process exit alone is insufficient. Fresh-process durability belongs to prompt
 10 and is not established by this task's same-process close/reopen test.
 
-Next eligible prompt: finish 09; 10 requires its completed acceptance gate.
+Next eligible prompt: 10.

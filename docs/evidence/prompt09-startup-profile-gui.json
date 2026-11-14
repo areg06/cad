@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-14",
+  "type": "manual native controls via Computer Use",
+  "status": "PASS",
+  "profile": "Temporary startup settings prevented construction of host Model/tree/property item views. This does not establish a fix for the Qt accessibility crash or general default-profile stability.",
+  "observations": [
+    "Before geometry creation, AX tree and raised screenshot showed AeroWorkbench panel and no Model tree or property table.",
+    "Created baseline wing, selected it through the viewport and loaded it. Revision 1 measured 200 x 1000 x 23.9954 mm.",
+    "Applied 1200/240/140 through the panel: revision 2, measured 240 x 1200 x 28.7944 mm, displayed Last Apply 721 ms.",
+    "One Undo geometry restored revision 1. Reload displayed 1000/200/120 and an enabled, unchecked discard-redo checkbox.",
+    "Redo geometry and reload restored revision 2 and 1200/240/140; discard-redo checkbox was disabled.",
+    "Clicked empty viewport then Apply to test changed selection. The subsequent observation returned ScreenCaptureKit error -3812 invalid parameter. Result of guard and process state are not established by that error. Stopped on first failure in this profile.",
+    "Rebinding after capture error showed Selection changed; reload the selected wing, with revision 2 and 240 x 1200 x 28.7944 mm unchanged. Creating a new document disabled Apply and displayed Document, selection or revision changed. Load selected wing again.",
+    "Native Open dialog Go To targeted the disposable baseline copy; its file text was selected but Open was disabled. Escape led to noWindowsAvailable and later rebind timed out, while inventory still listed FreeCAD running. No fixture edit is claimed.",
+    "After resetting Computer Use, opened the disposable baseline copy through native Open by navigating to its folder and selecting the file. Viewport selection and Load showed Baseline Wing revision 1, measured 200 x 1000 x 23.9954 mm. Apply span 1100 produced revision 2 and 200 x 1100 x 23.9954 mm. One Undo and reload restored revision 1, span 1000 and baseline dimensions.",
+    "File > Close All displayed a save confirmation with Apply to all checked; chose Don\u2019t Save. Panel showed No document, then native Quit was invoked."
+  ],
+  "pending": [],
+  "limitations": "Prior default-profile partial observations and failures remain in prompt09-gui-controls.json. Read-only properties are separately covered by GUI API evidence, not observed in this profile.",
+  "configuration_restoration": {
+    "host_closed_guard_passed": true,
+    "original_configuration_bytes_restored": true,
+    "original_hash_verified": true,
+    "committed_fixture_unchanged": true,
+    "disposable_fixture_copy_unchanged": true
+  },
+  "qualification": "Bounded prompt09 functional acceptance in the documented startup profile; default-profile Qt accessibility failure remains unresolved",
+  "model": "Terra"
+}

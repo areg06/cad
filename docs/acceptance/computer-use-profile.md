@@ -1,0 +1,61 @@
+# Native UI test profile
+
+The adopted FreeCAD 27.1.0dev / Qt 6.11.3 runtime has crashed in macOS
+accessibilitySelectedChildren while Computer Use traversed host item views.
+The default-layout failures remain recorded; this profile does not patch Qt or
+establish general accessibility stability.
+
+The exact release's
+[MainWindow.cpp](https://github.com/FreeCAD/FreeCAD/blob/weekly-2026.11.11/src/Gui/MainWindow.cpp)
+implements Enabled controls for ComboView, TreeView and PropertyView. When false
+at startup, their constructors are skipped. Closing their docks after native
+accessibility traversal was unreliable. This profile prevents their creation
+before the first traversal and uses viewport selection with the AeroWorkbench
+parameter form. It also disables the Start page and autoloads AeroWorkbench.
+These are ordinary application preferences. Accessibility and security settings
+are unchanged, and vendor application files are untouched.
+
+Run from the repository with the selected GUI host closed:
+
+```sh
+.venv/bin/python scripts/freecad_ui_profile.py prepare \
+  --config "$HOME/Library/Preferences/FreeCAD/v27-1/user.cfg" \
+  --state-dir tmp/ui-profile-run \
+  --host-executable "$HOME/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/bin/freecad"
+```
+
+Use a fresh state directory for each run. The helper refuses a running host or
+an existing state record. It preserves the original configuration bytes, hash
+and mode under the ignored state directory before applying the temporary copy.
+It changes no geometry or native documents. Keep this directory until restoration
+has completed; its original preferences must not be committed or published.
+
+Terra performs native Computer Use checks. Before creating geometry, confirm
+the Model/tree/property item views are absent in both AX state and a raised
+native screenshot. Use actual viewport selection and the real workbench
+controls. Distinguish an accessibility crash, a capture-service error and a
+product validation error; a transient tool error alone is not a crash report.
+Record the test configuration with its evidence.
+
+Close generated documents, discard their test changes and quit the host. Then:
+
+```sh
+.venv/bin/python scripts/freecad_ui_profile.py restore \
+  --config "$HOME/Library/Preferences/FreeCAD/v27-1/user.cfg" \
+  --state-dir tmp/ui-profile-run \
+  --host-executable "$HOME/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/bin/freecad"
+```
+
+Restoration checks the original backup hash, writes its exact bytes/mode
+atomically and verifies the result before clearing the active state. Host
+changes made during the temporary session are deliberately discarded. A corrupt
+backup or different configuration path refuses restoration without changing
+the current file. Keep the backup and investigate such an error.
+
+Three file/configuration tests verify exact restoration after a simulated host
+rewrite, permission preservation, corrupt-backup refusal, malformed input and
+reuse protection. They are not native CAD/UI tests. A live running-host attempt
+also refused before creating a new profile. Current bounded native observations
+are in [prompt09 startup-profile evidence](../evidence/prompt09-startup-profile-gui.json).
+The profile is a test configuration, not a replacement host or a default-layout
+fix. Follow [progress](../progress.md) for the actual acceptance result.
