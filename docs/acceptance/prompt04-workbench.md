@@ -1,9 +1,11 @@
 # Prompt 04: workbench shell acceptance
 
-Date: 2026-11-14. Overall status: **BLOCKED on live GUI observation**.
-Implementation and developer installation exist. No live GUI acceptance pass is
-claimed. Computer Use returned: "Computer Use was not approved to use
-FreeCAD_1.1.4". No alternate UI automation was used to bypass that restriction.
+Date: 2026-11-14. Overall status: **BLOCKED on stable GUI completion**.
+Implementation and developer installation exist. The initial Computer Use
+permission blocker was resolved on continuation. Workbench load, empty-project
+display, visible sample creation and real selection inspection were observed.
+FreeCAD then terminated in Qt's macOS accessibility code. Remaining lifecycle
+checks are pending the [isolated runtime evaluation](freecad-runtime-upgrade.md).
 
 ## Implemented
 
@@ -27,7 +29,8 @@ FreeCAD_1.1.4". No alternate UI automation was used to bypass that restriction.
 | Ruff lint and formatting | Static checks | PASS: `make lint PYTHON=.venv/bin/python` |
 | Real host path probe, install/remove/reinstall | Live CLI/filesystem | PASS: [installer evidence](../evidence/prompt04-installer.json) |
 | Sample creation, metadata, diagnostics, object-detail formatter | Live FreeCAD console | PASS: [backend evidence](../evidence/prompt04-console.json); one valid 40 x 20 x 5 mm solid, 3999.999999999999 mm3 vs 4000 mm3 expected |
-| Workbench load, toolbar/menu, dock, actual selection and repeated activation | Live GUI | UNVERIFIED: Computer Use access unavailable |
+| Workbench load, toolbar/menu, dock and actual selected-object inspection | Live GUI | PASS: observed with Computer Use on continuation; see [GUI evidence](../evidence/prompt04-gui-crash.json) |
+| Repeated activation, selection clearing and complete dock/restart lifecycle | Live GUI | BLOCKED: native Qt accessibility failure; runtime candidate evaluation pending |
 
 Console formatting of a list of objects does not prove the GUI selection command
 works. Main-thread rejection in a core test does not prove GUI responsiveness.
@@ -59,8 +62,9 @@ documents or the parent Mod directory, and refuses to touch an unowned target.
 
 ## Required manual GUI smoke sequence
 
-Every item below remains **UNVERIFIED**. Record observed results and any errors
-before changing prompt 04 to PASS or starting prompt 05.
+Steps 1-4 were observed on continuation, except floating the dock in step 2.
+The complete sequence remains **UNVERIFIED** after the native crash. Record all
+remaining outcomes before changing prompt 04 to PASS or starting prompt 05.
 
 1. Start a fresh FreeCAD session and select AeroWorkbench. Confirm one entry in
    the selector, one AeroWorkbench menu, one toolbar and one project dock.

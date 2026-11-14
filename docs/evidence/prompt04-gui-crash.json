@@ -1,0 +1,91 @@
+{
+  "check_type": "observed native GUI failure",
+  "runtime": "FreeCAD 1.1.4 / Qt 6.8.3 / macOS 26.5 arm64",
+  "exception_type": "EXC_BAD_ACCESS",
+  "signal": "SIGSEGV",
+  "thread": 0,
+  "frames": [
+    {
+      "image": "libobjc.A.dylib",
+      "symbol": "objc_release"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "__RELEASE_OBJECTS_IN_THE_ARRAY__"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "-[__NSArrayM dealloc]"
+    },
+    {
+      "image": "libqcocoa.dylib",
+      "symbol": "-[QMacAccessibilityElement dealloc]"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "__RELEASE_OBJECTS_IN_THE_ARRAY__"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "-[__NSArrayM dealloc]"
+    },
+    {
+      "image": "libobjc.A.dylib",
+      "symbol": "AutoreleasePoolPage::releaseUntil(objc_object**)"
+    },
+    {
+      "image": "libobjc.A.dylib",
+      "symbol": "objc_autoreleasePoolPop"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "_CFAutoreleasePoolPop"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "__CFRunLoopPerCalloutARPEnd"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "__CFRunLoopDoSource0"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "__CFRunLoopDoSources0"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "__CFRunLoopRun"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "_CFRunLoopRunSpecificWithOptions"
+    },
+    {
+      "image": "HIToolbox",
+      "symbol": "RunCurrentEventLoopInMode"
+    },
+    {
+      "image": "HIToolbox",
+      "symbol": "ReceiveNextEventCommon"
+    }
+  ],
+  "source_report_filename": "freecad-2026-11-14-115322.ips",
+  "matching_upstream_reports": [
+    "https://github.com/FreeCAD/FreeCAD/issues/34140",
+    "https://github.com/FreeCAD/FreeCAD/issues/30720"
+  ],
+  "inference": "The local stack matches the reported Qt macOS accessibility crash family; a controlled candidate comparison is pending.",
+  "completed_gui_checks": [
+    "Workbench activation",
+    "Empty-project status and versions",
+    "Visible sample block creation",
+    "Real tree selection and stable-ID inspection"
+  ],
+  "unverified_gui_checks": [
+    "clearing an existing selection",
+    "dock reopen/float",
+    "ten activation cycles",
+    "clean restart after removal/reinstall"
+  ]
+}

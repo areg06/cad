@@ -220,3 +220,18 @@ external prerequisite. No prompt 05 work has started.
 
 Next eligible work: finish the prompt 04 GUI gate; prompt 05 follows only after it
 passes.
+
+### Prompt 04 continuation - native GUI and utility 44/45
+
+Computer Use access is now available. PASS observations: AeroWorkbench activated;
+one command set/menu/dock, expected no-document display and versions; visible
+sample creation; real tree selection and stable-ID inspection. The app then
+terminated during the selection-clear check. A sanitized macOS crash excerpt
+shows SIGSEGV/EXC_BAD_ACCESS in `QMacAccessibilityElement dealloc`. The source of
+the remaining blocker is now native host behavior, not permission.
+
+Current status remains BLOCKED. Utilities 44/45 are evaluating the official
+weekly-2026.11.11 macOS15-arm64 candidate in isolation, based on matching upstream
+reports. See `docs/acceptance/freecad-runtime-upgrade.md` for source links, exact
+asset/hash, compatibility checks and rollback. No candidate adoption or prompt 05
+implementation is claimed while these checks are pending.

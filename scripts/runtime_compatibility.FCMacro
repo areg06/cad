@@ -1,0 +1,97 @@
+"""Console fixture for comparing complete FreeCAD bundles during utility 45.
+
+Required environment: AWB_SOURCE_ROOT, AWB_FIXTURE_DIR, AWB_CHECK_OUTPUT and
+AWB_CHECK_MODE (baseline or candidate). Never overwrite the baseline on a
+candidate run. Run with isolated --user-cfg/--system-cfg and empty stdin.
+"""
+
+import json
+import math
+import os
+from pathlib import Path
+import sys
+import traceback
+
+import FreeCAD as App
+import Part
+
+sys.path.insert(0, str(Path(os.environ["AWB_SOURCE_ROOT"]) / "src"))
+
+from aeroworkbench.adapters.freecad.host import (
+    create_sample_document,
+    diagnostics,
+    document_summary,
+    selection_summary,
+)
+from aeroworkbench.domain.model import Project
+
+fixture_dir = Path(os.environ["AWB_FIXTURE_DIR"])
+fixture_dir.mkdir(parents=True, exist_ok=True)
+mode = os.environ["AWB_CHECK_MODE"]
+output = Path(os.environ["AWB_CHECK_OUTPUT"])
+result = {"status": "FAIL", "mode": mode, "gui_observed": False}
+document = None
+try:
+    result["diagnostics"] = diagnostics()
+    result["host_app_data_dir"] = App.getUserAppDataDir()
+    reference_box = Part.makeBox(10.0, 20.0, 3.0)
+    assert reference_box.isValid() and len(reference_box.Solids) == 1
+    assert math.isclose(reference_box.Volume, 600.0, rel_tol=0, abs_tol=1e-8)
+    result["reference_box_volume_mm3"] = reference_box.Volume
+
+    if mode == "baseline":
+        document = create_sample_document()
+    elif mode == "candidate":
+        document = App.openDocument(str(fixture_dir / "baseline.FCStd"))
+        manifest = json.loads((fixture_dir / "baseline.json").read_text())
+        assert document.getObject("AeroProject").ProjectJSON == manifest["project_json"]
+        assert document.getObject("SampleBlock").StableId == manifest["solid_id"]
+        result["baseline_reopen"] = "PASS"
+    else:
+        raise ValueError("Unsupported compatibility check mode")
+
+    box = document.getObject("SampleBlock")
+    assert box.Shape.isValid() and len(box.Shape.Solids) == 1
+    assert math.isclose(box.Shape.Volume, 4000.0, rel_tol=0, abs_tol=1e-8)
+    bounds = box.Shape.BoundBox
+    dimensions = [bounds.XLength, bounds.YLength, bounds.ZLength]
+    assert all(math.isclose(a, b, rel_tol=0, abs_tol=1e-9)
+               for a, b in zip(dimensions, [40.0, 20.0, 5.0]))
+    project_json = document.getObject("AeroProject").ProjectJSON
+    project = Project.from_json(project_json)
+    assert project.geometry.number == 0
+    result.update(
+        sample_volume_mm3=box.Shape.Volume,
+        dimensions_mm=dimensions,
+        project_summary=document_summary(document),
+        selection_details=selection_summary([box]),
+    )
+    if mode == "baseline":
+        if (fixture_dir / "baseline.FCStd").exists():
+            raise FileExistsError("Refusing to overwrite a baseline fixture")
+        document.saveAs(str(fixture_dir / "baseline.FCStd"))
+        (fixture_dir / "baseline.json").write_text(json.dumps({
+            "project_json": project_json, "solid_id": box.StableId,
+            "expected_volume_mm3": 4000.0, "expected_dimensions_mm": [40.0, 20.0, 5.0],
+            "volume_abs_tolerance_mm3": 1e-8, "dimension_abs_tolerance_mm": 1e-9,
+        }, indent=2) + "\n")
+    App.closeDocument(document.Name)
+    document = None
+
+    # The candidate must also create its own document through the same backend.
+    if mode == "candidate":
+        document = create_sample_document()
+        fresh_box = document.getObject("SampleBlock")
+        assert fresh_box.Shape.isValid() and len(fresh_box.Shape.Solids) == 1
+        assert math.isclose(fresh_box.Shape.Volume, 4000.0, rel_tol=0, abs_tol=1e-8)
+        assert document_summary(document)["revision"] == "0"
+        result["new_sample_creation"] = "PASS"
+    result["status"] = "PASS"
+except Exception:
+    result["error"] = traceback.format_exc()
+finally:
+    if document is not None:
+        App.closeDocument(document.Name)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))

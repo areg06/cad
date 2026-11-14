@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "mode": "baseline",
+  "gui_observed": false,
+  "diagnostics": {
+    "freecad": "1.1.4",
+    "python": "3.11.14",
+    "qt": "6.8.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "host_app_data_dir": "/Users/aregkhachatryan/Library/Application Support/FreeCAD/v1-1/",
+  "reference_box_volume_mm3": 599.9999999999999,
+  "sample_volume_mm3": 3999.999999999999,
+  "dimensions_mm": [
+    40.0,
+    20.0,
+    5.0
+  ],
+  "project_summary": {
+    "project": "AeroWorkbenchSample",
+    "revision": "0",
+    "status": "Sample project ready"
+  },
+  "selection_details": [
+    {
+      "name": "SampleBlock",
+      "label": "Sample block (40 x 20 x 5 mm)",
+      "type": "Part::Feature",
+      "id": "1ceb3304-b675-49f8-afb0-b304e6393eb6"
+    }
+  ]
+}

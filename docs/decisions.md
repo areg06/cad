@@ -91,3 +91,13 @@ The shell is implemented and installed, but console checks do not satisfy GUI
 acceptance. Computer Use did not approve FreeCAD access. Preserve prompt 04 as
 BLOCKED until the [manual/live GUI checks](acceptance/prompt04-workbench.md) are
 observed. Do not advance to prompt 05 or invent an observation.
+
+## 2026-11-14 - Native accessibility failure and isolated host candidate
+
+The permission blocker resolved, but the stable GUI encountered a native Qt
+accessibility crash after successful sample/selection checks. Investigate under
+utilities 44/45 on `fix/freecad-macos-accessibility`, preserving the original
+1.1.4 app. Evaluate official weekly-2026.11.11 in project tmp with unchanged
+geometry/test criteria. Adopt only after actual host/core and GUI checks pass.
+[Evaluation and rollback](acceptance/freecad-runtime-upgrade.md) records the
+matching upstream reports and remaining checks. The GUI gate is still open.
