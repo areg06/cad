@@ -1,0 +1,38 @@
+# AeroWorkbench
+
+An aviation CAD application built first as a FreeCAD workbench, with an
+independent Python domain/command layer, an embedded Codex assistant and a real
+terminal. The project is being implemented through the supplied numbered
+playbook; see [progress](docs/progress.md) for actual supported capabilities.
+
+The initial repository is a skeleton. It does not yet create CAD geometry or
+connect to Codex. FreeCAD and solver packages are not Python dependencies of
+the core.
+
+## Develop the core
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]'
+make test PYTHON=.venv/bin/python
+make lint PYTHON=.venv/bin/python
+```
+
+Without installing any dependencies, run `make test` with a compatible Python.
+Python 3.10 is the provisional syntax floor, subject to the installed FreeCAD
+runtime audit in prompt 02; the system Python is not assumed to be the host's
+interpreter. Never install a second Qt into FreeCAD.
+
+## Code boundaries
+
+| Package | Responsibility |
+| --- | --- |
+| `domain` | Host-independent units, geometry parameters and project schemas |
+| `commands` | Validated, transport-independent operations |
+| `adapters/freecad` | Host geometry, GUI, main-thread scheduling and persistence |
+| `adapters/codex` | Codex protocol/process integration |
+| `workers` | Background job contracts, with one heavy worker by default |
+
+Adapters are intentionally empty until their numbered implementation tasks.
+See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
+[decisions](docs/decisions.md) and [working rules](AGENTS.md).

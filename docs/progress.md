@@ -1,0 +1,136 @@
+# AeroWorkbench progress
+
+Record observed evidence, not predicted outcomes. Status meanings:
+
+- `PENDING`: not attempted or not yet verified.
+- `PASS`: the task's required completion gate has observed supporting evidence.
+- `BLOCKED`: an identified prerequisite prevents required completion.
+- `FAIL`: a performed check failed; record the cause and recovery evidence.
+
+Evidence must identify whether a check is a document check, automated core test,
+mock integration, live integration, manual observation or physical measurement.
+An unrun check remains pending. Preserve earlier results when adding later work.
+
+## Prompt 00 - Establish the project working rules
+
+Date: 2026-11-14 (Asia/Yerevan).
+
+Status: PASS - working rules and project records exist; no later build step
+has started.
+
+Authorized scope: prompt 00 only, following the user's confirmation. Reference:
+`/Users/aregkhachatryan/Downloads/aviation_cad_codex_prompt_playbook.pdf`, page 5.
+
+### Initial inspection
+
+- The project directory `/Users/aregkhachatryan/Desktop/CAD` was empty,
+  including hidden entries, before this task.
+- No applicable `AGENTS.md` existed in the project or its ancestor directories.
+- `git rev-parse --show-toplevel` found no enclosing Git repository.
+- Read the prompt 00 source text before writing these records.
+
+### Changed files
+
+- `AGENTS.md`: project context, working rules, evidence requirements and scope.
+- `docs/decisions.md`: accepted working agreement, reported inputs and unknowns.
+- `docs/progress.md`: this task's progress and evidence record.
+
+### Completion checks
+
+| Check | Type | Result and evidence |
+| --- | --- | --- |
+| Required records exist and are readable | Automated document check | PASS: Python `pathlib` read all three files as UTF-8, with headings and final newlines. |
+| Working rules cover prompt 00 | Document review and automated coverage check | PASS: compared the records to the extracted page 5 text; assertions confirmed task scope, preservation, documented/versioned APIs, no invented results, units/geometry, GUI-thread mutations, one heavy worker, credentials, evidence labels, failure handling, reporting and restricted external actions. |
+| Existing work preserved | Directory inspection | PASS: the initial directory was empty; no existing project files were replaced. |
+| No later step started | Automated file inventory | PASS: recursive inventory contained exactly `AGENTS.md`, `docs/decisions.md` and `docs/progress.md`; `.git` was absent. |
+
+The document-check command completed with exit code 0. This is documentation
+evidence only; it is not a mock or live application integration test.
+
+### Limitations
+
+This is a documentation gate. Environment versions, live FreeCAD/Codex operation,
+application code, GUI behavior, solvers and physical output have not been checked.
+No runtime acceptance evidence is claimed.
+
+### Next eligible prompt
+
+01 - Bootstrap scope and repository, when the user instructs that task. Its
+full 00-42 progress tracker belongs to prompt 01.
+
+## Sequential build tracker
+
+The user's continuation instruction authorizes each eligible prompt in order.
+The prompt 00 entry above is historical; later gates do not change its result.
+
+| Prompt | Task | Status |
+| --- | --- | --- |
+| 00 | Establish the project working rules | PASS |
+| 01 | Bootstrap scope and repository | PASS |
+| 02 | Audit and prepare macOS dependencies | PENDING |
+| 03 | Define units, frames and project schemas | PENDING |
+| 04 | Create the FreeCAD workbench shell | PENDING |
+| 05 | Implement read-only inspection commands | PENDING |
+| 06 | Add transactional editing and undo | PENDING |
+| 07 | Implement airfoil generation and import | PENDING |
+| 08 | Build the first parameterized wing | PENDING |
+| 09 | Connect manual parameter editing | PENDING |
+| 10 | Make persistence and references durable | PENDING |
+| 11 | Add recovery and memory instrumentation | PENDING |
+| 12 | Add mechanical parts and fuselage sections | PENDING |
+| 13 | Expose the command service through MCP | PENDING |
+| 14 | Prove direct Codex CLI operation | PENDING |
+| 15 | Implement the app-server adapter | PENDING |
+| 16 | Build the assistant panel | PENDING |
+| 17 | Embed a real terminal | PENDING |
+| 18 | Test agent edits and concurrency | PENDING |
+| 19 | Implement verified export | PENDING |
+| 20 | Split parts and prepare a print trial | PENDING |
+| 21 | Add realistic rendering | PENDING |
+| 22 | Verify the CAD, Codex and print release | PENDING |
+| 23 | Implement the analysis job system | PENDING |
+| 24 | Integrate isolated airfoil analysis | PENDING |
+| 25 | Integrate OpenVSP and VSPAERO | PENDING |
+| 26 | Build comparison and results views | PENDING |
+| 27 | Create aerodynamic regression benchmarks | PENDING |
+| 28 | Add a remote-worker option | PENDING |
+| 29 | Run a reference SU2 case | PENDING |
+| 30 | Implement the geometry-to-mesh workflow | PENDING |
+| 31 | Add CFD quality checks and a 3D benchmark | PENDING |
+| 32 | Integrate structural analysis with a beam | PENDING |
+| 33 | Add modal and thermal benchmark cases | PENDING |
+| 34 | Implement assemblies, mass and balance | PENDING |
+| 35 | Map aerodynamic loads to structures | PENDING |
+| 36 | Add bounded performance and stability studies | PENDING |
+| 37 | Build engine display components | PENDING |
+| 38 | Select and scope the engine physics | PENDING |
+| 39 | Add bounded parameter sweeps | PENDING |
+| 40 | Implement constrained design optimization | PENDING |
+| 41 | Package for macOS and document upgrades | PENDING |
+| 42 | Audit the integrated application | PENDING |
+
+## Prompt 01 - Bootstrap scope and repository
+
+Date: 2026-11-14. Status: PASS.
+
+Changes: local Git repository on `main`, package skeleton, `pyproject.toml`,
+Makefile, import boundary test, README, product scope, ADR 0001, continuation
+authorization in AGENTS/decisions, and the complete 00-42 tracker.
+
+The package contains no CAD or solver implementation. Host compatibility remains
+for prompt 02. Next eligible prompt after this gate: 02.
+
+Prompt 01 evidence:
+
+- PASS (packaging): project-local Python 3.13 virtual environment installed the
+  editable pure-Python package and Ruff 0.14.14; no runtime dependencies or solver
+  stack were installed.
+- PASS (automated core check): `make test PYTHON=.venv/bin/python` ran one
+  subprocess import test with site packages disabled and FreeCAD/Qt imports
+  forbidden. All package boundaries imported successfully.
+- PASS (format/lint): `make lint PYTHON=.venv/bin/python`. An initial import-order
+  finding was fixed before the passing rerun.
+- PASS (document inventory): all 43 tracker rows, scope, architecture, README and
+  separate package boundaries exist.
+- Limitation: only Python 3.13 has been exercised; FreeCAD compatibility is
+  unverified until prompt 02. Next prompt: 02.
