@@ -1,1 +1,1 @@
-"""FreeCAD integration boundary; host initialization starts in prompt 04."""
+"""FreeCAD adapter with explicit host startup and no import-time GUI dependency."""

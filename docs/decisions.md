@@ -78,3 +78,16 @@ separate immutable geometry/view records, and aircraft FRD to CAD FLU rotation
 [Units and frames](units-and-frames.md) specifies signs, ranges and tolerances.
 Solver transforms remain adapter-specific future requirements; no solver or
 physics result is implemented. Revision allocation and undo policy are prompt 06.
+
+## 2026-11-14 - Prompt 04 developer workbench and GUI gate
+
+The developer install probes the selected FreeCAD runtime for its real app-data
+directory and owns only a symlink to this checkout. Removal/reinstallation was
+verified; it does not replace unrelated workbenches. Host imports remain lazy,
+GUI work stays within the FreeCAD adapter, and the project dock uses a single
+main-window-owned instance with no timers or application-created signal hooks.
+
+The shell is implemented and installed, but console checks do not satisfy GUI
+acceptance. Computer Use did not approve FreeCAD access. Preserve prompt 04 as
+BLOCKED until the [manual/live GUI checks](acceptance/prompt04-workbench.md) are
+observed. Do not advance to prompt 05 or invent an observation.

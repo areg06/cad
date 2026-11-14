@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "check_type": "live host path discovery and owned symlink lifecycle",
+  "steps": [
+    {
+      "action": "install",
+      "exit_code": 0,
+      "output": "Developer workbench installed: /Users/aregkhachatryan/Library/Application Support/FreeCAD/v1-1/Mod/AeroWorkbench -> /Users/aregkhachatryan/Desktop/CAD/freecad/AeroWorkbench\nRestart FreeCAD to refresh the workbench list.",
+      "error": ""
+    },
+    {
+      "action": "remove",
+      "exit_code": 0,
+      "output": "Owned link removed\nRestart FreeCAD to refresh the workbench list.",
+      "error": ""
+    },
+    {
+      "action": "install",
+      "exit_code": 0,
+      "output": "Developer workbench installed: /Users/aregkhachatryan/Library/Application Support/FreeCAD/v1-1/Mod/AeroWorkbench -> /Users/aregkhachatryan/Desktop/CAD/freecad/AeroWorkbench\nRestart FreeCAD to refresh the workbench list.",
+      "error": ""
+    }
+  ]
+}

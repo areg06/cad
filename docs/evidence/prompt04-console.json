@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "check_type": "live console backend, not GUI",
+  "volume_mm3": 3999.999999999999,
+  "dimensions_mm": [
+    40.0,
+    20.0,
+    5.0
+  ],
+  "project_summary": {
+    "project": "AeroWorkbenchSample",
+    "revision": "0",
+    "status": "Sample project ready"
+  },
+  "selection_formatter": [
+    {
+      "name": "SampleBlock",
+      "label": "Sample block (40 x 20 x 5 mm)",
+      "type": "Part::Feature",
+      "id": "8dc74fd5-bcc5-48f2-810d-362fc8aa0d7c"
+    }
+  ],
+  "diagnostics": {
+    "freecad": "1.1.4",
+    "python": "3.11.14",
+    "qt": "6.8.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "gui_observed": false
+}

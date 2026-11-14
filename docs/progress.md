@@ -69,7 +69,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 01 | Bootstrap scope and repository | PASS |
 | 02 | Audit and prepare macOS dependencies | PASS |
 | 03 | Define units, frames and project schemas | PASS |
-| 04 | Create the FreeCAD workbench shell | PENDING |
+| 04 | Create the FreeCAD workbench shell | BLOCKED |
 | 05 | Implement read-only inspection commands | PENDING |
 | 06 | Add transactional editing and undo | PENDING |
 | 07 | Implement airfoil generation and import | PENDING |
@@ -185,3 +185,38 @@ documentation, `tests/test_domain.py`, README and `docs/units-and-frames.md`.
   geometry or operating envelope.
 
 Next eligible prompt: 04.
+
+## Prompt 04 - Create the FreeCAD workbench shell
+
+Date: 2026-11-14. Status: BLOCKED on required live GUI observation.
+
+Implemented: `freecad/AeroWorkbench/Init.py`/`InitGui.py`, lazy FreeCAD host,
+workbench and dock modules, command icons, developer installation/removal,
+worker-thread/installer ownership tests, README and
+`docs/acceptance/prompt04-workbench.md`.
+
+- PASS (automated core): 14 tests on developer Python 3.13.0 and host Python
+  3.11.14, including GUI-free imports, protected unowned workbenches, reversible
+  symlink lifecycle and rejection of worker-thread host operations.
+- PASS (static): Ruff lint/format checks across src, tests, scripts and FreeCAD
+  entry files. Initial formatting findings were fixed before final checks.
+- PASS (live CLI installer): actual host app-data path probed; install, remove
+  and reinstall each exited 0. Final developer symlink remains installed.
+  Evidence: `docs/evidence/prompt04-installer.json`.
+- PASS (live FreeCAD console backend): creates two objects (metadata and a valid
+  40 x 20 x 5 mm sample solid), volume 3999.999999999999 mm3 vs 4000 expected,
+  revision 0, stable-ID object formatter and version diagnostics. Tolerances:
+  1e-8 mm3 volume and 1e-9 mm dimensions. Temporary document closed unsaved.
+  Evidence: `docs/evidence/prompt04-console.json`.
+- BLOCKED (GUI gate): Computer Use returned "Computer Use was not approved to
+  use FreeCAD_1.1.4". Actual workbench load, native selection, panel behavior,
+  responsive interactions and absence of duplicate UI elements are unverified.
+  No alternate UI automation bypassed that restriction.
+
+The exact clean-session launch, removal/reinstall commands and unverified manual
+smoke sequence are in the acceptance report. Native UI observations, either with
+approved Computer Use access or recorded manual results, are the remaining
+external prerequisite. No prompt 05 work has started.
+
+Next eligible work: finish the prompt 04 GUI gate; prompt 05 follows only after it
+passes.

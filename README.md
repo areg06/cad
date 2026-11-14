@@ -7,8 +7,11 @@ playbook; see [progress](docs/progress.md) for actual supported capabilities.
 
 The core currently supports validated project/wing schemas, explicit units and
 frames, stable IDs and JSON round trips. See [units and frames](docs/units-and-frames.md).
-Workbench geometry and Codex integration are not implemented yet. FreeCAD and
-solver packages are not Python dependencies of the core.
+The workbench shell is installed for development, with a tested sample-block
+backend; its live GUI acceptance remains unverified. Follow the
+[launch and GUI checks](docs/acceptance/prompt04-workbench.md). Parametric wings
+and Codex integration are later tasks. FreeCAD and solver packages are not
+Python dependencies of the core.
 
 ## Develop the core
 
@@ -35,6 +38,7 @@ Never install a second Qt into FreeCAD.
 | `adapters/codex` | Codex protocol/process integration |
 | `workers` | Background job contracts, with one heavy worker by default |
 
-Adapters are intentionally empty until their numbered implementation tasks.
+The FreeCAD adapter contains the initial shell. The Codex and worker packages
+remain boundaries for their later numbered implementation tasks.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).
