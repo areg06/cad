@@ -136,3 +136,25 @@ and no mass is assumed. Minimal command/duration/status logging excludes request
 and result contents. The [inspection contract](inspection-commands.md) and live
 evidence distinguish console-injected selection from actual native GUI selection
 and prove that reads preserve clean and dirty document state.
+
+## 2026-11-14 - Prompt 06 transactions and revision policy
+
+Use one typed edit batch per native FreeCAD transaction, main-thread execution
+and one process-wide nonblocking mutation lock. UI sample creation/managed
+undo/redo and future transport calls share service composition. Require enabled
+undo, a recomputed document and no external application/document transaction.
+Reads reject an active transaction. Bound edit batches to 100 actions.
+
+Use restored snapshot revision UUIDs through native undo/redo, with a fresh UUID
+for each new edit/branch. Human revision numbers may repeat across branches;
+stale comparisons must use UUIDs. Project-record assignment is transactional;
+on-disk saving remains prompt 10. Simple box parameters are independent typed
+inputs and native Part::Box dimensions; no wing schema change is needed yet.
+
+Native abort leaves touched flags, so restore those flags and the captured GUI
+Modified state after native rollback. Separate console and GUI API acceptance
+checks compare full payloads and states. Native new changes clear redo before
+commit and abort does not restore it. Reject edits with pending redo unless
+discard_redo=True explicitly permits branch-history loss, even on a failed branch
+attempt. This makes the observed host behavior part of the command contract,
+rather than silently losing redo. See [transaction policy/evidence](transactional-editing.md).

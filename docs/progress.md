@@ -71,7 +71,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 03 | Define units, frames and project schemas | PASS |
 | 04 | Create the FreeCAD workbench shell | PASS |
 | 05 | Implement read-only inspection commands | PASS |
-| 06 | Add transactional editing and undo | PENDING |
+| 06 | Add transactional editing and undo | PASS |
 | 07 | Implement airfoil generation and import | PENDING |
 | 08 | Build the first parameterized wing | PENDING |
 | 09 | Connect manual parameter editing | PENDING |
@@ -310,3 +310,46 @@ reproduction and limits: `docs/inspection-commands.md`. No mass, network transpo
 manual-edit revision synchronization or physical/engineering acceptance claimed.
 
 Next eligible prompt: 06 - transactional editing and undo.
+
+## Prompt 06 - Transactional editing and undo
+
+Date: 2026-11-14. Status: PASS.
+
+Changed: pure box dimensions and typed create/edit/delete batches, expected UUID
+revision, native transaction adapter/shared service composition, GUI sample and
+managed undo/redo commands/icons, focused core/live tests and transaction docs.
+
+- PASS (core/static): 20 tests on developer Python 3.13.0 and host Python
+  3.13.18, GUI-free imports, strict edit contracts, Ruff lint/format.
+- PASS (live console and separate GUI API): creation, dimensional edits, grouped
+  undo/redo, deletion undo/redo, stale requests, fresh branch UUID and reentrant
+  rejection. Independent box volumes 600, 720, 40, 480 and 1800 mm3 with 1e-8
+  mm3 tolerance; dimensions 1e-9 mm tolerance.
+- PASS (live rollback): fail after the first action and compare complete native
+  payloads, object count, parameters/shapes, metadata revision, touched/GUI
+  Modified state and history. Injected failures after actual recompute, invalid
+  shape generation and project-record assignment all restore these states.
+  Injections are labeled; no disk-full/file-save pass is claimed.
+- FAIL then PASS (native redo policy): host abort restores geometry but drops
+  pending redo after any new change. Preserved the original failure record.
+  New edits now reject pending redo without mutation unless the typed request
+  explicitly sets discard_redo=True. Explicit branch attempts permit redo loss
+  even if they fail; snapshot geometry/parameters/revision still roll back.
+- PASS (native GUI controls): one set of five toolbar commands, transactional
+  sample at revision 1, undo visibly removes the solid/restores revision 0,
+  redo visibly restores it/revision 1. Screenshot verification resolved stale
+  accessibility rows after history operations. Generated sample closed unsaved.
+
+Revision policy: restored snapshot UUIDs/numbers through undo/redo, fresh UUID on
+each new edit/branch; display numbers may repeat across branches. Staleness uses
+the UUID. No monotonic historical revision allocator is claimed. Native APIs
+verified on the installed dev host include transaction methods, application-wide
+transaction query, touched-state purge and GUI Modified property.
+
+Evidence: `prompt06-console.json`, `prompt06-gui-api.json`,
+`prompt06-gui-controls.json`, `prompt06-native-redo-behavior.json` under
+`docs/evidence/`. Contract, reproduction, explicit redo policy and limits are in
+`docs/transactional-editing.md`. No automatic on-disk save or arbitrary-shape edit
+capability is claimed.
+
+Next eligible prompt: 07 - airfoil generation and import.

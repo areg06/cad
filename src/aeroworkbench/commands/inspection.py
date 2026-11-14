@@ -1,12 +1,17 @@
 """Typed inspection contracts and dispatcher, independent of host and transport."""
 
+from __future__ import annotations
+
 import logging
 from dataclasses import asdict, dataclass
 from enum import Enum
 from time import perf_counter
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
 
 from aeroworkbench.domain.validation import integer, stable_id
+
+if TYPE_CHECKING:
+    from .editing import MutationOutcome
 
 LOG = logging.getLogger("aeroworkbench.commands")
 
@@ -21,6 +26,15 @@ class ErrorCode(str, Enum):
     WRONG_THREAD = "wrong_thread"
     INVALID_REQUEST = "invalid_request"
     HOST_ERROR = "host_error"
+    BUSY = "busy"
+    UNRECOMPUTED_DOCUMENT = "unrecomputed_document"
+    UNDO_DISABLED = "undo_disabled"
+    GEOMETRY_INVALID = "geometry_invalid"
+    PERSISTENCE_FAILED = "persistence_failed"
+    RECOMPUTE_FAILED = "recompute_failed"
+    HISTORY_UNAVAILABLE = "history_unavailable"
+    REDO_PENDING = "redo_pending"
+    RECOVERY_FAILED = "recovery_failed"
 
 
 @dataclass(frozen=True)
@@ -152,7 +166,7 @@ InspectionData = (
 class CommandResult:
     command: str
     status: str
-    data: InspectionData | None = None
+    data: InspectionData | MutationOutcome | None = None
     error: CommandError | None = None
 
     def to_dict(self):
@@ -174,6 +188,11 @@ class Dispatcher:
             MeasureObject: ("measure_object", backend.measure_object),
             ValidateGeometry: ("validate_geometry", backend.validate_geometry),
         }
+
+    def register(self, request_type, name, handler):
+        if request_type in self._handlers:
+            raise ValueError("Request type already registered")
+        self._handlers[request_type] = (name, handler)
 
     def execute(self, request) -> CommandResult:
         started = perf_counter()

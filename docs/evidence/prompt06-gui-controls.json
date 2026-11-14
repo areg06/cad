@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "kind": "live native GUI controls through Computer Use",
+  "runtime": "FreeCAD 27.1.0dev / Python 3.13.18 / Qt 6.11.3 arm64",
+  "commands": [
+    "Create sample",
+    "Inspect selection",
+    "Project panel",
+    "Undo geometry",
+    "Redo geometry"
+  ],
+  "create": {
+    "visible_solid": true,
+    "revision": 1
+  },
+  "undo": {
+    "visible_solid": false,
+    "revision": 0
+  },
+  "redo": {
+    "visible_solid": true,
+    "revision": 1
+  },
+  "verification": "AX project revision and actual screenshots of empty/restored viewport and model tree",
+  "accessibility_limitation": "Recreated model-tree rows were absent in AX text after history operations; screenshot confirmed actual solid/tree restoration.",
+  "sample_closed_unsaved": true
+}

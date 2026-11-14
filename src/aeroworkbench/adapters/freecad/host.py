@@ -61,6 +61,26 @@ def create_sample_document():
         raise
 
 
+def create_project_document(name="AeroWorkbenchSample"):
+    """Initialize a managed document; later solid edits go through the service."""
+    ensure_main_thread()
+    import FreeCAD as App
+
+    doc = App.newDocument(name)
+    try:
+        doc.UndoMode = 1
+        metadata = doc.addObject("App::FeaturePython", "AeroProject")
+        metadata.Label = "AeroWorkbench project"
+        metadata.addProperty("App::PropertyString", "ProjectJSON", "AeroWorkbench")
+        metadata.ProjectJSON = Project(name=doc.Label).to_json()
+        metadata.setEditorMode("ProjectJSON", 1)
+        doc.recompute()
+        return doc
+    except Exception:
+        App.closeDocument(doc.Name)
+        raise
+
+
 def document_summary(doc):
     """Inspect metadata without recomputing or changing document state."""
     if doc is None:

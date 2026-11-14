@@ -1,0 +1,251 @@
+"""Real transaction/undo acceptance. Run separately in console and GUI hosts.
+
+Requires AWB_SOURCE_ROOT, AWB_FIXTURE_DIR, AWB_EVIDENCE_FILE. Faults are trusted
+adapter injections into actual native transactions, never mocked CAD responses.
+"""
+
+import hashlib
+import io
+import json
+import os
+import sys
+import traceback
+import zipfile
+from pathlib import Path
+
+import Part
+
+import FreeCAD as App
+
+sys.path.insert(0, str(Path(os.environ["AWB_SOURCE_ROOT"]) / "src"))
+
+from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.commands.editing import (
+    ApplyEdits,
+    CreateBox,
+    DeleteObject,
+    EditBox,
+    Redo,
+    Undo,
+)
+from aeroworkbench.commands.inspection import ErrorCode, GetProjectState, MeasureObject
+from aeroworkbench.domain.primitives import BoxDimensions
+from aeroworkbench.domain.validation import new_id
+
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+fixture = Path(os.environ["AWB_FIXTURE_DIR"])
+fixture.mkdir(parents=True, exist_ok=True)
+report = {"status": "FAIL", "diagnostics": diagnostics(), "checks": []}
+doc = None
+
+
+def state():
+    result = service.execute(GetProjectState())
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def revision():
+    return state().revision.id
+
+
+def execute(request, code=None, dispatcher=None):
+    result = (dispatcher or service).execute(request)
+    if code is None:
+        assert result.status == "ok", result.to_dict()
+        return result.data
+    assert result.status == "error" and result.error.code == code, result.to_dict()
+
+
+def snapshot():
+    with zipfile.ZipFile(io.BytesIO(doc.dumpContent(9))) as archive:
+        payload = {
+            n: hashlib.sha256(archive.read(n)).hexdigest()
+            for n in sorted(archive.namelist())
+        }
+    result = {
+        "payload": payload,
+        "states": [(o.Name, list(o.State)) for o in doc.Objects],
+        "touched": doc.isTouched(),
+        "undo": doc.UndoCount,
+        "redo": doc.RedoCount,
+        "undo_names": doc.UndoNames,
+        "redo_names": doc.RedoNames,
+        "pending": doc.HasPendingTransaction,
+    }
+    if App.GuiUp:
+        import FreeCADGui as Gui
+
+        result["gui_modified"] = Gui.getDocument(doc.Name).Modified
+    return result
+
+
+def measure(object_id, dimensions, volume):
+    result = execute(MeasureObject(object_id))
+    assert all(abs(a - b) <= 1e-9 for a, b in zip(result.dimensions, dimensions))
+    assert abs(result.volume.value - volume) <= 1e-8
+    assert result.solid_count == 1 and result.kernel_valid
+
+
+def rollback_check(actions, code, dispatcher=None, label=""):
+    before = snapshot()
+    execute(ApplyEdits(actions, expected_revision=revision()), code, dispatcher)
+    after = snapshot()
+    assert before == after, {"case": label, "before": before, "after": after}
+    report["checks"].append(
+        {"case": label, "status": "PASS", "full_state_preserved": True}
+    )
+
+
+try:
+    doc = create_project_document("AeroTransactionAcceptance")
+    service = create_dispatcher(lambda: doc)
+    r0 = revision()
+    a = CreateBox(BoxDimensions(10, 20, 3), label="Transactional box A")
+    r1 = execute(ApplyEdits((a,), expected_revision=r0)).revision.id
+    measure(a.object_id, (10, 20, 3), 600)
+    assert state().revision.number == 1 and len(doc.Objects) == 2
+    before = snapshot()
+    execute(
+        ApplyEdits((CreateBox(BoxDimensions(1, 1, 1)),), expected_revision=r0),
+        ErrorCode.STALE_REVISION,
+    )
+    assert before == snapshot()
+    doc.saveAs(str(fixture / "transaction-box.FCStd"))
+    if App.GuiUp:
+        import FreeCADGui as Gui
+
+        # App.saveAs writes the file; synchronize the verified GUI dirty flag.
+        Gui.getDocument(doc.Name).Modified = False
+        assert not Gui.getDocument(doc.Name).Modified
+    rollback_check(
+        (EditBox(a.object_id, BoxDimensions(30, 20, 3)), DeleteObject(new_id())),
+        ErrorCode.MISSING_OBJECT,
+        label="failure after first action, clean GUI flag",
+    )
+    b = CreateBox(BoxDimensions(2, 4, 5), label="Transactional box B")
+    r2 = execute(
+        ApplyEdits(
+            (EditBox(a.object_id, BoxDimensions(12, 20, 3)), b), expected_revision=r1
+        )
+    ).revision.id
+    measure(a.object_id, (12, 20, 3), 720)
+    measure(b.object_id, (2, 4, 5), 40)
+    assert len(doc.Objects) == 3 and state().revision.number == 2
+    assert execute(Undo(expected_revision=r2)).revision.id == r1
+    measure(a.object_id, (10, 20, 3), 600)
+    assert len(doc.Objects) == 2
+    rollback_check(
+        (EditBox(a.object_id, BoxDimensions(30, 20, 3)), DeleteObject(new_id())),
+        ErrorCode.REDO_PENDING,
+        label="pending redo rejects new edits without mutation",
+    )
+    assert execute(Redo(expected_revision=r1)).revision.id == r2
+    measure(a.object_id, (12, 20, 3), 720)
+    measure(b.object_id, (2, 4, 5), 40)
+    report["checks"].append({"case": "grouped undo/redo", "status": "PASS"})
+    r3 = execute(
+        ApplyEdits((DeleteObject(b.object_id),), expected_revision=r2)
+    ).revision.id
+    execute(MeasureObject(b.object_id), ErrorCode.MISSING_OBJECT)
+    execute(Undo(expected_revision=r3))
+    measure(b.object_id, (2, 4, 5), 40)
+    execute(Redo(expected_revision=r2))
+    execute(MeasureObject(b.object_id), ErrorCode.MISSING_OBJECT)
+    execute(Undo(expected_revision=r3))
+    branch = execute(
+        ApplyEdits(
+            (EditBox(a.object_id, BoxDimensions(8, 20, 3)),),
+            expected_revision=r2,
+            discard_redo=True,
+        )
+    ).revision
+    assert branch.id != r3 and branch.number == 3
+    execute(Redo(expected_revision=branch.id), ErrorCode.HISTORY_UNAVAILABLE)
+    execute(GetProjectState(expected_revision=r3), ErrorCode.STALE_REVISION)
+    measure(a.object_id, (8, 20, 3), 480)
+    report["checks"].append(
+        {"case": "delete history and new branch UUID", "status": "PASS"}
+    )
+
+    def fail_recompute(document):
+        document.recompute()
+        raise RuntimeError("injected recompute failure after actual host work")
+
+    def invalidate_shape(document):
+        document.recompute()
+        for obj in document.Objects:
+            if getattr(obj, "StableId", None) == a.object_id:
+                obj.Shape = Part.Shape()
+        document.purgeTouched()
+
+    def fail_persistence(document, project):
+        document.getObject("AeroProject").ProjectJSON = project.to_json()
+        raise OSError("injected record persistence failure after actual write")
+
+    actions = (EditBox(a.object_id, BoxDimensions(30, 20, 3)),)
+    for label, code, dependencies in (
+        (
+            "recompute failure",
+            ErrorCode.RECOMPUTE_FAILED,
+            {"recompute": fail_recompute},
+        ),
+        (
+            "actual null shape after recompute",
+            ErrorCode.GEOMETRY_INVALID,
+            {"recompute": invalidate_shape},
+        ),
+        (
+            "record persistence failure after write",
+            ErrorCode.PERSISTENCE_FAILED,
+            {"write_project": fail_persistence},
+        ),
+    ):
+        rollback_check(
+            actions, code, create_dispatcher(lambda: doc, **dependencies), label
+        )
+
+    nested = []
+    nested_revision = revision()
+
+    def reentrant(document):
+        attempted = service.execute(
+            ApplyEdits(
+                (CreateBox(BoxDimensions(1, 1, 1)),), expected_revision=nested_revision
+            )
+        )
+        assert attempted.error.code == ErrorCode.BUSY
+        assert service.execute(GetProjectState()).error.code == ErrorCode.BUSY
+        nested.append(attempted.error.code.value)
+        document.recompute()
+
+    execute(
+        ApplyEdits(actions, expected_revision=revision()),
+        dispatcher=create_dispatcher(lambda: doc, recompute=reentrant),
+    )
+    assert nested and len(doc.Objects) == 3
+    report["checks"].append(
+        {
+            "case": "reentrant mutation rejected",
+            "status": "PASS",
+            "nested_results": nested,
+        }
+    )
+    measure(a.object_id, (30, 20, 3), 1800)
+    assert not doc.isTouched() and not doc.HasPendingTransaction
+    report.update(
+        status="PASS",
+        revision_policy="restored snapshots with fresh UUID for every new edit/branch",
+        final_revision=revision(),
+        final_object_count=len(doc.Objects),
+        tolerances={"dimensions_mm": 1e-9, "volume_mm3": 1e-8},
+    )
+except Exception:
+    report["error"] = traceback.format_exc()
+finally:
+    if doc is not None:
+        App.closeDocument(doc.Name)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2) + "\n")
+    print("AWB_EDITING_ACCEPTANCE", report["status"])

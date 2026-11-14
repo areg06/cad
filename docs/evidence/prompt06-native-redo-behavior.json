@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "checks": [
+    {
+      "case": "failure after first action, clean GUI flag",
+      "status": "PASS",
+      "full_state_preserved": true
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"tests/freecad/editing.FCMacro\", line 122, in <module>\n    rollback_check(\n    ~~~~~~~~~~~~~~^\n        (EditBox(a.object_id, BoxDimensions(30, 20, 3)), DeleteObject(new_id())),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        ErrorCode.MISSING_OBJECT, label=\"failure preserves existing redo history\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"tests/freecad/editing.FCMacro\", line 89, in rollback_check\n    assert before == after, {\"case\": label, \"before\": before, \"after\": after}\n           ^^^^^^^^^^^^^^^\nAssertionError: {'case': 'failure preserves existing redo history', 'before': {'payload': {'AeroBox.Shape.bin': 'd6872d4abfae959d756ff6e493d2f3ee5bf2081de9ac56820ec58104c101e5b5', 'Persistence.xml': '7764816e645e3813215da25c48cb1d7cc94d572ff088318d984c7640570a8ffc'}, 'states': [('AeroProject', ['Up-to-date']), ('AeroBox', ['Up-to-date'])], 'touched': False, 'undo': 1, 'redo': 1, 'undo_names': ['AeroWorkbench: Edit geometry'], 'redo_names': ['AeroWorkbench: Edit geometry'], 'pending': False}, 'after': {'payload': {'AeroBox.Shape.bin': 'd6872d4abfae959d756ff6e493d2f3ee5bf2081de9ac56820ec58104c101e5b5', 'Persistence.xml': '7764816e645e3813215da25c48cb1d7cc94d572ff088318d984c7640570a8ffc'}, 'states': [('AeroProject', ['Up-to-date']), ('AeroBox', ['Up-to-date'])], 'touched': False, 'undo': 1, 'redo': 0, 'undo_names': ['AeroWorkbench: Edit geometry'], 'redo_names': [], 'pending': False}}\n"
+}

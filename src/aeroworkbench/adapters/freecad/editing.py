@@ -1,0 +1,262 @@
+"""Serialized native transactions; no shape-internal edits or automatic disk saves."""
+
+import threading
+from contextlib import contextmanager
+from dataclasses import replace
+
+from aeroworkbench.commands.editing import (
+    CreateBox,
+    DeleteObject,
+    EditBox,
+    MutationOutcome,
+)
+from aeroworkbench.commands.inspection import CommandFailure, ErrorCode, Revision
+from aeroworkbench.domain.model import GeometryRevision, Project
+
+from .host import ensure_main_thread
+from .inspection import FreeCADInspection
+
+_MUTATIONS = threading.Lock()
+TRANSACTION_NAME = "AeroWorkbench: Edit geometry"
+
+
+def _write_project(doc, project):
+    doc.getObject("AeroProject").ProjectJSON = project.to_json()
+
+
+def _recompute(doc):
+    # Native return value is a recompute count, not a success boolean.
+    doc.recompute()
+
+
+def _gui_document(doc):
+    import FreeCAD as App
+
+    if App.GuiUp:
+        import FreeCADGui as Gui
+
+        return Gui.getDocument(doc.Name)
+    return None
+
+
+class FreeCADCommands(FreeCADInspection):
+    def __init__(
+        self,
+        document_source=None,
+        selection_source=None,
+        *,
+        write_project=None,
+        recompute=None,
+    ):
+        super().__init__(document_source, selection_source)
+        # Trusted adapter dependencies permit failure-injection acceptance tests.
+        # These callables are never supplied through command requests/transport.
+        self._write_project = write_project or _write_project
+        self._recompute_document = recompute or _recompute
+
+    @contextmanager
+    def _exclusive(self, request):
+        try:
+            ensure_main_thread()
+        except RuntimeError:
+            raise CommandFailure(
+                ErrorCode.WRONG_THREAD, "Use the host main thread"
+            ) from None
+        if not _MUTATIONS.acquire(blocking=False):
+            raise CommandFailure(ErrorCode.BUSY, "Another mutation is in progress")
+        try:
+            import FreeCAD as App
+
+            doc, project, index = self._context(request)
+            if (
+                App.getActiveTransaction() is not None
+                or doc.HasPendingTransaction
+                or doc.Transacting
+            ):
+                raise CommandFailure(
+                    ErrorCode.BUSY, "A host transaction is already open"
+                )
+            if doc.UndoMode != 1:
+                raise CommandFailure(
+                    ErrorCode.UNDO_DISABLED, "Project undo must be enabled"
+                )
+            if doc.isTouched():
+                raise CommandFailure(
+                    ErrorCode.UNRECOMPUTED_DOCUMENT,
+                    "Recompute pending document changes first",
+                )
+            yield doc, project
+        finally:
+            _MUTATIONS.release()
+
+    @staticmethod
+    def _find(doc, object_id):
+        for obj in doc.Objects:
+            if getattr(obj, "StableId", None) == object_id:
+                return obj
+        raise CommandFailure(ErrorCode.MISSING_OBJECT, "Object no longer exists")
+
+    @staticmethod
+    def _set_dimensions(obj, dimensions):
+        obj.Length = dimensions.length_mm
+        obj.Width = dimensions.width_mm
+        obj.Height = dimensions.height_mm
+
+    def _apply(self, doc, action):
+        if type(action) is CreateBox:
+            if any(
+                getattr(o, "StableId", None) == action.object_id for o in doc.Objects
+            ):
+                raise CommandFailure(
+                    ErrorCode.INVALID_REQUEST, "Object identity already exists"
+                )
+            obj = doc.addObject("Part::Box", "AeroBox")
+            obj.addProperty("App::PropertyString", "StableId", "AeroWorkbench")
+            obj.StableId = action.object_id
+            obj.setEditorMode("StableId", 1)
+            obj.Label = action.label
+            self._set_dimensions(obj, action.dimensions)
+            return "created"
+        obj = self._find(doc, action.object_id)
+        if type(action) is EditBox:
+            if obj.TypeId != "Part::Box":
+                raise CommandFailure(
+                    ErrorCode.UNSUPPORTED_OBJECT_TYPE, "Object is not a parametric box"
+                )
+            self._set_dimensions(obj, action.dimensions)
+            return "edited"
+        if type(action) is DeleteObject:
+            if not obj.isDerivedFrom("Part::Feature") or obj.InList:
+                raise CommandFailure(
+                    ErrorCode.UNSUPPORTED_OBJECT_TYPE,
+                    "Object is unsupported or has dependents",
+                )
+            doc.removeObject(obj.Name)
+            return "deleted"
+        raise CommandFailure(ErrorCode.INVALID_REQUEST, "Unsupported edit action")
+
+    def _recompute_checked(self, doc):
+        try:
+            self._recompute_document(doc)
+        except Exception:
+            raise CommandFailure(
+                ErrorCode.RECOMPUTE_FAILED, "Geometry recompute failed"
+            ) from None
+        if doc.isTouched() or any("Invalid" in obj.State for obj in doc.Objects):
+            raise CommandFailure(
+                ErrorCode.RECOMPUTE_FAILED, "Document did not recompute cleanly"
+            )
+
+    def _validate(self, doc, project):
+        for obj in doc.Objects:
+            if "StableId" not in obj.PropertiesList or not obj.isDerivedFrom(
+                "Part::Feature"
+            ):
+                continue
+            inspected = self._inspect(project, obj)
+            if not inspected.kernel_valid or inspected.topology != "closed_solid":
+                raise CommandFailure(
+                    ErrorCode.GEOMETRY_INVALID, "Managed solid validation failed"
+                )
+
+    @staticmethod
+    def _restore_flags(doc, gui, modified):
+        # _exclusive only admits an initially recomputed document. Abort restores
+        # the saved native properties/shapes but leaves objects Touched in this host.
+        doc.purgeTouched()
+        if gui is not None:
+            gui.Modified = modified
+
+    def apply_edits(self, request):
+        with self._exclusive(request) as (doc, project):
+            if doc.RedoCount and not request.discard_redo:
+                raise CommandFailure(
+                    ErrorCode.REDO_PENDING,
+                    "Redo exists; explicitly discard it to start a new branch",
+                )
+            gui = _gui_document(doc)
+            modified = gui.Modified if gui is not None else None
+            changes = {"created": [], "edited": [], "deleted": []}
+            doc.openTransaction(TRANSACTION_NAME)
+            try:
+                for action in request.actions:
+                    changes[self._apply(doc, action)].append(action.object_id)
+                self._recompute_checked(doc)
+                self._validate(doc, project)
+                updated = replace(
+                    project,
+                    geometry=GeometryRevision(
+                        number=project.geometry.number + 1,
+                        components=project.geometry.components,
+                    ),
+                )
+                try:
+                    self._write_project(doc, updated)
+                except Exception:
+                    raise CommandFailure(
+                        ErrorCode.PERSISTENCE_FAILED,
+                        "Project record persistence failed",
+                    ) from None
+                self._recompute_checked(doc)
+                self._validate(doc, updated)
+                # Verify the stored record before committing the transaction.
+                if doc.getObject("AeroProject").ProjectJSON != updated.to_json():
+                    raise CommandFailure(
+                        ErrorCode.PERSISTENCE_FAILED, "Project record mismatch"
+                    )
+                doc.commitTransaction()
+            except Exception:
+                try:
+                    doc.abortTransaction()
+                    self._restore_flags(doc, gui, modified)
+                except Exception:
+                    raise CommandFailure(
+                        ErrorCode.RECOVERY_FAILED,
+                        "Rollback failed; stop editing this document",
+                    ) from None
+                raise
+            return MutationOutcome(
+                project.id,
+                Revision(project.geometry.id, project.geometry.number),
+                Revision(updated.geometry.id, updated.geometry.number),
+                **{name: tuple(ids) for name, ids in changes.items()},
+            )
+
+    def _history(self, request, *, redo):
+        with self._exclusive(request) as (doc, project):
+            names = doc.RedoNames if redo else doc.UndoNames
+            if not names or names[0] != TRANSACTION_NAME:
+                raise CommandFailure(
+                    ErrorCode.HISTORY_UNAVAILABLE, "No managed history entry"
+                )
+            gui = _gui_document(doc)
+            modified = gui.Modified if gui is not None else None
+            operation, reverse = (doc.redo, doc.undo) if redo else (doc.undo, doc.redo)
+            operation()
+            try:
+                self._recompute_checked(doc)
+                restored = Project.from_json(doc.getObject("AeroProject").ProjectJSON)
+                self._validate(doc, restored)
+            except Exception:
+                try:
+                    reverse()
+                    # Recover through the real host, bypassing injected failures.
+                    _recompute(doc)
+                    self._validate(doc, project)
+                    self._restore_flags(doc, gui, modified)
+                except Exception:
+                    raise CommandFailure(
+                        ErrorCode.RECOVERY_FAILED, "History recovery failed"
+                    ) from None
+                raise
+            return MutationOutcome(
+                project.id,
+                Revision(project.geometry.id, project.geometry.number),
+                Revision(restored.geometry.id, restored.geometry.number),
+            )
+
+    def undo(self, request):
+        return self._history(request, redo=False)
+
+    def redo(self, request):
+        return self._history(request, redo=True)

@@ -3,32 +3,80 @@
 import json
 from pathlib import Path
 
-from .host import create_sample_document, ensure_main_thread
+from .host import create_project_document, ensure_main_thread
 
-COMMANDS = ("Aero_CreateSample", "Aero_InspectSelection", "Aero_ShowProject")
+COMMANDS = (
+    "Aero_CreateSample",
+    "Aero_InspectSelection",
+    "Aero_ShowProject",
+    "Aero_Undo",
+    "Aero_Redo",
+)
 RESOURCES = Path(__file__).with_name("resources")
 
 
 def _create_sample():
     import FreeCADGui as Gui
 
-    from .panel import show_panel
+    import FreeCAD as App
+    from aeroworkbench.commands.editing import ApplyEdits, CreateBox
+    from aeroworkbench.commands.inspection import GetProjectState
+    from aeroworkbench.domain.primitives import BoxDimensions
 
-    create_sample_document()
+    from .panel import show_panel
+    from .service import create_dispatcher
+
+    doc = create_project_document()
+    try:
+        dispatcher = create_dispatcher()
+        state = dispatcher.execute(GetProjectState())
+        if state.status != "ok":
+            raise RuntimeError(state.error.message)
+        result = dispatcher.execute(
+            ApplyEdits(
+                (
+                    CreateBox(
+                        BoxDimensions(40, 20, 5), label="Sample block (40 x 20 x 5 mm)"
+                    ),
+                ),
+                expected_revision=state.data.revision.id,
+            )
+        )
+        if result.status != "ok":
+            raise RuntimeError(result.error.message)
+    except Exception:
+        App.closeDocument(doc.Name)
+        raise
     Gui.activeDocument().activeView().viewAxonometric()
     Gui.activeDocument().activeView().fitAll()
-    show_panel("A simple CAD fixture; wing generation is a later task.")
+    show_panel(json.dumps(result.to_dict(), indent=2))
 
 
 def _inspect_selection():
     ensure_main_thread()
 
-    from aeroworkbench.commands.inspection import Dispatcher, InspectSelection
+    from aeroworkbench.commands.inspection import InspectSelection
 
-    from .inspection import FreeCADInspection
     from .panel import show_panel
+    from .service import create_dispatcher
 
-    result = Dispatcher(FreeCADInspection()).execute(InspectSelection())
+    result = create_dispatcher().execute(InspectSelection())
+    show_panel(json.dumps(result.to_dict(), indent=2))
+
+
+def _history(redo=False):
+    from aeroworkbench.commands.editing import Redo, Undo
+    from aeroworkbench.commands.inspection import GetProjectState
+
+    from .panel import show_panel
+    from .service import create_dispatcher
+
+    dispatcher = create_dispatcher()
+    state = dispatcher.execute(GetProjectState())
+    result = state
+    if state.status == "ok":
+        operation = Redo if redo else Undo
+        result = dispatcher.execute(operation(expected_revision=state.data.revision.id))
     show_panel(json.dumps(result.to_dict(), indent=2))
 
 
@@ -87,6 +135,16 @@ def register_commands():
             "Open the project panel and host diagnostics",
             "panel.svg",
             show_panel,
+        ),
+        _Command(
+            "Undo geometry", "Undo one managed edit batch", "undo.svg", _history, True
+        ),
+        _Command(
+            "Redo geometry",
+            "Redo one managed edit batch",
+            "redo.svg",
+            lambda: _history(True),
+            True,
         ),
     )
     existing = set(Gui.listCommands())

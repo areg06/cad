@@ -51,6 +51,8 @@ class FreeCADInspection:
         doc = self._document()
         if doc is None:
             raise CommandFailure(ErrorCode.MISSING_PROJECT, "No active project")
+        if doc.Transacting or doc.HasPendingTransaction:
+            raise CommandFailure(ErrorCode.BUSY, "A host transaction is in progress")
         metadata = doc.getObject("AeroProject")
         if metadata is None or "ProjectJSON" not in metadata.PropertiesList:
             raise CommandFailure(ErrorCode.INVALID_PROJECT, "No project record")

@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": true
+  },
+  "checks": [
+    {
+      "case": "failure after first action, clean GUI flag",
+      "status": "PASS",
+      "full_state_preserved": true
+    },
+    {
+      "case": "pending redo rejects new edits without mutation",
+      "status": "PASS",
+      "full_state_preserved": true
+    },
+    {
+      "case": "grouped undo/redo",
+      "status": "PASS"
+    },
+    {
+      "case": "delete history and new branch UUID",
+      "status": "PASS"
+    },
+    {
+      "case": "recompute failure",
+      "status": "PASS",
+      "full_state_preserved": true
+    },
+    {
+      "case": "actual null shape after recompute",
+      "status": "PASS",
+      "full_state_preserved": true
+    },
+    {
+      "case": "record persistence failure after write",
+      "status": "PASS",
+      "full_state_preserved": true
+    },
+    {
+      "case": "reentrant mutation rejected",
+      "status": "PASS",
+      "nested_results": [
+        "busy",
+        "busy"
+      ]
+    }
+  ],
+  "revision_policy": "restored snapshots with fresh UUID for every new edit/branch",
+  "final_revision": "657afdf3-ba37-499a-8124-bbe16374181a",
+  "final_object_count": 3,
+  "tolerances": {
+    "dimensions_mm": 1e-09,
+    "volume_mm3": 1e-08
+  }
+}
