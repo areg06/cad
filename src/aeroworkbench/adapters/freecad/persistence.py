@@ -54,6 +54,12 @@ class FreeCADPersistence(FreeCADCommands):
                     ErrorCode.PERSISTENCE_FAILED, "Save folder does not exist"
                 )
             metadata = doc.getObject("AeroProject")
+            recovery_source = getattr(metadata.Proxy, "recovery_source", None)
+            if recovery_source and path.parent == Path(recovery_source).parent:
+                raise CommandFailure(
+                    ErrorCode.INVALID_REQUEST,
+                    "Choose a Save As folder outside the recovery generation",
+                )
             if sidecar.exists():
                 previous = load_manifest(sidecar)
                 if previous.project.id != project.id:
@@ -107,6 +113,7 @@ class FreeCADPersistence(FreeCADCommands):
                 write_manifest(sidecar, manifest)
                 # Validate the actual pair, not only the in-memory serialization.
                 verify_document(doc, project, force=True)
+                metadata.Proxy.recovery_source = None
             except CommandFailure:
                 raise
             except UnsupportedSchema as exc:

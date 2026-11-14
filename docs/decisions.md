@@ -309,3 +309,39 @@ Distinct-process reopen/recompute/edit, whole-folder move, negative schema/data,
 last-good sidecar handling and actual GUI Save/Open controls pass. Accept prompt
 10, retaining the documented native UI-profile restriction. See
 [persistence contracts and evidence](persistence.md).
+
+## 2026-11-15 - Recovery copies and measured process resources
+
+Use native saveCopy to create versioned owned recovery generations, not to save
+over the active file. Publish a pointer only after the native copy and strict
+measured/hash-linked record are complete. Keep three complete owned generations
+per project with current/previous protection; preserve unknown files and
+interrupted unpublished generations. Recover into a separate unsaved document,
+verify parameters/geometry/references, clear its saved-path link and require
+Save As outside the checkpoint generation. Do not claim cross-file atomicity
+or physical crash/disk-full proof. Child-process pre-replace exit and matching
+backup restoration are simulated file-level evidence.
+
+Recovery autosave and diagnostic reports are opt-in. Keep one parent-owned timer
+and one structured bounded log handler, reuse them across workbench activation,
+stop/close on deactivation, and release obsolete revision cache payloads. Store
+only immutable bounded STL bytes, never native meshes or host documents. Load
+MeshPart only when explicitly requested. Register only our known lightweight
+persisted proxy modules at FreeCAD initialization to support secure restoration;
+no arbitrary module/security bypass is introduced.
+
+Measure the current PID through the installed Apple SDK's RUSAGE_INFO_V0 ABI:
+RSS and physical footprint are distinct kernel process metrics, not system
+pressure. Darwin ru_maxrss records lifetime high-water resident bytes, not a job
+peak. Report wall-clock rebuilds and real exported file lengths. The default
+256 MiB job estimate / 1.5 GiB process budget and one-heavy-job admission are
+soft process-local checks, not OS allocation limits or a cross-process cap.
+Ordinary native CAD edits retain the common serialized transaction lock.
+
+The bounded wing benchmark (24 edits, eight reopens) and fresh-process recovery
+pass, with measured distributions and retained native Undo separated from cache
+bytes. No concrete application reference leak was found in that finite fixture;
+this is not proof for arbitrary assemblies. Actual Terra controls confirm timed
+autosave, checkpoint, recovery, Save As and one timer after three workbench
+cycles. Original UI preferences were restored exactly. Proceed to prompt 12.
+See [recovery contracts, limits and measurements](recovery-diagnostics.md).

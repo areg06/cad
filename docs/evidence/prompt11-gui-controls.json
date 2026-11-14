@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-15",
+  "type": "manual native controls via Computer Use",
+  "profile_limitation": "Temporary startup profile omits native Model/tree/property views; no default-profile Qt accessibility stability claim.",
+  "checks": {
+    "panel_layout": "PASS: raised screenshot showed wing form and recovery controls readable and visible; no Model/tree/property view.",
+    "autosave": "PASS: enabled 30 s autosave, applied span 1100 revision 2; after 35 seconds status reported Autosaved recovery, 63942 bytes and recovery.json path. Source tab showed unsaved star.",
+    "checkpoint": "PASS: applied span 1200 revision 3, clicked Checkpoint now; status reported Checkpoint saved, 63360 bytes and recovery.json path.",
+    "diagnostics": "PASS: actual Run diagnostics showed rebuild 583 ms, mesh 39884 bytes, process RSS 448.4 MiB and report path. After three Part/AeroWorkbench cycles another run showed 637 ms, 39884 bytes, 532.6 MiB and report path. Parent independently inspected both reports: one owned recovery timer and zero active heavy jobs after.",
+    "recovery": "PASS: Open recovery selected checkpoint recovery.json and opened a separate unsaved Recovered: AeroWorkbenchWing document. Viewport selection and Load showed revision 3 and span 1200.",
+    "save_recovered": "PASS: independent native SHA256 equals manifest; revision 3, span 1200 mm, 63354 native bytes.",
+    "cleanup": "PASS: File Close All, Don't Save with Apply to all checked, No document displayed; native Quit invoked. Parent verifies exit and restores original profile."
+  },
+  "limitations": "Runtime status values are individual observations, not performance guarantees. Recovery and diagnostics records verified independently by parent; physical checks not applicable.",
+  "status": "PASS",
+  "independent_verification": {
+    "recoveries": [
+      {
+        "span_mm": 1100.0,
+        "native_bytes": 63942,
+        "native_sha256_verified": true,
+        "generation_id": "cb32afb6-f06e-4ee6-8934-e7c449ef5ed1"
+      },
+      {
+        "span_mm": 1200.0,
+        "native_bytes": 63360,
+        "native_sha256_verified": true,
+        "generation_id": "e5d41d52-0a19-402d-aaf2-d2ae0de3682c"
+      }
+    ],
+    "original_preferences_restored": true,
+    "temporary_profile_active": false,
+    "host_process_exited": true
+  }
+}

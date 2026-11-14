@@ -1,1 +1,1 @@
-"""Worker interface boundary; job contracts are introduced in prompt 23."""
+"""Host-free resource policy now; external worker job contracts arrive in 23."""

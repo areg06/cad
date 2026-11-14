@@ -1,0 +1,659 @@
+{
+  "status": "PASS",
+  "kind": "live native console",
+  "phase": "benchmark",
+  "pid": 6176,
+  "checks": [
+    "saveCopy preserves filename/history/complete source payload",
+    "24 edits/meshes: revision eviction, one bounded cache, leases released",
+    "unsaved recovery/edit/undo/Save As and eight verified reopen/close cycles",
+    "diagnostic retention capped at five owned report/mesh pairs"
+  ],
+  "samples": [
+    {
+      "iteration": 1,
+      "edit_wall_ms": 589.1648749820888,
+      "kernel_rebuild_ms": 491.93370901048183,
+      "mesh_export_ms": 15.364082995802164,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 643956736,
+        "physical_footprint_bytes": 543360224,
+        "lifetime_peak_rss_bytes": 644169728,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 2,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 2,
+      "edit_wall_ms": 596.942292060703,
+      "kernel_rebuild_ms": 494.6496249176562,
+      "mesh_export_ms": 15.666334074921906,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 643694592,
+        "physical_footprint_bytes": 557253856,
+        "lifetime_peak_rss_bytes": 647266304,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 3,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 3,
+      "edit_wall_ms": 592.4114999361336,
+      "kernel_rebuild_ms": 494.372499990277,
+      "mesh_export_ms": 15.477999928407371,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 646430720,
+        "physical_footprint_bytes": 559940832,
+        "lifetime_peak_rss_bytes": 647266304,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 4,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 4,
+      "edit_wall_ms": 612.7031249925494,
+      "kernel_rebuild_ms": 493.6641249805689,
+      "mesh_export_ms": 16.02729200385511,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 656408576,
+        "physical_footprint_bytes": 538100984,
+        "lifetime_peak_rss_bytes": 656637952,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 5,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 5,
+      "edit_wall_ms": 588.1292920093983,
+      "kernel_rebuild_ms": 496.3502079481259,
+      "mesh_export_ms": 15.612834016792476,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 657063936,
+        "physical_footprint_bytes": 539542776,
+        "lifetime_peak_rss_bytes": 657293312,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 6,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 6,
+      "edit_wall_ms": 586.573375039734,
+      "kernel_rebuild_ms": 500.18466694746166,
+      "mesh_export_ms": 15.80404199194163,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 658456576,
+        "physical_footprint_bytes": 540902648,
+        "lifetime_peak_rss_bytes": 658669568,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 7,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 7,
+      "edit_wall_ms": 589.5781670697033,
+      "kernel_rebuild_ms": 496.94608291611075,
+      "mesh_export_ms": 15.642040991224349,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 659554304,
+        "physical_footprint_bytes": 517801208,
+        "lifetime_peak_rss_bytes": 659734528,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 8,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 8,
+      "edit_wall_ms": 590.5866250395775,
+      "kernel_rebuild_ms": 503.0701250070706,
+      "mesh_export_ms": 16.136249992996454,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 660701184,
+        "physical_footprint_bytes": 479249656,
+        "lifetime_peak_rss_bytes": 660865024,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 9,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 9,
+      "edit_wall_ms": 591.8386250268668,
+      "kernel_rebuild_ms": 494.46137493941933,
+      "mesh_export_ms": 15.417875023558736,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 661962752,
+        "physical_footprint_bytes": 481379576,
+        "lifetime_peak_rss_bytes": 662159360,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 10,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 10,
+      "edit_wall_ms": 600.0553329940885,
+      "kernel_rebuild_ms": 498.40979208238423,
+      "mesh_export_ms": 15.903000021353364,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 663175168,
+        "physical_footprint_bytes": 483640568,
+        "lifetime_peak_rss_bytes": 663388160,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 11,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 11,
+      "edit_wall_ms": 590.8162500709295,
+      "kernel_rebuild_ms": 503.4712919732556,
+      "mesh_export_ms": 15.138166025280952,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 664174592,
+        "physical_footprint_bytes": 485065976,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 12,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 12,
+      "edit_wall_ms": 591.8519999831915,
+      "kernel_rebuild_ms": 500.9210839634761,
+      "mesh_export_ms": 15.461791073903441,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 642678784,
+        "physical_footprint_bytes": 524240120,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 13,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 13,
+      "edit_wall_ms": 594.4594159955159,
+      "kernel_rebuild_ms": 497.0517089823261,
+      "mesh_export_ms": 15.5478750821203,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 639041536,
+        "physical_footprint_bytes": 503874808,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 14,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 14,
+      "edit_wall_ms": 616.8117909692228,
+      "kernel_rebuild_ms": 517.1980409650132,
+      "mesh_export_ms": 19.95295798406005,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 627458048,
+        "physical_footprint_bytes": 585483512,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 15,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 15,
+      "edit_wall_ms": 599.4230409851298,
+      "kernel_rebuild_ms": 491.0966249881312,
+      "mesh_export_ms": 15.217791893519461,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 628916224,
+        "physical_footprint_bytes": 588072184,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 16,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 16,
+      "edit_wall_ms": 595.9588340483606,
+      "kernel_rebuild_ms": 498.2642080867663,
+      "mesh_export_ms": 15.633958973921835,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 634421248,
+        "physical_footprint_bytes": 589284600,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 17,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 17,
+      "edit_wall_ms": 594.3070000503212,
+      "kernel_rebuild_ms": 495.7038750872016,
+      "mesh_export_ms": 15.502249938435853,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 635617280,
+        "physical_footprint_bytes": 590431480,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 18,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 18,
+      "edit_wall_ms": 591.9057079590857,
+      "kernel_rebuild_ms": 497.44049995206296,
+      "mesh_export_ms": 15.22754190955311,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 636977152,
+        "physical_footprint_bytes": 592446712,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 19,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 19,
+      "edit_wall_ms": 589.7676250897348,
+      "kernel_rebuild_ms": 516.7877089697868,
+      "mesh_export_ms": 16.073792008683085,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 638500864,
+        "physical_footprint_bytes": 561054968,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 20,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 20,
+      "edit_wall_ms": 591.3730419706553,
+      "kernel_rebuild_ms": 503.52533301338553,
+      "mesh_export_ms": 15.524291899055243,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 639303680,
+        "physical_footprint_bytes": 561218808,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 20,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 21,
+      "edit_wall_ms": 593.8312499783933,
+      "kernel_rebuild_ms": 497.5329589797184,
+      "mesh_export_ms": 15.361540950834751,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 648232960,
+        "physical_footprint_bytes": 568509688,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 20,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 22,
+      "edit_wall_ms": 590.7932920381427,
+      "kernel_rebuild_ms": 517.2440829919651,
+      "mesh_export_ms": 15.39183291606605,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 645611520,
+        "physical_footprint_bytes": 592987384,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 20,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 23,
+      "edit_wall_ms": 598.6888749757782,
+      "kernel_rebuild_ms": 500.2932089846581,
+      "mesh_export_ms": 16.441959072835743,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 646103040,
+        "physical_footprint_bytes": 568739064,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 20,
+      "active_jobs": 0
+    },
+    {
+      "iteration": 24,
+      "edit_wall_ms": 602.0113750128075,
+      "kernel_rebuild_ms": 499.94145799428225,
+      "mesh_export_ms": 22.19545899424702,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "memory": {
+        "rss_bytes": 636813312,
+        "physical_footprint_bytes": 602850552,
+        "lifetime_peak_rss_bytes": 664403968,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "document_objects": 3,
+      "undo_count": 20,
+      "active_jobs": 0
+    }
+  ],
+  "startup_meshpart_loaded": false,
+  "checkpoint_bytes": 57346,
+  "initial_diagnostics": [
+    {
+      "schema_version": 1,
+      "kind": "AeroWorkbench diagnostic",
+      "diagnostic_id": "9073cdef-c5e4-4e31-8f97-fe1980ba2d96",
+      "created_utc": "2026-11-14T21:00:08.924483+00:00",
+      "host": {
+        "freecad": "27.1.0",
+        "python": "3.13.18",
+        "qt": "6.11.3",
+        "architecture": "arm64",
+        "gui_up": false
+      },
+      "project_id": "3f2ebcb5-1d0e-45e0-b8e0-1efd70528ad1",
+      "geometry_revision_id": "ccb47e5f-0f57-4da2-a0d2-99ca011f28eb",
+      "object_id": "f10e8823-773e-4df9-8bef-909aa923b150",
+      "kernel_rebuild_ms": 516.6736249811947,
+      "mesh_export_ms": 284.8975829547271,
+      "tessellation_ms": 23.92929105553776,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "mesh_points": 400,
+      "mesh_coordinates_unit": "mm",
+      "linear_deflection_mm": 1.0,
+      "angular_deflection_deg": 30.0,
+      "memory_before": {
+        "rss_bytes": 447856640,
+        "physical_footprint_bytes": 185156664,
+        "lifetime_peak_rss_bytes": 462864384,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "memory_after": {
+        "rss_bytes": 619708416,
+        "physical_footprint_bytes": 496076000,
+        "lifetime_peak_rss_bytes": 619708416,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "admission": {
+        "current_process_bytes": 185156664,
+        "estimated_extra_bytes": 268435456,
+        "soft_budget_bytes": 1610612736,
+        "hard_cap": false
+      },
+      "cache_hit": false,
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "mesh_module_loaded_before_request": false,
+      "active_heavy_jobs_after": 0,
+      "owned_recovery_timer_count": null
+    },
+    {
+      "schema_version": 1,
+      "kind": "AeroWorkbench diagnostic",
+      "diagnostic_id": "e21fdd28-6f1c-4008-9730-f83a7613da0a",
+      "created_utc": "2026-11-14T21:00:09.477275+00:00",
+      "host": {
+        "freecad": "27.1.0",
+        "python": "3.13.18",
+        "qt": "6.11.3",
+        "architecture": "arm64",
+        "gui_up": false
+      },
+      "project_id": "3f2ebcb5-1d0e-45e0-b8e0-1efd70528ad1",
+      "geometry_revision_id": "ccb47e5f-0f57-4da2-a0d2-99ca011f28eb",
+      "object_id": "f10e8823-773e-4df9-8bef-909aa923b150",
+      "kernel_rebuild_ms": 495.2225419692695,
+      "mesh_export_ms": 1.6341248992830515,
+      "tessellation_ms": null,
+      "mesh_export_bytes": 39884,
+      "mesh_facets": 796,
+      "mesh_points": 400,
+      "mesh_coordinates_unit": "mm",
+      "linear_deflection_mm": 1.0,
+      "angular_deflection_deg": 30.0,
+      "memory_before": {
+        "rss_bytes": 619806720,
+        "physical_footprint_bytes": 496092384,
+        "lifetime_peak_rss_bytes": 619806720,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "memory_after": {
+        "rss_bytes": 632340480,
+        "physical_footprint_bytes": 511198432,
+        "lifetime_peak_rss_bytes": 632340480,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "admission": {
+        "current_process_bytes": 496092384,
+        "estimated_extra_bytes": 268435456,
+        "soft_budget_bytes": 1610612736,
+        "hard_cap": false
+      },
+      "cache_hit": true,
+      "cache_entries": 1,
+      "cache_payload_bytes": 39884,
+      "mesh_module_loaded_before_request": true,
+      "active_heavy_jobs_after": 0,
+      "owned_recovery_timer_count": null
+    }
+  ],
+  "reopen_memory": [
+    {
+      "rss_bytes": 647380992,
+      "physical_footprint_bytes": 91063544,
+      "lifetime_peak_rss_bytes": 664403968,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    {
+      "rss_bytes": 636305408,
+      "physical_footprint_bytes": 96732408,
+      "lifetime_peak_rss_bytes": 664403968,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    {
+      "rss_bytes": 636370944,
+      "physical_footprint_bytes": 96748792,
+      "lifetime_peak_rss_bytes": 664403968,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    {
+      "rss_bytes": 636403712,
+      "physical_footprint_bytes": 96765176,
+      "lifetime_peak_rss_bytes": 664403968,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    {
+      "rss_bytes": 629735424,
+      "physical_footprint_bytes": 96830712,
+      "lifetime_peak_rss_bytes": 664403968,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    {
+      "rss_bytes": 629784576,
+      "physical_footprint_bytes": 96847096,
+      "lifetime_peak_rss_bytes": 664403968,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    {
+      "rss_bytes": 629784576,
+      "physical_footprint_bytes": 96847096,
+      "lifetime_peak_rss_bytes": 664403968,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    {
+      "rss_bytes": 623247360,
+      "physical_footprint_bytes": 96863480,
+      "lifetime_peak_rss_bytes": 664403968,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    }
+  ],
+  "original_fixture_unchanged": true
+}

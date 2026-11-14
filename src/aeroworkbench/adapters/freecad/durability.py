@@ -19,6 +19,14 @@ from aeroworkbench.domain.validation import (
 from .host import ensure_main_thread
 
 
+def register_proxy_types():
+    """Load only this addon's known lightweight proxy modules before restore."""
+    from .datum import DatumProxy
+    from .wing import WingProxy
+
+    return ProjectProxy, WingProxy, DatumProxy
+
+
 class ProjectProxy:
     def __init__(self):
         self.loads(None)
@@ -32,6 +40,7 @@ class ProjectProxy:
     def loads(self, state):
         self.validated_path = None
         self.warnings = ()
+        self.recovery_source = None
 
     def onDocumentRestored(self, obj):
         self.loads(None)
@@ -165,6 +174,31 @@ def load_manifest(path):
         ) from None
 
 
+def compare_snapshot(doc, project, manifest):
+    metadata = doc.getObject("AeroProject")
+    if manifest.project != project or manifest.references != references_from_metadata(
+        metadata
+    ):
+        raise ValidationError("Native project metadata and manifest disagree")
+    actual = saved_objects(doc, project)
+    if len(actual) != len(manifest.objects):
+        raise ValidationError("Native object inventory and manifest disagree")
+    expected = {o.id: o for o in manifest.objects}
+    for obj in actual:
+        old = expected.get(obj.id)
+        if old is None or (old.native_name, old.native_type) != (
+            obj.native_name,
+            obj.native_type,
+        ):
+            raise ValidationError("Native object identities and manifest disagree")
+        if any(abs(a - b) > 1e-6 for a, b in zip(old.dimensions_mm, obj.dimensions_mm)):
+            raise ValidationError("Native dimensions and manifest disagree")
+        if not math.isclose(
+            old.volume_mm3, obj.volume_mm3, rel_tol=1e-10, abs_tol=1e-5
+        ):
+            raise ValidationError("Native volume and manifest disagree")
+
+
 def verify_document(doc, project, *, force=False):
     metadata = doc.getObject("AeroProject")
     link = getattr(metadata, "ManifestFile", "")
@@ -190,30 +224,7 @@ def verify_document(doc, project, *, force=False):
             or file_sha256(path) != manifest.native_sha256
         ):
             raise ValidationError("Native document and manifest file hash disagree")
-        if (
-            manifest.project != project
-            or manifest.references != references_from_metadata(metadata)
-        ):
-            raise ValidationError("Native project metadata and manifest disagree")
-        actual = saved_objects(doc, project)
-        if len(actual) != len(manifest.objects):
-            raise ValidationError("Native object inventory and manifest disagree")
-        expected = {o.id: o for o in manifest.objects}
-        for obj in actual:
-            old = expected.get(obj.id)
-            if old is None or (old.native_name, old.native_type) != (
-                obj.native_name,
-                obj.native_type,
-            ):
-                raise ValidationError("Native object identities and manifest disagree")
-            if any(
-                abs(a - b) > 1e-6 for a, b in zip(old.dimensions_mm, obj.dimensions_mm)
-            ):
-                raise ValidationError("Native dimensions and manifest disagree")
-            if not math.isclose(
-                old.volume_mm3, obj.volume_mm3, rel_tol=1e-10, abs_tol=1e-5
-            ):
-                raise ValidationError("Native volume and manifest disagree")
+        compare_snapshot(doc, project, manifest)
         warnings = optional_warnings(project, path.parent)
     except CommandFailure:
         raise

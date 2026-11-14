@@ -26,6 +26,9 @@ Explicit Save/Save As/Open verifies linked native documents and manifests;
 fresh-process reopening and moved folders pass. See
 [persistence and semantic datums](docs/persistence.md) and the
 [durable sample](examples/durable-wing/README.md).
+Opt-in recovery checkpoints and process diagnostics now measure actual wing
+rebuilds and mesh bytes, with bounded cache/log retention. See
+[recovery and measured baseline](docs/recovery-diagnostics.md).
 Codex integration is a later task. FreeCAD and solver packages are not
 Python dependencies of the core.
 
@@ -57,7 +60,8 @@ Never install a second Qt into FreeCAD.
 | `adapters/codex` | Codex protocol/process integration |
 | `workers` | Background job contracts, with one heavy worker by default |
 
-The FreeCAD adapter contains the initial shell. The Codex and worker packages
-remain boundaries for their later numbered implementation tasks.
+The FreeCAD adapter contains the host integration. The Codex package and solver
+worker processes remain for later numbered tasks; host-free resource admission
+and tessellation-cache policy already live under workers.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

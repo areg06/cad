@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "kind": "measured local benchmark summary",
+  "runs": [
+    {
+      "phase": "benchmark",
+      "pid": 6176,
+      "exit_code": 0,
+      "status": "PASS",
+      "elapsed_s": 37.47925400000531
+    },
+    {
+      "phase": "fresh-recovery",
+      "pid": 6194,
+      "exit_code": 0,
+      "status": "PASS",
+      "elapsed_s": 1.0710386659484357
+    }
+  ],
+  "edit_count": 24,
+  "reopen_count": 8,
+  "median_edit_wall_ms": 592.1586039476097,
+  "median_kernel_rebuild_ms": 497.89858353324234,
+  "mesh_bytes_range": [
+    39884,
+    39884
+  ],
+  "rss_bytes_range": [
+    627458048,
+    664174592
+  ],
+  "footprint_bytes_range": [
+    479249656,
+    602850552
+  ],
+  "final_6_edit_footprint_bytes": [
+    561054968,
+    561218808,
+    568509688,
+    592987384,
+    568739064,
+    602850552
+  ],
+  "reopen_footprint_bytes": [
+    91063544,
+    96732408,
+    96748792,
+    96765176,
+    96830712,
+    96847096,
+    96847096,
+    96863480
+  ],
+  "limits": "Finite modest fixture; process memory, not system pressure; retained native undo and allocator memory are included. No universal leak-free or hard-cap claim."
+}

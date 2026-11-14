@@ -1,11 +1,12 @@
 """Bounded reads and atomic sidecar replacement with a last-good backup."""
 
+import hashlib
 import os
 import tempfile
 from pathlib import Path
 
 from aeroworkbench.domain.manifest import MAX_BYTES, Manifest
-from aeroworkbench.domain.validation import ValidationError
+from aeroworkbench.domain.validation import UnsupportedSchema, ValidationError
 
 
 def read_manifest(path):
@@ -48,3 +49,37 @@ def write_manifest(path, manifest):
         Manifest.from_json(previous.decode("utf-8"))
         atomic_bytes(path.with_name(path.name + ".bak"), previous)
     atomic_bytes(path, content)
+
+
+def recover_manifest(path, native_path):
+    """Keep a valid matching head or restore a matching validated last-good file."""
+    path, native_path = Path(path), Path(native_path)
+    digest = hashlib.sha256()
+    with native_path.open("rb") as source:
+        while data := source.read(1024 * 1024):
+            digest.update(data)
+    expected = digest.hexdigest()
+    try:
+        current = read_manifest(path)
+        if (
+            current.native_filename == native_path.name
+            and current.native_sha256 == expected
+        ):
+            return "current", current
+    except UnsupportedSchema:
+        raise
+    except (ValueError, OSError):
+        pass
+    backup = path.with_name(path.name + ".bak")
+    previous = read_manifest(backup)
+    if (
+        previous.native_filename != native_path.name
+        or previous.native_sha256 != expected
+    ):
+        raise ValidationError(
+            "Last-good manifest does not match the native file; use a checkpoint"
+        )
+    with backup.open("rb") as stream:
+        raw = stream.read(MAX_BYTES + 1)
+    atomic_bytes(path, raw)
+    return "backup", previous

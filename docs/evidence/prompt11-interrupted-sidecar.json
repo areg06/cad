@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "kind": "child-process fault injection on a copied native/manifest pair",
+  "child_exit_code": 71,
+  "interruption": "after head tempfile fsync, before os.replace",
+  "valid_previous_head_retained": true,
+  "corrupt_head_restored_from_matching_backup": true,
+  "native_unchanged": true,
+  "physical_power_loss_or_disk_full_tested": false
+}

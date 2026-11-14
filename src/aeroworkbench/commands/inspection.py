@@ -14,6 +14,7 @@ from aeroworkbench.domain.validation import integer, stable_id
 if TYPE_CHECKING:
     from .editing import MutationOutcome
     from .persistence import PersistenceOutcome
+    from .runtime import CheckpointOutcome, DiagnosticOutcome
 
 LOG = logging.getLogger("aeroworkbench.commands")
 
@@ -41,6 +42,7 @@ class ErrorCode(str, Enum):
     MANIFEST_MISMATCH = "manifest_mismatch"
     UNSUPPORTED_SCHEMA = "unsupported_schema"
     UNRESOLVED_REFERENCE = "unresolved_reference"
+    MEMORY_ADMISSION = "memory_admission"
 
 
 @dataclass(frozen=True)
@@ -175,7 +177,14 @@ InspectionData = (
 class CommandResult:
     command: str
     status: str
-    data: InspectionData | MutationOutcome | PersistenceOutcome | None = None
+    data: (
+        InspectionData
+        | MutationOutcome
+        | PersistenceOutcome
+        | CheckpointOutcome
+        | DiagnosticOutcome
+        | None
+    ) = None
     error: CommandError | None = None
 
     def to_dict(self):
@@ -219,10 +228,19 @@ class Dispatcher:
                 "error",
                 error=CommandError(ErrorCode.HOST_ERROR, "Host operation failed"),
             )
+        elapsed_ms = (perf_counter() - started) * 1000
         LOG.info(
             "command=%s duration_ms=%.3f status=%s",
             name,
-            (perf_counter() - started) * 1000,
+            elapsed_ms,
             result.status,
+            extra={
+                "awb_event": {
+                    "event": "command",
+                    "command": name,
+                    "duration_ms": elapsed_ms,
+                    "status": result.status,
+                }
+            },
         )
         return result

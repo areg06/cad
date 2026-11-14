@@ -643,3 +643,61 @@ Save is not the linked-pair workflow. The default-layout Qt accessibility defect
 remains; the supported Computer Use profile and Terra are still required.
 
 Next eligible prompt: 11 - recovery and memory instrumentation.
+
+## Prompt 11 - Recovery and memory instrumentation
+
+Date: 2026-11-15. Status: PASS. Prerequisite 10 passed before implementation.
+
+Changed: typed checkpoint/recovery/diagnostic commands; owned native saveCopy
+generations and strict recovery records; opt-in GUI autosave/controls with one
+reused timer; process-only memory adapter; configurable soft admission and
+immutable revision-keyed bounded mesh cache; structured rotating logs;
+known-proxy startup registration; interruption recovery helper; native benchmark
+runner and focused tests; docs/recovery-diagnostics.md and README/decisions.
+
+- PASS (core/static): 46 tests on developer Python 3.13.0 and host 3.13.18;
+  lint/format for 60 Python files plus focused macro lint. Includes real-file
+  fault injection, strict settings/schema/hash guards, generation retention,
+  admission refusal/error release, LRU byte/count/revision eviction and owned
+  log cleanup. File fixtures with fake native bytes are explicitly labelled;
+  native recovery evidence is separate below. No third-party runtime dependency.
+- PASS (live native, PID 6176): saveCopy preserves complete source payload,
+  filename and Undo/Redo counts; an unsaved 1250 mm wing checkpoint recovers to
+  a second document. Original remains intact, recovery generation overwrite
+  refuses, edit/Undo/Redo/Save As and eight verified reopen/close cycles pass.
+  Original delivered fixture bytes remain unchanged.
+- PASS (fresh live native, PID 6194): restore the prior process's checkpoint
+  with ProjectProxy/WingProxy/DatumProxy, empty FileName, valid closed wing and
+  correct 1250 mm parameters. No mock restoration substituted.
+- MEASURED (live native benchmark): 24 edits cycling spans 1255–1280 mm,
+  root/tip 240/140 mm. Median typed edit 592 ms; detached kernel rebuild 498 ms
+  (491–517 ms range). Mesh 39,884 bytes / 796 facets. Edit-loop RSS 598.4–633.4
+  MiB; physical footprint 457.0–574.9 MiB. Reopen/close footprint 86.8–92.4 MiB,
+  last six 92.27–92.38 MiB. Native Undo reaches 20; three native objects, one
+  39,884-byte cache entry and zero active slots after each request. First mesh
+  loads MeshPart; immediate repeat is a cache hit. Old revisions release bytes.
+  Document closure releases most charged footprint; retained RSS mappings do
+  not imply an application object leak. Finite observations, not a global bound.
+- PASS (child-process fault injection on a copied real saved pair): exit 71
+  after head tempfile fsync and before replace preserves prior valid head.
+  A separately corrupted head restores its validated matching .bak. Stale/native
+  mismatch and future schemas refuse. Not physical power loss or disk full.
+- PASS (Terra native GUI in temporary profile): actual 30 s autosave of span1100
+  retains source unsaved star; manual checkpoint span1200; diagnostics before
+  and after three Part/Aero cycles show exactly one recovery timer and zero
+  active slots. Open recovery creates separate unsaved revision3/span1200;
+  Save As creates a new matching native/manifest pair. Host exits; original
+  configuration bytes/mode/hash restored and test profile inactive.
+
+Evidence: docs/evidence/prompt11-{benchmark,fresh-recovery,interrupted-sidecar,
+runtime-summary,gui-controls,gui-diagnostics}.json. Native reproducible runner:
+scripts/check_runtime.py. GUI artifacts remain local under tmp/prompt11 and
+the owned app-data recovery directory; no design uploaded or published.
+
+Limits: diagnostics/admission measure only this process; no system-pressure or
+precise cross-process/GPU cap. Default job allowance is an estimate. Recovery
+retention is per project; incomplete/unknown files are preserved. Snapshot size
+is checked after native write, not an OS disk quota. GUI work remains synchronous.
+The host default-layout Qt defect remains; supported temporary profile used.
+
+Next eligible prompt: 12 - mechanical parts and fuselage sections.

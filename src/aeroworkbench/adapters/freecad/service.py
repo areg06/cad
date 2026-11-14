@@ -3,16 +3,28 @@
 from aeroworkbench.commands.editing import ApplyEdits, Redo, Undo
 from aeroworkbench.commands.inspection import Dispatcher
 from aeroworkbench.commands.persistence import OpenProject, SaveProject
+from aeroworkbench.commands.runtime import (
+    CreateCheckpoint,
+    RecoverCheckpoint,
+    RunDiagnostics,
+)
 
-from .persistence import FreeCADPersistence
+from .runtime import FreeCADRuntime
 
 
 def create_dispatcher(document_source=None, selection_source=None, **dependencies):
-    backend = FreeCADPersistence(document_source, selection_source, **dependencies)
+    backend = FreeCADRuntime(document_source, selection_source, **dependencies)
     dispatcher = Dispatcher(backend)
     dispatcher.register(ApplyEdits, "apply_edits", backend.apply_edits)
     dispatcher.register(Undo, "undo", backend.undo)
     dispatcher.register(Redo, "redo", backend.redo)
     dispatcher.register(SaveProject, "save_project", backend.save_project)
     dispatcher.register(OpenProject, "open_project", backend.open_project)
+    dispatcher.register(
+        CreateCheckpoint, "create_checkpoint", backend.create_checkpoint
+    )
+    dispatcher.register(
+        RecoverCheckpoint, "recover_checkpoint", backend.recover_checkpoint
+    )
+    dispatcher.register(RunDiagnostics, "run_diagnostics", backend.run_diagnostics)
     return dispatcher

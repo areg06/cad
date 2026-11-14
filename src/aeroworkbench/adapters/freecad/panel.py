@@ -6,6 +6,7 @@ PANEL_ID = "AeroWorkbenchProjectPanel"
 SUMMARY_ID = "AeroWorkbenchProjectSummary"
 _observer = None
 _form = None
+_runtime_controls = None
 
 
 def _render(dock, detail=""):
@@ -71,7 +72,7 @@ class _DocumentObserver:
 
 
 def show_panel(detail=""):
-    global _observer, _form
+    global _observer, _form, _runtime_controls
     ensure_main_thread()
     import FreeCADGui as Gui
     from PySide import QtCore, QtWidgets
@@ -92,11 +93,17 @@ def show_panel(detail=""):
 
         _form = WingParameterForm(container)
         layout.addWidget(_form.widget)
+        from .runtime_panel import RuntimeControls
+
+        _runtime_controls = RuntimeControls(dock)
+        layout.addWidget(_runtime_controls.widget)
         dock.setWidget(container)
         window.addDockWidget(QtCore.Qt.RightDockWidgetArea, dock)
     if _observer is None:
         _observer = _DocumentObserver(dock)
     _observer.attach()
+    if _runtime_controls is not None:
+        _runtime_controls.activate()
     _render(dock, detail)
     dock.show()
     dock.raise_()
@@ -110,6 +117,8 @@ def hide_panel():
 
     if _observer is not None:
         _observer.detach()
+    if _runtime_controls is not None:
+        _runtime_controls.deactivate()
     dock = Gui.getMainWindow().findChild(QtWidgets.QDockWidget, PANEL_ID)
     if dock is not None:
         dock.hide()

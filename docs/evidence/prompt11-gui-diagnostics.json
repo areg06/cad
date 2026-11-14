@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "kind": "read-only verification of reports created by actual native GUI controls",
+  "reports": [
+    {
+      "active_heavy_jobs_after": 0,
+      "admission": {
+        "current_process_bytes": 505595584,
+        "estimated_extra_bytes": 268435456,
+        "hard_cap": false,
+        "soft_budget_bytes": 1610612736
+      },
+      "angular_deflection_deg": 30.0,
+      "cache_entries": 1,
+      "cache_hit": false,
+      "cache_payload_bytes": 39884,
+      "created_utc": "2026-11-14T21:03:17.037979+00:00",
+      "diagnostic_id": "947c4461-915f-4fec-a87d-8bc1aaf7c542",
+      "geometry_revision_id": "16c98258-c1b0-4572-908f-8ebfbcd9f537",
+      "host": {
+        "architecture": "arm64",
+        "freecad": "27.1.0",
+        "gui_up": true,
+        "python": "3.13.18",
+        "qt": "6.11.3"
+      },
+      "kernel_rebuild_ms": 637.3311670031399,
+      "kind": "AeroWorkbench diagnostic",
+      "linear_deflection_mm": 1.0,
+      "memory_after": {
+        "lifetime_peak_rss_bytes": 679968768,
+        "physical_footprint_bytes": 955254488,
+        "rss_bytes": 558481408,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "memory_before": {
+        "lifetime_peak_rss_bytes": 679968768,
+        "physical_footprint_bytes": 505595584,
+        "rss_bytes": 234520576,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "mesh_coordinates_unit": "mm",
+      "mesh_export_bytes": 39884,
+      "mesh_export_ms": 17.636750009842217,
+      "mesh_facets": 796,
+      "mesh_module_loaded_before_request": true,
+      "mesh_points": 400,
+      "object_id": "acde87a8-62f9-442d-903e-dccbe0c69a71",
+      "owned_recovery_timer_count": 1,
+      "project_id": "8c982b93-bfcb-41b9-b7c6-1dccff7f9bf4",
+      "schema_version": 1,
+      "tessellation_ms": 16.586333978921175
+    },
+    {
+      "active_heavy_jobs_after": 0,
+      "admission": {
+        "current_process_bytes": 488687152,
+        "estimated_extra_bytes": 268435456,
+        "hard_cap": false,
+        "soft_budget_bytes": 1610612736
+      },
+      "angular_deflection_deg": 30.0,
+      "cache_entries": 1,
+      "cache_hit": false,
+      "cache_payload_bytes": 39884,
+      "created_utc": "2026-11-14T21:02:47.712140+00:00",
+      "diagnostic_id": "f29d56c2-9332-472f-b0bf-d1e47d91294d",
+      "geometry_revision_id": "16c98258-c1b0-4572-908f-8ebfbcd9f537",
+      "host": {
+        "architecture": "arm64",
+        "freecad": "27.1.0",
+        "gui_up": true,
+        "python": "3.13.18",
+        "qt": "6.11.3"
+      },
+      "kernel_rebuild_ms": 583.4904169896618,
+      "kind": "AeroWorkbench diagnostic",
+      "linear_deflection_mm": 1.0,
+      "memory_after": {
+        "lifetime_peak_rss_bytes": 679968768,
+        "physical_footprint_bytes": 928204504,
+        "rss_bytes": 470188032,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "memory_before": {
+        "lifetime_peak_rss_bytes": 679968768,
+        "physical_footprint_bytes": 488687152,
+        "rss_bytes": 418234368,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "mesh_coordinates_unit": "mm",
+      "mesh_export_bytes": 39884,
+      "mesh_export_ms": 363.91479207668453,
+      "mesh_facets": 796,
+      "mesh_module_loaded_before_request": false,
+      "mesh_points": 400,
+      "object_id": "acde87a8-62f9-442d-903e-dccbe0c69a71",
+      "owned_recovery_timer_count": 1,
+      "project_id": "8c982b93-bfcb-41b9-b7c6-1dccff7f9bf4",
+      "schema_version": 1,
+      "tessellation_ms": 19.621165934950113
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+"""Live console recovery and modest process-memory benchmark; no solver claims."""
+
+import hashlib
+import io
+import json
+import os
+import sys
+import time
+import traceback
+import zipfile
+from dataclasses import replace
+from pathlib import Path
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad.durability import file_sha256
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.adapters.process_metrics import own_process_memory
+from aeroworkbench.adapters.runtime_state import RuntimeSession
+from aeroworkbench.commands.editing import ApplyEdits, EditWing, Redo, Undo
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import OpenProject, SaveProject
+from aeroworkbench.commands.runtime import (
+    CreateCheckpoint,
+    RecoverCheckpoint,
+    RunDiagnostics,
+)
+from aeroworkbench.domain.model import Project
+
+work = Path(os.environ["AWB_WORK_DIR"])
+work.mkdir(parents=True, exist_ok=True)
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+phase = os.environ.get("AWB_PHASE", "benchmark")
+runtime = RuntimeSession(work / "runtime")
+service = create_dispatcher(runtime=runtime)
+report = {
+    "status": "FAIL",
+    "kind": "live native console",
+    "phase": phase,
+    "pid": os.getpid(),
+    "checks": [],
+    "samples": [],
+}
+
+
+def execute(request):
+    result = service.execute(request)
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def state():
+    return execute(GetProjectState())
+
+
+def payload(doc):
+    with zipfile.ZipFile(io.BytesIO(doc.dumpContent(9))) as archive:
+        return {
+            n: hashlib.sha256(archive.read(n)).hexdigest() for n in archive.namelist()
+        }
+
+
+def edit(span):
+    current = state()
+    wing = current.components[0]
+    started = time.perf_counter()
+    execute(
+        ApplyEdits(
+            (
+                EditWing(
+                    replace(
+                        wing, parameters=replace(wing.parameters, total_span_mm=span)
+                    )
+                ),
+            ),
+            expected_revision=current.revision.id,
+        )
+    )
+    return (time.perf_counter() - started) * 1000
+
+
+try:
+    source = root / "examples/durable-wing/wing.FCStd"
+    original_hash = file_sha256(source)
+    if phase == "benchmark":
+        execute(OpenProject(str(source)))
+        doc = App.ActiveDocument
+        report["startup_meshpart_loaded"] = "MeshPart" in sys.modules
+        edit(1250)
+        before = (doc.FileName, doc.UndoCount, doc.RedoCount, payload(doc))
+        checkpoint = execute(CreateCheckpoint(state().revision.id))
+        assert before == (doc.FileName, doc.UndoCount, doc.RedoCount, payload(doc))
+        (work / "checkpoint-path.txt").write_text(checkpoint.record_path)
+        report["checkpoint_bytes"] = checkpoint.native_bytes
+        report["checks"].append(
+            "saveCopy preserves filename/history/complete source payload"
+        )
+        current = state()
+        first = execute(
+            RunDiagnostics(current.components[0].id, current.revision.id)
+        ).report
+        second = execute(
+            RunDiagnostics(current.components[0].id, current.revision.id)
+        ).report
+        assert not first["cache_hit"] and second["cache_hit"]
+        assert first["mesh_export_bytes"] == second["mesh_export_bytes"]
+        assert second["active_heavy_jobs_after"] == 0
+        report["initial_diagnostics"] = [first, second]
+        for index in range(24):
+            duration = edit(1250 + 5 * ((index % 6) + 1))
+            assert runtime.cache.entries == 0 and runtime.cache.payload_bytes == 0
+            current = state()
+            diagnostic = execute(
+                RunDiagnostics(current.components[0].id, current.revision.id)
+            ).report
+            report["samples"].append(
+                {
+                    "iteration": index + 1,
+                    "edit_wall_ms": duration,
+                    "kernel_rebuild_ms": diagnostic["kernel_rebuild_ms"],
+                    "mesh_export_ms": diagnostic["mesh_export_ms"],
+                    "mesh_export_bytes": diagnostic["mesh_export_bytes"],
+                    "mesh_facets": diagnostic["mesh_facets"],
+                    "memory": diagnostic["memory_after"],
+                    "cache_entries": runtime.cache.entries,
+                    "cache_payload_bytes": runtime.cache.payload_bytes,
+                    "document_objects": len(doc.Objects),
+                    "undo_count": doc.UndoCount,
+                    "active_jobs": runtime.admission.active_jobs,
+                }
+            )
+        report["checks"].append(
+            "24 edits/meshes: revision eviction, one bounded cache, leases released"
+        )
+        # Recovery creates a second, deliberately unsaved document.
+        source_payload = payload(doc)
+        execute(RecoverCheckpoint(checkpoint.record_path))
+        recovered = App.ActiveDocument
+        assert recovered != doc and recovered.FileName == ""
+        assert (
+            Project.from_json(recovered.AeroProject.ProjectJSON)
+            .geometry.components[0]
+            .parameters.total_span_mm
+            == 1250
+        )
+        assert recovered.AeroProject.ManifestFile == ""
+        assert payload(doc) == source_payload
+        native_checkpoint = Path(checkpoint.record_path).parent / "checkpoint.FCStd"
+        checkpoint_hash = file_sha256(native_checkpoint)
+        denied = service.execute(
+            SaveProject(str(native_checkpoint), state().revision.id)
+        )
+        assert (
+            denied.status == "error"
+            and file_sha256(native_checkpoint) == checkpoint_hash
+        )
+        denied = service.execute(
+            SaveProject(
+                str(native_checkpoint.parent / "overwrite.FCStd"), state().revision.id
+            )
+        )
+        assert (
+            denied.status == "error"
+            and not (native_checkpoint.parent / "overwrite.FCStd").exists()
+        )
+        edit(1275)
+        execute(Undo(expected_revision=state().revision.id))
+        assert state().components[0].parameters.total_span_mm == 1250
+        execute(Redo(expected_revision=state().revision.id))
+        edit(1250)
+        target = work / "recovered.FCStd"
+        execute(SaveProject(str(target), state().revision.id))
+        assert file_sha256(native_checkpoint) == checkpoint_hash
+        App.closeDocument(recovered.Name)
+        App.closeDocument(doc.Name)
+        del recovered, doc
+        for index in range(8):
+            execute(OpenProject(str(target)))
+            opened = App.ActiveDocument
+            assert state().components[0].parameters.total_span_mm == 1250
+            App.closeDocument(opened.Name)
+            del opened
+            report.setdefault("reopen_memory", []).append(own_process_memory())
+        assert not App.listDocuments()
+        report["checks"].append(
+            "unsaved recovery/edit/undo/Save As and eight verified reopen/close cycles"
+        )
+        assert len(list((runtime.root / "diagnostics").glob("diagnostic-*.json"))) == 5
+        assert len(list((runtime.root / "diagnostics").glob("mesh-*.stl"))) == 5
+        report["checks"].append(
+            "diagnostic retention capped at five owned report/mesh pairs"
+        )
+    elif phase == "fresh-recovery":
+        record = (work / "checkpoint-path.txt").read_text()
+        execute(RecoverCheckpoint(record))
+        doc = App.ActiveDocument
+        assert (
+            doc.FileName == ""
+            and state().components[0].parameters.total_span_mm == 1250
+        )
+        assert [
+            type(o.Proxy).__name__ for o in (doc.AeroProject, doc.Wing, doc.WingDatum)
+        ] == ["ProjectProxy", "WingProxy", "DatumProxy"]
+        doc.Wing.touch()
+        doc.recompute()
+        assert doc.Wing.Shape.isValid() and doc.Wing.Shape.isClosed()
+        report["proxy_types"] = [
+            type(o.Proxy).__name__ for o in (doc.AeroProject, doc.Wing, doc.WingDatum)
+        ]
+        report["checks"].append(
+            "fresh process restores known proxies and valid editable geometry"
+        )
+    else:
+        raise ValueError("Unknown acceptance phase")
+    assert file_sha256(source) == original_hash
+    report["original_fixture_unchanged"] = True
+    report["status"] = "PASS"
+except Exception:
+    report["error"] = traceback.format_exc()
+finally:
+    runtime.close()
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2) + "\n")
+    print("P11_RUNTIME", phase, report["status"])
