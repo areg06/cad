@@ -6,8 +6,10 @@ from dataclasses import replace
 
 from aeroworkbench.commands.editing import (
     CreateBox,
+    CreateWing,
     DeleteObject,
     EditBox,
+    EditWing,
     MutationOutcome,
 )
 from aeroworkbench.commands.inspection import CommandFailure, ErrorCode, Revision
@@ -85,6 +87,11 @@ class FreeCADCommands(FreeCADInspection):
                     ErrorCode.UNRECOMPUTED_DOCUMENT,
                     "Recompute pending document changes first",
                 )
+            if any("Invalid" in obj.State for obj in doc.Objects):
+                raise CommandFailure(
+                    ErrorCode.GEOMETRY_INVALID,
+                    "Resolve invalid host objects before editing",
+                )
             yield doc, project
         finally:
             _MUTATIONS.release()
@@ -103,6 +110,17 @@ class FreeCADCommands(FreeCADInspection):
         obj.Height = dimensions.height_mm
 
     def _apply(self, doc, action):
+        if type(action) is CreateWing:
+            from .wing import create_wing_object
+
+            if any(
+                getattr(o, "StableId", None) == action.object_id for o in doc.Objects
+            ):
+                raise CommandFailure(
+                    ErrorCode.INVALID_REQUEST, "Object identity already exists"
+                )
+            create_wing_object(doc, action.component)
+            return "created"
         if type(action) is CreateBox:
             if any(
                 getattr(o, "StableId", None) == action.object_id for o in doc.Objects
@@ -118,6 +136,15 @@ class FreeCADCommands(FreeCADInspection):
             self._set_dimensions(obj, action.dimensions)
             return "created"
         obj = self._find(doc, action.object_id)
+        if type(action) is EditWing:
+            from .wing import WingProxy, update_wing_object
+
+            if not isinstance(getattr(obj, "Proxy", None), WingProxy):
+                raise CommandFailure(
+                    ErrorCode.UNSUPPORTED_OBJECT_TYPE, "Object is not a managed wing"
+                )
+            update_wing_object(obj, action.component)
+            return "edited"
         if type(action) is EditBox:
             if obj.TypeId != "Part::Box":
                 raise CommandFailure(
@@ -163,6 +190,12 @@ class FreeCADCommands(FreeCADInspection):
     def _restore_flags(doc, gui, modified):
         # _exclusive only admits an initially recomputed document. Abort restores
         # the saved native properties/shapes but leaves objects Touched in this host.
+        # FeaturePython execution failures also leave Invalid after native abort.
+        # Rebuild restored valid parameters before clearing introduced flags.
+        if any("Invalid" in obj.State for obj in doc.Objects):
+            doc.recompute()
+            if any("Invalid" in obj.State for obj in doc.Objects) or doc.isTouched():
+                raise RuntimeError("Restored document could not recompute")
         doc.purgeTouched()
         if gui is not None:
             gui.Modified = modified
@@ -177,17 +210,22 @@ class FreeCADCommands(FreeCADInspection):
             gui = _gui_document(doc)
             modified = gui.Modified if gui is not None else None
             changes = {"created": [], "edited": [], "deleted": []}
+            components = {c.id: c for c in project.geometry.components}
             doc.openTransaction(TRANSACTION_NAME)
             try:
                 for action in request.actions:
                     changes[self._apply(doc, action)].append(action.object_id)
+                    if type(action) in (CreateWing, EditWing):
+                        components[action.object_id] = action.component
+                    elif type(action) is DeleteObject:
+                        components.pop(action.object_id, None)
                 self._recompute_checked(doc)
                 self._validate(doc, project)
                 updated = replace(
                     project,
                     geometry=GeometryRevision(
                         number=project.geometry.number + 1,
-                        components=project.geometry.components,
+                        components=tuple(components.values()),
                     ),
                 )
                 try:

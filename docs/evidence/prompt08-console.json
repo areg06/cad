@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "kind": "live FreeCAD console",
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "baseline": {
+    "bounds_mm": [
+      -200.0,
+      -500.0,
+      -11.997686696253599,
+      1.6065903151891658e-18,
+      500.0,
+      11.997686696253599
+    ],
+    "solid_count": 1,
+    "volume_mm3": 2133055.739160021,
+    "projected_planform_area_mm2": 160000.0,
+    "expected_trapezoid_area_mm2": 160000.0,
+    "maximum_vertex_mirror_error_mm": 0.0,
+    "stations": [
+      {
+        "aircraft_span_mm": -0.0,
+        "chord_mm": 200.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_root",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": -250.0,
+        "chord_mm": 160.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_mid",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": -500.0,
+        "chord_mm": 120.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_tip",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 0.0,
+        "chord_mm": 200.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_root",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 250.0,
+        "chord_mm": 160.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_mid",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 500.0,
+        "chord_mm": 120.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_tip",
+        "twist_deg": 0.0
+      }
+    ]
+  },
+  "dimension_rebuild": {
+    "bounds_mm": [
+      -240.0,
+      -600.0,
+      -14.397224035504317,
+      1.446019618453962e-17,
+      600.0,
+      14.397224035504317
+    ],
+    "solid_count": 1,
+    "volume_mm3": 3617488.4066162845,
+    "projected_planform_area_mm2": 227999.99999999997,
+    "expected_trapezoid_area_mm2": 228000.0,
+    "maximum_vertex_mirror_error_mm": 0.0,
+    "stations": [
+      {
+        "aircraft_span_mm": -0.0,
+        "chord_mm": 240.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_root",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": -300.0,
+        "chord_mm": 190.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_mid",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": -600.0,
+        "chord_mm": 140.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_tip",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 0.0,
+        "chord_mm": 240.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_root",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 300.0,
+        "chord_mm": 190.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_mid",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 600.0,
+        "chord_mm": 140.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_tip",
+        "twist_deg": 0.0
+      }
+    ]
+  },
+  "undo_redo": "PASS",
+  "zero_negative_dimensions": "PASS: rejected before mutation",
+  "impossible_loft": {
+    "rollback": "PASS",
+    "observed": [
+      {
+        "native_exception_type": "CADKernelError"
+      }
+    ],
+    "fault_injection": "one-shot coincident-section builder inside actual FeaturePython.execute"
+  },
+  "nonzero_angle_cases": "PASS: two documented moderate cases",
+  "saved_reopened_recomputed": "PASS",
+  "stable_parent_id": "1a65d78a-18ab-42ed-9a64-ab0ed1d8b87c",
+  "sample_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt08/fixtures/baseline-wing.FCStd",
+  "elapsed_seconds": 7.181180999963544
+}

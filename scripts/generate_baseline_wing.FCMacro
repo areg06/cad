@@ -1,0 +1,83 @@
+"""Generate the requested sample from its recipe using the shared command path.
+
+AWB_SOURCE_ROOT and AWB_OUTPUT_DIR required. Existing files are protected.
+Run with the selected freecadcmd and isolated configuration.
+"""
+
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+
+from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.commands.editing import ApplyEdits, CreateWing
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.domain.model import WingComponent
+from aeroworkbench.domain.units import UnitSystem
+
+output_dir = Path(os.environ["AWB_OUTPUT_DIR"])
+output_dir.mkdir(parents=True, exist_ok=True)
+target = output_dir / "baseline-wing.FCStd"
+manifest = output_dir / "baseline-wing-manifest.json"
+if target.exists() or manifest.exists():
+    raise FileExistsError("Preserve existing sample; choose a fresh AWB_OUTPUT_DIR")
+recipe_path = root / "examples/baseline-wing-recipe.json"
+recipe_bytes = recipe_path.read_bytes()
+recipe = json.loads(recipe_bytes)
+if recipe["format_version"] != 1:
+    raise ValueError("Unsupported recipe version")
+UnitSystem.from_dict(recipe["units"])
+component = WingComponent.from_dict(recipe["component"])
+doc = create_project_document("BaselineWing")
+try:
+    dispatcher = create_dispatcher(lambda: doc)
+    state = dispatcher.execute(GetProjectState())
+    if state.status != "ok":
+        raise RuntimeError(state.error.message)
+    result = dispatcher.execute(
+        ApplyEdits((CreateWing(component),), expected_revision=state.data.revision.id)
+    )
+    if result.status != "ok":
+        raise RuntimeError(result.error.message)
+    shape = doc.Wing.Shape
+    if not shape.isValid() or len(shape.Solids) != 1:
+        raise RuntimeError("Sample is not one valid solid")
+    doc.saveAs(str(target))
+    bounds = shape.BoundBox
+    manifest.write_text(
+        json.dumps(
+            {
+                "status": "PASS",
+                "kind": "live generated sample",
+                "diagnostics": diagnostics(),
+                "component_id": component.id,
+                "native_object_name": doc.Wing.Name,
+                "recipe_sha256": hashlib.sha256(recipe_bytes).hexdigest(),
+                "file_sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+                "solid_count": len(shape.Solids),
+                "kernel_valid": shape.isValid(),
+                "bounds_mm": [
+                    bounds.XMin,
+                    bounds.YMin,
+                    bounds.ZMin,
+                    bounds.XMax,
+                    bounds.YMax,
+                    bounds.ZMax,
+                ],
+                "volume_mm3": shape.Volume,
+                "reproducibility": "Geometry and parent component ID; project/revision UUIDs and file timestamps are newly generated",
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    print("Generated", target)
+finally:
+    App.closeDocument(doc.Name)

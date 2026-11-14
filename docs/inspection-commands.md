@@ -29,6 +29,8 @@ findings and no volume; a null shape also has no bounds/dimensions. Closed solid
 compounds are accepted conservatively only if all faces/edges belong to their
 closed solids. Mixed topology, wires and closed shells do not receive a solid
 volume. A valid open surface is accepted only with explicit open-surface intent.
+Host-invalid and pending-recompute findings prevent validation acceptance even
+when an older retained BREP is kernel-valid.
 `status=ok` means inspection completed; geometry acceptance is the separate
 `accepted` field. No mass or assumed density is reported.
 

@@ -1,0 +1,144 @@
+{
+  "status": "FAIL",
+  "kind": "live FreeCAD console",
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "baseline": {
+    "bounds_mm": [
+      -200.0,
+      -500.0,
+      -11.997686696253599,
+      1.6065903151891658e-18,
+      500.0,
+      11.997686696253599
+    ],
+    "solid_count": 1,
+    "volume_mm3": 2133055.739160021,
+    "projected_planform_area_mm2": 160000.0,
+    "expected_trapezoid_area_mm2": 160000.0,
+    "maximum_vertex_mirror_error_mm": 0.0,
+    "stations": [
+      {
+        "aircraft_span_mm": -0.0,
+        "chord_mm": 200.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_root",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": -250.0,
+        "chord_mm": 160.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_mid",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": -500.0,
+        "chord_mm": 120.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_tip",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 0.0,
+        "chord_mm": 200.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_root",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 250.0,
+        "chord_mm": 160.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_mid",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 500.0,
+        "chord_mm": 120.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_tip",
+        "twist_deg": 0.0
+      }
+    ]
+  },
+  "dimension_rebuild": {
+    "bounds_mm": [
+      -240.0,
+      -600.0,
+      -14.397224035504317,
+      1.446019618453962e-17,
+      600.0,
+      14.397224035504317
+    ],
+    "solid_count": 1,
+    "volume_mm3": 3617488.4066162845,
+    "projected_planform_area_mm2": 227999.99999999997,
+    "expected_trapezoid_area_mm2": 228000.0,
+    "maximum_vertex_mirror_error_mm": 0.0,
+    "stations": [
+      {
+        "aircraft_span_mm": -0.0,
+        "chord_mm": 240.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_root",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": -300.0,
+        "chord_mm": 190.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_mid",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": -600.0,
+        "chord_mm": 140.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "left_tip",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 0.0,
+        "chord_mm": 240.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_root",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 300.0,
+        "chord_mm": 190.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_mid",
+        "twist_deg": 0.0
+      },
+      {
+        "aircraft_span_mm": 600.0,
+        "chord_mm": 140.0,
+        "height_up_mm": 0.0,
+        "leading_edge_aft_mm": 0.0,
+        "name": "right_tip",
+        "twist_deg": 0.0
+      }
+    ]
+  },
+  "undo_redo": "PASS",
+  "zero_negative_dimensions": "PASS: rejected before mutation",
+  "error": "Traceback (most recent call last):\n  File \"tests/freecad/wing.FCMacro\", line 145, in <module>\n    assert before==snapshot(),{\"before\":before,\"after\":snapshot()}\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: {'before': {'payload': {'Persistence.xml': 'd10f486825438f79823348eba9c09bd8cc707480808e4f3a11727eb69fe184f5', 'Wing.Shape.bin': '3d0245c741e73813575bff2ff3a2e56376f2a6ae9c3114ae10abd65291c08700'}, 'states': [('AeroProject', ['Up-to-date']), ('Wing', ['Up-to-date'])], 'undo': 2, 'redo': 0, 'touched': False}, 'after': {'payload': {'Persistence.xml': 'f5b40d1f472cf98a2011637726de3ace9b0d5a916e8ef3b1254c04a198a0538f', 'Wing.Shape.bin': '3d0245c741e73813575bff2ff3a2e56376f2a6ae9c3114ae10abd65291c08700'}, 'states': [('AeroProject', ['Up-to-date']), ('Wing', ['Invalid'])], 'undo': 2, 'redo': 0, 'touched': False}}\n"
+}

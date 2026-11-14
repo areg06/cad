@@ -178,3 +178,22 @@ Map profile aft/up coordinates to CAD (-X,+Z) at chord scale, with span placemen
 left to prompt 08. Live wires, exact import-area/loft answers and reproducible
 BREP pass without creating a document. The preview uses existing host matplotlib
 only; it is not a new core dependency or an aerodynamic simulation.
+
+## 2026-11-14 - Prompt 08 wing representation
+
+Use one stable native Wing parent, root/mid/tip polygon stations per semispan,
+ruled solid half-lofts and a center fuse. Keep deterministic station definitions,
+no fillets or hidden smoothing. Sweep references the untwisted leading edge;
+twist uses aircraft +Y at quarter chord, positive dihedral tips up. Apply the
+component transform then aircraft-to-CAD rotation. See [wing contract](wing.md).
+
+Typed CreateWing/EditWing updates native properties and the component snapshot in
+one transaction. Preserve parent UUID/name. Stateless proxy persistence passes
+save/reopen/rebuild; manual property/revision synchronization remains prompt 09.
+The sample recipe fixes component ID but new generations get fresh project and
+revision UUIDs and timestamps.
+
+A real impossible loft exposed Invalid surviving abort. Recompute restored valid
+parameters when necessary, verify recovery, then restore flags. Reject initially
+invalid documents before mutation. Read validation reports host invalid/pending
+state alongside kernel validity. Preserve original failure and recovery evidence.

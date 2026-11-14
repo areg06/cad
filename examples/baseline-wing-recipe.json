@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "description": "NACA 0012 sharp polygon, 41 cosine samples per surface; root/mid/tip ruled half-lofts fused at center",
+  "units": {"length": "mm", "angle": "deg"},
+  "component": {
+    "id": "f10e8823-773e-4df9-8bef-909aa923b150",
+    "name": "Baseline Wing",
+    "parameters": {
+      "total_span_mm": 1000.0,
+      "root_chord_mm": 200.0,
+      "tip_chord_mm": 120.0,
+      "sweep_deg": 0.0,
+      "dihedral_deg": 0.0,
+      "twist_deg": 0.0,
+      "airfoil": "0012"
+    },
+    "transform": {
+      "translation_mm": [0.0, 0.0, 0.0],
+      "roll_deg": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0
+    }
+  },
+  "independent_planform_area_mm2": 160000.0
+}

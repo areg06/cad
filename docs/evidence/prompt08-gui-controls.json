@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "kind": "live native GUI controls through Computer Use",
+  "runtime": "FreeCAD 27.1.0dev / Python 3.13.18 / Qt 6.11.3 arm64",
+  "create_wing": "visible lofted wing; one Wing parent; revision 1",
+  "displayed_properties_mm": {
+    "TotalSpan": 1000,
+    "RootChord": 200,
+    "TipChord": 120
+  },
+  "inspection": {
+    "dimensions_mm": [
+      200,
+      1000,
+      23.995373392507197
+    ],
+    "solid_count": 1,
+    "kernel_valid": true,
+    "volume_mm3": 2133055.739160021
+  },
+  "undo_redo": "revisions 0/1; wing visibly restored after redo",
+  "saved_sample": "examples/baseline-wing.FCStd opened and inspected",
+  "saved_sample_parent_id": "f10e8823-773e-4df9-8bef-909aa923b150",
+  "saved_sample_closed_without_save_prompt": true,
+  "range_worker_maximum_resident_bytes": 951353344,
+  "notes": "Property values observed; manual parameter editor acceptance belongs to prompt 09. Console/API checks are separate evidence."
+}

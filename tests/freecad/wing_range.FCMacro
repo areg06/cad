@@ -1,0 +1,60 @@
+"""Bounded corner matrix for the initially documented geometric test range."""
+
+import itertools
+import json
+import os
+import sys
+import time
+import traceback
+from pathlib import Path
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+
+from aeroworkbench.adapters.freecad.host import diagnostics
+from aeroworkbench.adapters.freecad.wing import build_wing
+from aeroworkbench.domain.model import WingComponent, WingParameters
+
+ranges = {
+    "total_span_mm": (600, 1400),
+    "root_chord_mm": (150, 260),
+    "tip_chord_mm": (80, 160),
+    "sweep_deg": (-10, 15),
+    "dihedral_deg": (-3, 5),
+    "twist_deg": (-5, 8),
+}
+report = {
+    "status": "FAIL",
+    "kind": "live kernel corner matrix",
+    "diagnostics": diagnostics(),
+    "ranges": ranges,
+    "cases": [],
+}
+started = time.perf_counter()
+try:
+    for values in itertools.product(*ranges.values()):
+        parameters = WingParameters(**dict(zip(ranges, values)))
+        shape, stations = build_wing(WingComponent(parameters=parameters))
+        assert shape.isValid() and len(shape.Solids) == 1 and shape.Volume > 0
+        assert abs(shape.BoundBox.YLength - parameters.total_span_mm) <= 1e-6
+        assert len(stations) == 6
+        report["cases"].append(
+            {
+                "parameters": parameters.to_dict(),
+                "valid_solid_count": 1,
+                "volume_mm3": shape.Volume,
+            }
+        )
+        if len(report["cases"]) % 16 == 0:
+            print("Wing range cases passed:", len(report["cases"]), flush=True)
+    report["status"] = "PASS"
+except Exception:
+    report["error"] = traceback.format_exc()
+report["elapsed_seconds"] = time.perf_counter() - started
+report["limitation"] = (
+    "64 corners plus baseline tests; no proof of all intermediate or wider admitted inputs"
+)
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_text(json.dumps(report, indent=2) + "\n")
+print("AWB_WING_RANGE", report["status"], flush=True)

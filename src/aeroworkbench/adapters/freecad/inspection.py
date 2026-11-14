@@ -99,6 +99,10 @@ class FreeCADInspection:
             )
         shape = obj.Shape
         findings = []
+        if "Invalid" in obj.State:
+            findings.append("host_object_invalid")
+        if "Touched" in obj.State:
+            findings.append("pending_recompute")
         dimensions, bounds, volume = None, None, None
         solids = len(shape.Solids) if not shape.isNull() else 0
         valid = not shape.isNull() and shape.isValid()
@@ -206,9 +210,18 @@ class FreeCADInspection:
 
     def validate_geometry(self, request):
         inspection = self.measure_object(request)
-        accepted = inspection.kernel_valid and (
-            inspection.topology == "closed_solid"
-            or (request.allow_open_surface and inspection.topology == "open_surface")
+        accepted = (
+            inspection.kernel_valid
+            and not any(
+                finding in inspection.findings
+                for finding in ("host_object_invalid", "pending_recompute")
+            )
+            and (
+                inspection.topology == "closed_solid"
+                or (
+                    request.allow_open_surface and inspection.topology == "open_surface"
+                )
+            )
         )
         return GeometryValidation(
             inspection,

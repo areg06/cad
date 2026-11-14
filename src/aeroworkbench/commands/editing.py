@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 
+from aeroworkbench.domain.model import WingComponent
 from aeroworkbench.domain.primitives import BoxDimensions
 from aeroworkbench.domain.validation import new_id, stable_id, text
 
@@ -40,6 +41,24 @@ class DeleteObject:
         stable_id(self.object_id, "object id")
 
 
+@dataclass(frozen=True)
+class CreateWing:
+    component: WingComponent = field(default_factory=WingComponent)
+
+    def __post_init__(self):
+        if not isinstance(self.component, WingComponent):
+            raise ValueError("A validated WingComponent is required")
+
+    @property
+    def object_id(self):
+        return self.component.id
+
+
+@dataclass(frozen=True)
+class EditWing(CreateWing):
+    pass
+
+
 @dataclass(frozen=True, kw_only=True)
 class HistoryRequest:
     expected_revision: str
@@ -50,7 +69,7 @@ class HistoryRequest:
 
 @dataclass(frozen=True)
 class ApplyEdits(HistoryRequest):
-    actions: tuple[CreateBox | EditBox | DeleteObject, ...]
+    actions: tuple[CreateBox | EditBox | DeleteObject | CreateWing | EditWing, ...]
     discard_redo: bool = False
 
     def __post_init__(self):
@@ -61,7 +80,8 @@ class ApplyEdits(HistoryRequest):
             not isinstance(self.actions, tuple)
             or not 1 <= len(self.actions) <= 100
             or any(
-                type(a) not in (CreateBox, EditBox, DeleteObject) for a in self.actions
+                type(a) not in (CreateBox, EditBox, DeleteObject, CreateWing, EditWing)
+                for a in self.actions
             )
         ):
             raise ValueError("An edit batch requires 1..100 typed actions")

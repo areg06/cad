@@ -97,7 +97,7 @@ def document_summary(doc):
         return {
             "project": project.name,
             "revision": str(project.geometry.number),
-            "status": "Sample project ready",
+            "status": "Project ready",
         }
     except ValueError as exc:
         return {"project": doc.Label, "revision": "invalid", "status": str(exc)}

@@ -13,9 +13,11 @@ Simple box edits use typed native transactions with rollback and managed
 undo/redo; see [editing and revision policy](docs/transactional-editing.md).
 Normalized NACA profiles and preserved coordinate imports now produce validated
 closed section wires; see [airfoils and preview](docs/airfoils.md).
+The first parametric wing rebuilds through transactional commands; open the
+[baseline sample](examples/baseline-wing.FCStd) and see [wing conventions](docs/wing.md).
 The workbench shell is installed for development, with a tested sample-block
 backend and completed live GUI acceptance. Follow the
-[launch and GUI checks](docs/acceptance/prompt04-workbench.md). Parametric wings
+[launch and GUI checks](docs/acceptance/prompt04-workbench.md). Manual editing UI
 and Codex integration are later tasks. FreeCAD and solver packages are not
 Python dependencies of the core.
 

@@ -73,7 +73,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 05 | Implement read-only inspection commands | PASS |
 | 06 | Add transactional editing and undo | PASS |
 | 07 | Implement airfoil generation and import | PASS |
-| 08 | Build the first parameterized wing | PENDING |
+| 08 | Build the first parameterized wing | PASS |
 | 09 | Connect manual parameter editing | PENDING |
 | 10 | Make persistence and references durable | PENDING |
 | 11 | Add recovery and memory instrumentation | PENDING |
@@ -386,3 +386,38 @@ source, supported AWB-AIRFOIL 1 text format, provenance and preview in
 neither is claimed printable or flight validated. No aerodynamic results exist.
 
 Next eligible prompt: 08 - first parameterized wing.
+
+## Prompt 08 - First parameterized wing
+
+Date: 2026-11-14. Status: PASS.
+
+Changed: pure wing stations/placement, native recomputable WingProxy/view provider,
+typed CreateWing/EditWing and component-record updates, toolbar command,
+sample/recipe/generator, focused core/live tests and wing documentation.
+
+- PASS (core/static): 29 tests on Python 3.13.0 and embedded 3.13.18, GUI-free
+  imports, independent station/sign/dimension oracles and Ruff checks.
+- PASS (live console): 1000 mm full span, root 200/tip 120, one valid solid;
+  160000 mm2 projected CAD planform matches independent trapezoid calculation.
+  Exact mirrored vertex pairs. Sampled height 23.9953733925 mm; measured volume
+  2133055.739160021 mm3.
+- PASS (rebuild/history): 1200/240/140 span/root/tip rebuilds with stable parent
+  ID/name, matching native/domain parameters and 228000 mm2 planform. Undo/redo,
+  save/reopen and forced recompute pass. Zero/negative inputs reject.
+- FAIL then PASS (native recovery): real coincident-section loft fails inside
+  FeaturePython.execute. Abort left Invalid despite restored BREP. Recovery now
+  recomputes restored valid parameters before restoring flags. Full payload,
+  parameters/revision/history and GUI Modified-state checks pass.
+- PASS (range): 64 live kernel corner cases across the documented moderate
+  parameter matrix yield one valid solid. 61.45 s wall time, max RSS 951353344
+  bytes (~907 MiB); one workload. No proof of a continuous/wider envelope claimed.
+- PASS (native GUI): visible wing, native properties, selection measurements,
+  managed undo/redo and delivered sample UUID/reopen. Sample closes without a
+  save prompt. Native GUI observations and GUI API runs are separate evidence.
+
+Evidence: prompt08 console, range, GUI API, GUI controls and original rollback
+failure JSON under docs/evidence; examples/baseline-wing.FCStd, recipe/manifest;
+docs/wing.md. Manual revision synchronization is prompt 09. No flight, solver
+or physical manufacturing result is claimed.
+
+Next eligible prompt: 09 - manual parameter editing.

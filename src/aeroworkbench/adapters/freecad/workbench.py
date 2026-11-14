@@ -11,22 +11,22 @@ COMMANDS = (
     "Aero_ShowProject",
     "Aero_Undo",
     "Aero_Redo",
+    "Aero_CreateWing",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
 
-def _create_sample():
+def _create_geometry(action, document_name):
     import FreeCADGui as Gui
 
     import FreeCAD as App
-    from aeroworkbench.commands.editing import ApplyEdits, CreateBox
+    from aeroworkbench.commands.editing import ApplyEdits
     from aeroworkbench.commands.inspection import GetProjectState
-    from aeroworkbench.domain.primitives import BoxDimensions
 
     from .panel import show_panel
     from .service import create_dispatcher
 
-    doc = create_project_document()
+    doc = create_project_document(document_name)
     try:
         dispatcher = create_dispatcher()
         state = dispatcher.execute(GetProjectState())
@@ -34,11 +34,7 @@ def _create_sample():
             raise RuntimeError(state.error.message)
         result = dispatcher.execute(
             ApplyEdits(
-                (
-                    CreateBox(
-                        BoxDimensions(40, 20, 5), label="Sample block (40 x 20 x 5 mm)"
-                    ),
-                ),
+                (action,),
                 expected_revision=state.data.revision.id,
             )
         )
@@ -50,6 +46,22 @@ def _create_sample():
     Gui.activeDocument().activeView().viewAxonometric()
     Gui.activeDocument().activeView().fitAll()
     show_panel(json.dumps(result.to_dict(), indent=2))
+
+
+def _create_sample():
+    from aeroworkbench.commands.editing import CreateBox
+    from aeroworkbench.domain.primitives import BoxDimensions
+
+    _create_geometry(
+        CreateBox(BoxDimensions(40, 20, 5), label="Sample block (40 x 20 x 5 mm)"),
+        "AeroWorkbenchSample",
+    )
+
+
+def _create_wing():
+    from aeroworkbench.commands.editing import CreateWing
+
+    _create_geometry(CreateWing(), "AeroWorkbenchWing")
 
 
 def _inspect_selection():
@@ -145,6 +157,12 @@ def register_commands():
             "redo.svg",
             lambda: _history(True),
             True,
+        ),
+        _Command(
+            "Create wing",
+            "Create the baseline 1000 mm full-span NACA 0012 wing",
+            "wing.svg",
+            _create_wing,
         ),
     )
     existing = set(Gui.listCommands())

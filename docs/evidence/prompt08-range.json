@@ -1,0 +1,873 @@
+{
+  "status": "PASS",
+  "kind": "live kernel corner matrix",
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "ranges": {
+    "total_span_mm": [
+      600,
+      1400
+    ],
+    "root_chord_mm": [
+      150,
+      260
+    ],
+    "tip_chord_mm": [
+      80,
+      160
+    ],
+    "sweep_deg": [
+      -10,
+      15
+    ],
+    "dihedral_deg": [
+      -3,
+      5
+    ],
+    "twist_deg": [
+      -5,
+      8
+    ]
+  },
+  "cases": [
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 667462.7325308203
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 667142.3143810658
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 667462.7325308202
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 667142.3143810658
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 667462.73253082
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 667142.314381066
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 667462.7325308198
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 667142.3143810659
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1176616.4029937286
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1176034.320116765
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1176616.4029937286
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1176034.3201167642
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1176616.4029937277
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1176034.3201167649
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1176616.4029937282
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1176034.3201167649
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1547104.6790503494
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1546404.4836229086
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1547104.67905035
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1546404.4836229095
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1547104.6790503475
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1546404.4836229107
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1547104.6790503494
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1546404.4836229107
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2199844.7600263106
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2198776.2957235393
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2199844.760026313
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2198776.2957235402
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2199844.7600263124
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2198776.2957235435
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2199844.7600263143
+    },
+    {
+      "parameters": {
+        "total_span_mm": 600.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2198776.2957235384
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1557413.0425719125
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1556665.4002224857
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1557413.042571914
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1556665.4002224861
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1557413.0425719114
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1556665.4002224854
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1557413.0425719125
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 1556665.400222487
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2745438.2736520306
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2744080.0802724524
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2745438.273652033
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2744080.080272452
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2745438.2736520367
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2744080.0802724506
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2745438.273652034
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 150.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 2744080.080272451
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 3609910.917784154
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 3608277.1284534577
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 3609910.9177841484
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 3608277.1284534563
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 3609910.917784147
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 3608277.1284534554
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 3609910.9177841498
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 80.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 3608277.128453455
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 5132971.106728064
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 5130478.023354922
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 5132971.106728064
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": -10.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 5130478.023354931
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 5132971.106728063
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": -3.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 5130478.023354933
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": -5.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 5132971.106728061
+    },
+    {
+      "parameters": {
+        "total_span_mm": 1400.0,
+        "root_chord_mm": 260.0,
+        "tip_chord_mm": 160.0,
+        "sweep_deg": 15.0,
+        "dihedral_deg": 5.0,
+        "twist_deg": 8.0,
+        "airfoil": "0012"
+      },
+      "valid_solid_count": 1,
+      "volume_mm3": 5130478.023354927
+    }
+  ],
+  "elapsed_seconds": 61.10563783289399,
+  "limitation": "64 corners plus baseline tests; no proof of all intermediate or wider admitted inputs"
+}
