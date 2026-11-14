@@ -1,0 +1,97 @@
+# macOS environment
+
+Audit date: 2026-11-14, Asia/Yerevan. This is the user's local Mac, not a
+cloud/Linux workspace. No serial numbers or unrelated personal data were collected.
+
+## Observed host
+
+| Item | Observation |
+| --- | --- |
+| macOS | 26.5, build 25F71 |
+| CPU / process | Apple M2 / arm64 |
+| Physical memory | 8,589,934,592 bytes (8 GiB) |
+| Available memory snapshot | `memory_pressure -Q`: 40% system-wide free at audit time; variable, not a workload budget |
+| Rosetta | `sysctl.proc_translated = 0` for the audit process |
+| Python | 3.13.0; `/Library/Frameworks/Python.framework/Versions/3.13/bin/python3.13`; universal executable running arm64 |
+| Git | 2.39.5 (Apple Git-154), `/usr/bin/git`; universal x86_64/arm64e executable |
+| Codex | 0.169.0; `~/.local/bin/codex` resolves to the native arm64 standalone package |
+| Project environment | `.venv`, created from Python 3.13.0; core editable install and Ruff 0.14.14 |
+
+Evidence: [host audit](evidence/prompt02-host.json). Python and Git installations
+were reused. Their locations identify the Python.org framework and Apple Command
+Line Tools; their original installer receipts were not audited.
+
+## Codex live check
+
+`codex login status` reports an existing ChatGPT login. No login was performed by
+this task. A read-only, ephemeral `codex exec --json` turn in an isolated temporary
+directory completed with exit 0 and `turn.completed`, returning exactly
+`AEROWORKBENCH_CODEX_OK`. No project/design files were supplied to the turn.
+
+The existing configured model, `gpt-6.1-sol`, was used without a model flag. This
+single successful turn establishes its availability at audit time; it does not
+establish unlimited access or any particular plan entitlement. Credentials were
+not read or copied to the repository.
+
+Evidence: [live CLI check](evidence/prompt02-codex-smoke.json).
+
+Official documentation consulted:
+
+- [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
+- [Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)
+
+The installed CLI's `exec --help` was also checked before the smoke invocation.
+
+## FreeCAD preparation
+
+FreeCAD was absent from PATH and the standard system/user application folders.
+Selected stable release: **1.1.4**, official Apple Silicon arm64/Python 3.11 image.
+The GitHub release API identifies it as a non-prerelease from 2026-09-28.
+
+- [Official release](https://github.com/FreeCAD/FreeCAD/releases/tag/1.1.4)
+- Asset: `FreeCAD_1.1.4-macOS-arm64-py311.dmg`, 649,760,538 bytes.
+- Published SHA-256:
+  `071343b4abb70492b75c973f41eaf1d2528f9b9c7ea018d22a4f46ae14d27ac0`.
+- Installed at `/Users/aregkhachatryan/Applications/FreeCAD.app` after the image's
+  byte count and SHA-256 matched the published asset.
+- `codesign --verify --deep --strict` passed on the installed app.
+- Live embedded runtime: Python **3.11.14**, Qt **6.8.3**, exposed through the
+  FreeCAD `PySide` compatibility alias; bundled PySide6 metadata reports 6.8.3.
+- Runtime architecture: arm64. Actual app-data directory:
+  `/Users/aregkhachatryan/Library/Application Support/FreeCAD/v1-1/`.
+- Live console smoke created/recomputed a 10 x 20 x 3 mm box: one valid solid,
+  volume 599.9999999999999 mm3 against independent 600 mm3 expectation, within
+  1e-8 mm3 absolute tolerance. The temporary document was removed.
+- The core import boundary test also passed under the host's Python 3.11.14.
+
+Evidence: [download](evidence/prompt02-freecad-download.json),
+[signature](evidence/prompt02-freecad-signature.json),
+[live geometry/runtime](evidence/prompt02-freecad-smoke.json),
+[host core test](evidence/prompt02-host-core-test.json).
+
+The initial app copy timed out and a later copy was interrupted by the execution
+service restart. Repair restored source files; an extraneous temporary file left
+by the interrupted copy was moved outside the bundle. The final signature check
+passed. No signature or operating-system security checks were disabled.
+
+Source-verified smoke APIs: `FreeCAD.Version`, `getUserAppDataDir`,
+`newDocument` and `Part.makeBox` were checked against release 1.1.4 source
+(`src/App/ApplicationPy.cpp`, `src/Mod/Part/App/AppPartPy.cpp`). The live check
+will also exercise the installed implementation.
+
+The Python 3.13 developer interpreter must not be used to import FreeCAD's
+Python 3.11 native modules. The workbench will use the host interpreter and its
+Qt bindings; no second Qt or solver stack has been installed.
+
+## Current gate
+
+Prompt 02: PASS for the environment audit and the two separate live smoke checks.
+The FreeCAD operation ran in console mode (`GuiUp = false`); no GUI observation
+is claimed. Computer Use returned "Computer Use was not approved to use
+FreeCAD_1.1.4". GUI acceptance checks remain unavailable through that tool; see
+[access evidence](evidence/prompt02-gui-access.json).
+
+Reproduce the runtime smoke by running the persisted macro as a Python script
+with `Contents/Resources/bin/freecadcmd`, isolated `--user-cfg`/`--system-cfg`
+files and `AWB_EVIDENCE_DIR` set to a result directory. Pass an empty stdin so the
+console exits after the script. Native GUI checks are separate.

@@ -67,7 +67,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | --- | --- | --- |
 | 00 | Establish the project working rules | PASS |
 | 01 | Bootstrap scope and repository | PASS |
-| 02 | Audit and prepare macOS dependencies | PENDING |
+| 02 | Audit and prepare macOS dependencies | PASS |
 | 03 | Define units, frames and project schemas | PENDING |
 | 04 | Create the FreeCAD workbench shell | PENDING |
 | 05 | Implement read-only inspection commands | PENDING |
@@ -134,3 +134,29 @@ Prompt 01 evidence:
   separate package boundaries exist.
 - Limitation: only Python 3.13 has been exercised; FreeCAD compatibility is
   unverified until prompt 02. Next prompt: 02.
+
+## Prompt 02 - Audit and prepare macOS dependencies
+
+Date: 2026-11-14. Status: PASS - actual host audit and both live smoke checks complete.
+
+- PASS (local environment audit): M2, 8 GiB, macOS 26.5, native arm64 process;
+  Python, Git and Codex paths/versions recorded in `docs/environment.md` and
+  `docs/evidence/prompt02-host.json`. No Rosetta mismatch in the active tools.
+- PASS (live Codex): existing ChatGPT login, CLI 0.169.0, configured model;
+  completed ephemeral read-only turn in an isolated temporary directory.
+  See `docs/evidence/prompt02-codex-smoke.json`.
+- PASS (artifact integrity): official 1.1.4 arm64 image byte count and SHA-256
+  match. Final installed app passes deep/strict codesign verification after
+  repairing an interrupted copy and preserving its extraneous temporary file
+  outside the app bundle. Earlier copy/verification timeouts are resolved.
+- PASS (live FreeCAD console): one valid 10 x 20 x 3 mm solid, measured volume
+  599.9999999999999 mm3 vs expected 600 mm3, absolute tolerance 1e-8 mm3.
+  Embedded Python 3.11.14, Qt/PySide 6.8.3, arm64 and real user app-data path
+  captured. Evidence: `docs/evidence/prompt02-freecad-smoke.json`.
+- PASS (host compatibility): import boundary test also ran under the bundled
+  Python 3.11.14; see `docs/evidence/prompt02-host-core-test.json`.
+- UNVERIFIED (GUI): Computer Use access to FreeCAD was not approved. The geometry
+  check ran with `GuiUp = false`; it is not a GUI smoke pass.
+- No second Qt, solvers, login or paid service installation was performed.
+
+Next eligible prompt after this gate: 03.

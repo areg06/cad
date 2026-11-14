@@ -55,3 +55,17 @@ work, not unrelated diagnosis.
 Prompt 01 uses the boundaries and provisional Python floor in
 [ADR 0001](adr/0001-host-boundaries.md). The first release scope is recorded in
 [product scope](product-scope.md). Runtime compatibility remains for prompt 02.
+
+## 2026-11-14 - Prompt 02 runtime selection
+
+Use the official stable FreeCAD 1.1.4 arm64 app, installed in the user's
+Applications folder. The installed host supplies Python 3.11.14 and Qt/PySide6
+6.8.3. Reuse the existing native Codex CLI 0.169.0 with its configured model and
+existing login; a real turn completed. Keep development Python 3.13 separate from
+FreeCAD's native modules. The core import check passed on both interpreters.
+
+These observations supersede the unresolved runtime/hardware entries above; see
+[environment](environment.md) and [dependency register](dependencies.md) for
+evidence and sources. Printer/material, engine family and source licensing are
+still unresolved. GUI observation remains unavailable because Computer Use access
+to FreeCAD was not approved; console passes do not satisfy later GUI gates.

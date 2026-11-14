@@ -1,0 +1,65 @@
+"""Run inside the selected FreeCAD host; creates and removes one temporary box.
+
+Set AWB_EVIDENCE_DIR to the result directory. Set AWB_SMOKE_EXIT=1 only for a
+dedicated smoke-test process, never an existing interactive session.
+"""
+
+import importlib
+import json
+import math
+import os
+import platform
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCAD
+import Part
+from PySide import QtCore
+
+evidence_dir = Path(os.environ["AWB_EVIDENCE_DIR"])
+evidence_dir.mkdir(parents=True, exist_ok=True)
+result = {"status": "FAIL", "check_type": "live FreeCAD embedded-runtime operation"}
+document = None
+try:
+    application = QtCore.QCoreApplication.instance()
+    if application is not None:
+        assert QtCore.QThread.currentThread() == application.thread(), "Wrong thread"
+    binding_name = QtCore.__name__.split(".")[0]
+    binding = importlib.import_module(binding_name)
+    result.update(
+        freecad_version=list(FreeCAD.Version()),
+        python_version=platform.python_version(),
+        python_executable=sys.executable,
+        runtime_architecture=platform.machine(),
+        qt_version=QtCore.qVersion(),
+        qt_binding=binding_name,
+        qt_binding_version=getattr(binding, "__version__", "not exposed"),
+        user_app_data_dir=FreeCAD.getUserAppDataDir(),
+        gui_up=bool(FreeCAD.GuiUp),
+    )
+    document = FreeCAD.newDocument("AWBEnvironmentSmoke")
+    box = document.addObject("Part::Feature", "SmokeBox")
+    box.Shape = Part.makeBox(10.0, 20.0, 3.0)
+    document.recompute()
+    assert box.Shape.isValid(), "Box is not valid"
+    assert len(box.Shape.Solids) == 1, "Expected exactly one solid"
+    assert math.isclose(box.Shape.Volume, 600.0, rel_tol=0, abs_tol=1e-8)
+    result.update(
+        status="PASS",
+        measured_volume_mm3=box.Shape.Volume,
+        expected_volume_mm3=600.0,
+        dimensions_mm=[10.0, 20.0, 3.0],
+        solid_count=len(box.Shape.Solids),
+    )
+except Exception:
+    result["error"] = traceback.format_exc()
+finally:
+    if document is not None:
+        FreeCAD.closeDocument(document.Name)
+    (evidence_dir / "prompt02-freecad-smoke.json").write_text(
+        json.dumps(result, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(result, indent=2))
+    if os.environ.get("AWB_SMOKE_EXIT") == "1":
+        QtCore.QTimer.singleShot(0, QtCore.QCoreApplication.quit)
