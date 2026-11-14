@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "kind": "live native GUI through Computer Use",
+  "date": "2026-11-14",
+  "runtime": "FreeCAD 27.1.0dev / Python 3.13.18 / Qt 6.11.3 arm64",
+  "observations": [
+    "One workbench entry/menu/toolbar/dock; no-document project status and diagnostics",
+    "Visible 40 x 20 x 5 mm sample; revision 0; tree metadata",
+    "Native selected SampleBlock inspection reports Part::Feature and stable UUID",
+    "Modifier-click selection clear reports Selection: empty without native crash",
+    "Dock close/reopen/float/title-bar re-dock succeeds",
+    "Ten Part/AeroWorkbench cycles after lifecycle fix: exactly one create, inspect, panel button, dock summary and menu per cycle",
+    "Two create command clicks produce exactly two documents in native Windows menu",
+    "Close All unsaved fixtures automatically returns panel to No document / Create a sample",
+    "Clean restart restores one control set",
+    "After CLI removal, fresh GUI workbench menu omits AeroWorkbench; reinstall/fresh GUI restores controls, sample and inspection"
+  ],
+  "regression": {
+    "initial": "FAIL stale panel text after close-all",
+    "fixed": "One observer while active; coalesced single-shot GUI refresh; detach/stop on deactivation",
+    "retest": "PASS after restart and ten activation cycles"
+  },
+  "resource_snapshot": {
+    "workload": "no documents after ten activation cycles",
+    "rss_kib": 309120,
+    "cpu_percent": 1.3,
+    "available_disk_gib": 5.9,
+    "peak_measured": false
+  },
+  "limits": [
+    "Bounded GUI smoke, not all future GUI stability",
+    "Development weekly, not production packaging approval",
+    "No user design saved or converted",
+    "No solver/export/physics benchmark exists at this stage"
+  ]
+}

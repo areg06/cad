@@ -101,3 +101,21 @@ utilities 44/45 on `fix/freecad-macos-accessibility`, preserving the original
 geometry/test criteria. Adopt only after actual host/core and GUI checks pass.
 [Evaluation and rollback](acceptance/freecad-runtime-upgrade.md) records the
 matching upstream reports and remaining checks. The GUI gate is still open.
+
+## 2026-11-14 - Prompt 04 gate complete; developer runtime superseded
+
+Adopt official weekly-2026.11.11 (27.1.0dev / Python 3.13.18 / Qt 6.11.3 arm64)
+for subsequent development after the compatibility and actual GUI sequence
+passed. This supersedes stable 1.1.4 as the active developer host, not as a
+production release decision. Preserve 1.1.4 at its original path for rollback.
+The tested candidate now resides in `~/Applications/FreeCAD-weekly-2026.11.11.app`.
+Separate v27-1 settings were copied by FreeCAD's own migration dialog; v1-1 and
+the stable developer symlink remain intact. Geometry/project schemas and numeric
+tolerances did not change. Full third-party distribution notices remain prompt 41.
+
+The earlier observer-free panel decision is superseded by a live GUI defect:
+document closure left stale status. Use one document observer while active and
+one coalesced, single-shot Qt timer owned by the dock to refresh after document
+events settle. Stop pending refreshes and remove the observer on deactivation;
+never reopen a user-hidden panel during refresh. No recurring polling is needed.
+Ten activation cycles and close-all regression passed after this change.

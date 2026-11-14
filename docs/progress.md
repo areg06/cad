@@ -69,7 +69,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 01 | Bootstrap scope and repository | PASS |
 | 02 | Audit and prepare macOS dependencies | PASS |
 | 03 | Define units, frames and project schemas | PASS |
-| 04 | Create the FreeCAD workbench shell | BLOCKED |
+| 04 | Create the FreeCAD workbench shell | PASS |
 | 05 | Implement read-only inspection commands | PENDING |
 | 06 | Add transactional editing and undo | PENDING |
 | 07 | Implement airfoil generation and import | PENDING |
@@ -235,3 +235,43 @@ weekly-2026.11.11 macOS15-arm64 candidate in isolation, based on matching upstre
 reports. See `docs/acceptance/freecad-runtime-upgrade.md` for source links, exact
 asset/hash, compatibility checks and rollback. No candidate adoption or prompt 05
 implementation is claimed while these checks are pending.
+
+### Prompt 04 final continuation and utility 45 result
+
+Date: 2026-11-14. Status: PASS. This supersedes the earlier permission/native
+runtime blockers above; their evidence remains historical.
+
+- PASS (live native GUI, Computer Use): actual activation, no-document status,
+  visible sample block, real selected-object UUID inspection, modifier-click
+  selection clearing, close/reopen/float/re-dock, ten Part/AeroWorkbench cycles
+  with exactly one menu, dock and each command, two create clicks producing
+  exactly two documents, clean restarts, absence after uninstall and successful
+  reinstall. Generated samples were closed without saving.
+- FAIL then PASS (live GUI regression): closing all documents initially left a
+  stale project summary. Added one document observer, detached on workbench
+  deactivation, with a coalesced single-shot GUI refresh. Repeated the ten cycles
+  after this fix; closing the final document now displays No document / Create a
+  sample without another command. No recurring timer or background work.
+- PASS (utility 45 live compatibility): official weekly-2026.11.11 is FreeCAD
+  27.1.0dev, Python 3.13.18, Qt/PySide 6.11.3 arm64. Existing 14 core tests pass;
+  600 mm3 box and 4000 mm3 sample checks retain their original tolerances. A
+  stable-host FCStd fixture reopens with exact project JSON and stable ID.
+- PASS (integrity/install): verified official hash and deep/strict app signature;
+  CLI removal/reinstallation uses actual v27-1 app data. Adopted the tested app at
+  `~/Applications/FreeCAD-weekly-2026.11.11.app`, retaining stable 1.1.4 and v1-1
+  settings. GUI configuration migration copied settings into separate v27-1.
+  Python generated 263 added bytecode files inside the candidate while running;
+  preserved those outside the signed bundle, then signature verification passed
+  again. No vendor resource was changed. Use PYTHONDONTWRITEBYTECODE=1 in CLI checks.
+- PASS (static/final core): Ruff lint/format and all 14 tests on candidate Python
+  after the panel fix. GUI source API examples and Qt timer docs are recorded in
+  the acceptance report.
+- Measured snapshot after ten GUI cycles, no documents: RSS 309120 KiB (~302 MiB),
+  CPU 1.3%. Disk available 5.9 GiB. This is not a peak/resource envelope benchmark.
+
+Evidence: `docs/evidence/prompt45-candidate-{install,compatibility,core-tests}.json`
+and `docs/evidence/prompt04-gui-acceptance.json`. No candidate crash was observed
+in this bounded sequence; that does not establish all future GUI stability.
+The weekly is a development runtime, not a production packaging selection.
+
+Next eligible prompt: 05 - read-only inspection commands.

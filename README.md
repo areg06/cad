@@ -8,7 +8,7 @@ playbook; see [progress](docs/progress.md) for actual supported capabilities.
 The core currently supports validated project/wing schemas, explicit units and
 frames, stable IDs and JSON round trips. See [units and frames](docs/units-and-frames.md).
 The workbench shell is installed for development, with a tested sample-block
-backend; its live GUI acceptance remains unverified. Follow the
+backend and completed live GUI acceptance. Follow the
 [launch and GUI checks](docs/acceptance/prompt04-workbench.md). Parametric wings
 and Codex integration are later tasks. FreeCAD and solver packages are not
 Python dependencies of the core.
@@ -24,8 +24,11 @@ make lint PYTHON=.venv/bin/python
 
 Without installing any dependencies, run `make test` with a compatible Python.
 The core uses Python 3.10-compatible syntax. Import checks passed on development
-Python 3.13.0 and FreeCAD 1.1.4's Python 3.11.14. FreeCAD supplies Qt/PySide6 6.8.3;
-use its embedded interpreter for native modules. See [environment](docs/environment.md).
+Python 3.13.0, stable FreeCAD 1.1.4's Python 3.11.14, and the adopted development
+host's Python 3.13.18. The current developer host is official FreeCAD weekly
+2026.11.11 (27.1.0dev / Qt 6.11.3), installed beside the stable rollback app.
+Use the selected host's embedded interpreter for native modules.
+See [environment](docs/environment.md).
 Never install a second Qt into FreeCAD.
 
 ## Code boundaries

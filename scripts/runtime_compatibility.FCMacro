@@ -8,12 +8,13 @@ candidate run. Run with isolated --user-cfg/--system-cfg and empty stdin.
 import json
 import math
 import os
-from pathlib import Path
 import sys
 import traceback
+from pathlib import Path
+
+import Part
 
 import FreeCAD as App
-import Part
 
 sys.path.insert(0, str(Path(os.environ["AWB_SOURCE_ROOT"]) / "src"))
 
@@ -55,8 +56,10 @@ try:
     assert math.isclose(box.Shape.Volume, 4000.0, rel_tol=0, abs_tol=1e-8)
     bounds = box.Shape.BoundBox
     dimensions = [bounds.XLength, bounds.YLength, bounds.ZLength]
-    assert all(math.isclose(a, b, rel_tol=0, abs_tol=1e-9)
-               for a, b in zip(dimensions, [40.0, 20.0, 5.0]))
+    assert all(
+        math.isclose(a, b, rel_tol=0, abs_tol=1e-9)
+        for a, b in zip(dimensions, [40.0, 20.0, 5.0])
+    )
     project_json = document.getObject("AeroProject").ProjectJSON
     project = Project.from_json(project_json)
     assert project.geometry.number == 0
@@ -70,11 +73,20 @@ try:
         if (fixture_dir / "baseline.FCStd").exists():
             raise FileExistsError("Refusing to overwrite a baseline fixture")
         document.saveAs(str(fixture_dir / "baseline.FCStd"))
-        (fixture_dir / "baseline.json").write_text(json.dumps({
-            "project_json": project_json, "solid_id": box.StableId,
-            "expected_volume_mm3": 4000.0, "expected_dimensions_mm": [40.0, 20.0, 5.0],
-            "volume_abs_tolerance_mm3": 1e-8, "dimension_abs_tolerance_mm": 1e-9,
-        }, indent=2) + "\n")
+        (fixture_dir / "baseline.json").write_text(
+            json.dumps(
+                {
+                    "project_json": project_json,
+                    "solid_id": box.StableId,
+                    "expected_volume_mm3": 4000.0,
+                    "expected_dimensions_mm": [40.0, 20.0, 5.0],
+                    "volume_abs_tolerance_mm3": 1e-8,
+                    "dimension_abs_tolerance_mm": 1e-9,
+                },
+                indent=2,
+            )
+            + "\n"
+        )
     App.closeDocument(document.Name)
     document = None
 

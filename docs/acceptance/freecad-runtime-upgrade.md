@@ -1,6 +1,6 @@
 # Utility 44/45: investigate the macOS GUI failure
 
-Date: 2026-11-14. Status: PENDING candidate evaluation.
+Date: 2026-11-14. Status: PASS for developer adoption; production packaging deferred.
 
 ## Observed problem
 
@@ -28,12 +28,13 @@ the candidate; it does not establish compatibility on this Mac.
 - Baseline: official FreeCAD 1.1.4, embedded Python 3.11.14 and Qt/PySide 6.8.3.
   Its headless checks pass; native GUI automation proved unstable here.
 - Candidate: official `weekly-2026.11.11` macOS15-arm64 image. It is a development
-  build, not a stable release. Expected FreeCAD 27.1.0 / Qt 6.11.3 based on the
-  issue report; actual installed runtime and API inspection are still pending.
+  build, not a stable release. Actual FreeCAD 27.1.0dev build 20261110,
+  Python 3.13.18, Qt/PySide 6.11.3, native arm64 were observed locally.
 - Asset size 600,789,675 bytes; published SHA-256
   `324bb8d854cb1a2eda03c77b1937fb8b649f85420c993b74b4fecc852ec7f1d3`.
   [Official asset](https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.11.11).
-- Download/install into ignored project `tmp/` for evaluation. Preserve the
+- Downloaded/installed into ignored project `tmp/` for evaluation, then moved the
+  tested bundle to `~/Applications/FreeCAD-weekly-2026.11.11.app`. Preserve the
   stable app and its original source/developer link. Do not modify Qt in either
   bundle or change global Python. Use one geometry/GUI workload at a time.
 - Code/evidence branch: `fix/freecad-macos-accessibility`; baseline checkpoint:
@@ -57,5 +58,37 @@ the candidate; it does not establish compatibility on this Mac.
 6. Record measured resource use and any unsupported/untested behavior. There are
    no export/solver benchmarks yet at this stage; do not invent those results.
 
-The candidate is not adopted while these checks are pending. Prompt 04 remains
-blocked, and prompt 05 has not started.
+## Results
+
+All six checks above completed for this project's current scope. Evidence:
+
+- [Image/signature/install](../evidence/prompt45-candidate-install.json): official
+  size/hash and original signature pass. Post-GUI signature check found 263 added
+  runtime-generated `.pyc` files, no changed vendor resource. Preserved those in
+  ignored `tmp/dependencies/candidate-generated-bytecode/`, then deep/strict
+  signature passed again at the adopted path. CLI checks use
+  `PYTHONDONTWRITEBYTECODE=1`; normal GUI launches may regenerate caches.
+- [Core tests](../evidence/prompt45-candidate-core-tests.json): all 14 pass on
+  embedded Python 3.13.18, repeated after the document-panel fix.
+- [Baseline](../evidence/prompt45-baseline-compatibility.json) and
+  [candidate](../evidence/prompt45-candidate-compatibility.json): unchanged
+  600/4000 mm3 known answers, 1e-8 mm3 volume tolerance, 1e-9 mm dimensions;
+  baseline FCStd reopen preserves exact project JSON and stable UUID. New sample
+  creation also passes. GUI migration copied settings into separate v27-1;
+  stable v1-1 settings and developer link remain intact.
+- [Native GUI](../evidence/prompt04-gui-acceptance.json): full prompt 04 sequence,
+  including ten activation cycles after fixing stale panel text on close,
+  selection clear, dock lifecycle, restart and removal/reinstall passes. No
+  candidate native crash observed in the bounded sequence.
+- Installed Draft/Test source confirms observer APIs; existing workbench/shape
+  APIs are exercised live. [Dependency register](../dependencies.md) records
+  inspected Python license and sparse PySide version-only metadata. Exact full
+  redistributed notices remain a prompt 41 requirement.
+- Measured no-document snapshot after ten cycles: 309120 KiB RSS (~302 MiB),
+  CPU 1.3%, disk available 5.9 GiB. No peak benchmark or solver/export capability
+  is claimed; those integrations do not exist yet.
+
+Adopt this weekly only for continued development. Stable 1.1.4 remains available
+for rollback, with the known native accessibility failure documented above.
+No schema or saved user-design migration was performed. Prompt 04 is PASS;
+prompt 05 is next eligible.

@@ -16,6 +16,9 @@ notices and dependencies separately.
 | setuptools | Build requirement `>=61,<81`, isolated build dependency | PyPI via pip's isolated editable build; not a runtime dependency | MIT; [upstream license](https://github.com/pypa/setuptools/blob/main/LICENSE) |
 | Ruff | 0.14.14 in `.venv` | PyPI native macOS arm64 wheel; lint/format only | MIT; installed distribution license files |
 | unittest | Standard library of each Python runtime | Core test runner | Included in Python license |
+| FreeCAD developer host | weekly-2026.11.11, actual 27.1.0dev build 20261110; `~/Applications/FreeCAD-weekly-2026.11.11.app` | [Official weekly](https://github.com/FreeCAD/FreeCAD/releases/tag/weekly-2026.11.11); utility 45 compatibility and prompt 04 GUI checks passed | FreeCAD core LGPL-2.1-or-later; full bundled notices deferred to prompt 41 |
+| Developer host Python | 3.13.18 arm64 | Embedded runtime; 14 core tests pass | Bundled `Resources/lib/python3.13/LICENSE.txt` contains PSF and historical Python notices |
+| Developer host Qt / PySide6 | 6.11.3 / 6.11.3 | Live Qt version, `libQt6Core.6.11.3.dylib`, PySide6 dist-info Name/Version verified | Upstream Qt/PySide licensing includes LGPLv3, GPL and commercial options; this candidate's PySide METADATA has only Name/Version, no license field. [Qt licensing](https://doc.qt.io/qt-6/licensing.html), [PySide notices](https://doc.qt.io/qtforpython-6/licenses.html). Exact redistributed component inventory remains prompt 41. |
 
 The pure core has zero third-party runtime dependencies. No solver, renderer or
 additional Qt installation has been made. Project source licensing is unresolved;

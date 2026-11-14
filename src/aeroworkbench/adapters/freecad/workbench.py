@@ -1,4 +1,4 @@
-"""Lazy FreeCAD workbench registration using the installed 1.1.4 conventions."""
+"""Lazy workbench registration verified on FreeCAD 1.1.4 and 27.1.0dev."""
 
 import json
 from pathlib import Path

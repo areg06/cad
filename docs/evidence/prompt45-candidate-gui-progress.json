@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "runtime": "FreeCAD 27.1.0 / Python 3.13.18 / Qt 6.11.3 arm64",
+  "completed": [
+    "actual workbench activation and no-document panel",
+    "dock close and reopen",
+    "dock float and title-bar re-dock",
+    "sample creation through toolbar",
+    "selected-object GUI inspection with stable UUID",
+    "same modifier-click selection clear that failed on baseline; result Selection: empty"
+  ],
+  "remaining": [],
+  "note": "Final observations and repaired close-all regression are in prompt04-gui-acceptance.json; developer adoption is recorded in the runtime acceptance report."
+}

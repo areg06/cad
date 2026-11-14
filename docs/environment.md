@@ -83,7 +83,7 @@ The Python 3.13 developer interpreter must not be used to import FreeCAD's
 Python 3.11 native modules. The workbench will use the host interpreter and its
 Qt bindings; no second Qt or solver stack has been installed.
 
-## Current gate
+## Prompt 02 historical gate
 
 Prompt 02: PASS for the environment audit and the two separate live smoke checks.
 The FreeCAD operation ran in console mode (`GuiUp = false`); no GUI observation
@@ -95,3 +95,25 @@ Reproduce the runtime smoke by running the persisted macro as a Python script
 with `Contents/Resources/bin/freecadcmd`, isolated `--user-cfg`/`--system-cfg`
 files and `AWB_EVIDENCE_DIR` set to a result directory. Pass an empty stdin so the
 console exits after the script. Native GUI checks are separate.
+
+## Current developer host after prompt 04
+
+The initial permission limitation resolved. Stable 1.1.4 subsequently crashed in
+Qt's macOS accessibility cleanup during native GUI testing. The official weekly
+2026.11.11 candidate passed the bounded compatibility and GUI acceptance sequence
+and is adopted for development at
+`/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app`.
+Actual runtime: FreeCAD 27.1.0dev build 20261110, Python 3.13.18, Qt/PySide 6.11.3,
+arm64. App data is `~/Library/Application Support/FreeCAD/v27-1/` after FreeCAD's
+configuration-copy migration. The stable app/v1-1 settings are preserved.
+
+All 14 existing core tests, unchanged 600/4000 mm3 checks, baseline FCStd reopen,
+and real GUI lifecycle checks passed. See [runtime evaluation](acceptance/freecad-runtime-upgrade.md)
+and [prompt 04 acceptance](acceptance/prompt04-workbench.md). A post-cycle idle
+snapshot was 309120 KiB RSS (~302 MiB), CPU 1.3%; no peak claim. Disk available
+was 5.9 GiB. Continue with one modest workload at a time.
+
+For reproducible CLI checks set `PYTHONDONTWRITEBYTECODE=1`: the application can
+otherwise generate extra bytecode inside its signed bundle. Added generated
+bytecode was preserved outside the bundle and deep/strict signature verification
+passed again after relocation. No vendor resource or Qt installation was changed.
