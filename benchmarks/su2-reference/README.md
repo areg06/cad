@@ -3,6 +3,9 @@
 These inputs/criteria were frozen before any local SU2 CFD run. Proposal SHA256:
 11ce11e817de3d5fe01e1700a1d4994b385393dd02a9d3aced48cbe01d7bc460.
 See the timestamped preregistration receipt and exact observed source checksums.
+The source-format erratum is also frozen before CFD (SHAd06c5ee8…c356a39):
+SURFACE_CSV uses PointID/scientific15 and requires WRT_RESTART_COMPACT=NO to
+retain primitive fields. Original proposal/physics/numerical criteria unchanged.
 The runtime's native heavy compilation is still held at macOS memory warning.
 No actual solver result, convergence or physical validation is claimed here.
 
