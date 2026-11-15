@@ -765,3 +765,42 @@ injections. Fix the embedded crash-test controller's missing source path; retain
 the initial harness failure separately. Host exits0, original preferences and
 vendor seal remain unchanged. Continue24's actual documented XFOIL case only
 after this acceptance. See [contract and limits](analysis-jobs.md).
+
+## 2026-11-15 - Real pinned XFOIL with explicit gaps and 2D scope
+
+Accept24's digital/numerical gate from actual native XFOIL reference, current
+saved-project root section, genuine failed points and native cancellation/timeout.
+Use author's6.996 source and GCC16.2.0 native arm64 double-precision build with
+explicit installed SDK syslibroot. Preserve source archive digest/build commands/
+binary hash. Published page byte label differs; observed HTTPS bytes are pinned,
+not misrepresented as a published author checksum. Printed7.00 is source6.996
+rounded with F5.2, so banner alone cannot establish version identity.
+
+Separate physical chord/atmosphere from normalized source coordinates. Derive
+Re/Mach only from explicit sourced dimensional inputs, reject inconsistent extra
+constraints and never infer a real atmosphere or force from a nondimensional
+case. Require typed explicit transition, fixed Re/Mach and small gradual sweeps.
+Capture source bytes/geometry/hash and check solver DAT/conditions/references/
+fluid provenance before execution. Canonical CAD binding currently supports a
+named matching root profile/chord; other section bindings refuse.
+
+Use the existing local job lease/queue with the real native solver in its owned
+group. Retain raw input/output and separate actual PANE spline nodes from CAD's
+polygon. Parse only convergence-gated polar rows; retain null failed points and
+raw failed iterates without interpolation. Keep upstream nine-column transition
+data raw because its headings disagree with order. Separate execution, adapter
+numerical checks and physical validation; all physical status remains not_validated.
+
+The author's rounded primer reference is a numerical regression with declared
+historical/version/sampling bands, not experimental accuracy. All explicitly
+specified reference conditions match; other current defaults are recorded as
+assumptions. Direct-native0.7995/0.00824 and final domain-profile0.8066/0.00820
+remain distinct actual outputs. Only after reference pass run the saved wing's
+isolated root under chosen Re500000/Mach0, with no 3D/aircraft inference.
+
+Persist successful and under-iterated raw examples, snapshot plots with gaps and
+source revision/hash, exact-case cache and stale semantics.115core tests on both
+runtimes/3SDK, final raw/artifact hashes and PNG visual checks pass; SVG visual
+rendering is unrun. Existing preferences/native files/vendor seal preserved.
+Continue25's separate full-wing representation/VSPAERO study after this gate.
+See [isolated analysis and limits](isolated-airfoil-analysis.md).

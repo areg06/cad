@@ -1,0 +1,270 @@
+{
+  "status": "PASS",
+  "kind": "actual native XFOIL isolated2D, no physical validation",
+  "build": {
+    "status": "PASS",
+    "source_url": "https://web.mit.edu/drela/Public/web/xfoil/xfoil6.996.tgz",
+    "source_version": "6.996",
+    "archive_bytes": 673006,
+    "archive_sha256": "0feb71b58070d8514d830fcb0b609a10a11399d362493d7b9bbfb7343dff3f23",
+    "checksum_basis": "pinned observed author HTTPS archive; no published digest found",
+    "architecture": "arm64",
+    "executable_format": "Mach-O 64-bit executable arm64",
+    "compiler": "GNU Fortran (Homebrew GCC 16.2.0) 16.2.0",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "commands": [
+      [
+        "make",
+        "-j1",
+        "-C",
+        "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt24/reproduced-build/Xfoil/plotlib",
+        "gfortranDP",
+        "FC=/opt/homebrew/Cellar/gcc/16.2.0/bin/gfortran-16",
+        "CC=/usr/bin/clang",
+        "FFLAGS=-O2 -std=legacy -fallow-argument-mismatch -fdefault-real-8",
+        "INCDIR=-I/opt/homebrew/include",
+        "LINKLIB=-L/opt/homebrew/lib -lX11"
+      ],
+      [
+        "make",
+        "-j1",
+        "-C",
+        "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt24/reproduced-build/Xfoil/bin",
+        "-f",
+        "Makefile_gfortran",
+        "xfoil",
+        "FC=/opt/homebrew/Cellar/gcc/16.2.0/bin/gfortran-16",
+        "CC=/usr/bin/clang",
+        "FFLAGS=-O2 -std=legacy -fallow-argument-mismatch -fdefault-real-8",
+        "FFLOPT=-O2 -std=legacy -fallow-argument-mismatch -fdefault-real-8",
+        "OSOBJ=frplot0.o",
+        "PLTLIB=-L/opt/homebrew/lib -lX11",
+        "INSTALLCMD=/usr/bin/true",
+        "FTNLIB=-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+      ]
+    ],
+    "source_code_modified": false,
+    "plot_config": "upstream gfortranDP target; explicit X11 include/link prefix",
+    "ts_frequency_plotting": "disabled with upstream frplot0 stub; BL/e^n solver retained",
+    "binary_sha256": "81ae2857e49c4c80ca20b13a38ce0576ac469a9554746c6516a092160f7d5f89",
+    "binary_bytes": 744104,
+    "elapsed_s": 14.281818000017665,
+    "linked_libraries": "/Users/aregkhachatryan/Desktop/CAD/.deps/xfoil-6.996-arm64/bin/xfoil:\n\t/opt/homebrew/opt/libx11/lib/libX11.6.dylib (compatibility version 11.0.0, current version 11.0.0)\n\t/opt/homebrew/opt/gcc/lib/gcc/current/libgfortran.5.dylib (compatibility version 6.0.0, current version 6.0.0)\n\t/opt/homebrew/opt/gcc/lib/gcc/current/libquadmath.0.dylib (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)\n"
+  },
+  "reference": {
+    "source": "https://web.mit.edu/drela/Public/web/xfoil/xfoil_doc.txt",
+    "section": "Units: NACA4412, chord1, Re500000, alpha3",
+    "cl": 0.8,
+    "cd": 0.0082,
+    "abs_tolerance_cl": 0.02,
+    "abs_tolerance_cd": 0.0006,
+    "basis": "rounded historical solver example, not experimental validation",
+    "status": "PASS",
+    "actual": {
+      "alpha_deg": 3.0,
+      "cd": 0.0082,
+      "cd_pressure": 0.00131,
+      "cl": 0.8066,
+      "cm_c4": -0.1002,
+      "failure_reason": null,
+      "status": "converged"
+    },
+    "exact_repeat_reused_existing_job": true,
+    "execution": {
+      "elapsed_s": 0.0691152079962194,
+      "exit_code": 0,
+      "native_solver_peak_rss_bytes": 8830976,
+      "peak_rss_basis": "macOS child maximum; worker launches one solver",
+      "pid": 37102
+    }
+  },
+  "project_section": {
+    "status": "PASS",
+    "component_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+    "source_geometry": {
+      "angle_unit": "deg",
+      "frame": "aircraft_frd",
+      "length_unit": "mm",
+      "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+      "representation": "canonical_project_geometry",
+      "revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+      "sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1"
+    },
+    "conditions": {
+      "atmosphere": null,
+      "chord_m": 0.2,
+      "mach": 0,
+      "reynolds": 500000,
+      "speed_m_s": null
+    },
+    "assumption": "Re500000/Mach0 chosen demonstration conditions; no actual user atmosphere inferred",
+    "section": "root, isolated2D; sweep/span/tip/3D effects excluded",
+    "source_files_unchanged": true,
+    "points": [
+      {
+        "alpha_deg": -2,
+        "cd": 0.00693,
+        "cd_pressure": 0.00126,
+        "cl": -0.2079,
+        "cm_c4": -0.006,
+        "failure_reason": null,
+        "status": "converged"
+      },
+      {
+        "alpha_deg": -1,
+        "cd": 0.00634,
+        "cd_pressure": 0.00106,
+        "cl": -0.102,
+        "cm_c4": -0.0035,
+        "failure_reason": null,
+        "status": "converged"
+      },
+      {
+        "alpha_deg": 0,
+        "cd": 0.00613,
+        "cd_pressure": 0.00098,
+        "cl": 0.0,
+        "cm_c4": -0.0,
+        "failure_reason": null,
+        "status": "converged"
+      },
+      {
+        "alpha_deg": 1,
+        "cd": 0.00634,
+        "cd_pressure": 0.00106,
+        "cl": 0.102,
+        "cm_c4": 0.0035,
+        "failure_reason": null,
+        "status": "converged"
+      },
+      {
+        "alpha_deg": 2,
+        "cd": 0.00693,
+        "cd_pressure": 0.00126,
+        "cl": 0.2079,
+        "cm_c4": 0.006,
+        "failure_reason": null,
+        "status": "converged"
+      },
+      {
+        "alpha_deg": 3,
+        "cd": 0.00785,
+        "cd_pressure": 0.00155,
+        "cl": 0.3267,
+        "cm_c4": 0.0053,
+        "failure_reason": null,
+        "status": "converged"
+      },
+      {
+        "alpha_deg": 4,
+        "cd": 0.00899,
+        "cd_pressure": 0.00186,
+        "cl": 0.4679,
+        "cm_c4": -0.0011,
+        "failure_reason": null,
+        "status": "converged"
+      }
+    ],
+    "execution": {
+      "elapsed_s": 0.10496987495571375,
+      "exit_code": 0,
+      "native_solver_peak_rss_bytes": 8847360,
+      "peak_rss_basis": "macOS child maximum; worker launches one solver",
+      "pid": 37106
+    }
+  },
+  "real_nonconvergence": {
+    "status": "PASS",
+    "iteration_limit": 5,
+    "execution": "completed",
+    "numerical_checks": "failed",
+    "points": [
+      {
+        "alpha_deg": 0,
+        "cd": null,
+        "cd_pressure": null,
+        "cl": null,
+        "cm_c4": null,
+        "failure_reason": "no_converged_polar_row",
+        "status": "nonconverged"
+      },
+      {
+        "alpha_deg": 1,
+        "cd": null,
+        "cd_pressure": null,
+        "cl": null,
+        "cm_c4": null,
+        "failure_reason": "no_converged_polar_row",
+        "status": "nonconverged"
+      },
+      {
+        "alpha_deg": 2,
+        "cd": null,
+        "cd_pressure": null,
+        "cl": null,
+        "cm_c4": null,
+        "failure_reason": "no_converged_polar_row",
+        "status": "nonconverged"
+      },
+      {
+        "alpha_deg": 3,
+        "cd": 0.0082,
+        "cd_pressure": 0.00131,
+        "cl": 0.8066,
+        "cm_c4": -0.1002,
+        "failure_reason": null,
+        "status": "converged"
+      },
+      {
+        "alpha_deg": 4,
+        "cd": 0.00883,
+        "cd_pressure": 0.00149,
+        "cl": 0.9119,
+        "cm_c4": -0.0989,
+        "failure_reason": null,
+        "status": "converged"
+      },
+      {
+        "alpha_deg": 5,
+        "cd": 0.00957,
+        "cd_pressure": 0.00167,
+        "cl": 1.0147,
+        "cm_c4": -0.0972,
+        "failure_reason": null,
+        "status": "converged"
+      },
+      {
+        "alpha_deg": 6,
+        "cd": 0.01036,
+        "cd_pressure": 0.00186,
+        "cl": 1.1152,
+        "cm_c4": -0.0952,
+        "failure_reason": null,
+        "status": "converged"
+      }
+    ]
+  },
+  "actual_result_staleness": "PASS",
+  "cancel": {
+    "status": "PASS",
+    "actual_job_state": "cancelled",
+    "native_solver_pid": 37115,
+    "native_solver_exited": true,
+    "accepted_result": null,
+    "raw_partial_outputs_retained": true
+  },
+  "timeout": {
+    "status": "PASS",
+    "actual_job_state": "timed_out",
+    "native_solver_pid": 37119,
+    "native_solver_exited": true,
+    "accepted_result": null,
+    "raw_partial_outputs_retained": true
+  },
+  "missing_binary": "PASS: diagnosed before submission; no guessed output",
+  "saved_examples": {
+    "reference-4412": "823cfccc-a155-4f9b-8df1-9bbcf1df7863",
+    "project-0012-root": "f79c1291-ca63-405a-b6dd-ba7cca1c6cb4",
+    "underiterated-4412": "19ce7ce9-ba14-4c8a-adfc-44f06d845dbc"
+  }
+}

@@ -1,0 +1,33 @@
+PLOP
+G
+
+LOAD ../inputs/airfoil.dat
+PPAR
+N 160
+
+
+PANE
+PSAV paneled.dat
+OPER
+TYPE 1
+VISC 500000
+MACH 0
+ITER 100
+VPAR
+N 9
+XTR 1 1
+
+PACC
+polar.txt
+
+ALFA 0.000
+CPWR raw-cp-00.dat
+ALFA 1.000
+CPWR raw-cp-01.dat
+ALFA 2.000
+CPWR raw-cp-02.dat
+ALFA 3.000
+CPWR raw-cp-03.dat
+PACC
+
+QUIT

@@ -89,7 +89,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 21 | Add realistic rendering | PASS |
 | 22 | Verify the CAD, Codex and print release | PASS |
 | 23 | Implement the analysis job system | PASS |
-| 24 | Integrate isolated airfoil analysis | PENDING |
+| 24 | Integrate isolated airfoil analysis | PASS |
 | 25 | Integrate OpenVSP and VSPAERO | PENDING |
 | 26 | Build comparison and results views | PENDING |
 | 27 | Create aerodynamic regression benchmarks | PENDING |
@@ -1477,3 +1477,82 @@ unsupported, no remote endpoint/upload.256MiB estimate/shared1536MiB admission
 is soft; one worker by default, bounded polled output/log/store, explicit archival
 when full. Native project schema/MCP surface unchanged. Existing22/physical-fit
 limitations remain. Next eligible prompt:24.
+
+## Prompt 24 - Real isolated2D XFOIL integration
+
+Date:2026-11-15. Status:PASS for the documented numerical/digital gate;
+physical validation not established. Prerequisite23 accepted/committedf9039e9.
+
+Changed: validated sourced atmosphere/Re/Mach/chord and bounded transition/sweep
+contracts, pinned XFOIL build/capture/parser adapter, real isolated worker,
+reproducible native build/acceptance/Matplotlib scripts, portable boundary tests,
+raw successful/failed-point cases and actual PNG/SVG plots with source provenance.
+
+- PASS(actual native dependency): XFOIL/compiler absent; Homebrew has no XFOIL
+  formula. Installed arm64 GCC16.2.0 plus isl0.28/mpfr4.2.2/libmpc1.4.1; compiler
+  bottle matches published SHAadd0ca06…0c4f4fde. Existing lz41.10.0/X11 reused.
+  Author6.996 HTTPS archive673006bytes pinned SHA0feb71b5…dff3f23; page size label
+ 673003differs, no published author digest found. Reproduced unmodified source/
+  double-precision build in14.28s with make-j1 and explicit installed SDK15.2
+  syslibroot. No FreeCAD Python/Qt package installation. Local binary stays ignored.
+- PASS(actual version/API inspection): inspected shipped6.996 source/docs and
+  current author pages. VERSION6.996 printed F5.2 yields banner/polar7.00;
+  source/build receipt and executable hash required, no fictitious7.0 release.
+  Headless commands, fixed Re/Mach/transition, convergence-gated polar storage,
+  quarter-chord moment and pressure output verified against actual source/run.
+- PASS(actual reference before project profile): primer Units example NACA4412,
+  chord1, Re500000, alpha3, rounded Cl0.80/Cd0.0082. Explicit current Mach0/Ncrit9/
+  trips1/1/160nodes/ITER100; historical paragraph doesn't state every default or
+  paneling. Predeclared bands0.02Cl/0.0006Cd address historical rounding/version/
+  coordinate sampling, not physical accuracy. Direct native NACA command gives
+ 0.7995/0.00824; final preserved domain finite-TE81samples/side worker gives
+ 0.8066/0.00820/Cm-0.1002, four0..3deg points converge. Final native0.0691s,
+  peak RSS8830976bytes. Both actual representations/results retained; no tuning
+  of coefficients/source geometry to force reference equality.
+- PASS(actual saved-project section): after reference pass, exact current domain
+  sharp0012 root points/0.2m chord bind to named component and canonical saved
+  v0.1 revision47cacf34…5ebc/hash979aa774…20d6f1. Seven-2..4deg points converge
+  at chosen demonstration Re500000/Mach0, no user atmosphere inferred. At0deg
+  Cl0/Cd0.00613/Cm0. Native0.1050s/peak8847360bytes. Native/manifest unchanged.
+  Values are isolated2D, with no sweep/span/tip/aircraft performance inference.
+- PASS(actual failures/lifecycle): ITER5 run retains failed0/1/2deg with all
+  coefficients/pressure null and successful3..6deg. Execution completed while
+  numerical checks failed. Real cancellation and0.6s timeout observe owned native
+  solver PIDs and exit, no accepted result, partial raw files retained. Exact
+  repeat reuses job; geometry/settings changes stale actual result; absent binary
+  diagnoses before submission. Negative-alpha converged negative Cl is retained.
+- PASS(boundary/representation): reject inconsistent overdetermined conditions,
+  nonfinite/missing data, unsupported sequences, wrong profile/component/root
+  chord/frames and duplicated metadata disagreements. Cross-check actual solver
+  DAT against normalized geometry/source hash, preserving original CRLF. Save
+  source coordinates and actual160node spline-panel representation separately.
+  Raw upstream transition columns retained without mislabelling their known
+  heading/order disagreement; failed CPWR iterates are never parsed as valid Cp.
+- PASS(checks/artifacts):115core tests on3.13.0 and embedded3.13.18,3SDK tests,
+  Ruff136Python files/Python3.10syntax/diff. Eight new portable tests include
+  recorded-real parser fixtures, explicit mocked binary identity/deleted-row
+  fixture; separate actual worker evidence supplies live results.97saved files/
+  all input/artifact/receipt hashes and160node outputs independently checked.
+  Three actual Matplotlib PNGs visually reviewed with source/assumptions/gaps;
+  SVG XML checked, direct SVG visual rendering UNRUN.
+- PASS(preservation): global preferences unchanged SHA43a93944…78e406/mode420;
+  strict deep FreeCAD seal0, no added-bytecode relocation. No FreeCAD GUI launch
+  or new/manual native analysis UI in24. All observed actual native solver
+  cancellation/timeout cleanup checks pass. No design upload/publication/printing.
+
+Failure history: first native link reports library System not found; explicit
+installed SDK syslibroot fixes it. Reproducible build passes. Preliminary and
+final accepted case sets retained separately under tmp; final examples/plots use
+the stricter source/component/condition cross-checks. Earlier compiler/polar
+version expectations are corrected from actual source, not relabelled guesses.
+
+Evidence: prompt24-xfoil, dependency, core-developer, core-embedded, sdk, artifacts
+and host-preservation JSON. See [method/API/reproduction/limits](isolated-airfoil-analysis.md)
+and [saved cases](../examples/airfoil-analysis/README.md).
+
+Limits: numerical regression against a rounded historical solver example, no
+wind-tunnel/flight validation; uncertain near separation/stall/shocks/roughness,
+limited panels/sweeps, XFOIL spline representation differs from CAD polygons.
+Initial canonical CAD binding supports root section only; no panel/MCP addition,
+no full wing coefficients or manufactured fitness. Soft estimates/finite memory
+observations are not caps. Existing22/physical-fit open cases remain. Next:25.

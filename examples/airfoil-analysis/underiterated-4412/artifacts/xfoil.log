@@ -1,0 +1,499 @@
+
+ ===================================================
+  XFOIL Version 7.00
+  Copyright (C) 2000   Mark Drela, Harold Youngren
+
+  This software comes with ABSOLUTELY NO WARRANTY,
+    subject to the GNU General Public License.
+
+  Caveat computor
+ ===================================================
+
+ File  xfoil.def  not found
+
+   QUIT    Exit program
+
+  .OPER    Direct operating point(s)
+  .MDES    Complex mapping design routine
+  .QDES    Surface speed design routine
+  .GDES    Geometry design routine
+
+   SAVE f  Write airfoil to labeled coordinate file
+   PSAV f  Write airfoil to plain coordinate file
+   ISAV f  Write airfoil to ISES coordinate file
+   MSAV f  Write airfoil to MSES coordinate file
+   REVE    Reverse written-airfoil node ordering
+   DELI i  Change written-airfoil file delimiters
+
+   LOAD f  Read buffer airfoil from coordinate file
+   NACA i  Set NACA 4,5-digit airfoil and buffer airfoil
+   INTE    Set buffer airfoil by interpolating two airfoils
+   NORM    Buffer airfoil normalization toggle
+   HALF    Halve the number of points in buffer airfoil
+   XYCM rr Change CM reference location, currently  0.25000 0.00000
+
+   BEND    Display structural properties of current airfoil
+
+   PCOP    Set current-airfoil panel nodes directly from buffer airfoil points
+   PANE    Set current-airfoil panel nodes ( 240 ) based on curvature
+  .PPAR    Show/change paneling
+
+  .PLOP    Plotting options
+
+   WDEF f  Write  current-settings file
+   RDEF f  Reread current-settings file
+   NAME s  Specify new airfoil name
+   NINC    Increment name version number
+
+   Z       Zoom    | (available in all menus)
+   U       Unzoom  | 
+
+ XFOIL   c>   ................................................
+
+  G raphics-enable flag:         T
+  C olor PostScript output?      T
+  I ndividual plot file output?  F
+  R otate landscape hardcopy?    F
+  A spect ratio of plot object    0.5500
+  S ize of plot object           10.00"
+  P age dimensions               11.00 x  8.50"
+  M argins from page edges        0.00",  0.00"
+  F ont size (relative)           0.0150
+  W indow/screen size fraction    0.8000
+  B lowup input method:         Cursor    
+  O rientation of plot:         Landscape 
+  L ine colors for top,bottom     8  3
+
+      Option, Value   (or <Return>)    c>   ................................................
+
+  G raphics-enable flag:         F
+  C olor PostScript output?      T
+  I ndividual plot file output?  F
+  R otate landscape hardcopy?    F
+  A spect ratio of plot object    0.5500
+  S ize of plot object           10.00"
+  P age dimensions               11.00 x  8.50"
+  M argins from page edges        0.00",  0.00"
+  F ont size (relative)           0.0150
+  W indow/screen size fraction    0.8000
+  B lowup input method:         Cursor    
+  O rientation of plot:         Landscape 
+  L ine colors for top,bottom     8  3
+
+      Option, Value   (or <Return>)    c>  
+ XFOIL   c>  
+ Labeled airfoil file.  Name:  AWB_isolated_2D                                 
+
+ Number of input coordinate points: 161
+ Counterclockwise ordering
+ Max thickness =     0.120203  at x =   0.2943
+ Max camber    =     0.038164  at x =   0.4219
+
+  LE  x,y  =  -0.00030   0.00309  |   Chord =   1.00030
+  TE  x,y  =   1.00000   0.00000  |
+
+ Current airfoil nodes set from buffer airfoil nodes ( 161 )
+
+ * Number of nodes is less than default  ( 240 )
+ * Repanel with PANE command, or proceed as is
+
+ XFOIL   c>  
+    Present paneling parameters...
+  N  i   Number of panel nodes       240
+  P  r   Panel bunching parameter    1.000
+  T  r   TE/LE panel density ratio   0.300
+  R  r   Refined area/LE  panel density ratio   0.200
+  XT rr  Top    side refined area x/c limits    1.000 1.000
+  XB rr  Bottom side refined area x/c limits    1.000 1.000
+  Z oom
+  U nzoom
+  H ardcopy
+
+Change what ? (<cr> if nothing else)   c>  
+Change what ? (<cr> if nothing else)   c>  
+ Blunt trailing edge.  Gap =  0.00252
+
+ Maximum panel corner angle =  7.374   at  i,x,y  =  86   0.0012  -0.0036
+
+    Present paneling parameters...
+  N  i   Number of panel nodes       160
+  P  r   Panel bunching parameter    1.000
+  T  r   TE/LE panel density ratio   0.300
+  R  r   Refined area/LE  panel density ratio   0.200
+  XT rr  Top    side refined area x/c limits    1.000 1.000
+  XB rr  Bottom side refined area x/c limits    1.000 1.000
+  Z oom
+  U nzoom
+  H ardcopy
+
+Change what ? (<cr> if nothing else)   c>  
+ XFOIL   c>  
+ Blunt trailing edge.  Gap =  0.00252
+
+ Paneling parameters used...
+   Number of panel nodes       160
+   Panel bunching parameter    1.000
+   TE/LE panel density ratio   0.300
+   Refined-area/LE panel density ratio    0.200
+   Top    side refined area x/c limits  1.000 1.000
+   Bottom side refined area x/c limits  1.000 1.000
+
+ XFOIL   c>  
+ XFOIL   c>  
+.OPERi   c>  
+ M  =    0.0000
+ Re =   0.000    
+
+.OPERi   c>  
+ M  =    0.0000
+ Re =  0.5000E+06
+
+.OPERv   c>  
+.OPERv   c>  
+.OPERv   c>  
+ Xtr/c     =  1.0000    top    side
+ Xtr/c     =  1.0000    bottom side
+ NcritT    =    9.00   ( 0.070 % turb. level )
+ NcritB    =    9.00   ( 0.070 % turb. level )
+ Vacc      =  0.0100
+ WakeL/c   =   1.000
+
+ Klag  =  5.6000     Uxwt  =    1.00       Kdl =  0.9000
+ A     =  6.7000     B     =  0.7500       KCt = 0.01485
+ CtiniK=  1.8000     CtiniX=  3.3000
+
+..VPAR   c>  
+..VPAR   c>  
+..VPAR   c>  
+.OPERv   c>  
+ Polar  1 newly created for accumulation
+ Airfoil archived with polar: AWB_isolated_2D                                 
+
+Enter  polar save filename  OR  <return> for no file   s>  
+ New polar save file available
+
+Enter  polar dump filename  OR  <return> for no file   s>  
+ Polar dump file will NOT be written
+
+ Polar accumulation enabled
+
+.OPERva   c>   Calculating unit vorticity distributions ...
+ Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Initializing BL ...
+    side            1  ...
+ MRCHUE: Inverse mode at  51     Hk =   4.506
+ MRCHUE: Inverse mode at  52     Hk =   5.246
+ MRCHUE: Inverse mode at  53     Hk =   5.971
+ MRCHUE: Inverse mode at  54     Hk =   6.687
+ MRCHUE: Inverse mode at  55     Hk =   7.394
+ MRCHUE: Inverse mode at  56     Hk =   7.301
+ MRCHUE: Inverse mode at  57     Hk =   4.167
+ MRCHUE: Inverse mode at  58     Hk =   2.500
+ MRCHUE: Inverse mode at  83     Hk =   2.500
+    side            2  ...
+ MRCHUE: Inverse mode at  64     Hk =   2.500
+
+ Side 1  free  transition at x/c =  0.5948   56
+ Side 2  free  transition at x/c =  0.7663   64
+
+   1   rms: 0.1268E+00   max: -.1210E+01   T at   56  1   RLX: 0.413
+       a =  0.000      CL =  0.4864
+      Cm = -0.1036     CD =  0.00785   =>   CDf =  0.00567    CDp =  0.00218    CLf =  0.00006   CDp = -0.00061 CDp+CDf =  0.00506
+
+ MRCHDU: Convergence failed at  58  side 1    Res =  0.4177E+01
+ Side 1  free  transition at x/c =  0.6168   58
+ Side 2  free  transition at x/c =  0.7674   64
+
+   2   rms: 0.9746E-01   max: -.9193E+00   C at   64  2   RLX: 0.544
+       a =  0.000      CL =  0.4814
+      Cm = -0.1034     CD =  0.00647   =>   CDf =  0.00516    CDp =  0.00131    CLf =  0.00014   CDp =  0.00073 CDp+CDf =  0.00589
+
+ Side 1  free  transition at x/c =  0.6483   60
+ Side 2  free  transition at x/c =  0.7815   64
+
+   3   rms: 0.7808E-01   max: -.7868E+00   C at   60  1   RLX: 0.635
+       a =  0.000      CL =  0.4702
+      Cm = -0.1007     CD =  0.00651   =>   CDf =  0.00514    CDp =  0.00138    CLf =  0.00012   CDp =  0.00088 CDp+CDf =  0.00601
+
+ Side 1  free  transition at x/c =  0.6732   61
+ Side 2  free  transition at x/c =  0.7864   65
+
+   4   rms: 0.3355E-01   max: -.3865E+00   C at   61  1
+       a =  0.000      CL =  0.4723
+      Cm = -0.1013     CD =  0.00687   =>   CDf =  0.00486    CDp =  0.00201    CLf =  0.00016   CDp =  0.00113 CDp+CDf =  0.00599
+
+ Side 1  free  transition at x/c =  0.6848   62
+ Side 2  free  transition at x/c =  0.7989   65
+
+   5   rms: 0.9292E-02   max: -.1422E+00   C at   62  1
+       a =  0.000      CL =  0.4714
+      Cm = -0.1011     CD =  0.00692   =>   CDf =  0.00477    CDp =  0.00215    CLf =  0.00017   CDp =  0.00112 CDp+CDf =  0.00589
+ VISCAL:  Convergence failed
+
+.OPERva   c>  
+.OPERva   c>   Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.6885   62
+ Side 2  free  transition at x/c =  0.7992   65
+
+   1   rms: 0.5700E+00   max: -.1035E+02   C at   65  2   RLX: 0.048
+       a =  1.000      CL =  0.4754
+      Cm = -0.1007     CD =  0.00689   =>   CDf =  0.00472    CDp =  0.00217    CLf =  0.00010   CDp =  0.00903 CDp+CDf =  0.01375
+
+ Side 1  free  transition at x/c =  0.6857   62
+ Side 2  free  transition at x/c =  0.8290   67
+
+   2   rms: 0.5555E+00   max: -.1018E+02   C at   67  2   RLX: 0.049
+       a =  1.000      CL =  0.4788
+      Cm = -0.1001     CD =  0.00683   =>   CDf =  0.00464    CDp =  0.00219    CLf =  0.00010   CDp =  0.00870 CDp+CDf =  0.01333
+
+ Side 1  free  transition at x/c =  0.6832   62
+ Side 2  free  transition at x/c =  0.8593   69
+
+   3   rms: 0.4934E+00   max: -.8968E+01   C at   69  2   RLX: 0.056
+       a =  1.000      CL =  0.4823
+      Cm = -0.0994     CD =  0.00678   =>   CDf =  0.00457    CDp =  0.00222    CLf =  0.00010   CDp =  0.00834 CDp+CDf =  0.01290
+
+ Side 1  free  transition at x/c =  0.6807   62
+ Side 2  free  transition at x/c =  0.8867   71
+
+   4   rms: 0.4649E+00   max: -.8311E+01   C at   71  2   RLX: 0.060
+       a =  1.000      CL =  0.4865
+      Cm = -0.0990     CD =  0.00677   =>   CDf =  0.00454    CDp =  0.00223    CLf =  0.00010   CDp =  0.00797 CDp+CDf =  0.01251
+
+ Side 1  free  transition at x/c =  0.6785   61
+ Side 2  free  transition at x/c =  0.9037   72
+
+   5   rms: 0.3957E+00   max: -.6794E+01   C at   72  2   RLX: 0.074
+       a =  1.000      CL =  0.4933
+      Cm = -0.0991     CD =  0.00674   =>   CDf =  0.00452    CDp =  0.00223    CLf =  0.00011   CDp =  0.00758 CDp+CDf =  0.01210
+ VISCAL:  Convergence failed
+
+.OPERva   c>  
+.OPERva   c>   Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.6750   61
+ Side 2  free  transition at x/c =  0.9207   73
+
+   1   rms: 0.8092E+00   max: -.1293E+02   C at   73  2   RLX: 0.039
+       a =  2.000      CL =  0.5025
+      Cm = -0.0996     CD =  0.00676   =>   CDf =  0.00450    CDp =  0.00226    CLf =  0.00004   CDp =  0.01588 CDp+CDf =  0.02038
+
+ Side 1  free  transition at x/c =  0.6709   61
+ Side 2  free  transition at x/c =  0.9374   74
+
+   2   rms: 0.7414E+00   max: -.1059E+02   C at   74  2   RLX: 0.047
+       a =  2.000      CL =  0.5166
+      Cm = -0.1008     CD =  0.00680   =>   CDf =  0.00449    CDp =  0.00231    CLf =  0.00005   CDp =  0.01556 CDp+CDf =  0.02005
+
+ Side 1  free  transition at x/c =  0.6662   62
+ Side 2  free  transition at x/c =  0.9534   74
+
+   3   rms: 0.5670E+00   max: -.6490E+01   C at   74  2   RLX: 0.077
+       a =  2.000      CL =  0.5399
+      Cm = -0.1029     CD =  0.00690   =>   CDf =  0.00452    CDp =  0.00238    CLf =  0.00006   CDp =  0.01502 CDp+CDf =  0.01953
+
+ Side 1  free  transition at x/c =  0.6599   61
+ Side 2  free  transition at x/c =  0.9728   75
+
+   4   rms: 0.3246E+00   max: 0.1220E+01   D at   78  2   RLX: 0.559
+       a =  2.000      CL =  0.6645
+      Cm = -0.1092     CD =  0.00711   =>   CDf =  0.00455    CDp =  0.00256    CLf =  0.00008   CDp =  0.00879 CDp+CDf =  0.01334
+
+ Side 1  free  transition at x/c =  0.6119   59
+ Side 2 forced transition at x/c =  0.9998   77
+
+   5   rms: 0.1232E+00   max: 0.6436E+00   D at   75  2   RLX: 0.800
+       a =  2.000      CL =  0.6907
+      Cm = -0.1024     CD =  0.00732   =>   CDf =  0.00500    CDp =  0.00232    CLf =  0.00015   CDp =  0.00269 CDp+CDf =  0.00770
+ VISCAL:  Convergence failed
+
+.OPERva   c>  
+.OPERva   c>   Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.5899   59
+ Side 2 forced transition at x/c =  0.9998   76
+
+   1   rms: 0.1781E+00   max: -.4956E+00   C at   76  2   RLX: 0.936
+       a =  3.000      CL =  0.7976
+      Cm = -0.0998     CD =  0.00795   =>   CDf =  0.00506    CDp =  0.00289    CLf =  0.00013   CDp =  0.00231 CDp+CDf =  0.00737
+
+ Side 1  free  transition at x/c =  0.5454   57
+ Side 2 forced transition at x/c =  0.9998   75
+
+   2   rms: 0.3525E-01   max: -.5314E+00   D at   58  1   RLX: 0.941
+       a =  3.000      CL =  0.8042
+      Cm = -0.0998     CD =  0.00824   =>   CDf =  0.00544    CDp =  0.00279    CLf =  0.00020   CDp =  0.00138 CDp+CDf =  0.00682
+
+ Side 1  free  transition at x/c =  0.5450   57
+ Side 2 forced transition at x/c =  0.9998   75
+
+   3   rms: 0.4822E-02   max: -.6384E-01   D at   58  1
+       a =  3.000      CL =  0.8066
+      Cm = -0.1002     CD =  0.00820   =>   CDf =  0.00529    CDp =  0.00291    CLf =  0.00024   CDp =  0.00131 CDp+CDf =  0.00660
+
+ Side 1  free  transition at x/c =  0.5436   57
+ Side 2 forced transition at x/c =  0.9998   75
+
+   4   rms: 0.7737E-04   max: -.1572E-02   D at   58  1
+       a =  3.000      CL =  0.8066
+      Cm = -0.1002     CD =  0.00820   =>   CDf =  0.00530    CDp =  0.00290    CLf =  0.00024   CDp =  0.00131 CDp+CDf =  0.00661
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+
+.OPERva   c>  
+.OPERva   c>   Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.5435   57
+ Side 2 forced transition at x/c =  0.9998   75
+
+   1   rms: 0.1585E+00   max: -.2535E+00   C at   75  2
+       a =  4.000      CL =  0.9137
+      Cm = -0.0992     CD =  0.00868   =>   CDf =  0.00525    CDp =  0.00344    CLf =  0.00015   CDp =  0.00154 CDp+CDf =  0.00678
+
+ Side 1  free  transition at x/c =  0.5026   56
+ Side 2 forced transition at x/c =  0.9998   74
+
+   2   rms: 0.2736E-01   max: 0.3958E+00   D at   57  1
+       a =  4.000      CL =  0.9107
+      Cm = -0.0986     CD =  0.00884   =>   CDf =  0.00559    CDp =  0.00325    CLf =  0.00021   CDp =  0.00150 CDp+CDf =  0.00709
+
+ Side 1  free  transition at x/c =  0.5080   56
+ Side 2 forced transition at x/c =  0.9998   74
+
+   3   rms: 0.5103E-02   max: 0.7587E-01   C at   56  1
+       a =  4.000      CL =  0.9119
+      Cm = -0.0989     CD =  0.00883   =>   CDf =  0.00541    CDp =  0.00343    CLf =  0.00025   CDp =  0.00149 CDp+CDf =  0.00690
+
+ Side 1  free  transition at x/c =  0.5064   56
+ Side 2 forced transition at x/c =  0.9998   74
+
+   4   rms: 0.1604E-03   max: -.3225E-02   D at   57  1
+       a =  4.000      CL =  0.9119
+      Cm = -0.0989     CD =  0.00883   =>   CDf =  0.00543    CDp =  0.00341    CLf =  0.00024   CDp =  0.00149 CDp+CDf =  0.00692
+
+ Side 1  free  transition at x/c =  0.5063   56
+ Side 2 forced transition at x/c =  0.9998   74
+
+   5   rms: 0.1376E-05   max: -.5681E-05   D at   57  1
+       a =  4.000      CL =  0.9119
+      Cm = -0.0989     CD =  0.00883   =>   CDf =  0.00543    CDp =  0.00341    CLf =  0.00024   CDp =  0.00149 CDp+CDf =  0.00692
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+
+.OPERva   c>  
+.OPERva   c>   Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.5063   56
+ Side 2 forced transition at x/c =  0.9998   74
+
+   1   rms: 0.1646E+00   max: -.2563E+00   n at   73  2   RLX: 0.994
+       a =  5.000      CL =  1.0159
+      Cm = -0.0976     CD =  0.00949   =>   CDf =  0.00528    CDp =  0.00421    CLf =  0.00017   CDp =  0.00182 CDp+CDf =  0.00710
+
+ Side 1  free  transition at x/c =  0.4613   55
+ Side 2 forced transition at x/c =  0.9998   72
+
+   2   rms: 0.2909E-01   max: 0.3181E+00   D at   57  1
+       a =  5.000      CL =  1.0144
+      Cm = -0.0971     CD =  0.00952   =>   CDf =  0.00564    CDp =  0.00389    CLf =  0.00023   CDp =  0.00164 CDp+CDf =  0.00728
+
+ Side 1  free  transition at x/c =  0.4674   56
+ Side 2 forced transition at x/c =  0.9998   72
+
+   3   rms: 0.3700E-02   max: -.5739E-01   D at   57  1
+       a =  5.000      CL =  1.0147
+      Cm = -0.0972     CD =  0.00957   =>   CDf =  0.00555    CDp =  0.00402    CLf =  0.00024   CDp =  0.00167 CDp+CDf =  0.00722
+
+ Side 1  free  transition at x/c =  0.4658   56
+ Side 2 forced transition at x/c =  0.9998   72
+
+   4   rms: 0.2516E-03   max: -.4046E-02   D at   57  1
+       a =  5.000      CL =  1.0147
+      Cm = -0.0972     CD =  0.00957   =>   CDf =  0.00555    CDp =  0.00402    CLf =  0.00024   CDp =  0.00167 CDp+CDf =  0.00722
+
+ Side 1  free  transition at x/c =  0.4658   56
+ Side 2 forced transition at x/c =  0.9998   72
+
+   5   rms: 0.1280E-05   max: -.1590E-04   D at   57  1
+       a =  5.000      CL =  1.0147
+      Cm = -0.0972     CD =  0.00957   =>   CDf =  0.00555    CDp =  0.00402    CLf =  0.00024   CDp =  0.00167 CDp+CDf =  0.00722
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+
+.OPERva   c>  
+.OPERva   c>   Calculating wake trajectory ...
+ Calculating source influence matrix ...
+
+ Solving BL system ...
+
+ Side 1  free  transition at x/c =  0.4658   56
+ Side 2 forced transition at x/c =  0.9998   72
+
+   1   rms: 0.1725E+00   max: -.9519E+00   D at   56  1   RLX: 0.525
+       a =  6.000      CL =  1.0653
+      Cm = -0.0958     CD =  0.01025   =>   CDf =  0.00556    CDp =  0.00469    CLf =  0.00015   CDp =  0.01063 CDp+CDf =  0.01619
+
+ Side 1  free  transition at x/c =  0.4400   54
+ Side 2 forced transition at x/c =  0.9998   72
+
+   2   rms: 0.8158E-01   max: -.4300E+00   D at   54  1
+       a =  6.000      CL =  1.1168
+      Cm = -0.0956     CD =  0.01035   =>   CDf =  0.00549    CDp =  0.00487    CLf =  0.00020   CDp =  0.00191 CDp+CDf =  0.00740
+
+ Side 1  free  transition at x/c =  0.4134   53
+ Side 2 forced transition at x/c =  0.9998   71
+
+   3   rms: 0.1522E-01   max: 0.2345E+00   D at   54  1
+       a =  6.000      CL =  1.1147
+      Cm = -0.0951     CD =  0.01039   =>   CDf =  0.00566    CDp =  0.00473    CLf =  0.00023   CDp =  0.00186 CDp+CDf =  0.00751
+
+ Side 1  free  transition at x/c =  0.4179   54
+ Side 2 forced transition at x/c =  0.9998   71
+
+   4   rms: 0.1284E-02   max: -.1875E-01   D at   53  1
+       a =  6.000      CL =  1.1152
+      Cm = -0.0952     CD =  0.01036   =>   CDf =  0.00562    CDp =  0.00474    CLf =  0.00024   CDp =  0.00186 CDp+CDf =  0.00748
+
+ Side 1  free  transition at x/c =  0.4171   54
+ Side 2 forced transition at x/c =  0.9998   71
+
+   5   rms: 0.2830E-04   max: -.3468E-03   D at   55  1
+       a =  6.000      CL =  1.1152
+      Cm = -0.0952     CD =  0.01036   =>   CDf =  0.00562    CDp =  0.00474    CLf =  0.00023   CDp =  0.00186 CDp+CDf =  0.00748
+
+ Point added to stored polar  1
+ Point written to save file  polar.txt                                       
+ Dump file unspecified or not available
+
+.OPERva   c>  
+.OPERva   c>  
+ Polar accumulation disabled
+
+.OPERv   c>  
+ XFOIL   c>  

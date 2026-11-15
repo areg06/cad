@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "kind": "actual native compiler bottle and build dependency audit",
+  "compiler": "GNU Fortran (Homebrew GCC16.2.0)",
+  "bottle_sha256": "add0ca0614da1d0047af8a71be683be40957096851f4c98ccd89e95b0c4f4fde",
+  "published_homebrew_bottle_sha256_matches": true,
+  "source": "https://ghcr.io/v2/homebrew/core/gcc/blobs/sha256:add0ca0614da1d0047af8a71be683be40957096851f4c98ccd89e95b0c4f4fde",
+  "installed_versions": [
+    "gcc 16.2.0",
+    "isl 0.28",
+    "libmpc 1.4.1",
+    "lz4 1.10.0",
+    "mpfr 4.2.2"
+  ],
+  "prior_lz4_preserved": true,
+  "x11": "existing Homebrew libX11 reused; graphics suppressed before loading geometry",
+  "no_freecad_python_or_qt_installation": true,
+  "first_link_failure": "ld: library System not found; explicit installed SDK syslibroot fixes link",
+  "sdk_version": "15.2"
+}

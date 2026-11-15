@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "kind": "actual static, raw/accepted input-output hash and plot structure verification",
+  "cases": {
+    "project-0012-root": {
+      "status": "PASS",
+      "job_id": "f79c1291-ca63-405a-b6dd-ba7cca1c6cb4",
+      "fingerprint": "6f0e895bd086ace6a668f0b0a3c59bde96f1035ce772fad185c5077f3688d29a",
+      "input_files": 4,
+      "accepted_artifacts": 12,
+      "actual_panel_nodes": 160,
+      "converged": 7,
+      "requested": 7
+    },
+    "reference-4412": {
+      "status": "PASS",
+      "job_id": "823cfccc-a155-4f9b-8df1-9bbcf1df7863",
+      "fingerprint": "0d15cd97437a031e40a86ef0eb3c333249924422f0dee5101fe229aee32bf5cb",
+      "input_files": 4,
+      "accepted_artifacts": 9,
+      "actual_panel_nodes": 160,
+      "converged": 4,
+      "requested": 4
+    },
+    "underiterated-4412": {
+      "status": "PASS",
+      "job_id": "19ce7ce9-ba14-4c8a-adfc-44f06d845dbc",
+      "fingerprint": "4c42bcefacb9b8a29bf5128eea799de80017fb0322c645d119b8a1a7efeda649",
+      "input_files": 4,
+      "accepted_artifacts": 12,
+      "actual_panel_nodes": 160,
+      "converged": 4,
+      "requested": 7
+    }
+  },
+  "fixture_files_hash_verified": 97,
+  "fixture_bytes": 557349,
+  "python310_syntax_files": 136,
+  "ruff_format": "PASS",
+  "ruff_lint": "PASS",
+  "diff": "PASS",
+  "plots": {
+    "reference": {
+      "png_sha256": "898adde84b859530fae469275bc63ac840b3a5dce37f19e1df4a2bed631b766f",
+      "svg_sha256": "f6e684fb231b84e91ef251f8b4ef7c35881d4dfbd1e00dcae794d4f0e5d2a90f",
+      "dimensions": [
+        1540,
+        1120
+      ],
+      "svg_structure": "PASS"
+    },
+    "project-section": {
+      "png_sha256": "b07a7b0bdbd04619edabbb9786f048899eea1cc558627159f4dc8448ffbe695f",
+      "svg_sha256": "77b09d0ac26a91e8d3109d59352d15a1189df2e1ffeabdc4bebb479d1ce5997e",
+      "dimensions": [
+        1540,
+        1120
+      ],
+      "svg_structure": "PASS"
+    },
+    "failed-points": {
+      "png_sha256": "a3f2df45fa3d13ff51ca5f16cf271f1bb6c2e4942295cf1aad86bb2010ac4bc2",
+      "svg_sha256": "d2eb48f1f2ab1f89ba7d6a8ef7989a7439a71b2b6e26f3a46ae47aa2eeed8f5c",
+      "dimensions": [
+        1540,
+        1120
+      ],
+      "svg_structure": "PASS"
+    }
+  },
+  "png_visual_review": {
+    "status": "PASS",
+    "method": "direct view_image of three final actual Matplotlib PNGs",
+    "observed": "Titles, axes, legends, source IDs/hash and assumptions fit; failed angles are labelled with no coefficient and curves retain gaps",
+    "svg_visual_render": "UNRUN; XML structure checked"
+  },
+  "physical_validation": "NOT ESTABLISHED"
+}
