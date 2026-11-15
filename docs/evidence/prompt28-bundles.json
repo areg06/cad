@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "kind": "actual XFOIL job through documented runner on LOCAL fixture; no remote host",
+  "remote_operation": "UNVERIFIED",
+  "network_calls": 0,
+  "paid_execution": "disabled",
+  "job_id": "82b2dcbe-f2b4-4d5b-8b02-6f609fba0240",
+  "fingerprint": "ae6e624d32df9ca0258610837973011fcfef3a61732c84d6aed331fcb46f5504",
+  "geometry": {
+    "angle_unit": "deg",
+    "frame": "aircraft_frd",
+    "length_unit": "mm",
+    "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+    "representation": "canonical_project_geometry",
+    "revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+    "sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1"
+  },
+  "request_bundle_sha256": "d7512b6df00686d38a06230618998299ef821139f93e81e33b71eb84ac4d43ec",
+  "input_transfer": "PASS: deliberately interrupted257bytes, verified resume; no execution inferred",
+  "runner_cli_exit": 0,
+  "result_bundle_sha256": "e8c78191320a5b967b52d14984a278351b8f94728fc6c9b923bef1bb9529beda",
+  "idempotent_read_only_status": {
+    "bundle_sha256": "d7512b6df00686d38a06230618998299ef821139f93e81e33b71eb84ac4d43ec",
+    "cancel_requested": false,
+    "fingerprint": "ae6e624d32df9ca0258610837973011fcfef3a61732c84d6aed331fcb46f5504",
+    "job_id": "82b2dcbe-f2b4-4d5b-8b02-6f609fba0240",
+    "placement": "bundle_local_fixture",
+    "progress": {
+      "fraction": 1.0,
+      "message": "Isolated 2D XFOIL: actual outputs parsed; physical validation not established"
+    },
+    "protocol": 1,
+    "reason": null,
+    "remote_verified": false,
+    "result_available": true,
+    "result_bundle_sha256": "e8c78191320a5b967b52d14984a278351b8f94728fc6c9b923bef1bb9529beda",
+    "state": "completed",
+    "worker_confirmed_stopped": false
+  },
+  "accepted_actual_values": {
+    "cl_alpha_-2_deg": -0.2079,
+    "cd_alpha_-2_deg": 0.00693,
+    "cm_c4_alpha_-2_deg": -0.006,
+    "cl_alpha_-1_deg": -0.102,
+    "cd_alpha_-1_deg": 0.00634,
+    "cm_c4_alpha_-1_deg": -0.0035,
+    "cl_alpha_0_deg": 0.0,
+    "cd_alpha_0_deg": 0.00613,
+    "cm_c4_alpha_0_deg": -0.0,
+    "cl_alpha_1_deg": 0.102,
+    "cd_alpha_1_deg": 0.00634,
+    "cm_c4_alpha_1_deg": 0.0035,
+    "cl_alpha_2_deg": 0.2079,
+    "cd_alpha_2_deg": 0.00693,
+    "cm_c4_alpha_2_deg": 0.006,
+    "cl_alpha_3_deg": 0.3267,
+    "cd_alpha_3_deg": 0.00785,
+    "cm_c4_alpha_3_deg": 0.0053,
+    "cl_alpha_4_deg": 0.4679,
+    "cd_alpha_4_deg": 0.00899,
+    "cm_c4_alpha_4_deg": -0.0011
+  },
+  "native_polar_coefficients_match_original": 21,
+  "location": {
+    "cancellation": {
+      "request_received": false,
+      "worker_confirmed_stopped": false
+    },
+    "environment": {
+      "architecture": "arm64",
+      "package_version": "0.1.0",
+      "python": "3.13.0",
+      "resource_policy": {
+        "currency": null,
+        "max_cost": null,
+        "max_cpus": 1,
+        "max_memory_bytes": 536870912,
+        "max_wall_s": 120,
+        "paid": false,
+        "user_configured": false
+      },
+      "runner_source_sha256": "74b351d6153749f5f1d5c6cbcd2fa81b2de7e2d08f0edfb8c07a9dc71c6aecd9",
+      "system": "Darwin",
+      "worker_id": "dd48194c-4f64-4425-8fa7-2efc3d5e6ddf"
+    },
+    "fingerprint": "ae6e624d32df9ca0258610837973011fcfef3a61732c84d6aed331fcb46f5504",
+    "job_id": "82b2dcbe-f2b4-4d5b-8b02-6f609fba0240",
+    "mode": "bundle_local_fixture",
+    "remote_verified": false,
+    "request_bundle_sha256": "d7512b6df00686d38a06230618998299ef821139f93e81e33b71eb84ac4d43ec",
+    "result_bundle_sha256": "e8c78191320a5b967b52d14984a278351b8f94728fc6c9b923bef1bb9529beda",
+    "schema_version": 1,
+    "label": "REMOTE BUNDLE / LOCAL FIXTURE - real remote host UNVERIFIED"
+  },
+  "modified_artifact_rejected": {
+    "status": "PASS",
+    "kind": "explicit one-byte corruption fixture",
+    "reason": "Bundle file hash/size mismatch"
+  },
+  "result_download": "PASS: interrupted103bytes, verified resume, exact original request/revision accepted",
+  "raw_outer_bundle_view": "PASS: direct analysis view refuses; explicit request-bound import required",
+  "physical_validation": "not_validated",
+  "source_code_sha256": {
+    "src/aeroworkbench/adapters/job_bundles.py": "1d5532a6f3fe2cff67264ee5ce895ed72acff585a0a46c85ea8cbfd2577bfb12",
+    "src/aeroworkbench/workers/bundle_runner.py": "74b351d6153749f5f1d5c6cbcd2fa81b2de7e2d08f0edfb8c07a9dc71c6aecd9",
+    "src/aeroworkbench/workers/contracts.py": "886ab21ea6bc8a6e823e868726117bea23f1f26c1b31bf524a291f542a60be7a",
+    "scripts/check_worker_bundles.py": "17c95bc6b4e3885dcd74df02458b57c5c9ce747bd8252aa726d9e7eeead66649"
+  }
+}

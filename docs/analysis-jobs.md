@@ -136,6 +136,11 @@ validate the same schema/hash/classification, and replace the local lease with
 authenticated ownership/cancellation and lost-connection semantics. No remote
 endpoint, upload, Windows transport or remote cancellation is implemented here.
 
+Prompt28 subsequently adds [job/result bundles and a runner/transport fixture](remote-worker-bundles.md).
+The worker1 physics contract stays unchanged. Bundle integrity, resumed transfers
+and local cancellation acknowledgements are exercised; no authenticated network
+endpoint, real remote operation or paid execution is claimed.
+
 ## Evidence and reproduction
 
 `tests/test_jobs.py` uses real external synthetic workers for FIFO, duplicate

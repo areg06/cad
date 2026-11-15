@@ -267,6 +267,7 @@ def export_comparison(destination, studies, statuses, normalize_to_first=False):
                 "settings_state": settings_status(study),
                 "diagnostic": study.error,
                 "execution_state": study.state,
+                "execution_location": study.location,
                 "spec": study.spec.to_dict() if study.spec else None,
                 "accepted_result": study.result,
                 "raw_inventory": list(study.inventory),

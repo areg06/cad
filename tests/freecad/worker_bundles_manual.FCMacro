@@ -1,0 +1,102 @@
+"""Native API bundle controls, then observe Terra's manual local/bundle UI pass."""
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import hashlib
+import json
+import os
+import time
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+root, work = Path(os.environ["AWB_SOURCE_ROOT"]), Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import results_panel
+from aeroworkbench.adapters.freecad.host import diagnostics
+from aeroworkbench.adapters.job_bundles import verify_bundle
+from aeroworkbench.adapters.process_metrics import own_process_memory
+
+report = {"status": "CAPTURING", "kind": "native bundle API checks and separately observed manual UI",
+          "host": diagnostics(), "pid": os.getpid(), "observations": []}
+timer = QtCore.QTimer(Gui.getMainWindow())
+timer.setInterval(400)
+last = None
+started = time.monotonic()
+
+
+def dump():
+    report["memory"] = own_process_memory()
+    (work / "observations.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
+def poll():
+    global last
+    browser = results_panel._browser
+    if browser is None:
+        return
+    state = {"visible": browser.dialog.isVisible(), "a": browser.a.currentText(), "b": browser.b.currentText(),
+             "tab": browser.tabs.currentIndex(), "status": browser.state.text(),
+             "details": browser.details.toPlainText(), "values": browser.values.toPlainText(),
+             "bundle_enabled": browser.bundle_export.isEnabled(), "report_enabled": browser.export.isEnabled(),
+             "output": browser.output.text(),
+             "remote_policy": browser.dialog.findChild(QtWidgets.QLabel, "AeroRemoteExecutionStatus").text()}
+    raw = json.dumps(state, sort_keys=True)
+    if raw != last:
+        last = raw
+        state["elapsed_s"] = time.monotonic() - started
+        report["observations"].append(state)
+        report["observations"] = report["observations"][-64:]
+        dump()
+
+
+def begin():
+    try:
+        Gui.activateWorkbench("AeroWorkbench")
+        controls = results_panel.ResultsBrowser(Gui.getMainWindow())
+        controls.root.setText(str(work / "cases"))
+        controls.load()
+        controls.a.lineEdit().setText("local-source")
+        controls.b.lineEdit().setText("bundle-airfoil")
+        assert not controls.bundle_export.isEnabled()
+        controls.select()
+        assert controls.bundle_export.isEnabled()
+        assert "LOCAL / saved receipt" in controls.state.text()
+        assert "REMOTE BUNDLE / LOCAL FIXTURE" in controls.state.text()
+        controls.output.setText(str(work / "native-api-job"))
+        original = controls.studies[0].spec
+        controls.save_bundle()
+        path = work / "native-api-job"
+        digest = hashlib.sha256((path / "bundle.json").read_bytes()).hexdigest()
+        bundle = verify_bundle(path, digest, kind="job")
+        assert bundle["metadata"]["source_job_id"] == original.id
+        assert bundle["spec"]["id"] != original.id
+        assert bundle["spec"]["geometry"] == original.to_dict()["geometry"]
+        controls.dialog.deleteLater()
+        report["native_api"] = {"status": "PASS", "pending_disables_bundle_export": True,
+                                "local_vs_bundle_fixture_distinct": True,
+                                "new_job_identity_matching_geometry": True,
+                                "bundle_sha256": digest,
+                                "qualification": "scripted native Qt API, not manual actions"}
+        timer.start()
+        dump()
+        (work / "ready").write_text("Terra may open the aerodynamic results browser")
+    except Exception:
+        report["status"] = "FAIL"
+        report["error"] = traceback.format_exc()
+        dump()
+
+
+def quitting():
+    timer.stop()
+    report["quit_observed"] = True
+    dump()
+
+
+timer.timeout.connect(poll)
+QtCore.QCoreApplication.instance().aboutToQuit.connect(quitting)
+QtCore.QTimer.singleShot(700, begin)

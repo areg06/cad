@@ -909,3 +909,39 @@ model/version changes. Never silently regenerate goldens or widen tolerances.
 139core in three runtimes/3SDK,153file static gates and original host/source
 preservation pass. Continue28 after this numerical checkpoint; other validation
 categories remain explicit open inputs. See [benchmark record](aerodynamic-benchmarks.md).
+
+## 2026-11-16 - Export-only bundles and explicit remote uncertainty
+
+Accept28's bundle/local-compatibility gate while real remote operation stays
+UNVERIFIED. No host was configured or credentials inferred; no designs uploaded,
+network execution or compute purchases. Preserve worker1 rather than invent a
+second physics contract. Bind every request/result to exact UUIDs, geometry/
+revision, conditions, native versions and expected manifest/file hashes.
+
+Use canonical private directory bundles, fixed byte/file/path bounds, verified
+prefix resume and a final ready marker. Do not treat transfer completion as worker
+completion. Status queries read only; request cancellation is distinct from live
+worker acknowledgement after owned cleanup. Interrupted recovery never replays
+or claims stop from persisted PIDs. Keep an exclusive fixture spool and per-job
+stores. Test process semantics with clearly SYNTHETIC workers, solver compatibility
+with actual XFOIL and21independently read values, and tamper rejection explicitly.
+
+Only trusted worker-side adapter registrations may execute; manifests cannot load
+code. Actual environment/version/source metadata stays alongside original bytes,
+without credentials/hostname. UI distinguishes local saved receipts from bundle
+LOCAL FIXTURE/remote UNVERIFIED. Export creates new job/case IDs, preserves original
+geometry/inputs and authorizes export only. Pending selector edits disable both
+exports. Report/raw copies retain site metadata and original bundle receipt.
+
+Document an OpenSSH authenticated/host-key-pinned SFTP plan separately from its
+unimplemented transport. Require user-set resource/cost policy before any future
+paid route; paid execution remains unavailable even if the data contract is filled.
+Keep credentials out of projects and require explicit upload/host instructions.
+Current one-CPU/512MiB-estimate local fixture does not establish remote capacity
+or OS enforcement. New target OS/binaries require a captured compatible profile.
+
+147core checks in three runtimes/3SDK, actual native API/Terra controls,5-page
+report/site provenance and158file static gates pass. Original preferences/source
+and vendor resources preserved; final strict signature passes after archiving
+only explicitly reported startup-added bytecode. Continue29 after committing
+this checkpoint. See [remote boundary and evidence](remote-worker-bundles.md).

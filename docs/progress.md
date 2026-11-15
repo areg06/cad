@@ -1796,3 +1796,80 @@ or aircraft/flight claim. Upgrade support requires reviewed API/version binding
 and candidate recapture; no automatic baseline/tolerance update. Earlier22/26
 physical/accessibility/HTML limitations remain. No publication, uploads, purchases
 or physical actions. Next eligible prompt:28.
+
+## Prompt 28 - Verified worker bundles and local remote-protocol fixture
+
+Date:2026-11-15–16. Status:PASS for the bundle/integrity/local-compatibility gate.
+Prerequisite27 committedf1e61ca. Actual remote operation UNVERIFIED; no configured
+host, upload, network execution or purchased compute.
+
+Changed: resource/cost policy contract, bounded canonical job/result bundles,
+resumable local transfer/status/import, headless runner/control acknowledgements,
+shared accepted-receipt validation, results UI export/origin labels and retained
+site metadata, actual local XFOIL roundtrip, eight portable tests, native API/Terra
+manual macro, authentication/operations plan and raw/evidence records.
+
+- PASS(bundle identities/integrity): preserve worker1 spec, job/case IDs,
+  geometry revision/hash, units, conditions/reference quantities and exact solver
+  versions. Canonical manifest SHA, ready marker, strict input/artifact/receipt
+  inventories verified.32MiB/96files/16MiB each/2MB JSON, known paths only,
+  streamed bounded tree/copy, no linked/unlisted files or implicit code modules.
+  Results must match the original request spec/manifest; raw outer bundles refuse
+  direct analysis view until request-bound import. Existing targets preserved.
+- PASS(actual local compatibility): documented CLI runs a new real native XFOIL
+  case from the fixed0012snapshot through worker1 lease/admission/receipt contract.
+  All21coefficients match original and independently read native polar. Original
+  geometry/revision/inputs match exactly; physical validation remains not_validated.
+  Environment records actual Python/system/architecture/package/runner source hash,
+  anonymous worker UUID and resource policy, with no hostname/credentials.
+- PASS(transfers/query semantics): deliberately stop input at257bytes and result
+  at103bytes, then verify prefixes and resume. No ready marker/worker state is
+  invented during incomplete transfers. Repeated actual CLI status queries keep
+  content/mtime unchanged and return the same result-manifest SHA. Modified actual
+  solver artifact rejected before import; no accepted target created.
+- PASS(local lifecycle tests, explicitly SYNTHETIC): actual external workers test
+  request→confirmation cancellation, live owned-child cleanup, pre-start stop,
+  retry without rerun, idempotent queries, corrupted prefix/artifact, wrong job,
+  symlinks and forged origin. An injected persisted running record becomes
+  interrupted without replay or stop assertion. Request receipt alone never
+  implies process death. Spool lock permits one active fixture; per-job stores
+  avoid starting other retained queued cases. No physical/SYNTHETIC confusion.
+- PASS(policy/authentication boundary): paid execution always disabled. User-set
+  resource/cost/currency required before any future paid path, and no paid path
+  implemented even with populated policy. Local fixture default one CPU/512MiB
+  estimate/120s policy, no OS memory-cap claim. OpenSSH pinned host-key/public-key
+  authentication/SFTP resume plan documented; secrets outside projects. This is
+  a plan, not a tested network transport or configured remote host.
+- PASS(actual native API/Terra manual UI): compare LOCAL saved receipt against
+  REMOTE BUNDLE/LOCAL FIXTURE with real-remote UNVERIFIED; policy banner no configured
+  host/no uploads/paid disabled. Matching -2..4deg values, pending-name disables
+  both exports, explicit Read restores, Close/reopen preserves choices. Manual
+  bundle button produces SHA f2c08647…bfd3917. Independent verification proves
+  new job98ce56e0…ddb9c/new case IDs with original source5937eb19…62ecd, identical
+  geometry/inputs and export-only authorization. Native peak RSS391299072bytes;
+  no CAD document opened or mutated. Scripted checks are separately labelled.
+- PASS(reports/checks/preservation): site label/environment/outer receipt retained
+  in comparison JSON and raw files;5-page offscreen report Poppler-rendered and all
+  pages visually reviewed, no clipping.147core on developer3.13.0/embedded3.13.18/
+  isolated3.13.0worker;3SDK;158Python files Ruff/format/3.10syntax, new macro/diff.
+ 49saved files/256378bytes/hash inventory; executed helper/runner hashes match
+  final source. Original source pair/global preferences exact27hashes/mode420,
+  actual Quit/exit0. Strict FreeCAD signature0 after archiving only144explicitly
+  signature-reported added .pyc files with hash/size manifest; originals untouched.
+
+Preflight import/UI-edit/test-assertion faults were fixed before final acceptance.
+The first actual XFOIL bundle roundtrip passed; a final fresh roundtrip confirms
+the bounded tree check too. First native manual uses the first actual immutable
+fixture copy, retained under tmp; final example is a new UUID run with identical
+physical inputs/values. No remote network pass is inferred from either fixture.
+
+Evidence: prompt28-bundles, native-ui, artifacts, core-developer/embedded/worker,
+sdk, host-preservation JSON; [contract/runner/authentication plan](remote-worker-bundles.md),
+[actual retained bundles](../examples/worker-bundles/README.md).
+
+Limits: local filesystem fixture only, no authenticated network transport/remote
+endpoint/billing, actual remote UNVERIFIED. CLI registers SYNTHETIC and verified
+XFOIL only; other trusted adapter bundle execution unverified. Fixed small bundle
+bounds and compatible binary/profile paths, no arbitrary large CFD/other-platform
+promise. Hash integrity is not remote authentication. Existing physical/flight/
+accessibility/HTML limitations remain. Next eligible prompt:29.

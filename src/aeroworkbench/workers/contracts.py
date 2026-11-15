@@ -154,3 +154,46 @@ def validate_result(spec, data):
     if spec.data_class == "synthetic" and not data["label"].startswith("SYNTHETIC"):
         raise ValueError("Synthetic result requires its visible label")
     return data
+
+
+def validate_accepted(spec, record, receipt):
+    """Validate an accepted envelope independently of local or bundle transport."""
+    if record["state"] != "completed" or record["spec"] != spec.to_dict():
+        raise ValueError("No matching completed accepted job")
+    if receipt["provenance"] != spec.to_dict():
+        raise ValueError("Accepted provenance mismatch")
+    if (
+        receipt["execution"]["status"] != "completed"
+        or receipt["engineering_validity"] != "not_established"
+        or receipt["numerical_checks"]["authority"] != "adapter_report"
+    ):
+        raise ValueError("Unsupported accepted execution/validation authority")
+    worker = {
+        key: receipt[key]
+        for key in (
+            "schema_version",
+            "job_id",
+            "fingerprint",
+            "data_class",
+            "physical_validation",
+            "values",
+            "artifacts",
+            "label",
+        )
+    }
+    worker.update(
+        {
+            key: getattr(spec, key)
+            for key in (
+                "adapter_id",
+                "adapter_version",
+                "solver_name",
+                "solver_version",
+            )
+        }
+    )
+    worker["numerical_checks"] = {
+        key: receipt["numerical_checks"][key] for key in ("status", "checks")
+    }
+    validate_result(spec, worker)
+    return receipt

@@ -1,6 +1,6 @@
 """Modeless, read-only solver browser. CAD reads stay on the GUI thread."""
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from aeroworkbench.adapters.analysis_report import (
@@ -72,6 +72,13 @@ class ResultsBrowser:
         )
         intro.setWordWrap(True)
         layout.addWidget(intro)
+        remote = QtWidgets.QLabel(
+            "Remote host: UNVERIFIED / not configured. Export only; no uploads. "
+            "Paid execution disabled; user-set resource/cost policy required."
+        )
+        remote.setObjectName("AeroRemoteExecutionStatus")
+        remote.setWordWrap(True)
+        layout.addWidget(remote)
         row = QtWidgets.QHBoxLayout()
         self.root = QtWidgets.QLineEdit(str(Path.cwd()))
         self.root.setAccessibleName("Study folder or parent")
@@ -174,6 +181,11 @@ class ResultsBrowser:
         self.export.clicked.connect(self.save)
         self.export.setEnabled(False)
         row.addWidget(self.export)
+        self.bundle_export = QtWidgets.QPushButton("Export worker bundle")
+        self.bundle_export.setObjectName("AeroExportWorkerBundle")
+        self.bundle_export.setEnabled(False)
+        self.bundle_export.clicked.connect(self.save_bundle)
+        row.addWidget(self.bundle_export)
         close = QtWidgets.QPushButton("Close")
         close.clicked.connect(self.dialog.close)
         row.addWidget(close)
@@ -199,6 +211,7 @@ class ResultsBrowser:
         # export the previous study under a newly typed selector label.
         self.studies, self.views = [], []
         self.export.setEnabled(False)
+        self.bundle_export.setEnabled(False)
         self.details.clear()
         self.values.clear()
         self.image.clear()
@@ -225,6 +238,7 @@ class ResultsBrowser:
             self.paths = ()
             self.studies, self.views = [], []
             self.export.setEnabled(False)
+            self.bundle_export.setEnabled(False)
             self.details.clear()
             self.values.clear()
             self.image.clear()
@@ -234,6 +248,7 @@ class ResultsBrowser:
         from PySide import QtCore, QtGui
 
         self.export.setEnabled(False)
+        self.bundle_export.setEnabled(False)
         self.notice = ""
         self.studies = []
         self.views = []
@@ -254,6 +269,7 @@ class ResultsBrowser:
                 pixmap.scaledToWidth(960, QtCore.Qt.SmoothTransformation)
             )
             self.export.setEnabled(True)
+            self.bundle_export.setEnabled(self.studies[0].data is not None)
             self.refresh_status(force=True)
         except (OSError, ValueError, ImportError) as exc:
             self.state.setText("Comparison unavailable: " + str(exc))
@@ -312,6 +328,11 @@ class ResultsBrowser:
                 + f" / {statuses[i]}\n{setting_states[i]}"
                 for i, s in enumerate(self.studies)
             ]
+            labels += [
+                f"{'AB'[i]}: {s.location['label']}"
+                for i, s in enumerate(self.studies)
+                if s.location
+            ]
             if self.notice:
                 labels.append(self.notice)
             for i, study in enumerate(self.studies):
@@ -369,6 +390,34 @@ class ResultsBrowser:
         except (OSError, ValueError, ImportError) as exc:
             self.notice = "Export failed: " + str(exc)
             self.refresh_status(force=True)
+
+    def save_bundle(self):
+        from aeroworkbench.adapters.job_bundles import create_job_bundle
+
+        try:
+            if not self.views or not self.studies or not self.studies[0].data:
+                raise ValueError("Read a verified Study A before exporting a job")
+            study = self.studies[0]
+            spec = replace(study.spec, id=new_id(), case_id=new_id())
+            bundle = create_job_bundle(
+                spec,
+                {
+                    item.name: study.directory / "inputs" / item.name
+                    for item in spec.inputs
+                },
+                self.output.text(),
+                source_job_id=study.spec.id,
+            )
+            self.notice = (
+                "Exported worker bundle locally; no upload/remote launch. "
+                + bundle["directory"]
+                + "\nSHA256: "
+                + bundle["sha256"]
+                + "; remote operation UNVERIFIED"
+            )
+        except (OSError, ValueError) as exc:
+            self.notice = "Bundle export failed: " + str(exc)
+        self.refresh_status(force=True)
 
 
 def show_results():

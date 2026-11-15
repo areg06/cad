@@ -7,7 +7,7 @@ from pathlib import Path
 
 from aeroworkbench.domain.jobs import JobSpec, JobState
 from aeroworkbench.domain.manifest import decode_json, portable_path
-from aeroworkbench.workers.contracts import validate_result
+from aeroworkbench.workers.contracts import validate_accepted
 
 from .job_store import file_digest
 
@@ -67,6 +67,7 @@ class Study:
     data: dict | None = None
     error: str = ""
     inventory: tuple = ()
+    location: dict | None = None
 
     @property
     def method(self):
@@ -167,6 +168,11 @@ def load_study(directory):
         root = study.directory
         if root.is_symlink() or not root.is_dir():
             raise ValueError("Study directory must be regular")
+        if (root / "bundle.json").exists():
+            raise ValueError(
+                "Import worker bundle against its original request "
+                "before viewing results"
+            )
         record = study.record = read_json(root / "record.json", 131072)
         spec = study.spec = JobSpec.from_dict(record["spec"])
         if record["state"] not in {s.value for s in JobState}:
@@ -175,6 +181,9 @@ def load_study(directory):
             raise ValueError("Record fingerprint mismatch")
         if spec.data_class != "analysis" or spec.adapter_id not in METHODS:
             raise ValueError("Unsupported study/convention; explicit importer required")
+        from .job_bundles import execution_site
+
+        study.location = execution_site(root, spec)
         if record["state"] != "completed":
             return study
         if read_json(root / "spec.json") != spec.to_dict():
@@ -182,41 +191,7 @@ def load_study(directory):
         if file_digest(root / "result.json", 2_000_000)[1] != record["result_sha256"]:
             raise ValueError("Accepted result receipt hash mismatch")
         receipt = read_json(root / "result.json")
-        if receipt["provenance"] != spec.to_dict():
-            raise ValueError("Accepted provenance mismatch")
-        # Revalidate the original worker contract from its accepted envelope.
-        worker = {
-            key: receipt[key]
-            for key in (
-                "schema_version",
-                "job_id",
-                "fingerprint",
-                "data_class",
-                "physical_validation",
-                "values",
-                "artifacts",
-                "label",
-            )
-        }
-        worker.update(
-            {
-                key: getattr(spec, key)
-                for key in (
-                    "adapter_id",
-                    "adapter_version",
-                    "solver_name",
-                    "solver_version",
-                )
-            }
-        )
-        worker["numerical_checks"] = {
-            k: receipt["numerical_checks"][k] for k in ("status", "checks")
-        }
-        validate_result(spec, worker)
-        if receipt["execution"]["status"] != "completed" or (
-            receipt["engineering_validity"] != "not_established"
-        ):
-            raise ValueError("Unsupported execution/engineering status")
+        validate_accepted(spec, record, receipt)
         inventory = []
         for folder, items in (
             ("inputs", spec.to_dict()["inputs"]),
@@ -255,6 +230,10 @@ def load_study(directory):
         for name in ("spec.json", "record.json", "result.json"):
             size, digest = file_digest(root / name, 2_000_000)
             inventory.append({"path": name, "bytes": size, "sha256": digest})
+        if (root / "execution-site.json").exists():
+            for name in ("execution-site.json", "bundle-receipt.json"):
+                size, digest = file_digest(root / name, 2_000_000)
+                inventory.append({"path": name, "bytes": size, "sha256": digest})
         study.result, study.data, study.inventory = receipt, data, tuple(inventory)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         study.error = "INCOMPLETE / UNVERIFIED: " + str(exc)
@@ -382,6 +361,8 @@ def describe(study, geometry_status):
         geometry_status,
         settings_status(study),
     ]
+    if study.location:
+        lines.append("Execution location: " + study.location["label"])
     if study.error:
         lines.append(study.error)
     if study.record and study.record.get("reason"):
