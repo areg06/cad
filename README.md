@@ -59,6 +59,10 @@ The [isolated airfoil adapter](docs/isolated-airfoil-analysis.md) now runs verif
 native XFOIL on actual normalized profiles, preserves nonconverged gaps and raw
 files, and passes a documented numerical reference. It produces isolated2D
 coefficients only; see the [actual cases](examples/airfoil-analysis/README.md).
+The [OpenVSP/VSPAERO adapter](docs/openvsp-vspaero.md) now checks exported wing
+stations/span/area against actual CAD measurements and runs a separate native
+single-wing study. [Saved cases](examples/vspaero/README.md) retain induced and
+empirical drag separately, with numerical coverage and physical limits visible.
 
 ## Develop the core
 

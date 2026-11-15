@@ -804,3 +804,42 @@ runtimes/3SDK, final raw/artifact hashes and PNG visual checks pass; SVG visual
 rendering is unrun. Existing preferences/native files/vendor seal preserved.
 Continue25's separate full-wing representation/VSPAERO study after this gate.
 See [isolated analysis and limits](isolated-airfoil-analysis.md).
+
+## 2026-11-15 - Current OpenVSP thin-surface workflow and independent CAD checks
+
+Accept25 from actual OpenVSP3.56.0/VSPAERO7.2.2 native cases and independent
+FreeCAD BREP/exported CSV geometry comparisons. Use official ARM64/Python3.13
+distribution in an ignored local prefix, separate Python3.13.0/NumPy2.5.4 runtime,
+the shipped standalone non-graphics SWIG branch and explicit solver path. Pin
+download bytes and binary/API/wrapper identities. No published author checksum
+found; actual CRC/native signatures/ABI pass. Preserve a venv invocation path;
+do not resolve its executable symlink and silently choose the base environment.
+
+Use current Analysis Manager thin/thick sets instead of absent legacy AnalysisMethod
+choices. Generate only a selected wing's root/mid/tip/0012 geometry, with origin/
+orientation guard; detailed mechanical CAD and other components are excluded.
+Map mm and axes by a proper rotation. VSP section span is unprojected, sweep uses
+that span, and rotate-with-dihedral is initially on. Correct all three explicitly
+to match canonical projected-span/LE-sweep/common-Y quarter-chord twist. Keep
+nominal reference area distinct from the all-tessellation chord integral. Actual
+geometry comparison precedes solver launch and retains tight fixed tolerances.
+
+Use source-documented sharp-wing geometry as an adapted SI/current-workflow
+numerical case, with its full/half area interpreted explicitly. Run saved source
+and nonzero sweep/dihedral/twist cases under clearly chosen fluid conditions.
+Retain actual coefficients/spanwise arrays/raw databases and mesh hash. Keep CDi,
+CDiw, empirical CDo and solver total distinct; do not add alternate induced reports
+or unknown aircraft drag. No XFOIL coupling, experimental or stall validation.
+
+Native C++ output uses a separate bounded file-descriptor log. Source and actual
+PPID/PGID cancellation/timeout checks establish inherited owned-group cleanup.
+Do not invent native exit status unexposed by this API. Numerical status reflects
+finite/alignment and limited last-two-CL checks; one-sample zero lift makes that
+comparison not_run while preserving its actual output. Auxiliary undefined fields
+stay null with explicit indices, mandatory invalid data refuse. No mesh/wake
+convergence or physical accuracy is inferred from completion/geometry agreement.
+
+Actual124core tests in three runtimes,3SDK, native source preservation and all
+saved hashes pass. PNG visually reviewed; direct SVG render unrun. Preserve
+original preferences/vendor signatures; continue26's results interface only after
+this checkpoint. See [compatibility and evidence](openvsp-vspaero.md).

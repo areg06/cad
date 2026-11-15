@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "kind": "actual official distribution download/CRC/native signatures and separate-runtime ABI check",
+  "source_url": "https://openvsp.org/zips/current/mac/OpenVSP-3.56.0-macos-15-ARM64-Python3.13.zip",
+  "archive_bytes": 94650803,
+  "archive_sha256": "ed37928d306a7a1d4a916ad66d0ba02ec95c569f84a7ea0fe55a9e72940b47d0",
+  "digest_basis": "observed author HTTPS download; no published author checksum found",
+  "zip_crc": "PASS",
+  "zip_entries": 935,
+  "uncompressed_bytes": 229844675,
+  "signatures": {
+    "vsp": {
+      "verification_exit_code": 0,
+      "sha256": "500cf0e54ab8bd3b4a5378a8f41e71447a03f25f6efbfb0213062ee4a29a96db"
+    },
+    "vspaero": {
+      "verification_exit_code": 0,
+      "sha256": "fcacfe7ce76d1533307bcfd49bb9ddbdc22fc43b7d8940e3ce4d51b0cdf07739"
+    },
+    "python/openvsp/openvsp/_vsp.so": {
+      "verification_exit_code": 0,
+      "sha256": "d0be068b660c7bc7559f074fc03a7e192ec2c86168eb34499a811980f1da220a"
+    }
+  },
+  "distribution": {
+    "api_sha256": "d0be068b660c7bc7559f074fc03a7e192ec2c86168eb34499a811980f1da220a",
+    "numpy_version": "2.5.4",
+    "openvsp_version": "3.56.0",
+    "python_version": "3.13.0",
+    "root": "/Users/aregkhachatryan/Desktop/CAD/.deps/OpenVSP-3.56.0-MacOS",
+    "solver_sha256": "fcacfe7ce76d1533307bcfd49bb9ddbdc22fc43b7d8940e3ce4d51b0cdf07739",
+    "vspaero_version": "7.2.2",
+    "wrapper_sha256": "1cd04d85bc980e6320699bfe56b73931972c7da34cfbd5f4d6f0f6d3945a419f"
+  },
+  "probe_current_source": "PASS",
+  "minimal_runtime": "shipped standalone SWIG vsp.py non-graphics branch plus NumPy; helpers not loaded",
+  "core_native_imports_forbidden": "PASS for host, GUI, VSP and NumPy/SciPy",
+  "source_pins": {
+    "WingGeom.cpp": "b4e111fe7439af4f96827f08cb197f48059501324378fa16ed006e13fbd09acb",
+    "ProcessUtil.cpp": "22ba3348cb94932b1cfa487826860cadb93ab1993db71e9dc31de7e86db83dc7",
+    "vspaero.C": "0f8175db14810499b6650c3841b01eade02efe22bc405a4c5d6d079144ebb17f",
+    "VSP_Solver.C": "dd1cb4de5d395cb1b6b72aba49fb63402a712c44d6991a7f6c673bcbe5331abd"
+  }
+}

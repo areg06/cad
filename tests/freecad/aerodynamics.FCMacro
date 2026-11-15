@@ -1,0 +1,65 @@
+"""Actual console BREP measurements, separate from aerodynamic solver results."""
+
+import sys
+sys.dont_write_bytecode = True
+import hashlib
+import json
+import os
+import resource
+import traceback
+from pathlib import Path
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad.aerodynamics import measure_wing
+from aeroworkbench.adapters.freecad.durability import register_proxy_types
+from aeroworkbench.adapters.freecad.host import diagnostics
+from aeroworkbench.adapters.freecad.wing import build_wing
+from aeroworkbench.domain.jobs import geometry_digest
+from aeroworkbench.domain.manifest import Manifest
+from aeroworkbench.domain.model import Project
+
+report = {"status": "FAIL", "kind": "actual native BREP console measurements; no GUI observation",
+          "host": diagnostics(), "cases": {}}
+try:
+    config = json.loads((work / "native-input.json").read_text())
+    path = Path(config["source_manifest"])
+    manifest = Manifest.from_json(path.read_text())
+    native = path.parent / manifest.native_filename
+    before = hashlib.sha256(native.read_bytes()).hexdigest()
+    assert before == manifest.native_sha256
+    register_proxy_types()
+    doc = App.openDocument(str(native))
+    project = Project.from_json(doc.AeroProject.ProjectJSON)
+    assert project.id == manifest.project.id
+    assert project.geometry.to_dict() == manifest.project.geometry.to_dict()
+    component = project.geometry.components[0]
+    name = next(o.native_name for o in manifest.objects if o.id == component.id)
+    shape = doc.getObject(name).Shape
+    measured = measure_wing(shape, component)
+    measured.update(project_id=project.id, geometry_revision_id=project.geometry.id,
+                    geometry_sha256=geometry_digest(project.geometry), native_sha256=before,
+                    shape_brep_sha256=hashlib.sha256(shape.exportBrepToString().encode()).hexdigest())
+    report["cases"]["project"] = {"project": project.to_dict(), "native": measured}
+    App.closeDocument(doc.Name)
+    assert hashlib.sha256(native.read_bytes()).hexdigest() == before
+    report["source_native_unchanged"] = True
+    for name, raw in config["fixtures"].items():
+        project = Project.from_dict(raw)
+        component = project.geometry.components[0]
+        shape, _ = build_wing(component)
+        measured = measure_wing(shape, component)
+        measured.update(project_id=project.id, geometry_revision_id=project.geometry.id,
+                        geometry_sha256=geometry_digest(project.geometry),
+                        shape_brep_sha256=hashlib.sha256(shape.exportBrepToString().encode()).hexdigest())
+        report["cases"][name] = {"project": project.to_dict(), "native": measured}
+    report["status"] = "PASS"
+except Exception:
+    report["error"] = traceback.format_exc()
+finally:
+    report["host_peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    (work / "native-report.json").write_text(json.dumps(report, indent=2) + "\n")
+    print("NATIVE_AERODYNAMIC_GEOMETRY", report["status"])

@@ -35,11 +35,13 @@ class JobManager:
         current_bytes=lambda: 0,
         autostart=True,
     ):
-        self.python = Path(worker_python or sys.executable).resolve()
+        # Retain a venv's invocation path: resolving its executable symlink
+        # silently selects the base interpreter and loses isolated packages.
+        self.python = Path(os.path.abspath(worker_python or sys.executable))
         if (
             not self.python.is_file()
             or not os.access(self.python, os.X_OK)
-            or "freecad" in self.python.name.lower()
+            or "freecad" in self.python.resolve().name.lower()
         ):
             raise ValueError(
                 "Configure an external Python executable, not the GUI host"

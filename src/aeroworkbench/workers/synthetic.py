@@ -30,6 +30,10 @@ def main():
     ):
         raise SystemExit("SYNTHETIC worker unexpectedly loaded CAD/GUI modules")
     settings = json.loads(spec.settings_json)
+    if settings.get("expected_python_prefix") is not None and (
+        Path(sys.prefix).resolve() != Path(settings["expected_python_prefix"]).resolve()
+    ):
+        raise SystemExit("SYNTHETIC interpreter-prefix lifecycle check failed")
     mode = settings.get("mode", "complete")
     duration = float(settings.get("duration_s", 0.05))
     if (

@@ -11,7 +11,10 @@ from .manifest import decode_json, portable_path
 from .validation import array, fields, integer, number, stable_id, text
 
 MAX_INPUT_BYTES = 16 * 1024 * 1024
-FRAMES = {frame.value for frame in Frame} | {"airfoil_xy_aft_up"}
+FRAMES = {frame.value for frame in Frame} | {
+    "airfoil_xy_aft_up",
+    "openvsp_aft_right_up",
+}
 UNITS = {
     "1",
     "m",

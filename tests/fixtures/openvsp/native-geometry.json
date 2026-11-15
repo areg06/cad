@@ -1,0 +1,128 @@
+{
+  "kind": "actual native BREP vertex measurements; quarter-chord is derived",
+  "component_id": "08d071b8-b43b-4d08-845b-a81a5030c12e",
+  "component": {
+    "id": "08d071b8-b43b-4d08-845b-a81a5030c12e",
+    "name": "Wing",
+    "parameters": {
+      "total_span_mm": 1100.0,
+      "root_chord_mm": 200.0,
+      "tip_chord_mm": 120.0,
+      "sweep_deg": 10.0,
+      "dihedral_deg": 5.0,
+      "twist_deg": -3.0,
+      "airfoil": "0012"
+    },
+    "transform": {
+      "translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_deg": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0
+    }
+  },
+  "stations": [
+    {
+      "name": "right_root",
+      "points": {
+        "le": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "te": [
+          0.2,
+          -0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "right_mid",
+      "points": {
+        "le": [
+          0.04850362669580558,
+          0.275,
+          0.023012304537314173
+        ],
+        "te": [
+          0.20844879869189475,
+          0.275,
+          0.027200616266573878
+        ]
+      }
+    },
+    {
+      "name": "right_tip",
+      "points": {
+        "le": [
+          0.09702095334701852,
+          0.55,
+          0.04654868625196988
+        ],
+        "te": [
+          0.2168564975175674,
+          0.55,
+          0.052829001001123144
+        ]
+      }
+    },
+    {
+      "name": "left_root",
+      "points": {
+        "le": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "te": [
+          0.2,
+          -0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "left_mid",
+      "points": {
+        "le": [
+          0.04850362669580558,
+          -0.275,
+          0.023012304537314173
+        ],
+        "te": [
+          0.20844879869189475,
+          -0.275,
+          0.027200616266573878
+        ]
+      }
+    },
+    {
+      "name": "left_tip",
+      "points": {
+        "le": [
+          0.09702095334701852,
+          -0.55,
+          0.04654868625196988
+        ],
+        "te": [
+          0.2168564975175674,
+          -0.55,
+          0.052829001001123144
+        ]
+      }
+    }
+  ],
+  "span_m": 1.1,
+  "nominal_area_m2": 0.17600000000000002,
+  "area_basis": "measured station chord lengths and projected quarter-chord span",
+  "volume_mm3": 2346098.769591842,
+  "valid_single_solid": true,
+  "project_id": "c5b0bbbb-ca22-4212-a0e2-9cef8872c15c",
+  "geometry_revision_id": "e672e9a0-755e-4a0b-93c7-862525673aca",
+  "geometry_sha256": "f70b116a61a05545ca312635ba99c11c31e4d439ced90210e2f7a6504504ef84",
+  "shape_brep_sha256": "acca02068cd078be5ad02e79c09ccaa9b7e3b7df60d32ab9b171f496244e1f9b"
+}

@@ -8,6 +8,7 @@ import sys
 import tempfile
 import time
 import unittest
+import venv
 from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
@@ -80,6 +81,20 @@ def alive(pid):
 
 
 class JobContractTests(unittest.TestCase):
+    def test_configured_venv_runtime_is_retained_through_supervisor_and_adapter(self):
+        with tempfile.TemporaryDirectory() as temp:
+            prefix = Path(temp) / "isolated-python"
+            venv.EnvBuilder(with_pip=False).create(prefix)
+            manager = JobManager(
+                Path(temp) / "jobs", worker_python=prefix / "bin/python"
+            )
+            try:
+                spec = synthetic_spec(expected_python_prefix=str(prefix))
+                manager.submit(spec)
+                self.assertEqual(manager.wait(spec.id)["state"], "completed")
+            finally:
+                manager.close()
+
     def test_cancellation_at_publication_boundary_prevents_accepted_result(self):
         with tempfile.TemporaryDirectory() as root:
             manager = JobManager(root, autostart=False)

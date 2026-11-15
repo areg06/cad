@@ -1,0 +1,1975 @@
+{
+  "status": "PASS",
+  "kind": "actual native CAD/OpenVSP/VSPAERO integration; no physical validation",
+  "probe": {
+    "analysis_names": [
+      "SurfaceIntersection",
+      "FeaMeshExport",
+      "ParasiteDrag",
+      "VSPAEROReadPreviousAnalysis",
+      "VSPAEROSweep",
+      "FeaMeshAnalysis",
+      "VSPAEROComputeGeometry",
+      "SurfacePatches",
+      "CpSlicer",
+      "Projection",
+      "PlanarSlice",
+      "MassProp",
+      "GeometryAnalysis",
+      "VSPAERODegenGeom",
+      "EmintonLord",
+      "DegenGeomMesh",
+      "DegenGeom",
+      "CompGeom",
+      "CfdMeshAnalysis",
+      "VSPAEROSinglePoint",
+      "WaveDrag",
+      "BladeElement"
+    ],
+    "configuration": "shipped standalone SWIG vsp.py; non-graphics; no facade; one thread",
+    "distribution": {
+      "api_sha256": "d0be068b660c7bc7559f074fc03a7e192ec2c86168eb34499a811980f1da220a",
+      "numpy_version": "2.5.4",
+      "openvsp_version": "3.56.0",
+      "python_version": "3.13.0",
+      "root": "/Users/aregkhachatryan/Desktop/CAD/.deps/OpenVSP-3.56.0-MacOS",
+      "solver_sha256": "fcacfe7ce76d1533307bcfd49bb9ddbdc22fc43b7d8940e3ce4d51b0cdf07739",
+      "vspaero_version": "7.2.2",
+      "wrapper_sha256": "1cd04d85bc980e6320699bfe56b73931972c7da34cfbd5f4d6f0f6d3945a419f"
+    },
+    "inputs": {
+      "DegenGeom": {
+        "ModeID": {
+          "default": [
+            ""
+          ],
+          "documentation": "ID for Mode to use for analysis.",
+          "type": 3
+        },
+        "Set": {
+          "default": [
+            0
+          ],
+          "documentation": "Geometry Set for analysis.",
+          "type": 1
+        },
+        "UseModeFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to control whether Modes are used instead of Sets.",
+          "type": 1
+        },
+        "WriteCSVFlag": {
+          "default": [
+            1
+          ],
+          "documentation": "Flag to control whether CSV file is written.",
+          "type": 1
+        },
+        "WriteMFileFlag": {
+          "default": [
+            1
+          ],
+          "documentation": "Flag to control whether Matlab file is written.",
+          "type": 1
+        }
+      },
+      "VSPAEROComputeGeometry": {
+        "CleanIntersectionsFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to clean intersections.",
+          "type": 1
+        },
+        "CleanIntersectionsLenRatio": {
+          "default": [
+            0.1
+          ],
+          "documentation": "Length ratio of intersection segments to clean.",
+          "type": 2
+        },
+        "CullFrac": {
+          "default": [
+            0.03
+          ],
+          "documentation": "Area fraction of thin orphan regions to cull.",
+          "type": 2
+        },
+        "CullFracFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to enable orphan culling.",
+          "type": 1
+        },
+        "FindBodyWakesFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to control whether body wakes are detected.",
+          "type": 1
+        },
+        "GeomSet": {
+          "default": [
+            -1
+          ],
+          "documentation": "Thick surface geometry Set for analysis.",
+          "type": 1
+        },
+        "MergeDegenTriRegionsFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to control whether merge degenerate triangle regions.",
+          "type": 1
+        },
+        "ModeID": {
+          "default": [
+            ""
+          ],
+          "documentation": "ID for Mode to use for analysis.",
+          "type": 3
+        },
+        "NRef": {
+          "default": [
+            0
+          ],
+          "documentation": "Number of mesh refinements to generate.",
+          "type": 1
+        },
+        "SingleGeomID": {
+          "default": [
+            ""
+          ],
+          "documentation": "ID for single lifting surface to use for analysis.",
+          "type": 3
+        },
+        "Symmetry": {
+          "default": [
+            0
+          ],
+          "documentation": "Symmetry mode enum.",
+          "type": 1
+        },
+        "ThinGeomSet": {
+          "default": [
+            1
+          ],
+          "documentation": "Thin surface geometry Set for analysis.",
+          "type": 1
+        },
+        "UseModeFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to control whether Modes are used instead of Sets.",
+          "type": 1
+        }
+      },
+      "VSPAEROSweep": {
+        "2DFEMFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to write 2D FEM file.",
+          "type": 1
+        },
+        "AdjointGMRESConvergenceFactor": {
+          "default": [
+            1.0
+          ],
+          "documentation": "User Adjoint GMRES residual reduction factor... this scales the default residual reduction",
+          "type": 2
+        },
+        "AlphaEnd": {
+          "default": [
+            10.0
+          ],
+          "documentation": "Alpha sweep end point.",
+          "type": 2
+        },
+        "AlphaNpts": {
+          "default": [
+            3
+          ],
+          "documentation": "Number of points in alpha sweep.",
+          "type": 1
+        },
+        "AlphaStart": {
+          "default": [
+            0.0
+          ],
+          "documentation": "Alpha sweep starting point.",
+          "type": 2
+        },
+        "AutoTimeNumRevs": {
+          "default": [
+            5
+          ],
+          "documentation": "Number of desired revolutions for computing automatic time step.",
+          "type": 1
+        },
+        "AutoTimeStepFlag": {
+          "default": [
+            1
+          ],
+          "documentation": "Flag to automatically determine time step.",
+          "type": 1
+        },
+        "BetaEnd": {
+          "default": [
+            0.0
+          ],
+          "documentation": "Beta sweep end point.",
+          "type": 2
+        },
+        "BetaNpts": {
+          "default": [
+            1
+          ],
+          "documentation": "Number of points in Beta sweep.",
+          "type": 1
+        },
+        "BetaStart": {
+          "default": [
+            0.0
+          ],
+          "documentation": "Beta sweep starting point.",
+          "type": 2
+        },
+        "CGDegenSet": {
+          "default": [
+            -1
+          ],
+          "documentation": "Geometry degen set for center of gravity computation.",
+          "type": 1
+        },
+        "CGGeomSet": {
+          "default": [
+            1
+          ],
+          "documentation": "Geometry set for center of gravity computation.",
+          "type": 1
+        },
+        "CGModeID": {
+          "default": [
+            ""
+          ],
+          "documentation": "ID for Mode to use for analysis.",
+          "type": 3
+        },
+        "CGUseModeFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to control whether Modes are used instead of Sets for mass properties.",
+          "type": 1
+        },
+        "CLMax2D": {
+          "default": [
+            1.0
+          ],
+          "documentation": "2D maximum lift coefficient.",
+          "type": 2
+        },
+        "Clo2D": {
+          "default": [
+            0.0
+          ],
+          "documentation": "Zero alpha cl for airfoil.",
+          "type": 2
+        },
+        "CoreSizeFactor": {
+          "default": [
+            1.0
+          ],
+          "documentation": "Adjust the wake core size model up or down, default value is 1.",
+          "type": 2
+        },
+        "FarAway": {
+          "default": [
+            5.0
+          ],
+          "documentation": "Set the multipole far away value",
+          "type": 2
+        },
+        "FarDist": {
+          "default": [
+            -1.0
+          ],
+          "documentation": "Far field distance.",
+          "type": 2
+        },
+        "FarDistToggle": {
+          "default": [
+            0
+          ],
+          "documentation": "Far field distance toggle.",
+          "type": 1
+        },
+        "FixedWakeFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to use fixed wake with no relaxation.",
+          "type": 1
+        },
+        "ForwardGMRESConvergenceFactor": {
+          "default": [
+            1.0
+          ],
+          "documentation": "User Forward GMRES residual reduction factor... this scales the default residual reduction",
+          "type": 2
+        },
+        "FreezeMultiPoleAtIteration": {
+          "default": [
+            10000
+          ],
+          "documentation": "Freeze the multipole expansion update",
+          "type": 1
+        },
+        "FreezeWakeAtIteration": {
+          "default": [
+            10000
+          ],
+          "documentation": "Freeze the wake after this number of iterations",
+          "type": 1
+        },
+        "FreezeWakeRootVortices": {
+          "default": [
+            0
+          ],
+          "documentation": "Freeze the root wake vortices",
+          "type": 1
+        },
+        "FromSteadyState": {
+          "default": [
+            0
+          ],
+          "documentation": "Start unsteady solution from steady state.",
+          "type": 1
+        },
+        "GeomSet": {
+          "default": [
+            -1
+          ],
+          "documentation": "Thick surface geometry Set for analysis.",
+          "type": 1
+        },
+        "GroundEffect": {
+          "default": [
+            -1.0
+          ],
+          "documentation": "Height aboe ground.",
+          "type": 2
+        },
+        "GroundEffectToggle": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to enable ground effect model.",
+          "type": 1
+        },
+        "HoverRamp": {
+          "default": [
+            0.0
+          ],
+          "documentation": "Hover ramp value.",
+          "type": 2
+        },
+        "HoverRampFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to enable hover ramp.",
+          "type": 1
+        },
+        "ImplicitWake": {
+          "default": [
+            0
+          ],
+          "documentation": "Turn on implicit wake",
+          "type": 1
+        },
+        "ImplicitWakeStartIteration": {
+          "default": [
+            0
+          ],
+          "documentation": "Iteration at which to start implicit wake solve",
+          "type": 1
+        },
+        "MACFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to use MAC instead of Cave for cref.",
+          "type": 1
+        },
+        "MachEnd": {
+          "default": [
+            0.0
+          ],
+          "documentation": "Mach number sweep end point.",
+          "type": 2
+        },
+        "MachNpts": {
+          "default": [
+            1
+          ],
+          "documentation": "Number of points in Mach number sweep.",
+          "type": 1
+        },
+        "MachStart": {
+          "default": [
+            0.0
+          ],
+          "documentation": "Mach number sweep starting point.",
+          "type": 2
+        },
+        "Machref": {
+          "default": [
+            0.3
+          ],
+          "documentation": "Reference Mach number.",
+          "type": 2
+        },
+        "ManualVrefFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to enable setting Vref different from Vinf.",
+          "type": 1
+        },
+        "MassSliceDir": {
+          "default": [
+            0
+          ],
+          "documentation": "Slicing direction for mass properties.",
+          "type": 1
+        },
+        "ModeID": {
+          "default": [
+            ""
+          ],
+          "documentation": "ID for Mode to use for analysis.",
+          "type": 3
+        },
+        "NCPU": {
+          "default": [
+            4
+          ],
+          "documentation": "Number of processors to use for computation.",
+          "type": 1
+        },
+        "NoiseCalcFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to enable noise calculations.",
+          "type": 1
+        },
+        "NoiseCalcType": {
+          "default": [
+            0
+          ],
+          "documentation": "Noise calculation type enum.",
+          "type": 1
+        },
+        "NoiseUnits": {
+          "default": [
+            0
+          ],
+          "documentation": "Units ot use for noise calculations.",
+          "type": 1
+        },
+        "NonLinearConvergenceFactor": {
+          "default": [
+            1.0
+          ],
+          "documentation": "User non-linear residual reduction factor on solution of overall nonlinear system... this scales the default residual reduction",
+          "type": 2
+        },
+        "NumMassSlice": {
+          "default": [
+            10
+          ],
+          "documentation": "Number of slices for CG computation.",
+          "type": 1
+        },
+        "NumTimeSteps": {
+          "default": [
+            25
+          ],
+          "documentation": "Number of time steps in unsteady simulation.",
+          "type": 1
+        },
+        "NumWakeNodes": {
+          "default": [
+            8
+          ],
+          "documentation": "Number of wake nodes.",
+          "type": 1
+        },
+        "PropBladesMode": {
+          "default": [
+            0
+          ],
+          "documentation": "Mode to use for representing propeller blades.",
+          "type": 1
+        },
+        "QuadTreeBufferLevels": {
+          "default": [
+            0
+          ],
+          "documentation": "Set number of buffer levels for quad tree... the higher the level, the more cells",
+          "type": 1
+        },
+        "ReCref": {
+          "default": [
+            10000000.0
+          ],
+          "documentation": "Reynolds number sweep starting point.",
+          "type": 2
+        },
+        "ReCrefEnd": {
+          "default": [
+            20000000.0
+          ],
+          "documentation": "Reynolds number sweep end point.",
+          "type": 2
+        },
+        "ReCrefNpts": {
+          "default": [
+            1
+          ],
+          "documentation": "Number of points in Reynolds number sweep.",
+          "type": 1
+        },
+        "RedirectFile": {
+          "default": [
+            "stdout"
+          ],
+          "documentation": "File to redirect output ('stdout' to console,  '' to suppress).",
+          "type": 3
+        },
+        "RefFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to control how reference quantities are set.",
+          "type": 1
+        },
+        "Rho": {
+          "default": [
+            0.002377
+          ],
+          "documentation": "Freestream density.",
+          "type": 2
+        },
+        "SCurveFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to use Scurve instead of Stot for Sref.",
+          "type": 1
+        },
+        "Sref": {
+          "default": [
+            100.0
+          ],
+          "documentation": "Reference area.",
+          "type": 2
+        },
+        "StallModel": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to enable stall model.",
+          "type": 1
+        },
+        "StartAveragingTimeStep": {
+          "default": [
+            1
+          ],
+          "documentation": "Set the time step to start averaging time accurate forces.",
+          "type": 1
+        },
+        "StopBeforeRun": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to stop after writing files, but before running VSPAERO.",
+          "type": 1
+        },
+        "Symmetry": {
+          "default": [
+            0
+          ],
+          "documentation": "Symmetry mode enum.",
+          "type": 1
+        },
+        "TecplotFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to write Tecplot file.",
+          "type": 1
+        },
+        "ThinGeomSet": {
+          "default": [
+            1
+          ],
+          "documentation": "Thin surface geometry Set for analysis.",
+          "type": 1
+        },
+        "TimeStepSize": {
+          "default": [
+            0.001
+          ],
+          "documentation": "Unsteady time step.",
+          "type": 2
+        },
+        "UnsteadyType": {
+          "default": [
+            0
+          ],
+          "documentation": "Stability and control mode enum.",
+          "type": 1
+        },
+        "UpdateMatrixPreconditioner": {
+          "default": [
+            0
+          ],
+          "documentation": "Force update of matrix preconditioners every newton iteration",
+          "type": 1
+        },
+        "UseModeFlag": {
+          "default": [
+            0
+          ],
+          "documentation": "Flag to control whether Modes are used instead of Sets.",
+          "type": 1
+        },
+        "UseWakeNodeMatrixPreconditioner": {
+          "default": [
+            0
+          ],
+          "documentation": "Turn on the wake matrix preconditioner",
+          "type": 1
+        },
+        "Vinf": {
+          "default": [
+            100.0
+          ],
+          "documentation": "Freestream airspeed.",
+          "type": 2
+        },
+        "Vref": {
+          "default": [
+            100.0
+          ],
+          "documentation": "Reference airspeed.",
+          "type": 2
+        },
+        "WakeNumIter": {
+          "default": [
+            5
+          ],
+          "documentation": "Number of wake iterations.",
+          "type": 1
+        },
+        "WakeRelax": {
+          "default": [
+            1.0
+          ],
+          "documentation": "Wake relaxation factor",
+          "type": 2
+        },
+        "WingID": {
+          "default": [
+            ""
+          ],
+          "documentation": "Reference wing GeomID.",
+          "type": 3
+        },
+        "Xcg": {
+          "default": [
+            0.0
+          ],
+          "documentation": "X moment reference point.",
+          "type": 2
+        },
+        "Ycg": {
+          "default": [
+            0.0
+          ],
+          "documentation": "Y moment reference point.",
+          "type": 2
+        },
+        "Zcg": {
+          "default": [
+            0.0
+          ],
+          "documentation": "Z moment reference point.",
+          "type": 2
+        },
+        "bref": {
+          "default": [
+            1.0
+          ],
+          "documentation": "Reference span.",
+          "type": 2
+        },
+        "cref": {
+          "default": [
+            1.0
+          ],
+          "documentation": "Reference chord.",
+          "type": 2
+        }
+      }
+    },
+    "solver_version_query_exit_code": 1,
+    "status": "PASS"
+  },
+  "native_cad": {
+    "status": "PASS",
+    "kind": "actual native BREP console measurements; no GUI observation",
+    "host": {
+      "freecad": "27.1.0",
+      "python": "3.13.18",
+      "qt": "6.11.3",
+      "architecture": "arm64",
+      "gui_up": false
+    },
+    "cases": {
+      "project": {
+        "project": {
+          "schema_version": 2,
+          "id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+          "name": "AeroWorkbenchWing",
+          "units": {
+            "length": "mm",
+            "angle": "deg"
+          },
+          "frames": {
+            "aircraft": "aircraft_frd",
+            "cad": "cad_flu"
+          },
+          "geometry": {
+            "id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+            "number": 3,
+            "components": [
+              {
+                "id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+                "name": "Wing",
+                "parameters": {
+                  "total_span_mm": 1100.0,
+                  "root_chord_mm": 200.0,
+                  "tip_chord_mm": 120.0,
+                  "sweep_deg": 0.0,
+                  "dihedral_deg": 0.0,
+                  "twist_deg": 0.0,
+                  "airfoil": "0012"
+                },
+                "transform": {
+                  "translation_mm": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "roll_deg": 0.0,
+                  "pitch_deg": 0.0,
+                  "yaw_deg": 0.0
+                }
+              }
+            ]
+          },
+          "view": {
+            "display_mode": "shaded",
+            "zoom": 1.0
+          },
+          "analyses": []
+        },
+        "native": {
+          "kind": "actual native BREP vertex measurements; quarter-chord is derived",
+          "component_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+          "component": {
+            "id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+            "name": "Wing",
+            "parameters": {
+              "total_span_mm": 1100.0,
+              "root_chord_mm": 200.0,
+              "tip_chord_mm": 120.0,
+              "sweep_deg": 0.0,
+              "dihedral_deg": 0.0,
+              "twist_deg": 0.0,
+              "airfoil": "0012"
+            },
+            "transform": {
+              "translation_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "roll_deg": 0.0,
+              "pitch_deg": 0.0,
+              "yaw_deg": 0.0
+            }
+          },
+          "stations": [
+            {
+              "name": "right_root",
+              "points": {
+                "le": [
+                  -0.0,
+                  -0.0,
+                  0.0
+                ],
+                "te": [
+                  0.2,
+                  -0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "right_mid",
+              "points": {
+                "le": [
+                  -0.0,
+                  0.275,
+                  0.0
+                ],
+                "te": [
+                  0.16,
+                  0.275,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "right_tip",
+              "points": {
+                "le": [
+                  -0.0,
+                  0.55,
+                  0.0
+                ],
+                "te": [
+                  0.12,
+                  0.55,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "left_root",
+              "points": {
+                "le": [
+                  -0.0,
+                  -0.0,
+                  0.0
+                ],
+                "te": [
+                  0.2,
+                  -0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "left_mid",
+              "points": {
+                "le": [
+                  -0.0,
+                  -0.275,
+                  0.0
+                ],
+                "te": [
+                  0.16,
+                  -0.275,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "left_tip",
+              "points": {
+                "le": [
+                  -0.0,
+                  -0.55,
+                  0.0
+                ],
+                "te": [
+                  0.12,
+                  -0.55,
+                  0.0
+                ]
+              }
+            }
+          ],
+          "span_m": 1.1,
+          "nominal_area_m2": 0.17600000000000002,
+          "area_basis": "measured station chord lengths and projected quarter-chord span",
+          "volume_mm3": 2346361.313076025,
+          "valid_single_solid": true,
+          "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+          "geometry_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+          "geometry_sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1",
+          "native_sha256": "d8a79d2304f10fbbbf22ca4ff21bbfb6b01eb0b283d7990a4c1ea0a707fffe7c",
+          "shape_brep_sha256": "50728c1850bdc55f70eb1d89b36024f0bcb12ab65be49abae91a827afbbe33a8"
+        }
+      },
+      "reference": {
+        "project": {
+          "schema_version": 2,
+          "id": "1188b8e0-5b09-4048-9dc2-234a62fcb675",
+          "name": "Documented API sharp-wing geometry",
+          "units": {
+            "length": "mm",
+            "angle": "deg"
+          },
+          "frames": {
+            "aircraft": "aircraft_frd",
+            "cad": "cad_flu"
+          },
+          "geometry": {
+            "id": "3dee96a8-4956-4412-b58c-e9d74d23dea5",
+            "number": 0,
+            "components": [
+              {
+                "id": "53ef51bb-4a04-46a3-9e94-08544fb5ccc0",
+                "name": "Wing",
+                "parameters": {
+                  "total_span_mm": 16666.666666666668,
+                  "root_chord_mm": 3000.0,
+                  "tip_chord_mm": 3000.0,
+                  "sweep_deg": 0.0,
+                  "dihedral_deg": 0.0,
+                  "twist_deg": 0.0,
+                  "airfoil": "0012"
+                },
+                "transform": {
+                  "translation_mm": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "roll_deg": 0.0,
+                  "pitch_deg": 0.0,
+                  "yaw_deg": 0.0
+                }
+              }
+            ]
+          },
+          "view": {
+            "display_mode": "shaded",
+            "zoom": 1.0
+          },
+          "analyses": []
+        },
+        "native": {
+          "kind": "actual native BREP vertex measurements; quarter-chord is derived",
+          "component_id": "53ef51bb-4a04-46a3-9e94-08544fb5ccc0",
+          "component": {
+            "id": "53ef51bb-4a04-46a3-9e94-08544fb5ccc0",
+            "name": "Wing",
+            "parameters": {
+              "total_span_mm": 16666.666666666668,
+              "root_chord_mm": 3000.0,
+              "tip_chord_mm": 3000.0,
+              "sweep_deg": 0.0,
+              "dihedral_deg": 0.0,
+              "twist_deg": 0.0,
+              "airfoil": "0012"
+            },
+            "transform": {
+              "translation_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "roll_deg": 0.0,
+              "pitch_deg": 0.0,
+              "yaw_deg": 0.0
+            }
+          },
+          "stations": [
+            {
+              "name": "right_root",
+              "points": {
+                "le": [
+                  -0.0,
+                  -0.0,
+                  0.0
+                ],
+                "te": [
+                  3.0,
+                  -0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "right_mid",
+              "points": {
+                "le": [
+                  -0.0,
+                  4.166666666666667,
+                  -0.0
+                ],
+                "te": [
+                  3.0,
+                  4.166666666666667,
+                  -0.0
+                ]
+              }
+            },
+            {
+              "name": "right_tip",
+              "points": {
+                "le": [
+                  -0.0,
+                  8.333333333333334,
+                  -0.0
+                ],
+                "te": [
+                  3.0,
+                  8.333333333333334,
+                  -0.0
+                ]
+              }
+            },
+            {
+              "name": "left_root",
+              "points": {
+                "le": [
+                  -0.0,
+                  -0.0,
+                  0.0
+                ],
+                "te": [
+                  3.0,
+                  -0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "left_mid",
+              "points": {
+                "le": [
+                  -0.0,
+                  -4.166666666666667,
+                  -0.0
+                ],
+                "te": [
+                  3.0,
+                  -4.166666666666667,
+                  -0.0
+                ]
+              }
+            },
+            {
+              "name": "left_tip",
+              "points": {
+                "le": [
+                  -0.0,
+                  -8.333333333333334,
+                  -0.0
+                ],
+                "te": [
+                  3.0,
+                  -8.333333333333334,
+                  -0.0
+                ]
+              }
+            }
+          ],
+          "span_m": 16.666666666666668,
+          "nominal_area_m2": 50.0,
+          "area_basis": "measured station chord lengths and projected quarter-chord span",
+          "volume_mm3": 12243304625.280745,
+          "valid_single_solid": true,
+          "project_id": "1188b8e0-5b09-4048-9dc2-234a62fcb675",
+          "geometry_revision_id": "3dee96a8-4956-4412-b58c-e9d74d23dea5",
+          "geometry_sha256": "7603c19f0ef1c2678f63969cc7f922a527e34ec3e494e5c1eea3ab9feac5dd2c",
+          "shape_brep_sha256": "3b72bd608838f50eec971607bba2176e3dcdcbc05a95339fb44a58997d37b64f"
+        }
+      },
+      "asymmetric": {
+        "project": {
+          "schema_version": 2,
+          "id": "d114ba18-8761-4b8e-ba24-bf1e5cca763e",
+          "name": "Sweep-dihedral-twist mapping fixture",
+          "units": {
+            "length": "mm",
+            "angle": "deg"
+          },
+          "frames": {
+            "aircraft": "aircraft_frd",
+            "cad": "cad_flu"
+          },
+          "geometry": {
+            "id": "87842e3e-8659-405e-b23e-235e7243e040",
+            "number": 0,
+            "components": [
+              {
+                "id": "c6a81399-c37a-4a59-9e65-95a07959e670",
+                "name": "Wing",
+                "parameters": {
+                  "total_span_mm": 1100.0,
+                  "root_chord_mm": 200.0,
+                  "tip_chord_mm": 120.0,
+                  "sweep_deg": 10.0,
+                  "dihedral_deg": 5.0,
+                  "twist_deg": -3.0,
+                  "airfoil": "0012"
+                },
+                "transform": {
+                  "translation_mm": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "roll_deg": 0.0,
+                  "pitch_deg": 0.0,
+                  "yaw_deg": 0.0
+                }
+              }
+            ]
+          },
+          "view": {
+            "display_mode": "shaded",
+            "zoom": 1.0
+          },
+          "analyses": []
+        },
+        "native": {
+          "kind": "actual native BREP vertex measurements; quarter-chord is derived",
+          "component_id": "c6a81399-c37a-4a59-9e65-95a07959e670",
+          "component": {
+            "id": "c6a81399-c37a-4a59-9e65-95a07959e670",
+            "name": "Wing",
+            "parameters": {
+              "total_span_mm": 1100.0,
+              "root_chord_mm": 200.0,
+              "tip_chord_mm": 120.0,
+              "sweep_deg": 10.0,
+              "dihedral_deg": 5.0,
+              "twist_deg": -3.0,
+              "airfoil": "0012"
+            },
+            "transform": {
+              "translation_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "roll_deg": 0.0,
+              "pitch_deg": 0.0,
+              "yaw_deg": 0.0
+            }
+          },
+          "stations": [
+            {
+              "name": "right_root",
+              "points": {
+                "le": [
+                  -0.0,
+                  -0.0,
+                  0.0
+                ],
+                "te": [
+                  0.2,
+                  -0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "right_mid",
+              "points": {
+                "le": [
+                  0.04850362669580558,
+                  0.275,
+                  0.023012304537314173
+                ],
+                "te": [
+                  0.20844879869189475,
+                  0.275,
+                  0.027200616266573878
+                ]
+              }
+            },
+            {
+              "name": "right_tip",
+              "points": {
+                "le": [
+                  0.09702095334701852,
+                  0.55,
+                  0.04654868625196988
+                ],
+                "te": [
+                  0.2168564975175674,
+                  0.55,
+                  0.052829001001123144
+                ]
+              }
+            },
+            {
+              "name": "left_root",
+              "points": {
+                "le": [
+                  -0.0,
+                  -0.0,
+                  0.0
+                ],
+                "te": [
+                  0.2,
+                  -0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "left_mid",
+              "points": {
+                "le": [
+                  0.04850362669580558,
+                  -0.275,
+                  0.023012304537314173
+                ],
+                "te": [
+                  0.20844879869189475,
+                  -0.275,
+                  0.027200616266573878
+                ]
+              }
+            },
+            {
+              "name": "left_tip",
+              "points": {
+                "le": [
+                  0.09702095334701852,
+                  -0.55,
+                  0.04654868625196988
+                ],
+                "te": [
+                  0.2168564975175674,
+                  -0.55,
+                  0.052829001001123144
+                ]
+              }
+            }
+          ],
+          "span_m": 1.1,
+          "nominal_area_m2": 0.17600000000000002,
+          "area_basis": "measured station chord lengths and projected quarter-chord span",
+          "volume_mm3": 2346098.769591842,
+          "valid_single_solid": true,
+          "project_id": "d114ba18-8761-4b8e-ba24-bf1e5cca763e",
+          "geometry_revision_id": "87842e3e-8659-405e-b23e-235e7243e040",
+          "geometry_sha256": "62d5efc03503d243ebd8de7576e216dea2c9732a941b2417e596bf87d5f6cd0a",
+          "shape_brep_sha256": "acca02068cd078be5ad02e79c09ccaa9b7e3b7df60d32ab9b171f496244e1f9b"
+        }
+      }
+    },
+    "source_native_unchanged": true,
+    "host_peak_rss_bytes": 786595840,
+    "host_exit_code": 0,
+    "source_manifest_unchanged": true
+  },
+  "reference": {
+    "status": "PASS",
+    "geometry_check": {
+      "basis": "independent exported DegenGeom CSV vs actual native BREP station vertices",
+      "full_projected_span_m": 16.666666666666668,
+      "nominal_projected_area_m2": 50.0,
+      "stations": [
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "te": [
+              3.0,
+              0.0,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "right_root"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              4.166666666666667,
+              0.0
+            ],
+            "te": [
+              3.0,
+              4.166666666666667,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "right_mid"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              8.333333333333334,
+              0.0
+            ],
+            "te": [
+              3.0,
+              8.333333333333334,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "right_tip"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "te": [
+              3.0,
+              0.0,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "left_root"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              -4.166666666666667,
+              0.0
+            ],
+            "te": [
+              3.0,
+              -4.166666666666667,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "left_mid"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              -8.333333333333334,
+              0.0
+            ],
+            "te": [
+              3.0,
+              -8.333333333333334,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "left_tip"
+        }
+      ],
+      "status": "PASS",
+      "tessellated_chord_integral_m2": 50.00000000000001,
+      "tolerance_m": 1e-08
+    },
+    "execution": {
+      "analysis_duration_s": 3.9929812090704218,
+      "analysis_inputs": {
+        "double": {
+          "AlphaEnd": 4,
+          "AlphaStart": 0,
+          "BetaEnd": 0,
+          "BetaStart": 0,
+          "Clo2D": 0,
+          "MachEnd": 0.1,
+          "MachStart": 0.1,
+          "ReCref": 6982787.526545213,
+          "ReCrefEnd": 6982787.526545213,
+          "Rho": 1.225,
+          "Sref": 50.0,
+          "Vinf": 34,
+          "Xcg": 0.75,
+          "Ycg": 0,
+          "Zcg": 0,
+          "bref": 16.666666666666668,
+          "cref": 3.0
+        },
+        "int": {
+          "AlphaNpts": 2,
+          "BetaNpts": 1,
+          "FixedWakeFlag": 0,
+          "GeomSet": -1,
+          "MachNpts": 1,
+          "NCPU": 1,
+          "NumWakeNodes": 8,
+          "ReCrefNpts": 1,
+          "RefFlag": 0,
+          "StallModel": 0,
+          "Symmetry": 0,
+          "ThinGeomSet": 0,
+          "WakeNumIter": 5
+        }
+      },
+      "native_children_peak_rss_bytes": 67584000,
+      "native_exit_basis": "not exposed by this API; expected outputs verified",
+      "native_exit_code": null,
+      "result_id": "ANKWFYF",
+      "worker_peak_rss_bytes": 97386496
+    },
+    "points": [
+      {
+        "CDi": 0.0,
+        "CDiw": 0.0,
+        "CDo": 0.010495103776,
+        "CDtot": 0.010495103776,
+        "CLi": 0.0,
+        "CLtot": 0.0,
+        "CMytot": 0.0,
+        "alpha_deg": 0,
+        "last_step_cl_change": null,
+        "numerical_status": "not_run",
+        "stability_qualification": "one history sample; comparison unavailable"
+      },
+      {
+        "CDi": 0.00493721531,
+        "CDiw": 0.004872198484,
+        "CDo": 0.011037149333,
+        "CDtot": 0.015974364643,
+        "CLi": 0.296512800526,
+        "CLtot": 0.29574100786,
+        "CMytot": 0.009270822408,
+        "alpha_deg": 4,
+        "last_step_cl_change": 1.5678120000028883e-06,
+        "numerical_status": "passed",
+        "stability_qualification": "last two recorded CL values only"
+      }
+    ],
+    "numerical_checks": {
+      "authority": "adapter_report",
+      "checks": [
+        {
+          "name": "Finite coefficients/spanwise arrays at alpha=0",
+          "status": "passed"
+        },
+        {
+          "name": "Finite outputs and last-step CL change<=0.001 at alpha=0",
+          "status": "not_run"
+        },
+        {
+          "name": "Finite coefficients/spanwise arrays at alpha=4",
+          "status": "passed"
+        },
+        {
+          "name": "Finite outputs and last-step CL change<=0.001 at alpha=4",
+          "status": "passed"
+        }
+      ],
+      "status": "not_run"
+    },
+    "exact_repeat_reused": true,
+    "stale_context_checks": "PASS",
+    "documentation": {
+      "source": "https://github.com/OpenVSP/OpenVSP/blob/OpenVSP_3.56.0/examples/scripts/TestAnalysisVSPAERO.vspscript",
+      "case": "TestVSPAeroSharpTrailingEdge",
+      "geometry": "section area25/root=tip3 -> full span50/3 and full area50; SI interpreted here",
+      "adaptation": "current thin-set Analysis Manager, explicit sharp domain0012 points and smaller33x6 mesh, chosen MKS conditions; no experimental equality claimed"
+    }
+  },
+  "project": {
+    "status": "PASS",
+    "geometry_check": {
+      "basis": "independent exported DegenGeom CSV vs actual native BREP station vertices",
+      "full_projected_span_m": 1.1,
+      "nominal_projected_area_m2": 0.17600000000000002,
+      "stations": [
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "te": [
+              0.2,
+              0.0,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "right_root"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              0.275,
+              0.0
+            ],
+            "te": [
+              0.16,
+              0.275,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "right_mid"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              0.55,
+              0.0
+            ],
+            "te": [
+              0.12,
+              0.55,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "right_tip"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "te": [
+              0.2,
+              0.0,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "left_root"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              -0.275,
+              0.0
+            ],
+            "te": [
+              0.16,
+              -0.275,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "left_mid"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              -0.55,
+              0.0
+            ],
+            "te": [
+              0.12,
+              -0.55,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "left_tip"
+        }
+      ],
+      "status": "PASS",
+      "tessellated_chord_integral_m2": 0.17600000000000002,
+      "tolerance_m": 1e-08
+    },
+    "execution": {
+      "analysis_duration_s": 3.9748073749942705,
+      "analysis_inputs": {
+        "double": {
+          "AlphaEnd": 4,
+          "AlphaStart": 0,
+          "BetaEnd": 0,
+          "BetaStart": 0,
+          "Clo2D": 0,
+          "MachEnd": 0.1,
+          "MachStart": 0.1,
+          "ReCref": 380173.98755635036,
+          "ReCrefEnd": 380173.98755635036,
+          "Rho": 1.225,
+          "Sref": 0.176,
+          "Vinf": 34,
+          "Xcg": 0.05,
+          "Ycg": 0,
+          "Zcg": 0,
+          "bref": 1.1,
+          "cref": 0.1633333333333333
+        },
+        "int": {
+          "AlphaNpts": 2,
+          "BetaNpts": 1,
+          "FixedWakeFlag": 0,
+          "GeomSet": -1,
+          "MachNpts": 1,
+          "NCPU": 1,
+          "NumWakeNodes": 8,
+          "ReCrefNpts": 1,
+          "RefFlag": 0,
+          "StallModel": 0,
+          "Symmetry": 0,
+          "ThinGeomSet": 0,
+          "WakeNumIter": 5
+        }
+      },
+      "native_children_peak_rss_bytes": 67846144,
+      "native_exit_basis": "not exposed by this API; expected outputs verified",
+      "native_exit_code": null,
+      "result_id": "TDQOODU",
+      "worker_peak_rss_bytes": 95633408
+    },
+    "points": [
+      {
+        "CDi": 0.0,
+        "CDiw": 0.0,
+        "CDo": 0.01782061032,
+        "CDtot": 0.01782061032,
+        "CLi": 0.0,
+        "CLtot": 0.0,
+        "CMytot": 0.0,
+        "alpha_deg": 0,
+        "last_step_cl_change": null,
+        "numerical_status": "not_run",
+        "stability_qualification": "one history sample; comparison unavailable"
+      },
+      {
+        "CDi": 0.00504428462,
+        "CDiw": 0.003312207333,
+        "CDo": 0.018476406522,
+        "CDtot": 0.023520691141,
+        "CLi": 0.333862319472,
+        "CLtot": 0.332570323268,
+        "CMytot": 0.025035212006,
+        "alpha_deg": 4,
+        "last_step_cl_change": 7.167382000000666e-05,
+        "numerical_status": "passed",
+        "stability_qualification": "last two recorded CL values only"
+      }
+    ],
+    "numerical_checks": {
+      "authority": "adapter_report",
+      "checks": [
+        {
+          "name": "Finite coefficients/spanwise arrays at alpha=0",
+          "status": "passed"
+        },
+        {
+          "name": "Finite outputs and last-step CL change<=0.001 at alpha=0",
+          "status": "not_run"
+        },
+        {
+          "name": "Finite coefficients/spanwise arrays at alpha=4",
+          "status": "passed"
+        },
+        {
+          "name": "Finite outputs and last-step CL change<=0.001 at alpha=4",
+          "status": "passed"
+        }
+      ],
+      "status": "not_run"
+    },
+    "exact_repeat_reused": true,
+    "stale_context_checks": "PASS"
+  },
+  "asymmetric": {
+    "status": "PASS",
+    "geometry_check": {
+      "basis": "independent exported DegenGeom CSV vs actual native BREP station vertices",
+      "full_projected_span_m": 1.1,
+      "nominal_projected_area_m2": 0.176,
+      "stations": [
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "te": [
+              0.2,
+              0.0,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "right_root"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.04850362669580559,
+              0.275,
+              0.023012304537314177
+            ],
+            "te": [
+              0.20844879869189475,
+              0.275,
+              0.02720061626657388
+            ]
+          },
+          "errors_m": {
+            "le": 7.757919228897728e-18,
+            "te": 3.469446951953614e-18
+          },
+          "name": "right_mid"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.09702095334701853,
+              0.55,
+              0.046548686251969895
+            ],
+            "te": [
+              0.2168564975175674,
+              0.55,
+              0.05282900100112316
+            ]
+          },
+          "errors_m": {
+            "le": 1.962615573354719e-17,
+            "te": 1.3877787807814457e-17
+          },
+          "name": "right_tip"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "te": [
+              0.2,
+              0.0,
+              0.0
+            ]
+          },
+          "errors_m": {
+            "le": 0.0,
+            "te": 0.0
+          },
+          "name": "left_root"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.04850362669580559,
+              -0.275,
+              0.023012304537314177
+            ],
+            "te": [
+              0.20844879869189475,
+              -0.275,
+              0.02720061626657388
+            ]
+          },
+          "errors_m": {
+            "le": 7.757919228897728e-18,
+            "te": 3.469446951953614e-18
+          },
+          "name": "left_mid"
+        },
+        {
+          "actual_points_m": {
+            "le": [
+              0.09702095334701853,
+              -0.55,
+              0.046548686251969895
+            ],
+            "te": [
+              0.2168564975175674,
+              -0.55,
+              0.05282900100112316
+            ]
+          },
+          "errors_m": {
+            "le": 1.962615573354719e-17,
+            "te": 1.3877787807814457e-17
+          },
+          "name": "left_tip"
+        }
+      ],
+      "status": "PASS",
+      "tessellated_chord_integral_m2": 0.17599047767090958,
+      "tolerance_m": 1e-08
+    },
+    "execution": {
+      "analysis_duration_s": 3.7744913330534473,
+      "analysis_inputs": {
+        "double": {
+          "AlphaEnd": 4,
+          "AlphaStart": 4,
+          "BetaEnd": 0,
+          "BetaStart": 0,
+          "Clo2D": 0,
+          "MachEnd": 0.1,
+          "MachStart": 0.1,
+          "ReCref": 380173.98755635036,
+          "ReCrefEnd": 380173.98755635036,
+          "Rho": 1.225,
+          "Sref": 0.176,
+          "Vinf": 34,
+          "Xcg": 0.05,
+          "Ycg": 0,
+          "Zcg": 0,
+          "bref": 1.1,
+          "cref": 0.1633333333333333
+        },
+        "int": {
+          "AlphaNpts": 1,
+          "BetaNpts": 1,
+          "FixedWakeFlag": 0,
+          "GeomSet": -1,
+          "MachNpts": 1,
+          "NCPU": 1,
+          "NumWakeNodes": 8,
+          "ReCrefNpts": 1,
+          "RefFlag": 0,
+          "StallModel": 0,
+          "Symmetry": 0,
+          "ThinGeomSet": 0,
+          "WakeNumIter": 5
+        }
+      },
+      "native_children_peak_rss_bytes": 66519040,
+      "native_exit_basis": "not exposed by this API; expected outputs verified",
+      "native_exit_code": null,
+      "result_id": "KVFINBF",
+      "worker_peak_rss_bytes": 95092736
+    },
+    "points": [
+      {
+        "CDi": 0.002339824044,
+        "CDiw": 0.002101293835,
+        "CDo": 0.018207607431,
+        "CDtot": 0.020547431475,
+        "CLi": 0.223076595864,
+        "CLtot": 0.222227626405,
+        "CMytot": -0.035138755838,
+        "alpha_deg": 4,
+        "last_step_cl_change": 8.3867114999997e-05,
+        "numerical_status": "passed",
+        "stability_qualification": "last two recorded CL values only"
+      }
+    ],
+    "numerical_checks": {
+      "authority": "adapter_report",
+      "checks": [
+        {
+          "name": "Finite coefficients/spanwise arrays at alpha=4",
+          "status": "passed"
+        },
+        {
+          "name": "Finite outputs and last-step CL change<=0.001 at alpha=4",
+          "status": "passed"
+        }
+      ],
+      "status": "passed"
+    },
+    "exact_repeat_reused": true,
+    "stale_context_checks": "PASS"
+  },
+  "geometry_mismatch": {
+    "status": "PASS",
+    "kind": "explicit injected erroneous native-reference point; genuine worker rejects exported geometry before solver",
+    "state": "failed"
+  },
+  "missing_binary": "PASS: diagnosed; no placeholder coefficients",
+  "cancel": {
+    "status": "PASS",
+    "state": "cancelled",
+    "actual_owned_native_child": {
+      "pid": 39019,
+      "ppid": 39001,
+      "pgid": 39000,
+      "observed_rss_bytes": 86228992
+    },
+    "native_not_running_after_cleanup": true,
+    "accepted_result": null
+  },
+  "timeout": {
+    "status": "PASS",
+    "state": "timed_out",
+    "actual_owned_native_child": {
+      "pid": 39042,
+      "ppid": 39024,
+      "pgid": 39023,
+      "observed_rss_bytes": 82362368
+    },
+    "native_not_running_after_cleanup": true,
+    "accepted_result": null
+  },
+  "saved_cases": {
+    "reference": "14120cf7-32c6-4346-a5d3-261bcb2dfa90",
+    "project": "5e3cf6f6-58b7-401e-a185-e425d1613996",
+    "asymmetric": "54c8f9af-2600-4df0-a441-e40887e30bb8"
+  }
+}

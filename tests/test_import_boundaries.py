@@ -18,7 +18,8 @@ class ImportBoundaryTests(unittest.TestCase):
 
             blocked = {'FreeCAD', 'FreeCADGui', 'Part', 'Sketcher', 'Mesh',
                        'MeshPart', 'PySide', 'PySide2', 'PySide6', 'PyQt5',
-                       'PyQt6', 'pivy'}
+                       'PyQt6', 'pivy', 'openvsp', 'vsp', '_vsp',
+                       'numpy', 'scipy'}
 
             class RejectHost(importlib.abc.MetaPathFinder):
                 def find_spec(self, fullname, path=None, target=None):

@@ -90,7 +90,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 22 | Verify the CAD, Codex and print release | PASS |
 | 23 | Implement the analysis job system | PASS |
 | 24 | Integrate isolated airfoil analysis | PASS |
-| 25 | Integrate OpenVSP and VSPAERO | PENDING |
+| 25 | Integrate OpenVSP and VSPAERO | PASS |
 | 26 | Build comparison and results views | PENDING |
 | 27 | Create aerodynamic regression benchmarks | PENDING |
 | 28 | Add a remote-worker option | PENDING |
@@ -1556,3 +1556,89 @@ limited panels/sweeps, XFOIL spline representation differs from CAD polygons.
 Initial canonical CAD binding supports root section only; no panel/MCP addition,
 no full wing coefficients or manufactured fitness. Soft estimates/finite memory
 observations are not caps. Existing22/physical-fit open cases remain. Next:25.
+
+## Prompt 25 - Actual single-wing OpenVSP/VSPAERO analysis
+
+Date:2026-11-15. Status:PASS for the requested digital integration/geometry gate.
+Physical/experimental accuracy remains unestablished. Prerequisite24 committeda95b006.
+
+Changed: pure wing/reference/sweep contracts, actual native BREP measurement
+adapter, pinned OpenVSP case capture/exported-geometry parser, isolated Analysis
+Manager worker, virtualenv launch-path fix, reproducible native/solver acceptance
+and plotting scripts, recorded fixtures/boundary tests, raw cases and compatibility
+note. No new analysis UI/MCP tool in25.
+
+- PASS(actual dependency/ABI): official3.56.0/macOS15/ARM64/Python3.13 ZIP94650803
+  bytes, observed SHAed37928d…940b47d0;935entries/229844675unpacked bytes/CRC pass.
+  No published author digest found. Native vsp/vspaero/_vsp.so arm64 and strict
+  signatures pass. Separate Python3.13.0/NumPy2.5.4 environment loads the shipped
+  standalone non-graphics SWIG branch; no host/GUI module imports. Actual solver
+  VSPAERO7.2.2, intentional version-query exit1 verified in selected source.
+- PASS(actual current API): enumerate registered analyses/input names/docs;
+  VSPAEROComputeGeometry then VSPAEROSweep uses thick set none/thin set all,
+  full geometry, NRef0, one CPU. Old AnalysisMethod panel/VLM distinction absent.
+  Exact binary/API/wrapper/Python/NumPy identities and raw selected inputs stored.
+- PASS(actual independent geometry): live FreeCAD console reads original saved
+  wing and builds reference/nonzero-sweep/dihedral/twist fixtures. Actual valid
+  BREP station vertices compare against separately parsed OpenVSP DegenGeom CSV
+  before solver launch. Source b1.1m/Sref0.176m² and six LE/TE stations agree;
+  largest asymmetric-fixture difference1.96262e-17m, fixed tolerance1e-8m. Explicit
+  proper-rotation/mm→m mapping, full/half span, projected/unprojected section span,
+  sweep, quarter-chord twist and nominal area conventions pass. Native console
+  exits0, peak786595840bytes; not a GUI/manual observation.
+- PASS(actual documented geometry case): adapt selected-release
+  TestVSPAeroSharpTrailingEdge: section area25/root=tip3 means full area50/span50/3.
+  Explicit SI, sharp domain0012 points,33×6mesh/current thin sets and chosen MKS
+  conditions; not experimental equality at unstated conditions. At4deg/Mach0.1
+  CLi0.296512800526/CDi0.004937215310; at0deg CLi/CDi0. Actual spanwise output kept.
+- PASS(actual saved-project study): source revision47cacf34…5ebc/hash979aa774…20d6f1
+  unchanged, selected sharp0012 wing only. Chosen34m/s/ρ1.225/μ1.7894e-5/a340,
+  Mach0.1/Re(MAC)380173.987556; not measured user flight conditions. At4deg
+  CLi0.333862319472, CLtot0.332570323268, CDi0.005044284620, CDiw0.003312207333,
+  CDo0.018476406522. Twenty real spanwise rows/condition. API duration3.9748s;
+  worker peak95633408/native child peak67846144bytes, separate lifetime maxima.
+- PASS(qualified numerical states): finite mandatory values/array alignment and
+  nonzero-angle last-two-CL change checks run. At0deg solver returns one sample;
+  stability check not_run, aggregate partial coverage not_run, never fabricated
+  pass/failure. Actual4deg change7.16738e-5 passes0.001. No full mesh/wake
+  convergence proof. Undefined auxiliary metrics retain null plus field/index;
+  missing/nonfinite mandatory data refuse. Native exit code unexposed by this
+  Analysis Manager API remains null; actual adapter exit/output verification separate.
+- PASS(actual failure/ownership): explicit injected erroneous native reference
+  point fails real worker before solver; missing files diagnose without placeholder
+  coefficients. Actual cancellation/1.5s timeout observe native child PPID/PGID
+  matching live supervisor group; child stops, partial raw files retained, no
+  accepted result. Larger bounded test mesh uses512MiB estimate; observed child
+  RSS snapshots86.2/82.4MB are not peaks/caps. Exact repeats reuse; geometry/settings
+  changes stale actual results. Shared trusted POSIX lease architecture preserved.
+- PASS(checks/artifacts):124core tests in developer3.13.0, embedded3.13.18 and
+  isolated worker3.13.0;3SDK tests. Eight aerodynamic tests use explicitly
+  recorded-real outputs/geometry and labelled malformed/scale/mirror fixtures;
+  new actual nested-venv lifecycle test covers symlink-path fix. Focused stronger
+  import guard passes all three runtimes. Ruff143Python files/Python3.10syntax,
+  new macro syntax/diff pass.158saved files/5628330bytes input/artifact/mesh/receipt
+  hashes and parsed values independently checked. Actual PNG visually reviewed;
+  SVG XML passes, direct SVG visual render unrun.
+- PASS(preservation): original native/manifest unchanged; global prefs same
+  SHA43a93944…78e406/mode420, strict deep FreeCAD signature0, no bytecode relocation
+  required. No FreeCAD GUI, new manual controls, publication/upload/manufacturing.
+
+Failure history: initial probe used an absent legacy error-manager entry point;
+installed ErrorMgrSingleton.getInstance verified and succeeds. Initial mapping
+assumed projected VSP sweep span/default airfoil orientation; exact selected
+source plus actual coordinates exposes/corrects both. Default rotate-with-dihedral
+must be disabled for canonical XZ twist. Initial one-sample zero-lift comparison
+was labelled failed; now explicitly not_run with unchanged measured coefficients.
+No CAD, kernel tolerance, result values or physical labels changed to conceal issues.
+
+Evidence: prompt25-vspaero, dependency, core-developer/core-embedded/core-worker,
+sdk, artifacts and host-preservation JSON. [Compatibility, mappings and limitations](openvsp-vspaero.md),
+[actual cases](../examples/vspaero/README.md), docs/assets/prompt25-wing-study.png.
+
+Limits: initial single canonical-origin wing, small mesh/wake observations, no
+general poses/assemblies, experimental accuracy or stall. Near-field CDi and
+wake-plane CDiw differ visibly on this coarse mesh; both retained, not added.
+CDo is documented empirical local turbulent-friction/lift-dependent correction;
+no XFOIL coupling or unknown aircraft parasite parts added. No aircraft/flight
+validation, new panel or physical print-fit acceptance. Existing22 open cases
+remain. Next eligible prompt:26.

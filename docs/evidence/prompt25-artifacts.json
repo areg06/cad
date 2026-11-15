@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "kind": "actual source/accepted result/raw data/geometry and static artifact audit",
+  "cases": {
+    "asymmetric": {
+      "status": "PASS",
+      "job_id": "54c8f9af-2600-4df0-a441-e40887e30bb8",
+      "artifacts": 21,
+      "input_files": 4,
+      "mesh_bytes": 147431,
+      "point_count": 1,
+      "spanwise_rows": [
+        20
+      ],
+      "geometry_check": "PASS",
+      "numerical_status": "passed"
+    },
+    "project": {
+      "status": "PASS",
+      "job_id": "5e3cf6f6-58b7-401e-a185-e425d1613996",
+      "artifacts": 22,
+      "input_files": 4,
+      "mesh_bytes": 147433,
+      "point_count": 2,
+      "spanwise_rows": [
+        20,
+        20
+      ],
+      "geometry_check": "PASS",
+      "numerical_status": "not_run"
+    },
+    "reference": {
+      "status": "PASS",
+      "job_id": "14120cf7-32c6-4346-a5d3-261bcb2dfa90",
+      "artifacts": 22,
+      "input_files": 4,
+      "mesh_bytes": 147432,
+      "point_count": 2,
+      "spanwise_rows": [
+        20,
+        20
+      ],
+      "geometry_check": "PASS",
+      "numerical_status": "not_run"
+    }
+  },
+  "fixture_files_hash_verified": 158,
+  "fixture_bytes": 5628330,
+  "python310_syntax_files": 143,
+  "native_macro_syntax": "PASS",
+  "ruff_lint": "PASS",
+  "ruff_format": "PASS",
+  "diff": "PASS",
+  "plot": {
+    "png_sha256": "69d409ab1af0399d97d01cb52ac3042bfe5f7297c1adcfe804ae75f37896431b",
+    "svg_sha256": "42d903a4b67e3861351579d24b625c62c2fc9162b27c89f053d51767d15dffb3",
+    "png_size": [
+      1540,
+      1120
+    ],
+    "png_visual_review": "PASS: viewed actual final plot; labels, source/assumptions, separate drag bars, real spanwise curve and matching native/solver geometry fit",
+    "svg_xml": "PASS",
+    "svg_visual_render": "UNRUN"
+  },
+  "physical_validation": "NOT ESTABLISHED"
+}
