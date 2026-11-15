@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-15T22:59:44.356099+00:00",
+  "scope": "SOURCE REVIEW ONLY; no optimizer/engine/native mesh run by research agent",
+  "context": "Parent reports original frozen45f4... coarse geometry/topology valid but tet mean-ratio minimum0.00081445 below unchanged0.01; fine original plan underway. This context is parent-reported, not independently measured here. No additional optimizer outputs viewed.",
+  "original_plan_unchanged": "45f4cc9f84c4046f85a7310728bdcaa28b0dbe0c73951d4b75ffb29c7601e691",
+  "version": "Gmsh4.15.2 release source; actual SDK receipt feature list includes Netgen",
+  "api": "gmsh.model.mesh.optimize(method=\"\",force=False,niter=1,dimTags=[])",
+  "source_corrections": [
+    {
+      "fact": "niter does not control iteration count for default tetrahedral or Netgen optimizer branches",
+      "source": "Generator.cpp:873-965 dispatches one optimizer call per region; niter is used for other specific smoother branches",
+      "implication": "Do not describe optimize(\"Netgen\",niter=5) as five passes. If multiple invocations are separately registered, call explicitly and count invocations; Netgen has its own internal policy."
+    },
+    {
+      "fact": "dimTags restriction is unimplemented in this release despite API docstring",
+      "source": "gmsh.cpp:1414-1423 warns Optimization of specified model entities is not interfaced yet, then calls whole-model optimizer",
+      "implication": "Use a controlled one-volume model, not a multi-volume model relying on dimTags filtering."
+    },
+    {
+      "fact": "force enables discrete entities, not boundary-node movement",
+      "source": "meshGRegionNetgen.cpp initial DiscreteVolume skip is conditional on !always; API forwards force to always",
+      "implication": "forceTrue alone does not certify a safe discrete optimization route."
+    },
+    {
+      "fact": "Fully discrete Netgen cleanup has a source-level duplication hazard",
+      "source": "meshGRegionNetgen.cpp optimizer invokes deMeshGRegion then TransferVolumeMesh; meshGRegion.cpp:230-233 returns from deMeshGRegion if isFullyDiscrete; GRegion.cpp:962-977 defines this as discrete volume with discrete boundary faces/edges. TransferVolumeMesh appends tetrahedra.",
+      "implication": "For a reconstructed fully discrete SU2 model, old volume tets can remain while optimized tets are appended. This is a specific source-path risk, not an observed engine result. Do not mark this route validated; strict independent topology/volume checks would be mandatory and should reject duplicates/overlap."
+    },
+    {
+      "fact": "Native Gmsh SU2 reader is not implemented in reviewed release source",
+      "source": "GModelIO_SU2.cpp contains writeSU2 only; CreateFile.cpp selects SU2 output; OpenFile.cpp has no SU2 branch/header recognizer and falls back to GEO for unknown format",
+      "implication": "Do not assume gmsh.open(\"fluid.su2\") works. Use a validated explicit API reconstruction or a retained supported MSH plus geometry/classification, or preferably optimize live OCC model before final export."
+    },
+    {
+      "fact": "Netgen optimizer is tetra-only and skips hybrid or transfinite/extruded regions",
+      "source": "meshGRegionNetgen.cpp checks prisms/hexahedra/pyramids and mesh attributes before optimization",
+      "implication": "Do not apply this candidate as an automatic prism-layer quality fix."
+    }
+  ],
+  "prospective_preferred_candidate": {
+    "classification": "A new separately registered mesher-algorithm candidate; no original scientific failure overwritten",
+    "input": "same captured BREP/canonical revision, meter/proper rotation, original coarse geometric fields and domain; same4.15.2 runtime identity",
+    "method": "On the live OCC fluid model, after original generation/builtin optimization and before finalization, retain a pre-optimization SU2 snapshot, invoke gmsh.model.mesh.optimize(\"Netgen\") once, then retain a post-optimization snapshot. Use no dimTags assumption; original model has one fluid volume.",
+    "boundary_preservation_basis": "buildNetgenStructure records existing boundary MVertex pointers first; TransferVolumeMesh does not update their coordinates and creates only later volume vertices/tets. The live OCC region cleanup removes volume mesh but keeps boundary surfaces. Physical GEntity groups remain associated. This supports the candidate but requires actual proof.",
+    "required_unchanged_boundary_checks": [
+      "Exact wall/farfield marker names and physical entity mapping",
+      "Coordinate-based boundary node signatures and triangle connectivity before/after; output IDs may be renumbered",
+      "Boundary area/bounds/closedness/geometry binding, no silent TE rounding or source simplification"
+    ],
+    "required_original_checks": [
+      "Same source/capture/transform/farfield geometry",
+      "Positive cells/Jacobians, connected volume and complete true boundary coverage",
+      "Original mean-ratio>=0.01 and triangle quality>=0.005; no relaxed tolerance",
+      "Original cell/node/time/memory/workspace limits and normal pressure",
+      "Actual offwall-node heights/coverage, with no physical y+ claim"
+    ],
+    "uncertainty": "No guarantee of improving our mean-ratio metric or satisfying all original criteria. Preserve candidate FAIL and exact unmet checks if it does not pass."
+  },
+  "quality_metric_distinction": {
+    "builtin_optimizer": "QMTET_GAMMA; Mesh.OptimizeThreshold default0.3",
+    "acceptance": "independently implemented tetrahedron mean-ratio, original minimum0.01",
+    "implication": "These are different measures. Do not set internal OptimizeThreshold=.01 by equating it with acceptance, or infer quality pass from optimizer completion."
+  },
+  "reviewed_worker_findings": [
+    "Add per-farfield-triangle check that all three vertices lie on one frozen box plane within existing5e-7m; global extrema alone do not establish each facet geometry.",
+    "process_results should require observed successful native execution rather than relying only on main run_monitored; direct processing of a nonzero/unavailable exit currently lacks a guard.",
+    "Worker/native source hashes are read from current files after heavy child execution. Avoid edits during a live job, or preserve executed source snapshots and label separate postprocessing, to avoid assigning changed file hashes to already-loaded code."
+  ],
+  "source_records": [
+    {
+      "file": "gmsh-api.py",
+      "archive_member": "gmsh-4.15.2-source/api/gmsh.py",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/api/gmsh.py",
+      "bytes": 427222,
+      "sha256": "f4b0935cebde899750293d87a643090e5ea33c9b18d249267f507db68a0e01c3"
+    },
+    {
+      "file": "gmsh.cpp",
+      "archive_member": "gmsh-4.15.2-source/src/common/gmsh.cpp",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/common/gmsh.cpp",
+      "bytes": 297790,
+      "sha256": "375f8ba655c0c2c5c7e0f52a5460e17e0bcf49a363449f2df1b287f6b38a2cb8"
+    },
+    {
+      "file": "Generator.cpp",
+      "archive_member": "gmsh-4.15.2-source/src/mesh/Generator.cpp",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/mesh/Generator.cpp",
+      "bytes": 53980,
+      "sha256": "e134b862c66275fc24b900636ad0d24435644d9f1782d00ac8fcccf3489faafa"
+    },
+    {
+      "file": "meshGRegion.cpp",
+      "archive_member": "gmsh-4.15.2-source/src/mesh/meshGRegion.cpp",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/mesh/meshGRegion.cpp",
+      "bytes": 11514,
+      "sha256": "2dcb43d57a7a92dc576add8af37974e019a4eafb06f535f9faaa509ce77eebc6"
+    },
+    {
+      "file": "meshGRegionNetgen.cpp",
+      "archive_member": "gmsh-4.15.2-source/src/mesh/meshGRegionNetgen.cpp",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/mesh/meshGRegionNetgen.cpp",
+      "bytes": 11437,
+      "sha256": "844223b4825db7163db48db54219ddfe97574cb79b38946facc6a55049c4573d"
+    },
+    {
+      "file": "meshGRegionDelaunayInsertion.cpp",
+      "archive_member": "gmsh-4.15.2-source/src/mesh/meshGRegionDelaunayInsertion.cpp",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/mesh/meshGRegionDelaunayInsertion.cpp",
+      "bytes": 49478,
+      "sha256": "cc13350607411931d712d5a792e5e6b6ec01c9d76458bb154ca737b49826478c"
+    },
+    {
+      "file": "meshGRegionLocalMeshMod.cpp",
+      "archive_member": "gmsh-4.15.2-source/src/mesh/meshGRegionLocalMeshMod.cpp",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/mesh/meshGRegionLocalMeshMod.cpp",
+      "bytes": 27612,
+      "sha256": "abfb4c8cbda1356aeaf8cf017eea2ebf103acbbd2a22664a49664c0157bec658"
+    },
+    {
+      "file": "GRegion.cpp",
+      "archive_member": "gmsh-4.15.2-source/src/geo/GRegion.cpp",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/geo/GRegion.cpp",
+      "bytes": 31364,
+      "sha256": "6e80e1316754bdb0dbd492266d16ebfcceded6c671157b2cf8f0aa70fb542c9c"
+    },
+    {
+      "file": "discreteRegion.h",
+      "archive_member": "gmsh-4.15.2-source/src/geo/discreteRegion.h",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/geo/discreteRegion.h",
+      "bytes": 674,
+      "sha256": "d173881a2c2850afc9a26d3e32da6eedaa5b6ba8caf19e749001faa660bd7e2c"
+    },
+    {
+      "file": "OpenFile.cpp",
+      "archive_member": "gmsh-4.15.2-source/src/common/OpenFile.cpp",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/common/OpenFile.cpp",
+      "bytes": 26071,
+      "sha256": "fb4fd25921bca55a6d4ac24768ce660a489499caf41879c968eca3d8ac9ab427"
+    },
+    {
+      "file": "CreateFile.cpp",
+      "archive_member": "gmsh-4.15.2-source/src/common/CreateFile.cpp",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/common/CreateFile.cpp",
+      "bytes": 31498,
+      "sha256": "bcdf8014824c2dad7ab6344151444cc3b5b60749f04723b143cebd4445d11c91"
+    },
+    {
+      "file": "GModelIO_SU2.cpp",
+      "archive_member": "gmsh-4.15.2-source/src/geo/GModelIO_SU2.cpp",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/geo/GModelIO_SU2.cpp",
+      "bytes": 3583,
+      "sha256": "467a66e6494dc255f74ae541ad7fbb6d263fd07df93518aaad5782f5b1c0085e"
+    },
+    {
+      "file": "Field.cpp",
+      "archive_member": "gmsh-4.15.2-source/src/mesh/Field.cpp",
+      "archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+      "canonical_repository_url": "https://gitlab.onelab.info/gmsh/gmsh/-/blob/gmsh_4_15_2/src/mesh/Field.cpp",
+      "bytes": 109454,
+      "sha256": "5d49f7f596b5804beb496db3e0ac27758ed98d05d986e28b553d4094aec16e94"
+    }
+  ]
+}
