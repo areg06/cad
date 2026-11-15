@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "id": "aeroworkbench-aero-regression-v1",
+  "pre_registered_utc": "2026-11-15T19:31:03.022010+00:00",
+  "status_at_registration": "PENDING - no prompt27 solver run yet",
+  "reference_kind": "pre-existing actual24/25 numerical snapshots, not experimental truth",
+  "criteria_justification": {
+    "xfoil": "one printed polar quantum:Cl/Cm1e-4,Cd1e-5; fixed source/build/coordinates/sweep. These are repeatability budgets, not flow accuracy.",
+    "vspaero": "12decimal native tables; repeatability budget1e-8 relative plus quantity-scale absolute floors(Cl5e-10,Cd5e-12,Cmy5e-11), all above half-last-decimal5e-13. Fixed singleCPU/version/mesh/history; not discretization/experimental uncertainty.",
+    "symmetry": "zero-alpha Cl/Cm absolute1e-4; opposite-alpha Cl reflection difference<=2e-4, Cd difference<=2e-5, based two printed-rounding quanta. Geometry mirror coordinates<=1e-10 dimensionless.",
+    "unit_identities": "DAT chord1 within1e-9; geometry mm->m and wing references within1e-10m/1e-10m2; Re within1e-6(native12decimal Re/1e6 table), Mach1e-12; CDtot-(CDi+CDo)<=3e-12 (three half-last-decimal roundoff terms conservatively doubled).",
+    "historical_primer": "carry24 predeclared Cl0.02/Cd0.0006 bands for historical version/coordinate/panel/default differences. Qualified same-code-family example only; no experiment/independent-code claim."
+  },
+  "primary_sources": [
+    {
+      "id": "xfoil-primer",
+      "url": "https://web.mit.edu/drela/Public/web/xfoil/xfoil_doc.txt",
+      "bytes": 78602,
+      "sha256": "c36482e92f6cab424e965ccb48d0d81ebc030204ebf44a4205b366b9d7db3bea"
+    },
+    {
+      "id": "openvsp-test",
+      "url": "https://raw.githubusercontent.com/OpenVSP/OpenVSP/OpenVSP_3.56.0/examples/scripts/TestAnalysisVSPAERO.vspscript",
+      "bytes": 11673,
+      "sha256": "06366404ca32c940d7172f71b467d180fc8468bc5b471672c11e6de3ca3c376a"
+    },
+    {
+      "id": "naca-definition",
+      "url": "https://ntrs.nasa.gov/api/citations/19760003945/downloads/19760003945.pdf",
+      "basis": "primary geometry definition already inspected in08, printed pp3-4,6-7,10; sharp closure is an explicit local variant"
+    },
+    {
+      "id": "Re-units",
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/reynolds.html",
+      "basis": "Re=rho*V*reference_length/mu; dimensionless"
+    }
+  ],
+  "cases": [
+    {
+      "id": "symmetric-0012",
+      "baseline_directory": "examples/airfoil-analysis/project-0012-root",
+      "scope": "sharp NACA0012 normalized root profile; symmetric alpha0 and signed -2/+2 checks",
+      "primary_case_basis": "NASA TM X-3284 geometry definition; explicit sharp-closure variant",
+      "baseline_spec_sha256": "628a04a6f92e8386bbe794bb2a24d58dd38ac60525f1465e1b9a890385937a47",
+      "baseline_receipt_sha256": "0524e54993a78c88e4bcd8c17c4a456a4a8c50e4d17ad881bd66512cabbe14a5",
+      "frozen_spec": {
+        "adapter_id": "xfoil.isolated2d",
+        "adapter_version": "1",
+        "case_id": "fbc82403-23de-47ed-b92c-bffbc413de20",
+        "data_class": "analysis",
+        "estimated_memory_bytes": 268435456,
+        "frame": "airfoil_xy_aft_up",
+        "geometry": {
+          "angle_unit": "deg",
+          "frame": "aircraft_frd",
+          "length_unit": "mm",
+          "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+          "representation": "canonical_project_geometry",
+          "revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+          "sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1"
+        },
+        "id": "f79c1291-ca63-405a-b6dd-ba7cca1c6cb4",
+        "inputs": [
+          {
+            "bytes": 370,
+            "name": "geometry.json",
+            "role": "geometry",
+            "sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1"
+          },
+          {
+            "bytes": 3677,
+            "name": "airfoil.json",
+            "role": "configuration",
+            "sha256": "1a8e88dbd8c40dbaa501388a1803698a1b3868ead9e1e8f254acaa226853d6fe"
+          },
+          {
+            "bytes": 3125,
+            "name": "airfoil.dat",
+            "role": "configuration",
+            "sha256": "264b93b8c76b45c734e717029ac1bf54eba3b8a01ec02cedf474cdb5d6943c20"
+          },
+          {
+            "bytes": 64,
+            "name": "original-source.txt",
+            "role": "reference",
+            "sha256": "eba48c16689aebf85d6336383605fefbde7d661dce0a97be8e197face9ae8eb1"
+          }
+        ],
+        "material_sources": [
+          "not_applicable: explicit chord Re/Mach; density/viscosity not inferred; coefficients only"
+        ],
+        "mesh": null,
+        "operating_conditions": [
+          {
+            "name": "Re_chord",
+            "source": "explicit/consistent case input",
+            "unit": "1",
+            "value": 500000
+          },
+          {
+            "name": "Mach",
+            "source": "explicit/consistent case input",
+            "unit": "1",
+            "value": 0
+          }
+        ],
+        "reference_quantities": [
+          {
+            "name": "chord",
+            "source": "explicit physical chord",
+            "unit": "m",
+            "value": 0.2
+          },
+          {
+            "name": "moment_reference_xc",
+            "source": "XFOIL default quarter-chord",
+            "unit": "1",
+            "value": 0.25
+          }
+        ],
+        "schema_version": 1,
+        "settings": {
+          "binary": {
+            "path": "/Users/aregkhachatryan/Desktop/CAD/.deps/xfoil-6.996-arm64/bin/xfoil",
+            "printed_version": "7.00",
+            "sha256": "81ae2857e49c4c80ca20b13a38ce0576ac469a9554746c6516a092160f7d5f89",
+            "source_version": "6.996"
+          },
+          "conditions": {
+            "atmosphere": null,
+            "chord_m": 0.2,
+            "mach": 0,
+            "reynolds": 500000,
+            "speed_m_s": null
+          },
+          "method": "isolated_2D_viscous_fixed_Re_Mach",
+          "profile_sha256": "1a8e88dbd8c40dbaa501388a1803698a1b3868ead9e1e8f254acaa226853d6fe",
+          "source_component_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+          "sweep": {
+            "angles_deg": [
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "iteration_limit": 100,
+            "ncrit": 9,
+            "panels": 160,
+            "trip_bottom_xc": 1,
+            "trip_top_xc": 1
+          }
+        },
+        "solver_name": "XFOIL",
+        "solver_version": "6.996;banner=7.00;sha256=81ae2857e49c4c80ca20b13a38ce0576ac469a9554746c6516a092160f7d5f89",
+        "timeout_s": 60,
+        "unit_convention": "SI_explicit_quantities"
+      },
+      "expected_values": {
+        "cl_alpha_-2_deg": -0.2079,
+        "cd_alpha_-2_deg": 0.00693,
+        "cm_c4_alpha_-2_deg": -0.006,
+        "cl_alpha_-1_deg": -0.102,
+        "cd_alpha_-1_deg": 0.00634,
+        "cm_c4_alpha_-1_deg": -0.0035,
+        "cl_alpha_0_deg": 0.0,
+        "cd_alpha_0_deg": 0.00613,
+        "cm_c4_alpha_0_deg": -0.0,
+        "cl_alpha_1_deg": 0.102,
+        "cd_alpha_1_deg": 0.00634,
+        "cm_c4_alpha_1_deg": 0.0035,
+        "cl_alpha_2_deg": 0.2079,
+        "cd_alpha_2_deg": 0.00693,
+        "cm_c4_alpha_2_deg": 0.006,
+        "cl_alpha_3_deg": 0.3267,
+        "cd_alpha_3_deg": 0.00785,
+        "cm_c4_alpha_3_deg": 0.0053,
+        "cl_alpha_4_deg": 0.4679,
+        "cd_alpha_4_deg": 0.00899,
+        "cm_c4_alpha_4_deg": -0.0011
+      },
+      "tolerances": {
+        "cl": {
+          "absolute": 0.0001,
+          "relative": 0
+        },
+        "cd": {
+          "absolute": 1e-05,
+          "relative": 0
+        },
+        "cm_c4": {
+          "absolute": 0.0001,
+          "relative": 0
+        }
+      },
+      "baseline_numerical_status": "passed"
+    },
+    {
+      "id": "lifting-4412",
+      "baseline_directory": "examples/airfoil-analysis/reference-4412",
+      "scope": "finite-TE NACA4412 at0/1/2/3deg; isolated2D",
+      "primary_case_basis": "XFOIL primer Units example; historical defaults partly unspecified",
+      "baseline_spec_sha256": "14890f61da8ba1e4e26be1c9cb34453f6ba99bed16a16e59e3e0a67606bff711",
+      "baseline_receipt_sha256": "58eedcbcae9e72d8ea58900cd8b87814c58b5e6510c10e442a0f3650b166738d",
+      "frozen_spec": {
+        "adapter_id": "xfoil.isolated2d",
+        "adapter_version": "1",
+        "case_id": "ba6c81f8-09b7-4128-a243-76acd8c02923",
+        "data_class": "analysis",
+        "estimated_memory_bytes": 268435456,
+        "frame": "airfoil_xy_aft_up",
+        "geometry": {
+          "angle_unit": "deg",
+          "frame": "airfoil_xy_aft_up",
+          "length_unit": "1",
+          "project_id": "de4058d4-204e-42e3-9b96-be2c27550e1b",
+          "representation": "airfoil_coordinates",
+          "revision_id": "ed7682eb-4f3a-4b9e-ac7a-49e1b6e0ed1d",
+          "sha256": "0857099c3a76cad5b79db22ad21d842daba59715604d931db581e9282e0dae3d"
+        },
+        "id": "823cfccc-a155-4f9b-8df1-9bbcf1df7863",
+        "inputs": [
+          {
+            "bytes": 7130,
+            "name": "geometry.json",
+            "role": "geometry",
+            "sha256": "0857099c3a76cad5b79db22ad21d842daba59715604d931db581e9282e0dae3d"
+          },
+          {
+            "bytes": 7130,
+            "name": "airfoil.json",
+            "role": "configuration",
+            "sha256": "0857099c3a76cad5b79db22ad21d842daba59715604d931db581e9282e0dae3d"
+          },
+          {
+            "bytes": 6405,
+            "name": "airfoil.dat",
+            "role": "configuration",
+            "sha256": "d3e7b33df42129a817983ecf4d71461ec13089d030d2c0977721a9f26547ff9a"
+          },
+          {
+            "bytes": 78,
+            "name": "original-source.txt",
+            "role": "reference",
+            "sha256": "9f869b1d49bb340f171e7f16b073ca6f81d5ed1beee989b516296f5a06a48caf"
+          }
+        ],
+        "material_sources": [
+          "not_applicable: explicit chord Re/Mach; density/viscosity not inferred; coefficients only"
+        ],
+        "mesh": null,
+        "operating_conditions": [
+          {
+            "name": "Re_chord",
+            "source": "explicit/consistent case input",
+            "unit": "1",
+            "value": 500000
+          },
+          {
+            "name": "Mach",
+            "source": "explicit/consistent case input",
+            "unit": "1",
+            "value": 0
+          }
+        ],
+        "reference_quantities": [
+          {
+            "name": "chord",
+            "source": "explicit physical chord",
+            "unit": "m",
+            "value": 1
+          },
+          {
+            "name": "moment_reference_xc",
+            "source": "XFOIL default quarter-chord",
+            "unit": "1",
+            "value": 0.25
+          }
+        ],
+        "schema_version": 1,
+        "settings": {
+          "binary": {
+            "path": "/Users/aregkhachatryan/Desktop/CAD/.deps/xfoil-6.996-arm64/bin/xfoil",
+            "printed_version": "7.00",
+            "sha256": "81ae2857e49c4c80ca20b13a38ce0576ac469a9554746c6516a092160f7d5f89",
+            "source_version": "6.996"
+          },
+          "conditions": {
+            "atmosphere": null,
+            "chord_m": 1,
+            "mach": 0,
+            "reynolds": 500000,
+            "speed_m_s": null
+          },
+          "method": "isolated_2D_viscous_fixed_Re_Mach",
+          "profile_sha256": "0857099c3a76cad5b79db22ad21d842daba59715604d931db581e9282e0dae3d",
+          "source_component_id": null,
+          "sweep": {
+            "angles_deg": [
+              0.0,
+              1.0,
+              2.0,
+              3.0
+            ],
+            "iteration_limit": 100,
+            "ncrit": 9,
+            "panels": 160,
+            "trip_bottom_xc": 1,
+            "trip_top_xc": 1
+          }
+        },
+        "solver_name": "XFOIL",
+        "solver_version": "6.996;banner=7.00;sha256=81ae2857e49c4c80ca20b13a38ce0576ac469a9554746c6516a092160f7d5f89",
+        "timeout_s": 60,
+        "unit_convention": "SI_explicit_quantities"
+      },
+      "expected_values": {
+        "cl_alpha_0_deg": 0.4715,
+        "cd_alpha_0_deg": 0.00693,
+        "cm_c4_alpha_0_deg": -0.1011,
+        "cl_alpha_1_deg": 0.5978,
+        "cd_alpha_1_deg": 0.00706,
+        "cm_c4_alpha_1_deg": -0.1034,
+        "cl_alpha_2_deg": 0.7014,
+        "cd_alpha_2_deg": 0.0076,
+        "cm_c4_alpha_2_deg": -0.1016,
+        "cl_alpha_3_deg": 0.8066,
+        "cd_alpha_3_deg": 0.0082,
+        "cm_c4_alpha_3_deg": -0.1002
+      },
+      "tolerances": {
+        "cl": {
+          "absolute": 0.0001,
+          "relative": 0
+        },
+        "cd": {
+          "absolute": 1e-05,
+          "relative": 0
+        },
+        "cm_c4": {
+          "absolute": 0.0001,
+          "relative": 0
+        }
+      },
+      "baseline_numerical_status": "passed"
+    },
+    {
+      "id": "finite-wing",
+      "baseline_directory": "examples/vspaero/reference",
+      "scope": "rectangular sharp0012; full span50/3m, S50m2, MAC3m; alpha0/4",
+      "primary_case_basis": "OpenVSP3.56.0 TestVSPAeroSharpTrailingEdge geometry, adapted33x6 mesh and explicit SI/fluid conditions",
+      "baseline_spec_sha256": "374e80e77380e3924c663f03806332bc2659bd97183d9a06faeec3f04c60474e",
+      "baseline_receipt_sha256": "337975663703373bc185175b38145c4792008ceaab53e9c055260046164c1c10",
+      "frozen_spec": {
+        "adapter_id": "openvsp.vspaero",
+        "adapter_version": "1;OpenVSP3.56.0;api=d0be068b660c7bc7559f074fc03a7e192ec2c86168eb34499a811980f1da220a",
+        "case_id": "0d39d62b-185a-441f-8e01-c6570b4f1beb",
+        "data_class": "analysis",
+        "estimated_memory_bytes": 268435456,
+        "frame": "openvsp_aft_right_up",
+        "geometry": {
+          "angle_unit": "deg",
+          "frame": "aircraft_frd",
+          "length_unit": "mm",
+          "project_id": "1188b8e0-5b09-4048-9dc2-234a62fcb675",
+          "representation": "canonical_project_geometry",
+          "revision_id": "3dee96a8-4956-4412-b58c-e9d74d23dea5",
+          "sha256": "7603c19f0ef1c2678f63969cc7f922a527e34ec3e494e5c1eea3ab9feac5dd2c"
+        },
+        "id": "14120cf7-32c6-4346-a5d3-261bcb2dfa90",
+        "inputs": [
+          {
+            "bytes": 384,
+            "name": "geometry.json",
+            "role": "geometry",
+            "sha256": "7603c19f0ef1c2678f63969cc7f922a527e34ec3e494e5c1eea3ab9feac5dd2c"
+          },
+          {
+            "bytes": 653,
+            "name": "project.json",
+            "role": "configuration",
+            "sha256": "a5bbe009bb589d327a8d277f2d01ef35acff5c657849687403354e245efbebe4"
+          },
+          {
+            "bytes": 3125,
+            "name": "airfoil.dat",
+            "role": "configuration",
+            "sha256": "264b93b8c76b45c734e717029ac1bf54eba3b8a01ec02cedf474cdb5d6943c20"
+          },
+          {
+            "bytes": 1494,
+            "name": "native-geometry.json",
+            "role": "reference",
+            "sha256": "2b10af9de0e120319cab896bffe140c5a28db3ad87c86ff3cd040a5b499ad022"
+          }
+        ],
+        "material_sources": [
+          "chosen demonstration properties; no measured user atmosphere"
+        ],
+        "mesh": null,
+        "operating_conditions": [
+          {
+            "name": "Mach",
+            "source": "chosen demonstration properties; no measured user atmosphere",
+            "unit": "1",
+            "value": 0.1
+          },
+          {
+            "name": "Re_MAC",
+            "source": "chosen demonstration properties; no measured user atmosphere",
+            "unit": "1",
+            "value": 6982787.526545213
+          },
+          {
+            "name": "speed",
+            "source": "chosen demonstration properties; no measured user atmosphere",
+            "unit": "m/s",
+            "value": 34
+          }
+        ],
+        "reference_quantities": [
+          {
+            "name": "Sref",
+            "source": "native-checked nominal projected planform",
+            "unit": "m^2",
+            "value": 50.0
+          },
+          {
+            "name": "bref",
+            "source": "native-checked full projected span",
+            "unit": "m",
+            "value": 16.666666666666668
+          },
+          {
+            "name": "cref",
+            "source": "trapezoidal MAC",
+            "unit": "m",
+            "value": 3.0
+          }
+        ],
+        "schema_version": 1,
+        "settings": {
+          "component_id": "53ef51bb-4a04-46a3-9e94-08544fb5ccc0",
+          "conditions": {
+            "atmosphere": {
+              "density_kg_m3": 1.225,
+              "dynamic_viscosity_pa_s": 1.7894e-05,
+              "source": "chosen demonstration properties; no measured user atmosphere",
+              "speed_of_sound_m_s": 340
+            },
+            "chord_m": 3.0,
+            "mach": 0.1,
+            "reynolds": 6982787.526545213,
+            "speed_m_s": 34
+          },
+          "distribution": {
+            "api_sha256": "d0be068b660c7bc7559f074fc03a7e192ec2c86168eb34499a811980f1da220a",
+            "numpy_version": "2.5.4",
+            "openvsp_version": "3.56.0",
+            "python_version": "3.13.0",
+            "root": "/Users/aregkhachatryan/Desktop/CAD/.deps/OpenVSP-3.56.0-MacOS",
+            "solver_sha256": "fcacfe7ce76d1533307bcfd49bb9ddbdc22fc43b7d8940e3ce4d51b0cdf07739",
+            "vspaero_version": "7.2.2",
+            "wrapper_sha256": "1cd04d85bc980e6320699bfe56b73931972c7da34cfbd5f4d6f0f6d3945a419f"
+          },
+          "method": "unified_thin_lifting_surface;thick_set=none;thin_set=all;full_geometry",
+          "references": {
+            "area_definition": "nominal projected span times mean root/tip chord before twist",
+            "area_m2": 50.0,
+            "frame": "openvsp_aft_right_up",
+            "mac_m": 3.0,
+            "moment_reference_m": [
+              0.75,
+              0,
+              0
+            ],
+            "span_m": 16.666666666666668
+          },
+          "settings": {
+            "angles_deg": [
+              0,
+              4
+            ],
+            "span_nodes_per_section": 6,
+            "tess_w": 33,
+            "wake_iterations": 5,
+            "wake_nodes": 8
+          }
+        },
+        "solver_name": "VSPAERO",
+        "solver_version": "7.2.2;sha256=fcacfe7ce76d1533307bcfd49bb9ddbdc22fc43b7d8940e3ce4d51b0cdf07739",
+        "timeout_s": 60,
+        "unit_convention": "SI_explicit_quantities"
+      },
+      "expected_values": {
+        "CLi_alpha_0_deg": 0.0,
+        "CLtot_alpha_0_deg": 0.0,
+        "CDi_alpha_0_deg": 0.0,
+        "CDiw_alpha_0_deg": 0.0,
+        "CDo_alpha_0_deg": 0.010495103776,
+        "CDtot_alpha_0_deg": 0.010495103776,
+        "CMytot_alpha_0_deg": 0.0,
+        "CLi_alpha_4_deg": 0.296512800526,
+        "CLtot_alpha_4_deg": 0.29574100786,
+        "CDi_alpha_4_deg": 0.00493721531,
+        "CDiw_alpha_4_deg": 0.004872198484,
+        "CDo_alpha_4_deg": 0.011037149333,
+        "CDtot_alpha_4_deg": 0.015974364643,
+        "CMytot_alpha_4_deg": 0.009270822408
+      },
+      "tolerances": {
+        "CLi": {
+          "absolute": 5e-10,
+          "relative": 1e-08
+        },
+        "CLtot": {
+          "absolute": 5e-10,
+          "relative": 1e-08
+        },
+        "CDi": {
+          "absolute": 5e-12,
+          "relative": 1e-08
+        },
+        "CDiw": {
+          "absolute": 5e-12,
+          "relative": 1e-08
+        },
+        "CDo": {
+          "absolute": 5e-12,
+          "relative": 1e-08
+        },
+        "CDtot": {
+          "absolute": 5e-12,
+          "relative": 1e-08
+        },
+        "CMytot": {
+          "absolute": 5e-11,
+          "relative": 1e-08
+        }
+      },
+      "baseline_numerical_status": "not_run"
+    }
+  ],
+  "historical_example": {
+    "case_id": "lifting-4412",
+    "alpha_deg": 3,
+    "cl": 0.8,
+    "cd": 0.0082,
+    "absolute_tolerances": {
+      "cl": 0.02,
+      "cd": 0.0006
+    },
+    "classification": "qualified historical same-code-family numerical example; not independent code/experiment"
+  },
+  "categories": {
+    "numerical_regression": {
+      "status": "PENDING",
+      "requires": "all3 cases execute with observed differences and predeclared criteria"
+    },
+    "code_to_code": {
+      "status": "PENDING",
+      "reason": "no same-scope independent second code pair configured;2D XFOIL and3D VSPAERO are not equivalent cases"
+    },
+    "experimental": {
+      "status": "PENDING",
+      "reason": "no matched measured dataset with operating/transition conditions and uncertainty adopted; NASA candidate resource web fetch returnedHTTP502; no point/tolerance invented",
+      "candidate_url": "https://turbmodels.larc.nasa.gov/naca0012_val.html"
+    }
+  }
+}
