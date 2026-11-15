@@ -1,0 +1,23 @@
+{
+  "observed_epoch": 1794784604.8456478,
+  "owned_marker": {
+    "parent_pid": 54966,
+    "pgid": 54965,
+    "pid": 54967
+  },
+  "group_query_exit": 1,
+  "group_query_stdout": "",
+  "group_query_stderr": "",
+  "remaining_owned_group_processes": [],
+  "fresh_query_after_this_owned_run": true,
+  "source_frozen_before_after_and_worker_receipt_match": true,
+  "source_sha256": {
+    "src/aeroworkbench/adapters/gmsh.py": "f4cfec9051d7eccfb549079a4cb8886b01b9aee52062b7c53711e2a2951af41a",
+    "src/aeroworkbench/workers/gmsh.py": "ecb0851d438d1f43d22e1260a739de4c397fa59864bafe60d635dbdbb760d8c3",
+    "src/aeroworkbench/workers/gmsh_native.py": "ead0d36a2f6f36ead11ed35ce4b7eb21f3d1959b24719721bbf75da86b23c35d",
+    "src/aeroworkbench/adapters/fluid_mesh.py": "1fc0370c46de0da711396acf65c9f6b1b6621d711fe7e1d8bc8e62c0f07703c8",
+    "src/aeroworkbench/domain/meshing.py": "40c848db39df64670625d81cc1a8badc996f5aa7261f2ae8677d8dc38acaea91"
+  },
+  "no_new_mesh_run": true,
+  "no_CFD": true
+}

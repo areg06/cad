@@ -1,0 +1,167 @@
+{
+  "state": "completed",
+  "job_id": "6025c35c-21a2-45cc-bc9e-52c694622b88",
+  "fingerprint": "20aeda6ada744464e7cdd8d6d6eeed177e49eef9604f8213b6199a49187dce1e",
+  "numerical_checks": {
+    "checks": [
+      {
+        "name": "netgen_exact_boundary_preservation",
+        "status": "passed"
+      },
+      {
+        "name": "exported_farfield_bounds_m",
+        "status": "passed"
+      },
+      {
+        "name": "every_farfield_face_on_declared_box",
+        "status": "passed"
+      },
+      {
+        "name": "exported_wall_bounds_m",
+        "status": "passed"
+      },
+      {
+        "name": "linear_tet_mean_ratio",
+        "status": "passed"
+      },
+      {
+        "name": "boundary_triangle_quality",
+        "status": "passed"
+      },
+      {
+        "name": "offwall_node_coverage",
+        "status": "passed"
+      },
+      {
+        "name": "positive_offwall_normal_candidates",
+        "status": "passed"
+      },
+      {
+        "name": "discrete_fluid_volume_matches_OCC",
+        "status": "passed"
+      }
+    ],
+    "status": "passed"
+  },
+  "counts": {
+    "points": 7039,
+    "cells": 27825,
+    "cells_by_type": {
+      "10": 27825
+    },
+    "boundary_faces": 9272,
+    "total_volume": 20.075687747274838
+  },
+  "quality": {
+    "max_quad_warp_distance": 0.0,
+    "min_boundary_triangle_quality": 0.006922453542591322,
+    "min_prism_scaled_jacobian": null,
+    "min_quad_subtriangle_quality": null,
+    "min_tet_mean_ratio": 0.03149892321372288,
+    "prism_definition": "min sampled detJ/(|dr|*|ds|*|dt|) at analytic-min candidates",
+    "prism_positivity": "analytic extrema of three quadratic Jacobians for linear wedge; floating arithmetic",
+    "quad_area": "2x2 bilinear-face quadrature; scalar area approximate for warped quads",
+    "tet_definition": "12*(3*V)^(2/3)/sum(six edge lengths squared)"
+  },
+  "spacing": {
+    "covered_faces": 8544,
+    "faces": 8544,
+    "limits": "mesh-face mean normal/plane diagnostic; not SU2 nearest-neighbor selection, CAD wall distance or actual flow y+",
+    "max_first_height": 0.031805076575161004,
+    "median_first_height": 0.016565891658341478,
+    "method": "first positive normal projection of adjacent offwall VERTICES, excluding all wall nodes; no centroid factor",
+    "min_first_height": 0.0006094224165048566,
+    "missing_faces": 0,
+    "nonpositive_candidates": 0
+  },
+  "boundary_signature_before": "cc2baa52ad930240a53b5046fb186eeea63a0c789054383cae9d5231f46009c0",
+  "boundary_signature_after": "cc2baa52ad930240a53b5046fb186eeea63a0c789054383cae9d5231f46009c0",
+  "boundary_exactly_unchanged": true,
+  "boundary_counts_before": {
+    "farfield": {
+      "nodes": 366,
+      "signature_sha256": "9d197b7d1f49daec7d19f25fecd0a87b9c990a025f43c2ae8f17e8fe00470a91",
+      "surfaces": 6,
+      "triangles": 728
+    },
+    "wall": {
+      "nodes": 4274,
+      "signature_sha256": "e5f5c41ee7cb0fca8cdc7e9aae92a73d98b00a6cdb1f3dcb6ea09ac3e8794090",
+      "surfaces": 322,
+      "triangles": 8544
+    }
+  },
+  "boundary_counts_after": {
+    "farfield": {
+      "nodes": 366,
+      "signature_sha256": "9d197b7d1f49daec7d19f25fecd0a87b9c990a025f43c2ae8f17e8fe00470a91",
+      "surfaces": 6,
+      "triangles": 728
+    },
+    "wall": {
+      "nodes": 4274,
+      "signature_sha256": "e5f5c41ee7cb0fca8cdc7e9aae92a73d98b00a6cdb1f3dcb6ea09ac3e8794090",
+      "surfaces": 322,
+      "triangles": 8544
+    }
+  },
+  "execution": {
+    "elapsed_s": 3.373233792022802,
+    "execution_source_sha256": {
+      "adapters/fluid_mesh.py": "1fc0370c46de0da711396acf65c9f6b1b6621d711fe7e1d8bc8e62c0f07703c8",
+      "adapters/gmsh.py": "f4cfec9051d7eccfb549079a4cb8886b01b9aee52062b7c53711e2a2951af41a",
+      "domain/meshing.py": "40c848db39df64670625d81cc1a8badc996f5aa7261f2ae8677d8dc38acaea91",
+      "workers/gmsh.py": "ecb0851d438d1f43d22e1260a739de4c397fa59864bafe60d635dbdbb760d8c3",
+      "workers/gmsh_native.py": "ead0d36a2f6f36ead11ed35ce4b7eb21f3d1959b24719721bbf75da86b23c35d"
+    },
+    "exit_code": 0,
+    "group": "inherits worker supervisor group",
+    "log_bytes": 67243,
+    "max_sampled_footprint_bytes": 184566528,
+    "max_sampled_rss_bytes": 329711616,
+    "memory_hard_cap": false,
+    "memory_stop_threshold_bytes": 536870912,
+    "peak_basis": "process-wide child maximum; one solver child per production worker",
+    "pid": 54967,
+    "pressure_flags_seen": [
+      1
+    ],
+    "pressure_monitor": "Darwin sysctl dispatch flag",
+    "process_child_lifetime_max_rss_bytes": 329711616,
+    "status": "executed_not_yet_numerically_validated"
+  },
+  "external_source_before_after_equal": true,
+  "source_hashes_before": {
+    "src/aeroworkbench/adapters/fluid_mesh.py": "1fc0370c46de0da711396acf65c9f6b1b6621d711fe7e1d8bc8e62c0f07703c8",
+    "src/aeroworkbench/adapters/gmsh.py": "f4cfec9051d7eccfb549079a4cb8886b01b9aee52062b7c53711e2a2951af41a",
+    "src/aeroworkbench/domain/meshing.py": "40c848db39df64670625d81cc1a8badc996f5aa7261f2ae8677d8dc38acaea91",
+    "src/aeroworkbench/workers/gmsh.py": "ecb0851d438d1f43d22e1260a739de4c397fa59864bafe60d635dbdbb760d8c3",
+    "src/aeroworkbench/workers/gmsh_native.py": "ead0d36a2f6f36ead11ed35ce4b7eb21f3d1959b24719721bbf75da86b23c35d"
+  },
+  "source_hashes_after": {
+    "src/aeroworkbench/adapters/fluid_mesh.py": "1fc0370c46de0da711396acf65c9f6b1b6621d711fe7e1d8bc8e62c0f07703c8",
+    "src/aeroworkbench/adapters/gmsh.py": "f4cfec9051d7eccfb549079a4cb8886b01b9aee52062b7c53711e2a2951af41a",
+    "src/aeroworkbench/domain/meshing.py": "40c848db39df64670625d81cc1a8badc996f5aa7261f2ae8677d8dc38acaea91",
+    "src/aeroworkbench/workers/gmsh.py": "ecb0851d438d1f43d22e1260a739de4c397fa59864bafe60d635dbdbb760d8c3",
+    "src/aeroworkbench/workers/gmsh_native.py": "ead0d36a2f6f36ead11ed35ce4b7eb21f3d1959b24719721bbf75da86b23c35d"
+  },
+  "work_file_total_bytes": 1522466,
+  "owned_process_observation": {
+    "utc_epoch": 1794784552.2143948,
+    "fresh_owned_marker": {
+      "parent_pid": 54966,
+      "pgid": 54965,
+      "pid": 54967
+    },
+    "queried_pids": [
+      54965,
+      54966,
+      54967
+    ],
+    "query_exit": 1,
+    "query_output": "",
+    "query_stderr": ""
+  },
+  "physical_validation": "not_validated",
+  "CFD_run": false
+}

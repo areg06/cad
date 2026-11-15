@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "kind": "actual read-only external/import CLI exercised on two saved native meshes; no engine or CAD projection",
+  "checks": [
+    {
+      "case": "coarse-01",
+      "command": [
+        "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+        "-B",
+        "scripts/check_meshing.py",
+        "inspect",
+        "--mesh",
+        "tmp/prompt30/coarse-01/jobs/4707eb66-2e4a-46a9-8e72-8ecd9c3a8700/artifacts/fluid.su2",
+        "--metadata",
+        "tmp/prompt30/reference/import-coarse-metadata.json",
+        "--divisions",
+        "8",
+        "--evidence",
+        "tmp/prompt30/reference/cli-coarse-01.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "{\"action\": \"inspect\", \"status\": \"FAIL\"}\n",
+      "stderr": "",
+      "mesh_unchanged": true,
+      "inspection_status": "FAIL",
+      "failed_checks": [
+        {
+          "expected": 0.01,
+          "name": "tet_mean_ratio",
+          "observed": 0.0008144509423991096,
+          "status": "FAIL"
+        }
+      ],
+      "evidence_sha256": "78ab98a4ff864d07413e4df7de428dc771b59f17775c69a0a9e3c489f1c2b375"
+    },
+    {
+      "case": "netgen-01",
+      "command": [
+        "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+        "-B",
+        "scripts/check_meshing.py",
+        "inspect",
+        "--mesh",
+        "tmp/prompt30/netgen-01/jobs/6025c35c-21a2-45cc-bc9e-52c694622b88/artifacts/fluid.su2",
+        "--metadata",
+        "tmp/prompt30/reference/import-netgen-metadata.json",
+        "--divisions",
+        "8",
+        "--evidence",
+        "tmp/prompt30/reference/cli-netgen-01.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "{\"action\": \"inspect\", \"status\": \"PASS\"}\n",
+      "stderr": "",
+      "mesh_unchanged": true,
+      "inspection_status": "PASS",
+      "failed_checks": [],
+      "evidence_sha256": "433083fad86ab54c1aa3f851458a5e5df0446dad28d0198c7bbe23a9cb8beec9"
+    }
+  ]
+}

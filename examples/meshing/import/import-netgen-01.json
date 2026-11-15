@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-15T23:18:16.684401+00:00",
+  "classification": "ACTUAL_RETAINED_NATIVE_MESH_READ_ONLY_REINSPECTION; NO ENGINE EXECUTED BY INSPECTOR",
+  "case": "netgen-01",
+  "acceptance_plan_path": "benchmarks/meshing/plan.json",
+  "acceptance_plan_sha256": "45f4cc9f84c4046f85a7310728bdcaa28b0dbe0c73951d4b75ffb29c7601e691",
+  "inspector_source_hashes": {
+    "src/aeroworkbench/adapters/fluid_import.py": "e17ac385ad0975f936397bb904f5994b74a31db197daef0fdba5332e08716178",
+    "src/aeroworkbench/adapters/fluid_mesh.py": "1fc0370c46de0da711396acf65c9f6b1b6621d711fe7e1d8bc8e62c0f07703c8",
+    "src/aeroworkbench/domain/meshing.py": "40c848db39df64670625d81cc1a8badc996f5aa7261f2ae8677d8dc38acaea91"
+  },
+  "original_job_input_artifact_hashes_unchanged": {
+    "tmp/prompt30/netgen-01/jobs/6025c35c-21a2-45cc-bc9e-52c694622b88/artifacts/fluid.su2": "5334e7ccc739a9a03e478693f0b7c3d4321724300d2500ef7c2f2cc1f3add8ab",
+    "tmp/prompt30/netgen-01/jobs/6025c35c-21a2-45cc-bc9e-52c694622b88/inputs/source.json": "6d18614cd0ee8e8e0798d632a6d07ab00fe5d2eeefff6a680e7445e27f7394e6",
+    "tmp/prompt30/netgen-01/jobs/6025c35c-21a2-45cc-bc9e-52c694622b88/artifacts/mesh-results.json": "71ed217309bcf39b4f17a4a2d77390b37c1052bfcd2d2a637d5abdaab687697e",
+    "tmp/prompt30/netgen-01/jobs/6025c35c-21a2-45cc-bc9e-52c694622b88/spec.json": "c5f3219be50aa64a786e1e12bb1a27e3ab0b3b406f51a84929ee2ada06b8cdfd"
+  },
+  "metadata_created_for_inspection": "caller-declared association/hash-bound supplied snapshot; not live CAD observation or per-triangle BREP projection",
+  "inspection": {
+    "schema_version": 1,
+    "kind": "read_only_external_SU2_geometric_inspection",
+    "status": "PASS",
+    "usable_for_bounded_euler_geometry": true,
+    "read_only": true,
+    "mesh_sha256": "5334e7ccc739a9a03e478693f0b7c3d4321724300d2500ef7c2f2cc1f3add8ab",
+    "metadata": {
+      "component_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+      "frame": "cfd_aft_right_up",
+      "length_unit": "m",
+      "mesh_sha256": "5334e7ccc739a9a03e478693f0b7c3d4321724300d2500ef7c2f2cc1f3add8ab",
+      "regions": [
+        "wall",
+        "farfield"
+      ],
+      "schema_version": 1,
+      "source_brep_sha256": "4e81448d74660e63792fe281a9851190034f197f5b59a1a7c06a46edef77914e",
+      "source_geometry": {
+        "angle_unit": "deg",
+        "frame": "aircraft_frd",
+        "length_unit": "mm",
+        "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+        "representation": "canonical_project_geometry",
+        "revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+        "sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1"
+      },
+      "wall_treatment": "inviscid_slip"
+    },
+    "metadata_canonical_sha256": "6ee238b1a5854f8e14b258449fa229ab2e67e4db27d714fcfbd8da062d890b65",
+    "source_binding": {
+      "source_geometry": {
+        "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+        "revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+        "sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1",
+        "representation": "canonical_project_geometry",
+        "length_unit": "mm",
+        "frame": "aircraft_frd",
+        "angle_unit": "deg"
+      },
+      "component_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+      "source_brep_sha256": "4e81448d74660e63792fe281a9851190034f197f5b59a1a7c06a46edef77914e",
+      "source_snapshot_sha256": "dc6c893b410a8bad31b21f6bfcd64b8a202442d2b4bb10d1191c58b2cd4719ab",
+      "applicability": "caller-declared source association, hash-bound to supplied snapshot only",
+      "BREP_conformity": "bbox/volume screens do not prove every wall triangle conforms to original BREP",
+      "live_CAD_observation": "not_performed",
+      "BREP_geometry_observation": "not_performed"
+    },
+    "acceptance_policy": {
+      "algorithm_2d": 6,
+      "algorithm_3d": 1,
+      "boundary_layer": "not_applicable_to_inviscid_Euler; no viscous layer claim",
+      "bounds_tolerance_m": 5e-07,
+      "distance_max_m": 0.6000000000000001,
+      "distance_method": "Gmsh sampled surface point cloud; not exact distance",
+      "distance_min_m": 0.05,
+      "distance_sampling": 20,
+      "element_order": 1,
+      "export_scaling_factor": 1,
+      "extend_size_from_boundary": 0,
+      "far_size_m": 0.4,
+      "farfield_bounds_m": [
+        -1.0000000001,
+        -1.5500000000999998,
+        -1.0119976867962537,
+        2.2000000001,
+        1.5500000000999998,
+        1.0119976867962537
+      ],
+      "frame": "cfd_aft_right_up",
+      "geometry_relative_tolerance": 1e-06,
+      "initial_spacing_assumption": "isotropic geometric target chord/divisions",
+      "length_unit": "m",
+      "max_cells": 80000,
+      "max_nodes": 30000,
+      "min_surface_triangle_quality": 0.005,
+      "min_tet_mean_ratio": 0.01,
+      "model": "Euler",
+      "optimize": 1,
+      "optimize_netgen": 0,
+      "save_all": 0,
+      "size_from_curvature": 0,
+      "size_from_points": 0,
+      "stable_regions": {
+        "farfield": [
+          2,
+          12
+        ],
+        "fluid": [
+          3,
+          1
+        ],
+        "wall": [
+          2,
+          11
+        ]
+      },
+      "threads": 1,
+      "wall_size_m": 0.025,
+      "wall_treatment": "inviscid_slip",
+      "y_plus_target": null
+    },
+    "external_generator_settings": "not_observed; policy does not assert Gmsh use",
+    "geometric_checks": [
+      {
+        "name": "positive_connected_labeled_topology",
+        "status": "PASS",
+        "observed": {
+          "components": 1,
+          "closure_error": 0.0
+        },
+        "expected": "positive supported cells, one component, complete exterior labels/closure"
+      },
+      {
+        "name": "cell_count_cap",
+        "status": "PASS",
+        "observed": 27825,
+        "expected": 80000
+      },
+      {
+        "name": "node_count_cap",
+        "status": "PASS",
+        "observed": 7039,
+        "expected": 30000
+      },
+      {
+        "name": "fluid_bounds_m",
+        "status": "PASS",
+        "observed": [
+          -1.0000000001,
+          -1.5500000001,
+          -1.011997686796254,
+          2.2000000001,
+          1.5500000001,
+          1.011997686796254
+        ],
+        "expected": {
+          "bounds": [
+            -1.0000000001,
+            -1.5500000000999998,
+            -1.0119976867962537,
+            2.2000000001,
+            1.5500000000999998,
+            1.0119976867962537
+          ],
+          "absolute_tolerance_m": 5e-07
+        }
+      },
+      {
+        "name": "wall_bounds_m",
+        "status": "PASS",
+        "observed": [
+          -6.735557395310444e-17,
+          -0.55,
+          -0.0119976866962536,
+          0.2,
+          0.5500000000000002,
+          0.0119976866962536
+        ],
+        "expected": {
+          "bounds": [
+            -1.000000000715793e-10,
+            -0.5500000000999999,
+            -0.011997686796253598,
+            0.2000000001,
+            0.5500000000999999,
+            0.011997686796253598
+          ],
+          "absolute_tolerance_m": 5e-07
+        }
+      },
+      {
+        "name": "every_farfield_face_on_box_plane",
+        "status": "PASS",
+        "observed": {
+          "unmatched_faces": 0,
+          "unmatched_first32": [],
+          "plane_face_counts": {
+            "x_min": 106,
+            "x_max": 106,
+            "y_min": 106,
+            "y_max": 106,
+            "z_min": 152,
+            "z_max": 152
+          },
+          "multiple_planes_within_tolerance": 0
+        },
+        "expected": {
+          "unmatched_faces": 0,
+          "all_six_planes_nonempty": true,
+          "absolute_tolerance_m": 5e-07
+        }
+      },
+      {
+        "name": "fluid_volume_matches_box_minus_source",
+        "status": "PASS",
+        "observed": 20.075687747274838,
+        "expected": {
+          "volume_m3": 20.07568774727483,
+          "relative_tolerance": 1e-06
+        }
+      },
+      {
+        "name": "tet_mean_ratio",
+        "status": "PASS",
+        "observed": 0.03149892321372288,
+        "expected": 0.01
+      },
+      {
+        "name": "boundary_triangle_quality",
+        "status": "PASS",
+        "observed": 0.006922453542591322,
+        "expected": 0.005
+      },
+      {
+        "name": "registered_cell_shape_quality_policy",
+        "status": "PASS",
+        "observed": {
+          "prisms": 0,
+          "prism_scaled_jacobian": null
+        },
+        "expected": "tetrahedral policy only; prism shape-quality approval not registered"
+      },
+      {
+        "name": "offwall_node_coverage",
+        "status": "PASS",
+        "observed": {
+          "faces": 8544,
+          "missing_faces": 0
+        },
+        "expected": {
+          "nonempty_wall": true,
+          "missing_faces": 0
+        }
+      },
+      {
+        "name": "positive_offwall_normal_candidates",
+        "status": "PASS",
+        "observed": 0,
+        "expected": 0
+      }
+    ],
+    "independent_mesh": {
+      "boundary_faces": 9272,
+      "bounds_xyz": [
+        [
+          -1.0000000001,
+          2.2000000001
+        ],
+        [
+          -1.5500000001,
+          1.5500000001
+        ],
+        [
+          -1.011997686796254,
+          1.011997686796254
+        ]
+      ],
+      "cells": 27825,
+      "cells_by_type": {
+        "10": 27825
+      },
+      "closure": {
+        "absolute_error": 0.0,
+        "boundary_volume": 20.075687747274838,
+        "cell_volume": 20.075687747274838,
+        "tolerance": 2.0075687747274838e-11
+      },
+      "connected_fluid_components": 1,
+      "coordinate_unit": "not_encoded_in_SU2; caller must bind units/frame",
+      "dimension": 3,
+      "interior_faces": 51014,
+      "limitations": [
+        "No global cell/surface intersection certification or CAD fidelity test",
+        "No curved/high-order cells, unknown types or nonconforming quad-to-triangle interfaces",
+        "Positive Jacobians and geometric spacing do not establish viscous BL or CFD adequacy",
+        "Exported boundary winding is reported; closure derives outward winding from positive cells"
+      ],
+      "markers": {
+        "farfield": {
+          "area": 45.3423417114048,
+          "faces": 728,
+          "outward_vector_area": [
+            -2.0816681711721685e-17,
+            4.85722573273506e-17,
+            6.938893903907228e-18
+          ],
+          "quads": 0,
+          "triangles": 728,
+          "winding_aligned": 728,
+          "winding_reversed": 0
+        },
+        "wall": {
+          "area": 0.3612902278662729,
+          "faces": 8544,
+          "outward_vector_area": [
+            -6.270690787641992e-20,
+            1.991932536211102e-20,
+            4.785736151986797e-20
+          ],
+          "quads": 0,
+          "triangles": 8544,
+          "winding_aligned": 0,
+          "winding_reversed": 8544
+        }
+      },
+      "max_cell_volume": 0.036713728989660424,
+      "mesh_sha256": "5334e7ccc739a9a03e478693f0b7c3d4321724300d2500ef7c2f2cc1f3add8ab",
+      "min_cell_jacobian": 1.5136458554222702e-12,
+      "min_cell_volume": 2.52274309237045e-13,
+      "points": 7039,
+      "quality": {
+        "max_quad_warp_distance": 0.0,
+        "min_boundary_triangle_quality": 0.006922453542591322,
+        "min_prism_scaled_jacobian": null,
+        "min_quad_subtriangle_quality": null,
+        "min_tet_mean_ratio": 0.03149892321372288,
+        "prism_definition": "min sampled detJ/(|dr|*|ds|*|dt|) at analytic-min candidates",
+        "prism_positivity": "analytic extrema of three quadratic Jacobians for linear wedge; floating arithmetic",
+        "quad_area": "2x2 bilinear-face quadrature; scalar area approximate for warped quads",
+        "tet_definition": "12*(3*V)^(2/3)/sum(six edge lengths squared)"
+      },
+      "schema_version": 1,
+      "total_volume": 20.075687747274838,
+      "wall_spacing": {
+        "covered_faces": 8544,
+        "faces": 8544,
+        "limits": "mesh-face mean normal/plane diagnostic; not SU2 nearest-neighbor selection, CAD wall distance or actual flow y+",
+        "max_first_height": 0.031805076575161004,
+        "median_first_height": 0.016565891658341478,
+        "method": "first positive normal projection of adjacent offwall VERTICES, excluding all wall nodes; no centroid factor",
+        "min_first_height": 0.0006094224165048566,
+        "missing_faces": 0,
+        "nonpositive_candidates": 0
+      }
+    },
+    "actual_wall_geometry": {
+      "bounds_m": [
+        -6.735557395310444e-17,
+        -0.55,
+        -0.0119976866962536,
+        0.2,
+        0.5500000000000002,
+        0.0119976866962536
+      ],
+      "min_edge_m": 2.685703631483232e-05,
+      "max_edge_m": 0.025649130559577186,
+      "requested_geometric_size_m": 0.025,
+      "size_target_is_not_layer_height_control": true,
+      "area_m2": 0.3612902278662729,
+      "source_area_m2_diagnostic": 0.361290227866273
+    },
+    "wall_treatment": "inviscid_slip",
+    "contains_prisms": false,
+    "y_plus_target": null,
+    "viscous_boundary_layer_validation": "not_established",
+    "native_execution": "not_performed",
+    "physical_validation": "not_validated",
+    "limitations": [
+      "Source association is caller-declared/hash-bound metadata; no CAD/BREP projection or full geometry conformity proof",
+      "Bounding-box and volume screens do not prove every wall triangle conforms to the original BREP",
+      "No mesher or flow execution, generator authentication or convergence evidence",
+      "Prism presence and geometric node distances establish no viscous layer or y+",
+      "Current prism ingestion is technical support only; quality approval remains unregistered",
+      "Reader does not certify global cell/surface intersections or unknown/high-order types"
+    ]
+  }
+}

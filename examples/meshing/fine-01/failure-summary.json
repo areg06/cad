@@ -1,0 +1,95 @@
+{
+  "status": "FAILED_CELL_BUDGET_BEFORE_EXPORT",
+  "job_id": "164ce046-0af2-4f1b-adef-78f8ab04bd7d",
+  "fingerprint": "ffe72501a3dcfa6441b27c1e383a62ff87917d23d011edce823b2905f73fc123",
+  "frozen_plan_sha256": "45f4cc9f84c4046f85a7310728bdcaa28b0dbe0c73951d4b75ffb29c7601e691",
+  "stage": "generate_mesh",
+  "native_error": "Generated mesh violates linear-tetrahedron/cell/node bounds: {'4': 119709}",
+  "native_generated_tetrahedra": 119709,
+  "native_log_final_counts": {
+    "nodes": 24436,
+    "all_dimension_elements": 148135,
+    "raw": "Info    : 24436 nodes 148135 elements"
+  },
+  "native_log_count_summaries": [
+    {
+      "nodes": 24436,
+      "all_dimension_elements": 148135,
+      "raw": "Info    : 24436 nodes 148135 elements"
+    }
+  ],
+  "geometry_checks": "passed",
+  "boolean_checks": "passed",
+  "monitor": {
+    "elapsed_s": 3.0170527909649536,
+    "exit_code": 1,
+    "group": "inherits worker supervisor group",
+    "log_bytes": 66852,
+    "max_sampled_footprint_bytes": 190235416,
+    "max_sampled_rss_bytes": 333234176,
+    "memory_hard_cap": false,
+    "memory_stop_threshold_bytes": 536870912,
+    "peak_basis": "process-wide child maximum; one solver child per production worker",
+    "pid": 54105,
+    "pressure_flags_seen": [
+      1
+    ],
+    "pressure_monitor": "Darwin sysctl dispatch flag",
+    "process_child_lifetime_max_rss_bytes": 339853312,
+    "reason": "solver_exit_1",
+    "status": "stopped"
+  },
+  "native_su2_export_present": false,
+  "worker_result_present": false,
+  "accepted_result_present": false,
+  "independent_fine_mesh_checks": "UNRUN; count guard prevented export",
+  "source_hashes_before": {
+    "src/aeroworkbench/adapters/fluid_mesh.py": "1fc0370c46de0da711396acf65c9f6b1b6621d711fe7e1d8bc8e62c0f07703c8",
+    "src/aeroworkbench/adapters/gmsh.py": "3c88f6011b80866ceb444e1d0c6bebe54a6d6ec090a1707e76387123e724efc7",
+    "src/aeroworkbench/domain/meshing.py": "40c848db39df64670625d81cc1a8badc996f5aa7261f2ae8677d8dc38acaea91",
+    "src/aeroworkbench/workers/gmsh.py": "320be0335cbb84aa7edd4e0ef80639035cd137066175b0321aeb027fda7bd7de",
+    "src/aeroworkbench/workers/gmsh_native.py": "3205368f72c93eeba907ee053c3816b80d02cafcc8abb29bd05e2194a9853d7e"
+  },
+  "source_hashes_after": {
+    "src/aeroworkbench/adapters/fluid_mesh.py": "1fc0370c46de0da711396acf65c9f6b1b6621d711fe7e1d8bc8e62c0f07703c8",
+    "src/aeroworkbench/adapters/gmsh.py": "3c88f6011b80866ceb444e1d0c6bebe54a6d6ec090a1707e76387123e724efc7",
+    "src/aeroworkbench/domain/meshing.py": "40c848db39df64670625d81cc1a8badc996f5aa7261f2ae8677d8dc38acaea91",
+    "src/aeroworkbench/workers/gmsh.py": "320be0335cbb84aa7edd4e0ef80639035cd137066175b0321aeb027fda7bd7de",
+    "src/aeroworkbench/workers/gmsh_native.py": "3205368f72c93eeba907ee053c3816b80d02cafcc8abb29bd05e2194a9853d7e"
+  },
+  "source_hashes_unchanged_during_fine": true,
+  "same_source_hashes_as_coarse": true,
+  "input_inventory": [
+    {
+      "bytes": 370,
+      "name": "geometry.json",
+      "role": "geometry",
+      "sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1"
+    },
+    {
+      "bytes": 339846,
+      "name": "surface.brep",
+      "role": "geometry",
+      "sha256": "4e81448d74660e63792fe281a9851190034f197f5b59a1a7c06a46edef77914e"
+    },
+    {
+      "bytes": 2265,
+      "name": "source.json",
+      "role": "reference",
+      "sha256": "6d18614cd0ee8e8e0798d632a6d07ab00fe5d2eeefff6a680e7445e27f7394e6"
+    },
+    {
+      "bytes": 12815,
+      "name": "mesh-plan.json",
+      "role": "reference",
+      "sha256": "45f4cc9f84c4046f85a7310728bdcaa28b0dbe0c73951d4b75ffb29c7601e691"
+    },
+    {
+      "bytes": 15384,
+      "name": "gmsh-runtime.json",
+      "role": "reference",
+      "sha256": "05bb8d7677b0a0a5fa2f9273464105c46ea0355491ce68b7b8fccb727f2a578b"
+    }
+  ],
+  "no_CFD_run": true
+}

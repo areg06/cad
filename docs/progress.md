@@ -2063,3 +2063,67 @@ Changed: domain meshing/cfd analysis frame, native source capture, independent
 mesh parser/tests, preregistered source/research/runtime/plan and environment.
 Next action: coarse/fine native spike and independent SU2 verification, or exact
 documented limitation plus supported import route. Next eligible remains30.
+
+## Prompt30 - Captured-wing fluid mesh, final acceptance
+
+Date: 2026-11-16. Status: PASS for the original page 35 gate: one usable labeled
+bounded Euler/slip fluid mesh is demonstrated. Initial coarse quality and fine
+cell-budget failures remain preserved; no flow or viscous-layer claim follows.
+
+- PASS(actual source/runtime): FreeCAD main-thread console capture of the saved
+  selected wing, closed/valid 1 solid/1 shell; 322 faces/720 edges, unchanged source
+  project/manifest. Gmsh 4.15.2/OCC 7.8.1 arm64 SDK/API/export and license/source
+  compatibility verified. Original unsupported CenterOfMass capture failure is
+  retained; final CenterOfGravity capture includes explicit unit/frame landmarks.
+- FAIL(actual baseline coarse, retained): 29,782 tets/7,211 nodes; 34 positive cells
+  near sharp tip trailing edges below frozen mean-ratio 0.01; minimum 0.000814451.
+  Labels/topology/volume/off-wall coverage pass. Completed execution keeps
+  numerical failed/engineering not_established/physical not_validated receipt.
+- FAIL(actual baseline fine, retained): 119,709 tets/24,436 nodes exceed the original
+  80,000-cell cap before export. No SU2 file, worker result or accepted result;
+  independent fine quality/tag checks UNRUN. Native 3.017 s/339,853,312 B peak.
+- PASS(actual separately preregistered candidate): base plan 45f4cc9f…01e691 was
+  committed 6c26960 before any mesh; candidate 04582e30…7588 committed f4015fe before
+  its one optimizer run. Only OptimizeNetgen 0→1 changed; original sizes/source/
+  model/criteria/caps unchanged. Live-OCC one-pass Netgen yields 27,825 tets/
+  7,039 nodes, min mean-ratio 0.0314989 and boundary triangle quality 0.00692245.
+  All 9 checks pass: positive connected volume/complete labels/volume closure,
+  wall bounds, every farfield triangle on one of six declared planes, quality,
+  all 8,544 wall faces with positive off-wall-node candidates. Exact coordinate/
+  oriented-triangle/physical-group signature cc2baa52…009c0 unchanged before/
+  after optimization. Stable fluid1/wall11/farfield12 mappings retained; SU2
+  marker names independently read. Native 3.373 s/329,711,616 B lifetime peak RSS,
+  pressure 1 throughout, 1,522,466 B workfiles; no remaining owned processes.
+- PASS(read-only import): actual saved coarse remains FAIL and candidate PASS
+  under original policy, through both inspector and saved CLI. Metadata is
+  caller-declared/hash-bound; no live-CAD observation or per-triangle BREP
+  projection. Prism parsing exists but no registered shape/viscous-layer policy
+  permits approval. Ambiguous/missing farfield-plane matches are rejected.
+- PASS(automated): 214 core tests in developer 3.13.0/embedded 3.13.18/isolated worker
+  3.13.0;3 MCP SDK tests. New contract/topology/quality/signature/import tests are
+  SYNTHETIC, distinct from actual native mesh evidence. All three retained jobs'
+  input hashes and accepted receipt/artifact contracts independently verify.
+- PASS(artifacts/static):117 saved files/9,838,165B with self-excluding hash
+  inventory;93 original case copies and8 import report/metadata copies match
+  source bytes. Both final actual mesh/quality/spacing PNGs visually reviewed,
+  with the capped fine case explicitly UNEXPORTED. Embedded Python3.13.18,
+  Matplotlib3.11.2/NumPy2.5.3;185Python files Ruff/format and221Python/macro
+  files Python3.10 syntax PASS. No further native mesh/CFD runs were added.
+- PASS(preservation): source pair/global preferences hashes and modes unchanged;
+  strict/deep FreeCAD signature 0 after three console captures, no bytecode move
+  needed. All five candidate execution-source hashes still match actual run.
+
+Changed: isolated Gmsh capture/native/parent workers, external SU2 import
+inspector, standalone generate/inspect CLI, domain/source/reader support and
+tests, actual cases/plots/provenance, workflow/units/environment and decisions.
+Evidence: prompt30-source-capture, feasibility, retained-job-verification,
+import-cli, core-developer/embedded/worker, sdk, preservation and artifacts JSON;
+[workflow](meshing.md), [saved cases](../examples/meshing/README.md).
+
+Limits: Euler geometric mesh only; no 3D CFD run, grid/domain sensitivity,
+asymptotic range, experimental comparison, actual y+, viscous layer, global cell
+intersection search, arbitrary-aircraft robustness or physical validation.
+Fine export is capped, not a successful refinement study. Candidate exact source
+bytes are archived; earlier baseline changed implementation bytes were not
+separately archived, with observed before/after hashes retained. No publication,
+upload, purchase, remote execution or physical manufacture. Next eligible: **31**.

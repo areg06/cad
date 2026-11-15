@@ -1,0 +1,71 @@
+"""Run one frozen prompt30 case through the ordinary trusted job manager."""
+
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import time
+from contextlib import closing
+from pathlib import Path
+
+from aeroworkbench.adapters.gmsh import GmshRuntime, capture_case
+from aeroworkbench.adapters.job_store import read_json, write_json
+from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+from aeroworkbench.domain.meshing import SlipMeshSettings
+from aeroworkbench.workers.manager import JobManager
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--divisions", type=int, choices=(8, 16), required=True)
+    args = parser.parse_args()
+    directory = args.directory.resolve()
+    directory.mkdir(parents=True, exist_ok=False)
+    sdk = ROOT / ".deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk"
+    runtime = GmshRuntime(str(sdk), "05bb8d7677b0a0a5fa2f9273464105c46ea0355491ce68b7b8fccb727f2a578b",
+                          "a90b1e8189b52b15f97b939ed90b7b55c0f4c60416de53493b374f4fc193b6f0",
+                          "f4b0935cebde899750293d87a643090e5ea33c9b18d249267f507db68a0e01c3",
+                          "def0f5c10988a986e5e879b3db9669d8fe016a81e2d994bbaf2b8497c6b8a58a")
+    files = [ROOT / ("src/aeroworkbench/" + name) for name in
+             ("adapters/gmsh.py", "workers/gmsh.py", "workers/gmsh_native.py", "adapters/fluid_mesh.py", "domain/meshing.py")]
+    report = {"status": "starting", "divisions": args.divisions,
+              "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+              "source_code_sha256_before": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
+              "pressure_before": memory_pressure_flag(), "disk_free_before": shutil.disk_usage(ROOT).free}
+    try:
+        if report["pressure_before"] != 1 or report["disk_free_before"] < 512 * 1024 * 1024:
+            raise ValueError("Resource prerequisite not met; no mesh launched")
+        spec, sources = capture_case(directory / "capture", runtime, args.source.resolve(), SlipMeshSettings(args.divisions))
+        report.update(job_id=spec.id, fingerprint=spec.fingerprint)
+        write_json(directory / "run.json", report)
+        with closing(JobManager(directory / "jobs", adapters=(runtime.adapter,), worker_python=sys.executable)) as manager:
+            manager.note_geometry(spec.geometry)
+            manager.note_settings(spec.case_id, spec.settings_digest)
+            identifier, created = manager.submit(spec, sources)
+            if not created:
+                raise ValueError("Fresh independently owned mesh job required")
+            print(json.dumps({"event": "started", "job_id": identifier, "path": str(directory / "jobs" / identifier)}), flush=True)
+            started = time.monotonic()
+            record = manager.wait(identifier, timeout=spec.timeout_s + 10)
+            report.update(state=record["state"], record=record, result=manager.store.result(identifier), elapsed_s=time.monotonic() - started)
+            report["status"] = "COMPLETED" if record["state"] == "completed" else "FAILED"
+            if record["state"] == "completed":
+                report["analysis"] = read_json(directory / "jobs" / identifier / "work/mesh-results.json")
+    except BaseException as exc:
+        report.update(status="FAILED", error_type=type(exc).__name__, error=str(exc))
+        raise
+    finally:
+        report.update(pressure_after=memory_pressure_flag(), disk_free_after=shutil.disk_usage(ROOT).free,
+                      source_code_sha256_after={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files})
+        write_json(directory / "run.json", report)
+        print(json.dumps({k: v for k, v in report.items() if k not in ("record", "result", "analysis", "source_code_sha256_before", "source_code_sha256_after")}), flush=True)
+
+
+if __name__ == "__main__":
+    main()

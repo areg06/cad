@@ -178,3 +178,13 @@ GPLv2-or-later with its named-library linking exception is recorded; no
 distribution/commercial-licensing conclusion or purchase is made. Mesh generation
 and SU2 export were unrun at this preparation checkpoint. One heavy process,
 normal system-pressure guard and explicit one-thread settings remain required.
+
+Prompt30 subsequently demonstrated actual serial Gmsh mesh generation/SU2 export
+and independent verification. Baseline coarse failed the fixed quality screen;
+baseline fine stopped at its80,000-cell cap. The separately registered one-pass
+Netgen candidate passed unchanged criteria with27,825tets/7,039nodes,3.373s and
+329,711,616B lifetime peak native-child RSS, pressure1 throughout. This is a
+bounded geometry-only Euler mesh, with no3D flow solve, viscous layer or larger
+workload memory claim. See [meshing workflow](meshing.md). Source project and
+global preferences remain byte-identical; strict FreeCAD signature passes after
+the three console source captures, with no added-bytecode relocation required.

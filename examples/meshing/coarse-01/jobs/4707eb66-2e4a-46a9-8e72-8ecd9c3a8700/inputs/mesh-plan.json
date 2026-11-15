@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "registered_utc": "2026-11-15T22:43:35.360036+00:00",
+  "actual_mesh_generation_jobs_seen": 0,
+  "scope": "selected saved simple full-wing Euler/slip geometry-to-mesh feasibility; no viscous/RANS adequacy claim",
+  "geometry": {
+    "geometry": {
+      "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+      "revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+      "sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1",
+      "representation": "canonical_project_geometry",
+      "length_unit": "mm",
+      "frame": "aircraft_frd",
+      "angle_unit": "deg"
+    },
+    "component_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+    "brep_sha256": "4e81448d74660e63792fe281a9851190034f197f5b59a1a7c06a46edef77914e",
+    "brep_bytes": 339846,
+    "bounds_cad_mm": [
+      -200.0000001,
+      -550.0000001,
+      -11.997686796253598,
+      1.0000000007157931e-07,
+      550.0000001,
+      11.997686796253598
+    ],
+    "center_cad_mm": [
+      -69.61935278738255,
+      1.7117263997862027e-15,
+      1.3857386501892378e-17
+    ],
+    "volume_mm3": 2346361.313076025,
+    "area_mm2": 361290.227866273,
+    "face_count": 322,
+    "edge_count": 720,
+    "min_edge_mm": 0.186899687335473,
+    "root_chord_mm": 200.0,
+    "landmarks": [
+      [
+        "right_root_le",
+        [
+          -0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      [
+        "right_root_te",
+        [
+          0.2,
+          -0.0,
+          0.0
+        ]
+      ],
+      [
+        "right_mid_le",
+        [
+          -0.0,
+          0.275,
+          0.0
+        ]
+      ],
+      [
+        "right_mid_te",
+        [
+          0.16,
+          0.275,
+          0.0
+        ]
+      ],
+      [
+        "right_tip_le",
+        [
+          -0.0,
+          0.55,
+          0.0
+        ]
+      ],
+      [
+        "right_tip_te",
+        [
+          0.12,
+          0.55,
+          0.0
+        ]
+      ],
+      [
+        "left_root_le",
+        [
+          -0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      [
+        "left_root_te",
+        [
+          0.2,
+          -0.0,
+          0.0
+        ]
+      ],
+      [
+        "left_mid_le",
+        [
+          -0.0,
+          -0.275,
+          0.0
+        ]
+      ],
+      [
+        "left_mid_te",
+        [
+          0.16,
+          -0.275,
+          0.0
+        ]
+      ],
+      [
+        "left_tip_le",
+        [
+          -0.0,
+          -0.55,
+          0.0
+        ]
+      ],
+      [
+        "left_tip_te",
+        [
+          0.12,
+          -0.55,
+          0.0
+        ]
+      ]
+    ],
+    "source_frame": "cad_flu",
+    "source_length_unit": "mm",
+    "target_frame": "cfd_aft_right_up",
+    "target_length_unit": "m",
+    "landmark_frame": "cfd_aft_right_up",
+    "landmark_length_unit": "m"
+  },
+  "source_native_sha256": "d8a79d2304f10fbbbf22ca4ff21bbfb6b01eb0b283d7990a4c1ea0a707fffe7c",
+  "source_manifest_sha256": "197d1dc4be3ed6abfc0a81a170b9d0c3208662d0754c9d1961d87e9188a3efa3",
+  "source_inputs": {
+    "source.json": {
+      "bytes": 2265,
+      "sha256": "6d18614cd0ee8e8e0798d632a6d07ab00fe5d2eeefff6a680e7445e27f7394e6"
+    },
+    "surface.brep": {
+      "bytes": 339846,
+      "sha256": "4e81448d74660e63792fe281a9851190034f197f5b59a1a7c06a46edef77914e"
+    },
+    "geometry.json": {
+      "bytes": 370,
+      "sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1"
+    }
+  },
+  "runtime_receipt_sha256": "05bb8d7677b0a0a5fa2f9273464105c46ea0355491ce68b7b8fccb727f2a578b",
+  "source_research_sha256": "0e577707d45517ce1c1816ca04a59f4412618810b39e971cda05632b63b909f7",
+  "cases": {
+    "coarse": {
+      "settings": {
+        "chord_divisions": 8,
+        "max_cells": 80000,
+        "max_nodes": 30000
+      },
+      "plan": {
+        "model": "Euler",
+        "wall_treatment": "inviscid_slip",
+        "frame": "cfd_aft_right_up",
+        "length_unit": "m",
+        "y_plus_target": null,
+        "boundary_layer": "not_applicable_to_inviscid_Euler; no viscous layer claim",
+        "initial_spacing_assumption": "isotropic geometric target chord/divisions",
+        "wall_size_m": 0.025,
+        "far_size_m": 0.4,
+        "distance_min_m": 0.05,
+        "distance_max_m": 0.6000000000000001,
+        "distance_sampling": 20,
+        "distance_method": "Gmsh sampled surface point cloud; not exact distance",
+        "algorithm_2d": 6,
+        "algorithm_3d": 1,
+        "optimize": 1,
+        "optimize_netgen": 0,
+        "size_from_points": 0,
+        "size_from_curvature": 0,
+        "extend_size_from_boundary": 0,
+        "save_all": 0,
+        "export_scaling_factor": 1,
+        "farfield_bounds_m": [
+          -1.0000000001,
+          -1.5500000000999998,
+          -1.0119976867962537,
+          2.2000000001,
+          1.5500000000999998,
+          1.0119976867962537
+        ],
+        "stable_regions": {
+          "fluid": [
+            3,
+            1
+          ],
+          "wall": [
+            2,
+            11
+          ],
+          "farfield": [
+            2,
+            12
+          ]
+        },
+        "bounds_tolerance_m": 5e-07,
+        "geometry_relative_tolerance": 1e-06,
+        "min_tet_mean_ratio": 0.01,
+        "min_surface_triangle_quality": 0.005,
+        "max_cells": 80000,
+        "max_nodes": 30000,
+        "threads": 1,
+        "element_order": 1
+      }
+    },
+    "fine": {
+      "settings": {
+        "chord_divisions": 16,
+        "max_cells": 80000,
+        "max_nodes": 30000
+      },
+      "plan": {
+        "model": "Euler",
+        "wall_treatment": "inviscid_slip",
+        "frame": "cfd_aft_right_up",
+        "length_unit": "m",
+        "y_plus_target": null,
+        "boundary_layer": "not_applicable_to_inviscid_Euler; no viscous layer claim",
+        "initial_spacing_assumption": "isotropic geometric target chord/divisions",
+        "wall_size_m": 0.0125,
+        "far_size_m": 0.4,
+        "distance_min_m": 0.05,
+        "distance_max_m": 0.6000000000000001,
+        "distance_sampling": 20,
+        "distance_method": "Gmsh sampled surface point cloud; not exact distance",
+        "algorithm_2d": 6,
+        "algorithm_3d": 1,
+        "optimize": 1,
+        "optimize_netgen": 0,
+        "size_from_points": 0,
+        "size_from_curvature": 0,
+        "extend_size_from_boundary": 0,
+        "save_all": 0,
+        "export_scaling_factor": 1,
+        "farfield_bounds_m": [
+          -1.0000000001,
+          -1.5500000000999998,
+          -1.0119976867962537,
+          2.2000000001,
+          1.5500000000999998,
+          1.0119976867962537
+        ],
+        "stable_regions": {
+          "fluid": [
+            3,
+            1
+          ],
+          "wall": [
+            2,
+            11
+          ],
+          "farfield": [
+            2,
+            12
+          ]
+        },
+        "bounds_tolerance_m": 5e-07,
+        "geometry_relative_tolerance": 1e-06,
+        "min_tet_mean_ratio": 0.01,
+        "min_surface_triangle_quality": 0.005,
+        "max_cells": 80000,
+        "max_nodes": 30000,
+        "threads": 1,
+        "element_order": 1
+      }
+    }
+  },
+  "resources": {
+    "timeout_s": 120,
+    "sampled_native_memory_stop_bytes": 536870912,
+    "estimated_worker_memory_bytes": 536870912,
+    "normal_pressure_dispatch_flag": 1,
+    "one_heavy_job": true,
+    "work_file_total_limit_bytes": 8388608,
+    "hard_os_memory_cap": false
+  },
+  "independent_checks": [
+    "exact SI transform source bounds/landmarks/area/volume",
+    "single fluid cavity volume and removal of solid tool",
+    "nonempty stable physical fluid1/wall11/farfield12, full wing/no symmetry boundary",
+    "independent SU2 explicit IDs/connectivity/positive cells/all exterior faces labeled",
+    "discrete/OCC fluid volume agreement relative1e-6",
+    "tet mean-ratio>=.01 and boundary triangle quality>=.005 geometric screening",
+    "actual off-wall NODE normal distances and coverage; no centroid factor",
+    "coarse-to-fine counts and quality recorded; mesh suitability is separate from flow convergence"
+  ],
+  "wall_treatment_and_spacing": {
+    "selected": "Euler inviscid slip wall",
+    "physical_yplus_target": null,
+    "actual_initial_target": "geometric chord/8 then chord/16; scalar size field, not layered first-node control",
+    "actual_diagnostics": "off-wall node normal heights from independently parsed wall-adjacent cells",
+    "unselected_viscous_planning_example": {
+      "classification": "SYNTHETIC ASSUMPTIONS; NOT selected3D case, measured atmosphere, CFD result or mesh acceptance target",
+      "U_inf_m_s": 30.0,
+      "rho_kg_m3": 1.225,
+      "mu_Pa_s": 1.7894e-05,
+      "assumed_Cf": 0.005,
+      "target_yplus": 1.0,
+      "nu_m2_s": 1.4607346938775508e-05,
+      "u_tau_m_s": 1.5,
+      "first_off_wall_node_distance_m": 9.738231292517005e-06,
+      "tau_assumption": "Cf is a declared guess, not an experimentally fitted result or universal correlation. Must be replaced/justified for chosen case and checked after solving.",
+      "calculated_first_node_spacing_m": 9.738231292517005e-06
+    }
+  },
+  "viscous_boundary_layer_scope": {
+    "BoundaryLayer_field": "The mesh-size BoundaryLayer field is explicitly2D-only in the4.15.2 manual. Ordinary Distance/Threshold tetra refinement is isotropic mesh sizing, not evidence of a viscous BL mesh.",
+    "three_dimensional_capability": "3D topological normal extrusion exists via model.geo.extrudeBoundaryLayer. The official naca_boundary_layer_3d.py builds OCC wing surfaces and then calls the built-in geo API on them, so OCC-based surfaces are not categorically unsupported.",
+    "official_example_scope": "Special NACA0012 wing with rounded TE and rounded tip, explicit layer heights and manually constructed symmetry plane/farfield/core volume. It demonstrates a tool capability, not automatic robustness for arbitrary imported CAD or our sharp/tapered wing.",
+    "example_source": "naca_boundary_layer_3d.py:100-178; copied unmodified from release archive. Its exampleN10/r2/firstheight1.7e-5 are not adopted as target settings.",
+    "necessary_actual_spike_checks": [
+      "Layer extrusion points into fluid, not into wing; direction follows signed source normals and must be checked",
+      "Every intended viscous wall has first-layer coverage; no gaps at LE/TE/root/tip and no negative or intersecting layers",
+      "Measured first off-wall node distance, actual layer counts, adjacent height ratios and total thickness distributions",
+      "Positive Jacobians/signed volumes, acceptable skewness/nonorthogonality and retained surface fidelity; prism/transition/tet connectivity closes",
+      "Layer envelope and core volume conform, wall/farfield/symmetry identities survive merge/export",
+      "For an eventual viscous solve, actual Y_PLUS and solver/model-specific wall-resolution diagnostics; geometrical target alone is a prediction, not achieved flow y+"
+    ],
+    "conservative_current_claim": "Demonstrate geometry\u2192labeled inviscid Euler/slip fluid tetra mesh if feasible; explicitly retain unverified viscous BL limitations. A precise automatic imported-wing BL limitation can satisfy page35 without changing wall treatment to fabricate adequacy."
+  },
+  "external_import_route": {
+    "selected_supported_format_route": "Native ASCII SU2 with original node/cell connectivity and named wall/farfield/(symmetry) markers; include geometry revision/hash, meter/frame transform, solver/model/wall assumptions and layer metadata.",
+    "tool_capability_source": "Cadence Pointwise official SU2 exporter documents2D/3D unstructured export; SU2 official mesh documentation lists Pointwise and Gmsh nativeSU2 support. This names a documented external route only; no product was installed/purchased/used and no design was uploaded.",
+    "primary_urls": [
+      "https://www.cadence.com/doc/user-manual/file/export/cae/su2.html",
+      "https://su2code.github.io/docs_v7/Mesh-File/"
+    ],
+    "available_open_route": "Custom local Gmsh4.15.2 topological BL/core construction following official3Dexample, with selected CAD topology adaptation and validation, can be developed separately; it is not yet a generic importer or demonstrated on this wing.",
+    "current_SU2_binary_caveat": "Prompt29 SU2 was built with CGNS disabled. Do not offer CGNS ingestion by this captured binary without a separately configured/verified candidate runtime. Prefer nativeSU2.",
+    "acceptance_requirements": "AeroWorkbench external/import capability is pending until the actual external file passes bounded supported-cell parser, exact tag/connectivity/volume/frame checks, geometry binding and actual near-wall/layer diagnostics. A tetra-only parser cannot claim a prism/hex BL import pass. Never relabel unsupported/stripped hybrid cells as supported tetra output."
+  },
+  "physical_validation": "not_validated"
+}

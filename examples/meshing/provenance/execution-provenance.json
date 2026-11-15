@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source_copy_scope": "Five exact candidate execution source files; original baseline source hashes remain in their immutable run.json files",
+  "historical_source_copies": [
+    {
+      "executed_source": "src/aeroworkbench/adapters/gmsh.py",
+      "path": "provenance/source-netgen/adapters/gmsh.py.txt",
+      "sha256": "f4cfec9051d7eccfb549079a4cb8886b01b9aee52062b7c53711e2a2951af41a",
+      "bytes": 13648
+    },
+    {
+      "executed_source": "src/aeroworkbench/workers/gmsh.py",
+      "path": "provenance/source-netgen/workers/gmsh.py.txt",
+      "sha256": "ecb0851d438d1f43d22e1260a739de4c397fa59864bafe60d635dbdbb760d8c3",
+      "bytes": 13100
+    },
+    {
+      "executed_source": "src/aeroworkbench/workers/gmsh_native.py",
+      "path": "provenance/source-netgen/workers/gmsh_native.py.txt",
+      "sha256": "ead0d36a2f6f36ead11ed35ce4b7eb21f3d1959b24719721bbf75da86b23c35d",
+      "bytes": 20536
+    },
+    {
+      "executed_source": "src/aeroworkbench/adapters/fluid_mesh.py",
+      "path": "provenance/source-netgen/adapters/fluid_mesh.py.txt",
+      "sha256": "1fc0370c46de0da711396acf65c9f6b1b6621d711fe7e1d8bc8e62c0f07703c8",
+      "bytes": 22812
+    },
+    {
+      "executed_source": "src/aeroworkbench/domain/meshing.py",
+      "path": "provenance/source-netgen/domain/meshing.py.txt",
+      "sha256": "40c848db39df64670625d81cc1a8badc996f5aa7261f2ae8677d8dc38acaea91",
+      "bytes": 8800
+    }
+  ],
+  "runner_copies": [
+    {
+      "original_path": "tmp/prompt30/runtime/run_case-before-netgen.py",
+      "path": "provenance/run_case_baseline.py.txt",
+      "sha256": "b4070bdb09778f3021ba88f21949ba7198751be14f16e48da3a7d7b60920ff8b",
+      "bytes": 4170
+    },
+    {
+      "original_path": "tmp/prompt30/runtime/run_case.py",
+      "path": "provenance/run_case_netgen.py.txt",
+      "sha256": "00b369e84d6cd704f82aa6cb99fb468e5e96a27d26171e85f01ec206df436deb",
+      "bytes": 4380
+    }
+  ]
+}

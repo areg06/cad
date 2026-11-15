@@ -1,0 +1,245 @@
+{
+  "status": "PASS",
+  "kind": "prompt30 original completion gate; one actual usable labeled bounded Euler mesh demonstrated",
+  "original_gate": "usable labeled fluid mesh OR precise meshing limitation",
+  "source_capture": "docs/evidence/prompt30-source-capture.json",
+  "base_plan": {
+    "path": "benchmarks/meshing/plan.json",
+    "sha256": "45f4cc9f84c4046f85a7310728bdcaa28b0dbe0c73951d4b75ffb29c7601e691",
+    "commit": "6c26960e7f84b61dad075b4ac8b58923de27884e",
+    "before_native_meshing": true
+  },
+  "candidate": {
+    "path": "benchmarks/meshing/netgen-candidate.json",
+    "sha256": "04582e30f40c697e971e8dc44ea63ed1833a117cb3a90162c92985c3c99a7588",
+    "commit": "f4015fe",
+    "before_optimizer_experiments": true,
+    "only_plan_change": "Mesh.OptimizeNetgen0->1; baseline settings/criteria/caps unchanged"
+  },
+  "actual_native_mesh_attempts": 3,
+  "CFD_flow_runs": 0,
+  "attempts": [
+    {
+      "case": "coarse-01",
+      "execution_state": "completed",
+      "numerical_status": "failed",
+      "cells": 29782,
+      "nodes": 7211,
+      "tet_quality_min": 0.0008144509423991096,
+      "surface_quality_min": 0.006922453542591322,
+      "wall_spacing": {
+        "covered_faces": 8544,
+        "faces": 8544,
+        "limits": "mesh-face mean normal/plane diagnostic; not SU2 nearest-neighbor selection, CAD wall distance or actual flow y+",
+        "max_first_height": 0.046343318181545204,
+        "median_first_height": 0.025504328717742133,
+        "method": "first positive normal projection of adjacent offwall VERTICES, excluding all wall nodes; no centroid factor",
+        "min_first_height": 0.009748561930763676,
+        "missing_faces": 0,
+        "nonpositive_candidates": 0
+      },
+      "checks": [
+        {
+          "name": "exported_farfield_bounds_m",
+          "status": "passed"
+        },
+        {
+          "name": "exported_wall_bounds_m",
+          "status": "passed"
+        },
+        {
+          "name": "linear_tet_mean_ratio",
+          "status": "failed"
+        },
+        {
+          "name": "boundary_triangle_quality",
+          "status": "passed"
+        },
+        {
+          "name": "offwall_node_coverage",
+          "status": "passed"
+        },
+        {
+          "name": "positive_offwall_normal_candidates",
+          "status": "passed"
+        },
+        {
+          "name": "discrete_fluid_volume_matches_OCC",
+          "status": "passed"
+        }
+      ],
+      "execution": {
+        "elapsed_s": 2.031097042025067,
+        "exit_code": 0,
+        "group": "inherits worker supervisor group",
+        "log_bytes": 64242,
+        "max_sampled_footprint_bytes": 197362456,
+        "max_sampled_rss_bytes": 320389120,
+        "memory_hard_cap": false,
+        "memory_stop_threshold_bytes": 536870912,
+        "peak_basis": "process-wide child maximum; one solver child per production worker",
+        "pid": 53674,
+        "pressure_flags_seen": [
+          1
+        ],
+        "pressure_monitor": "Darwin sysctl dispatch flag",
+        "process_child_lifetime_max_rss_bytes": 320405504,
+        "status": "executed_not_yet_numerically_validated"
+      }
+    },
+    {
+      "case": "fine-01",
+      "execution_state": "failed",
+      "numerical_status": "FAIL_CELL_CAP",
+      "generated_tetrahedra": 119709,
+      "export_present": false,
+      "independent_mesh_checks": "UNRUN; export prevented by original cell cap",
+      "execution": {
+        "elapsed_s": 3.0170527909649536,
+        "exit_code": 1,
+        "group": "inherits worker supervisor group",
+        "log_bytes": 66852,
+        "max_sampled_footprint_bytes": 190235416,
+        "max_sampled_rss_bytes": 333234176,
+        "memory_hard_cap": false,
+        "memory_stop_threshold_bytes": 536870912,
+        "peak_basis": "process-wide child maximum; one solver child per production worker",
+        "pid": 54105,
+        "pressure_flags_seen": [
+          1
+        ],
+        "pressure_monitor": "Darwin sysctl dispatch flag",
+        "process_child_lifetime_max_rss_bytes": 339853312,
+        "reason": "solver_exit_1",
+        "status": "stopped"
+      }
+    },
+    {
+      "case": "netgen-01",
+      "execution_state": "completed",
+      "numerical_status": "passed",
+      "cells": 27825,
+      "nodes": 7039,
+      "tet_quality_min": 0.03149892321372288,
+      "surface_quality_min": 0.006922453542591322,
+      "wall_spacing": {
+        "covered_faces": 8544,
+        "faces": 8544,
+        "limits": "mesh-face mean normal/plane diagnostic; not SU2 nearest-neighbor selection, CAD wall distance or actual flow y+",
+        "max_first_height": 0.031805076575161004,
+        "median_first_height": 0.016565891658341478,
+        "method": "first positive normal projection of adjacent offwall VERTICES, excluding all wall nodes; no centroid factor",
+        "min_first_height": 0.0006094224165048566,
+        "missing_faces": 0,
+        "nonpositive_candidates": 0
+      },
+      "checks": [
+        {
+          "name": "netgen_exact_boundary_preservation",
+          "status": "passed"
+        },
+        {
+          "name": "exported_farfield_bounds_m",
+          "status": "passed"
+        },
+        {
+          "name": "every_farfield_face_on_declared_box",
+          "status": "passed"
+        },
+        {
+          "name": "exported_wall_bounds_m",
+          "status": "passed"
+        },
+        {
+          "name": "linear_tet_mean_ratio",
+          "status": "passed"
+        },
+        {
+          "name": "boundary_triangle_quality",
+          "status": "passed"
+        },
+        {
+          "name": "offwall_node_coverage",
+          "status": "passed"
+        },
+        {
+          "name": "positive_offwall_normal_candidates",
+          "status": "passed"
+        },
+        {
+          "name": "discrete_fluid_volume_matches_OCC",
+          "status": "passed"
+        }
+      ],
+      "execution": {
+        "elapsed_s": 3.373233792022802,
+        "execution_source_sha256": {
+          "adapters/fluid_mesh.py": "1fc0370c46de0da711396acf65c9f6b1b6621d711fe7e1d8bc8e62c0f07703c8",
+          "adapters/gmsh.py": "f4cfec9051d7eccfb549079a4cb8886b01b9aee52062b7c53711e2a2951af41a",
+          "domain/meshing.py": "40c848db39df64670625d81cc1a8badc996f5aa7261f2ae8677d8dc38acaea91",
+          "workers/gmsh.py": "ecb0851d438d1f43d22e1260a739de4c397fa59864bafe60d635dbdbb760d8c3",
+          "workers/gmsh_native.py": "ead0d36a2f6f36ead11ed35ce4b7eb21f3d1959b24719721bbf75da86b23c35d"
+        },
+        "exit_code": 0,
+        "group": "inherits worker supervisor group",
+        "log_bytes": 67243,
+        "max_sampled_footprint_bytes": 184566528,
+        "max_sampled_rss_bytes": 329711616,
+        "memory_hard_cap": false,
+        "memory_stop_threshold_bytes": 536870912,
+        "peak_basis": "process-wide child maximum; one solver child per production worker",
+        "pid": 54967,
+        "pressure_flags_seen": [
+          1
+        ],
+        "pressure_monitor": "Darwin sysctl dispatch flag",
+        "process_child_lifetime_max_rss_bytes": 329711616,
+        "status": "executed_not_yet_numerically_validated"
+      }
+    }
+  ],
+  "successful_boundary_preservation": "cc2baa52ad930240a53b5046fb186eeea63a0c789054383cae9d5231f46009c0",
+  "original_failed_attempts_preserved": true,
+  "original_acceptance_thresholds_unchanged": true,
+  "read_only_import_route": {
+    "status": "PASS",
+    "coarse": "FAIL quality retained",
+    "candidate": "PASS bounded Euler geometric policy",
+    "CLI_evidence": "docs/evidence/prompt30-import-cli.json",
+    "per_triangle_BREP_conformity": "not_verified; caller-declared hash-bound source metadata"
+  },
+  "retained_job_hash_contracts": "docs/evidence/prompt30-retained-job-verification.json",
+  "physical_validation": "not_validated",
+  "engineering_validity": "not_established",
+  "viscous_boundary_layer_resolution": "not_established; no selected viscous model or y+ target",
+  "fine_grid_assessment": "UNRUN after cell cap; no grid-convergence claim",
+  "arbitrary_aircraft_robustness": "not_established",
+  "GUI_observation": "not_performed in30; native source console and external mesher API only",
+  "next_eligible_prompt": 31,
+  "automated_checks": {
+    "core_tests_each_runtime": 214,
+    "runtimes": [
+      "developer3.13.0",
+      "embedded3.13.18",
+      "isolatedworker3.13.0"
+    ],
+    "SDK_tests": 3,
+    "python_lint_format_files": 185,
+    "Python3_10_syntax_python_and_macro_files": 221,
+    "all_status": "PASS",
+    "evidence": [
+      "prompt30-core-developer.json",
+      "prompt30-core-embedded.json",
+      "prompt30-core-worker.json",
+      "prompt30-sdk.json",
+      "prompt30-static.json"
+    ]
+  },
+  "artifacts": {
+    "files": 117,
+    "bytes": 9838165,
+    "inventory_sha256": "99b57d8190b2ea0bcaba23626908b7e0b5fbc4a34e8dc3569dd45d2c80279f6a",
+    "visual_review": "PASS actual two final PNGs",
+    "evidence": "docs/evidence/prompt30-artifacts.json"
+  }
+}

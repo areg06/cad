@@ -11,9 +11,9 @@ external transports must pass through validated, unit-declared contracts.
 
 `convert(value, source, target)` supports mm/m and deg/rad explicitly. Physics
 adapters must convert length to meters and angles to radians and declare SI
-inputs/outputs. Solver axes and reference quantities must be specified separately
-by each future adapter. No solver exists yet, and no solver-frame transform is
-assumed before that solver and its conventions are selected.
+inputs/outputs. Solver axes and reference quantities are specified separately
+by each adapter; no solver-frame transform is assumed before its conventions
+are selected.
 
 ## Right-handed coordinate frames
 
@@ -78,3 +78,17 @@ this is above double-precision arithmetic noise and far below CAD/model fidelity
 Known-answer unit/angle conversions use 1e-12 m/rad absolute tolerance, and
 round trips use 1e-9 in the original units. These are arithmetic test tolerances;
 kernel, mesh, solver and physical validation need their own declared tolerances.
+
+## Prompt30 CFD mesh boundary
+
+`cfd_aft_right_up` is an explicit right-handed analysis-job frame: X aft, Y right,
+Z up. It is separate from the two-frame domain placement API. Captured raw BREP
+is CAD-FLU/mm; `p_cfd=(-x_cad,-y_cad,z_cad)*0.001`. Combined with aircraft-to-CAD,
+canonical aircraft/mm becomes `(-x_aircraft,y_aircraft,-z_aircraft)*0.001`.
+Both rotations have determinant+1. Areas/volumes scale1e-6/1e-9, and the source
+sidecar's measured landmarks separately declare that they are already CFD/m.
+
+Native SU2 mesh text encodes neither units nor canonical geometry identity.
+Require source/mesh hashes, component/revision and frame/unit metadata at capture
+or import. Geometric mesh quality and off-wall node diagnostics establish no
+actual flowy+ or viscous-layer resolution. See [meshing workflow](meshing.md).

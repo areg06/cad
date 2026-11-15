@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "engine": "Gmsh",
+  "source_version": "4.15.2",
+  "version": "4.15.2",
+  "architecture": "arm64",
+  "sdk_root": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk",
+  "binary_path": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/bin/gmsh",
+  "binary_sha256": "a90b1e8189b52b15f97b939ed90b7b55c0f4c60416de53493b374f4fc193b6f0",
+  "native_library_path": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/lib/libgmsh.4.15.2.dylib",
+  "native_library_sha256": "def0f5c10988a986e5e879b3db9669d8fe016a81e2d994bbaf2b8497c6b8a58a",
+  "api_module_path": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/lib/gmsh.py",
+  "api_module_sha256": "f4b0935cebde899750293d87a643090e5ea33c9b18d249267f507db68a0e01c3",
+  "archive_sha256": "2ebbc7c241a1681fc21e1bd32fe7f6637449bf407dbd642cf4f8751d56d46b25",
+  "archive_url": "https://gmsh.info/bin/macOS/gmsh-4.15.2-MacOSARM-sdk.tgz",
+  "archive_published_sha256_url": "https://gmsh.info/bin/macOS/gmsh-4.15.2-MacOSARM-sdk.tgz.sha256",
+  "source_archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+  "source_archive_url": "https://gmsh.info/src/gmsh-4.15.2-source.tgz",
+  "source_tag": "gmsh_4_15_2",
+  "source_commit": null,
+  "source_commit_status": "Not independently resolved; official versioned source/SDK archives and published SHA256 are pinned",
+  "source_file_matches": {
+    "lib/gmsh.py": {
+      "source_archive_member": "api/gmsh.py",
+      "sha256": "f4b0935cebde899750293d87a643090e5ea33c9b18d249267f507db68a0e01c3",
+      "source_sha256": "f4b0935cebde899750293d87a643090e5ea33c9b18d249267f507db68a0e01c3",
+      "matches": true
+    },
+    "share/doc/gmsh/LICENSE.txt": {
+      "source_archive_member": "LICENSE.txt",
+      "sha256": "32085d8c954e2e22dc667c089f360049e8f1af955f946fb0a18f29d70390276a",
+      "source_sha256": "32085d8c954e2e22dc667c089f360049e8f1af955f946fb0a18f29d70390276a",
+      "matches": true
+    }
+  },
+  "archive_integrity": {
+    "gzip_eof_crc": "PASS",
+    "uncompressed_tar_bytes": 98241536,
+    "safe_paths": true,
+    "entry_count": 449,
+    "duplicate_paths": [],
+    "inventory_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/runtime/archive-inspection.json",
+    "inventory_sha256": "b45cc1af86c8ea08418e018a349356c8c3c232021b4fbef0156a287d7fa05b75"
+  },
+  "license": {
+    "identifier": "GPL-2.0-or-later with Gmsh linking exception",
+    "exception_named_libraries": [
+      "Netgen",
+      "METIS",
+      "OpenCASCADE",
+      "ParaView"
+    ],
+    "license_path": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/share/doc/gmsh/LICENSE.txt",
+    "license_sha256": "32085d8c954e2e22dc667c089f360049e8f1af955f946fb0a18f29d70390276a",
+    "credits_path": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/share/doc/gmsh/CREDITS.txt",
+    "credits_sha256": "533ee9363d1bb9522812de1a68655f17752b75577414245c9ba4ca1d80bcebf1",
+    "official_license_page": "https://gmsh.info/#Licensing"
+  },
+  "runtime": {
+    "python_version": "3.13.0",
+    "process_architecture": "arm64",
+    "api_version": "4.15.2",
+    "api_path": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/lib/gmsh.py",
+    "loaded_library_path": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/lib/libgmsh.4.15.2.dylib",
+    "initialized_before": 0,
+    "initialized_during": 1,
+    "general_version": "4.15.2",
+    "build_info": "Version: 4.15.2; License: GNU General Public License; Build OS: MacOSARM-sdk; Build date: 20260324; Build host: gmsh.info; Build options: 64Bit ALGLIB[contrib] ANN[contrib] Bamg Blas[petsc] Blossom Cgns DIntegration Dlopen DomHex Eigen[contrib] Fltk GMP Gmm[contrib] Hxt Jpeg Kbipack Lapack[petsc] MathEx[contrib] Med Mesh Metis[contrib] Mpeg Netgen Nii2mesh ONELAB ONELABMetamodel OpenCASCADE OpenCASCADE-CAF OpenGL OpenMP OptHom PETSc Parser Plugins Png Post QuadMeshingTools QuadTri Solver TetGen/BR TinyXML2[contrib] TouchBar Untangle Voro++[contrib] WinslowUntangler Zlib tinyobjloader; FLTK version: 1.4.0; PETSc version: 3.17.4 (real arithmtic); OCC version: 7.8.1; MED version: 4.1.0; Packaged by: geuzaine; Web site: https://gmsh.info; Issue tracker: https://gitlab.onelab.info/gmsh/gmsh/issues",
+    "threads": 1.0,
+    "initialized_after": 0,
+    "geometry_created": false,
+    "mesh_generated": false
+  },
+  "help_probe_exit": 0,
+  "api_probe_exit": 0,
+  "probes": [
+    {
+      "label": "cli-help",
+      "command": [
+        "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/bin/gmsh",
+        "-nopopup",
+        "-nt",
+        "1",
+        "-help"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.12149295804556459,
+      "direct_child_peak_rss_bytes": 21266432,
+      "peak_basis": "Darwin wait4 ru_maxrss bytes; queries only, no meshing",
+      "stdout_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/runtime/cli-help.stdout",
+      "stdout_bytes": 6932,
+      "stdout_sha256": "781d526dfe31b1fa6069425ba5ea776d3df2446af73e5b0ef2449effe07b7752",
+      "stderr_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/runtime/cli-help.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cli-version",
+      "command": [
+        "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/bin/gmsh",
+        "-nopopup",
+        "-nt",
+        "1",
+        "-version"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.031442167004570365,
+      "direct_child_peak_rss_bytes": 20987904,
+      "peak_basis": "Darwin wait4 ru_maxrss bytes; queries only, no meshing",
+      "stdout_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/runtime/cli-version.stdout",
+      "stdout_bytes": 7,
+      "stdout_sha256": "dff2e4895787e95c0661c664e81c95db307c35beb5875d03bb469055e7731666",
+      "stderr_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/runtime/cli-version.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cli-info",
+      "command": [
+        "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/bin/gmsh",
+        "-nopopup",
+        "-nt",
+        "1",
+        "-info"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.03138579102233052,
+      "direct_child_peak_rss_bytes": 21233664,
+      "peak_basis": "Darwin wait4 ru_maxrss bytes; queries only, no meshing",
+      "stdout_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/runtime/cli-info.stdout",
+      "stdout_bytes": 840,
+      "stdout_sha256": "2bc6c3ed53ea00484da56fc0e54b129df0096b93ec8e42dab63d3a5b68dfb07e",
+      "stderr_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/runtime/cli-info.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "api-probe",
+      "command": [
+        "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+        "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/runtime/probe_gmsh_api.py",
+        "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/lib/gmsh.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.11209979106206447,
+      "direct_child_peak_rss_bytes": 65044480,
+      "peak_basis": "Darwin wait4 ru_maxrss bytes; queries only, no meshing",
+      "stdout_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/runtime/api-probe.stdout",
+      "stdout_bytes": 1367,
+      "stdout_sha256": "1f352546dc8c9e5ab45f4b54e4fc512cac39518531fd02c02d03966246bf53d3",
+      "stderr_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/runtime/api-probe.stderr",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "native_inspection": {
+    "bin/gmsh": {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/bin/gmsh",
+      "bytes": 33464,
+      "sha256": "a90b1e8189b52b15f97b939ed90b7b55c0f4c60416de53493b374f4fc193b6f0",
+      "symlink": false,
+      "file": {
+        "exit": 0,
+        "output": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/bin/gmsh: Mach-O 64-bit executable arm64\n"
+      },
+      "lipo": {
+        "exit": 0,
+        "output": "arm64\n"
+      },
+      "codesign_verify": {
+        "exit": 0,
+        "output": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/bin/gmsh: valid on disk\n/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/bin/gmsh: satisfies its Designated Requirement\n"
+      },
+      "otool": {
+        "exit": 0,
+        "output": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/bin/gmsh:\n\t@rpath/libgmsh.4.15.dylib (compatibility version 4.15.0, current version 4.15.2)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.11)\n\t/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1311.100.3)\n\t/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa (compatibility version 1.0.0, current version 23.0.0)\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1300.23.0)\n"
+      }
+    },
+    "lib/libgmsh.4.15.2.dylib": {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/lib/libgmsh.4.15.2.dylib",
+      "bytes": 82659384,
+      "sha256": "def0f5c10988a986e5e879b3db9669d8fe016a81e2d994bbaf2b8497c6b8a58a",
+      "symlink": false,
+      "file": {
+        "exit": 0,
+        "output": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/lib/libgmsh.4.15.2.dylib: Mach-O 64-bit dynamically linked shared library arm64\n"
+      },
+      "lipo": {
+        "exit": 0,
+        "output": "arm64\n"
+      },
+      "codesign_verify": {
+        "exit": 0,
+        "output": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/lib/libgmsh.4.15.2.dylib: valid on disk\n/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/lib/libgmsh.4.15.2.dylib: satisfies its Designated Requirement\n"
+      },
+      "otool": {
+        "exit": 0,
+        "output": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/lib/libgmsh.4.15.2.dylib:\n\t@rpath/libgmsh.4.15.dylib (compatibility version 4.15.0, current version 4.15.2)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.11)\n\t/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1311.100.3)\n\t/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa (compatibility version 1.0.0, current version 23.0.0)\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1300.23.0)\n\t/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2113.40.126)\n\t/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 56.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 1858.112.0)\n\t/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics (compatibility version 64.0.0, current version 1557.5.4)\n\t/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 1858.112.0)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n"
+      }
+    },
+    "lib/gmsh.py": {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/lib/gmsh.py",
+      "bytes": 427222,
+      "sha256": "f4b0935cebde899750293d87a643090e5ea33c9b18d249267f507db68a0e01c3",
+      "symlink": false
+    },
+    "share/doc/gmsh/LICENSE.txt": {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/share/doc/gmsh/LICENSE.txt",
+      "bytes": 19098,
+      "sha256": "32085d8c954e2e22dc667c089f360049e8f1af955f946fb0a18f29d70390276a",
+      "symlink": false
+    }
+  },
+  "capabilities": {
+    "OpenCASCADE": {
+      "runtime_compiled": true,
+      "runtime_version": "7.8.1",
+      "geometry_import_or_boolean_test": "UNRUN"
+    },
+    "SU2": {
+      "native_help_advertises_format": true,
+      "pinned_source_writer_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/reference/GModelIO_SU2.cpp",
+      "pinned_source_writer_sha256": "467a66e6494dc255f74ae541ad7fbb6d263fd07df93518aaad5782f5b1c0085e",
+      "export_test": "UNRUN",
+      "source_constraints": [
+        "2D or3D only",
+        "interior volume elements require3D physical fluid group when saveAll false",
+        "boundary physical dimension=ndime-1",
+        "physical names with spaces are rewritten using underscores"
+      ]
+    },
+    "OpenMP": {
+      "runtime_compiled": true,
+      "query_threads_requested_and_observed": 1,
+      "future_mesh_threads": "Must be explicitly configured and independently measured"
+    }
+  },
+  "supported_probe_arguments": [
+    "-nopopup",
+    "-nt",
+    "1"
+  ],
+  "API_initialization": {
+    "readConfigFiles": false,
+    "run": false
+  },
+  "failure_history": {
+    "first_probe_record": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt30/runtime/probe-attempt-01.json",
+    "reason": "Current stable manual advertises -noenv/-nolocale unsupported by actual SDK; native queries exited0 with warnings; wrapper concatenated stderr into JSON and failed its parse. Supported arguments repeated cleanly."
+  },
+  "preservation": {
+    "global_tools_changed": false,
+    "FreeCAD_bundle_or_preferences_changed": false,
+    "geometry_created": false,
+    "mesh_generated": false,
+    "CFD_started": false
+  },
+  "observed_utc": "2026-11-15T21:49:51.325383+00:00"
+}

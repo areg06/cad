@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "kind": "read-only validation of all3 actual retained jobs, inputs and accepted artifacts; native engines not rerun",
+  "cases": [
+    {
+      "case": "coarse-01",
+      "job_id": "4707eb66-2e4a-46a9-8e72-8ecd9c3a8700",
+      "execution_state": "completed",
+      "source_hashes_before_after_equal": true,
+      "input_hashes_verified": true,
+      "accepted_receipt_and_artifacts_verified": true,
+      "numerical_checks": {
+        "authority": "adapter_report",
+        "checks": [
+          {
+            "name": "exported_farfield_bounds_m",
+            "status": "passed"
+          },
+          {
+            "name": "exported_wall_bounds_m",
+            "status": "passed"
+          },
+          {
+            "name": "linear_tet_mean_ratio",
+            "status": "failed"
+          },
+          {
+            "name": "boundary_triangle_quality",
+            "status": "passed"
+          },
+          {
+            "name": "offwall_node_coverage",
+            "status": "passed"
+          },
+          {
+            "name": "positive_offwall_normal_candidates",
+            "status": "passed"
+          },
+          {
+            "name": "discrete_fluid_volume_matches_OCC",
+            "status": "passed"
+          }
+        ],
+        "status": "failed"
+      },
+      "engineering_validity": "not_established",
+      "physical_validation": {
+        "evidence": [],
+        "status": "not_validated"
+      }
+    },
+    {
+      "case": "fine-01",
+      "job_id": "164ce046-0af2-4f1b-adef-78f8ab04bd7d",
+      "execution_state": "failed",
+      "source_hashes_before_after_equal": true,
+      "input_hashes_verified": true,
+      "accepted_result_absent": true,
+      "SU2_export_absent": true,
+      "fine_checks": "UNRUN"
+    },
+    {
+      "case": "netgen-01",
+      "job_id": "6025c35c-21a2-45cc-bc9e-52c694622b88",
+      "execution_state": "completed",
+      "source_hashes_before_after_equal": true,
+      "input_hashes_verified": true,
+      "accepted_receipt_and_artifacts_verified": true,
+      "numerical_checks": {
+        "authority": "adapter_report",
+        "checks": [
+          {
+            "name": "netgen_exact_boundary_preservation",
+            "status": "passed"
+          },
+          {
+            "name": "exported_farfield_bounds_m",
+            "status": "passed"
+          },
+          {
+            "name": "every_farfield_face_on_declared_box",
+            "status": "passed"
+          },
+          {
+            "name": "exported_wall_bounds_m",
+            "status": "passed"
+          },
+          {
+            "name": "linear_tet_mean_ratio",
+            "status": "passed"
+          },
+          {
+            "name": "boundary_triangle_quality",
+            "status": "passed"
+          },
+          {
+            "name": "offwall_node_coverage",
+            "status": "passed"
+          },
+          {
+            "name": "positive_offwall_normal_candidates",
+            "status": "passed"
+          },
+          {
+            "name": "discrete_fluid_volume_matches_OCC",
+            "status": "passed"
+          }
+        ],
+        "status": "passed"
+      },
+      "engineering_validity": "not_established",
+      "physical_validation": {
+        "evidence": [],
+        "status": "not_validated"
+      }
+    }
+  ]
+}

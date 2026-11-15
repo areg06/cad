@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "kind": "authored Python/macro syntax and static checks; no native engine run",
+  "python_syntax_floor": "3.10",
+  "python_files": 185,
+  "FreeCAD_macro_files": 36,
+  "checks": [
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "output": "185 files already formatted\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ]
+}

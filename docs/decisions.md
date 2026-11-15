@@ -1068,3 +1068,44 @@ EvaluateGmsh3D BL capabilities honestly:2D BoundaryLayer field alone is inadequa
 robustness for this sharp322face wing. If actual requirements cannot be met,
 record exact limits and use the bounded nativeSU2 external/import validator.
 Do not loosen criteria after viewing a mesh or promise arbitrary-aircraft CFD.
+
+## 2026-11-16 - Accept30's bounded Euler mesh, retain refinement failures
+
+Accept the original usable-labeled-mesh gate after the single separately
+registered live-OCC Netgen candidate passes all original criteria. Preserve the
+baseline coarse mean-ratio failure and fine 80,000-cell-cap failure, with their
+different execution/numerical outcomes. Never describe fine quality/tags as
+checked after export was prevented. Do not infer grid convergence from a single
+accepted mesh or from the optimizer comparison.
+
+Keep source geometry/size/quality/resource criteria unchanged. Preregister
+OptimizeNetgen 0→1 independently after the original failures, before seeing an
+optimized result. Require exact boundary coordinates/oriented triangles and
+physical group identities before/after one automatic Netgen pass on live OCC.
+The source review excludes fully discrete Netgen because its transfer path can
+append duplicate cells; niter/dimTags do not supply the implied controls in this
+installed release. Stable semantic labels are assigned after Boolean operations;
+raw OCC entity IDs are local provenance. SU2 retains names while the sidecar
+retains numeric physical IDs and entity mappings.
+
+Require every farfield triangle on exactly one of the six declared planes;
+global bounds alone cannot validate farfield geometry. Keep raw marker winding
+diagnostics separate from cell-derived outward-normal/volume checks. Diagnostic
+off-wall nodes are geometric measurements, not actual SU2 nearest-neighbor wall
+distance/y+ or a factor-two centroid inference. Retain Euler/slip scope with
+no selected viscous model; the synthetic Cf/y+ planning example is not an actual
+flow condition or boundary-layer-resolution result.
+
+Provide a read-only external/native-SU2 inspection route with strict metadata,
+original shape/volume/cap policy and explicit source-association limits. Declared
+hashes plus bounds/volume do not prove per-triangle BREP conformity. First-order
+prism parsing/positivity does not authorize viscous-layer adequacy: without a
+registered prism shape-quality policy, approval fails. Keep model/setup,
+execution, numerical and physical claims distinct. No meshing GUI acceptance
+or 3D SU2 solve is implied by this console/external-worker gate.
+
+214 core tests in three actual Python runtimes and 3 SDK tests pass. Candidate
+execution sources match their run hashes and exact byte copies; original
+baseline source hashes are retained but its three changed implementation files
+were not archived before editing. Source CAD/global preferences and strict host
+signature are preserved. Continue 31 with documented numerical/physical limits.

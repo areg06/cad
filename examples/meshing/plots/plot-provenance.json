@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "Actual native mesh data; portable reparse/plot only, no engines",
+  "python": "3.13.18",
+  "architecture": "arm64",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "plot_source_sha256": "4625a2ae184febc6f7fbd6f345eace728e741cd15fd550a1aece5b8b71b5ae16",
+  "portable_parser_sha256": "1fc0370c46de0da711396acf65c9f6b1b6621d711fe7e1d8bc8e62c0f07703c8",
+  "inputs": [
+    {
+      "case": "coarse-01",
+      "job_id": "4707eb66-2e4a-46a9-8e72-8ecd9c3a8700",
+      "fingerprint": "05291a7db4c3ac676c6cc8a615f9bf24ecf4ddb7f7cdf75b16de7b684bffd044",
+      "mesh_sha256": "3bec364ce5880fdb31c90fb4c395370de35091a98706d26b9bb609c933ef69a5",
+      "points": 7211,
+      "cells": 29782
+    },
+    {
+      "case": "netgen-01",
+      "job_id": "6025c35c-21a2-45cc-bc9e-52c694622b88",
+      "fingerprint": "20aeda6ada744464e7cdd8d6d6eeed177e49eef9604f8213b6199a49187dce1e",
+      "mesh_sha256": "5334e7ccc739a9a03e478693f0b7c3d4321724300d2500ef7c2f2cc1f3add8ab",
+      "points": 7039,
+      "cells": 27825
+    }
+  ],
+  "fine": {
+    "native_tetrahedra": 119709,
+    "exported": false,
+    "independent_quality": "UNRUN"
+  },
+  "outputs": [
+    {
+      "name": "mesh-boundaries.png",
+      "bytes": 680706,
+      "sha256": "bb7016c0f5098f1980495b80011e896f29bb65fb55b003d94922b43881f7a0ed"
+    },
+    {
+      "name": "mesh-screening.png",
+      "bytes": 270669,
+      "sha256": "0e4cb9a0cec720652dfbcaafc2545440889c86f8e592782f9486657a8a6011fc"
+    }
+  ],
+  "physical_validation": "not_validated",
+  "CFD_run": false
+}

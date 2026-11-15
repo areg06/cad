@@ -63,6 +63,11 @@ The [OpenVSP/VSPAERO adapter](docs/openvsp-vspaero.md) now checks exported wing
 stations/span/area against actual CAD measurements and runs a separate native
 single-wing study. [Saved cases](examples/vspaero/README.md) retain induced and
 empirical drag separately, with numerical coverage and physical limits visible.
+The [SU2 reference adapter](docs/su2-reference.md) runs the official supplied-mesh
+regression and retains a separate longer-run convergence failure. The
+[geometry-to-mesh workflow](docs/meshing.md) demonstrates a labeled Euler/slip
+wing mesh, preserves the coarse/fine failures and supports bounded external
+SU2 mesh inspection. These checks establish no viscous or physical validation.
 
 ## Develop the core
 
