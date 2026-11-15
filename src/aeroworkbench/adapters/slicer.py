@@ -3,10 +3,6 @@
 import hashlib
 import json
 import math
-import os
-import selectors
-import signal
-import subprocess
 import tempfile
 import threading
 import time
@@ -17,56 +13,15 @@ from aeroworkbench.domain.export_validation import check_mesh, parse_mesh
 from aeroworkbench.domain.manifest import decode_json
 from aeroworkbench.domain.validation import stable_id
 
+from .owned_process import run_owned
+
 
 def default_executable():
     return Path.home() / "Applications/PrusaSlicer-2.9.7.app/Contents/MacOS/PrusaSlicer"
 
 
 def _run(arguments, cancel, timeout=30):
-    if cancel.is_set():
-        raise ValueError("Slicer check cancelled")
-    process = subprocess.Popen(
-        arguments,
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        start_new_session=True,
-    )
-    output = bytearray()
-    started = time.monotonic()
-    completed = False
-    try:
-        with selectors.DefaultSelector() as selector:
-            selector.register(process.stdout, selectors.EVENT_READ)
-            while selector.get_map():
-                if cancel.is_set():
-                    raise ValueError("Slicer check cancelled")
-                if time.monotonic() - started > timeout:
-                    raise ValueError("Slicer check timed out")
-                for key, _ in selector.select(0.1):
-                    chunk = os.read(key.fd, 4096)
-                    if not chunk:
-                        selector.unregister(key.fd)
-                    output.extend(chunk)
-                    if len(output) > 65536:
-                        raise ValueError("Slicer output exceeded64KiB")
-        code = process.wait(timeout=2)
-        if code != 0:
-            raise ValueError(f"Slicer import failed with exit code {code}")
-        completed = True
-        return output.decode("utf-8", errors="replace")
-    finally:
-        if not completed:
-            try:
-                os.killpg(process.pid, signal.SIGTERM)
-            except ProcessLookupError:
-                pass
-            try:
-                process.wait(timeout=2)
-            except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait(timeout=2)
-        process.stdout.close()
+    return run_owned(arguments, cancel, timeout, name="Slicer")
 
 
 def verify_info(output, mesh_check):

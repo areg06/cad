@@ -650,3 +650,39 @@ labelled files and real slicer checks, alongside92 core/3SDK tests and manual
 controls. Physical fit is still PENDING. Original preferences restored exactly;
 245 added bytecode caches preserved outside vendor app and strict seal verifies.
 Continue21 rendering. See [print workflow/evidence](print-preparation.md).
+
+## 2026-11-15 - Standard glTF and a separate owned Blender CPU worker
+
+Accept21 from actual asymmetric native/GLB/Blender still and Terra native controls.
+Use standard glTF2 GLB for copied tessellation, rebased component node translations,
+canonical transform provenance, appearance-only PBR factors and saved camera.
+Map CADmm→glTFmeters by(X,Z,-Y)×.001, determinant+1; the maintained importer returns
+CAD orientation in Blender's Z-up frame. Do not apply baked native rotations twice
+or infer engineering materials from appearance. Check native bounds/volume, mesh
+topology and actual imported placement/volume/handedness/revision/camera before
+rendering. Original geometry/history/Modified state remain unchanged.
+
+Install verified official arm64 Blender4.5.16 LTS, preserving FreeCAD/stable apps
+and their runtime. Pin actual help/RNA and upstream source; docs host HTTP403 is
+not filled with invented APIs. Use factory background startup, disable autoexec,
+one CPU thread/worker,640×480/16samples/seed21 and versioned studio lighting.
+Actual6.11s/277905408byte Blender peak supports this modest default; larger quality,
+Metal/Apple GPU and CUDA remain untested/unselected. Saved scene/script/image hashes
+and camera/settings allow reproduction; a second saved-fixture render matches
+decoded pixels, while PNG render-metadata bytes differ.
+
+Use a host-free bounded owned-process runner shared with the slicer. One child
+group is cancelled/awaited, partial images/success receipts removed, logs/deadline
+bounded. Real cancellation at its render-stage marker passes. Keep derived cache
+retention separate from authoritative source; recognize only owned UUID/manifests/
+generated filenames and preserve foreign additions. Explicit absent-dependency
+diagnostics cannot create a success placeholder.
+
+Make the native render form modeless and bind source IDs/revision. Empty selection
+explicitly lists all managed solids; metadata from Select All is ignored, unmanaged
+shapes refuse. This fixes an observed guard rejection. Earlier world-float32 volume
+failure is resolved by local-double validation, without changing source/tolerance.
+Only derived lighting/camera changed after exposure review. Native/API/manual and
+96core/3SDK checks pass; original preferences restored and143 added caches preserved
+outside FreeCAD, strict seals valid. Continue22; physical print fit stays pending.
+See [render contract/evidence](rendering.md).

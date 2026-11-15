@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "kind": "actual final developer/embedded/static/macro checks",
+  "developer_core_tests": 96,
+  "embedded_core_tests": 96,
+  "external_sdk_protocol_tests": 3,
+  "external_sdk_protocol_result": "PASS earlier this task; separate offline SDK check",
+  "ruff_python_files": 121,
+  "results": [
+    {
+      "check": 0,
+      "exit_code": 0,
+      "output": "----------------------------------------------------------------------\nRan 96 tests in 1.290s\n\nOK"
+    },
+    {
+      "check": 1,
+      "exit_code": 0,
+      "output": "----------------------------------------------------------------------\nRan 96 tests in 1.251s\n\nOK"
+    },
+    {
+      "check": 2,
+      "exit_code": 0,
+      "output": "All checks passed!\n121 files already formatted"
+    },
+    {
+      "check": 3,
+      "exit_code": 0,
+      "output": "MACRO_SYNTAX_PASS rendering.FCMacro\nMACRO_SYNTAX_PASS rendering_manual.FCMacro\nOWNED_LOG_ENVIRONMENT_LINES_REMOVED 427"
+    }
+  ]
+}

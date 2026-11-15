@@ -25,6 +25,7 @@ COMMANDS = (
     "Aero_ShowTerminal",
     "Aero_ExportPart",
     "Aero_PreparePrint",
+    "Aero_RenderPreview",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -231,6 +232,7 @@ def register_commands():
     from .panel import show_panel
     from .print_panel import show_print
     from .recipe_panel import edit_selected_recipe
+    from .render_panel import show_render
     from .terminal_panel import show_terminal
 
     definitions = (
@@ -350,6 +352,13 @@ def register_commands():
             "Split a derived section, check fit assumptions and export a labelled set",
             "panel.svg",
             show_print,
+            True,
+        ),
+        _Command(
+            "Render selected components…",
+            "Create a revision-bound CPU studio preview with Blender",
+            "panel.svg",
+            show_render,
             True,
         ),
     )

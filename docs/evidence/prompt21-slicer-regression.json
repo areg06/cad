@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "kind": "actual four-part slicer regression after shared owned-process extraction",
+  "slicer": "/Users/aregkhachatryan/Applications/PrusaSlicer-2.9.7.app/Contents/MacOS/PrusaSlicer",
+  "observed_version": "PrusaSlicer-2.9.7 based on Slic3r (with GUI support)",
+  "preparation_id": "8c6d8d07-af26-4b6d-ba7c-94d406763851",
+  "parent_revision_id": "bb99a3ca-bd02-483a-aab6-2b505582a015",
+  "status": "PASS",
+  "physical_fit_status": "PENDING",
+  "profile_isolated_and_removed": true,
+  "elapsed_ms": 571.4028340298682,
+  "parts": [
+    {
+      "filename": "01-wing-left-1.3mf",
+      "sha256": "ef43d31526d247a36e8cbf960a5a2d3297e73096e6cc05de3cf6a79b30f083d6",
+      "slicer": {
+        "dimensions_mm": [
+          188.195999,
+          23.035601,
+          54.0
+        ],
+        "volume_mm3": 144220.84375,
+        "manifold": true
+      },
+      "independent_mesh": {
+        "facets": 1104,
+        "vertices": 554,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            1e-07
+          ],
+          [
+            188.196,
+            23.0356,
+            54.0
+          ]
+        ],
+        "dimensions_mm": [
+          188.1959999,
+          23.035599899999998,
+          53.9999999
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          144220.82691351822
+        ],
+        "expected_components": 1
+      }
+    },
+    {
+      "filename": "02-wing-left-2.3mf",
+      "sha256": "166d197703e0cc2fe038d9568f6a949af3844873b0bdeba6b063102fa69f5eca",
+      "slicer": {
+        "dimensions_mm": [
+          180.354004,
+          22.075701,
+          50.0
+        ],
+        "volume_mm3": 132085.359375,
+        "manifold": true
+      },
+      "independent_mesh": {
+        "facets": 1050,
+        "vertices": 527,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            1e-07
+          ],
+          [
+            180.354,
+            22.0757,
+            50.0
+          ]
+        ],
+        "dimensions_mm": [
+          180.35399990000002,
+          22.0756999,
+          49.9999999
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          132085.95378184994
+        ],
+        "expected_components": 1
+      }
+    },
+    {
+      "filename": "03-fit-coupon-male.3mf",
+      "sha256": "ea1e1f4b627630058554060b7e67bda9e6da87d30be2242f4276cb798e244bf8",
+      "slicer": {
+        "dimensions_mm": [
+          10.0,
+          5.0,
+          14.0
+        ],
+        "volume_mm3": 528.250916,
+        "manifold": true
+      },
+      "independent_mesh": {
+        "facets": 372,
+        "vertices": 188,
+        "bounds_mm": [
+          [
+            0.0,
+            -3.54987e-30,
+            0.0
+          ],
+          [
+            10.0,
+            5.0,
+            14.0
+          ]
+        ],
+        "dimensions_mm": [
+          10.0,
+          5.0,
+          14.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          528.2514028383999
+        ],
+        "expected_components": 1
+      }
+    },
+    {
+      "filename": "04-fit-coupon-female.3mf",
+      "sha256": "456840d71068e3d9d798ccedbc06e65bf2162b6b2662b459c703ee364c815130",
+      "slicer": {
+        "dimensions_mm": [
+          10.0,
+          5.0,
+          10.0
+        ],
+        "volume_mm3": 464.106659,
+        "manifold": true
+      },
+      "independent_mesh": {
+        "facets": 372,
+        "vertices": 188,
+        "bounds_mm": [
+          [
+            -1.77636e-15,
+            -3.9443e-30,
+            -1.77636e-15
+          ],
+          [
+            10.0,
+            5.0,
+            10.0
+          ]
+        ],
+        "dimensions_mm": [
+          10.000000000000002,
+          5.0,
+          10.000000000000002
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          464.10665716429986
+        ],
+        "expected_components": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "kind": "actual Blender Cycles CPU still",
+  "pid": 28461,
+  "version": "4.5.16 LTS",
+  "build_hash": "3f6797307da5",
+  "geometry_revision_id": "ef5d3d3f-3643-420a-80f6-9a5e273b7794",
+  "glb_sha256": "0d895c59abc3c7533e4436e28c26ca79421b6d22418b714231e850d2a1b041ac",
+  "device": "CPU",
+  "threads": 1,
+  "samples": 16,
+  "seed": 21,
+  "render_ms": 5894.739874987863,
+  "total_script_ms": 6192.628458025865,
+  "lifetime_peak_before_render_bytes": 196280320,
+  "lifetime_peak_rss_bytes": 282148864,
+  "memory_kind": "Blender getrusage lifetime peak; not combined-host/OS cap",
+  "parts": [
+    {
+      "id": "7c05aea1-6ad5-4586-ae94-40e014c835fe",
+      "bounds_m": [
+        [
+          -0.20000000298023224,
+          -0.5,
+          -0.011997686699032784
+        ],
+        [
+          0.0,
+          0.5,
+          0.011997686699032784
+        ]
+      ],
+      "maximum_bound_error_m": 2.980232227667301e-09,
+      "signed_volume_m3": 0.002133055729612037,
+      "transform_determinant": 1.0,
+      "geometry_revision_id": "ef5d3d3f-3643-420a-80f6-9a5e273b7794",
+      "appearance_materials": 1
+    },
+    {
+      "id": "7514893e-0582-490b-9a12-c46194a81f8b",
+      "bounds_m": [
+        [
+          -0.016381558030843735,
+          0.18788257241249084,
+          0.006861567497253418
+        ],
+        [
+          0.05158059671521187,
+          0.2603210210800171,
+          0.1531384289264679
+        ]
+      ],
+      "maximum_bound_error_m": 6.6757201988565384e-09,
+      "signed_volume_m3": 2.49219220055934e-05,
+      "transform_determinant": 1.0,
+      "geometry_revision_id": "ef5d3d3f-3643-420a-80f6-9a5e273b7794",
+      "appearance_materials": 1
+    },
+    {
+      "id": "370beb57-5d81-436b-9882-8c0913b4e2bc",
+      "bounds_m": [
+        [
+          0.042207278311252594,
+          -0.37395617365837097,
+          0.018521523103117943
+        ],
+        [
+          0.08824316412210464,
+          -0.27053526043891907,
+          0.06812582165002823
+        ]
+      ],
+      "maximum_bound_error_m": 1.7881393421514957e-08,
+      "signed_volume_m3": 7.912985196878368e-06,
+      "transform_determinant": 1.0,
+      "geometry_revision_id": "ef5d3d3f-3643-420a-80f6-9a5e273b7794",
+      "appearance_materials": 1
+    }
+  ],
+  "image_dimensions": [
+    640,
+    480
+  ],
+  "rgb_range": [
+    0.13333334028720856,
+    0.9450981020927429
+  ],
+  "png_sha256": "c20a6703150d6185645b9ed3debf6296eab74c0d8d097c9ad76325451fab6479",
+  "view_transform": "AgX",
+  "look": "None",
+  "saved_camera_eye_m": [
+    0.8999999761581421,
+    -0.5,
+    1.399999976158142
+  ],
+  "worker_elapsed_ms": 7871.400417061523,
+  "directory": "output/render/2dc367f8-a528-4fa8-9e56-aad9377ac645",
+  "image_path": "output/render/2dc367f8-a528-4fa8-9e56-aad9377ac645/preview.png",
+  "blend_path": "output/render/2dc367f8-a528-4fa8-9e56-aad9377ac645/studio.blend",
+  "blender_script_sha256": "7e13778d03264084a805f0ef21361002c18c6ea7719d06b7ab4718965147f1ba",
+  "blend_sha256": "d50ffbe4b18ddbec9c85a054b8d69aaba70417b0a9651afee311cb5a4547da68",
+  "same_inputs_as_native_manual_run": true,
+  "png_hash_matches_native_manual_run": false,
+  "source_native_file_sha256": "8dc92c179968b29c2c3270e8f659a8cd2a9074336fec7a92ff83a974b9f76519",
+  "decoded_png_scanlines_match_native_manual_run": true,
+  "decoded_png_scanlines_sha256": "1416eb4bdbe6b2cd100a3f281164891001e6a6851a71bac1df37c22252b58239",
+  "file_hash_note": "PNG byte hashes differ; compare decoded scanlines separately. No cross-machine exact pixel guarantee."
+}

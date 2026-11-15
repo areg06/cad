@@ -53,3 +53,16 @@ commands. No new Python/core/host dependencies. CLI version/help, hashes,
 assumptions and actual file checks are in [print preparation](print-preparation.md).
 An existing signed-in GUI session is separate from the temporary CLI data dir;
 no account data is read or retained. Redistribution is not authorized/audited.
+
+## Prompt21 separate Blender CPU worker
+
+Blender4.5.16 LTS arm64, build3f6797307da5, installed independently at
+`~/Applications/Blender-4.5.16.app`. Official DMG311568732 bytes matches the
+published SHA256 and source/copied app strict deep signatures. Installed help,
+RNA probe and pinned source verify the background/glTF/Cycles interface. One
+CPU thread; no CUDA, Metal or Apple GPU option selected. No Python/core/FreeCAD
+runtime dependency added. See [rendering APIs, source and evidence](rendering.md).
+
+Bundled copyright identifies GPL-2.0-or-later source and dependencies compatible
+with GPL3-or-later, with separate SPDX notices included. This records observed
+notices rather than authorizing redistribution; the full inventory remains41.

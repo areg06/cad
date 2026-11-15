@@ -86,7 +86,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 18 | Test agent edits and concurrency | PASS |
 | 19 | Implement verified export | PASS |
 | 20 | Split parts and prepare a print trial | PASS |
-| 21 | Add realistic rendering | PENDING |
+| 21 | Add realistic rendering | PASS |
 | 22 | Verify the CAD, Codex and print release | PENDING |
 | 23 | Implement the analysis job system | PENDING |
 | 24 | Integrate isolated airfoil analysis | PENDING |
@@ -1257,3 +1257,85 @@ checks do not establish all normal walls/features or physical strength/fit. Actu
 printer/material/process and physical coupon/section measurements remain user
 inputs; demonstration profile is explicit. No physical printing or manufacturing.
 Next eligible prompt:21; its digital render work does not depend on physical fit.
+
+## Prompt 21 - Actual asynchronous Blender CPU rendering
+
+Date:2026-11-15. Status:PASS. Prerequisite20 accepted/committed7fffac3 before work.
+
+Changed: host-free appearance/camera/settings and render command contracts,
+standard binary glTF exporter, copied native tessellation/provenance checks,
+bounded derived cache, shared owned-process runner, Blender studio worker,
+modeless render command20/form/preview, native/worker/manual checks and saved
+native/GLB/PNG example. Engineering material properties remain separate.
+
+- PASS(actual dependency): absent Blender diagnosed first; installed official
+  arm64 Blender4.5.16 LTS build3f6797307da5 separately in user Applications.
+  DMG311568732 bytes matches official SHA256c5cd4097…596d8b0f6. Source/copied and
+  final strict deep signatures pass. Installed help/RNA and pinned primary source
+  verify background/glTF/render APIs; public API/manual HTTP403 is recorded.
+- PASS(actual native source/GLB): host27774 exits0 with three managed asymmetric
+  components:1000mm blue main wing, raised/rotated red fin on CAD+Y,+Z, smaller
+  rotated green marker on CAD-Y,+Z. Native BREP/project/history/filename/Modified
+  snapshot unchanged. All source revision IDs, exact source hashes and original
+  canonical transforms retained. Standard glTF nodes, PBR appearances and camera
+  use meters/Y-up; conversion(X,Z,-Y)×.001 is a proper rotation. Component rotation
+  is already baked into native geometry, not applied twice.
+- PASS(actual geometry/units/mirror): independent outward mesh topology,
+  native-vs-mesh bounds(maximum observed1.03083e-5mm) and volume comparisons pass
+  before publication. Real Blender imported bounds agree within1.8e-8m on final
+  fixture; positive signed volumes/determinants, source UUIDs, saved camera eye
+  and target direction pass. Approximation limits0.2mm/2% native volume and
+  2e-6m/1e-5relative imported volume are explicit; no self-intersection proof.
+- PASS(real still): Cycles CPU, one thread,640×480,16samples, seed21, saved camera,
+  three studio area lights/floor and AgX. Actual native fixture render6110.22ms,
+  Blender lifetime peak277905408 bytes. GUI host RSS749862912→773881856,
+  footprint805619272→696682176, lifetime peak786923520 bytes are separate snapshots;
+  no combined-process/OS cap is claimed. No GPU/Metal/CUDA selection.
+- PASS(actual ownership/cancellation): real background process reaches its
+  render-stage marker; trusted cancellation kills only its owned process group,
+  confirms PID exit and removes partial PNG/worker-success receipt. No native CAD
+  preemption is implied. One shared-admission render worker,64KiB log/180s child,
+  16MiB GLB/8MiB PNG/32MiB job and two-recognized-directory/64MiB cache bounds.
+  Foreign files/user additions are protected and excluded from automatic deletion.
+- PASS(native Qt guards): cleared selection explicitly lists all three managed
+  components, modeless form stays visible, actual Render button with absent
+  dependency gives a diagnostic and no prepared scene/placeholder image.
+- PASS(Terra actual controls): fresh fixed host27951 lists three source names at
+  revision1; accepts eye(900,-500,1400), target(-70,0,25)mm. Actual Render remains
+  responsive with Stop enabled, displays real blue wing/red raised fin/green
+  opposite marker and Source revision still current. Render5837.45ms, lifetime
+  peak290881536 bytes. Successful completion re-enables Render/disables Stop.
+  Manual Stop is UNRUN; real cancellation is separately automated. Generated
+  documents closed/discarded, native Quit, process exit and launch wait0 verified.
+- PASS(portable artifact/reproduction): saved native pair's SHA/revision matches
+  GLB receipt and docs/assets/prompt21-render.png. Fresh copied example rerenders
+  through the final worker in5894.74ms with matching source revision/GLB and exact
+  decoded PNG scanlines. PNG byte hashes differ in render metadata; no universal
+  pixel identity is promised. Original source native file is unchanged.
+- PASS(checks/preservation):96 core tests on developer3.13.0 and embedded3.13.18,
+  three separate SDK tests, Ruff121 Python files, new macro syntax and diff checks.
+  Known-answer asymmetric tetrahedron proves independent glTF byte decoding,
+  axes,100mm scale, volume and camera handedness; invalid/mirrored inputs refuse.
+  Cache preserves foreign additions; missing Blender produces no image. Extracted
+  shared process helper also passes actual four-part PrusaSlicer regression.
+  Exact original preferences restored/inactive. Only143 signature-reported added
+  FreeCAD .pyc files preserved outside the vendor app; both host and Blender seals
+  pass, no original vendor resource changed. Blender added no signed resources.
+
+Failure history: initial world-coordinate mathutils float32 volume accumulation
+failed; local double-precision accumulation plus transform determinant succeeds
+on the same GLB at the same tolerance. Initial error magnitude was not retained.
+Initial overexposure was corrected only in derived lighting/camera. Strict
+selection/Select All guard initially blocked actual controls; explicit managed
+scope and metadata filtering pass the fresh native/manual regressions. Earlier
+attempts are not accepted as passes; no CAD was changed to conceal a problem.
+
+Evidence: docs/evidence/prompt21-rendering.json, dependency, manual-controls,
+reproduction, slicer-regression and host-preservation JSON. See
+[format, APIs and limits](rendering.md) and [saved example](../examples/render/README.md).
+
+Limits: initial low-sample preview has grain; single closed outward mesh component
+per selected native solid, bounded per-process workloads, untested larger scenes
+and GPU choices. Cache directories with foreign additions require manual
+management. No publication/upload/manufacturing; physical print fit remains
+PENDING from20. Next eligible prompt:22.

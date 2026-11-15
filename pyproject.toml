@@ -17,7 +17,7 @@ dev = ["ruff>=0.14,<0.15"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"aeroworkbench.adapters" = ["resources/*.html"]
+"aeroworkbench.adapters" = ["resources/*.html", "resources/blender_still.py"]
 "aeroworkbench.adapters.freecad" = ["resources/*.svg"]
 
 [tool.ruff]

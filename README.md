@@ -46,6 +46,9 @@ derived STL/3MF, format settings and independent geometry/scale validation.
 The [print trial workflow](docs/print-preparation.md) splits a derived wing section,
 adds optional fit features/coupons, checks a configurable demonstration or supplied
 profile, and verifies labelled parts in the local slicer. Physical fit stays pending.
+The [render adapter](docs/rendering.md) exports revision-bound glTF and runs an
+owned cancellable Blender CPU preview. See the [asymmetric example](examples/render/README.md)
+and [actual still](docs/assets/prompt21-render.png).
 
 ## Develop the core
 

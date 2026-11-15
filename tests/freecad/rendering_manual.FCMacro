@@ -1,0 +1,106 @@
+"""Generated asymmetric source and native render result capture for Terra."""
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import json
+import os
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import render_panel
+from aeroworkbench.adapters.freecad.host import create_project_document
+from aeroworkbench.adapters.freecad.printing import source_snapshot
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.commands.editing import ApplyEdits, CreateWing
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import SaveProject
+from aeroworkbench.domain.frames import Transform
+from aeroworkbench.domain.model import WingComponent, WingParameters
+
+service = create_dispatcher()
+timer = QtCore.QTimer(Gui.getMainWindow())
+timer.setInterval(250)
+
+
+def execute(request):
+    result = service.execute(request)
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def run():
+    global document, before
+    Gui.activateWorkbench("AeroWorkbench")
+    document = create_project_document("AsymmetricRender21Manual")
+    actions = (
+        CreateWing(WingComponent(name="Main wing blue")),
+        CreateWing(
+            WingComponent(
+                name="Left raised fin red",
+                parameters=WingParameters(
+                    total_span_mm=160, root_chord_mm=60, tip_chord_mm=25
+                ),
+                transform=Transform((40, -220, -80), roll_deg=65, yaw_deg=20),
+            )
+        ),
+        CreateWing(
+            WingComponent(
+                name="Right smaller marker green",
+                parameters=WingParameters(
+                    total_span_mm=110, root_chord_mm=40, tip_chord_mm=18
+                ),
+                transform=Transform(
+                    (80, 320, -45), roll_deg=-25, pitch_deg=12, yaw_deg=-15
+                ),
+            )
+        ),
+    )
+    edit = execute(
+        ApplyEdits(actions, expected_revision=execute(GetProjectState()).revision.id)
+    )
+    directory = work / "generated-project"
+    directory.mkdir()
+    execute(SaveProject(str(directory / "asymmetric.FCStd"), edit.revision.id))
+    before = source_snapshot(document)
+    Gui.Selection.clearSelection()
+    for action in actions:
+        Gui.Selection.addSelection(
+            next(
+                o
+                for o in document.Objects
+                if getattr(o, "StableId", None) == action.object_id
+            )
+        )
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+    timer.start()
+    (work / "ready").write_text(
+        "Terra may open Render selected components from the menu"
+    )
+
+
+def capture():
+    if render_panel.last_scene is None:
+        return
+    report = {
+        "kind": "native captures supporting separate Terra manual observations",
+        "scene": render_panel.last_scene.to_dict(),
+        "render": render_panel.last_render,
+        "pid": os.getpid(),
+    }
+    if document.Name in App.listDocuments():
+        report["master_snapshot_unchanged"] = source_snapshot(document) == before
+    (work / "ui-result.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
+timer.timeout.connect(capture)
+QtCore.QTimer.singleShot(500, run)

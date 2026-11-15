@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from .exporting import ExportOutcome
     from .persistence import PersistenceOutcome
     from .printing import PrintPreparationOutcome
+    from .rendering import RenderSceneOutcome
     from .runtime import CheckpointOutcome, DiagnosticOutcome
 
 LOG = logging.getLogger("aeroworkbench.commands")
@@ -188,6 +189,7 @@ class CommandResult:
         | ExportOutcome
         | PersistenceOutcome
         | PrintPreparationOutcome
+        | RenderSceneOutcome
         | CheckpointOutcome
         | DiagnosticOutcome
         | None

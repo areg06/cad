@@ -340,6 +340,25 @@ class FreeCADRuntime(FreeCADPersistence):
                     "Export did not complete; inspect destination before retrying",
                 ) from None
 
+    def prepare_render(self, request):
+        from .rendering import prepare_scene
+
+        with self._exclusive(request) as (doc, project):
+            try:
+                with self.runtime().admission.claim(
+                    admission_bytes(own_process_memory())
+                ):
+                    return prepare_scene(self, doc, project, request)
+            except AdmissionRejected as exc:
+                raise CommandFailure(ErrorCode.MEMORY_ADMISSION, str(exc)) from None
+            except CommandFailure:
+                raise
+            except (ValueError, OSError, RuntimeError) as exc:
+                raise CommandFailure(
+                    ErrorCode.PERSISTENCE_FAILED,
+                    "Render scene could not be prepared: " + str(exc)[:1000],
+                ) from None
+
     def prepare_print(self, request):
         from aeroworkbench.domain.model import WingComponent
         from aeroworkbench.domain.printing import validate_section

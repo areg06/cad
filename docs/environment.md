@@ -142,3 +142,13 @@ correct mm dimensions and manifold parts; see
 [print preparation](print-preparation.md) and its evidence. Printer equipment,
 actual material/process and physical fit remain unresolved. The default profile
 is explicitly a configurable demonstration, independent of visible slicer presets.
+
+## Prompt21 CPU rendering observation
+
+Official Blender4.5.16 LTS arm64, build3f6797307da5, runs as a separate background
+process from `~/Applications/Blender-4.5.16.app`. Verified official digest, app
+signature, installed help/operators and actual glTF import/CPU still. Final
+automated render6.11s, owned Blender lifetime peak277905408 bytes; actual native
+button run5.84s/290881536 bytes. One CPU thread and16samples at640×480. These are
+modest fixture observations, not larger-workload/combined-process memory caps.
+GPU choices remain untested/unselected. See [render integration](rendering.md).

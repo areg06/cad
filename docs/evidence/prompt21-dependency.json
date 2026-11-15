@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "kind": "official Blender Apple Silicon dependency and installed API verification",
+  "source_url": "https://download.blender.org/release/Blender4.5/blender-4.5.16-macos-arm64.dmg",
+  "checksum_url": "https://download.blender.org/release/Blender4.5/blender-4.5.16.sha256",
+  "asset_bytes": 311568732,
+  "sha256": "c5cd40979f30033bc55ca84fccd00f2c1ddebb1d2f41618f220ef1f596d8b0f6",
+  "official_checksum_match": true,
+  "installed_app": "/Users/aregkhachatryan/Applications/Blender-4.5.16.app",
+  "actual_version": "4.5.16 LTS",
+  "actual_build_hash": "3f6797307da5",
+  "architecture": "/Users/aregkhachatryan/Applications/Blender-4.5.16.app/Contents/MacOS/Blender: Mach-O 64-bit executable arm64",
+  "source_and_copied_app_signature_checked": true,
+  "final_strict_deep_signature_exit_code": 0,
+  "installed_api_probe": "AWB_API_PROBE {\"version\": \"4.5.16 LTS\", \"gltf\": \"IMPORT_SCENE_OT_gltf\", \"render\": \"RENDER_OT_render\", \"cycles_device\": \"CPU\", \"threads\": 1, \"view\": \"AgX\"}",
+  "background_flags_exercised": [
+    "--background",
+    "--factory-startup",
+    "--disable-autoexec",
+    "--threads 1",
+    "--python-exit-code 1",
+    "--python"
+  ],
+  "public_api_documentation_access": "docs.blender.org HTTP403; pinned upstream creator_args.cc, installed --help/RNA and actual integrations verify API",
+  "GPU_options_selected": false,
+  "CPU_one_thread_only": true
+}

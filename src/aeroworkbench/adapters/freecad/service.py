@@ -5,6 +5,7 @@ from aeroworkbench.commands.exporting import ExportPart
 from aeroworkbench.commands.inspection import Dispatcher
 from aeroworkbench.commands.persistence import OpenProject, SaveProject
 from aeroworkbench.commands.printing import PreparePrint
+from aeroworkbench.commands.rendering import PrepareRender
 from aeroworkbench.commands.runtime import (
     CreateCheckpoint,
     RecoverCheckpoint,
@@ -32,4 +33,5 @@ def create_dispatcher(document_source=None, selection_source=None, **dependencie
     dispatcher.register(RunDiagnostics, "run_diagnostics", backend.run_diagnostics)
     dispatcher.register(ExportPart, "export_part", backend.export_part)
     dispatcher.register(PreparePrint, "prepare_print", backend.prepare_print)
+    dispatcher.register(PrepareRender, "prepare_render", backend.prepare_render)
     return dispatcher
