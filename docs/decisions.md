@@ -1019,3 +1019,30 @@ gate. Keep each scientific outcome independent and visible: official regression
 PASS; longer-run convergence FAIL; physical not_validated. Never reinterpret
 the longer result as converged or overwrite its numerical receipt. This follows
 the original task scope rather than adding a post-data convergence requirement.
+
+## 2026-11-16 - Accept29's original reference-adapter completion gate
+
+Accept29 after actual native source build/runtime, unchanged official21iteration
+comparison, complete named outputs, verified references/units/signs, actual stop
+checks and honest real plots. Preserve separate1000iteration convergence FAIL
+with four original unmet criteria and immutable numerical failed receipt. No
+physical-validation or converged steady-result claim follows from adapter PASS.
+Do not use the longer values as a converged design/aircraft-performance target.
+
+Record the verified Meson include-search correction, original compiler failure
+and interrupted monitor correction, complete2626file source identity and final
+native binary/receipt hashes. Resource use is measured/sampled rather than an OS
+cap; initial Ninja-only sample is explicitly limited and replaced for the final
+attempt by full descendant-tree accounting. Require fresh ownership observations
+before stopping/testing processes; saved PIDs remain inert provenance.
+
+Keep source-specific CSV padding handling narrow, PointID/precision/SI fields
+explicit and raw bytes preserved. Actual fixture tests now cover the previously
+failed header integration and native exit0/nonconverged data. Independent polygon
+pressure integration closes forces/moment/angle transform within writer precision;
+this is same-data arithmetic, not another CFD code or experimental agreement.
+
+172core in three runtimes/3SDK,171Python static gates, actual solver stop/plots
+and host/source preservation pass. UI supports no new SU2 result tab yet. Continue
+30 from this documented reference-adapter checkpoint, retaining the failed
+convergence/physical-validation limits in subsequent work.

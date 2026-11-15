@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "kind": "actual saved artifact contracts/hashes, plot QA and static checks",
+  "cases": [
+    {
+      "case": "release-regression",
+      "accepted_contract": "PASS",
+      "raw_artifact_hashes": "PASS",
+      "numerical_checks": "passed"
+    },
+    {
+      "case": "convergence",
+      "accepted_contract": "PASS",
+      "raw_artifact_hashes": "PASS",
+      "numerical_checks": "failed"
+    },
+    {
+      "case": "lifecycle-cancel",
+      "state": "cancelled",
+      "accepted_result_absent": true
+    },
+    {
+      "case": "lifecycle-timeout",
+      "state": "timed_out",
+      "accepted_result_absent": true
+    }
+  ],
+  "file_inventory_count": 87,
+  "file_inventory_bytes": 6907427,
+  "contents_sha256": "456a79d3b35345449e0ecc2b88612518f3f1e5e88d50c1af468f91b13553a88f",
+  "static_checks": [
+    {
+      "args": [
+        ".venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "exit": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "args": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit": 0,
+      "output": "171 files already formatted\n"
+    }
+  ],
+  "python3_10_syntax_files": 171,
+  "plots": {
+    "count": 2,
+    "visually_reviewed": true,
+    "all_titles_axes_and_legends_fit": true,
+    "long_case_explicitly_NOT_CONVERGED": true,
+    "python": "3.13.18",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3"
+  },
+  "physical_validation": "not_validated"
+}

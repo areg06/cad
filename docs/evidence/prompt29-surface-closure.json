@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "kind": "independent scripted pressure-to-force/moment closure on native data",
+  "method": "oriented closed polygon, node-averaged segment normals,1m span",
+  "reference_area_m2": 1,
+  "reference_chord_m": 1,
+  "source_sha256": "34db4c3cc04f11a334320ef87cb0e879da070e7476064d5d5c2543f2639b2e1b",
+  "cases": [
+    {
+      "case": "release-regression",
+      "job_id": "fdbff933-b75b-4985-a7f0-f5eaed861fb9",
+      "mesh_sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb",
+      "history_sha256": "4b8167e5bffeae5420c3aa587d5e995aece9cc082e0ac3e00048ac5f322b5da2",
+      "surface_sha256": "f3ce3bad7b7b0e246ae906ac8402ca317e1b1dc453773524b41781fcac3abee4",
+      "signed_wall_area_m2": 0.08169250790641326,
+      "unit_span_m": 1,
+      "checks": [
+        {
+          "name": "CFx",
+          "integrated": 0.0037439393975781036,
+          "native": 0.003743939398,
+          "absolute_error": 4.2189645874102233e-13,
+          "native_writer_quantum": 1e-12,
+          "status": "PASS"
+        },
+        {
+          "name": "CFy",
+          "integrated": 0.2732028210295424,
+          "native": 0.273202821,
+          "absolute_error": 2.954242406261187e-11,
+          "native_writer_quantum": 1e-10,
+          "status": "PASS"
+        },
+        {
+          "name": "CMz",
+          "integrated": 0.03603847677565725,
+          "native": 0.03603847678,
+          "absolute_error": 4.342755322017666e-12,
+          "native_writer_quantum": 1e-11,
+          "status": "PASS"
+        },
+        {
+          "name": "CL",
+          "integrated": 0.2730561325489104,
+          "native": 0.2730561325,
+          "absolute_error": 4.891043126065142e-11,
+          "native_writer_quantum": 1e-10,
+          "status": "PASS"
+        },
+        {
+          "name": "CD",
+          "integrated": 0.009702936573264265,
+          "native": 0.009702936573,
+          "absolute_error": 2.6426430488335484e-13,
+          "native_writer_quantum": 1e-12,
+          "status": "PASS"
+        }
+      ],
+      "last101_printed_coefficients": {
+        "CL": {
+          "min": 0.09513972901,
+          "max": 0.2730561325,
+          "distinct_values": 21
+        },
+        "CD": {
+          "min": 0.009702936573,
+          "max": 0.1551935209,
+          "distinct_values": 21
+        },
+        "CMz": {
+          "min": 0.01536928798,
+          "max": 0.03947585703,
+          "distinct_values": 21
+        }
+      }
+    },
+    {
+      "case": "convergence",
+      "job_id": "4e800008-16a3-4d7b-bcd5-b0e36b63773d",
+      "mesh_sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb",
+      "history_sha256": "ccb6858a60996700acb9608c2016f3f4b11d705aa5cc1c62363cc4a6eca84417",
+      "surface_sha256": "15bcc8b63a1e20218539f812bd601cb443d4bddf8c9d31b891542449d26afe60",
+      "signed_wall_area_m2": 0.08169250790641326,
+      "unit_span_m": 1,
+      "checks": [
+        {
+          "name": "CFx",
+          "integrated": 0.01595066585842507,
+          "native": 0.01595066586,
+          "absolute_error": 1.5749311577106795e-12,
+          "native_writer_quantum": 1e-11,
+          "status": "PASS"
+        },
+        {
+          "name": "CFy",
+          "integrated": 0.3362815620842411,
+          "native": 0.3362815621,
+          "absolute_error": 1.575889418958809e-11,
+          "native_writer_quantum": 1e-10,
+          "status": "PASS"
+        },
+        {
+          "name": "CMz",
+          "integrated": 0.036915708485549474,
+          "native": 0.03691570849,
+          "absolute_error": 4.450523283239249e-12,
+          "native_writer_quantum": 1e-11,
+          "status": "PASS"
+        },
+        {
+          "name": "CL",
+          "integrated": 0.3358535742370129,
+          "native": 0.3358535742,
+          "absolute_error": 3.7012892750709625e-11,
+          "native_writer_quantum": 1e-10,
+          "status": "PASS"
+        },
+        {
+          "name": "CD",
+          "integrated": 0.023282813648003695,
+          "native": 0.02328281365,
+          "absolute_error": 1.9963058983663018e-12,
+          "native_writer_quantum": 1e-11,
+          "status": "PASS"
+        }
+      ],
+      "last101_printed_coefficients": {
+        "CL": {
+          "min": 0.3356551377,
+          "max": 0.3358535742,
+          "distinct_values": 2
+        },
+        "CD": {
+          "min": 0.02326543508,
+          "max": 0.02328281365,
+          "distinct_values": 2
+        },
+        "CMz": {
+          "min": 0.03687158283,
+          "max": 0.03691570849,
+          "distinct_values": 2
+        }
+      }
+    }
+  ],
+  "physical_validation": "not_validated",
+  "independent_flow_solver_comparison": false
+}

@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "kind": "actual native SU2 jobs; scientific outcomes remain separate",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3930,
+      "sha256": "bd5d928890ea7312bd15306ac7a100f486b59ab47dad15b6a93456107613fc38"
+    },
+    {
+      "path": "convergence/artifacts/history.csv",
+      "bytes": 323323,
+      "sha256": "ccb6858a60996700acb9608c2016f3f4b11d705aa5cc1c62363cc4a6eca84417"
+    },
+    {
+      "path": "convergence/artifacts/run.cfg",
+      "bytes": 3409,
+      "sha256": "a7452c72d60aeb444e59acac5722a0201c3453ead47f783f17f1027affa29337"
+    },
+    {
+      "path": "convergence/artifacts/simulation-monitor.json",
+      "bytes": 511,
+      "sha256": "31217913a42db53723254b05fbe959043ea9a64468a5bb82620db0ad681493be"
+    },
+    {
+      "path": "convergence/artifacts/solver-process.json",
+      "bytes": 46,
+      "sha256": "1a2b3fccf258a1b8b847926cafc87afce9a4d24fe18f158f6467f7d8aa7e669b"
+    },
+    {
+      "path": "convergence/artifacts/solver.log",
+      "bytes": 80534,
+      "sha256": "e96cabfef967ba47856f70a70c0a7ff03c36a9999671bdff6cff52314d3552ce"
+    },
+    {
+      "path": "convergence/artifacts/su2-results.json",
+      "bytes": 481419,
+      "sha256": "f237f25c96d5d89a3daa1913409b83f90a60bf1897a6ea8d109ce5d8e7eb2f9d"
+    },
+    {
+      "path": "convergence/artifacts/surface_flow.csv",
+      "bytes": 56451,
+      "sha256": "15bcc8b63a1e20218539f812bd601cb443d4bddf8c9d31b891542449d26afe60"
+    },
+    {
+      "path": "convergence/inputs/build-receipt.json",
+      "bytes": 27509,
+      "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+    },
+    {
+      "path": "convergence/inputs/geometry.json",
+      "bytes": 8369,
+      "sha256": "c68fe82a64e941341d726ef43cdd144c4e152f8671372f13a5d9dabaa7a74366"
+    },
+    {
+      "path": "convergence/inputs/mesh_NACA0012_inv.su2",
+      "bytes": 485272,
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+    },
+    {
+      "path": "convergence/inputs/proposal.json",
+      "bytes": 15420,
+      "sha256": "11ce11e817de3d5fe01e1700a1d4994b385393dd02a9d3aced48cbe01d7bc460"
+    },
+    {
+      "path": "convergence/inputs/run.cfg",
+      "bytes": 3409,
+      "sha256": "a7452c72d60aeb444e59acac5722a0201c3453ead47f783f17f1027affa29337"
+    },
+    {
+      "path": "convergence/inputs/source.cfg",
+      "bytes": 3132,
+      "sha256": "2592a85c04e0039f95b9c282401281efb82b2ca8a8bd5cca8a7f86b35d50a882"
+    },
+    {
+      "path": "convergence/inputs/surface-format-erratum.json",
+      "bytes": 8577,
+      "sha256": "d06c5ee851ec0bb6b7c3edb2ded5ef706f3f2447c95dcb4b829dabf86c356a39"
+    },
+    {
+      "path": "convergence/native-histories.png",
+      "bytes": 123137,
+      "sha256": "2d4f85a7c92bc2c13d3e857f358cbf27c93eb597d3a8906785194a7ffa3c5411"
+    },
+    {
+      "path": "convergence/record.json",
+      "bytes": 5505,
+      "sha256": "ab34c261590dfd4ab8badaa21aca42191cc86b144a61642ae19d1f2d22c9434f"
+    },
+    {
+      "path": "convergence/result.json",
+      "bytes": 6303,
+      "sha256": "816db73235d57550995c5bd6daa20ce992b78659233860b1d96da7111723dcbb"
+    },
+    {
+      "path": "convergence/spec.json",
+      "bytes": 4553,
+      "sha256": "c8d312c46e1d9a3c7a035f0f684b147b6974813f205c23b1e880e33bfa2fe89b"
+    },
+    {
+      "path": "convergence/work/history.csv",
+      "bytes": 323323,
+      "sha256": "ccb6858a60996700acb9608c2016f3f4b11d705aa5cc1c62363cc4a6eca84417"
+    },
+    {
+      "path": "convergence/work/mesh_NACA0012_inv.su2",
+      "bytes": 485272,
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+    },
+    {
+      "path": "convergence/work/run.cfg",
+      "bytes": 3409,
+      "sha256": "a7452c72d60aeb444e59acac5722a0201c3453ead47f783f17f1027affa29337"
+    },
+    {
+      "path": "convergence/work/simulation-monitor.json",
+      "bytes": 511,
+      "sha256": "31217913a42db53723254b05fbe959043ea9a64468a5bb82620db0ad681493be"
+    },
+    {
+      "path": "convergence/work/solver-process.json",
+      "bytes": 46,
+      "sha256": "1a2b3fccf258a1b8b847926cafc87afce9a4d24fe18f158f6467f7d8aa7e669b"
+    },
+    {
+      "path": "convergence/work/solver.log",
+      "bytes": 80534,
+      "sha256": "e96cabfef967ba47856f70a70c0a7ff03c36a9999671bdff6cff52314d3552ce"
+    },
+    {
+      "path": "convergence/work/su2-results.json",
+      "bytes": 481419,
+      "sha256": "f237f25c96d5d89a3daa1913409b83f90a60bf1897a6ea8d109ce5d8e7eb2f9d"
+    },
+    {
+      "path": "convergence/work/surface_flow.csv",
+      "bytes": 56451,
+      "sha256": "15bcc8b63a1e20218539f812bd601cb443d4bddf8c9d31b891542449d26afe60"
+    },
+    {
+      "path": "convergence/work/worker-result.json",
+      "bytes": 1677,
+      "sha256": "93e395b4ef135d47e98e95724d78eeb86172cfe5d0b27ca19ff85fd69d02c1cd"
+    },
+    {
+      "path": "convergence/worker.log",
+      "bytes": 558,
+      "sha256": "9ef8992871ace4e868d86efae10cadb9e3d785685ed3735b906546a9128dafef"
+    },
+    {
+      "path": "lifecycle-cancel/inputs/build-receipt.json",
+      "bytes": 27509,
+      "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+    },
+    {
+      "path": "lifecycle-cancel/inputs/geometry.json",
+      "bytes": 8369,
+      "sha256": "c68fe82a64e941341d726ef43cdd144c4e152f8671372f13a5d9dabaa7a74366"
+    },
+    {
+      "path": "lifecycle-cancel/inputs/mesh_NACA0012_inv.su2",
+      "bytes": 485272,
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+    },
+    {
+      "path": "lifecycle-cancel/inputs/proposal.json",
+      "bytes": 15420,
+      "sha256": "11ce11e817de3d5fe01e1700a1d4994b385393dd02a9d3aced48cbe01d7bc460"
+    },
+    {
+      "path": "lifecycle-cancel/inputs/run.cfg",
+      "bytes": 3409,
+      "sha256": "a7452c72d60aeb444e59acac5722a0201c3453ead47f783f17f1027affa29337"
+    },
+    {
+      "path": "lifecycle-cancel/inputs/source.cfg",
+      "bytes": 3132,
+      "sha256": "2592a85c04e0039f95b9c282401281efb82b2ca8a8bd5cca8a7f86b35d50a882"
+    },
+    {
+      "path": "lifecycle-cancel/inputs/surface-format-erratum.json",
+      "bytes": 8577,
+      "sha256": "d06c5ee851ec0bb6b7c3edb2ded5ef706f3f2447c95dcb4b829dabf86c356a39"
+    },
+    {
+      "path": "lifecycle-cancel/record.json",
+      "bytes": 5230,
+      "sha256": "36feeeda0d501147619ba1f6ba9780c69a6df0fb0c92c0be5c25eb92f72c1bef"
+    },
+    {
+      "path": "lifecycle-cancel/spec.json",
+      "bytes": 4552,
+      "sha256": "807d1d7dc1969320b50ba83e85404150b866c0900460a3e3d96e76f4342f539c"
+    },
+    {
+      "path": "lifecycle-cancel/work/history.csv",
+      "bytes": 323,
+      "sha256": "78f075e2a5f8b0c2971170e85fb49c48aa66211b3b9ca8a358882443549e5b39"
+    },
+    {
+      "path": "lifecycle-cancel/work/mesh_NACA0012_inv.su2",
+      "bytes": 485272,
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+    },
+    {
+      "path": "lifecycle-cancel/work/run.cfg",
+      "bytes": 3409,
+      "sha256": "a7452c72d60aeb444e59acac5722a0201c3453ead47f783f17f1027affa29337"
+    },
+    {
+      "path": "lifecycle-cancel/work/solver-process.json",
+      "bytes": 46,
+      "sha256": "aa7eda2b8b27c12d1b738633a1259fab8c8f28dfe590921342f5e4643e2fcf15"
+    },
+    {
+      "path": "lifecycle-cancel/work/solver.log",
+      "bytes": 11115,
+      "sha256": "5f04432f81b6a82e1b126a0e7d681cd935b70c56c211bc84ff318e77cb0a251a"
+    },
+    {
+      "path": "lifecycle-cancel/worker.log",
+      "bytes": 206,
+      "sha256": "b8f75008d41b9373b18ad31d958bcc13c776e164f3d08dcbac3058b6fb6da636"
+    },
+    {
+      "path": "lifecycle-timeout/inputs/build-receipt.json",
+      "bytes": 27509,
+      "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+    },
+    {
+      "path": "lifecycle-timeout/inputs/geometry.json",
+      "bytes": 8369,
+      "sha256": "c68fe82a64e941341d726ef43cdd144c4e152f8671372f13a5d9dabaa7a74366"
+    },
+    {
+      "path": "lifecycle-timeout/inputs/mesh_NACA0012_inv.su2",
+      "bytes": 485272,
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+    },
+    {
+      "path": "lifecycle-timeout/inputs/proposal.json",
+      "bytes": 15420,
+      "sha256": "11ce11e817de3d5fe01e1700a1d4994b385393dd02a9d3aced48cbe01d7bc460"
+    },
+    {
+      "path": "lifecycle-timeout/inputs/run.cfg",
+      "bytes": 3409,
+      "sha256": "a7452c72d60aeb444e59acac5722a0201c3453ead47f783f17f1027affa29337"
+    },
+    {
+      "path": "lifecycle-timeout/inputs/source.cfg",
+      "bytes": 3132,
+      "sha256": "2592a85c04e0039f95b9c282401281efb82b2ca8a8bd5cca8a7f86b35d50a882"
+    },
+    {
+      "path": "lifecycle-timeout/inputs/surface-format-erratum.json",
+      "bytes": 8577,
+      "sha256": "d06c5ee851ec0bb6b7c3edb2ded5ef706f3f2447c95dcb4b829dabf86c356a39"
+    },
+    {
+      "path": "lifecycle-timeout/record.json",
+      "bytes": 5223,
+      "sha256": "94edb0ed25b8a9589bc976aeffa1f4155e1520835c3375950b7b5b9e7433f134"
+    },
+    {
+      "path": "lifecycle-timeout/spec.json",
+      "bytes": 4568,
+      "sha256": "67dc6a72f3384e17b31a81462ef62bf5e645cf06559a8f3b27156f399c04e68d"
+    },
+    {
+      "path": "lifecycle-timeout/work/history.csv",
+      "bytes": 13566,
+      "sha256": "fd22ba2f93b83efcb7453152638b771a7dec371ea729253c4e381fbc6478d09e"
+    },
+    {
+      "path": "lifecycle-timeout/work/mesh_NACA0012_inv.su2",
+      "bytes": 485272,
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+    },
+    {
+      "path": "lifecycle-timeout/work/run.cfg",
+      "bytes": 3409,
+      "sha256": "a7452c72d60aeb444e59acac5722a0201c3453ead47f783f17f1027affa29337"
+    },
+    {
+      "path": "lifecycle-timeout/work/solver-process.json",
+      "bytes": 46,
+      "sha256": "7bc4e65c4510f506f481180d8f0df5d2eee465752d8f211085bcf24b6b445c6c"
+    },
+    {
+      "path": "lifecycle-timeout/work/solver.log",
+      "bytes": 7713,
+      "sha256": "6456f63d17aff39f84db44d814db73094c443aa42cfcd126b78edf92523507fb"
+    },
+    {
+      "path": "lifecycle-timeout/worker.log",
+      "bytes": 206,
+      "sha256": "4a3fbedecff3e6dc830fbb5176bc262d051246e65790f358bb1106dd708f06ff"
+    },
+    {
+      "path": "release-regression/artifacts/history.csv",
+      "bytes": 7106,
+      "sha256": "4b8167e5bffeae5420c3aa587d5e995aece9cc082e0ac3e00048ac5f322b5da2"
+    },
+    {
+      "path": "release-regression/artifacts/run.cfg",
+      "bytes": 3407,
+      "sha256": "720bb09423533a1e8a97ce6fbd44d8a23355b2e31d9adf7698c7a21547f1567a"
+    },
+    {
+      "path": "release-regression/artifacts/simulation-monitor.json",
+      "bytes": 512,
+      "sha256": "1190966d349a2edc4ea348ce0e016aa6aa35a444e8deafcb020c977e1623e9b0"
+    },
+    {
+      "path": "release-regression/artifacts/solver-process.json",
+      "bytes": 46,
+      "sha256": "b0f2acdef4e5e2c600f559e00ad5d75eca988776533a4a32f25388a82b451f86"
+    },
+    {
+      "path": "release-regression/artifacts/solver.log",
+      "bytes": 14937,
+      "sha256": "db4f17cd777cc7b098897c17d3aa63d67f6d92deb2ebf598e5d0ec0a17264cbb"
+    },
+    {
+      "path": "release-regression/artifacts/su2-results.json",
+      "bytes": 169186,
+      "sha256": "8d38dadeac9d3e5e1082f9b29e98527b541a4db5f27c5a4f889803976accd950"
+    },
+    {
+      "path": "release-regression/artifacts/surface_flow.csv",
+      "bytes": 56424,
+      "sha256": "f3ce3bad7b7b0e246ae906ac8402ca317e1b1dc453773524b41781fcac3abee4"
+    },
+    {
+      "path": "release-regression/inputs/build-receipt.json",
+      "bytes": 27509,
+      "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+    },
+    {
+      "path": "release-regression/inputs/geometry.json",
+      "bytes": 8369,
+      "sha256": "c68fe82a64e941341d726ef43cdd144c4e152f8671372f13a5d9dabaa7a74366"
+    },
+    {
+      "path": "release-regression/inputs/mesh_NACA0012_inv.su2",
+      "bytes": 485272,
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+    },
+    {
+      "path": "release-regression/inputs/proposal.json",
+      "bytes": 15420,
+      "sha256": "11ce11e817de3d5fe01e1700a1d4994b385393dd02a9d3aced48cbe01d7bc460"
+    },
+    {
+      "path": "release-regression/inputs/run.cfg",
+      "bytes": 3407,
+      "sha256": "720bb09423533a1e8a97ce6fbd44d8a23355b2e31d9adf7698c7a21547f1567a"
+    },
+    {
+      "path": "release-regression/inputs/source.cfg",
+      "bytes": 3132,
+      "sha256": "2592a85c04e0039f95b9c282401281efb82b2ca8a8bd5cca8a7f86b35d50a882"
+    },
+    {
+      "path": "release-regression/inputs/surface-format-erratum.json",
+      "bytes": 8577,
+      "sha256": "d06c5ee851ec0bb6b7c3edb2ded5ef706f3f2447c95dcb4b829dabf86c356a39"
+    },
+    {
+      "path": "release-regression/native-histories.png",
+      "bytes": 141082,
+      "sha256": "1ff66094f17c7c9d242d9fe301884485ce87d9dfdb28389831d470711107cf09"
+    },
+    {
+      "path": "release-regression/record.json",
+      "bytes": 5513,
+      "sha256": "7f1b31bc62b12974a9dcbf718fe392d50c9f206fc17b8d7b1405a4239f91acaa"
+    },
+    {
+      "path": "release-regression/result.json",
+      "bytes": 6306,
+      "sha256": "c52577594e156dee92ac9895d97bf5eec32b00f94a2b79beed5f7a8909a22125"
+    },
+    {
+      "path": "release-regression/spec.json",
+      "bytes": 4560,
+      "sha256": "3a130c2f24d520a018abd7f285bc82d4599fa3db9ca49e898e51d10591365f47"
+    },
+    {
+      "path": "release-regression/work/history.csv",
+      "bytes": 7106,
+      "sha256": "4b8167e5bffeae5420c3aa587d5e995aece9cc082e0ac3e00048ac5f322b5da2"
+    },
+    {
+      "path": "release-regression/work/mesh_NACA0012_inv.su2",
+      "bytes": 485272,
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+    },
+    {
+      "path": "release-regression/work/run.cfg",
+      "bytes": 3407,
+      "sha256": "720bb09423533a1e8a97ce6fbd44d8a23355b2e31d9adf7698c7a21547f1567a"
+    },
+    {
+      "path": "release-regression/work/simulation-monitor.json",
+      "bytes": 512,
+      "sha256": "1190966d349a2edc4ea348ce0e016aa6aa35a444e8deafcb020c977e1623e9b0"
+    },
+    {
+      "path": "release-regression/work/solver-process.json",
+      "bytes": 46,
+      "sha256": "b0f2acdef4e5e2c600f559e00ad5d75eca988776533a4a32f25388a82b451f86"
+    },
+    {
+      "path": "release-regression/work/solver.log",
+      "bytes": 14937,
+      "sha256": "db4f17cd777cc7b098897c17d3aa63d67f6d92deb2ebf598e5d0ec0a17264cbb"
+    },
+    {
+      "path": "release-regression/work/su2-results.json",
+      "bytes": 169186,
+      "sha256": "8d38dadeac9d3e5e1082f9b29e98527b541a4db5f27c5a4f889803976accd950"
+    },
+    {
+      "path": "release-regression/work/surface_flow.csv",
+      "bytes": 56424,
+      "sha256": "f3ce3bad7b7b0e246ae906ac8402ca317e1b1dc453773524b41781fcac3abee4"
+    },
+    {
+      "path": "release-regression/work/worker-result.json",
+      "bytes": 1673,
+      "sha256": "31dba1454143255cba8961dead0dd064026deab1fe96da0b5680a46984150756"
+    },
+    {
+      "path": "release-regression/worker.log",
+      "bytes": 558,
+      "sha256": "9cef658323e1f6f393539d6f32cbbc477dc63ca0d002cddd6b4e48ec5f9c5779"
+    }
+  ]
+}

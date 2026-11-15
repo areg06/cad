@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-15T20:23:56.284055+00:00",
+  "status": "PREREGISTERED_BEFORE_FIRST_LOCAL_CFD_OUTPUT",
+  "authored_by": "su2_reference research agent; no solver run, build, or local CFD outputs viewed",
+  "purpose": "Prompt29 small official supplied-mesh external-aerodynamics numerical verification, with separate convergence assessment; no physical validation claim",
+  "version": {
+    "release": "SU2 v8.6.0 Harrier",
+    "tag_commit": "7048fd35f56d4bf52e586429d6746a36a10255f8",
+    "source_api": "tag-info.json",
+    "runtime_planned": "native arm64 AppleClang16 serial single CPU, owned by runtime agent",
+    "compiler_caveat": "Official regression declares no AppleClang-specific targets; retain original ARM-compatible targets/tolerance and report differences rather than fit criteria."
+  },
+  "sources": {
+    "official_tutorial": "https://su2code.github.io/docs_v7/Quick-Start/",
+    "mesh_pinned": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/QuickStart/mesh_NACA0012_inv.su2",
+    "configuration_pinned": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/TestCases/euler/naca0012/inv_NACA0012_Roe.cfg",
+    "regression_targets_pinned": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/TestCases/serial_regression.py",
+    "regression_harness_pinned": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/TestCases/TestCase.py",
+    "local_observed_receipts": "source-receipts.json"
+  },
+  "case": {
+    "name": "official SU2 Euler NACA0012 Roe serial regression",
+    "geometry": "exact supplied SU2 NACA0012 inviscid mesh; do not generate a nominal NACA0012 replacement",
+    "solver": "EULER",
+    "model": "steady 2D inviscid ideal-gas STANDARD_AIR; no turbulence or viscous model",
+    "mach": 0.8,
+    "angle_of_attack_deg": 1.25,
+    "sideslip_deg": 0,
+    "pressure_Pa": 101325.0,
+    "temperature_K": 288.15,
+    "gamma": 1.4,
+    "gas_constant_J_per_kg_K": 287.058,
+    "reference_area_m2": 1.0,
+    "reference_length_m": 1.0,
+    "moment_origin_m": [
+      0.25,
+      0.0,
+      0.0
+    ],
+    "mesh_unit": "m",
+    "frame": "airfoil_xy_aft_up",
+    "physical_inputs_and_algorithm_exact_config": {
+      "SOLVER": "EULER",
+      "MATH_PROBLEM": "DIRECT",
+      "RESTART_SOL": "NO",
+      "MACH_NUMBER": "0.8",
+      "AOA": "1.25",
+      "FREESTREAM_PRESSURE": "101325.0",
+      "FREESTREAM_TEMPERATURE": "288.15",
+      "REF_ORIGIN_MOMENT_X": "0.25",
+      "REF_ORIGIN_MOMENT_Y": "0.00",
+      "REF_ORIGIN_MOMENT_Z": "0.00",
+      "REF_LENGTH": "1.0",
+      "REF_AREA": "1.0",
+      "REF_DIMENSIONALIZATION": "FREESTREAM_PRESS_EQ_ONE",
+      "MARKER_EULER": "( airfoil )",
+      "MARKER_FAR": "( farfield )",
+      "MARKER_PLOTTING": "( airfoil )",
+      "MARKER_MONITORING": "( airfoil )",
+      "NUM_METHOD_GRAD": "WEIGHTED_LEAST_SQUARES",
+      "CFL_NUMBER": "30.0",
+      "CFL_ADAPT": "NO",
+      "CFL_ADAPT_PARAM": "( 1.5, 0.5, 1.0, 100.0 )",
+      "RK_ALPHA_COEFF": "( 0.66667, 0.66667, 1.000000 )",
+      "ITER": "1000",
+      "LINEAR_SOLVER": "BCGSTAB",
+      "LINEAR_SOLVER_ERROR": "1E-1",
+      "LINEAR_SOLVER_ITER": "3",
+      "MGLEVEL": "3",
+      "MGCYCLE": "W_CYCLE",
+      "MG_PRE_SMOOTH": "( 1, 2, 2, 2 )",
+      "MG_POST_SMOOTH": "( 1, 1, 1, 1 )",
+      "MG_CORRECTION_SMOOTH": "( 1, 1, 1, 1 )",
+      "MG_DAMP_RESTRICTION": "0.80",
+      "MG_DAMP_PROLONGATION": "0.80",
+      "CONV_NUM_METHOD_FLOW": "ROE",
+      "MUSCL_FLOW": "YES",
+      "SLOPE_LIMITER_FLOW": "VENKATAKRISHNAN",
+      "VENKAT_LIMITER_COEFF": "0.01",
+      "JST_SENSOR_COEFF": "( 0.5, 0.02 )",
+      "TIME_DISCRE_FLOW": "EULER_IMPLICIT",
+      "CONV_RESIDUAL_MINVAL": "-10",
+      "CONV_STARTITER": "10",
+      "CONV_CAUCHY_ELEMS": "100",
+      "CONV_CAUCHY_EPS": "1E-6",
+      "MESH_FILENAME": "mesh_NACA0012_inv.su2",
+      "MESH_FORMAT": "SU2",
+      "MESH_OUT_FILENAME": "mesh_out",
+      "SOLUTION_FILENAME": "solution_flow",
+      "SOLUTION_ADJ_FILENAME": "solution_adj",
+      "TABULAR_FORMAT": "CSV",
+      "CONV_FILENAME": "history",
+      "RESTART_FILENAME": "restart_flow",
+      "RESTART_ADJ_FILENAME": "restart_adj",
+      "VOLUME_FILENAME": "flow",
+      "VOLUME_ADJ_FILENAME": "adjoint",
+      "GRAD_OBJFUNC_FILENAME": "of_grad",
+      "SURFACE_FILENAME": "surface_flow",
+      "SURFACE_ADJ_FILENAME": "surface_adjoint",
+      "SCREEN_OUTPUT": "(INNER_ITER, RMS_DENSITY, RMS_ENERGY, LIFT, DRAG)"
+    },
+    "default_inputs_sources": [
+      "CConfig.cpp:1279-1286 SYSTEM_MEASUREMENTS=SI and FLUID_MODEL=STANDARD_AIR",
+      "CConfig.cpp:4298-4303 STANDARD_AIR fixes gamma and gas constant",
+      "CEulerSolver.cpp:828 angle in degrees converted to radians; 871-878 SI air gas law",
+      "CConfig.cpp:1458 FREESTREAM_OPTION=TEMPERATURE_FS,1568 SIDESLIP_ANGLE=0,1921 TIME_MARCHING=STEADY"
+    ]
+  },
+  "derived_freestream_SI": {
+    "method": "ideal-gas algebra from source inputs; these are derived, not measurements",
+    "density_kg_m3": 1.2249781262066513,
+    "speed_of_sound_m_s": 340.2970287557621,
+    "speed_m_s": 272.2376230046097,
+    "velocity_x_m_s": 272.1728378225047,
+    "velocity_y_m_s": 5.938832447927752,
+    "dynamic_pressure_Pa": 45393.600000000006,
+    "coefficient_force_reference_N": 45393.600000000006,
+    "coefficient_moment_reference_N_m": 45393.600000000006
+  },
+  "nondimensionalization": {
+    "option": "FREESTREAM_PRESS_EQ_ONE",
+    "p_ref_Pa": 101325.0,
+    "rho_ref_kg_m3": 1.2249781262066513,
+    "T_ref_K": 288.15,
+    "V_ref_m_s": 287.60348172440473,
+    "length_ref_m": 1.0,
+    "freestream_nondimensional_pressure": 1.0,
+    "freestream_nondimensional_density": 1.0,
+    "freestream_nondimensional_temperature": 1.0,
+    "freestream_nondimensional_speed": 0.9465727652959386,
+    "dynamic_pressure_nondimensional": 0.44799999999999995,
+    "surface_fields": "SU2 primitive and solution fields remain solver nondimensional; multiply Pressure by p_ref, Temperature by T_ref, Density by rho_ref, Velocity by V_ref when reporting SI. Cp is already dimensionless. Coordinates preserve supplied meter-based geometry.",
+    "source": "CEulerSolver.cpp:1034-1055; CFlowCompOutput.cpp:322-346"
+  },
+  "coefficient_conventions": {
+    "reference": "q_inf=0.5*rho_inf*|V_inf|^2; force coefficient denominator=q_inf*REF_AREA; moment denominator adds REF_LENGTH",
+    "drag": "CD=CFx*cos(alpha)+CFy*sin(alpha)",
+    "lift": "CL=-CFx*sin(alpha)+CFy*cos(alpha)",
+    "pitch_moment": "CMz=sum(((x-x_ref)*dCFy-(y-y_ref)*dCFx)/REF_LENGTH)",
+    "moment_sign": "right-hand +z out of supplied x-aft/y-up plane, counterclockwise; positive is nose-down in this airfoil frame. Preserve SU2 CMz or explicitly transform sign for a nose-up product convention.",
+    "pressure_coefficient": "Cp=(p-p_inf)/q_inf using consistent solver nondimensional values",
+    "monitoring_surface": "airfoil only",
+    "sources": [
+      "CEulerSolver.cpp:1452-1477",
+      "CFVMFlowSolverBase.inl:1956-1965,2145-2159,2173-2175,2251-2269",
+      "geometry_toolbox.hpp:50-54"
+    ]
+  },
+  "mesh": {
+    "file": "quickstart-mesh.su2",
+    "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb",
+    "bytes": 485272,
+    "dimension": 2,
+    "points": 5233,
+    "triangles": 10216,
+    "triangles_positive_signed_area": true,
+    "minimum_triangle_area_m2": 4.140438085621157e-08,
+    "maximum_triangle_area_m2": 4.102672015670207,
+    "airfoil_edges": 200,
+    "airfoil_unique_nodes": 200,
+    "airfoil_topology": "one closed degree-two cycle",
+    "airfoil_bounds_m": {
+      "x": [
+        0.0,
+        1.0
+      ],
+      "y": [
+        -0.06000550062925582,
+        0.06000550062925582
+      ]
+    },
+    "farfield_edges": 50,
+    "farfield_bounds_m": {
+      "x": [
+        -20.0,
+        20.0
+      ],
+      "y": [
+        -19.960529327393,
+        19.960529327393
+      ]
+    },
+    "extracted_wall_coordinates": "wall-boundary.json",
+    "parser_observation": "mesh-report.json",
+    "external_TestCases_master_mesh_observed_identical": true,
+    "master_mesh_use": "Observed identity only; stable run input is pinned SU2 release QuickStart mesh, not a mutable master URL.",
+    "geometry_stamp_advice": "derive GeometryStamp from exact extracted supplied wall coordinates and length/frame metadata; separately stamp raw original mesh as MeshStamp role=mesh. Never claim a regenerated analytical NACA profile matches this supplied mesh."
+  },
+  "quickstart_distinction": {
+    "tutorial_mesh": "identical supplied mesh, primary tutorial establishes external-aero case",
+    "do_not_mix_targets": true,
+    "tutorial_configuration": "QuickStart/inv_NACA0012.cfg is JST, T=273.15K, DIMENSIONAL, ITER=250; selected regression is Roe/MUSCL/Venkat, T=288.15K, FREESTREAM_PRESS_EQ_ONE, full config ITER=1000. Numerical targets belong exclusively to selected release-matched Roe cfg at displayed iter20.",
+    "quickstart_gas_constant_note": "QuickStart cfg specifies 287.87 but STANDARD_AIR source enforces SI 287.058; use source actual model.",
+    "full_diff": "quickstart-versus-regression.diff"
+  },
+  "regression_acceptance": {
+    "source": "serial_regression.py:101-107 and1340-1348; TestCase.py:222-251,947+,1054+",
+    "scope": "release numerical regression at 21 iterations; this is not a converged or experimentally validated aerodynamic solution",
+    "iteration_count": 21,
+    "screen_iteration_index": 20,
+    "screen_columns_in_order": [
+      "rms[Rho]",
+      "rms[RhoE]",
+      "CL",
+      "CD"
+    ],
+    "expected_values": [
+      -4.031446,
+      -3.52453,
+      0.273056,
+      0.009703
+    ],
+    "absolute_tolerance_each": 1e-05,
+    "comparison_rule": "finite values; abs(displayed_value-target)<=1e-5 for every field, solver exit0, requested row present. Keep original screen output ordering and compare printed values as official harness does. Also retain higher precision history for provenance.",
+    "architecture": "TestCase recognizes arm64 and aarch64. This case has no test_vals_aarch64 or tol_aarch64 overrides; defaults therefore remain identical.",
+    "tolerance_is_not": "not relative or percent; not an uncertainty bound",
+    "unpublished_targets": "No official CMz regression target is given for this case. Capture finite CMz with its sign/reference metadata, but do not invent an expected value.",
+    "permitted_config_changes": {
+      "ITER": "21, exactly matching official harness test_iter+1",
+      "capture_only": "explicit history/surface outputs below; preserve screen last four fields, solver physics and numerical algorithm",
+      "MESH_FILENAME": "local path to exact hashed supplied mesh"
+    }
+  },
+  "longer_run_acceptance": {
+    "scope": "separate convergence assessment; not the 21-iteration reference comparison",
+    "physics_and_algorithm": "same source Roe cfg and supplied mesh; full original ITER=1000 cap; explicit output capture only",
+    "solver_convergence": "Default CONV_FIELD is RMS_DENSITY. Native residual criterion log10 RMS density <= -10 after CONV_STARTITER=10; CFlowCompOutput.cpp:86 and COutput.cpp:1019-1037. Config Cauchy parameters do not imply coefficient convergence when only residual is monitored.",
+    "predeclared_additional_stability_screen": {
+      "variables": [
+        "CL",
+        "CD",
+        "CMz"
+      ],
+      "window": "last100 adjacent differences, requiring at least101 rows",
+      "formula": "mean(abs(c_i-c_(i-1))/max(abs(c_i),0.1)) < 1e-6 for each coefficient",
+      "basis": "same scaling and100 sample mean as release coefficient Cauchy implementation COutput.cpp:994-1011, applied in postprocessing without changing solver physics",
+      "no_retroactive_tuning": true
+    },
+    "pass_requires": [
+      "solver exit0 and clean complete readable artifacts",
+      "all retained residual and coefficient data finite",
+      "native RMS density criterion met within1000 iterations",
+      "predeclared additional CL/CD/CMz stability screen met"
+    ],
+    "if_not_met": "Report exact unmet criteria and retain run output. Do not call converged or loosen criteria after seeing output. Further justified runs need separately recorded preregistration; do not change physics to fit targets.",
+    "resource_limit": "one serial CPU; do not overlap runtime agent build or another heavy worker; parent owns resource/time limit based on measured runtime"
+  },
+  "output_capture": {
+    "config_overrides": {
+      "HISTORY_OUTPUT": "(ITER, RMS_RES, AERO_COEFF)",
+      "HISTORY_WRT_FREQ_INNER": "1",
+      "OUTPUT_FILES": "(SURFACE_CSV)",
+      "OUTPUT_WRT_FREQ": "(1000)",
+      "VOLUME_OUTPUT": "(COORDINATES, SOLUTION, PRIMITIVE)",
+      "WRT_SURFACE_OVERWRITE": "YES",
+      "TABULAR_FORMAT": "CSV",
+      "CONV_FILENAME": "history",
+      "SURFACE_FILENAME": "surface_flow"
+    },
+    "history_expected_columns": {
+      "Inner_Iter": "integer iteration index; inspect exact installed header",
+      "rms[Rho]": "log10 RMS density",
+      "rms[RhoE]": "log10 RMS energy",
+      "CL": "dimensionless lift coefficient",
+      "CD": "dimensionless inviscid drag coefficient",
+      "CMz": "dimensionless total moment z coefficient"
+    },
+    "surface_expected_columns": [
+      "Point",
+      "x",
+      "y",
+      "Density",
+      "Momentum_x",
+      "Momentum_y",
+      "Energy",
+      "Pressure",
+      "Temperature",
+      "Mach",
+      "Pressure_Coefficient",
+      "Velocity_x",
+      "Velocity_y"
+    ],
+    "surface_source": "CFlowCompOutput.cpp:213-246,322-346; CFVMOutput.cpp:34-38; CCSVFileWriter.cpp:119-130; COutput.cpp:404+",
+    "surface_selection": "MARKER_PLOTTING=(airfoil), source cfg; preserve output raw node IDs and associate to supplied wall coordinates",
+    "history_sources": "CFlowOutput.cpp:1833-1850; CFlowCompOutput.cpp:104-112,409; config_template.cfg:2606-2634,2715-2719",
+    "required_runtime_probe": "After native build, run installed SU2_CFD -d <config> (documented template action) to confirm supported field names/options before first actual CFD run. Inspect exact CSV headers; adapter must not assume column order.",
+    "frequency_note": "OUTPUT_WRT_FREQ=1000 avoids frequent surface writes; solver final-output behavior must be checked on first short run. Need retain final surface CSV for both21 and longer runs."
+  },
+  "physical_validation": {
+    "status": "UNVALIDATED",
+    "reason": "This supplied-mesh Euler tutorial/regression does not provide matching experimental uncertainty and physical CL/CD/CMz targets. It verifies solver adapter/version/input identity and release numerical behavior only.",
+    "nasa_TMR": "Not NASA-TMR NACA0012 verification/validation geometry/conditions/turbulence case; do not borrow their targets or claim a NASA experimental comparison.",
+    "drag_limitation": "Euler inviscid drag has no skin-friction contribution; do not interpret as total aircraft performance drag."
+  },
+  "pending_parent_actions": [
+    "Finish native runtime and verify version/hash/architecture and -d field support",
+    "Integrate host-independent mesh/geometry stamps, worker and strict history/surface parsers",
+    "Run official21-iteration numerical verification under frozen criteria",
+    "Run separate up-to1000 iteration convergence case and evaluate predeclared residual/stability criteria",
+    "Record numerical verification separately from physical validation and preserve provenance artifacts"
+  ]
+}

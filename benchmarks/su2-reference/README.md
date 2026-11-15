@@ -6,8 +6,10 @@ See the timestamped preregistration receipt and exact observed source checksums.
 The source-format erratum is also frozen before CFD (SHAd06c5ee8…c356a39):
 SURFACE_CSV uses PointID/scientific15 and requires WRT_RESTART_COMPACT=NO to
 retain primitive fields. Original proposal/physics/numerical criteria unchanged.
-The runtime's native heavy compilation is still held at macOS memory warning.
-No actual solver result, convergence or physical validation is claimed here.
+At preregistration, native heavy compilation was held at macOS memory warning.
+This directory contains inputs/criteria rather than solver results. Subsequent
+[actual reference-adapter evidence](../../examples/su2-reference/README.md)
+preserves the successful official comparison and separate failed convergence.
 
 The mesh is the exact official release8.6.0 QuickStart supplied mesh,485272bytes,
 5233points/10216triangles/200wall edges. The configuration is the selected

@@ -1,11 +1,12 @@
 # Supplied-mesh SU2 reference (prompt29)
 
-Status on2026-11-16: **PENDING live benchmark; native build started**.
-Implementation and portable checks exist; no SU2 CFD result is available.
-The earlier memory-pressure dispatch warning2 prevented compilation. A later
-normal1 sample allowed the build; no thresholds were relaxed.
-The user offered to close unused applications. A later normal-pressure build
-attempt is recorded below; the live gate is still pending. Next eligible prompt:29.
+Status on2026-11-16: **PASS for prompt29's reference-adapter gate**.
+The official21iteration comparison passes with zero printed differences. The
+separate1000iteration convergence assessment **FAILS**, and physical validation
+remains **not_validated**. Actual native cancel/timeout cleanup and real plots
+are verified. See [retained cases](../examples/su2-reference/README.md).
+Earlier memory-pressure warning2 cleared to normal1 before heavy execution;
+no resource thresholds or numerical criteria were relaxed. Next eligible prompt:30.
 
 ## Fixed case and source identity
 
@@ -48,16 +49,18 @@ SDK15.2/C++17/O2/noLTO. MPI/OpenMP/AD/wrappers/CGNS/TECIO/other optional librari
 are disabled. Pinned MEL/Eigen receipts and full options are retained in the
 [runtime audit](evidence/prompt29-runtime.json).
 The CFD-only `-j1` build has301steps, inspected with Ninja dry-run only.
-**Compilation has not started; native binary, actual --help and build receipt
-remain PENDING.** A Meson/Ninja build dry-run is not an SU2 preprocessing run.
+That initial audit preceded compilation. The later native build, actual help,
+source integrity, include-search correction and failed/paused history are retained
+in the final native build receipt. A Ninja dry-run was not an SU2 preprocessing run.
 
 Seven actual system samples over180seconds all report WARNING2. Final sample
 20:42:12UTC has35%query-free memory and1919492096bytes disk free. Query-free
 percentage does not override the actual warning. Build watcher stops on nonnormal
 pressure,512MiB disk reserve,1.5GiB sampled own-group RSS,1800s or16MiB log.
-It never started compilation. No existing files/apps were removed to make space.
+That first watch never started compilation. No existing files/apps were removed
+to make space. Later actual normal pressure allowed the guarded build.
 
-## Implemented boundaries, still awaiting native integration
+## Adapter boundaries and actual native integration
 
 `adapters/su2.py` captures exact original mesh/config/proposal/erratum, raw build
 receipt and canonical wall extraction, with separate geometry/mesh UUID/hash
@@ -70,10 +73,11 @@ The trusted `workers/su2.py` adapter stays outside CAD/Qt, launches one serial
 child in the existing supervisor lease group, parses bounded named histories
 and the complete200-node wall by original PointID, and retains raw config/logs/
 CSV/monitor/parsed values. JobManager cancellation/owner death uses the established
-owned-group cleanup. SU2-specific live cancellation is still PENDING.
+owned-group cleanup. Actual live SU2 cancel and timeout both confirm process exit
+and no accepted result publication in the final acceptance record.
 
 The acceptance runner now includes fresh cancellation/deadline jobs using the
-same1000iteration configuration after the scientific cases pass. It must observe
+same1000iteration configuration after the scientific cases are parsed. It must observe
 a live solver child, reach the requested cancelled/timed_out terminal state,
 confirm child/adapter/supervisor exit and prove no accepted result exists.
 Completion before a child is observed cannot pass a stop check. Cancel has a30s
@@ -83,7 +87,7 @@ If the case finishes too quickly to confirm stop, report that failure honestly.
 No iteration cap/physics/benchmark tolerance changes are used for this check.
 Three new portable tests exercise this logic with explicitly SYNTHETIC workers,
 including rejection of a reused job and a quick completion without a child.
-These are not native SU2 cleanup observations.
+Those portable tests are separate from the final actual SU2 cleanup observations.
 
 `adapters/simulation_process.py` samples Darwin pressure/owned-child RSS/physical
 footprint every50ms, refuses unavailable/unknown monitoring and stops at warning,
@@ -118,7 +122,7 @@ sanitized observation records system totals only. At21:04:33UTC the runtime
 agent then measured normal dispatch flag1, query-free47% and1686282240bytes
 disk free. The guarded CFD-only serial native build started. This clears that
 preflight snapshot's resource hold; no completed build or CFD pass follows from
-startup. The next section's live acceptance steps remain required.
+startup. The later final evidence completes the reference-adapter gate.
 
 Native build subsequently completed301steps with full owned-tree monitoring.
 All2626 original release files remain unchanged. A verified Meson include-search
@@ -136,7 +140,7 @@ The checker now finishes independent stop/plot checks even after that failure.
 Its top-level status concerns the original playbook reference-adapter gate;
 individual numerical outcomes and physical not_validated remain separate.
 
-## Remaining acceptance and resumption
+## Reproduction and interpretation
 
 1. Measure normal pressure1 and sufficient disk reserve, then complete only the
    native CFD target with the prepared monitored `-j1` build. Capture actual
@@ -152,12 +156,15 @@ individual numerical outcomes and physical not_validated remain separate.
    Keep convergence, regression and physical validation separate.
 5. Verify actual SU2 cancel/timeout cleanup, plot actual histories/Cp, visually
    inspect plots, retain input/raw/receipt inventories and assess the completion
-   gate honestly. No plots or native results are currently claimed.
+   gate honestly. The final saved plots use actual data and visibly retain the
+   longer run's failed convergence assessment.
 
 `scripts/check_su2.py` supports explicit binary/build-receipt/worker/plot Python,
 reference/work/examples/evidence paths and requires the frozen proposal SHA.
-Preflight currently returns **BLOCKED/exit2**, starts no worker/solver and creates
-no run/examples directory. Plots use Matplotlib only when real data exists.
+Earlier warning preflight returned BLOCKED/exit2; normal pressure with an absent
+binary returned PENDING/exit2. Both created no run/examples directory. Final
+acceptance-03 returns PASS/exit0 for the original reference-adapter gate while
+its separate convergence status remains fail. Plots use actual retained data.
 The general results UI deliberately continues to reject unsupported SU2 studies;
 this task has not added or claimed a new interactive CFD interface.
 

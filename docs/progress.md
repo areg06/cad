@@ -1963,3 +1963,71 @@ Earlier full166/SDK3 evidence is retained and is not relabelled as new runs.
 Changed: scripts/check_su2.py, tests/test_su2_acceptance_runner.py and workflow
 records. Numerical reference/convergence/actual SU2 stop/plots still unrun.
 Next eligible prompt remains29.
+
+### Prompt29 final acceptance - reference adapter PASS, convergence FAIL retained
+
+Date:2026-11-16. Status:**PASS for the playbook29 reference-adapter gate**.
+Original page34 gate is a real benchmark with traceable configuration, parsed
+output and honest comparison. Official numerical regression PASS; separate
+1000iteration convergence FAIL; physical validation not_validated. No criterion
+or physical setting was loosened to turn that separate failure into a pass.
+
+- PASS(actual native runtime): SU2v8.6.0 arm64 serial, binary2686b806…70291b8,
+  receipt1c8595c2…81800fc. Actual help/strict signature pass; system dylibs only.
+  All2626 release source files match the pinned archive. Source C++ header lookup
+  defect reproduced before/after preprocessing and corrected with one documented
+  Meson cpp_args include-search option; vendor sources/numerical flags unchanged.
+  Final301step build exits0 in271.53s, sampled complete owned-tree RSS902397952,
+  min free disk1645830144, normal pressure throughout, no remaining descendants.
+  Intentional pause corrected Ninja-only RSS accounting; that partial scope and
+  subsequent failed compiler attempt remain in the final receipt, not discarded.
+- PASS(actual official reference): supplied5233point/10216triangle mesh, exact
+  source Roe cfg plus frozen iteration/capture overrides. Actual21row history,
+ 200PointID surface outputs, config/logs/monitor/worker environment and immutable
+  receipt retained. All4printed index20 values exactly match original goldens;
+  absolute errors0 against1e-5. Native child0.367s/38174720peakRSSbytes. All raw
+  history/surface values independently reparsed; force axes agree with alpha1.25.
+- FAIL(separate actual convergence assessment, preserved): native exit0 after
+ 1000rows/13.423s/38305792peakRSSbytes. Final density-4.67375766 fails-10;
+  CL/CD/CMz means5.910169557e-4/1.737857e-4/4.412566e-4 fail1e-6. Last101stored
+  values form two printed levels each. Completed execution retains numerical
+  failed state and four unmet checks; no steady/physical/flight claim. Actual
+  failure fixture tests lock this behavior. Original proposal/erratum unchanged.
+- PASS(actual native lifecycle): new same-physics jobs observe live native
+  children before cancellation and0.7692s host timeout. Correct cancelled/
+  timed_out states; fresh child/adapter/supervisor exit confirmed, no accepted
+  result for either. Sampled pressure/memory/malformed/nonfinite/divergence stop
+  seams remain separately tested with SYNTHETIC real tiny children, without OS
+  stress or invented live-memory-pressure events.
+- PASS(actual postprocess/plots):10independent polygon Cp-to-CFx/CFy/CMz/CL/CD
+  closure checks within native10-significant-digit writer quanta, max difference
+  about4.9e-11. Same-data arithmetic, not an independent flow solver/experiment.
+  Both actual residual/coefficient/Cp PNGs visually reviewed; titles explicitly
+  say short regression PASS/no convergence claim and longer NOT CONVERGED.
+  Python3.13.18/Matplotlib3.11.2/NumPy2.5.3.87saved files/~6.91MB plus hash inventory.
+- PASS(automated/preservation):172core in developer3.13.0/embedded3.13.18/
+  isolatedworker3.13.0,3SDK;171Python Ruff/format/3.10syntax. Final execution-source
+  hashes match current files. Source project/native/manifest and global prefs
+  match previous hashes/modes; strict FreeCAD signature0. No FreeCAD GUI or CAD
+  mutation in29; Terra only inspected Activity Monitor system totals.
+
+Failure history retained: first actual solver exits0 with exact printed targets,
+but history parser rejects C++ padding around quoted labels. Correct header-only
+normalization is tested against those actual raw files. Second checker aborts
+after the separate convergence FAIL before stop/plot checks. Original gate and
+proposal separate those scopes, so control flow now completes independent checks
+while leaving all scientific failures unchanged. Final acceptance-03 runs4native
+jobs; earlier attempts add3more native solves. No failed evidence was overwritten.
+
+Changed: SU2 capture/parser/monitor/worker, reference/lifecycle/pressure-closure
+checkers, actual fixtures, saved scientific/interrupted jobs, plots and records.
+Evidence: prompt29-reference-adapter, native-runtime, surface-closure, first-native-
+failure, initial-convergence-failure, final-core-developer/embedded/worker, final-sdk,
+final-preservation and final-artifacts JSON; [workflow](su2-reference.md),
+[saved jobs/plots](../examples/su2-reference/README.md).
+
+Limits: fixed supplied-mesh2D inviscid case, source-specific formats/nativeMac
+runtime, no grid-convergence/experimental uncertainty/physical validation or
+skin-friction/aircraft-performance claim. Dimensional loads use explicit1m
+reference-span interpretation. Generic results UI still rejects this SU2 method;
+no remote execution/upload/publication/purchase/manufacturing. Next eligible:**30**.
