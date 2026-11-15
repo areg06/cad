@@ -1,0 +1,6 @@
+{"id":1,"result":{"platformFamily":"unix","platformOs":"macos","userAgent":"synthetic-fixture","codexHome":"/synthetic/not-retained"}}
+{"method":"item/agentMessage/delta","params":{"threadId":"synthetic-thread","turnId":"synthetic-turn","itemId":"synthetic-item","delta":"AERO15"}}
+{"method":"item/completed","params":{"threadId":"synthetic-thread","turnId":"synthetic-turn","item":{"type":"mcpToolCall","id":"synthetic-tool","server":"aeroworkbench","tool":"get_project_state","status":"completed","result":{"content":[]}}}}
+{"method":"turn/completed","params":{"threadId":"synthetic-thread","turn":{"id":"synthetic-turn","status":"interrupted","items":[],"error":null}}}
+{"id":2,"error":{"code":-32601,"message":"Synthetic unsupported method"}}
+{"id":"synthetic-approval","method":"item/commandExecution/requestApproval","params":{"threadId":"synthetic-thread","turnId":"synthetic-turn","command":"synthetic-only"}}

@@ -1,0 +1,382 @@
+{
+  "status": "PASS",
+  "kind": "live app-server -> MCP -> native GUI CAD",
+  "host_pid": 12650,
+  "scope": {
+    "other_mcp_servers_explicitly_disabled": 5,
+    "auth_or_global_configuration_written": false,
+    "sandbox": "read-only",
+    "transport": "stdio://",
+    "credentials_copied": false
+  },
+  "identity": {
+    "userAgent": "aeroworkbench/0.169.0 (Mac OS 26.5.0; arm64) ghostty/1.3.1 (aeroworkbench; 0.1.0)",
+    "platformFamily": "unix",
+    "platformOs": "macos"
+  },
+  "selected_model": "gpt-6.1-sol",
+  "model_list_count": 5,
+  "thread_id": "01a1ddf1-00a9-7f71-a3e7-bae52811b88a",
+  "turns": [
+    {
+      "turn_id": "01a1ddf1-0147-74f2-aa3e-0d84c1753897",
+      "tools": [],
+      "delta_bytes": 12,
+      "assistant_text": "AERO15_READY",
+      "status": "completed",
+      "event_counts": {
+        "thread/started": 1,
+        "warning": 1,
+        "mcpServer/startupStatus/updated": 2,
+        "thread/status/changed": 2,
+        "turn/started": 1,
+        "account/updated": 1,
+        "item/started": 3,
+        "item/completed": 3,
+        "item/agentMessage/delta": 4,
+        "thread/tokenUsage/updated": 1,
+        "account/rateLimits/updated": 1,
+        "turn/completed": 1
+      },
+      "retained_event_bytes": 8355,
+      "dropped_events": 0
+    },
+    {
+      "turn_id": "01a1ddf1-12dd-77c1-9708-b6fa2f6f2bb9",
+      "tools": [
+        {
+          "server": "aeroworkbench",
+          "tool": "get_project_state",
+          "status": "completed",
+          "native_result": {
+            "version": 1,
+            "request_id": "509f0dad-d29e-4448-8c5f-955e06cbfdc9",
+            "document_session_id": "ae7fcbfe-2d3d-4aca-b597-2771e9a21a9d",
+            "host_main_thread": true,
+            "host_gui_up": true,
+            "command": "get_project_state",
+            "status": "ok",
+            "data": {
+              "project_id": "2efa7b1c-756d-4e2f-8c7b-92b4ffe36d0f",
+              "name": "MCPAcceptance",
+              "revision": {
+                "id": "7befb60f-2a53-4346-92ad-f937266aada5",
+                "number": 1
+              },
+              "objects": [
+                {
+                  "object_id": "216f0f35-50ba-4586-a3e8-e0b1b396fe3e",
+                  "name": "Wing",
+                  "label": "Wing",
+                  "object_type": "Part::FeaturePython",
+                  "project_id": "2efa7b1c-756d-4e2f-8c7b-92b4ffe36d0f",
+                  "revision": {
+                    "id": "7befb60f-2a53-4346-92ad-f937266aada5",
+                    "number": 1
+                  },
+                  "dimensions": [
+                    200.0000002,
+                    1000.0000002,
+                    23.995373592507196
+                  ],
+                  "dimension_unit": "mm",
+                  "bounding_box": {
+                    "minimum": [
+                      -200.0000001,
+                      -500.0000001,
+                      -11.997686796253598
+                    ],
+                    "maximum": [
+                      1.0000000002301561e-07,
+                      500.0000001,
+                      11.997686796253598
+                    ],
+                    "unit": "mm",
+                    "frame": "cad_flu"
+                  },
+                  "solid_count": 1,
+                  "volume": {
+                    "value": 2133055.739160021,
+                    "unit": "mm^3"
+                  },
+                  "kernel_valid": true,
+                  "topology": "closed_solid",
+                  "findings": []
+                }
+              ],
+              "unsupported_objects": [],
+              "components": [
+                {
+                  "id": "216f0f35-50ba-4586-a3e8-e0b1b396fe3e",
+                  "name": "Wing",
+                  "parameters": {
+                    "total_span_mm": 1000.0,
+                    "root_chord_mm": 200.0,
+                    "tip_chord_mm": 120.0,
+                    "sweep_deg": 0.0,
+                    "dihedral_deg": 0.0,
+                    "twist_deg": 0.0,
+                    "airfoil": "0012"
+                  },
+                  "transform": {
+                    "translation_mm": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "roll_deg": 0.0,
+                    "pitch_deg": 0.0,
+                    "yaw_deg": 0.0
+                  }
+                }
+              ],
+              "undo_count": 1,
+              "redo_count": 0,
+              "units": {
+                "length": "mm",
+                "angle": "deg"
+              }
+            },
+            "error": null
+          }
+        },
+        {
+          "server": "aeroworkbench",
+          "tool": "measure_object",
+          "status": "completed",
+          "native_result": {
+            "version": 1,
+            "request_id": "f9c65f39-be6f-4dfe-9f39-674a1f108fda",
+            "document_session_id": "ae7fcbfe-2d3d-4aca-b597-2771e9a21a9d",
+            "host_main_thread": true,
+            "host_gui_up": true,
+            "command": "measure_object",
+            "status": "ok",
+            "data": {
+              "object_id": "216f0f35-50ba-4586-a3e8-e0b1b396fe3e",
+              "name": "Wing",
+              "label": "Wing",
+              "object_type": "Part::FeaturePython",
+              "project_id": "2efa7b1c-756d-4e2f-8c7b-92b4ffe36d0f",
+              "revision": {
+                "id": "7befb60f-2a53-4346-92ad-f937266aada5",
+                "number": 1
+              },
+              "dimensions": [
+                200.0000002,
+                1000.0000002,
+                23.995373592507196
+              ],
+              "dimension_unit": "mm",
+              "bounding_box": {
+                "minimum": [
+                  -200.0000001,
+                  -500.0000001,
+                  -11.997686796253598
+                ],
+                "maximum": [
+                  1.0000000002301561e-07,
+                  500.0000001,
+                  11.997686796253598
+                ],
+                "unit": "mm",
+                "frame": "cad_flu"
+              },
+              "solid_count": 1,
+              "volume": {
+                "value": 2133055.739160021,
+                "unit": "mm^3"
+              },
+              "kernel_valid": true,
+              "topology": "closed_solid",
+              "findings": []
+            },
+            "error": null
+          }
+        }
+      ],
+      "delta_bytes": 410,
+      "assistant_text": "Measured the existing **Wing** with `measure_object` using the IDs returned by `get_project_state`.\n\n| Bounding dimension | Measured size |\n|---|---:|\n| X (chordwise) | 200.0000002 mm |\n| Y (span) | 1000.0000002 mm |\n| Z (thickness) | 23.9953736 mm |\n\nInspection only; no mutations performed.",
+      "status": "completed",
+      "event_counts": {
+        "thread/status/changed": 2,
+        "turn/started": 1,
+        "item/started": 5,
+        "item/completed": 5,
+        "item/agentMessage/delta": 111,
+        "thread/tokenUsage/updated": 4,
+        "account/rateLimits/updated": 4,
+        "turn/completed": 1
+      },
+      "retained_event_bytes": 53021,
+      "dropped_events": 0
+    },
+    {
+      "turn_id": "01a1ddf1-43f0-74d3-bfaf-245d279e3d1d",
+      "tools": [],
+      "delta_bytes": 24,
+      "assistant_text": "",
+      "interrupt_after_first_delta": true,
+      "status": "interrupted",
+      "event_counts": {
+        "thread/status/changed": 2,
+        "turn/started": 1,
+        "item/started": 3,
+        "item/completed": 2,
+        "item/agentMessage/delta": 10,
+        "thread/tokenUsage/updated": 1,
+        "account/rateLimits/updated": 1,
+        "turn/completed": 1
+      },
+      "retained_event_bytes": 59674,
+      "dropped_events": 0
+    },
+    {
+      "turn_id": "01a1ddf1-8363-7833-a805-b5ebecd2ca26",
+      "tools": [],
+      "delta_bytes": 6,
+      "assistant_text": "AERO15",
+      "status": "completed",
+      "event_counts": {
+        "thread/status/changed": 2,
+        "turn/started": 1,
+        "account/updated": 1,
+        "mcpServer/startupStatus/updated": 1,
+        "item/started": 3,
+        "item/completed": 3,
+        "item/agentMessage/delta": 3,
+        "thread/tokenUsage/updated": 1,
+        "account/rateLimits/updated": 1,
+        "turn/completed": 1
+      },
+      "retained_event_bytes": 7778,
+      "dropped_events": 0
+    }
+  ],
+  "unknown_method_error_code": -32600,
+  "reconnect": {
+    "new_child_pid": 12937,
+    "prior_child_pid": 12676,
+    "same_thread": true
+  },
+  "independent_final_state": {
+    "version": 1,
+    "request_id": "d47af041-d856-496a-8f70-e67b2dd91ad7",
+    "document_session_id": "ae7fcbfe-2d3d-4aca-b597-2771e9a21a9d",
+    "host_main_thread": true,
+    "host_gui_up": true,
+    "command": "get_project_state",
+    "status": "ok",
+    "data": {
+      "project_id": "2efa7b1c-756d-4e2f-8c7b-92b4ffe36d0f",
+      "name": "MCPAcceptance",
+      "revision": {
+        "id": "7befb60f-2a53-4346-92ad-f937266aada5",
+        "number": 1
+      },
+      "objects": [
+        {
+          "object_id": "216f0f35-50ba-4586-a3e8-e0b1b396fe3e",
+          "name": "Wing",
+          "label": "Wing",
+          "object_type": "Part::FeaturePython",
+          "project_id": "2efa7b1c-756d-4e2f-8c7b-92b4ffe36d0f",
+          "revision": {
+            "id": "7befb60f-2a53-4346-92ad-f937266aada5",
+            "number": 1
+          },
+          "dimensions": [
+            200.0000002,
+            1000.0000002,
+            23.995373592507196
+          ],
+          "dimension_unit": "mm",
+          "bounding_box": {
+            "minimum": [
+              -200.0000001,
+              -500.0000001,
+              -11.997686796253598
+            ],
+            "maximum": [
+              1.0000000002301561e-07,
+              500.0000001,
+              11.997686796253598
+            ],
+            "unit": "mm",
+            "frame": "cad_flu"
+          },
+          "solid_count": 1,
+          "volume": {
+            "value": 2133055.739160021,
+            "unit": "mm^3"
+          },
+          "kernel_valid": true,
+          "topology": "closed_solid",
+          "findings": []
+        }
+      ],
+      "unsupported_objects": [],
+      "components": [
+        {
+          "id": "216f0f35-50ba-4586-a3e8-e0b1b396fe3e",
+          "name": "Wing",
+          "parameters": {
+            "total_span_mm": 1000.0,
+            "root_chord_mm": 200.0,
+            "tip_chord_mm": 120.0,
+            "sweep_deg": 0.0,
+            "dihedral_deg": 0.0,
+            "twist_deg": 0.0,
+            "airfoil": "0012"
+          },
+          "transform": {
+            "translation_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "roll_deg": 0.0,
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.0
+          }
+        }
+      ],
+      "undo_count": 1,
+      "redo_count": 0,
+      "units": {
+        "length": "mm",
+        "angle": "deg"
+      }
+    },
+    "error": null
+  },
+  "checks": [
+    "actual initialized stdio app-server session and available model/list",
+    "assistant delta stream and real native CAD tool item/results",
+    "GUI-thread measured baseline span1000mm, no design mutation",
+    "actual interrupted completion and structured unknown-method error",
+    "new child resumes persisted thread and recalls synthetic checkword"
+  ],
+  "app_server_stopped": true,
+  "host_exit_code": 0,
+  "host": {
+    "status": "PASS",
+    "kind": "live native GUI host for external MCP",
+    "pid": 12650,
+    "host": {
+      "freecad": "27.1.0",
+      "python": "3.13.18",
+      "qt": "6.11.3",
+      "architecture": "arm64",
+      "gui_up": true
+    },
+    "test_controls": [],
+    "owned_bridge_timer_count": 1,
+    "sdk_importable_in_embedded_host": false,
+    "socket_thread_stopped": true,
+    "socket_worker_refs": 0,
+    "socket_clients": 0,
+    "native_document_reference_released": true,
+    "bridge_endpoint_removed": true
+  }
+}

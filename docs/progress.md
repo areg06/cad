@@ -898,3 +898,42 @@ one generated wing/model turn, not a broad agent reliability guarantee; later
 embedded UI/cancellation flows remain separate gates. No manufacturing claim.
 
 Next eligible prompt: 15.
+
+## Prompt 15 - Application-owned app-server adapter
+
+Date: 2026-11-15. Status: PASS. Prerequisite14 accepted before implementation.
+
+Changed: host-independent adapters/codex protocol/client/configuration, unchanged
+installed0.169.0 generated schemas with hashes, synthetic protocol/pipe fixtures,
+separate scripts/check_app_server.py and docs/app-server.md.
+
+- PASS (actual integration): initialized supported stdio app-server with existing
+  ChatGPT login, queried five available models and used gpt-6.1-sol. Streamed
+  short assistant replies and actual MCP get_project_state/measure_object items
+  against live GUI PID12650. Native main-thread measurement is
+  200.0000002 ×1000.0000002 ×23.995373592507196 mm, volume
+  2133055.739160021 mm³. Independent state confirms inspection made no edit.
+- PASS (actual lifecycle): interrupt after first streamed text produces
+  interrupted completion; unknown RPC method returns structured error. A new
+  child resumes the same persisted thread and recalls synthetic checkword AERO15.
+  App-server stops, GUI exits0, one bridge timer, zero workers/clients, released
+  document reference and removed endpoint. Isolated preferences, original untouched.
+- PASS (synthetic/developer checks):66 tests on developer and embedded Python;
+  external SDK protocol test also passes. Parsing malformed/duplicate/nonfinite
+  frames, child exit, request timeout/no replay, bounded retention/redaction,
+  disabled interactive requests and changed-version refusal are synthetic only.
+  Ruff lint/format80 Python files and diff check pass.
+
+Initial attempts found disabled CLI-injected MCP entries need a transport even
+when absent from app-server's base config; per-child disabled /usr/bin/false
+entries fix this without changing global configuration. A first immediate
+interrupt returned no-active-turn: start replies can precede activation; the
+accepted check interrupts actual streaming. Failed attempts retained under tmp.
+The adapter rejects unsupported CLI versions and unusual/non-stdio inherited
+server configuration pending revalidation. Event gaps/truncation are explicit;
+no automatic mutation replay, native preemption or OS memory-cap claim. Persistent
+toy conversation stays in supported Codex session storage; no credentials copied.
+Manual assistant-panel controls remain prompt16's separate gate.
+
+Evidence: docs/evidence/prompt15-live-app-server.json. Reproduce with the separate
+live runner and a fresh work directory. Next eligible prompt:16.

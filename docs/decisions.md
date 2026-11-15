@@ -459,3 +459,28 @@ matches the baseline snapshot with one wing. No mock or model-only claim is
 accepted. Both processes exit 0 with endpoint/worker cleanup. Accept 14 and
 continue 15; no global configuration or account change was needed.
 See [CLI procedure/evidence](codex-cli.md).
+
+## 2026-11-15 - App-owned stdio connection and explicit resume
+
+Pin installed Codex0.169.0 and its unchanged generated stable schemas. Speak the
+documented application protocol, not terminal display or MCP messages. Keep the
+adapter host-independent; blocking requests run on a worker, with bounded event
+retention and correlated pending responses. A different version requires schema
+review and renewed live acceptance. Use existing supported login, never copy auth.
+
+App-server lacks exec's ignore-user-config flag. Disable discovered other stdio
+MCP entries with valid nonexecuting per-child transports; injected CLI entries
+may be absent from the app-server base. Preserve global files, auth home and
+trust/policy. Fail closed for unvalidated names/transports. The inspection child
+uses read-only sandbox/never approval; future UI handles requests explicitly.
+
+Treat turn/start response as acceptance, not proof the worker is active. The
+accepted live interruption occurs after first actual text delta. Native commands
+already executing cannot be preempted or automatically replayed. Reconnect is
+explicit and resumes persistent threads without hydrating full history; ephemeral
+threads do not support this cross-child guarantee.
+
+Real PID12650 integration streams model replies and native MCP inspection,
+interrupts, propagates an RPC error and resumes/recalls the synthetic conversation
+in a new child. Both child and GUI stop cleanly; independent CAD state unchanged.
+Accept15 and continue16. See [protocol/lifecycle/evidence](app-server.md).
