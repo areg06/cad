@@ -1,0 +1,131 @@
+# Supplied-mesh SU2 reference (prompt29)
+
+Status on2026-11-16: **BLOCKED at native runtime/live benchmark acceptance**.
+Implementation and portable checks exist; no SU2 CFD result is available.
+macOS repeatedly reports system memory-pressure dispatch flag2(WARNING).
+Compilation and CFD require measured NORMAL1; no thresholds were relaxed.
+The user is closing unused applications. The next eligible prompt remains29.
+
+## Fixed case and source identity
+
+Use SU2 **v8.6.0 Harrier**, release2026-10-30, commit
+`7048fd35f56d4bf52e586429d6746a36a10255f8`. The exact supplied QuickStart mesh
+has5233points/10216triangles/200wall edges, SHA
+`9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb`.
+Select the same release's **Roe serial regression configuration**, SHA
+`2592a85c04e0039f95b9c282401281efb82b2ca8a8bd5cca8a7f86b35d50a882`.
+Do not mix its numerical targets with QuickStart's different JST configuration.
+
+The case is steady2D Euler, Mach0.8, alpha1.25deg, p101325Pa, T288.15K,
+STANDARD_AIR(gamma1.4,R287.058J/(kg*K)), Roe/MUSCL/Venkat and supplied farfield.
+There is no turbulence model, viscosity or Reynolds number in this inviscid case.
+It is **not** the NASA-TMR NACA0012 case. No matched measured target or physical
+uncertainty is supplied; no experimental/flight validation is claimed.
+
+Inputs and criteria were committed before any local CFD inbbcc305. Original
+proposal SHA remains
+`11ce11e817de3d5fe01e1700a1d4994b385393dd02a9d3aced48cbe01d7bc460`.
+Source review found the modern surface writer uses `PointID`, scientific precision15
+(16significant digits), and default compact restart selection strips primitive
+surface fields. The [source-format erratum](../benchmarks/su2-reference/surface-format-erratum.json)
+was committed in30e61be before CFD, SHA
+`d06c5ee851ec0bb6b7c3edb2ded5ef706f3f2447c95dcb4b829dabf86c356a39`.
+It adds capture-only `WRT_RESTART_COMPACT=NO`; physics/targets/criteria unchanged.
+
+## Runtime preparation actually observed
+
+Official macOS ZIP:22575435bytes, SHA
+`8f3c0abb25de7d11107920935a258475746500808f22949b6c234d1f27833e8a`,
+matching the release digest. CRC/safe paths pass. It contains an unsigned
+Intel x86_64 executable; no runtime probe was executed. Existing Rosetta receipt
+does not establish runtime usability. No security checks were disabled.
+
+Native arm64 source archive:19081491bytes, SHA
+`75c06a9542a1b9c621acea9a60e1c37bead9ac84a19c9a3b3f4d899a958445c1`.
+Isolated Meson1.8.2/Ninja1.13.0 configuration passes with AppleClang16,
+SDK15.2/C++17/O2/noLTO. MPI/OpenMP/AD/wrappers/CGNS/TECIO/other optional libraries
+are disabled. Pinned MEL/Eigen receipts and full options are retained in the
+[runtime audit](evidence/prompt29-runtime.json).
+The CFD-only `-j1` build has301steps, inspected with Ninja dry-run only.
+**Compilation has not started; native binary, actual --help and build receipt
+remain PENDING.** A Meson/Ninja build dry-run is not an SU2 preprocessing run.
+
+Seven actual system samples over180seconds all report WARNING2. Final sample
+20:42:12UTC has35%query-free memory and1919492096bytes disk free. Query-free
+percentage does not override the actual warning. Build watcher stops on nonnormal
+pressure,512MiB disk reserve,1.5GiB sampled own-group RSS,1800s or16MiB log.
+It never started compilation. No existing files/apps were removed to make space.
+
+## Implemented boundaries, still awaiting native integration
+
+`adapters/su2.py` captures exact original mesh/config/proposal/erratum, raw build
+receipt and canonical wall extraction, with separate geometry/mesh UUID/hash
+stamps. It preserves SI conditions, reference area1m2/chord1m/moment(.25,0,0)m,
+solver/build identity and frame. Only the frozen21/1000iteration modes and
+capture overrides are allowed. Changed inputs/conventions fail before execution.
+The local receipt is an integrity record, not cryptographic build attestation.
+
+The trusted `workers/su2.py` adapter stays outside CAD/Qt, launches one serial
+child in the existing supervisor lease group, parses bounded named histories
+and the complete200-node wall by original PointID, and retains raw config/logs/
+CSV/monitor/parsed values. JobManager cancellation/owner death uses the established
+owned-group cleanup. SU2-specific live cancellation is still PENDING.
+
+`adapters/simulation_process.py` samples Darwin pressure/owned-child RSS/physical
+footprint every50ms, refuses unavailable/unknown monitoring and stops at warning,
+critical,512MiB sampled child memory, deadline, bounded/rejected output or native
+failure. This is sampled process supervision, not an OS memory cap. Synthetic
+live children verify pressure/memory/deadline/malformed/divergence cleanup; no OS
+memory stress or fabricated solver run was used. Native exit0 alone is explicitly
+`executed_not_yet_numerically_validated`.
+
+Primitive surface fields under FREESTREAM_PRESS_EQ_ONE are nondimensional.
+Explicit SI conversions preserve original values: p_ref101325Pa, T_ref288.15K,
+rho_ref1.2249781262066513kg/m3, V_ref287.60348172440473m/s. Derived q_inf45393.6Pa
+is calculated from the declared ideal-gas inputs, not measured atmosphere.
+Cp/pressure and coordinate checks use writer precision. Force-axis transforms
+are checked against native CFx/CFy; positive native CMz is counterclockwise/
+**nose-down** in x-aft/y-up. Euler CD excludes skin friction.
+
+The frozen official short comparison requires21rows and displayed iteration20:
+`[-4.031446,-3.524530,0.273056,0.009703]`, each absolute error<=1e-5.
+No ARM-specific tolerance or expected CMz is invented. Printed six-decimal fields
+must also match the higher-precision history. A short regression pass makes no
+convergence claim. The separate1000iteration cap requires density log10RMS<=-10
+after iteration10 and the preregistered last100 adjacent CL/CD/CMz difference
+means `abs(delta)/max(abs(current),.1) < 1e-6`, at least101rows.
+Failures retain exact unmet criteria; no automatic tuning or baseline replacement.
+
+## Remaining acceptance and resumption
+
+1. Measure normal pressure1 and sufficient disk reserve, then complete only the
+   native CFD target with the prepared monitored `-j1` build. Capture actual
+   architecture/hash/compiler/options/resources and successful `--help` in a
+   build receipt. Source registers no `--version` option.
+2. Use actual `SU2_CFD run.cfg -d -t1` to verify preprocessing and field support.
+   This initializes a dummy driver and is not a no-work version query.
+3. Execute the exact21iteration reference through JobManager and compare frozen
+   printed targets; independently reparse real histories/surface files. Measure
+   native resource use before considering the longer case.
+4. Only with measured short-run peak below75%of512MiB, run up to1000iterations.
+   Its deadline is predeclared as `min(900,max(120,ceil(short_seconds*1000/21*4)))`.
+   Keep convergence, regression and physical validation separate.
+5. Verify actual SU2 cancel/timeout cleanup, plot actual histories/Cp, visually
+   inspect plots, retain input/raw/receipt inventories and assess the completion
+   gate honestly. No plots or native results are currently claimed.
+
+`scripts/check_su2.py` supports explicit binary/build-receipt/worker/plot Python,
+reference/work/examples/evidence paths and requires the frozen proposal SHA.
+Preflight currently returns **BLOCKED/exit2**, starts no worker/solver and creates
+no run/examples directory. Plots use Matplotlib only when real data exists.
+The general results UI deliberately continues to reject unsupported SU2 studies;
+this task has not added or claimed a new interactive CFD interface.
+
+Primary sources: [release](https://github.com/su2code/SU2/releases/tag/v8.6.0),
+[build guide](https://su2code.github.io/docs_v7/Build-SU2-Linux-MacOS/),
+[QuickStart scope](https://su2code.github.io/docs_v7/Quick-Start/),
+[pinned source and exact receipts](../benchmarks/su2-reference/source-receipts.json),
+[verified modern writer/scale sources](../benchmarks/su2-reference/surface-format-erratum.json).
+Apple's [sysctl handler](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_memorystatus_notify.c)
+converts its internal enum to dispatch flags1/2/4 for this sysctl. The internal
+VM enum is not the exported flag mapping used by the monitor.

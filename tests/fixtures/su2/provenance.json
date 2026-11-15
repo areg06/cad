@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "classification": "ACTUAL_OFFICIAL_INPUT_FILES_ONLY; NOT SOLVER OUTPUT",
+  "release": "SU2 v8.6.0 Harrier",
+  "source_commit": "7048fd35f56d4bf52e586429d6746a36a10255f8",
+  "files": [
+    {
+      "file": "mesh_NACA0012_inv.su2",
+      "bytes": 485272,
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb",
+      "source_url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/QuickStart/mesh_NACA0012_inv.su2"
+    },
+    {
+      "file": "inv_NACA0012_Roe.cfg",
+      "bytes": 3132,
+      "sha256": "2592a85c04e0039f95b9c282401281efb82b2ca8a8bd5cca8a7f86b35d50a882",
+      "source_url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/TestCases/euler/naca0012/inv_NACA0012_Roe.cfg"
+    }
+  ],
+  "test_output_classification": "CSV and screen examples are explicitly SYNTHETIC/injected inline in test_su2_data.py. They do not evidence a live solver or physical validation.",
+  "license": "Upstream SU2 LGPL v2.1 or later; original file notices retained."
+}

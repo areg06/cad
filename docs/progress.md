@@ -1873,3 +1873,67 @@ XFOIL only; other trusted adapter bundle execution unverified. Fixed small bundl
 bounds and compatible binary/profile paths, no arbitrary large CFD/other-platform
 promise. Hash integrity is not remote authentication. Existing physical/flight/
 accessibility/HTML limitations remain. Next eligible prompt:29.
+
+## Prompt 29 - Supplied-mesh SU2 preparation, live gate blocked
+
+Date:2026-11-16. Status:**BLOCKED** at native build/live CFD acceptance.
+Prerequisite28 committed664b175. No SU2 compilation or CFD run has occurred.
+The user authorized multi-agent work; independent runtime/reference/parser work
+was delegated within29. Dependent prompt30 has not begun. Terra remains the
+Computer Use agent; no GUI operation was needed or claimed in29.
+
+Changed: frozen reference inputs/criteria(bbcc305), source-format erratum(30e61be),
+host-independent bounded mesh/config/history/surface parsers and SI conversion,
+pinned-build case capture, monitored serial child, trusted SU2 worker, actual-run
+checker/plot path,19new portable checks, runtime audits and resumption notes.
+
+- PASS(actual source/input inspection): official SU2v8.6.0/7048fd35… source,
+  exact supplied5233point/10216triangle mesh9094b51c…aeebeb and release Roe cfg
+  2592a85c…50a882 verified. Geometry is exact wall extraction, not regenerated
+  NACA/NASA-TMR. Proposal11ce11e8…bc460 committed before CFD and unchanged.
+  The original source-tracing error(Point/legacy writer/precision) was corrected
+  before any CFD in an immutable erratumd06c5ee8…c356a39. Actual modern writer
+  requires PointID/scientific15 and compactNO for primitive fields; numerical
+  targets/conditions/physics/convergence criteria unchanged.
+- PASS(actual runtime preparation only): official22575435byte ZIP digest/CRC/
+  safe paths verified; executable Intel-only/unsigned, unexecuted. Native arm64
+  Clang16/SDK15.2/C++17/Meson1.8.2/Ninja1.13.0 minimal serial configuration passes.
+  Ninja dry-run shows301CFD-only steps. No native binary, actual help probe,
+  SU2 preprocessing run or build receipt exists. These remain PENDING.
+- PASS(portable/source contract checks): bind exact mesh/config/wall geometry,
+  proposal/erratum/build receipt, solver and reference identities; reject changed
+  Mach/area/frame/units/config/input hashes. Keep SI primitives separate from
+  native nondimensional values and native CMz positive nose-down. Require exact
+  short history length21, printed/history agreement, force-axis agreement,
+  complete native PointID coverage, finite residual/force/moment/surface values.
+- PASS(SYNTHETIC lifecycle/output tests): real tiny Python children with injected
+  pressure/memory prove preflight refusal, live warning/critical/memory/deadline/
+  malformed/nonfinite/divergence stop and reaped native-child exit. Invented
+  histories/surfaces test schema, units, incomplete/corrupt output and numerical
+  assessment. They are not SU2 integration evidence. Native exit0 alone has no
+  convergence claim; short regression and long-run convergence stay separate.
+- PASS(automated/preservation):166core on developer3.13.0/embedded3.13.18/
+  isolatedworker3.13.0,3SDK;168Python files Ruff/format/3.10syntax. Original
+  project/native/manifest and global preferences match28 hashes/modes; strict
+  FreeCAD signature0. No GUI launch or CAD mutation. Test discovery import fault
+  was fixed before final suites. No new solver output is presented as measured.
+- BLOCKED(actual resource preflight): all seven30second samples over180seconds
+  report macOS dispatch pressure2(WARNING); last watcher sample20:42:12UTC,
+  query-free35%, disk1919492096bytes. Later checker again records pressure2,
+  returns BLOCKED/exit2, starts no child/job, creates no run/examples directory.
+  User says they will close unused apps; actual NORMAL1 has not been observed.
+  No heavy compile, no SU2 runtime result, no reference comparison/convergence,
+  native cancellation/timeout or real-history plot has been passed.
+
+Remaining: measure normal1/reserve, monitored serial native build and actual
+help/architecture/hash receipt, actual dummy-driver field probe, exact21iteration
+release comparison, measured-capacity separate1000iteration convergence run,
+live solver cleanup and actual plots/visual QA. Preserve frozen targets if any
+native result differs; no tolerance tuning. Physical validation remains
+not_validated, no experimental uncertainty/mesh convergence/flight claim.
+
+Evidence: prompt29-runtime, memory-watch, preflight, implementation,
+core-developer/embedded/worker, sdk, static and host-preservation JSON.
+[Scope, source facts and resumption](su2-reference.md).
+No publication, uploads, purchases, manufacturing or security bypass.
+Next eligible prompt:**29**; do not advance30 before the live gate.

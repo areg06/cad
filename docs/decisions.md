@@ -945,3 +945,42 @@ report/site provenance and158file static gates pass. Original preferences/source
 and vendor resources preserved; final strict signature passes after archiving
 only explicitly reported startup-added bytecode. Continue29 after committing
 this checkpoint. See [remote boundary and evidence](remote-worker-bundles.md).
+
+## 2026-11-16 - Supplied SU2 benchmark and a genuine resource hold
+
+Keep29 BLOCKED until its real reference gate is observed. User-authorized agents
+prepare independent runtime/reference/parser work within the active prompt;
+numbered prompt acceptance stays sequential, and only one heavy build/solver runs.
+Terra remains responsible for Computer Use. No30 work is inferred from a parser
+or native build-configuration pass.
+
+Select exact release8.6.0 supplied QuickStart mesh with release-matched Roe serial
+regression configuration/targets. Do not substitute generic analytical NACA,
+QuickStart JST targets, NASA-TMR conditions or an unprovided experimental target.
+Preserve original proposal11ce11e8…bc460 committed inbbcc305; record pre-CFD source
+format corrections separately in30e61be/d06c5ee8…c356a39. Use modern PointID,
+scientific15 and capture-only WRT_RESTART_COMPACT=NO; unchanged physics/criteria.
+Bind proposal, erratum, exact mesh/wall/config and actual build receipt in every
+immutable JobSpec. Report derived SI scales and native CMz nose-down convention.
+
+Prefer native arm64 minimal serial source build over claiming the verified
+Intel-only ZIP is an AppleSilicon runtime pass. Source configuration/dry-run
+does not establish executable compatibility. Record actual --help and binary
+hash only after successful build; --version is not a registered source option.
+Keep pending native receipt/results absent instead of fabricating them.
+
+Honor observed macOS pressure warning2, including after the user said they would
+close applications. The queried sysctl exports dispatch flags1/2/4, not the
+internal enum. Require actual normal1 for heavy build/CFD,512MiB build disk reserve
+and measured short-run capacity before the longer run. Do not purge memory,
+change pressure thresholds, delete unrelated files or infer clearance from a
+query-free percentage or elapsed time. Existing app/source/preferences preserved.
+
+Keep serial worker lease/group cleanup, sampled pressure/RSS/footprint/log/time
+guards and finite/schema checks. Sampled thresholds are not OS caps. Portable
+tests with invented CSV and injected pressure are explicitly SYNTHETIC, even when
+a real tiny child is stopped. No SU2 native integration/convergence/physical
+validation follows from166portable/3SDK passes. Next action is finish29's actual
+native build and reference runs once the resource prerequisite changes; see
+[remaining gate](su2-reference.md). Actual targets/uncertainty remain unavailable
+for physical validation; do not invent this missing evidence.

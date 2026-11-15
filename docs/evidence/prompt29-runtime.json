@@ -1,0 +1,182 @@
+{
+  "status": "PENDING_NATIVE_BUILD_MEMORY_WARNING",
+  "kind": "actual runtime/source/configuration audit; no CFD simulation",
+  "observed_utc": "2026-11-15T20:42:12.896815+00:00",
+  "official_release": {
+    "release": "v8.6.0",
+    "published_at": "2026-10-30T10:43:23Z",
+    "name": "SU2_v8.6.0_macos64.zip",
+    "bytes": 22575435,
+    "url": "https://github.com/su2code/SU2/releases/download/v8.6.0/SU2_v8.6.0_macos64.zip",
+    "github_digest": "sha256:8f3c0abb25de7d11107920935a258475746500808f22949b6c234d1f27833e8a",
+    "release_url": "https://github.com/su2code/SU2/releases/tag/v8.6.0",
+    "observed_bytes": 22575435,
+    "observed_sha256": "8f3c0abb25de7d11107920935a258475746500808f22949b6c234d1f27833e8a",
+    "download_verified": true
+  },
+  "official_package": {
+    "archive": "tmp/prompt29/runtime/SU2_v8.6.0_macos64.zip",
+    "prefix": "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-macos64-official",
+    "archive_sha256": "8f3c0abb25de7d11107920935a258475746500808f22949b6c234d1f27833e8a",
+    "entry_count": 129,
+    "unpacked_bytes": 58574874,
+    "crc": "PASS",
+    "safe_paths": "PASS",
+    "binaries": [
+      "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-macos64-official/bin/SU2_CFD"
+    ],
+    "file": ".deps/su2-8.6.0-macos64-official/bin/SU2_CFD: Mach-O 64-bit executable x86_64",
+    "lipo": "x86_64",
+    "codesign": {
+      "exit": 1,
+      "diagnostic": ".deps/su2-8.6.0-macos64-official/bin/SU2_CFD: code object is not signed at all\nIn architecture: x86_64"
+    },
+    "otool": ".deps/su2-8.6.0-macos64-official/bin/SU2_CFD:\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.11)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1281.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 800.7.0)"
+  },
+  "intel_binary": {
+    "path": "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-macos64-official/bin/SU2_CFD",
+    "bytes": 17815040,
+    "sha256": "926a2a230eaa7599be8d7fc42495cc3d6e69bf21933411d78fc112822a24fa71",
+    "architecture": "x86_64",
+    "runtime_probe": "UNRUN",
+    "runtime_version": "UNVERIFIED",
+    "code_signature": "unsigned as distributed",
+    "rosetta_receipt_present": true,
+    "rosetta_runtime_usable": "UNVERIFIED; not executed or installed"
+  },
+  "native_source": {
+    "url": "https://codeload.github.com/su2code/SU2/tar.gz/refs/tags/v8.6.0",
+    "tag_ref": {
+      "sha": "7048fd35f56d4bf52e586429d6746a36a10255f8",
+      "type": "commit",
+      "url": "https://api.github.com/repos/su2code/SU2/git/commits/7048fd35f56d4bf52e586429d6746a36a10255f8"
+    },
+    "bytes": 19081491,
+    "sha256": "75c06a9542a1b9c621acea9a60e1c37bead9ac84a19c9a3b3f4d899a958445c1",
+    "entries": 3162,
+    "unpacked_bytes": 59738538,
+    "unsupported_paths": [],
+    "free_bytes_before_extract": 2112425984
+  },
+  "native_dependencies": [
+    {
+      "name": "mel",
+      "commit": "46205ab019e5224559091375a6d71aabae6bc5b9",
+      "url": "https://codeload.github.com/pcarruscag/MEL/zip/46205ab019e5224559091375a6d71aabae6bc5b9",
+      "bytes": 18560,
+      "sha256": "03c2b721d8d2d0aff26d02bee6a92619f2aaf60708c5fafd0268bb6fde1dd100",
+      "entries": 12,
+      "unpacked_bytes": 47291,
+      "crc": "PASS"
+    },
+    {
+      "name": "eigen",
+      "commit": "d71c30c47858effcbd39967097a2d99ee48db464",
+      "url": "https://gitlab.com/libeigen/eigen/-/archive/d71c30c47858effcbd39967097a2d99ee48db464/eigen-d71c30c47858effcbd39967097a2d99ee48db464.zip",
+      "bytes": 3857918,
+      "sha256": "d42e8453beab5c8d7b8bdc32ba7452604f711f64b53b0a11991ee13ea08dc918",
+      "entries": 1944,
+      "unpacked_bytes": 15536368,
+      "crc": "PASS"
+    }
+  ],
+  "native_configuration": {
+    "status": "CONFIGURED_HEAVY_COMPILE_HELD_MEMORY_WARNING",
+    "source_commit": "7048fd35f56d4bf52e586429d6746a36a10255f8",
+    "source_archive_sha256": "75c06a9542a1b9c621acea9a60e1c37bead9ac84a19c9a3b3f4d899a958445c1",
+    "preconfigure_command": [
+      "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/build-env/bin/python",
+      "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/source/preconfigure.py",
+      "--no-codi",
+      "--no-medi",
+      "--no-opdi",
+      "--no-mpp",
+      "--no-coolprop",
+      "--no-mel",
+      "--no-fado",
+      "--no-mlpcpp",
+      "--no-eigen"
+    ],
+    "configure_command": [
+      "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/build-env/bin/meson",
+      "setup",
+      "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/build",
+      "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/source",
+      "--prefix=/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/prefix",
+      "--buildtype=release",
+      "--optimization=2",
+      "-Db_lto=false",
+      "-Dwith-mpi=disabled",
+      "-Dwith-omp=false",
+      "-Denable-cgns=false",
+      "-Denable-tecio=false",
+      "-Denable-autodiff=false",
+      "-Denable-directdiff=false",
+      "-Denable-pywrapper=false",
+      "-Denable-tests=false",
+      "-Denable-cuda=false",
+      "-Denable-mpp=false",
+      "-Denable-coolprop=false",
+      "-Denable-cantera=false",
+      "-Denable-mlpcpp=false",
+      "-Denable-openblas=false",
+      "-Denable-mkl=false",
+      "-Denable-pastix=false",
+      "-Denable-librom=false",
+      "-Dtracy_enable=false",
+      "-Dcpu-arch=native"
+    ],
+    "explicit_environment": {
+      "PATH": "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/build-env/bin:/bin:/usr/bin",
+      "CC": "/usr/bin/clang",
+      "CXX": "/usr/bin/clang++",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "LC_ALL": "C"
+    },
+    "free_bytes_before": 1983627264,
+    "pressure_level_before": "2",
+    "heavy_compile_started": false,
+    "preconfigure_exit": 0,
+    "preconfigure_elapsed_s": 0.1296921669272706,
+    "configure_exit": 0,
+    "configure_elapsed_s": 3.6737256250344217,
+    "free_bytes_after": 1979072512,
+    "pressure_level_after": "2"
+  },
+  "native_build": {
+    "status": "HELD_MEMORY_PRESSURE",
+    "planned_binary": "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/prefix/bin/SU2_CFD",
+    "binary_exists": false,
+    "target": "SU2_CFD/src/SU2_CFD",
+    "planned_steps": 301,
+    "parallel_jobs": 1,
+    "stop_on_pressure_flags": [
+      2,
+      4
+    ],
+    "require_pressure_flag_before_start": 1,
+    "disk_reserve_bytes": 536870912,
+    "current_free_bytes": 1919492096,
+    "current_pressure_flag": 2,
+    "reason": "Memory pressure remained WARNING (flag 2) for all samples in the requested three-minute watch; no heavy compilation started.",
+    "watch_evidence": "tmp/prompt29/runtime/native-build-watch.json",
+    "watch_samples": 7,
+    "watch_memory_query": "The system has 8589934592 (524288 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%"
+  },
+  "safe_probe_from_pinned_source": {
+    "argument": "--help",
+    "expected_banner": "SU2 v8.6.0 \"Harrier\"",
+    "verification": "source-verified only; live probe pending native compile",
+    "no_version_flag_registered": true,
+    "dryrun_is_preprocessing_not_version_query": true
+  },
+  "preservation": {
+    "FreeCAD_GUI_touched": false,
+    "source_adapter_tests_docs_edited": false,
+    "global_tools_changed": false,
+    "heavy_build_started": false,
+    "solver_started": false,
+    "rosetta_install_attempted": false
+  },
+  "next_eligible_prompt": "29 remains active; native runtime/reference solve not passed"
+}

@@ -1,0 +1,103 @@
+{
+  "status": "BLOCKED",
+  "recorded_utc": "2026-11-15T20:50:00.351713+00:00",
+  "kind": "implemented portable contract; live SU2 integration acceptance not run",
+  "actual_native_CFD_runs": 0,
+  "actual_native_compiles": 0,
+  "numerical_reference_comparison": "PENDING",
+  "longer_run_convergence": "PENDING",
+  "native_cleanup_and_plots": "PENDING",
+  "physical_validation": "not_validated",
+  "next_eligible_prompt": 29,
+  "checks": {
+    "core-developer": {
+      "status": "PASS",
+      "tests_run": 166,
+      "python_files": null,
+      "python": "3.13.0"
+    },
+    "core-embedded": {
+      "status": "PASS",
+      "tests_run": 166,
+      "python_files": null,
+      "python": "3.13.18"
+    },
+    "core-worker": {
+      "status": "PASS",
+      "tests_run": 166,
+      "python_files": null,
+      "python": "3.13.0"
+    },
+    "sdk": {
+      "status": "PASS",
+      "tests_run": 3,
+      "python_files": null,
+      "python": "3.13.0"
+    },
+    "static": {
+      "status": "PASS",
+      "tests_run": null,
+      "python_files": 168,
+      "python": null
+    },
+    "host-preservation": {
+      "status": "PASS",
+      "tests_run": null,
+      "python_files": null,
+      "python": null
+    }
+  },
+  "source_inventory": {
+    "scripts/check_su2.py": {
+      "bytes": 11762,
+      "sha256": "6fed11591bacdd943934b657cc34ad7678a61b7022a347f5f20c233fae302f24"
+    },
+    "src/aeroworkbench/adapters/su2.py": {
+      "bytes": 12373,
+      "sha256": "ce9df285b78261c0a497a7fc83d39ae99e433fd13caa3f4e4d917644488a85f3"
+    },
+    "src/aeroworkbench/adapters/su2_data.py": {
+      "bytes": 27772,
+      "sha256": "5b70271d9f485c1b8a594ace0ece361366d9ccdf9199564531986c133f984409"
+    },
+    "src/aeroworkbench/adapters/simulation_process.py": {
+      "bytes": 7970,
+      "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+    },
+    "src/aeroworkbench/workers/su2.py": {
+      "bytes": 8935,
+      "sha256": "beda44c1056a80ef10138a7091aa32679a7a58ff62e3fce117b572de8b578f35"
+    },
+    "tests/test_su2_adapter.py": {
+      "bytes": 9580,
+      "sha256": "2df2b872bf255d6cc35d4f82b1d5a3ddd265b1c68554a6ab4a12d0da9b496b10"
+    },
+    "tests/test_su2_data.py": {
+      "bytes": 17497,
+      "sha256": "772f8eaf35d60d1f629c7547db77a214907355508eea20bc9466abfdcee46468"
+    },
+    "tests/test_simulation_process.py": {
+      "bytes": 4515,
+      "sha256": "47e90ec1d5935daa9a9a45fb7ab1ccaf5ab6601539bbd48d43c6f80ad62c45d6"
+    },
+    "tests/fixtures/su2/provenance.json": {
+      "bytes": 1089,
+      "sha256": "f328b2e4ab31601ec33a056714a9f54b0f699c32b948c6753dd269948ec2a3ea"
+    },
+    "tests/fixtures/su2/mesh_NACA0012_inv.su2": {
+      "bytes": 485272,
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+    },
+    "tests/fixtures/su2/inv_NACA0012_Roe.cfg": {
+      "bytes": 3132,
+      "sha256": "2592a85c04e0039f95b9c282401281efb82b2ca8a8bd5cca8a7f86b35d50a882"
+    }
+  },
+  "test_classification": [
+    "Official source mesh/config files are real inputs, never solver outputs",
+    "All new history/surface/screen data in tests are SYNTHETIC",
+    "Small real Python children test process cleanup with injected pressure/memory; no OS stress",
+    "Actual Darwin preflight flag2 prevented native compilation/CFD",
+    "No GUI/Computer Use check or new SU2 UI capability claimed"
+  ]
+}

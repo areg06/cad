@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "kind": "static authored Python checks",
+  "python_files": 168,
+  "python_syntax_floor": "3.10",
+  "checks": [
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "output": "168 files already formatted\n"
+    }
+  ]
+}
