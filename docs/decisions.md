@@ -881,3 +881,31 @@ Startup-added bytecode is archived only when explicitly identified by strict
 signature diagnostics, with original-byte manifests; final strict seal passes.
 No physical accuracy/fit, external publication, uploads or manufacturing implied.
 Continue27 after committing this checkpoint.
+
+## 2026-11-15 - Preregistered numerical regression, separate validation categories
+
+Accept27's benchmark-suite gate from a manifest committed before new results
+(3f5a1fd, SHA144df1aa…ccde09ec), serial actual three-case runs,47unchanged reported
+coefficients and21independent unit/sign/geometry checks. Use old24/25 goldens as
+numerical baselines, never experimental truth. Preserve original source/model,
+conditions, versions, discretization, references, raw data and exact source hashes.
+
+Keep symmetric0012, lifting4412 and adapted documented finite wing in their
+method scopes. Use printed-quanta/quantity-scale repeatability criteria chosen
+before new runs, not tolerance adjusted to observed drift. Native-text parsers
+independently verify accepted values. Correct nominal cambered NACA chord geometry
+instead of changing solver physics/tolerance; preserve the initial checker FAIL.
+
+Numerical PASS is independent of code-to-code/experiment PENDING and physical
+not_validated. Missing compatible execution is PENDING/exit2, changed criteria
+refuse before launch, actual integration/quantity/unit failures are FAIL. Preserve
+limited-check not_run coverage and null unavailable native exit status. No
+uncertainty/force/flight validation is inferred from deterministic repeats.
+
+Version changes require a separate candidate prefix, verified primary APIs and
+capture/version-binding work, the same case physics and old criteria first, and
+preserved old/new differences. A reviewed new baseline must explain intentional
+model/version changes. Never silently regenerate goldens or widen tolerances.
+139core in three runtimes/3SDK,153file static gates and original host/source
+preservation pass. Continue28 after this numerical checkpoint; other validation
+categories remain explicit open inputs. See [benchmark record](aerodynamic-benchmarks.md).

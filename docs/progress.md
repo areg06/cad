@@ -1724,3 +1724,75 @@ local receipts/hashes provide integrity, not external authentication. Source/UI
 safe-profile requirement and22's existing open physical/accessibility/HTML cases
 remain. No experimental/aircraft validation, publication/upload/manufacturing.
 Next eligible prompt:27.
+
+## Prompt 27 - Preregistered aerodynamic numerical benchmarks
+
+Date:2026-11-15. Status:PASS for the reproducible numerical-suite/criteria gate.
+Prerequisite26 commits52d914c/ad6453a. Independent-code/experimental categories
+remain PENDING, physical validation not established.
+
+Changed: preregistered three-case manifest/criteria and upgrade checklist,
+host-free comparison/native-text/unit/sign checker, serial real-worker runner,
+seven portable boundary/regression tests, actual retained jobs and reports.
+
+- PASS(preregistration): commit3f5a1fd before new27solver execution freezes the
+  actual24/25 goldens, all geometry/input/spec/receipt identities, physical and
+  reference conditions, versions/settings/discretization and quantity-specific
+  tolerances. Suite SHA144df1aa…ccde09ec unchanged after execution. XFOIL printed
+  quanta and conservative quantity-scale VSPAERO repeatability budgets are
+  justified explicitly; these are not physical/discretization uncertainty.
+- PASS(primary scope): symmetric0012 geometry derives from NASA definition with
+  explicit sharp-closure variant; lifting4412 from XFOIL primer Units example;
+  finite wing from selected OpenVSP sharp-trailing-edge geometry, explicitly
+  adapted SI/0012/33x6 case. Source URLs and observed primer/tagged-test hashes
+  retained. Upstream finite-wing case is not a published force accuracy target.
+- PASS(actual final numerical run): all three compatible cases run serially,
+  new job/case UUIDs, unchanged physical inputs/settings/goldens/tolerances.
+ 47reported coefficients have zero stored-precision difference from frozen
+  numerical baselines, and all match independently parsed native polar text.
+  Symmetric0deg cl0/cd0.00613/cm0; lifting3deg cl0.8066/cd0.00820/cm-0.1002;
+  finite4deg CLtot0.295741007860/CDi0.004937215310/CDo0.011037149333.
+- PASS(independent identities):21checks cover nominal DAT chord and mirror
+  geometry, physical mm→m chord, full/half span/area/MAC, native Re/1e6/Mach,
+  zero lift/moment, opposite-alpha lift/drag reflection, positive lift/drag and
+  CDtot=CDi+CDo (alternate CDiw excluded). Numerical coverage matches baseline;
+  finite0deg one-sample stability remains not_run, never converted to a pass.
+- PASS(qualified historical example): actual lifting4412 differs by+0.0066cl/
+  0cd from primer0.80/0.0082, inside24's earlier declared0.02/0.0006 bands.
+  Historical defaults/version/sampling are partly unspecified; this stays a
+  same-code-family example, not independent-code or experimental evidence.
+- PENDING(other evidence): no matching independent second-code pair configured;
+  2D/3D cases are not interchangeable. No measured dataset with fully matched
+  conditions/transition/uncertainty adopted. NASA candidate fetch returnedHTTP502;
+  no experimental point or tolerance invented. These pending categories do not
+  count as numerical passes or physical/flight validation.
+- PASS(actual resource/execution evidence): XFOIL native0012 0.1066s/8847360byte
+  peak and4412 0.0677s/8830976byte peak. Wing API3.9884s, worker peak97009664,
+  child peak67600384bytes, distinct lifetime maxima/not caps. Native VSPAERO exit
+  remains null because this API does not expose it; adapter completion separate.
+- PASS(checks/preservation):139core tests on developer3.13.0, embedded3.13.18 and
+  isolated3.13.0worker;3SDK. Seven new tests separate recorded-real fixtures from
+  injected coefficient/area/sign/nonfinite/criteria errors; actual missing-worker
+  path returns PENDING/exit2 and creates no job manager.153Python files pass Ruff,
+  format,3.10syntax; authored diff check clean, raw padding explicitly preserved.
+ 115saved files/2344467bytes/hash inventory; execution source hashes match final
+  source even though execution preceded its commit. Original source pair/prefs
+  match26 hashes/mode, strict FreeCAD signature0; no FreeCAD GUI/manual UI in27.
+
+Failure history: initial checker used x bounding-box extent as nominal chord for
+cambered normal-offset NACA4412 (1.0004606178), causing an honest invariant FAIL.
+Fixed the integration definition to nominal LE/trailing-midpoint chord1.0, same
+1e-9criterion. Initial failure/report retained; all solver inputs, goldens and
+tolerances unchanged. Final repeat also explicitly checks numerical coverage
+against the preregistered baseline; source hashes identify the executed checker.
+
+Evidence: prompt27-benchmarks, first-run, artifacts, core-developer/embedded/
+worker, sdk and host-preservation JSON; [criteria/reproduction/upgrade checklist](aerodynamic-benchmarks.md),
+[actual jobs](../examples/aerodynamic-benchmarks/README.md).
+
+Limits: fixed current versions/three modest attached-flow numerical cases;
+code-to-code and experiment PENDING, no mesh-convergence/physical accuracy/stall
+or aircraft/flight claim. Upgrade support requires reviewed API/version binding
+and candidate recapture; no automatic baseline/tolerance update. Earlier22/26
+physical/accessibility/HTML limitations remain. No publication, uploads, purchases
+or physical actions. Next eligible prompt:28.

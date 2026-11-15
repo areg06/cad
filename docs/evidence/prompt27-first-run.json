@@ -1,0 +1,1707 @@
+{
+  "status": "FAIL",
+  "kind": "actual local numerical regression; other evidence categories separate",
+  "suite_id": "aeroworkbench-aero-regression-v1",
+  "suite_sha256": "144df1aa4ef12a539c1e2c355d84f68a37ff9ef4ac375942139ce959ccde09ec",
+  "suite_registration": "2026-11-15T19:31:03.022010+00:00",
+  "execution_code_git_commit": "3f5a1fd4fb200995abdcece27369650200c1fe60",
+  "cases": [
+    {
+      "id": "symmetric-0012",
+      "status": "PASS",
+      "scope": "sharp NACA0012 normalized root profile; symmetric alpha0 and signed -2/+2 checks",
+      "job_id": "dbd0a777-1241-4924-80bf-673e519d17e4",
+      "execution_state": "completed",
+      "execution_reason": null,
+      "regression": {
+        "status": "PASS",
+        "quantities": [
+          {
+            "name": "cd_alpha_-1_deg",
+            "expected": 0.00634,
+            "actual": 0.00634,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1e-05,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cd_alpha_-2_deg",
+            "expected": 0.00693,
+            "actual": 0.00693,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1e-05,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cd_alpha_0_deg",
+            "expected": 0.00613,
+            "actual": 0.00613,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1e-05,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cd_alpha_1_deg",
+            "expected": 0.00634,
+            "actual": 0.00634,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1e-05,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cd_alpha_2_deg",
+            "expected": 0.00693,
+            "actual": 0.00693,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1e-05,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cd_alpha_3_deg",
+            "expected": 0.00785,
+            "actual": 0.00785,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1e-05,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cd_alpha_4_deg",
+            "expected": 0.00899,
+            "actual": 0.00899,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1e-05,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cl_alpha_-1_deg",
+            "expected": -0.102,
+            "actual": -0.102,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": -0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cl_alpha_-2_deg",
+            "expected": -0.2079,
+            "actual": -0.2079,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": -0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cl_alpha_0_deg",
+            "expected": 0.0,
+            "actual": 0.0,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": null,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cl_alpha_1_deg",
+            "expected": 0.102,
+            "actual": 0.102,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cl_alpha_2_deg",
+            "expected": 0.2079,
+            "actual": 0.2079,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cl_alpha_3_deg",
+            "expected": 0.3267,
+            "actual": 0.3267,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cl_alpha_4_deg",
+            "expected": 0.4679,
+            "actual": 0.4679,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cm_c4_alpha_-1_deg",
+            "expected": -0.0035,
+            "actual": -0.0035,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": -0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cm_c4_alpha_-2_deg",
+            "expected": -0.006,
+            "actual": -0.006,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": -0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cm_c4_alpha_0_deg",
+            "expected": -0.0,
+            "actual": -0.0,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": null,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cm_c4_alpha_1_deg",
+            "expected": 0.0035,
+            "actual": 0.0035,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cm_c4_alpha_2_deg",
+            "expected": 0.006,
+            "actual": 0.006,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cm_c4_alpha_3_deg",
+            "expected": 0.0053,
+            "actual": 0.0053,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cm_c4_alpha_4_deg",
+            "expected": -0.0011,
+            "actual": -0.0011,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": -0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          }
+        ]
+      },
+      "independent_native_text_agreement": true,
+      "units_and_signs": {
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "normalized DAT chord (not physical chord SCAL)",
+            "status": "PASS",
+            "observed": 1.0
+          },
+          {
+            "name": "native fixed chord Re/Mach",
+            "status": "PASS",
+            "observed": {
+              "reynolds": 500000.0,
+              "mach": 0.0
+            }
+          },
+          {
+            "name": "positive profile drag",
+            "status": "PASS",
+            "observed": [
+              0.00693,
+              0.00634,
+              0.00613,
+              0.00634,
+              0.00693,
+              0.00785,
+              0.00899
+            ]
+          },
+          {
+            "name": "independent mirror geometry",
+            "status": "PASS",
+            "observed": 0.0
+          },
+          {
+            "name": "symmetric zero-alpha lift and moment",
+            "status": "PASS",
+            "observed": {
+              "cl": 0.0,
+              "cm_c4": -0.0
+            }
+          },
+          {
+            "name": "opposite-alpha lift signs and reflection",
+            "status": "PASS",
+            "observed": {
+              "negative_alpha_cl": -0.2079,
+              "positive_alpha_cl": 0.2079
+            }
+          },
+          {
+            "name": "opposite-alpha drag reflection",
+            "status": "PASS",
+            "observed": 0.0
+          },
+          {
+            "name": "physical root chord in metres",
+            "status": "PASS",
+            "observed": 0.2
+          }
+        ]
+      },
+      "numerical_checks": {
+        "authority": "adapter_report",
+        "checks": [
+          {
+            "name": "Convergence at alpha=-2deg",
+            "status": "passed"
+          },
+          {
+            "name": "Convergence at alpha=-1deg",
+            "status": "passed"
+          },
+          {
+            "name": "Convergence at alpha=0deg",
+            "status": "passed"
+          },
+          {
+            "name": "Convergence at alpha=1deg",
+            "status": "passed"
+          },
+          {
+            "name": "Convergence at alpha=2deg",
+            "status": "passed"
+          },
+          {
+            "name": "Convergence at alpha=3deg",
+            "status": "passed"
+          },
+          {
+            "name": "Convergence at alpha=4deg",
+            "status": "passed"
+          }
+        ],
+        "status": "passed"
+      },
+      "execution": {
+        "adapter_exit_code": 0,
+        "elapsed_s": 0.49533883295953274,
+        "owned_group_cleaned": true,
+        "status": "completed",
+        "supervisor_exit_code": -9,
+        "supervisor_exit_reason": "owned_group_cleanup_after_adapter_exit"
+      },
+      "solver_data_execution": {
+        "elapsed_s": 0.10625041602179408,
+        "exit_code": 0,
+        "native_solver_peak_rss_bytes": 8830976,
+        "peak_rss_basis": "macOS child maximum; worker launches one solver",
+        "pid": 42285
+      },
+      "example_directory": "/Users/aregkhachatryan/Desktop/CAD/examples/aerodynamic-benchmarks/symmetric-0012",
+      "input_geometry": {
+        "angle_unit": "deg",
+        "frame": "aircraft_frd",
+        "length_unit": "mm",
+        "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+        "representation": "canonical_project_geometry",
+        "revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+        "sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1"
+      }
+    },
+    {
+      "id": "lifting-4412",
+      "status": "FAIL",
+      "scope": "finite-TE NACA4412 at0/1/2/3deg; isolated2D",
+      "job_id": "6f40d2f3-d743-483c-a564-38322ef91e7e",
+      "execution_state": "completed",
+      "execution_reason": null,
+      "regression": {
+        "status": "PASS",
+        "quantities": [
+          {
+            "name": "cd_alpha_0_deg",
+            "expected": 0.00693,
+            "actual": 0.00693,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1e-05,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cd_alpha_1_deg",
+            "expected": 0.00706,
+            "actual": 0.00706,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1e-05,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cd_alpha_2_deg",
+            "expected": 0.0076,
+            "actual": 0.0076,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1e-05,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cd_alpha_3_deg",
+            "expected": 0.0082,
+            "actual": 0.0082,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1e-05,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cl_alpha_0_deg",
+            "expected": 0.4715,
+            "actual": 0.4715,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cl_alpha_1_deg",
+            "expected": 0.5978,
+            "actual": 0.5978,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cl_alpha_2_deg",
+            "expected": 0.7014,
+            "actual": 0.7014,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cl_alpha_3_deg",
+            "expected": 0.8066,
+            "actual": 0.8066,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cm_c4_alpha_0_deg",
+            "expected": -0.1011,
+            "actual": -0.1011,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": -0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cm_c4_alpha_1_deg",
+            "expected": -0.1034,
+            "actual": -0.1034,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": -0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cm_c4_alpha_2_deg",
+            "expected": -0.1016,
+            "actual": -0.1016,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": -0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "cm_c4_alpha_3_deg",
+            "expected": -0.1002,
+            "actual": -0.1002,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": -0.0,
+            "allowance": 0.0001,
+            "unit": "1",
+            "status": "PASS"
+          }
+        ]
+      },
+      "independent_native_text_agreement": true,
+      "units_and_signs": {
+        "status": "FAIL",
+        "checks": [
+          {
+            "name": "normalized DAT chord (not physical chord SCAL)",
+            "status": "FAIL",
+            "observed": 1.000460617821631
+          },
+          {
+            "name": "native fixed chord Re/Mach",
+            "status": "PASS",
+            "observed": {
+              "reynolds": 500000.0,
+              "mach": 0.0
+            }
+          },
+          {
+            "name": "positive profile drag",
+            "status": "PASS",
+            "observed": [
+              0.00693,
+              0.00706,
+              0.0076,
+              0.0082
+            ]
+          },
+          {
+            "name": "positive lift and nose-down quarter-chord moment",
+            "status": "PASS",
+            "observed": {
+              "cl": 0.8066,
+              "cm_c4": -0.1002
+            }
+          }
+        ]
+      },
+      "numerical_checks": {
+        "authority": "adapter_report",
+        "checks": [
+          {
+            "name": "Convergence at alpha=0deg",
+            "status": "passed"
+          },
+          {
+            "name": "Convergence at alpha=1deg",
+            "status": "passed"
+          },
+          {
+            "name": "Convergence at alpha=2deg",
+            "status": "passed"
+          },
+          {
+            "name": "Convergence at alpha=3deg",
+            "status": "passed"
+          }
+        ],
+        "status": "passed"
+      },
+      "execution": {
+        "adapter_exit_code": 0,
+        "elapsed_s": 0.5225189999910071,
+        "owned_group_cleaned": true,
+        "status": "completed",
+        "supervisor_exit_code": -9,
+        "supervisor_exit_reason": "owned_group_cleanup_after_adapter_exit"
+      },
+      "solver_data_execution": {
+        "elapsed_s": 0.06644566694740206,
+        "exit_code": 0,
+        "native_solver_peak_rss_bytes": 8847360,
+        "peak_rss_basis": "macOS child maximum; worker launches one solver",
+        "pid": 42288
+      },
+      "example_directory": "/Users/aregkhachatryan/Desktop/CAD/examples/aerodynamic-benchmarks/lifting-4412",
+      "input_geometry": {
+        "angle_unit": "deg",
+        "frame": "airfoil_xy_aft_up",
+        "length_unit": "1",
+        "project_id": "de4058d4-204e-42e3-9b96-be2c27550e1b",
+        "representation": "airfoil_coordinates",
+        "revision_id": "ed7682eb-4f3a-4b9e-ac7a-49e1b6e0ed1d",
+        "sha256": "0857099c3a76cad5b79db22ad21d842daba59715604d931db581e9282e0dae3d"
+      },
+      "qualified_historical_same_code_example": {
+        "cl": {
+          "reference": 0.8,
+          "actual": 0.8066,
+          "signed_difference": 0.006599999999999939,
+          "absolute_tolerance": 0.02,
+          "status": "PASS"
+        },
+        "cd": {
+          "reference": 0.0082,
+          "actual": 0.0082,
+          "signed_difference": 0.0,
+          "absolute_tolerance": 0.0006,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "id": "finite-wing",
+      "status": "PASS",
+      "scope": "rectangular sharp0012; full span50/3m, S50m2, MAC3m; alpha0/4",
+      "dependency_probe": {
+        "analysis_names": [
+          "SurfaceIntersection",
+          "FeaMeshExport",
+          "ParasiteDrag",
+          "VSPAEROReadPreviousAnalysis",
+          "VSPAEROSweep",
+          "FeaMeshAnalysis",
+          "VSPAEROComputeGeometry",
+          "SurfacePatches",
+          "CpSlicer",
+          "Projection",
+          "PlanarSlice",
+          "MassProp",
+          "GeometryAnalysis",
+          "VSPAERODegenGeom",
+          "EmintonLord",
+          "DegenGeomMesh",
+          "DegenGeom",
+          "CompGeom",
+          "CfdMeshAnalysis",
+          "VSPAEROSinglePoint",
+          "WaveDrag",
+          "BladeElement"
+        ],
+        "configuration": "shipped standalone SWIG vsp.py; non-graphics; no facade; one thread",
+        "distribution": {
+          "api_sha256": "d0be068b660c7bc7559f074fc03a7e192ec2c86168eb34499a811980f1da220a",
+          "numpy_version": "2.5.4",
+          "openvsp_version": "3.56.0",
+          "python_version": "3.13.0",
+          "root": "/Users/aregkhachatryan/Desktop/CAD/.deps/OpenVSP-3.56.0-MacOS",
+          "solver_sha256": "fcacfe7ce76d1533307bcfd49bb9ddbdc22fc43b7d8940e3ce4d51b0cdf07739",
+          "vspaero_version": "7.2.2",
+          "wrapper_sha256": "1cd04d85bc980e6320699bfe56b73931972c7da34cfbd5f4d6f0f6d3945a419f"
+        },
+        "inputs": {
+          "DegenGeom": {
+            "ModeID": {
+              "default": [
+                ""
+              ],
+              "documentation": "ID for Mode to use for analysis.",
+              "type": 3
+            },
+            "Set": {
+              "default": [
+                0
+              ],
+              "documentation": "Geometry Set for analysis.",
+              "type": 1
+            },
+            "UseModeFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to control whether Modes are used instead of Sets.",
+              "type": 1
+            },
+            "WriteCSVFlag": {
+              "default": [
+                1
+              ],
+              "documentation": "Flag to control whether CSV file is written.",
+              "type": 1
+            },
+            "WriteMFileFlag": {
+              "default": [
+                1
+              ],
+              "documentation": "Flag to control whether Matlab file is written.",
+              "type": 1
+            }
+          },
+          "VSPAEROComputeGeometry": {
+            "CleanIntersectionsFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to clean intersections.",
+              "type": 1
+            },
+            "CleanIntersectionsLenRatio": {
+              "default": [
+                0.1
+              ],
+              "documentation": "Length ratio of intersection segments to clean.",
+              "type": 2
+            },
+            "CullFrac": {
+              "default": [
+                0.03
+              ],
+              "documentation": "Area fraction of thin orphan regions to cull.",
+              "type": 2
+            },
+            "CullFracFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to enable orphan culling.",
+              "type": 1
+            },
+            "FindBodyWakesFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to control whether body wakes are detected.",
+              "type": 1
+            },
+            "GeomSet": {
+              "default": [
+                -1
+              ],
+              "documentation": "Thick surface geometry Set for analysis.",
+              "type": 1
+            },
+            "MergeDegenTriRegionsFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to control whether merge degenerate triangle regions.",
+              "type": 1
+            },
+            "ModeID": {
+              "default": [
+                ""
+              ],
+              "documentation": "ID for Mode to use for analysis.",
+              "type": 3
+            },
+            "NRef": {
+              "default": [
+                0
+              ],
+              "documentation": "Number of mesh refinements to generate.",
+              "type": 1
+            },
+            "SingleGeomID": {
+              "default": [
+                ""
+              ],
+              "documentation": "ID for single lifting surface to use for analysis.",
+              "type": 3
+            },
+            "Symmetry": {
+              "default": [
+                0
+              ],
+              "documentation": "Symmetry mode enum.",
+              "type": 1
+            },
+            "ThinGeomSet": {
+              "default": [
+                1
+              ],
+              "documentation": "Thin surface geometry Set for analysis.",
+              "type": 1
+            },
+            "UseModeFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to control whether Modes are used instead of Sets.",
+              "type": 1
+            }
+          },
+          "VSPAEROSweep": {
+            "2DFEMFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to write 2D FEM file.",
+              "type": 1
+            },
+            "AdjointGMRESConvergenceFactor": {
+              "default": [
+                1.0
+              ],
+              "documentation": "User Adjoint GMRES residual reduction factor... this scales the default residual reduction",
+              "type": 2
+            },
+            "AlphaEnd": {
+              "default": [
+                10.0
+              ],
+              "documentation": "Alpha sweep end point.",
+              "type": 2
+            },
+            "AlphaNpts": {
+              "default": [
+                3
+              ],
+              "documentation": "Number of points in alpha sweep.",
+              "type": 1
+            },
+            "AlphaStart": {
+              "default": [
+                0.0
+              ],
+              "documentation": "Alpha sweep starting point.",
+              "type": 2
+            },
+            "AutoTimeNumRevs": {
+              "default": [
+                5
+              ],
+              "documentation": "Number of desired revolutions for computing automatic time step.",
+              "type": 1
+            },
+            "AutoTimeStepFlag": {
+              "default": [
+                1
+              ],
+              "documentation": "Flag to automatically determine time step.",
+              "type": 1
+            },
+            "BetaEnd": {
+              "default": [
+                0.0
+              ],
+              "documentation": "Beta sweep end point.",
+              "type": 2
+            },
+            "BetaNpts": {
+              "default": [
+                1
+              ],
+              "documentation": "Number of points in Beta sweep.",
+              "type": 1
+            },
+            "BetaStart": {
+              "default": [
+                0.0
+              ],
+              "documentation": "Beta sweep starting point.",
+              "type": 2
+            },
+            "CGDegenSet": {
+              "default": [
+                -1
+              ],
+              "documentation": "Geometry degen set for center of gravity computation.",
+              "type": 1
+            },
+            "CGGeomSet": {
+              "default": [
+                1
+              ],
+              "documentation": "Geometry set for center of gravity computation.",
+              "type": 1
+            },
+            "CGModeID": {
+              "default": [
+                ""
+              ],
+              "documentation": "ID for Mode to use for analysis.",
+              "type": 3
+            },
+            "CGUseModeFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to control whether Modes are used instead of Sets for mass properties.",
+              "type": 1
+            },
+            "CLMax2D": {
+              "default": [
+                1.0
+              ],
+              "documentation": "2D maximum lift coefficient.",
+              "type": 2
+            },
+            "Clo2D": {
+              "default": [
+                0.0
+              ],
+              "documentation": "Zero alpha cl for airfoil.",
+              "type": 2
+            },
+            "CoreSizeFactor": {
+              "default": [
+                1.0
+              ],
+              "documentation": "Adjust the wake core size model up or down, default value is 1.",
+              "type": 2
+            },
+            "FarAway": {
+              "default": [
+                5.0
+              ],
+              "documentation": "Set the multipole far away value",
+              "type": 2
+            },
+            "FarDist": {
+              "default": [
+                -1.0
+              ],
+              "documentation": "Far field distance.",
+              "type": 2
+            },
+            "FarDistToggle": {
+              "default": [
+                0
+              ],
+              "documentation": "Far field distance toggle.",
+              "type": 1
+            },
+            "FixedWakeFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to use fixed wake with no relaxation.",
+              "type": 1
+            },
+            "ForwardGMRESConvergenceFactor": {
+              "default": [
+                1.0
+              ],
+              "documentation": "User Forward GMRES residual reduction factor... this scales the default residual reduction",
+              "type": 2
+            },
+            "FreezeMultiPoleAtIteration": {
+              "default": [
+                10000
+              ],
+              "documentation": "Freeze the multipole expansion update",
+              "type": 1
+            },
+            "FreezeWakeAtIteration": {
+              "default": [
+                10000
+              ],
+              "documentation": "Freeze the wake after this number of iterations",
+              "type": 1
+            },
+            "FreezeWakeRootVortices": {
+              "default": [
+                0
+              ],
+              "documentation": "Freeze the root wake vortices",
+              "type": 1
+            },
+            "FromSteadyState": {
+              "default": [
+                0
+              ],
+              "documentation": "Start unsteady solution from steady state.",
+              "type": 1
+            },
+            "GeomSet": {
+              "default": [
+                -1
+              ],
+              "documentation": "Thick surface geometry Set for analysis.",
+              "type": 1
+            },
+            "GroundEffect": {
+              "default": [
+                -1.0
+              ],
+              "documentation": "Height aboe ground.",
+              "type": 2
+            },
+            "GroundEffectToggle": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to enable ground effect model.",
+              "type": 1
+            },
+            "HoverRamp": {
+              "default": [
+                0.0
+              ],
+              "documentation": "Hover ramp value.",
+              "type": 2
+            },
+            "HoverRampFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to enable hover ramp.",
+              "type": 1
+            },
+            "ImplicitWake": {
+              "default": [
+                0
+              ],
+              "documentation": "Turn on implicit wake",
+              "type": 1
+            },
+            "ImplicitWakeStartIteration": {
+              "default": [
+                0
+              ],
+              "documentation": "Iteration at which to start implicit wake solve",
+              "type": 1
+            },
+            "MACFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to use MAC instead of Cave for cref.",
+              "type": 1
+            },
+            "MachEnd": {
+              "default": [
+                0.0
+              ],
+              "documentation": "Mach number sweep end point.",
+              "type": 2
+            },
+            "MachNpts": {
+              "default": [
+                1
+              ],
+              "documentation": "Number of points in Mach number sweep.",
+              "type": 1
+            },
+            "MachStart": {
+              "default": [
+                0.0
+              ],
+              "documentation": "Mach number sweep starting point.",
+              "type": 2
+            },
+            "Machref": {
+              "default": [
+                0.3
+              ],
+              "documentation": "Reference Mach number.",
+              "type": 2
+            },
+            "ManualVrefFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to enable setting Vref different from Vinf.",
+              "type": 1
+            },
+            "MassSliceDir": {
+              "default": [
+                0
+              ],
+              "documentation": "Slicing direction for mass properties.",
+              "type": 1
+            },
+            "ModeID": {
+              "default": [
+                ""
+              ],
+              "documentation": "ID for Mode to use for analysis.",
+              "type": 3
+            },
+            "NCPU": {
+              "default": [
+                4
+              ],
+              "documentation": "Number of processors to use for computation.",
+              "type": 1
+            },
+            "NoiseCalcFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to enable noise calculations.",
+              "type": 1
+            },
+            "NoiseCalcType": {
+              "default": [
+                0
+              ],
+              "documentation": "Noise calculation type enum.",
+              "type": 1
+            },
+            "NoiseUnits": {
+              "default": [
+                0
+              ],
+              "documentation": "Units ot use for noise calculations.",
+              "type": 1
+            },
+            "NonLinearConvergenceFactor": {
+              "default": [
+                1.0
+              ],
+              "documentation": "User non-linear residual reduction factor on solution of overall nonlinear system... this scales the default residual reduction",
+              "type": 2
+            },
+            "NumMassSlice": {
+              "default": [
+                10
+              ],
+              "documentation": "Number of slices for CG computation.",
+              "type": 1
+            },
+            "NumTimeSteps": {
+              "default": [
+                25
+              ],
+              "documentation": "Number of time steps in unsteady simulation.",
+              "type": 1
+            },
+            "NumWakeNodes": {
+              "default": [
+                8
+              ],
+              "documentation": "Number of wake nodes.",
+              "type": 1
+            },
+            "PropBladesMode": {
+              "default": [
+                0
+              ],
+              "documentation": "Mode to use for representing propeller blades.",
+              "type": 1
+            },
+            "QuadTreeBufferLevels": {
+              "default": [
+                0
+              ],
+              "documentation": "Set number of buffer levels for quad tree... the higher the level, the more cells",
+              "type": 1
+            },
+            "ReCref": {
+              "default": [
+                10000000.0
+              ],
+              "documentation": "Reynolds number sweep starting point.",
+              "type": 2
+            },
+            "ReCrefEnd": {
+              "default": [
+                20000000.0
+              ],
+              "documentation": "Reynolds number sweep end point.",
+              "type": 2
+            },
+            "ReCrefNpts": {
+              "default": [
+                1
+              ],
+              "documentation": "Number of points in Reynolds number sweep.",
+              "type": 1
+            },
+            "RedirectFile": {
+              "default": [
+                "stdout"
+              ],
+              "documentation": "File to redirect output ('stdout' to console,  '' to suppress).",
+              "type": 3
+            },
+            "RefFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to control how reference quantities are set.",
+              "type": 1
+            },
+            "Rho": {
+              "default": [
+                0.002377
+              ],
+              "documentation": "Freestream density.",
+              "type": 2
+            },
+            "SCurveFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to use Scurve instead of Stot for Sref.",
+              "type": 1
+            },
+            "Sref": {
+              "default": [
+                100.0
+              ],
+              "documentation": "Reference area.",
+              "type": 2
+            },
+            "StallModel": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to enable stall model.",
+              "type": 1
+            },
+            "StartAveragingTimeStep": {
+              "default": [
+                1
+              ],
+              "documentation": "Set the time step to start averaging time accurate forces.",
+              "type": 1
+            },
+            "StopBeforeRun": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to stop after writing files, but before running VSPAERO.",
+              "type": 1
+            },
+            "Symmetry": {
+              "default": [
+                0
+              ],
+              "documentation": "Symmetry mode enum.",
+              "type": 1
+            },
+            "TecplotFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to write Tecplot file.",
+              "type": 1
+            },
+            "ThinGeomSet": {
+              "default": [
+                1
+              ],
+              "documentation": "Thin surface geometry Set for analysis.",
+              "type": 1
+            },
+            "TimeStepSize": {
+              "default": [
+                0.001
+              ],
+              "documentation": "Unsteady time step.",
+              "type": 2
+            },
+            "UnsteadyType": {
+              "default": [
+                0
+              ],
+              "documentation": "Stability and control mode enum.",
+              "type": 1
+            },
+            "UpdateMatrixPreconditioner": {
+              "default": [
+                0
+              ],
+              "documentation": "Force update of matrix preconditioners every newton iteration",
+              "type": 1
+            },
+            "UseModeFlag": {
+              "default": [
+                0
+              ],
+              "documentation": "Flag to control whether Modes are used instead of Sets.",
+              "type": 1
+            },
+            "UseWakeNodeMatrixPreconditioner": {
+              "default": [
+                0
+              ],
+              "documentation": "Turn on the wake matrix preconditioner",
+              "type": 1
+            },
+            "Vinf": {
+              "default": [
+                100.0
+              ],
+              "documentation": "Freestream airspeed.",
+              "type": 2
+            },
+            "Vref": {
+              "default": [
+                100.0
+              ],
+              "documentation": "Reference airspeed.",
+              "type": 2
+            },
+            "WakeNumIter": {
+              "default": [
+                5
+              ],
+              "documentation": "Number of wake iterations.",
+              "type": 1
+            },
+            "WakeRelax": {
+              "default": [
+                1.0
+              ],
+              "documentation": "Wake relaxation factor",
+              "type": 2
+            },
+            "WingID": {
+              "default": [
+                ""
+              ],
+              "documentation": "Reference wing GeomID.",
+              "type": 3
+            },
+            "Xcg": {
+              "default": [
+                0.0
+              ],
+              "documentation": "X moment reference point.",
+              "type": 2
+            },
+            "Ycg": {
+              "default": [
+                0.0
+              ],
+              "documentation": "Y moment reference point.",
+              "type": 2
+            },
+            "Zcg": {
+              "default": [
+                0.0
+              ],
+              "documentation": "Z moment reference point.",
+              "type": 2
+            },
+            "bref": {
+              "default": [
+                1.0
+              ],
+              "documentation": "Reference span.",
+              "type": 2
+            },
+            "cref": {
+              "default": [
+                1.0
+              ],
+              "documentation": "Reference chord.",
+              "type": 2
+            }
+          }
+        },
+        "solver_version_query_exit_code": 1,
+        "status": "PASS"
+      },
+      "job_id": "899a04c4-440b-4fa8-a88e-3354d890ccd5",
+      "execution_state": "completed",
+      "execution_reason": null,
+      "regression": {
+        "status": "PASS",
+        "quantities": [
+          {
+            "name": "CDi_alpha_0_deg",
+            "expected": 0.0,
+            "actual": 0.0,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": null,
+            "allowance": 5e-12,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CDi_alpha_4_deg",
+            "expected": 0.00493721531,
+            "actual": 0.00493721531,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 5.43721531e-11,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CDiw_alpha_0_deg",
+            "expected": 0.0,
+            "actual": 0.0,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": null,
+            "allowance": 5e-12,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CDiw_alpha_4_deg",
+            "expected": 0.004872198484,
+            "actual": 0.004872198484,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 5.3721984840000004e-11,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CDo_alpha_0_deg",
+            "expected": 0.010495103776,
+            "actual": 0.010495103776,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1.0995103776e-10,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CDo_alpha_4_deg",
+            "expected": 0.011037149333,
+            "actual": 0.011037149333,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1.1537149333e-10,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CDtot_alpha_0_deg",
+            "expected": 0.010495103776,
+            "actual": 0.010495103776,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1.0995103776e-10,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CDtot_alpha_4_deg",
+            "expected": 0.015974364643,
+            "actual": 0.015974364643,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1.6474364642999998e-10,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CLi_alpha_0_deg",
+            "expected": 0.0,
+            "actual": 0.0,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": null,
+            "allowance": 5e-10,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CLi_alpha_4_deg",
+            "expected": 0.296512800526,
+            "actual": 0.296512800526,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 3.46512800526e-09,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CLtot_alpha_0_deg",
+            "expected": 0.0,
+            "actual": 0.0,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": null,
+            "allowance": 5e-10,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CLtot_alpha_4_deg",
+            "expected": 0.29574100786,
+            "actual": 0.29574100786,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 3.4574100786e-09,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CMytot_alpha_0_deg",
+            "expected": 0.0,
+            "actual": 0.0,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": null,
+            "allowance": 5e-11,
+            "unit": "1",
+            "status": "PASS"
+          },
+          {
+            "name": "CMytot_alpha_4_deg",
+            "expected": 0.009270822408,
+            "actual": 0.009270822408,
+            "signed_difference": 0.0,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0,
+            "allowance": 1.4270822408e-10,
+            "unit": "1",
+            "status": "PASS"
+          }
+        ]
+      },
+      "independent_native_text_agreement": true,
+      "units_and_signs": {
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "independent mm-to-SI/primary full-wing span_m",
+            "status": "PASS",
+            "observed": {
+              "derived": 16.666666666666668,
+              "primary_geometry": 16.666666666666668,
+              "reported": 16.666666666666668
+            }
+          },
+          {
+            "name": "independent mm-to-SI/primary full-wing area_m2",
+            "status": "PASS",
+            "observed": {
+              "derived": 50.0,
+              "primary_geometry": 50,
+              "reported": 50.0
+            }
+          },
+          {
+            "name": "independent mm-to-SI/primary full-wing mac_m",
+            "status": "PASS",
+            "observed": {
+              "derived": 3.0,
+              "primary_geometry": 3,
+              "reported": 3.0
+            }
+          },
+          {
+            "name": "native Re/1e6 and Mach units at 0deg",
+            "status": "PASS",
+            "observed": {
+              "native_reynolds": 6982787.526544999,
+              "independent_reynolds": 6982787.526545213,
+              "native_mach": 0.1,
+              "independent_mach": 0.1
+            }
+          },
+          {
+            "name": "CDtot = CDi+CDo, alternate CDiw excluded at 0deg",
+            "status": "PASS",
+            "observed": 0.0
+          },
+          {
+            "name": "native Re/1e6 and Mach units at 4deg",
+            "status": "PASS",
+            "observed": {
+              "native_reynolds": 6982787.526544999,
+              "independent_reynolds": 6982787.526545213,
+              "native_mach": 0.1,
+              "independent_mach": 0.1
+            }
+          },
+          {
+            "name": "CDtot = CDi+CDo, alternate CDiw excluded at 4deg",
+            "status": "PASS",
+            "observed": -1.734723475976807e-18
+          },
+          {
+            "name": "zero-angle symmetric wing lift/induced drag/moment signs",
+            "status": "PASS",
+            "observed": {
+              "CLtot": 0.0,
+              "CDi": 0.0,
+              "CMytot": 0.0
+            }
+          },
+          {
+            "name": "positive-alpha wing lift and induced drag",
+            "status": "PASS",
+            "observed": {
+              "CLtot": 0.29574100786,
+              "CDi": 0.00493721531
+            }
+          }
+        ]
+      },
+      "numerical_checks": {
+        "authority": "adapter_report",
+        "checks": [
+          {
+            "name": "Finite coefficients/spanwise arrays at alpha=0",
+            "status": "passed"
+          },
+          {
+            "name": "Finite outputs and last-step CL change<=0.001 at alpha=0",
+            "status": "not_run"
+          },
+          {
+            "name": "Finite coefficients/spanwise arrays at alpha=4",
+            "status": "passed"
+          },
+          {
+            "name": "Finite outputs and last-step CL change<=0.001 at alpha=4",
+            "status": "passed"
+          }
+        ],
+        "status": "not_run"
+      },
+      "execution": {
+        "adapter_exit_code": 0,
+        "elapsed_s": 4.616421167040244,
+        "owned_group_cleaned": true,
+        "status": "completed",
+        "supervisor_exit_code": -9,
+        "supervisor_exit_reason": "owned_group_cleanup_after_adapter_exit"
+      },
+      "solver_data_execution": {
+        "analysis_duration_s": 3.9867438330547884,
+        "analysis_inputs": {
+          "double": {
+            "AlphaEnd": 4,
+            "AlphaStart": 0,
+            "BetaEnd": 0,
+            "BetaStart": 0,
+            "Clo2D": 0,
+            "MachEnd": 0.1,
+            "MachStart": 0.1,
+            "ReCref": 6982787.526545213,
+            "ReCrefEnd": 6982787.526545213,
+            "Rho": 1.225,
+            "Sref": 50.0,
+            "Vinf": 34,
+            "Xcg": 0.75,
+            "Ycg": 0,
+            "Zcg": 0,
+            "bref": 16.666666666666668,
+            "cref": 3.0
+          },
+          "int": {
+            "AlphaNpts": 2,
+            "BetaNpts": 1,
+            "FixedWakeFlag": 0,
+            "GeomSet": -1,
+            "MachNpts": 1,
+            "NCPU": 1,
+            "NumWakeNodes": 8,
+            "ReCrefNpts": 1,
+            "RefFlag": 0,
+            "StallModel": 0,
+            "Symmetry": 0,
+            "ThinGeomSet": 0,
+            "WakeNumIter": 5
+          }
+        },
+        "native_children_peak_rss_bytes": 69025792,
+        "native_exit_basis": "not exposed by this API; expected outputs verified",
+        "native_exit_code": null,
+        "result_id": "MKMSYCS",
+        "worker_peak_rss_bytes": 98025472
+      },
+      "example_directory": "/Users/aregkhachatryan/Desktop/CAD/examples/aerodynamic-benchmarks/finite-wing",
+      "input_geometry": {
+        "angle_unit": "deg",
+        "frame": "aircraft_frd",
+        "length_unit": "mm",
+        "project_id": "1188b8e0-5b09-4048-9dc2-234a62fcb675",
+        "representation": "canonical_project_geometry",
+        "revision_id": "3dee96a8-4956-4412-b58c-e9d74d23dea5",
+        "sha256": "7603c19f0ef1c2678f63969cc7f922a527e34ec3e494e5c1eea3ab9feac5dd2c"
+      }
+    }
+  ],
+  "categories": {
+    "numerical_regression": {
+      "status": "FAIL",
+      "case_statuses": {
+        "symmetric-0012": "PASS",
+        "lifting-4412": "FAIL",
+        "finite-wing": "PASS"
+      }
+    },
+    "code_to_code": {
+      "status": "PENDING",
+      "reason": "no same-scope independent second code pair configured;2D XFOIL and3D VSPAERO are not equivalent cases"
+    },
+    "experimental": {
+      "status": "PENDING",
+      "reason": "no matched measured dataset with operating/transition conditions and uncertainty adopted; NASA candidate resource web fetch returnedHTTP502; no point/tolerance invented",
+      "candidate_url": "https://turbmodels.larc.nasa.gov/naca0012_val.html"
+    }
+  },
+  "physical_validation": "not_validated",
+  "engineering_validity": "not_established",
+  "gate_qualification": "Numerical-suite outcome only; code-to-code and experimental checks remain PENDING"
+}

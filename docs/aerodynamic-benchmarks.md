@@ -63,7 +63,8 @@ new suite version.
 
 Independent invariants fixed in the manifest:
 
-- Normalized DAT chord1 (1e-9); symmetric profile mirror coordinates1e-10.
+- Nominal normalized DAT chord1 (1e-9), from the shared leading point to the
+  trailing-edge midpoint; symmetric profile mirror coordinates1e-10.
   The physical0.2m chord stays separate; there is no solver SCAL to0.2.
 - At alpha0, symmetric cl/cm magnitudes <=1e-4. Opposite-alpha cl sum <=2e-4,
   cd difference <=2e-5: two printed quanta. Positive/negative alpha lift signs
@@ -103,6 +104,10 @@ For a version upgrade:
    physical conditions, transition, mesh, references and sweep history. Retain
    old expected numerical values and these criteria for the first comparison;
    record changed solver identities explicitly before seeing candidate results.
+   The v1 runner deliberately rejects any changed frozen spec; candidate support
+   requires a reviewed version-binding/capture change alongside the adapter.
+   Do not bypass that guard or describe an unimplemented candidate runtime as
+   compatible. Keep the old expected values/criteria when adding that support.
 4. Run all three small cases serially with the same benchmark command and the
    candidate suite's explicit SHA. Save a new output/evidence directory. Report
    every old/new value/difference, statuses and resource observations.
@@ -115,3 +120,55 @@ For a version upgrade:
    independent-code/experimental checks into passes or establish flight validity.
 
 The complete raw27 run is still PENDING at this preregistration commit.
+
+## Observed execution after preregistration
+
+Numerical suite: PASS. All three cases executed serially with actual compatible
+local binaries.47reported coefficients match the frozen numerical goldens
+exactly at their recorded precision, and independent native-text values agree
+with accepted result values.21independent geometry/unit/sign/identity checks
+pass. Numerical-check coverage matches the captured baseline; finite-wing0deg
+still has one history sample and aggregate `not_run`, not a fabricated pass.
+
+| Selected point | Actual reported values | Maximum golden difference in its complete sweep |
+| --- | --- | --- |
+| Symmetric0012,0deg | cl0; cd0.00613; cm(c/4)0 |0 across21coefficients |
+| Lifting4412,3deg | cl0.8066; cd0.00820; cm(c/4)-0.1002 |0 across12coefficients |
+| Finite wing,4deg | CLtot0.295741007860; CDi0.004937215310; CDo0.011037149333; CDtot0.015974364643; CMytot0.009270822408 |0 across14coefficients |
+
+The separate historical primer example differs by+0.0066cl and0cd and satisfies
+the pre-existing qualified bands. That is a same-code-family comparison at
+partly unspecified historical defaults; independent-code and experimental
+categories remain PENDING. No physical validation is established.
+
+The first run exposed a checker integration error: using x-coordinate extent as
+the nominal chord for a normal-offset cambered NACA contour gives1.0004606178.
+Correcting the geometry definition to leading-point/trailing-midpoint gives1.0.
+The original first-run failure is retained in prompt27-first-run evidence.
+No solver, airfoil, sampling, physical setting, golden value or tolerance changed;
+the preregistered suite SHA remains identical. A focused recorded-real test
+guards against reintroducing that incorrect bounding-box interpretation.
+
+Final native solve durations:0012 0.1066s/peak8847360bytes;4412 0.0677s/
+peak8830976bytes. Finite-wing Analysis Manager3.9884s, worker peak97009664bytes,
+native child peak67600384bytes, separately observed maxima, not a summed cap.
+The API does not expose native solver exit code; the retained field is null,
+distinct from successful adapter execution and verified outputs.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/check_aero_benchmarks.py \
+  --suite-sha256 144df1aa4ef12a539c1e2c355d84f68a37ff9ef4ac375942139ce959ccde09ec \
+  --worker-python "$PWD/.venv-vsp/bin/python" \
+  --work-dir tmp/aero-benchmark-repeat --examples tmp/aero-benchmark-repeat-cases \
+  --evidence tmp/aero-benchmark-repeat.json
+```
+
+Use new output directories. The runner refuses changed criteria before launching
+any solver. Unavailable compatible workers/binaries are PENDING (exit2), never
+passed; invalid changed cases/integration failures are FAIL (exit1). All results
+and diagnostics remain available. It records source-file hashes and working-tree
+state as well as the Git commit, so an uncommitted execution is not attributed
+solely to that commit.
+
+See [actual jobs](../examples/aerodynamic-benchmarks/README.md),
+docs/evidence/prompt27-benchmarks.json and the27progress/decision records.
