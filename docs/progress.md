@@ -1706,6 +1706,9 @@ Previous/Next. New pending-selection native tests exposed text-signal ordering
 and an unsynchronized typed-alias index; both corrected, offscreen mocked-source
 checks labelled separately, final actual native API and Terra guard/navigation
 pass. Earlier partial/failed runs remain qualified in evidence, not called passes.
+The first staged whitespace check also flagged native padding in captured raw
+solver files. Preserve those exact hashed bytes; .gitattributes disables whitespace
+diagnostics only for the two raw case folders. Authored changes still check clean.
 
 Evidence: prompt26-results, reports, native-ui, widget-contract, core-developer/
 embedded/worker, sdk, artifacts and host-preservation JSON;
