@@ -200,7 +200,7 @@ def plot_case(directory):
         axis.legend(fontsize=8)
         axis.grid(alpha=0.2)
     figure.suptitle(
-        "SU28.6.0 supplied-mesh Euler: "
+        "SU2 8.6.0 supplied-mesh Euler: "
         + data["mode"]
         + "\nNumerical benchmark; physical validation not established\n"
         + "CMz positive nose-down; inviscid CD excludes skin friction",

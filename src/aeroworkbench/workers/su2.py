@@ -130,6 +130,9 @@ def process_results(spec, binary, mode, mesh, work, execution):
             "area_m2": 1,
             "chord_m": 1,
             "moment_origin_m": [0.25, 0, 0],
+            "dimensional_span_basis": (
+                "2D section; S_ref/c_ref implies1m reference span, not a 3D wing"
+            ),
             "CL": "-CFx*sin(alpha)+CFy*cos(alpha)",
             "CD": "CFx*cos(alpha)+CFy*sin(alpha); inviscid, excludes skin friction",
             "CMz": "positive counterclockwise/nose-down; q_inf*S*c denominator",
@@ -142,7 +145,10 @@ def process_results(spec, binary, mode, mesh, work, execution):
             for k in ("Inner_Iter", "CL", "CD", "CMz", "rms[Rho]", "rms[RhoE]")
         },
         "derived_final_loads": {
-            "basis": "calculated from parsed coefficients and declared references",
+            "basis": (
+                "Calculated from parsed coefficients and declared S_ref1m^2/c_ref1m; "
+                "2D1m reference-span interpretation, not measured aircraft loads"
+            ),
             "lift_N": final["CL"] * scales["dynamic_pressure_Pa"],
             "inviscid_drag_N": final["CD"] * scales["dynamic_pressure_Pa"],
             "nose_down_moment_N_m": final["CMz"] * scales["dynamic_pressure_Pa"],
