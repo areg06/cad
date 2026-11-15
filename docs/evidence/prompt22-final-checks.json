@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "kind": "final v0.1 source/package/core/static/artifact checks",
+  "package_version": "0.1.0",
+  "developer_python": "3.13.0",
+  "developer_core_tests": 96,
+  "embedded_core_tests": 96,
+  "embedded_python": "3.13.18",
+  "external_sdk_protocol_tests": 3,
+  "ruff_python_files": 122,
+  "macro_syntax_checks": [
+    "release_manual.FCMacro",
+    "release_stress.FCMacro"
+  ],
+  "fixture_files_hash_verified": 21,
+  "fixture_png_hash_verified": true,
+  "no_analysis_results_added": true,
+  "independent_reports": {
+    "workflow": {
+      "status": "PASS",
+      "sha256": "b301c9b8aaa47d1ce10b4f0f8d9570e84cc16da26e670218333587a2baccb1b7"
+    },
+    "memory": {
+      "status": "PASS",
+      "sha256": "e36a25f72ea91e26bc334d1990df78ff907a9ce419af6aabad51e0e5e47ecd09"
+    },
+    "export-regression": {
+      "status": "PASS",
+      "sha256": "1c76a290f1135ac98ab3bf7d55978b9c2028117a643ce62d9ddd70e3fce10a0b"
+    },
+    "concurrency-regression": {
+      "status": "PASS",
+      "sha256": "8fec31a2c80a5bdea8a39c467d01ed481ef16f032e8213b15e06622d6bf5db66"
+    },
+    "host-preservation": {
+      "status": "PASS",
+      "sha256": "9c6e171c08ebbdf2bb03ab3bd5c817a0552d168832b262b3e0949e51b2101724"
+    }
+  },
+  "editable_metadata_version_matches_source": true,
+  "build_note": "No-build-isolation attempt lacked setuptools; standard isolated editable build succeeded without runtime dependencies.",
+  "physical_print_fit": "PENDING",
+  "publication": "NOT PERFORMED"
+}

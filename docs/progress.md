@@ -87,7 +87,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 19 | Implement verified export | PASS |
 | 20 | Split parts and prepare a print trial | PASS |
 | 21 | Add realistic rendering | PASS |
-| 22 | Verify the CAD, Codex and print release | PENDING |
+| 22 | Verify the CAD, Codex and print release | PASS |
 | 23 | Implement the analysis job system | PENDING |
 | 24 | Integrate isolated airfoil analysis | PENDING |
 | 25 | Integrate OpenVSP and VSPAERO | PENDING |
@@ -1339,3 +1339,79 @@ per selected native solid, bounded per-process workloads, untested larger scenes
 and GPU choices. Cache directories with foreign additions require manual
 management. No publication/upload/manufacturing; physical print fit remains
 PENDING from20. Next eligible prompt:22.
+
+## Prompt 22 - First complete digital release audit
+
+Date:2026-11-15. Status:PASS for the tested digital workflow. Physical print/fit
+remains PENDING. Prerequisite21 accepted/committedaf18e86 before this audit.
+
+Changed: fresh UI observation/native stress/independent audit harnesses, release
+acceptance/open-case report, portable source/export/print/render fixture and image,
+reconciled product scope, version0.1.0 source/editable metadata. Local versioned
+checkpoint/tag v0.1.0-local only; no publication/distribution/manufacturing.
+
+- PASS(Terra actual fresh workflow): zero-document startup, Create wing through
+  toolbar, Load/edit1040mm/revision2, Aero Save As/close/reopen confirmed1040mm.
+  Integrated gpt-6.1-sol makes four actual native MCP calls, edits1100mm/revision3
+  and measures200×1100×23.9954mm; native closed-solid validation passes. Final
+  parameters equal baseline except1100mm span; saved pair matches its SHA.
+- PASS(actual terminal/UI exports): real embedded PTY prints RELEASE22_TERMINAL,
+  pwd is generated-project, End session observed. Actual STEP474852bytes,
+  binary STL57684 and3MF12008 exported at same source UUID/revision3. Independent
+  parsers/metadata/units/closed outward meshes and dimensions pass. Fresh STEP
+  reader volume2346361.3130754814mm³ agrees with native2346361.313076025 and
+  independent polygon-loft formula2346361.3130760263mm³. Native host exits0.
+- PASS(actual print/render): same source split to2pieces/pins/sockets/finite1mm
+  trailing edge plus coupons; four supported digital checks and real slicer
+  imports pass with DEMONSTRATION banner/physicalPENDING/null actuals. Source
+  reactivated; actual CPU640×480/16sample render at revision3,5457.53ms,
+ 209387520byte Blender lifetime peak. Actual thumbnail/current-revision status
+  observed, source unchanged. Native pair/GLB/image and portable hashes verified.
+- PASS(actual repeated native edits): on a copy of the UI source,12span changes
+  and12Undo operations restore revision3, IDs, parameters, objects and file;
+  transaction identities match and12Redo entries remain. Volume, area and
+ 400/720/322 vertex/edge/face counts identical, both Boolean difference volumes0.
+  Serialized BREP differs by at most1.0214e-14 among57523coefficients; structure
+  identical, scaled8.369e-15 within1e-12. No model/kernel-tolerance change conceals
+  this representation difference. Exact BREP byte equality is not promised across
+  file restoration/rebuild/Undo; the failed byte check remains in history.
+- MEASURED(memory): actual UI startup RSS316686336/footprint382305480bytes;
+  lifetime peak635387904. Separate memory-only repetition measures footprint
+ 439403744 before,963561056 after12edits,1009075832 immediately after12Undo,
+ 1014105720 after serialization checks, peak RSS882376704. Full Boolean diagnostic
+  separately reaches2318568352footprint/2010497024peak RSS; not attributed to
+  ordinary editing. Memory-only pass explicitly does not run the Booleans.
+  These finite observations establish neither leak-free long sessions nor OS caps.
+- PASS(current focused regressions):96 core/protocol/boundary tests on developer
+ 3.13.0 and embedded3.13.18;3separate SDK tests. Actual format regression covers
+  STEPmm/inch, binary/ASCII STL,3MF, overwrite/publication failure and source guards.
+  Native transaction/socket/realPTY regression covers identities, Undo/Redo,
+  invalid/stale inputs, manual/agent conflicts and labelled injected cancellation/
+  stalls. All native hosts exit0. Ruff122Python files, macro syntax and diff pass.
+- PASS(ownership/preservation): manual host28897 exits0; observed Codex29120,
+  code-mode-host29192, MCP Python29147, slicer30105 and Blender30159 all exit.
+  Terminal PID was unrecorded during an initial recorder gap; End UI and current
+  native PTY cleanup regression pass separately. Endpoint removed after quit.
+  Exact original preferences restored/inactive. Only143 signature-reported added
+  FreeCAD .pyc files preserved outside bundle; FreeCAD/Blender/Prusa strict seals
+  pass. Startup environment lines removed from owned temporary logs.
+
+Harness failures are explicit: timeout observer initially unconnected; attached
+through native console before print/render, with earlier native calls/startup
+snapshot retained. No continuous early samples or shell PID fabricated. Stress
+harness first read transaction ID from the wrong DTO, then demanded byte equality;
+correct request/Undo identities and geometric/scalar equivalence prove the result.
+Initial no-build-isolation install lacked setuptools; isolated editable build
+succeeds at0.1.0 without runtime dependencies or host-package installation.
+
+Acceptance/reproduction/open requirements: docs/releases/v0.1-acceptance.md.
+Evidence: prompt22-workflow, memory, manual-controls, export-regression,
+concurrency-regression, final-checks and host-preservation JSON in docs/evidence.
+Portable fixture: examples/release-v0.1; actual image docs/assets/prompt22-render.png.
+
+Open limits: actual printer/material/process/physical fit; HTML layout visual review
+blocked by browser file-URL policy; default-layout Qt accessibility unverified
+(tested safe profile required); occasional native close-save prompt despite saved
+geometry has unresolved view/dirty cause. Initial geometry/export/render limits,
+turn-start assistant context, soft budgets, distribution/licenses/clean-machine
+packaging remain visible. No aerodynamics or structures added. Next eligible:23.

@@ -1,0 +1,63 @@
+{
+  "bytes": 57684,
+  "file_units": "unitless; coordinates mm",
+  "filename": "release-wing.stl",
+  "format": "stl",
+  "geometry_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+  "host": {
+    "architecture": "arm64",
+    "freecad": "27.1.0",
+    "gui_up": true,
+    "python": "3.13.18",
+    "qt": "6.11.3"
+  },
+  "manufacturing_validated": false,
+  "model_length_unit": "mm",
+  "object_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+  "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+  "schema_version": 1,
+  "settings": {
+    "angular_deflection_deg": 10.0,
+    "linear_deflection_mm": 0.1,
+    "step_file_unit": "mm",
+    "stl_encoding": "binary"
+  },
+  "sha256": "8d9ac3d1b230a4f4ef8dc2583458ea85ea617cedb1387d3394328599eb449fd2",
+  "validation_elapsed_ms": 477.17329196166247,
+  "verification": {
+    "bounds_mm": [
+      [
+        -200.0,
+        -550.0,
+        -11.997686386108398
+      ],
+      [
+        0.0,
+        550.0,
+        11.997686386108398
+      ]
+    ],
+    "bounds_tolerance_mm": 0.2,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "dimensions_mm": [
+      200.0,
+      1100.0,
+      23.995372772216797
+    ],
+    "duplicate_triangles": 0,
+    "exact_coordinate_welding": true,
+    "expected_components": 1,
+    "facets": 1152,
+    "inconsistent_edges": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "passed": true,
+    "self_intersection_checked": false,
+    "signed_volumes_mm3": [
+      2346361.298324581
+    ],
+    "vertices": 578,
+    "volume_error_mm3": -0.014751444105058908
+  }
+}

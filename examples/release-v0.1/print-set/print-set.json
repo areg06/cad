@@ -1,0 +1,966 @@
+{
+  "schema_version": 1,
+  "kind": "AeroWorkbench derived print preparation",
+  "preparation_id": "d49a1ff5-2139-47e7-81d4-a1bcad5550ec",
+  "parent_project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+  "parent_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+  "parent_revision_number": 3,
+  "source_object_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+  "source_name": "Wing",
+  "source_brep_sha256": "c8a496d62bc30ebc4fe38f593ba4cf5a053ef35cacb461c936682574d9de5a10",
+  "model_length_unit": "mm",
+  "profile": {
+    "name": "Configurable demonstration",
+    "build_volume_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "process": "FDM",
+    "material": "PLA demonstration",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "minimum_feature_mm": 0.8,
+    "minimum_wall_mm": 0.8,
+    "demonstration": true
+  },
+  "section": {
+    "side": "left",
+    "start_mm": 50.0,
+    "end_mm": 150.0,
+    "pieces": 2,
+    "alignment": true,
+    "pin_diameter_mm": 3.0,
+    "pin_length_mm": 4.0,
+    "diametral_clearance_mm": 0.3,
+    "axial_clearance_mm": 0.2,
+    "finite_trailing_edge_mm": 1.0,
+    "include_coupon": true
+  },
+  "geometry_summary": {
+    "crop_chord_fraction": 0.9804309665104682,
+    "finite_trailing_edge_mm": 1.0,
+    "untrimmed_section_volume_mm3": 280869.7277048794,
+    "trimmed_section_volume_mm3": 280679.9276163619,
+    "removed_trailing_volume_mm3": 189.80008851754246,
+    "pin_diameter_mm": 3.0,
+    "socket_diameter_mm": 3.3,
+    "diametral_clearance_mm": 0.3,
+    "axial_clearance_mm": 0.2
+  },
+  "parts": [
+    {
+      "id": "cfb80994-806a-4e78-b387-ea4ae5065fa2",
+      "label": "01-wing-left-1",
+      "kind": "wing_section",
+      "parent_to_print": {
+        "rotation_rows": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "translation_mm": [
+          1.0000000865956056e-07,
+          11.561407280026213,
+          -49.99999990000001
+        ],
+        "determinant": 1,
+        "mapping": "CAD-FLU to upright bed coordinates; no reflection or scaling"
+      },
+      "assembly_bounds": {
+        "minimum_mm": [
+          -188.95578637292658,
+          49.9999999,
+          -11.561407280026193
+        ],
+        "maximum_mm": [
+          1e-07,
+          104.0,
+          11.561407280026193
+        ],
+        "dimensions_mm": [
+          188.95578647292658,
+          54.0000001,
+          23.122814560052387
+        ]
+      },
+      "print_bounds": {
+        "minimum_mm": [
+          0.0,
+          2.202412717803269e-17,
+          1.1686097468332243e-15
+        ],
+        "maximum_mm": [
+          188.95578647292663,
+          23.122814560052394,
+          54.00000010000004
+        ],
+        "dimensions_mm": [
+          188.95578647292663,
+          23.122814560052394,
+          54.00000010000004
+        ]
+      },
+      "volume_mm3": 145897.22068160065,
+      "build_volume_fit": true,
+      "checks": {
+        "minimum_feature_supported_checks": "trailing-edge target and pin diameter",
+        "minimum_feature_pass": true,
+        "measured_supported_minimum_feature_mm": 1.0408244897959662,
+        "wall_sampling": {
+          "method": "CAD-Z material-ray sampling; not a general normal-wall proof",
+          "approximate": true,
+          "samples": [
+            {
+              "distance_mm": 50.01,
+              "chord_fraction": 0.05,
+              "material_segments_mm": [
+                13.652756644690859
+              ],
+              "minimum_mm": 13.652756644690859
+            },
+            {
+              "distance_mm": 50.01,
+              "chord_fraction": 0.15,
+              "material_segments_mm": [
+                20.585522872906225
+              ],
+              "minimum_mm": 20.585522872906225
+            },
+            {
+              "distance_mm": 50.01,
+              "chord_fraction": 0.3,
+              "material_segments_mm": [
+                23.10885122144284
+              ],
+              "minimum_mm": 23.10885122144284
+            },
+            {
+              "distance_mm": 50.01,
+              "chord_fraction": 0.5,
+              "material_segments_mm": [
+                20.375552446759855
+              ],
+              "minimum_mm": 20.375552446759855
+            },
+            {
+              "distance_mm": 50.01,
+              "chord_fraction": 0.65,
+              "material_segments_mm": [
+                15.837470773288361
+              ],
+              "minimum_mm": 15.837470773288361
+            },
+            {
+              "distance_mm": 50.01,
+              "chord_fraction": 0.85,
+              "material_segments_mm": [
+                7.655573827194566
+              ],
+              "minimum_mm": 7.655573827194566
+            },
+            {
+              "distance_mm": 50.01,
+              "chord_fraction": 0.9804309665104682,
+              "material_segments_mm": [
+                1.0816244897959706
+              ],
+              "minimum_mm": 1.0816244897959706
+            },
+            {
+              "distance_mm": 75.0,
+              "chord_fraction": 0.05,
+              "material_segments_mm": [
+                13.395258559006571
+              ],
+              "minimum_mm": 13.395258559006571
+            },
+            {
+              "distance_mm": 75.0,
+              "chord_fraction": 0.15,
+              "material_segments_mm": [
+                20.197269213185077
+              ],
+              "minimum_mm": 20.197269213185077
+            },
+            {
+              "distance_mm": 75.0,
+              "chord_fraction": 0.3,
+              "material_segments_mm": [
+                22.67300627768941
+              ],
+              "minimum_mm": 22.67300627768941
+            },
+            {
+              "distance_mm": 75.0,
+              "chord_fraction": 0.5,
+              "material_segments_mm": [
+                19.99125893839779
+              ],
+              "minimum_mm": 19.99125893839779
+            },
+            {
+              "distance_mm": 75.0,
+              "chord_fraction": 0.65,
+              "material_segments_mm": [
+                15.53876784373834
+              ],
+              "minimum_mm": 15.53876784373834
+            },
+            {
+              "distance_mm": 75.0,
+              "chord_fraction": 0.85,
+              "material_segments_mm": [
+                7.511185726196379
+              ],
+              "minimum_mm": 7.511185726196379
+            },
+            {
+              "distance_mm": 75.0,
+              "chord_fraction": 0.9804309665104682,
+              "material_segments_mm": [
+                1.0612244897959684
+              ],
+              "minimum_mm": 1.0612244897959684
+            },
+            {
+              "distance_mm": 99.99,
+              "chord_fraction": 0.05,
+              "material_segments_mm": [
+                13.137760473322281
+              ],
+              "minimum_mm": 13.137760473322281
+            },
+            {
+              "distance_mm": 99.99,
+              "chord_fraction": 0.15,
+              "material_segments_mm": [
+                19.809015553463926
+              ],
+              "minimum_mm": 19.809015553463926
+            },
+            {
+              "distance_mm": 99.99,
+              "chord_fraction": 0.3,
+              "material_segments_mm": [
+                22.23716133393598
+              ],
+              "minimum_mm": 22.23716133393598
+            },
+            {
+              "distance_mm": 99.99,
+              "chord_fraction": 0.5,
+              "material_segments_mm": [
+                19.606965430036098
+              ],
+              "minimum_mm": 19.606965430036098
+            },
+            {
+              "distance_mm": 99.99,
+              "chord_fraction": 0.65,
+              "material_segments_mm": [
+                15.24006491418833
+              ],
+              "minimum_mm": 15.24006491418833
+            },
+            {
+              "distance_mm": 99.99,
+              "chord_fraction": 0.85,
+              "material_segments_mm": [
+                7.366797625198188
+              ],
+              "minimum_mm": 7.366797625198188
+            },
+            {
+              "distance_mm": 99.99,
+              "chord_fraction": 0.9804309665104682,
+              "material_segments_mm": [
+                1.0408244897959662
+              ],
+              "minimum_mm": 1.0408244897959662
+            }
+          ],
+          "minimum_mm": 1.0408244897959662
+        },
+        "wall_sampling_pass": true,
+        "socket_ring_checks": [],
+        "unsampled_features_unverified": true
+      },
+      "assembly_brep_sha256": "e77058ee441d27b7d693989c1d21bf4fd1ab36725fed6616c7bd1a5a94388842",
+      "native_circle_radii_mm": [
+        1.5
+      ],
+      "filename": "01-wing-left-1.3mf",
+      "bytes": 11398,
+      "sha256": "316791ad6933c0f5a5b4115607f6ccfa18d8c1867bb150c1a5cf6cd450461581",
+      "parent_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+      "mesh_verification": {
+        "facets": 1068,
+        "vertices": 536,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            1e-07
+          ],
+          [
+            188.956,
+            23.1228,
+            54.0
+          ]
+        ],
+        "dimensions_mm": [
+          188.9559999,
+          23.1227999,
+          53.9999999
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          145897.1494178439
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.1,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": -0.07126375686493702
+      }
+    },
+    {
+      "id": "9151e55b-ca73-4218-aeec-8947d98a685f",
+      "label": "02-wing-left-2",
+      "kind": "wing_section",
+      "parent_to_print": {
+        "rotation_rows": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "translation_mm": [
+          1.0000001298934083e-07,
+          11.125127763798819,
+          -99.99999990000003
+        ],
+        "determinant": 1,
+        "mapping": "CAD-FLU to upright bed coordinates; no reflection or scaling"
+      },
+      "assembly_bounds": {
+        "minimum_mm": [
+          -181.82537989461213,
+          99.9999999,
+          -11.12512776379879
+        ],
+        "maximum_mm": [
+          1e-07,
+          150.0000001,
+          11.125127763798792
+        ],
+        "dimensions_mm": [
+          181.82537999461212,
+          50.00000019999999,
+          22.25025552759758
+        ]
+      },
+      "print_bounds": {
+        "minimum_mm": [
+          0.0,
+          -1.3909636378980116e-15,
+          -1.0912635354421838e-14
+        ],
+        "maximum_mm": [
+          181.82537999461218,
+          22.250255527597588,
+          50.00000020000003
+        ],
+        "dimensions_mm": [
+          181.82537999461218,
+          22.250255527597588,
+          50.000000200000045
+        ]
+      },
+      "volume_mm3": 134767.41052943844,
+      "build_volume_fit": true,
+      "checks": {
+        "minimum_feature_supported_checks": "trailing-edge target and pin diameter",
+        "minimum_feature_pass": true,
+        "measured_supported_minimum_feature_mm": 1.0000081632653455,
+        "wall_sampling": {
+          "method": "CAD-Z material-ray sampling; not a general normal-wall proof",
+          "approximate": true,
+          "samples": [
+            {
+              "distance_mm": 100.01,
+              "chord_fraction": 0.05,
+              "material_segments_mm": [
+                13.137554392421377
+              ],
+              "minimum_mm": 13.137554392421377
+            },
+            {
+              "distance_mm": 100.01,
+              "chord_fraction": 0.15,
+              "material_segments_mm": [
+                19.80870482624526
+              ],
+              "minimum_mm": 19.80870482624526
+            },
+            {
+              "distance_mm": 100.01,
+              "chord_fraction": 0.3,
+              "material_segments_mm": [
+                9.468406316928622,
+                9.468406316928622
+              ],
+              "minimum_mm": 9.468406316928622
+            },
+            {
+              "distance_mm": 100.01,
+              "chord_fraction": 0.5,
+              "material_segments_mm": [
+                19.606657872206092
+              ],
+              "minimum_mm": 19.606657872206092
+            },
+            {
+              "distance_mm": 100.01,
+              "chord_fraction": 0.65,
+              "material_segments_mm": [
+                5.969913198984326,
+                5.9699131989843295
+              ],
+              "minimum_mm": 5.969913198984326
+            },
+            {
+              "distance_mm": 100.01,
+              "chord_fraction": 0.85,
+              "material_segments_mm": [
+                7.366682068494702
+              ],
+              "minimum_mm": 7.366682068494702
+            },
+            {
+              "distance_mm": 100.01,
+              "chord_fraction": 0.9804309665104682,
+              "material_segments_mm": [
+                1.0408081632653499
+              ],
+              "minimum_mm": 1.0408081632653499
+            },
+            {
+              "distance_mm": 125.0,
+              "chord_fraction": 0.05,
+              "material_segments_mm": [
+                12.880056306737089
+              ],
+              "minimum_mm": 12.880056306737089
+            },
+            {
+              "distance_mm": 125.0,
+              "chord_fraction": 0.15,
+              "material_segments_mm": [
+                19.42045116652411
+              ],
+              "minimum_mm": 19.42045116652411
+            },
+            {
+              "distance_mm": 125.0,
+              "chord_fraction": 0.3,
+              "material_segments_mm": [
+                21.800967574701357
+              ],
+              "minimum_mm": 21.800967574701357
+            },
+            {
+              "distance_mm": 125.0,
+              "chord_fraction": 0.5,
+              "material_segments_mm": [
+                19.2223643638444
+              ],
+              "minimum_mm": 19.2223643638444
+            },
+            {
+              "distance_mm": 125.0,
+              "chord_fraction": 0.65,
+              "material_segments_mm": [
+                14.941122926671483
+              ],
+              "minimum_mm": 14.941122926671483
+            },
+            {
+              "distance_mm": 125.0,
+              "chord_fraction": 0.85,
+              "material_segments_mm": [
+                7.222293967496521
+              ],
+              "minimum_mm": 7.222293967496521
+            },
+            {
+              "distance_mm": 125.0,
+              "chord_fraction": 0.9804309665104682,
+              "material_segments_mm": [
+                1.0204081632653494
+              ],
+              "minimum_mm": 1.0204081632653494
+            },
+            {
+              "distance_mm": 149.99,
+              "chord_fraction": 0.05,
+              "material_segments_mm": [
+                12.622558221052799
+              ],
+              "minimum_mm": 12.622558221052799
+            },
+            {
+              "distance_mm": 149.99,
+              "chord_fraction": 0.15,
+              "material_segments_mm": [
+                19.032197506802966
+              ],
+              "minimum_mm": 19.032197506802966
+            },
+            {
+              "distance_mm": 149.99,
+              "chord_fraction": 0.3,
+              "material_segments_mm": [
+                21.36512263094793
+              ],
+              "minimum_mm": 21.36512263094793
+            },
+            {
+              "distance_mm": 149.99,
+              "chord_fraction": 0.5,
+              "material_segments_mm": [
+                18.838070855482336
+              ],
+              "minimum_mm": 18.838070855482336
+            },
+            {
+              "distance_mm": 149.99,
+              "chord_fraction": 0.65,
+              "material_segments_mm": [
+                14.642419997121468
+              ],
+              "minimum_mm": 14.642419997121468
+            },
+            {
+              "distance_mm": 149.99,
+              "chord_fraction": 0.85,
+              "material_segments_mm": [
+                7.077905866498323
+              ],
+              "minimum_mm": 7.077905866498323
+            },
+            {
+              "distance_mm": 149.99,
+              "chord_fraction": 0.9804309665104682,
+              "material_segments_mm": [
+                1.0000081632653455
+              ],
+              "minimum_mm": 1.0000081632653455
+            },
+            {
+              "distance_mm": 102.0,
+              "chord_fraction": 0.05,
+              "material_segments_mm": [
+                13.117049342781051
+              ],
+              "minimum_mm": 13.117049342781051
+            },
+            {
+              "distance_mm": 102.0,
+              "chord_fraction": 0.15,
+              "material_segments_mm": [
+                19.777787467988155
+              ],
+              "minimum_mm": 19.777787467988155
+            },
+            {
+              "distance_mm": 102.0,
+              "chord_fraction": 0.3,
+              "material_segments_mm": [
+                9.453362344624283,
+                9.453362344624285
+              ],
+              "minimum_mm": 9.453362344624283
+            },
+            {
+              "distance_mm": 102.0,
+              "chord_fraction": 0.5,
+              "material_segments_mm": [
+                19.576055868139143
+              ],
+              "minimum_mm": 19.576055868139143
+            },
+            {
+              "distance_mm": 102.0,
+              "chord_fraction": 0.65,
+              "material_segments_mm": [
+                5.968890565645834,
+                5.968890565645836
+              ],
+              "minimum_mm": 5.968890565645834
+            },
+            {
+              "distance_mm": 102.0,
+              "chord_fraction": 0.85,
+              "material_segments_mm": [
+                7.355184176498453
+              ],
+              "minimum_mm": 7.355184176498453
+            },
+            {
+              "distance_mm": 102.0,
+              "chord_fraction": 0.9804309665104682,
+              "material_segments_mm": [
+                1.0391836734694326
+              ],
+              "minimum_mm": 1.0391836734694326
+            }
+          ],
+          "minimum_mm": 1.0000081632653455
+        },
+        "wall_sampling_pass": true,
+        "socket_ring_checks": [
+          {
+            "centre_x_mm": -55.63636363636364,
+            "span_mm": 102.0,
+            "samples": 24,
+            "all_material": true,
+            "approximate": true,
+            "tested_radial_margin_mm": 0.8,
+            "local_chord_mm": 185.16363636363636
+          },
+          {
+            "centre_x_mm": -120.54545454545456,
+            "span_mm": 102.0,
+            "samples": 24,
+            "all_material": true,
+            "approximate": true,
+            "tested_radial_margin_mm": 0.8,
+            "local_chord_mm": 185.16363636363636
+          }
+        ],
+        "unsampled_features_unverified": true
+      },
+      "assembly_brep_sha256": "8dad6eec673f6957061cda41b491c2044c8e0e1b2d76828a9f355f5e3c49f241",
+      "native_circle_radii_mm": [
+        1.65
+      ],
+      "filename": "02-wing-left-2.3mf",
+      "bytes": 11311,
+      "sha256": "52345892a33b16f6117fd4234d20113a50f7f7fdf913e853d82501e599033ec6",
+      "parent_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+      "mesh_verification": {
+        "facets": 1062,
+        "vertices": 533,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            1e-07
+          ],
+          [
+            181.825,
+            22.2503,
+            50.0
+          ]
+        ],
+        "dimensions_mm": [
+          181.8249999,
+          22.250299899999998,
+          49.9999999
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          134767.4574471002
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.1,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": 0.04691766167525202
+      }
+    },
+    {
+      "id": "6448d427-5dc7-4337-addf-29bc5f488095",
+      "label": "03-fit-coupon-male",
+      "kind": "fit_coupon",
+      "parent_to_print": {
+        "rotation_rows": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "translation_mm": [
+          -215.00000000000006,
+          2.170445731454891e-14,
+          -1.8618055209063103e-14
+        ],
+        "determinant": 1,
+        "mapping": "CAD-FLU to upright bed coordinates; no reflection or scaling"
+      },
+      "assembly_bounds": {
+        "minimum_mm": [
+          -225.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          -215.0,
+          14.0,
+          5.0
+        ],
+        "dimensions_mm": [
+          10.0,
+          14.0,
+          5.0
+        ]
+      },
+      "print_bounds": {
+        "minimum_mm": [
+          -2.6423128956357438e-15,
+          0.0,
+          -1.0846837446788912e-30
+        ],
+        "maximum_mm": [
+          10.0,
+          5.000000000000004,
+          14.000000000000004
+        ],
+        "dimensions_mm": [
+          10.000000000000002,
+          5.000000000000004,
+          14.000000000000004
+        ]
+      },
+      "volume_mm3": 528.2743338823082,
+      "build_volume_fit": true,
+      "checks": {
+        "minimum_feature_pass": true,
+        "wall_sampling_pass": true,
+        "coupon_ligament_mm": 0.8500000000000001,
+        "approximate": false
+      },
+      "assembly_brep_sha256": "29c86f6600a6dcb4ffe31c68889c2a46bcc5e54f0b00ff28b403924c9b837975",
+      "native_circle_radii_mm": [
+        1.5
+      ],
+      "filename": "03-fit-coupon-male.3mf",
+      "bytes": 4427,
+      "sha256": "700c6a9539724463b88bf244f8637bfdcffeb681900bf573f68467d82e5796b1",
+      "parent_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+      "mesh_verification": {
+        "facets": 372,
+        "vertices": 188,
+        "bounds_mm": [
+          [
+            0.0,
+            -3.54987e-30,
+            0.0
+          ],
+          [
+            10.0,
+            5.0,
+            14.0
+          ]
+        ],
+        "dimensions_mm": [
+          10.0,
+          5.0,
+          14.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          528.2514028383999
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.1,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": -0.022931043908442916
+      }
+    },
+    {
+      "id": "6214597a-45e9-4cca-89f2-0c9ccefc7082",
+      "label": "04-fit-coupon-female",
+      "kind": "fit_coupon",
+      "parent_to_print": {
+        "rotation_rows": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "translation_mm": [
+          -215.00000000000006,
+          2.3924903363799222e-14,
+          -10.000000000000021
+        ],
+        "determinant": 1,
+        "mapping": "CAD-FLU to upright bed coordinates; no reflection or scaling"
+      },
+      "assembly_bounds": {
+        "minimum_mm": [
+          -225.0,
+          10.0,
+          0.0
+        ],
+        "maximum_mm": [
+          -215.0,
+          20.0,
+          5.0
+        ],
+        "dimensions_mm": [
+          10.0,
+          10.0,
+          5.0
+        ]
+      },
+      "print_bounds": {
+        "minimum_mm": [
+          -3.552713678800501e-15,
+          0.0,
+          -8.65956056235493e-16
+        ],
+        "maximum_mm": [
+          10.0,
+          5.000000000000004,
+          10.000000000000004
+        ],
+        "dimensions_mm": [
+          10.000000000000004,
+          5.000000000000004,
+          10.000000000000004
+        ]
+      },
+      "volume_mm3": 464.0774588025275,
+      "build_volume_fit": true,
+      "checks": {
+        "minimum_feature_pass": true,
+        "wall_sampling_pass": true,
+        "coupon_ligament_mm": 0.8500000000000001,
+        "approximate": false
+      },
+      "assembly_brep_sha256": "0f718fd53f5f8027141281c01e62e23c2b41b256aeb536395b66bf227e2c0624",
+      "native_circle_radii_mm": [
+        1.65
+      ],
+      "filename": "04-fit-coupon-female.3mf",
+      "bytes": 4389,
+      "sha256": "d27aa1f711212b1bddba4e0dcedc5ebd3a43b8c073964e335cd061c2fef707ca",
+      "parent_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+      "mesh_verification": {
+        "facets": 372,
+        "vertices": 188,
+        "bounds_mm": [
+          [
+            -1.77636e-15,
+            -3.9443e-30,
+            -1.77636e-15
+          ],
+          [
+            10.0,
+            5.0,
+            10.0
+          ]
+        ],
+        "dimensions_mm": [
+          10.000000000000002,
+          5.0,
+          10.000000000000002
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          464.10665716429986
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.1,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": 0.029198361772159842
+      }
+    }
+  ],
+  "digital_status": "PASS_DEMONSTRATION",
+  "physical_fit_status": "PENDING",
+  "physical_measurements": null,
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": true
+  },
+  "self_intersections_checked": false,
+  "geometry_and_mesh_elapsed_ms": 2485.1002499926835
+}

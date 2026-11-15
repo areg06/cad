@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AeroWorkbench print trial — measurement sheet</title>
+<style>
+body { font:15px/1.45 system-ui,sans-serif; color:#172536;
+       max-width:1000px; margin:32px auto; padding:0 20px; }
+h1 { font-size:25px; } h2 { font-size:19px; margin-top:26px; }
+.banner { background:#fff1c9; padding:14px; border-left:5px solid #a77515; }
+code { font-size:12px; overflow-wrap:anywhere; }
+table { border-collapse:collapse; width:100%; font-size:12px; }
+th,td { border:1px solid #9ba9b5; padding:8px; text-align:left; }
+th { background:#edf2f8; } .blank { min-width:90px; height:25px; }
+svg { max-width:100%; height:auto; } .muted { color:#536474; }
+@media print {
+  body { margin:0; font-size:11px; } thead { display:table-header-group; }
+  tr { break-inside:avoid; } .banner { background:white; }
+}
+</style>
+<h1>Print trial: assembly &amp; measurements</h1>
+<p class="banner">DEMONSTRATION PROFILE — not your printer; physical fit is pending.</p>
+<p>Preparation <code>d49a1ff5-2139-47e7-81d4-a1bcad5550ec</code><br>
+Source geometry revision <code>47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc</code><br>
+Profile: Configurable demonstration; process FDM; material PLA demonstration.</p>
+<p>Digital result: <b>PASS_DEMONSTRATION</b>. Physical status: <b>PENDING</b>.
+The engineering master is unchanged. Parts are separate derived assets.
+Dimensions are mm.</p>
+<h2>Assembly order</h2>
+<svg viewBox="0 0 250 95" role="img" aria-label="Root to tip assembly order">
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3"
+                orient="auto"><path d="M0,0 L6,3 L0,6" fill="#a43"/></marker></defs>
+  <rect x="20" y="30" width="95" height="46" rx="3" fill="#dce8f7" stroke="#345"/><text x="67" y="58" text-anchor="middle">01</text><path d="M115 53h10" stroke="#a43" marker-end="url(#arrow)"/><rect x="125" y="30" width="95" height="46" rx="3" fill="#dce8f7" stroke="#345"/><text x="172" y="58" text-anchor="middle">02</text>
+</svg>
+<p class="muted">Root → tip; schematic only, not a scaled engineering drawing.</p>
+<ol><li><b>01-wing-left-1</b> — wing_section; 188.956 × 23.123 × 54.000 mm; file <code>01-wing-left-1.3mf</code>.</li><li><b>02-wing-left-2</b> — wing_section; 181.825 × 22.250 × 50.000 mm; file <code>02-wing-left-2.3mf</code>.</li><li><b>03-fit-coupon-male</b> — fit_coupon; 10.000 × 5.000 × 14.000 mm; file <code>03-fit-coupon-male.3mf</code>.</li><li><b>04-fit-coupon-female</b> — fit_coupon; 10.000 × 5.000 × 10.000 mm; file <code>04-fit-coupon-female.3mf</code>.</li></ol>
+<p>Test the separate male/female coupons first. Label the physical pieces with
+their file numbers. Assemble wing pieces from the root outward, mating pins with
+the next sockets when enabled. Record tight/loose/sliding fit and any damage.
+A digital clearance is not a measured fit.</p>
+<h2>Physical record — complete after printing</h2>
+<p>Actual printer / build volume: __________________________________________<br>
+Material / nozzle / layer height / process: _________________________________<br>
+Date / instrument / operator: _____________________________________________<br>
+Fit observation and assembly notes: _______________________________________</p>
+<table>
+  <thead><tr><th>Part</th><th>Measurement</th><th>Target mm</th>
+    <th>Actual mm</th><th>Deviation / notes</th></tr></thead>
+  <tbody><tr><td>01-wing-left-1</td><td>overall print X</td><td>188.9558</td><td class="blank"></td><td class="blank"></td></tr><tr><td>01-wing-left-1</td><td>overall print Y</td><td>23.1228</td><td class="blank"></td><td class="blank"></td></tr><tr><td>01-wing-left-1</td><td>overall print Z</td><td>54.0000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>02-wing-left-2</td><td>overall print X</td><td>181.8254</td><td class="blank"></td><td class="blank"></td></tr><tr><td>02-wing-left-2</td><td>overall print Y</td><td>22.2503</td><td class="blank"></td><td class="blank"></td></tr><tr><td>02-wing-left-2</td><td>overall print Z</td><td>50.0000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>03-fit-coupon-male</td><td>overall print X</td><td>10.0000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>03-fit-coupon-male</td><td>overall print Y</td><td>5.0000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>03-fit-coupon-male</td><td>overall print Z</td><td>14.0000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>04-fit-coupon-female</td><td>overall print X</td><td>10.0000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>04-fit-coupon-female</td><td>overall print Y</td><td>5.0000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>04-fit-coupon-female</td><td>overall print Z</td><td>10.0000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>fit coupon / section</td><td>pin diameter</td><td>3.0000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>fit coupon / section</td><td>socket diameter</td><td>3.3000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>fit coupon / section</td><td>diametral clearance (not radial)</td><td>0.3000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>fit coupon / section</td><td>axial clearance</td><td>0.2000</td><td class="blank"></td><td class="blank"></td></tr><tr><td>fit coupon / section</td><td>assembled section span</td><td>100.0000</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+</table>
+<p class="muted">Store actual observations in measurements.json.
+All actual values are initially null. This workflow performs no printing,
+printer commands or physical acceptance. Material-ray and socket-ring checks
+are sampled, not a complete normal-wall or minimum-feature proof.</p>
+</html>

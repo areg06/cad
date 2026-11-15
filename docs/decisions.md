@@ -686,3 +686,41 @@ Only derived lighting/camera changed after exposure review. Native/API/manual an
 96core/3SDK checks pass; original preferences restored and143 added caches preserved
 outside FreeCAD, strict seals valid. Continue22; physical print fit stays pending.
 See [render contract/evidence](rendering.md).
+
+## 2026-11-15 - Local v0.1 digital checkpoint with open physical requirements
+
+Accept22's first digital workflow from a genuinely UI-created fresh project,
+manual1040mm save/reopen, actual integrated assistant1100mm edit/measurement,
+real embedded terminal, three export formats, print split/slicer and CPU render
+at the same saved revision3. Keep physical measurements pending; no services,
+design uploads, publication or manufacturing. Version source/editable metadata
+at0.1.0 and prepare the local v0.1.0-local Git checkpoint, not a distribution.
+
+Independent native/mesh/file checks match saved geometry/revisions/hashes. Repeated
+12edits/12Undo restore canonical metadata/IDs/geometry, with12Redo entries retained.
+Do not interpret BREP serialization byte equality as exact geometric identity
+across file reopen/rebuild. This run has identical topology/volume/area and zero
+Boolean differences; same57523numeric coefficient structure varies only1.0214e-14.
+Record that difference explicitly and validate at1e-12 scaled coefficient tolerance,
+without changing CAD or kernel tolerances. Existing export hashes identify their
+observed representations; revision UUIDs identify canonical engineering states.
+
+Separate resource observations by operation. Ordinary repeated-edit memory pass
+finishes about967MiB footprint; the full native Boolean equivalence diagnostic
+reaches about2.16GiB footprint. Keep modest one-worker defaults; neither the soft
+admission policy nor these finite tests impose OS caps or prove long-session leaks
+absent. Larger quality/geometry and GPU choices stay untested.
+
+The observer attachment gap, initial transaction DTO mistake and strict BREP test
+failure are audit history, not hidden product passes. Actual UI evidence and
+native calls remain retained; no missing shell PID/continuous samples invented.
+Current native transaction/PTY and export regressions plus96core/3SDK checks pass.
+Only143 added caches preserved outside FreeCAD and exact original preferences
+restored; all three app signatures valid. Source/fixture/reproduction/open cases
+are recorded in [v0.1 acceptance](releases/v0.1-acceptance.md).
+
+Keep unresolved native close-save prompts, safe-profile-only accessibility,
+unverified HTML visual layout, physical printer/fit and later packaging/license
+work visible. The saved native data survives reopen; do not infer that all UI
+dirty-state behavior is resolved. Continue23's host-independent analysis-job work
+only after this checkpoint; no solver results are fabricated by the release audit.

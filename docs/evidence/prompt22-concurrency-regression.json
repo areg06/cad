@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "kind": "native transactions and real socket/terminal conflicts",
+  "pid": 30573,
+  "checks": [
+    "two actions commit once; Undo/Redo and UUID native label agree",
+    "own agent edit advances scope; stale expected revision rejected",
+    "PTY CLI edit tracks revision/UUID, invalidates agent; manual read works",
+    "stale terminal edit and late prior actor both rejected",
+    "running timeout stays uncertain; native rollback independently verified",
+    "closed document invalidates actor; no other document changes"
+  ],
+  "simulated_cancel_checks": [
+    {
+      "stage": "after first native action",
+      "result": {
+        "command": "apply_edits",
+        "status": "error",
+        "data": null,
+        "error": {
+          "code": "cancelled",
+          "message": "Operation cancelled at a safe checkpoint"
+        },
+        "transaction_id": "ea114da5-6e86-4e0f-bca0-74857207e7a4",
+        "summary": "cancelled"
+      },
+      "completed_actions": 1,
+      "exact_snapshot_restored": true
+    },
+    {
+      "stage": "after metadata write, before commit",
+      "result": {
+        "command": "apply_edits",
+        "status": "error",
+        "data": null,
+        "error": {
+          "code": "cancelled",
+          "message": "Operation cancelled at a safe checkpoint"
+        },
+        "transaction_id": "70987dc9-e3da-4fba-ba95-bd6ba06acb50",
+        "summary": "cancelled"
+      },
+      "exact_snapshot_restored": true
+    },
+    {
+      "stage": "cancelled Undo reverses itself",
+      "result": {
+        "command": "undo",
+        "status": "error",
+        "data": null,
+        "error": {
+          "code": "cancelled",
+          "message": "Operation cancelled at a safe checkpoint"
+        },
+        "transaction_id": "c1cb7ba4-a10c-48bb-a8d8-1bdb1a7ddc4c",
+        "summary": "cancelled"
+      },
+      "exact_snapshot_restored": true
+    }
+  ],
+  "group_transaction_id": "4152a6fd-3d70-4af7-9b93-f39ee8e498de",
+  "agent_actor": "e8ac31b6-c0eb-43c5-a546-f424b0c42030",
+  "terminal_mutation": {
+    "version": 2,
+    "request_id": "93c9e86c-8409-4140-a0e2-1abe0c258f07",
+    "document_session_id": "5a74c665-b758-47b0-bd0e-fe3f2b7e9f63",
+    "host_main_thread": true,
+    "host_gui_up": true,
+    "transaction_id": "93c9e86c-8409-4140-a0e2-1abe0c258f07",
+    "command": "set_parameter",
+    "status": "ok",
+    "data": {
+      "project_id": "59654980-70ff-47bd-980e-c2f38b187199",
+      "previous_revision": {
+        "id": "1b655246-a34d-4850-bed9-9b8b274c1855",
+        "number": 3
+      },
+      "revision": {
+        "id": "c8232198-5845-4712-9590-49c9fde4c80a",
+        "number": 4
+      },
+      "created": [],
+      "edited": [
+        "f1ad4c66-104d-410e-9054-237e6882c5dc"
+      ],
+      "deleted": [],
+      "source_transaction_id": null
+    },
+    "error": null,
+    "summary": "1 edited; revision 4"
+  },
+  "late_old_turn_rejection": {
+    "document_session_id": "5a74c665-b758-47b0-bd0e-fe3f2b7e9f63",
+    "host_main_thread": true,
+    "host_gui_up": true,
+    "transaction_id": "a13b259d-37db-4711-8d70-d535da6966e0",
+    "command": "set_parameter",
+    "status": "error",
+    "data": null,
+    "error": {
+      "code": "turn_context_changed",
+      "message": "Assistant turn changed; request is no longer active"
+    }
+  },
+  "running_timeout": {
+    "transport_result": {
+      "version": 2,
+      "request_id": "0985ec9f-5d14-4f1a-b119-fcc5f5610224",
+      "document_session_id": null,
+      "transaction_id": "0985ec9f-5d14-4f1a-b119-fcc5f5610224",
+      "command": "set_parameter",
+      "status": "error",
+      "data": null,
+      "error": {
+        "code": "timeout_outcome_unknown",
+        "message": "Work may have executed; refresh project state before retrying"
+      }
+    },
+    "deliberate_stall_ms": 1000,
+    "native_work_started": true,
+    "exact_snapshot_restored": true
+  },
+  "closed_document_result": {
+    "document_session_id": null,
+    "host_main_thread": true,
+    "host_gui_up": true,
+    "transaction_id": null,
+    "command": "get_project_state",
+    "status": "error",
+    "data": null,
+    "error": {
+      "code": "turn_context_changed",
+      "message": "Active document changed; start a new turn"
+    }
+  },
+  "bridge_workers_after": 0,
+  "bridge_clients_after": 0,
+  "host_exit_code": 0
+}

@@ -1,0 +1,755 @@
+{
+  "status": "PASS",
+  "kind": "actual UI workflow, independent files and repeated native edits",
+  "manual_source": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt22/manual",
+  "source_native_sha256": "d8a79d2304f10fbbbf22ca4ff21bbfb6b01eb0b283d7990a4c1ea0a707fffe7c",
+  "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+  "geometry_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+  "final_span_mm": 1100,
+  "saved_native_manifest_hash_match": true,
+  "exports": [
+    {
+      "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+      "geometry_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+      "object_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt22/manual/generated-project/exports/release-wing.step",
+      "format": "step",
+      "model_length_unit": "mm",
+      "file_units": "mm",
+      "bytes": 474852,
+      "sha256": "39d031287f1309ad0ae372c21df2d732cbc464678437b7eb112101ac8bdd711b",
+      "manufacturing_validated": false,
+      "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt22/manual/generated-project/exports/.awb-export-records/9010f70d-a1aa-44fe-bd91-c5348a443f41.json",
+      "elapsed_ms": 417.5250839907676,
+      "verification": {
+        "fresh_document": true,
+        "dimensions_mm": [
+          200.00000020000041,
+          1100.0000002,
+          23.995373592504
+        ],
+        "volume_mm3": 2346361.3130754814,
+        "solid_count": 1,
+        "dimension_tolerance_mm": 0.0001,
+        "volume_relative_tolerance": 1e-07,
+        "volume_absolute_tolerance_mm3": 0.001,
+        "file_schema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'",
+        "file_unit": "mm",
+        "file_unit_verified": true,
+        "native_units_restored": true
+      }
+    },
+    {
+      "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+      "geometry_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+      "object_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt22/manual/generated-project/exports/release-wing.stl",
+      "format": "stl",
+      "model_length_unit": "mm",
+      "file_units": "unitless; coordinates mm",
+      "bytes": 57684,
+      "sha256": "8d9ac3d1b230a4f4ef8dc2583458ea85ea617cedb1387d3394328599eb449fd2",
+      "manufacturing_validated": false,
+      "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt22/manual/generated-project/exports/.awb-export-records/23c313d7-6633-4c97-9cfc-aba843bc9a88.json",
+      "elapsed_ms": 478.07416692376137,
+      "verification": {
+        "facets": 1152,
+        "vertices": 578,
+        "bounds_mm": [
+          [
+            -200.0,
+            -550.0,
+            -11.997686386108398
+          ],
+          [
+            0.0,
+            550.0,
+            11.997686386108398
+          ]
+        ],
+        "dimensions_mm": [
+          200.0,
+          1100.0,
+          23.995372772216797
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          2346361.298324581
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.2,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": -0.014751444105058908
+      }
+    },
+    {
+      "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+      "geometry_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+      "object_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt22/manual/generated-project/exports/release-wing.3mf",
+      "format": "3mf",
+      "model_length_unit": "mm",
+      "file_units": "millimeter",
+      "bytes": 12008,
+      "sha256": "09c32a391dadb49bebf9c40358291b36934793897f88ae1bbec699722b57e215",
+      "manufacturing_validated": false,
+      "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt22/manual/generated-project/exports/.awb-export-records/06bb73b3-3b00-4f01-bae6-925b1806572d.json",
+      "elapsed_ms": 199.2451250553131,
+      "verification": {
+        "facets": 1152,
+        "vertices": 578,
+        "bounds_mm": [
+          [
+            -200.0,
+            -550.0,
+            -11.9977
+          ],
+          [
+            0.0,
+            550.0,
+            11.9977
+          ]
+        ],
+        "dimensions_mm": [
+          200.0,
+          1100.0,
+          23.9954
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          2346361.9700189456
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.2,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": 0.6569429207593203
+      }
+    }
+  ],
+  "independent_mesh_checks": [
+    {
+      "format": "stl",
+      "facets": 1152,
+      "vertices": 578,
+      "bounds_mm": [
+        [
+          -200.0,
+          -550.0,
+          -11.997686386108398
+        ],
+        [
+          0.0,
+          550.0,
+          11.997686386108398
+        ]
+      ],
+      "dimensions_mm": [
+        200.0,
+        1100.0,
+        23.995372772216797
+      ],
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "components": 1,
+      "signed_volumes_mm3": [
+        2346361.298324581
+      ],
+      "expected_components": 1
+    },
+    {
+      "format": "3mf",
+      "facets": 1152,
+      "vertices": 578,
+      "bounds_mm": [
+        [
+          -200.0,
+          -550.0,
+          -11.9977
+        ],
+        [
+          0.0,
+          550.0,
+          11.9977
+        ]
+      ],
+      "dimensions_mm": [
+        200.0,
+        1100.0,
+        23.9954
+      ],
+      "degenerate_triangles": 0,
+      "duplicate_triangles": 0,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_edges": 0,
+      "components": 1,
+      "signed_volumes_mm3": [
+        2346361.9700189456
+      ],
+      "expected_components": 1
+    }
+  ],
+  "physical_measurements": "PENDING; all actuals null",
+  "slicer": {
+    "schema_version": 1,
+    "kind": "actual local slicer import; no slicing or printer commands",
+    "slicer": "/Users/aregkhachatryan/Applications/PrusaSlicer-2.9.7.app/Contents/MacOS/PrusaSlicer",
+    "observed_version": "PrusaSlicer-2.9.7 based on Slic3r (with GUI support)",
+    "preparation_id": "d49a1ff5-2139-47e7-81d4-a1bcad5550ec",
+    "parent_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+    "status": "PASS",
+    "physical_fit_status": "PENDING",
+    "profile_isolated_and_removed": true,
+    "elapsed_ms": 595.2872500056401,
+    "parts": [
+      {
+        "filename": "01-wing-left-1.3mf",
+        "sha256": "316791ad6933c0f5a5b4115607f6ccfa18d8c1867bb150c1a5cf6cd450461581",
+        "slicer": {
+          "dimensions_mm": [
+            188.955994,
+            23.122801,
+            54.0
+          ],
+          "volume_mm3": 145896.796875,
+          "manifold": true
+        },
+        "independent_mesh": {
+          "facets": 1068,
+          "vertices": 536,
+          "bounds_mm": [
+            [
+              1e-07,
+              1e-07,
+              1e-07
+            ],
+            [
+              188.956,
+              23.1228,
+              54.0
+            ]
+          ],
+          "dimensions_mm": [
+            188.9559999,
+            23.1227999,
+            53.9999999
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            145897.1494178439
+          ],
+          "expected_components": 1
+        }
+      },
+      {
+        "filename": "02-wing-left-2.3mf",
+        "sha256": "52345892a33b16f6117fd4234d20113a50f7f7fdf913e853d82501e599033ec6",
+        "slicer": {
+          "dimensions_mm": [
+            181.824997,
+            22.250299,
+            50.0
+          ],
+          "volume_mm3": 134767.09375,
+          "manifold": true
+        },
+        "independent_mesh": {
+          "facets": 1062,
+          "vertices": 533,
+          "bounds_mm": [
+            [
+              1e-07,
+              1e-07,
+              1e-07
+            ],
+            [
+              181.825,
+              22.2503,
+              50.0
+            ]
+          ],
+          "dimensions_mm": [
+            181.8249999,
+            22.250299899999998,
+            49.9999999
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            134767.4574471002
+          ],
+          "expected_components": 1
+        }
+      },
+      {
+        "filename": "03-fit-coupon-male.3mf",
+        "sha256": "700c6a9539724463b88bf244f8637bfdcffeb681900bf573f68467d82e5796b1",
+        "slicer": {
+          "dimensions_mm": [
+            10.0,
+            5.0,
+            14.0
+          ],
+          "volume_mm3": 528.250916,
+          "manifold": true
+        },
+        "independent_mesh": {
+          "facets": 372,
+          "vertices": 188,
+          "bounds_mm": [
+            [
+              0.0,
+              -3.54987e-30,
+              0.0
+            ],
+            [
+              10.0,
+              5.0,
+              14.0
+            ]
+          ],
+          "dimensions_mm": [
+            10.0,
+            5.0,
+            14.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            528.2514028383999
+          ],
+          "expected_components": 1
+        }
+      },
+      {
+        "filename": "04-fit-coupon-female.3mf",
+        "sha256": "d27aa1f711212b1bddba4e0dcedc5ebd3a43b8c073964e335cd061c2fef707ca",
+        "slicer": {
+          "dimensions_mm": [
+            10.0,
+            5.0,
+            10.0
+          ],
+          "volume_mm3": 464.106659,
+          "manifold": true
+        },
+        "independent_mesh": {
+          "facets": 372,
+          "vertices": 188,
+          "bounds_mm": [
+            [
+              -1.77636e-15,
+              -3.9443e-30,
+              -1.77636e-15
+            ],
+            [
+              10.0,
+              5.0,
+              10.0
+            ]
+          ],
+          "dimensions_mm": [
+            10.000000000000002,
+            5.0,
+            10.000000000000002
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            464.10665716429986
+          ],
+          "expected_components": 1
+        }
+      }
+    ]
+  },
+  "render": {
+    "status": "PASS",
+    "kind": "actual Blender Cycles CPU still",
+    "pid": 30159,
+    "version": "4.5.16 LTS",
+    "build_hash": "3f6797307da5",
+    "geometry_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+    "glb_sha256": "47d4b0973b32e30cf604035c63f6c8445673293814e34670fdd453f5ee9a17fe",
+    "device": "CPU",
+    "threads": 1,
+    "samples": 16,
+    "seed": 21,
+    "render_ms": 5457.526957965456,
+    "total_script_ms": 5755.762999993749,
+    "lifetime_peak_before_render_bytes": 160497664,
+    "lifetime_peak_rss_bytes": 209387520,
+    "memory_kind": "Blender getrusage lifetime peak; not combined-host/OS cap",
+    "parts": [
+      {
+        "id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+        "bounds_m": [
+          [
+            -0.20000000298023224,
+            -0.550000011920929,
+            -0.011997686699032784
+          ],
+          [
+            0.0,
+            0.550000011920929,
+            0.011997686699032784
+          ]
+        ],
+        "maximum_bound_error_m": 1.1920928910669204e-08,
+        "signed_volume_m3": 0.002346361351924677,
+        "transform_determinant": 1.0,
+        "geometry_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+        "appearance_materials": 1
+      }
+    ],
+    "image_dimensions": [
+      640,
+      480
+    ],
+    "rgb_range": [
+      0.0,
+      0.9529412388801575
+    ],
+    "png_sha256": "b39b0e10efbd557996516453aa90ebbb0d4f09483cb23eab64ff3066cd9381bc",
+    "view_transform": "AgX",
+    "look": "None",
+    "saved_camera_eye_m": [
+      1.2000000476837158,
+      -1.7999999523162842,
+      1.100000023841858
+    ],
+    "worker_elapsed_ms": 7749.25200000871,
+    "directory": "/Users/aregkhachatryan/Library/Application Support/FreeCAD/v27-1/AeroWorkbench/renders/0d9fd31c-da22-4b0d-9e73-5dc86d98d49a",
+    "image_path": "/Users/aregkhachatryan/Library/Application Support/FreeCAD/v27-1/AeroWorkbench/renders/0d9fd31c-da22-4b0d-9e73-5dc86d98d49a/preview.png",
+    "blend_path": "/Users/aregkhachatryan/Library/Application Support/FreeCAD/v27-1/AeroWorkbench/renders/0d9fd31c-da22-4b0d-9e73-5dc86d98d49a/studio.blend",
+    "blender_script_sha256": "7e13778d03264084a805f0ef21361002c18c6ea7719d06b7ab4718965147f1ba",
+    "blend_sha256": "4a64e02ab02532ab94c2a7c09d72b77a8099504013b54f7f381691dd19e1a027"
+  },
+  "original_ui_project_file_unchanged": true,
+  "owned_children_exited": [
+    {
+      "pid": 29120,
+      "executable": "codex"
+    },
+    {
+      "pid": 29192,
+      "executable": "codex-code-mode-host"
+    },
+    {
+      "pid": 29147,
+      "executable": "Python"
+    },
+    {
+      "pid": 30105,
+      "executable": "PrusaSlicer"
+    },
+    {
+      "pid": 30159,
+      "executable": "Blender"
+    }
+  ],
+  "stress_host_exit_code": 0,
+  "stress": {
+    "status": "PASS",
+    "kind": "actual reopened UI project and repeated native edits",
+    "pid": 30528,
+    "host": {
+      "freecad": "27.1.0",
+      "python": "3.13.18",
+      "qt": "6.11.3",
+      "architecture": "arm64",
+      "gui_up": true
+    },
+    "edits": [
+      {
+        "span_mm": 1140,
+        "revision_id": "45e2cecb-8d2e-48f9-8ce9-832717b1ef04",
+        "transaction_id": "3523527c-4b51-49c8-a26f-0a729e16d5cd",
+        "memory": {
+          "rss_bytes": 713801728,
+          "physical_footprint_bytes": 587154992,
+          "lifetime_peak_rss_bytes": 727580672,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      },
+      {
+        "span_mm": 1100,
+        "revision_id": "c51e8cdc-4f99-4812-8165-9e2505968d19",
+        "transaction_id": "1acbc7f2-b758-4e2a-8e7c-6801225d70b3",
+        "memory": {
+          "rss_bytes": 824573952,
+          "physical_footprint_bytes": 848676448,
+          "lifetime_peak_rss_bytes": 824573952,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      },
+      {
+        "span_mm": 1140,
+        "revision_id": "42919a26-f3a4-43ec-87ab-ee3369c76954",
+        "transaction_id": "c275a246-5945-4646-9a4c-502d9db0df9d",
+        "memory": {
+          "rss_bytes": 834732032,
+          "physical_footprint_bytes": 874120800,
+          "lifetime_peak_rss_bytes": 834813952,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      },
+      {
+        "span_mm": 1100,
+        "revision_id": "16cdcb19-6628-4deb-89e9-0f259a086763",
+        "transaction_id": "5647009f-a6c1-49cb-a4b6-c8eab8cbbbd5",
+        "memory": {
+          "rss_bytes": 841383936,
+          "physical_footprint_bytes": 880739936,
+          "lifetime_peak_rss_bytes": 841383936,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      },
+      {
+        "span_mm": 1140,
+        "revision_id": "7e078255-1ca5-4e36-8dcd-a967a0a9d427",
+        "transaction_id": "2e22c132-e084-46ae-b30a-2f74ffc6f0d5",
+        "memory": {
+          "rss_bytes": 845529088,
+          "physical_footprint_bytes": 904283744,
+          "lifetime_peak_rss_bytes": 845529088,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      },
+      {
+        "span_mm": 1100,
+        "revision_id": "4a96bfda-cb09-44b5-93a4-a2d203d814b2",
+        "transaction_id": "b2ce1a22-f821-4ccd-880f-1f22b9d15a5d",
+        "memory": {
+          "rss_bytes": 847806464,
+          "physical_footprint_bytes": 908740216,
+          "lifetime_peak_rss_bytes": 847806464,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      },
+      {
+        "span_mm": 1140,
+        "revision_id": "ad32abe0-44e4-45dd-b380-8f5e4e7355c9",
+        "transaction_id": "f8b481c7-80cc-4188-b083-aadd84b3343a",
+        "memory": {
+          "rss_bytes": 850591744,
+          "physical_footprint_bytes": 911509112,
+          "lifetime_peak_rss_bytes": 850591744,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      },
+      {
+        "span_mm": 1100,
+        "revision_id": "af4bf850-b39c-4421-9751-20c83dddbbf4",
+        "transaction_id": "4727cdef-1558-4978-94ca-d42188052ef7",
+        "memory": {
+          "rss_bytes": 855834624,
+          "physical_footprint_bytes": 920962680,
+          "lifetime_peak_rss_bytes": 855834624,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      },
+      {
+        "span_mm": 1140,
+        "revision_id": "5c871a80-9063-4d9e-aa5c-a8fe1daee1a2",
+        "transaction_id": "28acc9c2-59e7-46a3-abd5-20ff9d4fa2bb",
+        "memory": {
+          "rss_bytes": 857718784,
+          "physical_footprint_bytes": 903792248,
+          "lifetime_peak_rss_bytes": 857718784,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      },
+      {
+        "span_mm": 1100,
+        "revision_id": "a0dd5591-e228-439c-b725-c987f2e11256",
+        "transaction_id": "f5e0198f-3acb-46db-b08b-aa8546d4c441",
+        "memory": {
+          "rss_bytes": 859717632,
+          "physical_footprint_bytes": 905774712,
+          "lifetime_peak_rss_bytes": 859717632,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      },
+      {
+        "span_mm": 1140,
+        "revision_id": "e0373f65-19a3-4bef-b41e-bb759c0482ce",
+        "transaction_id": "1af94a06-dd83-47b6-b28c-43be2221d6f0",
+        "memory": {
+          "rss_bytes": 861700096,
+          "physical_footprint_bytes": 907773560,
+          "lifetime_peak_rss_bytes": 861700096,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      },
+      {
+        "span_mm": 1100,
+        "revision_id": "3e754778-d98f-419c-a2ca-87e6fc9f3eb6",
+        "transaction_id": "550f6b7b-a00d-4e3b-9e85-1e7430ce10dd",
+        "memory": {
+          "rss_bytes": 864796672,
+          "physical_footprint_bytes": 910657144,
+          "lifetime_peak_rss_bytes": 864796672,
+          "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+          "system_pressure_measured": false
+        }
+      }
+    ],
+    "undo": [
+      {
+        "revision_id": "e0373f65-19a3-4bef-b41e-bb759c0482ce",
+        "source_transaction_id": "550f6b7b-a00d-4e3b-9e85-1e7430ce10dd"
+      },
+      {
+        "revision_id": "a0dd5591-e228-439c-b725-c987f2e11256",
+        "source_transaction_id": "1af94a06-dd83-47b6-b28c-43be2221d6f0"
+      },
+      {
+        "revision_id": "5c871a80-9063-4d9e-aa5c-a8fe1daee1a2",
+        "source_transaction_id": "f5e0198f-3acb-46db-b08b-aa8546d4c441"
+      },
+      {
+        "revision_id": "af4bf850-b39c-4421-9751-20c83dddbbf4",
+        "source_transaction_id": "28acc9c2-59e7-46a3-abd5-20ff9d4fa2bb"
+      },
+      {
+        "revision_id": "ad32abe0-44e4-45dd-b380-8f5e4e7355c9",
+        "source_transaction_id": "4727cdef-1558-4978-94ca-d42188052ef7"
+      },
+      {
+        "revision_id": "4a96bfda-cb09-44b5-93a4-a2d203d814b2",
+        "source_transaction_id": "f8b481c7-80cc-4188-b083-aadd84b3343a"
+      },
+      {
+        "revision_id": "7e078255-1ca5-4e36-8dcd-a967a0a9d427",
+        "source_transaction_id": "b2ce1a22-f821-4ccd-880f-1f22b9d15a5d"
+      },
+      {
+        "revision_id": "16cdcb19-6628-4deb-89e9-0f259a086763",
+        "source_transaction_id": "2e22c132-e084-46ae-b30a-2f74ffc6f0d5"
+      },
+      {
+        "revision_id": "42919a26-f3a4-43ec-87ab-ee3369c76954",
+        "source_transaction_id": "5647009f-a6c1-49cb-a4b6-c8eab8cbbbd5"
+      },
+      {
+        "revision_id": "c51e8cdc-4f99-4812-8165-9e2505968d19",
+        "source_transaction_id": "c275a246-5945-4646-9a4c-502d9db0df9d"
+      },
+      {
+        "revision_id": "45e2cecb-8d2e-48f9-8ce9-832717b1ef04",
+        "source_transaction_id": "1acbc7f2-b758-4e2a-8e7c-6801225d70b3"
+      },
+      {
+        "revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+        "source_transaction_id": "3523527c-4b51-49c8-a26f-0a729e16d5cd"
+      }
+    ],
+    "startup_memory": {
+      "rss_bytes": 318734336,
+      "physical_footprint_bytes": 296387760,
+      "lifetime_peak_rss_bytes": 320323584,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    "independent_step": {
+      "dimensions_mm": [
+        200.00000020000041,
+        1100.0000002,
+        23.995373592504
+      ],
+      "volume_mm3": 2346361.3130754814,
+      "native_volume_mm3": 2346361.313076025,
+      "analytical_polygon_loft_volume_mm3": 2346361.3130760263,
+      "geometry_revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc"
+    },
+    "memory_before_edits": {
+      "rss_bytes": 424853504,
+      "physical_footprint_bytes": 387695888,
+      "lifetime_peak_rss_bytes": 424853504,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    "restored_geometry_comparison": {
+      "cached_brep_hash_equal": false,
+      "uncached_brep_equal": false,
+      "before_volume_mm3": 2346361.313076025,
+      "after_volume_mm3": 2346361.313076025,
+      "before_area_mm2": 361290.227866273,
+      "after_area_mm2": 361290.227866273,
+      "before_topology": [
+        400,
+        720,
+        322
+      ],
+      "after_topology": [
+        400,
+        720,
+        322
+      ],
+      "forward_difference_volume_mm3": 0.0,
+      "reverse_difference_volume_mm3": 0.0,
+      "numeric_token_count": 57523,
+      "structure_identical": true,
+      "maximum_numeric_coefficient_delta": 1.021405182655144e-14,
+      "maximum_scaled_numeric_delta": 8.36893811120856e-15,
+      "coefficient_acceptance_tolerance": 1e-12
+    },
+    "memory_after_undo": {
+      "rss_bytes": 994066432,
+      "physical_footprint_bytes": 2318568352,
+      "lifetime_peak_rss_bytes": 2010497024,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    "restored_geometry_metadata_ids_objects_file": true,
+    "redo_entries_retained": 12,
+    "gui_modified_after_undo_observed": true
+  },
+  "audit_observer_note": "Initial timer attachment missing; phase1/terminal UI observed by Terra, native calls retained; recorder attached before print/render. Startup snapshot was captured at launch."
+}

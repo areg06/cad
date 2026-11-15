@@ -1,0 +1,213 @@
+"""Reopen the UI audit's copied project, verify STEP and exercise repeated edits."""
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import hashlib
+import json
+import os
+import re
+import traceback
+from dataclasses import replace
+from pathlib import Path
+
+import FreeCADGui as Gui
+import Part
+from PySide import QtCore
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad.host import diagnostics
+from aeroworkbench.adapters.freecad.printing import source_snapshot
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.adapters.process_metrics import own_process_memory
+from aeroworkbench.adapters.runtime_state import RuntimeSession
+from aeroworkbench.commands.editing import ApplyEdits, EditWing, Undo
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import OpenProject
+from aeroworkbench.domain.airfoil import naca4
+
+report = {
+    "status": "FAIL",
+    "kind": "actual reopened UI project and repeated native edits",
+    "pid": os.getpid(),
+    "host": diagnostics(),
+    "edits": [],
+    "undo": [],
+}
+runtime = RuntimeSession(work / "runtime")
+service = create_dispatcher(runtime=runtime)
+
+
+def execute(request):
+    result = service.execute(request)
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def run():
+    try:
+        Gui.activateWorkbench("AeroWorkbench")
+        report["startup_memory"] = own_process_memory()
+        path = work / "project/release.FCStd"
+        original_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+        execute(OpenProject(str(path)))
+        document = App.ActiveDocument
+        state = execute(GetProjectState())
+        assert len(state.components) == 1
+        component = state.components[0]
+        params = component.parameters
+        assert params.total_span_mm == 1100 and state.revision.number == 3
+        before = source_snapshot(document)
+        obj = next(
+            o for o in document.Objects if getattr(o, "StableId", None) == component.id
+        )
+        original_shape = obj.Shape.copy(True, False)
+        (work / "before-cached.brep").write_text(obj.Shape.exportBrepToString())
+        (work / "before-uncached.brep").write_text(original_shape.exportBrepToString())
+        native_volume = obj.Shape.Volume
+        analytic = (
+            naca4("0012").area
+            * params.total_span_mm
+            * (
+                params.root_chord_mm**2
+                + params.root_chord_mm * params.tip_chord_mm
+                + params.tip_chord_mm**2
+            )
+            / 3
+        )
+        assert abs(native_volume - analytic) < max(0.001, analytic * 1e-8)
+        step = Part.read(str(Path(os.environ["AWB_STEP_FILE"])))
+        box = step.optimalBoundingBox(False, False)
+        assert step.isValid() and step.isClosed() and len(step.Solids) == 1
+        assert abs(box.YLength - 1100) < 1e-4
+        assert abs(step.Volume - native_volume) < max(0.001, native_volume * 1e-7)
+        report["independent_step"] = {
+            "dimensions_mm": [box.XLength, box.YLength, box.ZLength],
+            "volume_mm3": step.Volume,
+            "native_volume_mm3": native_volume,
+            "analytical_polygon_loft_volume_mm3": analytic,
+            "geometry_revision_id": state.revision.id,
+        }
+        report["memory_before_edits"] = own_process_memory()
+        for i in range(12):
+            current = execute(GetProjectState())
+            target = 1140 if i % 2 == 0 else 1100
+            edited = replace(
+                component, parameters=replace(params, total_span_mm=target)
+            )
+            request = ApplyEdits(
+                (EditWing(edited),), expected_revision=current.revision.id
+            )
+            outcome = execute(request)
+            assert obj.Shape.isValid() and len(obj.Shape.Solids) == 1
+            assert (
+                abs(obj.Shape.optimalBoundingBox(False, False).YLength - target) < 1e-4
+            )
+            assert len(document.Objects) == len(before["objects"])
+            report["edits"].append(
+                {
+                    "span_mm": target,
+                    "revision_id": outcome.revision.id,
+                    "transaction_id": request.transaction_id,
+                    "memory": own_process_memory(),
+                }
+            )
+        for index in range(12):
+            current = execute(GetProjectState())
+            outcome = execute(Undo(expected_revision=current.revision.id))
+            assert (
+                outcome.source_transaction_id
+                == report["edits"][-index - 1]["transaction_id"]
+            )
+            report["undo"].append(
+                {
+                    "revision_id": outcome.revision.id,
+                    "source_transaction_id": outcome.source_transaction_id,
+                }
+            )
+        after = source_snapshot(document)
+        report["memory_immediately_after_undo"] = own_process_memory()
+        (work / "after-cached.brep").write_text(obj.Shape.exportBrepToString())
+        restored_shape = obj.Shape.copy(True, False)
+        (work / "after-uncached.brep").write_text(restored_shape.exportBrepToString())
+        memory_only = os.environ.get("AWB_RELEASE_MEMORY_ONLY") == "1"
+        report["validation_mode"] = (
+            "memory isolation; Boolean comparison unrun"
+            if memory_only
+            else "full geometry validation"
+        )
+        report["restored_geometry_comparison"] = {
+            "cached_brep_hash_equal": after["brep"] == before["brep"],
+            "uncached_brep_equal": original_shape.exportBrepToString()
+            == restored_shape.exportBrepToString(),
+            "before_volume_mm3": original_shape.Volume,
+            "after_volume_mm3": restored_shape.Volume,
+            "before_area_mm2": original_shape.Area,
+            "after_area_mm2": restored_shape.Area,
+            "before_topology": [
+                len(original_shape.Vertexes),
+                len(original_shape.Edges),
+                len(original_shape.Faces),
+            ],
+            "after_topology": [
+                len(restored_shape.Vertexes),
+                len(restored_shape.Edges),
+                len(restored_shape.Faces),
+            ],
+            "forward_difference_volume_mm3": None
+            if memory_only
+            else original_shape.cut(restored_shape).Volume,
+            "reverse_difference_volume_mm3": None
+            if memory_only
+            else restored_shape.cut(original_shape).Volume,
+        }
+        numeric_pattern = r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?"
+        original_brep = original_shape.exportBrepToString()
+        restored_brep = restored_shape.exportBrepToString()
+        a = [float(v) for v in re.findall(numeric_pattern, original_brep)]
+        b = [float(v) for v in re.findall(numeric_pattern, restored_brep)]
+        skeleton = lambda value: " ".join(re.sub(numeric_pattern, "#", value).split())
+        assert len(a) == len(b) and skeleton(original_brep) == skeleton(restored_brep)
+        scaled = max(abs(x - y) / max(1, abs(x), abs(y)) for x, y in zip(a, b))
+        assert scaled < 1e-12
+        comparison = report["restored_geometry_comparison"]
+        comparison.update(
+            numeric_token_count=len(a),
+            structure_identical=True,
+            maximum_numeric_coefficient_delta=max(abs(x - y) for x, y in zip(a, b)),
+            maximum_scaled_numeric_delta=scaled,
+            coefficient_acceptance_tolerance=1e-12,
+        )
+        assert comparison["before_topology"] == comparison["after_topology"]
+        assert abs(original_shape.Volume - restored_shape.Volume) < 1e-6
+        assert abs(original_shape.Area - restored_shape.Area) < 1e-6
+        if not memory_only:
+            assert comparison["forward_difference_volume_mm3"] < 1e-6
+            assert comparison["reverse_difference_volume_mm3"] < 1e-6
+        for key in ("project_json", "objects", "filename"):
+            assert after[key] == before[key], key
+        assert execute(GetProjectState()).revision.id == state.revision.id
+        assert document.UndoCount == 0 and document.RedoCount == 12
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == original_hash
+        report["memory_after_undo"] = own_process_memory()
+        report["restored_geometry_metadata_ids_objects_file"] = True
+        report["redo_entries_retained"] = 12
+        report["gui_modified_after_undo_observed"] = after.get("modified")
+        report["status"] = "PASS"
+    except Exception:
+        report["error"] = traceback.format_exc()
+    finally:
+        for name in list(App.listDocuments()):
+            App.closeDocument(name)
+            QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
+        runtime.close()
+        (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+        QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+QtCore.QTimer.singleShot(100, run)

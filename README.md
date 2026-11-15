@@ -1,5 +1,8 @@
 # AeroWorkbench
 
+Local v0.1 digital checkpoint: [acceptance and open cases](docs/releases/v0.1-acceptance.md).
+Physical print/fit remains pending. No package has been published.
+
 An aviation CAD application built first as a FreeCAD workbench, with an
 independent Python domain/command layer, an embedded Codex assistant and a real
 terminal. The project is being implemented through the supplied numbered

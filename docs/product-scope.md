@@ -24,9 +24,11 @@ flight or engine capability.
 
 - Reported target: macOS on Apple M2, 8 GB unified memory; actual audit in prompt 02.
 - User: experienced programmer.
-- Printer build dimensions and material: unresolved; request when relevant.
+- Printer build dimensions/material/process: unresolved; an explicit configurable
+  demonstration profile supports digital checks, with physical fit pending.
 - Engine family and intended use: unresolved; do not choose implicitly.
-- FreeCAD/Python/Qt runtime: not yet selected or audited.
+- Developer runtime: adopted/pinned FreeCAD weekly2026.11.11, observed27.1.0dev,
+  Python3.13.18/Qt6.11.3 arm64; audited actual machine is M2/8GiB. See environment.
 
 ## Delivery discipline
 
@@ -34,3 +36,7 @@ Proceed through the prompts under the user's standing authorization, one task at
 a time. Require evidence before advancing and keep failed, blocked, unrun and
 physically unmeasured checks visible. Default to one heavy job locally. No
 publication, purchases, design uploads or physical manufacturing are authorized.
+
+The first digital workflow is recorded at
+[v0.1 local acceptance](releases/v0.1-acceptance.md), with physical and unsupported
+cases left open. It is a local checkpoint rather than a distribution decision.
