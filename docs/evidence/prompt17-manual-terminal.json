@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "kind": "Terra native Computer Use plus allowlisted native capture",
+  "date": "2026-11-15",
+  "observer": "Terra",
+  "sessions": {
+    "initial_cli": {
+      "kind": "native capture supporting Terra manual terminal observation",
+      "status": "CAPTURED",
+      "pid": 17440,
+      "max_history_lines": 0,
+      "observed_grid_sizes": [
+        [
+          46,
+          87
+        ]
+      ],
+      "known_markers": [
+        "MANUAL_PTY_OK"
+      ],
+      "shell_pid": 17877,
+      "session_directory": "/private/tmp/awb-terminal17-pu22w27s/project with spaces",
+      "terminal_dock_count": 1
+    },
+    "accessible_line_and_float": {
+      "kind": "native capture supporting Terra manual terminal observation",
+      "status": "CAPTURED",
+      "pid": 18065,
+      "max_history_lines": 85,
+      "observed_grid_sizes": [
+        [
+          43,
+          87
+        ],
+        [
+          44,
+          87
+        ]
+      ],
+      "known_markers": [
+        "MANUAL_EDIT_OK",
+        "MANUAL_INTERRUPT_OK"
+      ],
+      "shell_pid": 18236,
+      "session_directory": "/private/tmp/awb-terminal17-final-t5cqfpzx/project with spaces",
+      "terminal_dock_count": 1
+    },
+    "fixed_direct_keyboard_and_scroll": {
+      "kind": "native capture supporting Terra manual terminal observation",
+      "status": "CAPTURED",
+      "pid": 18994,
+      "max_history_lines": 87,
+      "observed_grid_sizes": [
+        [
+          43,
+          85
+        ]
+      ],
+      "known_markers": [
+        "MANUAL_PTY_OK",
+        "MANUAL_EDIT_OK",
+        "MANUAL_INTERRUPT_OK"
+      ],
+      "shell_pid": 19199,
+      "session_directory": "/private/tmp/awb-terminal17-keys-h5mg4ue7/project with spaces",
+      "terminal_dock_count": 1
+    }
+  },
+  "observations": [
+    "Correct saved-project directory with spaces and actual shell startup",
+    "Actual Codex TUI0.169.0 launched ./codex-check, replied TUI17_READY; Ctrl-C twice returned to shell",
+    "Shell Start/End/restart controls work",
+    "Accessible line input sent exact marker and actual sleep30; Ctrl-C button interrupts, next marker displayed",
+    "Initial renderer typing lost characters; a reproduced native Qt keyboard regression led to scoped host-shortcut interception fix",
+    "Final renderer direct typing produces MANUAL_PTY_OK; Backspace editing OX to OK produces MANUAL_EDIT_OK; typed sleep30 plus keyboard Ctrl-C produces MANUAL_INTERRUPT_OK, no dropped keys observed in this sequence",
+    "Typed seq1 120 displays79\u2013120; dragging visible scrollbar upward displays36\u201378",
+    "Final End session stops shell and disables interrupt/end, re-enables Start"
+  ],
+  "manual_limits": [
+    "First attempt did not establish raw editing/scroll/resize; later corrected direct typing/scroll supersedes those gaps",
+    "Manual width dragging was not verified; real GUI-API resizing/stty is separately measured",
+    "Floating dock was observed; Cua focus selection for its window was unreliable, so final direct checks stayed docked",
+    "TUI17_READY is a manual observation, not inferred from assistant app-server text or the allowlisted marker parser"
+  ],
+  "cleanup": {
+    "all_launchers_exit_code": 0,
+    "normal_window_close_requested": true,
+    "all_original_profiles_restored_exactly": true,
+    "no_raw_terminal_auth_stream_persisted": true
+  }
+}

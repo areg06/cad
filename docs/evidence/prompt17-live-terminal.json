@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "kind": "actual QTermWidget2.5 embedded PTY/GUI-API",
+  "pid": 18947,
+  "checks": [
+    "real PTY/ANSI, Codex version and project cwd with spaces/quote",
+    "interactive shell input editing via DEL works",
+    "synthetic Qt key events traverse the native encoder without loss",
+    "accessible line entry feeds the same real PTY",
+    "real fullscreen vi uses terminal screen; PTY resize matches stty",
+    "Ctrl-C interrupts sleep; shell accepts the next command",
+    "visible scrollback control changes rendered terminal text",
+    "bounded history; Close stops owned jobs, preserves unrelated process"
+  ],
+  "memory_before": {
+    "rss_bytes": 328957952,
+    "physical_footprint_bytes": 437617840,
+    "lifetime_peak_rss_bytes": 329498624,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "shell_pid": 18949,
+  "working_directory": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt17/acceptance6/project with spaces and ' quote",
+  "synthetic_keyboard_target_class": "Konsole::TerminalDisplay",
+  "resize_columns": [
+    85,
+    105
+  ],
+  "pty_stty_rows_columns": [
+    18,
+    105
+  ],
+  "interrupted_foreground_pid": 18957,
+  "history_lines": 2000,
+  "memory_with_terminal": {
+    "rss_bytes": 358498304,
+    "physical_footprint_bytes": 452166904,
+    "lifetime_peak_rss_bytes": 358498304,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "closed_owned_pids": [
+    18949,
+    18959
+  ],
+  "loaded_qt_core_images": [
+    "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/lib/libQt6Core.6.11.3.dylib"
+  ],
+  "unrelated_process_survived_terminal_close": true,
+  "after_close_memory": {
+    "rss_bytes": 362102784,
+    "physical_footprint_bytes": 455296248,
+    "lifetime_peak_rss_bytes": 362135552,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "host_exit_code": 0
+}

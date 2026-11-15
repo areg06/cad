@@ -514,3 +514,34 @@ Native GUI-API tests also pass live1000→1100mm editing, context invalidation a
 actual disconnect with usable native editing. Synthetic approval/malformed/bounds
 checks remain labelled separately. Accept16 and continue17's terminal dependency
 spike. See [assistant behavior/evidence](assistant-panel.md).
+
+## 2026-11-15 - Maintained native terminal through a small C boundary
+
+Choose QTermWidget2.5.0's maintained Konsole-derived parser/widget/PTY. Its PySide
+wheel requires incompatible framework/abi3 names; this host's WebEngine Python
+stubs lack native WebEngine libraries. Source-build the widget with matching
+6.11.3 SDK headers but link the already loaded FreeCAD Qt/moc/uic, exposing only
+a narrow project-owned C ABI and wrapping the native QWidget with host shiboken.
+This avoids another Qt/PySide stack and keeps all host integration in its adapter.
+The serial build/resource observations fit a modest local workflow; neither RSS
+samples nor bounded scrollback impose OS limits on user commands.
+
+Use structured cwd/argument APIs, default to the selected saved project directory,
+and show session start/active-project directories separately. A running terminal
+does not silently follow document switches. Explicit End/Close targets only its
+live owned POSIX shell session; unrelated-process survival is measured. Terminal
+state and normal Codex CLI storage remain separate from assistant app-server state.
+
+The host's single-key shortcut handling required a renderer-scoped key guard;
+failing Qt-keyboard runs and the corrected native/Computer Use checks establish
+the fix. Enable the native scrollbar explicitly. Add an accessible line input
+that sends to the same PTY; do not substitute it for the genuine emulator. Actual
+Terra Codex TUI/reply, corrected direct editing/Ctrl-C and scrollbar checks pass;
+manual width dragging stays distinct from measured GUI-API resize/stty evidence.
+
+Keep optional binaries/SDK/build data outside tracked source, pin archives and
+verify loaded binary/source/host versions. Preserve vendor files:264 added Python
+cache files found by deep signature verification moved to owned recovery storage,
+and the original seal verifies again. All temporary preference profiles restored
+exactly. Distribution/source-license decisions remain unresolved for the later
+packaging gate. Accept17 and continue18. See [terminal build/evidence](terminal.md).

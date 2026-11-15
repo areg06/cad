@@ -1,0 +1,98 @@
+"""Read-only dependency/memory spike; illustrative ANSI, no PTY acceptance."""
+
+import json
+import os
+import subprocess
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.process_metrics import own_process_memory
+
+report = {"status": "FAIL", "kind": "native QtWebEngine/xterm memory spike, no PTY"}
+view = None
+
+
+def children():
+    raw = subprocess.run(
+        ["ps", "-axo", "pid,ppid,rss"], capture_output=True, text=True, check=True
+    ).stdout.splitlines()[1:]
+    rows = [tuple(map(int, line.split())) for line in raw if len(line.split()) == 3]
+    owned = {os.getpid()}
+    while True:
+        found = {pid for pid, parent, _ in rows if parent in owned}
+        if found <= owned:
+            break
+        owned.update(found)
+    return [
+        {"pid": pid, "rss_bytes": rss * 1024}
+        for pid, _, rss in rows
+        if pid in owned and pid != os.getpid()
+    ]
+
+
+def finish():
+    (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+    QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+def measured(text):
+    try:
+        report["rendered_text"] = text
+        assert text == "WEB_ENGINE_SPIKE_READY", text
+        report["after"] = own_process_memory()
+        report["children_after"] = children()
+        report["rss_increase_bytes"] = (
+            report["after"]["rss_bytes"] - report["before"]["rss_bytes"]
+        )
+        report["status"] = "PASS"
+    except Exception:
+        report["error"] = traceback.format_exc()
+    finish()
+
+
+def start():
+    global view
+    try:
+        Gui.activateWorkbench("AeroWorkbench")
+        report["pid"] = os.getpid()
+        report["qt"] = QtCore.qVersion()
+        report["before"] = own_process_memory()
+        report["children_before"] = children()
+        from PySide6 import QtWebEngineWidgets
+
+        dock = QtWidgets.QDockWidget("Terminal dependency spike", Gui.getMainWindow())
+        view = QtWebEngineWidgets.QWebEngineView(dock)
+        dock.setWidget(view)
+        Gui.getMainWindow().addDockWidget(QtCore.Qt.BottomDockWidgetArea, dock)
+        dock.show()
+
+        def loaded(ok):
+            if not ok:
+                report["error"] = "Bundled WebEngine could not load local xterm assets"
+                finish()
+                return
+            QtCore.QTimer.singleShot(
+                2000,
+                lambda: view.page().runJavaScript(
+                    "term.buffer.active.getLine(0).translateToString(true)", measured
+                ),
+            )
+
+        view.loadFinished.connect(loaded)
+        view.load(QtCore.QUrl.fromLocalFile(str(work / "index.html")))
+    except Exception:
+        report["error"] = traceback.format_exc()
+        finish()
+
+
+QtCore.QTimer.singleShot(500, start)
+QtCore.QTimer.singleShot(
+    30000, lambda: finish() if report["status"] != "PASS" else None
+)

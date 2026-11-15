@@ -22,6 +22,7 @@ COMMANDS = (
     "Aero_StartBridge",
     "Aero_StopBridge",
     "Aero_ShowAssistant",
+    "Aero_ShowTerminal",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -226,6 +227,7 @@ def register_commands():
     from .assistant_panel import show_assistant
     from .panel import show_panel
     from .recipe_panel import edit_selected_recipe
+    from .terminal_panel import show_terminal
 
     definitions = (
         _Command(
@@ -325,6 +327,12 @@ def register_commands():
             "Open the docked Codex assistant",
             "panel.svg",
             show_assistant,
+        ),
+        _Command(
+            "Terminal",
+            "Open the interactive local terminal",
+            "panel.svg",
+            show_terminal,
         ),
     )
     existing = set(Gui.listCommands())

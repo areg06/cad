@@ -21,6 +21,22 @@ notices and dependencies separately.
 | Developer host Python | 3.13.18 arm64 | Embedded runtime; 14 core tests pass | Bundled `Resources/lib/python3.13/LICENSE.txt` contains PSF and historical Python notices |
 | Developer host Qt / PySide6 | 6.11.3 / 6.11.3 | Live Qt version, `libQt6Core.6.11.3.dylib`, PySide6 dist-info Name/Version verified | Upstream Qt/PySide licensing includes LGPLv3, GPL and commercial options; this candidate's PySide METADATA has only Name/Version, no license field. [Qt licensing](https://doc.qt.io/qt-6/licensing.html), [PySide notices](https://doc.qt.io/qtforpython-6/licenses.html). Exact redistributed component inventory remains prompt 41. |
 
-The pure core has zero third-party runtime dependencies. No solver, renderer or
-additional Qt installation has been made. Project source licensing is unresolved;
-no license or distribution rights are inferred from dependencies.
+The pure core has zero third-party runtime dependencies. Project source licensing
+is unresolved; no license or distribution rights are inferred from dependencies.
+
+## Prompt17 optional native terminal
+
+| Component | Actual version / role | Source and constraints |
+| --- | --- | --- |
+| QTermWidget | 2.5.0; maintained Konsole-derived native Qt widget/PTY/parser | [Pinned upstream](https://github.com/lxqt/qtermwidget/tree/2.5.0), source archive SHA256 recorded in local build manifest. Upstream GPL-2.0-or-later with separately licensed compatible files; LICENSE retained. Redistribution remains a separate audit. |
+| Local C ABI adapter | `integrations/terminal_native`; ~800KiB dylib under ignored `.deps/terminal-native` | Compiles the unchanged maintained widget source plus narrow project-owned bridge. Uses existing host Qt6.11.3; no second PySide ABI. Loader checks Qt/architecture and source/binary hashes. |
+| Qt SDK build input | conda-forge qt6-main6.11.3, osx-arm64 `pl5321h5e99df6_1` | [Exact package](https://conda.anaconda.org/conda-forge/osx-arm64/qt6-main-6.11.3-pl5321h5e99df6_1.conda), SHA256 pinned in build script.275688592 extracted file bytes in ignored tmp, headers only used for compilation; dylib links installed FreeCAD Qt. SDK libraries are not added to the host runtime. |
+| CMake / zstandard | 4.4.5 /0.25.0 in developer `.venv` | Build-only PyPI tools; no FreeCAD/core install. CMake project uses installed host moc/uic, one compiler at a time. |
+
+Native pyside6-qtermwidget0.6.6.11.2 wheel was evaluated but not installed: it
+requires Qt/PySide/shiboken6.11.2 and expects framework/abi3 install names absent
+from this conda-based6.11.3 host. Native source/C-ABI integration resolves that
+packaging obstacle without changing vendor files. Existing QtWebEngine Python
+stubs also failed actual import because underlying host libraries are absent.
+The downloaded xterm6.0.0/addon-fit0.11.0 candidates stay under ignored spike data;
+no WebEngine runtime or JS terminal assets are added to the product.

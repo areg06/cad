@@ -1,0 +1,305 @@
+"""Actual embedded native terminal/PTY; GUI-API automation, not manual CUA."""
+
+import ctypes
+import hashlib
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore, QtGui, QtWidgets
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import terminal_panel
+from aeroworkbench.adapters.freecad.host import create_project_document
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.adapters.process_metrics import own_process_memory
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import SaveProject
+
+report = {
+    "status": "FAIL",
+    "kind": "actual QTermWidget2.5 embedded PTY/GUI-API",
+    "pid": os.getpid(),
+    "checks": [],
+}
+panel = None
+phase = "setup"
+started = time.monotonic()
+unrelated = None
+owned = []
+timer = None
+initial_columns = 0
+scrollbar = None
+scroll_image = None
+keyboard_at = 0
+
+
+def transition(value):
+    global phase
+    phase = value
+    (work / "phase.json").write_text(
+        json.dumps({"phase": phase, "elapsed_s": round(time.monotonic() - started, 2)})
+    )
+
+
+def terminal():
+    return panel.terminal
+
+
+def lines():
+    return [line.strip() for line in terminal().history(262144).splitlines()]
+
+
+def rendered_text_hash():
+    image = terminal().widget.grab().toImage()
+    image = image.copy(10, 10, image.width() - 50, image.height() // 2 - 20)
+    data = QtCore.QByteArray()
+    buffer = QtCore.QBuffer(data)
+    buffer.open(QtCore.QIODevice.WriteOnly)
+    image.save(buffer, "PNG")
+    return hashlib.sha256(bytes(data)).hexdigest()
+
+
+def finish():
+    timer.stop()
+    if panel:
+        panel.end()
+    if unrelated:
+        report["unrelated_process_survived_terminal_close"] = unrelated.poll() is None
+        if unrelated.poll() is None:
+            unrelated.terminate()
+        unrelated.wait(timeout=3)
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    report["after_close_memory"] = own_process_memory()
+    (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+    QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+def poll():
+    global \
+        panel, \
+        unrelated, \
+        owned, \
+        initial_columns, \
+        scrollbar, \
+        scroll_image, \
+        keyboard_at
+    try:
+        if time.monotonic() - started > 65:
+            raise TimeoutError("Terminal acceptance exceeded65 seconds at " + phase)
+        if phase == "setup":
+            Gui.activateWorkbench("AeroWorkbench")
+            create_project_document("TerminalAcceptance")
+            dispatcher = create_dispatcher()
+            state = dispatcher.execute(GetProjectState())
+            directory = work / "project with spaces and ' quote"
+            directory.mkdir(exist_ok=True)
+            saved = dispatcher.execute(
+                SaveProject(str(directory / "terminal.FCStd"), state.data.revision.id)
+            )
+            assert saved.status == "ok", saved.to_dict()
+            report["memory_before"] = own_process_memory()
+            terminal_panel.show_terminal()
+            panel = terminal_panel._panel
+            assert panel.directory == directory.resolve()
+            panel.start(clean=True)
+            assert panel.terminal is not None, panel.status.text()
+            report["shell_pid"] = terminal().shell_pid
+            report["working_directory"] = str(panel.directory)
+            unrelated = subprocess.Popen(["/bin/sleep", "90"], start_new_session=True)
+            terminal().send(
+                "printf 'AWB_PTY_OK\\n'\n/usr/bin/tty\n/bin/pwd\n"
+                "printf '\\033[32mAWB_COLOR_OK\\033[0m\\n'\ncodex --version\n"
+            )
+            transition("shell")
+        elif (
+            phase == "shell"
+            and "AWB_COLOR_OK" in lines()
+            and "codex-cli 0.169.0" in lines()
+        ):
+            text = lines()
+            assert "AWB_PTY_OK" in text and str(panel.directory) in text
+            assert any(re.fullmatch(r"/dev/ttys[0-9]+", line) for line in text)
+            report["checks"].append(
+                "real PTY/ANSI, Codex version and project cwd with spaces/quote"
+            )
+            terminal().send("printf 'AWB_EDIT_XX'")
+            terminal().send("\x7f\x7f\x7fOK\\n'\n")
+            transition("editing")
+        elif phase == "editing" and "AWB_EDIT_OK" in lines():
+            report["checks"].append("interactive shell input editing via DEL works")
+            keyboard_at = time.monotonic() + 0.15
+            transition("keyboard-ready")
+        elif phase == "keyboard-ready" and time.monotonic() >= keyboard_at:
+            target = terminal().widget.focusProxy() or terminal().widget
+            report["synthetic_keyboard_target_class"] = target.metaObject().className()
+            override = QtGui.QKeyEvent(
+                QtCore.QEvent.ShortcutOverride,
+                QtCore.Qt.Key_P,
+                QtCore.Qt.NoModifier,
+                "p",
+            )
+            override.ignore()
+            QtWidgets.QApplication.sendEvent(target, override)
+            assert override.isAccepted()
+            command = "printf 'AWB_QT_KEYBOARD_OK\\n'"
+            for character in command:
+                event = QtGui.QKeyEvent(
+                    QtCore.QEvent.KeyPress,
+                    ord(character.upper()),
+                    QtCore.Qt.NoModifier,
+                    character,
+                )
+                QtWidgets.QApplication.sendEvent(target, event)
+            QtWidgets.QApplication.sendEvent(
+                target,
+                QtGui.QKeyEvent(
+                    QtCore.QEvent.KeyPress,
+                    QtCore.Qt.Key_Return,
+                    QtCore.Qt.NoModifier,
+                    "\r",
+                ),
+            )
+            transition("qt-keyboard")
+        elif phase == "qt-keyboard" and "AWB_QT_KEYBOARD_OK" in lines():
+            report["checks"].append(
+                "synthetic Qt key events traverse the native encoder without loss"
+            )
+            panel.line_input.setText("printf 'AWB_LINE_ENTRY_OK\\n'")
+            panel.send_line_button.click()
+            transition("line-entry")
+        elif phase == "line-entry" and "AWB_LINE_ENTRY_OK" in lines():
+            report["checks"].append("accessible line entry feeds the same real PTY")
+            initial_columns = terminal().value("columns")
+            panel.dock.setFloating(True)
+            panel.dock.resize(780, 480)
+            transition("resizing")
+        elif phase == "resizing" and terminal().value("columns") != initial_columns:
+            terminal().send("/bin/stty size\n")
+            report["resize_columns"] = [initial_columns, terminal().value("columns")]
+            transition("winsize")
+        elif phase == "winsize":
+            sizes = [
+                tuple(map(int, line.split()))
+                for line in lines()
+                if re.fullmatch(r"[0-9]+\s+[0-9]+", line)
+            ]
+            expected = (terminal().value("rows"), terminal().value("columns"))
+            if expected not in sizes:
+                return
+            report["pty_stty_rows_columns"] = list(expected)
+            fixture = work / "fullscreen.txt"
+            fixture.write_text(
+                "".join(f"AWB_FULLSCREEN_{index:03d}\n" for index in range(1, 121))
+            )
+            terminal().send(
+                shlex.join(["/usr/bin/vi", "-u", "NONE", "-n", "-R", str(fixture)])
+                + "\n"
+            )
+            transition("fullscreen")
+        elif phase == "fullscreen" and "AWB_FULLSCREEN_001" in lines():
+            report["checks"].append(
+                "real fullscreen vi uses terminal screen; PTY resize matches stty"
+            )
+            terminal().send("\x1b:q!\n")
+            transition("fullscreen-exit")
+        elif (
+            phase == "fullscreen-exit"
+            and terminal().value("foreground") == terminal().shell_pid
+        ):
+            terminal().send("/bin/sleep 60\n")
+            transition("interrupt")
+        elif phase == "interrupt":
+            foreground = terminal().value("foreground")
+            if foreground <= 0 or foreground == terminal().shell_pid:
+                return
+            report["interrupted_foreground_pid"] = foreground
+            panel.interrupt.click()
+            transition("interrupt-wait")
+        elif (
+            phase == "interrupt-wait"
+            and terminal().value("foreground") == terminal().shell_pid
+        ):
+            terminal().send("printf 'AWB_INTERRUPT_OK\\n'\n")
+            transition("interrupted")
+        elif phase == "interrupted" and "AWB_INTERRUPT_OK" in lines():
+            report["checks"].append(
+                "Ctrl-C interrupts sleep; shell accepts the next command"
+            )
+            terminal().send("/usr/bin/seq 1 2100\nprintf 'AWB_SCROLL_DONE\\n'\n")
+            transition("scrollback")
+        elif phase == "scrollback" and "AWB_SCROLL_DONE" in lines():
+            report["history_lines"] = terminal().value("history_lines")
+            assert 1000 <= report["history_lines"] <= 2000
+            report["memory_with_terminal"] = own_process_memory()
+            bars = terminal().widget.findChildren(QtWidgets.QScrollBar)
+            scrollbar = next(
+                bar for bar in bars if bar.orientation() == QtCore.Qt.Vertical
+            )
+            assert scrollbar.isVisible() and scrollbar.maximum() > scrollbar.minimum()
+            scroll_image = rendered_text_hash()
+            scrollbar.setValue(scrollbar.minimum())
+            transition("scroll-navigation")
+        elif phase == "scroll-navigation":
+            assert scrollbar.value() == scrollbar.minimum()
+            assert rendered_text_hash() != scroll_image
+            report["checks"].append(
+                "visible scrollback control changes rendered terminal text"
+            )
+            scrollbar.setValue(scrollbar.maximum())
+            terminal().send("/bin/sleep 60\n")
+            transition("close-job")
+        elif phase == "close-job":
+            foreground = terminal().value("foreground")
+            if foreground <= 0 or foreground == terminal().shell_pid:
+                return
+            owned = [terminal().shell_pid, foreground]
+            report["closed_owned_pids"] = owned
+            panel.end_button.click()
+            transition("closed")
+        elif phase == "closed":
+            for pid in owned:
+                try:
+                    os.kill(pid, 0)
+                    return
+                except ProcessLookupError:
+                    pass
+            assert unrelated.poll() is None
+            report["checks"].append(
+                "bounded history; Close stops owned jobs, preserves unrelated process"
+            )
+            # Verify the same host Qt runtime is used; never load a pip Qt copy.
+            dyld = ctypes.CDLL(None)
+            dyld._dyld_image_count.restype = ctypes.c_uint32
+            dyld._dyld_get_image_name.argtypes = [ctypes.c_uint32]
+            dyld._dyld_get_image_name.restype = ctypes.c_char_p
+            core = [
+                dyld._dyld_get_image_name(i).decode()
+                for i in range(dyld._dyld_image_count())
+                if b"/libQt6Core." in dyld._dyld_get_image_name(i)
+            ]
+            assert len(core) == 1 and "/FreeCAD-weekly-" in core[0], core
+            report["loaded_qt_core_images"] = core
+            report["status"] = "PASS"
+            finish()
+    except Exception:
+        report["error"] = traceback.format_exc()
+        finish()
+
+
+timer = QtCore.QTimer(Gui.getMainWindow())
+timer.setInterval(30)
+timer.timeout.connect(poll)
+timer.start()

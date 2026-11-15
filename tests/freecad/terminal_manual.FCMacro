@@ -1,0 +1,109 @@
+"""Generated saved project/terminal for Terra manual PTY and Codex UI checks."""
+
+import json
+import os
+import re
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import terminal_panel
+from aeroworkbench.adapters.freecad.host import create_project_document
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import SaveProject
+
+panel = None
+timer = None
+started = time.monotonic()
+report = {
+    "kind": "native capture supporting Terra manual terminal observation",
+    "status": "PENDING",
+    "pid": os.getpid(),
+    "max_history_lines": 0,
+    "observed_grid_sizes": [],
+    "known_markers": [],
+}
+
+
+def finish():
+    timer.stop()
+    if panel:
+        panel.end()
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    report["status"] = "CAPTURED" if "error" not in report else "FAIL"
+    (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+    QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+def poll():
+    try:
+        if panel.terminal is not None:
+            terminal = panel.terminal
+            report["shell_pid"] = terminal.shell_pid
+            report["session_directory"] = str(terminal.directory)
+            grid = [terminal.value("rows"), terminal.value("columns")]
+            if grid not in report["observed_grid_sizes"]:
+                report["observed_grid_sizes"].append(grid)
+            report["max_history_lines"] = max(
+                report["max_history_lines"], terminal.value("history_lines")
+            )
+            # Only allowlisted generated markers, never raw terminal/auth text.
+            text = terminal.history()
+            for marker in (
+                "MANUAL_PTY_OK",
+                "MANUAL_EDIT_OK",
+                "TUI17_READY",
+                "MANUAL_INTERRUPT_OK",
+            ):
+                if (
+                    re.search(r"(?m)^\s*" + marker + r"\s*$", text)
+                    and marker not in report["known_markers"]
+                ):
+                    report["known_markers"].append(marker)
+        if (work / "finish").exists() or time.monotonic() - started > 600:
+            report["terminal_dock_count"] = len(
+                Gui.getMainWindow().findChildren(
+                    QtWidgets.QDockWidget, terminal_panel.PANEL_ID
+                )
+            )
+            finish()
+    except Exception:
+        report["error"] = traceback.format_exc()
+        finish()
+
+
+def start():
+    global panel, timer
+    try:
+        Gui.activateWorkbench("AeroWorkbench")
+        create_project_document("TerminalManualProject")
+        dispatcher = create_dispatcher()
+        state = dispatcher.execute(GetProjectState())
+        path = work / "project with spaces" / "terminal.FCStd"
+        result = dispatcher.execute(SaveProject(str(path), state.data.revision.id))
+        assert result.status == "ok", result.to_dict()
+        terminal_panel.show_terminal()
+        panel = terminal_panel._panel
+        timer = QtCore.QTimer(Gui.getMainWindow())
+        timer.setInterval(100)
+        timer.timeout.connect(poll)
+        timer.start()
+        (work / "ready").write_text("Terra may use terminal controls")
+    except Exception:
+        report["error"] = traceback.format_exc()
+        (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+        Gui.getMainWindow().close()
+
+
+QtCore.QTimer.singleShot(500, start)

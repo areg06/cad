@@ -986,3 +986,57 @@ authorizes its fixture. Generic structured MCP forms support Decline only; secre
 input/auth collection and persistent grants are not implemented. Event loss or
 malformed streams require reconnect and fresh state; no automatic work replay.
 Retention bounds are not OS process-memory limits. Next eligible prompt:17.
+
+## Prompt 17 - Real embedded native terminal
+
+Date: 2026-11-15. Status: PASS. Prerequisite16 accepted before the dependency spike.
+
+Changed: native QTermWidget2.5.0 source/C-ABI build, optional local dependency
+installer, host terminal dock/command, POSIX owned-session cleanup, native
+spike/acceptance/manual harnesses, dependency register, README and docs/terminal.md.
+No extra Qt/PySide runtime or WebEngine is installed into the host.
+
+- PASS (dependency/build): precompiled PySide terminal wheel cannot load this
+  conda-style Qt layout/ABI; bundled WebEngine stubs also fail actual import for
+  missing underlying libraries. These rejected candidates are explicit. Built
+  maintained QTermWidget2.5.0 against matching SDK headers and existing host
+  Qt6.11.3/moc/uic with one compiler:24.16s, measured peak RSS257163264 bytes.
+  Optional ~800KiB output/resources live under ignored .deps; pinned source/SDK
+  hashes and loader binary/source guards make the local build reviewable.
+- PASS (actual GUI-API/PTY): final host PID18947 allocates a real tty, executes
+  shell/Codex0.169 version, edits input with DEL, runs fullscreen vi, resizes
+  columns85→105 with actual stty18×105, interrupts foreground sleep, and maintains
+  bounded2000-line history. Moving the visible scrollbar changes rendered text.
+  Close kills owned shell18949/job18959 while a separate owned test process
+  survives. One host QtCore image, GUI normal exit0. Complete before/after RSS
+  328957952→358498304 and footprint437617840→452166904 bytes are snapshots, not
+  a per-widget physical-memory or leak guarantee.
+- PASS (native integration regression): CAD single-key shortcut interception
+  caused a reproducible Qt keyboard test failure. A renderer-scoped event filter
+  accepts ShortcutOverride and forwards only its keys through public QTermWidget
+  sendKeyEvent; unrelated host widgets retain shortcuts. Native regression and
+  accepted override now pass. Accessible line entry feeds the same PTY separately.
+- PASS (Terra actual controls): correct saved-project cwd with spaces, shell
+  Start/End/restart; real interactive Codex TUI replies TUI17_READY and Ctrl-C
+  returns to shell. After shortcut fix direct renderer typing gives all three
+  expected markers, actual Backspace editing and keyboard Ctrl-C of sleep30 work
+  without lost characters. seq1..120 displays79–120; dragging scrollbar shows
+  36–78. Final shell ended. Earlier dropped-input/floating-focus observations are
+  retained as history; manual width dragging remains unverified, separate from
+  measured native resize/stty. One terminal dock observed.
+- PASS (checks/preservation):74 focused/core tests on developer and embedded
+  Python; separate SDK protocol test passes. Lint/format92 Python files, terminal
+  macro checks and diff checks pass. Exact original profiles restored/inactive.
+  Deep signature check initially found264 added .pyc files; only those reported
+  cache files were preserved outside the app. Original resources unchanged and
+  repeated deep/strict codesign exits0. No credential/config/auth copy or design
+  upload, external Terminal substitution or manufacturing action.
+
+Evidence: docs/evidence/prompt17-dependency-spike.json, prompt17-live-terminal.json,
+prompt17-manual-terminal.json and prompt17-host-preservation.json. The generated
+CLI wrapper disables tools/connectors per process and uses existing login; its
+normal Codex conversation storage is distinct from app-server state. Failed
+loader/keyboard runs remain in ignored tmp. Limitations: exact tested native
+Qt/architecture requires rebuild/retest on host upgrade; source/package licensing
+and redistribution are later gates. No OS cap on arbitrary shell jobs or promise
+for uncontrolled external CAD edits. Next eligible prompt:18.

@@ -1,0 +1,85 @@
+"""Actual native terminal/PTY dependency and own-process memory spike."""
+
+import json
+import os
+import re
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad.terminal_native import NativeTerminal
+from aeroworkbench.adapters.process_metrics import own_process_memory
+
+report = {"status": "FAIL", "kind": "actual native QTermWidget2.5/PTY memory spike"}
+terminal = None
+dock = None
+
+
+def finish():
+    if terminal is not None:
+        terminal.close()
+    report["after_close"] = own_process_memory()
+    (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+    QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+def inspect():
+    try:
+        text = [line.strip() for line in terminal.history().splitlines()]
+        report["pty_marker_found"] = "AWB_PTY_OK" in text
+        report["ansi_marker_found"] = "AWB_ANSI_OK" in text
+        report["tty"] = [
+            line for line in text if re.fullmatch(r"/dev/ttys[0-9]+", line)
+        ]
+        report["cwd_marker_found"] = str(terminal.directory) in text
+        report["after"] = own_process_memory()
+        report["columns"] = terminal.value("columns")
+        report["rows"] = terminal.value("rows")
+        assert report["pty_marker_found"] and report["ansi_marker_found"]
+        assert report["tty"] and report["cwd_marker_found"]
+        assert report["columns"] > 10 and report["rows"] > 2
+        report["status"] = "PASS"
+    except Exception:
+        report["error"] = traceback.format_exc()
+    finish()
+
+
+def start():
+    global terminal, dock
+    try:
+        Gui.activateWorkbench("AeroWorkbench")
+        report["before"] = own_process_memory()
+        report["qt"] = QtCore.qVersion()
+        dock = QtWidgets.QDockWidget("Native terminal spike", Gui.getMainWindow())
+        dock.setObjectName("AeroTerminalSpike")
+        terminal = NativeTerminal(dock)
+        dock.setWidget(terminal.widget)
+        Gui.getMainWindow().addDockWidget(QtCore.Qt.BottomDockWidgetArea, dock)
+        dock.show()
+        directory = work / "project with spaces"
+        directory.mkdir(exist_ok=True)
+        report["shell_pid"] = terminal.start(directory, clean=True)
+        report["shell_is_session_leader"] = (
+            os.getsid(terminal.shell_pid) == terminal.shell_pid
+        )
+
+        def send():
+            terminal.send(
+                "printf 'AWB_PTY_OK\\n'\n/usr/bin/tty\n/bin/pwd\n"
+                "printf '\\033[32mAWB_ANSI_OK\\033[0m\\n'\n"
+            )
+            QtCore.QTimer.singleShot(1500, inspect)
+
+        QtCore.QTimer.singleShot(500, send)
+    except Exception:
+        report["error"] = traceback.format_exc()
+        finish()
+
+
+QtCore.QTimer.singleShot(500, start)

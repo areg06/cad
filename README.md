@@ -35,8 +35,11 @@ geometry checks. See [recipes](docs/mechanical-recipes.md) and
 [example files](examples/recipes/README.md).
 An external [MCP command service](docs/mcp-service.md) now controls the live host
 through a private GUI-thread bridge; all eight tools passed actual SDK/FreeCAD
-checks. The embedded Codex assistant is the next task. FreeCAD and solver packages are not
-Python dependencies of the core.
+checks. The supported [Codex app-server adapter](docs/app-server.md) and docked
+[assistant panel](docs/assistant-panel.md) pass real model/CAD/Stop checks. The
+optional [native PTY terminal](docs/terminal.md) builds maintained QTermWidget
+against the existing host Qt. FreeCAD and solver packages are not Python
+dependencies of the core.
 
 ## Develop the core
 
@@ -66,8 +69,9 @@ Never install a second Qt into FreeCAD.
 | `adapters/codex` | Codex protocol/process integration |
 | `workers` | Background job contracts, with one heavy worker by default |
 
-The FreeCAD adapter contains the host integration. The Codex package and solver
-worker processes remain for later numbered tasks; host-free resource admission
-and tessellation-cache policy already live under workers.
+The FreeCAD adapter contains the host integration. The Codex adapter speaks the
+supported app-server protocol; the terminal has its own shell/PTY state. Solver
+workers remain for later numbered tasks. Host-free resource admission and
+tessellation-cache policy live under workers.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

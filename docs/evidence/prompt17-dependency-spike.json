@@ -1,0 +1,109 @@
+{
+  "kind": "actual dependency/loader/build spikes",
+  "native_wheel": {
+    "status": "BLOCKED candidate, superseded by source build",
+    "download": {
+      "version": "0.6.6.11.2",
+      "filename": "pyside6_qtermwidget-0.6.6.11.2-cp313-cp313-macosx_11_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/bb/1d/23a1e036a071c0e6131c4dcc347d7ef4be38528f957c54195e4ba01b351a/pyside6_qtermwidget-0.6.6.11.2-cp313-cp313-macosx_11_0_arm64.whl",
+      "sha256": "0a4ab0c4c38334effd0fddd623b18631da75eab2bbe02d619bc430a0c541fa04",
+      "bytes": 334759,
+      "requires_dist": [
+        "PySide6==6.11.2",
+        "PySide6_Essentials==6.11.2",
+        "shiboken6==6.11.2"
+      ]
+    },
+    "observed_loader_error": "Missing @rpath/QtWidgets.framework/Versions/A/QtWidgets; host uses libQt6*.dylib and cpython-313 PySide ABI"
+  },
+  "web_candidate": {
+    "status": "FAIL",
+    "kind": "native QtWebEngine/xterm memory spike, no PTY",
+    "pid": 15098,
+    "qt": "6.11.3",
+    "before": {
+      "rss_bytes": 303497216,
+      "physical_footprint_bytes": 377275568,
+      "lifetime_peak_rss_bytes": 320880640,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    "children_before": [
+      {
+        "pid": 15103,
+        "rss_bytes": 1703936
+      }
+    ],
+    "error": "ImportError: bundled QtWebEngineWidgets binding cannot load absent @rpath/libQt6WebEngineWidgets.6.dylib"
+  },
+  "native_source": {
+    "status": "PASS",
+    "qtermwidget": "2.5.0",
+    "qt": "6.11.3",
+    "build_exit_code": 0,
+    "serial_compilation": true,
+    "initial_build_seconds": 24.16,
+    "initial_build_peak_rss_bytes": 257163264,
+    "sdk_extracted_file_bytes": 275688592,
+    "runtime_spike": {
+      "status": "PASS",
+      "kind": "actual native QTermWidget2.5/PTY memory spike",
+      "before": {
+        "rss_bytes": 315179008,
+        "physical_footprint_bytes": 376784048,
+        "lifetime_peak_rss_bytes": 322289664,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "qt": "6.11.3",
+      "shell_pid": 16319,
+      "shell_is_session_leader": true,
+      "pty_marker_found": true,
+      "ansi_marker_found": true,
+      "tty": [
+        "/dev/ttys002"
+      ],
+      "cwd_marker_found": true,
+      "after": {
+        "rss_bytes": 326811648,
+        "physical_footprint_bytes": 361137328,
+        "lifetime_peak_rss_bytes": 327073792,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "columns": 244,
+      "rows": 9,
+      "after_close": {
+        "rss_bytes": 326811648,
+        "physical_footprint_bytes": 361137328,
+        "lifetime_peak_rss_bytes": 327073792,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    "current_build_manifest": {
+      "qtermwidget": "2.5.0",
+      "qt": "6.11.3",
+      "architecture": "arm64",
+      "host_resources": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources",
+      "resource_dir": "/Users/aregkhachatryan/Desktop/CAD/.deps/terminal-native",
+      "library_sha256": "8155e3d439d69df08e5b6eca2cb0789f4bb631ea76cf7c4da1bf4d7de1e853f8",
+      "shim_sha256": "cbf5582b7cfe9276f8302af00cc535423de752191c26fc56e9ce0cc74eaafa54",
+      "dependency_sources": {
+        "qtermwidget.tar.gz": {
+          "url": "https://api.github.com/repos/lxqt/qtermwidget/tarball/2.5.0",
+          "sha256": "1858e122f0e09e4aef1c016e7e5039bae014fe56b2ed9a048ca5f49d8a39e890"
+        },
+        "qt-sdk.conda": {
+          "url": "https://conda.anaconda.org/conda-forge/osx-arm64/qt6-main-6.11.3-pl5321h5e99df6_1.conda",
+          "sha256": "fbff9ab420475d84097327a7a58a74fda0d5c6041cdac6884cb7e5b03b60c74e"
+        }
+      }
+    }
+  },
+  "limits": [
+    "No running WebEngine cost/result claimed; its import failed",
+    "Current complete native terminal acceptance supersedes the initial minimal spike",
+    "No general memory-leak or OS/cross-process resource cap claimed"
+  ]
+}
