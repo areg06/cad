@@ -1,0 +1,55 @@
+"""Actual saved-revision BREP extraction; console API, no manual GUI claim."""
+
+import sys
+sys.dont_write_bytecode = True
+import hashlib
+import json
+import os
+import resource
+import traceback
+from pathlib import Path
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad.durability import register_proxy_types
+from aeroworkbench.adapters.freecad.host import diagnostics
+from aeroworkbench.adapters.freecad.meshing import capture_wing_surface
+from aeroworkbench.domain.jobs import canonical
+from aeroworkbench.domain.manifest import Manifest
+from aeroworkbench.domain.model import Project, WingComponent
+
+report = {"status": "FAIL", "kind": "actual native console geometry capture, no GUI observation",
+          "host": diagnostics()}
+doc = None
+try:
+    path = root / "examples/release-v0.1/project/release.awb.json"
+    manifest = Manifest.from_json(path.read_text())
+    native = path.parent / manifest.native_filename
+    before = hashlib.sha256(native.read_bytes()).hexdigest()
+    assert before == manifest.native_sha256
+    register_proxy_types()
+    doc = App.openDocument(str(native))
+    doc.recompute()
+    project = Project.from_json(doc.AeroProject.ProjectJSON)
+    assert project.id == manifest.project.id
+    assert project.geometry.to_dict() == manifest.project.geometry.to_dict()
+    component = next(c for c in project.geometry.components if isinstance(c, WingComponent))
+    source, brep = capture_wing_surface(doc, project, component)
+    (work / "surface.brep").write_bytes(brep)
+    (work / "geometry.json").write_text(canonical(project.geometry.to_dict()))
+    (work / "source.json").write_text(json.dumps(source.to_dict(), indent=2) + "\n")
+    assert hashlib.sha256(native.read_bytes()).hexdigest() == before
+    report.update(status="PASS", source=source.to_dict(), source_native_sha256=before,
+                  source_manifest_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                  component=component.to_dict(), native_source_unchanged=True)
+except Exception:
+    report["error"] = traceback.format_exc()
+finally:
+    if doc is not None:
+        App.closeDocument(doc.Name)
+    report["peak_host_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    (work / "native-report.json").write_text(json.dumps(report, indent=2) + "\n")
+    print("NATIVE_MESH_SOURCE", report["status"])

@@ -1046,3 +1046,25 @@ this is same-data arithmetic, not another CFD code or experimental agreement.
 and host/source preservation pass. UI supports no new SU2 result tab yet. Continue
 30 from this documented reference-adapter checkpoint, retaining the failed
 convergence/physical-validation limits in subsequent work.
+
+## 2026-11-16 - Preregister30's bounded wing mesh and wall-model scope
+
+Use the saved selected Wing outer solid, not mechanical/assembly internals or a
+substituted analytical airfoil. Preserve source/revision/component/hash and actual
+BREP measurements. SourceCAD-FLUmm→CFDaft/right/upm uses Rz(pi)*.001; landmark
+metadata is separately explicit CFDm. Core aircraft/CAD Frame enum remains two
+frames; portable JobSpec supports the new explicit analysis-frame identifier.
+
+Use native pinned Gmsh4.15.2/OCC7.8.1 in an isolated external worker. Assign stable
+semantic physical fluid/wall/farfield groups after Boolean classification and
+independently read exported SU2 cells/tags/volumes. Fixed tiny coarse/fine plan
+45f4cc9f…01e691 precedes any mesh. Actual Euler/slip geometric node-size targets
+are distinct from physical y+/boundary-layer requirements. Do not add viscosity/
+flow/model inputs that were not selected. Record the separate SYNTHETIC friction
+estimate only as planning, including SU2's vertex-based first-node convention.
+
+EvaluateGmsh3D BL capabilities honestly:2D BoundaryLayer field alone is inadequate;
+3D geo.extrudeBoundaryLayer exists, but its rounded example proves no automatic
+robustness for this sharp322face wing. If actual requirements cannot be met,
+record exact limits and use the bounded nativeSU2 external/import validator.
+Do not loosen criteria after viewing a mesh or promise arbitrary-aircraft CFD.

@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-15T21:52:27.190014+00:00",
+  "scope": "Prompt30 independent source/feasibility research only; no Gmsh engine, geometry import, mesh generation or SU2 run by this agent",
+  "playbook": {
+    "source": "/Users/aregkhachatryan/Downloads/aviation_cad_codex_prompt_playbook.pdf",
+    "page": 35,
+    "local_complete_page_text": "playbook-page35.txt",
+    "local_render": "playbook-page35.png",
+    "gate_paraphrase": "Demonstrate a usable labeled fluid mesh, or precisely document a meshing limitation; assess geometry validity, boundary identities, BL requirements and SU2 export; coarse-to-fine tiny fixture under resource limits. Generic tetra refinement is not viscous BL evidence."
+  },
+  "version": {
+    "chosen": "Gmsh4.15.2, stable2026-03-24",
+    "homepage": "https://gmsh.info/",
+    "source_archive": "https://gmsh.info/src/gmsh-4.15.2-source.tgz",
+    "published_checksum_url": "https://gmsh.info/src/gmsh-4.15.2-source.tgz.sha256",
+    "source_archive_sha256": "be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e",
+    "source_archive_bytes": 18496049,
+    "release_tag_reference": "gmsh_4_15_2; GitLab raw access returned challenge HTML; exact commit not independently resolved, so source archive SHA is authoritative identity",
+    "api_sha256": "f4b0935cebde899750293d87a643090e5ea33c9b18d249267f507db68a0e01c3",
+    "runtime_agent_observation": "Native macOS ARM SDK4.15.2, OCC7.8.1 API initialization/finalization verified separately; API and LICENSE hashes match source. Actual mesh/export not implied by probe.",
+    "runtime_receipt": ".deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk/runtime.json",
+    "runtime_receipt_sha256_reported": "05bb8d7677b0a0a5fa2f9273464105c46ea0355491ce68b7b8fccb727f2a578b",
+    "runtime_cli_correction": "Released binary warns -noenv and -nolocale unknown despite current manual. Runtime agent verified supported -nopopup/-nt1. Use initialize(readConfigFiles=False,run=False), serial options, and actual runtime logs as authority."
+  },
+  "license": {
+    "source": "LICENSE.txt:1-21",
+    "source_sha256": "32085d8c954e2e22dc667c089f360049e8f1af955f946fb0a18f29d70390276a",
+    "terms": "GPL version2 or later, with stated exception for combining standard Netgen, METIS, OpenCASCADE and ParaView under their respective licenses",
+    "scope": "Local isolated SDK usage only. No purchase, external upload or distribution authorized or performed."
+  },
+  "exact_verified_APIs": [
+    {
+      "name": "gmsh.initialize(argv=[],readConfigFiles=True,run=False,interruptible=True)",
+      "use": "Set readConfigFiles=False and run=False for controlled external worker; serial engine settings. Do not run GUI."
+    },
+    {
+      "name": "gmsh.model.occ.importShapes(fileName,highestDimOnly=True,format=\"\")",
+      "source": "gmsh-api.py:8920+; GModelIO_OCC.cpp:4809-4897",
+      "return": "list[(dim,tag)]",
+      "use": "format=\"brep\"; require actual dimension3 solid result(s), not merely a surface shell. Returned tags are local CAD identity, not stable semantic region names."
+    },
+    {
+      "name": "gmsh.model.occ.dilate(dimTags,x,y,z,a,b,c)",
+      "source": "gmsh-api.py:8682+",
+      "use": "Center0 and a=b=c=.001 to convert known mm BREP coordinates to meters exactly once."
+    },
+    {
+      "name": "gmsh.model.occ.rotate(dimTags,x,y,z,ax,ay,az,angle)",
+      "source": "gmsh-api.py:8647+",
+      "use": "Angle radians. Rotate pi about origin,+Z for CAD FLU\u2192CFD aft/right/up, provided source sidecar explicitly confirms CAD FLU."
+    },
+    {
+      "name": "gmsh.model.occ.addBox(x,y,z,dx,dy,dz,tag=-1)",
+      "use": "Create farfield in already converted meter frame; full closed wing strictly inside a box is simplest bounded spike."
+    },
+    {
+      "name": "gmsh.model.occ.cut(objectDimTags,toolDimTags,tag=-1,removeObject=True,removeTool=True)",
+      "source": "gmsh-api.py:8530+",
+      "return": "(outDimTags,outDimTagsMap)",
+      "use": "Subtract wing volume(s) from box. Require one valid positive fluid volume and preserve measured before/after volume/area evidence. Remove solid tools from export. Mapping concerns CAD entities and does not make pre-cut surface tags stable."
+    },
+    {
+      "name": "gmsh.model.occ.synchronize()",
+      "source": "gmsh-api.py:9296+",
+      "use": "Call before non-OCC model queries and physical grouping."
+    },
+    {
+      "name": "gmsh.model.getBoundary(dimTags,combined=True,oriented=False,recursive=False)",
+      "source": "gmsh-api.py:1099+",
+      "use": "Query actual fluid boundary. For signed incidence use oriented=True and abs(tag) for membership; classify every resulting face, no unlabeled remainder."
+    },
+    {
+      "name": "gmsh.model.addPhysicalGroup(dim,tags,tag=-1,name=\"\")",
+      "source": "gmsh-api.py:959+",
+      "use": "Explicit unique integer tags plus ASCII names after boolean/classification: physical volume fluid and surfaces wall/farfield/(symmetry if actually used)."
+    },
+    {
+      "name": "gmsh.model.occ.getMass(dim,tag),getCenterOfMass(dim,tag); gmsh.model.getBoundingBox(dim,tag)",
+      "source": "gmsh-api.py:9162+,9190+,1234+",
+      "use": "Check volume and face area, source/transformed bounds and classification. CAD bounding boxes carry tolerance; do not compare plane coordinates with exact float equality."
+    },
+    {
+      "name": "gmsh.model.mesh.getElements(dim=-1,tag=-1),getNodes(...),getElementQualities(elementTags,qualityName=\"minSICN\",task=0,numTasks=1)",
+      "source": "gmsh-api.py:2794+,2468+,3190+",
+      "use": "Get connectivity and diagnostics: minSICN,minDetJac,volume,minEdge,maxEdge are documented quality names. Need independent SU2 verification as well."
+    },
+    {
+      "name": "gmsh.model.mesh.generate(3); gmsh.write(\"mesh.su2\")",
+      "use": "Actual expensive generation owned by parent, one heavy job. Source supports suffix-selected SU2 output; runtime help advertises SU2, actual mesh/export remains to be demonstrated."
+    },
+    {
+      "name": "gmsh.model.geo.extrudeBoundaryLayer(dimTags,numElements=[1],heights=[],recombine=False,second=False,viewIndex=-1)",
+      "source": "gmsh-api.py:6214-6256",
+      "return": "outDimTags for topological/discrete extruded entities",
+      "use": "3D normal extrusion supported. Heights are cumulative, not per-layer thicknesses; recombine=True makes layers recombined. Requires separate layer/core topology and direction/collision/quality verification."
+    }
+  ],
+  "geometry_and_units": {
+    "BREP_units": "BREP import branch calls BRepTools::Read directly. STEP/IGES branches call setTargetUnit, BREP branch does not. Treat BREP coordinates as unitless with mandatory source unit metadata, not inferred SI.",
+    "source": "GModelIO_OCC.cpp:4823-4826 versus4830/4856; final import applies Geometry.OCCScaling and optional healing at4886-4892.",
+    "explicit_scaling": "Keep Geometry.OCCScaling=1 and Mesh.ScalingFactor=1 when applying occ.dilate(.001); do not also use export-time scaling. Disable/record automatic healing if preserving original geometry; invalid source should fail rather than silently close unknown gaps.",
+    "frame_matrix_from_CAD_FLU": "diag(-1,-1,+1), determinant+1, followed by meter scale. p_cfd=(-x_cad,-y_cad,+z_cad)*.001.",
+    "frame_warning": "Rz(pi) applied directly to canonical aircraft_frd would preserve z-down and be the wrong metadata for aft/right/up. Project domain/frames.py aircraft\u2192CAD conversion is (x,-y,-z), so combined canonical aircraft\u2192CFD is (-x,+y,-z)*.001.",
+    "checks_before_meshing": [
+      "Source project/revision/component/BREP SHA and sidecar unit/frame identity",
+      "Exported source is closed, nondegenerate solid; import result dimension3 and positive mass",
+      "Transformed LE/TE/span/up landmarks and bounding boxes agree with explicit matrix",
+      "Length scale.001, area scale1e-6 and volume scale1e-9, rotation preserves signed volume",
+      "Wing strictly inside full farfield, or explicitly intersect/trim half-domain for symmetry",
+      "Boolean fluid count1, volume>0, Vfluid\u2248Vbox\u2212Vwing, all actual boundary surfaces classified",
+      "No silent automatic surface rebuilding, gap healing or generated-profile substitution"
+    ]
+  },
+  "region_identity": {
+    "strategy": "Semantic names and explicit physical IDs are stable output identities; raw OCC entity tags may change after booleans. Assign groups after cut/synchronize using returned fluid boundary and geometric/source signatures.",
+    "full_wing": "With a closed wing strictly inside a known box, farfield faces lie entirely on the six known planes; wing boundary is interior and must also match source wing area/signatures. Reject ambiguous/unclassified faces and overlaps. No symmetry label is needed for a full-wing/full-domain mesh.",
+    "half_wing": "A root/symmetry plane is only appropriate for a genuinely cut half-domain and compatible symmetric operating state. A wing root cap is not automatically a fluid symmetry face. The symmetry fluid face must contain the correct wing cross-section hole, and wall must exclude the buried root cap.",
+    "physical_groups": [
+      {
+        "dimension": 3,
+        "name": "fluid",
+        "example_tag": 1
+      },
+      {
+        "dimension": 2,
+        "name": "wall",
+        "example_tag": 11
+      },
+      {
+        "dimension": 2,
+        "name": "farfield",
+        "example_tag": 12
+      },
+      {
+        "dimension": 2,
+        "name": "symmetry",
+        "example_tag": 13,
+        "conditional": true
+      }
+    ],
+    "classification_tolerance": "Choose and record a meter-space geometric tolerance consistent with OCC bounding-box gaps and model scale before outputs; do not use exact zero or assume CAD bbox values are exact."
+  },
+  "SU2_export_source_facts": {
+    "source": "GModelIO_SU2.cpp; MElement.cpp:2046-2055; MVertex.cpp:396-406",
+    "volume_physical_group_required": "If any physical groups exist and SaveAll is false, only physical volumes emit3D cells. Boundary groups alone therefore produce NELEM=0. Define fluid physical group; prefer Mesh.SaveAll=0 to exclude stray CAD tools.",
+    "marker_names": "Only physical groups of dimensionNDIME\u22121 become markers. Names are physical group names; absent name falls back PhysicalSurfaceN; spaces become underscores. Use unique single-token ASCII names and explicit IDs; file order is integer physical-group order.",
+    "empty_group_hazard": "NMARK equals number of physical boundary groups, but records for groups with0mesh elements are skipped. Require all groups nonempty before export and independent count/coverage after export.",
+    "node_identity": "Writer gathers only vertices of exported volume cells, assigns new indices, writes nodeIDs0..N\u22121; do not assume SU2 nodeID equals Gmsh API node tag. Preserve mapping by emitted coordinate/connectivity signatures with writer precision.",
+    "cell_order": "MElement::writeSU2 uses VTK element identifiers and getVertexVTK ordering; volume records append0-based elementID, boundary records do not.",
+    "coordinate_precision": "MVertex::writeSU2 writes %.16g for each coordinate, then native0-based ID; a trailing space can occur in element records.",
+    "type_mapping": {
+      "gmsh_first_order_triangle": 2,
+      "SU2_triangle": 5,
+      "gmsh_first_order_tetrahedron": 4,
+      "SU2_tetrahedron": 10,
+      "SU2_hexahedron": 12,
+      "SU2_prism": 13,
+      "SU2_pyramid": 14
+    },
+    "scope_for_initial_spike": "First-order tetrahedra only if parent selects Mesh.ElementOrder=1 and unrecombined3D mesh. This scope excludes accepting hybrid prism/hex BL meshes until independently supported and verified."
+  },
+  "independent_SU2_verification": [
+    "Bound file bytes, rows, node/cell/marker counts; exact NDIME3 and expected first-order supported types; finite coordinates; strict unique sequential or explicitly mapped node/cell IDs and in-range connectivity.",
+    "Reject repeated vertices, duplicate tetrahedra/triangles, zero or negative determinant cell volumes and nonfinite area/volume arithmetic; report min/max volumes and shape metrics.",
+    "Build all tetra faces independently. Interior faces have incidence2, exterior faces1, none>2. Every exported marker triangle must match one true exterior face; every exterior face appears exactly once in exactly one semantic group.",
+    "Check tetra adjacency gives one connected fluid cell component. Reject orphan volume nodes and duplicated nodes/surface facets; preserve raw bytes and semantic signatures.",
+    "Check farfield coordinate planes and extents against meter-space domain metadata, wall nodes/facets against transformed source wing signatures and expectedarea/bounds, symmetry only if modeled. Verify marker areas/counts and disjoint facet sets.",
+    "Compare total positive tetra volume with independently oriented closed-boundary signed volume to roundoff using the same polyhedral mesh. Derive outward face orientation from each unique adjacent positive tetra rather than trusting marker winding.",
+    "Compare polyhedral mesh fluid/wing volumes and surface approximation against OCC source separately with a predeclared geometric discretization tolerance; curved CAD\u2192triangle error is not expected to be zero. Inspect coarse-to-fine deviation trends without calling them solution/grid-convergence validation.",
+    "Cross-check Gmsh API element counts/quality/area/volume with independent exported file measurements after accounting for SU2 renumbering. A successful writer exit or file extension is not an export/validity pass."
+  ],
+  "boundary_layer_feasibility": {
+    "BoundaryLayer_field": "The mesh-size BoundaryLayer field is explicitly2D-only in the4.15.2 manual. Ordinary Distance/Threshold tetra refinement is isotropic mesh sizing, not evidence of a viscous BL mesh.",
+    "three_dimensional_capability": "3D topological normal extrusion exists via model.geo.extrudeBoundaryLayer. The official naca_boundary_layer_3d.py builds OCC wing surfaces and then calls the built-in geo API on them, so OCC-based surfaces are not categorically unsupported.",
+    "official_example_scope": "Special NACA0012 wing with rounded TE and rounded tip, explicit layer heights and manually constructed symmetry plane/farfield/core volume. It demonstrates a tool capability, not automatic robustness for arbitrary imported CAD or our sharp/tapered wing.",
+    "example_source": "naca_boundary_layer_3d.py:100-178; copied unmodified from release archive. Its exampleN10/r2/firstheight1.7e-5 are not adopted as target settings.",
+    "necessary_actual_spike_checks": [
+      "Layer extrusion points into fluid, not into wing; direction follows signed source normals and must be checked",
+      "Every intended viscous wall has first-layer coverage; no gaps at LE/TE/root/tip and no negative or intersecting layers",
+      "Measured first off-wall node distance, actual layer counts, adjacent height ratios and total thickness distributions",
+      "Positive Jacobians/signed volumes, acceptable skewness/nonorthogonality and retained surface fidelity; prism/transition/tet connectivity closes",
+      "Layer envelope and core volume conform, wall/farfield/symmetry identities survive merge/export",
+      "For an eventual viscous solve, actual Y_PLUS and solver/model-specific wall-resolution diagnostics; geometrical target alone is a prediction, not achieved flow y+"
+    ],
+    "conservative_current_claim": "Demonstrate geometry\u2192labeled inviscid Euler/slip fluid tetra mesh if feasible; explicitly retain unverified viscous BL limitations. A precise automatic imported-wing BL limitation can satisfy page35 without changing wall treatment to fabricate adequacy."
+  },
+  "wall_treatment_and_spacing": {
+    "current_solver_scope": "Prompt29 established only fixed2D inviscid EULER adapter and preserved a separate nonconvergence FAIL. For an Euler feasibility mesh choose inviscid slip wall; no viscous shear/BL/y+ exists, so near-wall tetra size is a geometric/surface-resolution input, not y+ adequacy. No3D flow conditions or RANS model have been selected by this research agent.",
+    "future_candidate_not_selected": "For a future wall-resolved SA/SST RANS workflow, explicitly select no-slip adiabatic/specified-temperature wall and no wall functions, with a stated target such as y+1; this requires new explicit U,rho,mu,temperature/model/reference inputs and actual later y+ verification. Wall functions are a different chosen model, not an automatic escape from failed layer generation.",
+    "source_formula": "SU2v8.6.0 CFVMFlowSolverBase.inl:2632-2637 computes u_tau=sqrt(abs(tau_wall)/rho), y_plus=y_wall*u_tau*rho/mu. Its friction coefficient normalization is tau/q_inf (lines2478,2626-2628). Therefore for declared estimateCf: u_tau=U_inf*sqrt(Cf/2), y_target=yplus_target*mu/(rho*u_tau).",
+    "distance_convention": "SU2 finite-volume scheme is vertex-based. The source uses nearest interior-node wall distance (wall-function path reads normal-neighbor node). For a normally extruded first layer, first off-wall vertex is at h1\u2248y_target; do not blindly multiply by2 as for a cell-centered centroid assumption. Confirm actual postmesh normal distances.",
+    "layer_height_formula": "For growthr>0, first intervalh1 andN intervals: cumulative H_k=h1*(r^k\u22121)/(r\u22121), or k*h1 ifr=1. Pass cumulative heights and one element perinterval, e.g.numElements=[1]*N. Total layer thickness must be justified separately from actual expected BL thickness; y+ alone is insufficient.",
+    "illustrative_planning_calculation_ONLY": {
+      "classification": "SYNTHETIC ASSUMPTIONS; NOT selected3D case, measured atmosphere, CFD result or mesh acceptance target",
+      "U_inf_m_s": 30.0,
+      "rho_kg_m3": 1.225,
+      "mu_Pa_s": 1.7894e-05,
+      "assumed_Cf": 0.005,
+      "target_yplus": 1.0,
+      "nu_m2_s": 1.4607346938775508e-05,
+      "u_tau_m_s": 1.5,
+      "first_off_wall_node_distance_m": 9.738231292517005e-06,
+      "tau_assumption": "Cf is a declared guess, not an experimentally fitted result or universal correlation. Must be replaced/justified for chosen case and checked after solving."
+    },
+    "missing_for_actual_viscous_spacing": [
+      "Chosen actual flow state, viscosity law, turbulence model and wall treatment",
+      "Skin-friction estimate or justified correlation and applicable regime",
+      "Boundary-layer thickness/total prism height, number of layers and growth constraints",
+      "Actual layer topology and diagnostics for selected wing, then actual flow y+"
+    ]
+  },
+  "external_import_fallback": {
+    "selected_supported_format_route": "Native ASCII SU2 with original node/cell connectivity and named wall/farfield/(symmetry) markers; include geometry revision/hash, meter/frame transform, solver/model/wall assumptions and layer metadata.",
+    "tool_capability_source": "Cadence Pointwise official SU2 exporter documents2D/3D unstructured export; SU2 official mesh documentation lists Pointwise and Gmsh nativeSU2 support. This names a documented external route only; no product was installed/purchased/used and no design was uploaded.",
+    "primary_urls": [
+      "https://www.cadence.com/doc/user-manual/file/export/cae/su2.html",
+      "https://su2code.github.io/docs_v7/Mesh-File/"
+    ],
+    "available_open_route": "Custom local Gmsh4.15.2 topological BL/core construction following official3Dexample, with selected CAD topology adaptation and validation, can be developed separately; it is not yet a generic importer or demonstrated on this wing.",
+    "current_SU2_binary_caveat": "Prompt29 SU2 was built with CGNS disabled. Do not offer CGNS ingestion by this captured binary without a separately configured/verified candidate runtime. Prefer nativeSU2.",
+    "acceptance_requirements": "AeroWorkbench external/import capability is pending until the actual external file passes bounded supported-cell parser, exact tag/connectivity/volume/frame checks, geometry binding and actual near-wall/layer diagnostics. A tetra-only parser cannot claim a prism/hex BL import pass. Never relabel unsupported/stripped hybrid cells as supported tetra output."
+  },
+  "pending_parent_work": [
+    "Bind selected CAD revision/component and explicit mm/cad_flu BREP metadata",
+    "Run actual modest isolated Gmsh import/cut/surface generation under measured resource limits",
+    "Assign semantic groups after booleans; independently verify exportedSU2",
+    "Run actual coarse-to-fine tiny fixture and retain resource/geometry/quality diagnostics",
+    "Choose/document Euler-only scope and precise remaining viscous BL limitation, or actually demonstrate an appropriate layered workflow",
+    "Record original page35 gate and observed evidence without inheriting prompt29 convergence or physical claims"
+  ]
+}

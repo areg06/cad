@@ -152,3 +152,29 @@ automated render6.11s, owned Blender lifetime peak277905408 bytes; actual native
 button run5.84s/290881536 bytes. One CPU thread and16samples at640×480. These are
 modest fixture observations, not larger-workload/combined-process memory caps.
 GPU choices remain untested/unselected. See [render integration](rendering.md).
+
+## Prompt29 native SU2 runtime
+
+SU2v8.6.0 arm64 serial runs from `.deps/su2-8.6.0-arm64/prefix/bin/SU2_CFD`.
+Actual help/source-compatible official21iteration reference and native stop
+checks pass. AppleClang16/SDK15.2/C++17/O2, MPI/OpenMP/AD disabled, with one verified
+include-search workaround and unchanged release sources. Binary SHA2686b806…70291b8;
+full bounded build receipt/source URLs/hashes in
+[native runtime evidence](evidence/prompt29-native-runtime.json).
+Separate1000iteration convergence FAIL and physical not_validated remain explicit;
+see [scope](su2-reference.md). Small native solves peak about38MB; this is not a
+full application memory budget. Corrected full compiler tree peaked about902MB
+sampled; no OS hard-memory cap is claimed.
+
+## Prompt30 mesher preparation
+
+Gmsh4.15.2 official MacOSARM SDK is isolated at
+`.deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk`. Actual CLI/API4.15.2,
+OCC7.8.1, arm64 dylib/binary and strict signatures verified. Python3.13.0 can load
+the pinned SDK/lib/gmsh.py without a global installation/new environment.
+SDK hash/public checksum, source/API/license matches and exact supported query
+arguments are retained in [runtime record](../benchmarks/meshing/runtime.json).
+GPLv2-or-later with its named-library linking exception is recorded; no
+distribution/commercial-licensing conclusion or purchase is made. Mesh generation
+and SU2 export were unrun at this preparation checkpoint. One heavy process,
+normal system-pressure guard and explicit one-thread settings remain required.

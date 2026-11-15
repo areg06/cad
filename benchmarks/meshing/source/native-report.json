@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "kind": "actual native console geometry capture, no GUI observation",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "source": {
+    "geometry": {
+      "project_id": "5460d353-ed7f-4b14-bba3-55aaf6e31316",
+      "revision_id": "47cacf34-c6b9-4f0b-8ac9-029fb03b5ebc",
+      "sha256": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1",
+      "representation": "canonical_project_geometry",
+      "length_unit": "mm",
+      "frame": "aircraft_frd",
+      "angle_unit": "deg"
+    },
+    "component_id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+    "brep_sha256": "4e81448d74660e63792fe281a9851190034f197f5b59a1a7c06a46edef77914e",
+    "brep_bytes": 339846,
+    "bounds_cad_mm": [
+      -200.0000001,
+      -550.0000001,
+      -11.997686796253598,
+      1.0000000007157931e-07,
+      550.0000001,
+      11.997686796253598
+    ],
+    "center_cad_mm": [
+      -69.61935278738255,
+      1.7117263997862027e-15,
+      1.3857386501892378e-17
+    ],
+    "volume_mm3": 2346361.313076025,
+    "area_mm2": 361290.227866273,
+    "face_count": 322,
+    "edge_count": 720,
+    "min_edge_mm": 0.186899687335473,
+    "root_chord_mm": 200.0,
+    "landmarks": [
+      [
+        "right_root_le",
+        [
+          -0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      [
+        "right_root_te",
+        [
+          0.2,
+          -0.0,
+          0.0
+        ]
+      ],
+      [
+        "right_mid_le",
+        [
+          -0.0,
+          0.275,
+          0.0
+        ]
+      ],
+      [
+        "right_mid_te",
+        [
+          0.16,
+          0.275,
+          0.0
+        ]
+      ],
+      [
+        "right_tip_le",
+        [
+          -0.0,
+          0.55,
+          0.0
+        ]
+      ],
+      [
+        "right_tip_te",
+        [
+          0.12,
+          0.55,
+          0.0
+        ]
+      ],
+      [
+        "left_root_le",
+        [
+          -0.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      [
+        "left_root_te",
+        [
+          0.2,
+          -0.0,
+          0.0
+        ]
+      ],
+      [
+        "left_mid_le",
+        [
+          -0.0,
+          -0.275,
+          0.0
+        ]
+      ],
+      [
+        "left_mid_te",
+        [
+          0.16,
+          -0.275,
+          0.0
+        ]
+      ],
+      [
+        "left_tip_le",
+        [
+          -0.0,
+          -0.55,
+          0.0
+        ]
+      ],
+      [
+        "left_tip_te",
+        [
+          0.12,
+          -0.55,
+          0.0
+        ]
+      ]
+    ],
+    "source_frame": "cad_flu",
+    "source_length_unit": "mm",
+    "target_frame": "cfd_aft_right_up",
+    "target_length_unit": "m",
+    "landmark_frame": "cfd_aft_right_up",
+    "landmark_length_unit": "m"
+  },
+  "source_native_sha256": "d8a79d2304f10fbbbf22ca4ff21bbfb6b01eb0b283d7990a4c1ea0a707fffe7c",
+  "source_manifest_sha256": "197d1dc4be3ed6abfc0a81a170b9d0c3208662d0754c9d1961d87e9188a3efa3",
+  "component": {
+    "id": "79a0deba-08cd-4670-bff8-0823e1d83f84",
+    "name": "Wing",
+    "parameters": {
+      "total_span_mm": 1100.0,
+      "root_chord_mm": 200.0,
+      "tip_chord_mm": 120.0,
+      "sweep_deg": 0.0,
+      "dihedral_deg": 0.0,
+      "twist_deg": 0.0,
+      "airfoil": "0012"
+    },
+    "transform": {
+      "translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "roll_deg": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 0.0
+    }
+  },
+  "native_source_unchanged": true,
+  "peak_host_rss_bytes": 122617856
+}

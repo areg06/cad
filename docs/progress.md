@@ -2031,3 +2031,35 @@ runtime, no grid-convergence/experimental uncertainty/physical validation or
 skin-friction/aircraft-performance claim. Dimensional loads use explicit1m
 reference-span interpretation. Generic results UI still rejects this SU2 method;
 no remote execution/upload/publication/purchase/manufacturing. Next eligible:**30**.
+
+## Prompt30 - Geometry-to-mesh feasibility, preregistered
+
+Date:2026-11-16. Status:PENDING at the unrun native-meshing gate. Prerequisite29
+acceptedbbde46d; no converged-flow or physical claim is inherited from it.
+
+Actual Gmsh4.15.2/OCC7.8.1 official arm64 SDK/query/API compatibility/license
+checks PASS. Native source capturePASS extracts the exact selected saved wing
+from release.FCStd, source/manifest hashes unchanged,339846byte BREP4e81448d…77914e,
+322faces/720edges, volume2346361.313076025mm3. First native capturefailed on a
+Compound.CenterOfMass API assumption; installed Part tests/current native API
+use CenterOfGravity. Initial failure retained; final source03includes explicit
+landmarkCFD-metre declarations and unit/metadata consistency checks.
+
+Preregister plan45f4cc9f…01e691 before first mesh: full-wing Euler/slip scope,
+CAD-FLUmm→CFDaft/right/upm, explicit farfield, fixed physical fluid1/wall11/
+farfield12, coarsechord/8 then finechord/16 size targets, native512MiB/120s/one
+thread caps/normal pressure and independent volume/quality/tag/first-node checks.
+Y+N/A for actual Euler; separate explicit SYNTHETIC spacing example is not a
+selected viscous case. Gmsh3D topological BL exists; arbitrary imported sharp-wing
+layer normals/collisions/resolution remain unverified. No tetra-refinement BL claim.
+
+Portable reader9SYNTHETIC tests and meshing-domain9tests PASS, lint/format/syntax
+PASS. Tet/prism first-order support, exact prism-Jacobian extrema checks, topology/
+label coverage and off-wall NODE diagnostics are implemented, not yet a native
+mesh pass. Root geometry/domain/export, independent reader and isolated runtime/
+worker subtasks are delegated within30; one heavy mesh will run at a time.
+
+Changed: domain meshing/cfd analysis frame, native source capture, independent
+mesh parser/tests, preregistered source/research/runtime/plan and environment.
+Next action: coarse/fine native spike and independent SU2 verification, or exact
+documented limitation plus supported import route. Next eligible remains30.

@@ -14,6 +14,7 @@ MAX_INPUT_BYTES = 16 * 1024 * 1024
 FRAMES = {frame.value for frame in Frame} | {
     "airfoil_xy_aft_up",
     "openvsp_aft_right_up",
+    "cfd_aft_right_up",
 }
 UNITS = {
     "1",
