@@ -3,6 +3,7 @@
 from dataclasses import replace
 from pathlib import Path
 
+from aeroworkbench.adapters.codex.scope import TurnScope
 from aeroworkbench.adapters.local_bridge import CallQueue, LocalServer, error_result
 from aeroworkbench.commands.editing import ApplyEdits, CreateWing, EditWing, Undo
 from aeroworkbench.commands.exporting import ExportPart
@@ -13,7 +14,7 @@ from aeroworkbench.commands.inspection import (
     ProjectState,
     ValidateGeometry,
 )
-from aeroworkbench.domain.model import WingComponent, WingParameters
+from aeroworkbench.domain.model import Project, WingComponent, WingParameters
 from aeroworkbench.domain.validation import fields, new_id, number, stable_id
 
 from .host import ensure_main_thread
@@ -35,6 +36,7 @@ class NativeCommands:
         self.dispatcher = create_dispatcher()
         self.document = None
         self.session_id = None
+        self.turn_scope = None
 
     def sync(self):
         ensure_main_thread()
@@ -42,6 +44,8 @@ class NativeCommands:
 
         current = App.ActiveDocument
         if current is not self.document:
+            if self.turn_scope is not None:
+                self.turn_scope.invalidate("Active document changed; start a new turn")
             self.document = current
             self.session_id = new_id() if current is not None else None
         return current
@@ -49,6 +53,25 @@ class NativeCommands:
     def clear(self):
         self.document = None
         self.session_id = None
+        self.turn_scope = None
+
+    def bind_turn(self, session_id, revision_id):
+        ensure_main_thread()
+        self.sync()
+        if session_id != self.session_id:
+            raise ValueError("Document changed before turn submission")
+        self.turn_scope = TurnScope(session_id, revision_id)
+
+    def turn_context_error(self):
+        scope = self.turn_scope
+        if scope is None:
+            return ""
+        metadata = self.document.getObject("AeroProject") if self.document else None
+        try:
+            revision = Project.from_json(metadata.ProjectJSON).geometry.id
+        except (AttributeError, ValueError):
+            revision = None
+        return scope.check(self.session_id, revision)
 
     def handle(self, request):
         ensure_main_thread()
@@ -60,6 +83,12 @@ class NativeCommands:
             "host_main_thread": True,
             "host_gui_up": bool(App.GuiUp),
         }
+        context_error = self.turn_context_error()
+        if context_error:
+            return {
+                **base,
+                **error_result(request.method, "turn_context_changed", context_error),
+            }
         if doc is None:
             return {
                 **base,
@@ -197,6 +226,13 @@ class NativeCommands:
                     c.to_dict() for c in result.data.components
                 ]
                 encoded["data"]["units"] = {"length": "mm", "angle": "deg"}
+            if result.status == "ok" and self.turn_scope is not None:
+                # Only this serialized bridge's successful edits advance the
+                # allowed revision. Manual edits never refresh the binding.
+                metadata = doc.getObject("AeroProject")
+                self.turn_scope.advance(
+                    Project.from_json(metadata.ProjectJSON).geometry.id
+                )
             return {**base, **encoded}
         except ValueError as exc:
             return {**base, **error_result(request.method, "invalid_request", str(exc))}

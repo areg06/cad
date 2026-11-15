@@ -45,6 +45,9 @@ class AppServerProtocolTests(unittest.TestCase):
         self.assertEqual(frames[4][1]["error"]["code"], -32601)
 
     def test_reject_malformed_nonfinite_duplicate_or_oversized_frame(self):
+        nested = {}
+        for _ in range(65):
+            nested = {"child": nested}
         for raw in (
             b"{}",
             b"[]\n",
@@ -53,6 +56,9 @@ class AppServerProtocolTests(unittest.TestCase):
             b'{"id":1,"id":2,"result":{}}\n',
             b'{"id":1,"result":{},"error":{}}\n',
             b"\xff\n",
+            b'{"id":1,"error":"not an error object"}\n',
+            b'{"method":"fixture","params":"not an object"}\n',
+            (json.dumps({"method": "fixture", "params": nested}) + "\n").encode(),
             b"x" * (1024 * 1024 + 1) + b"\n",
         ):
             with self.subTest(raw=raw[:80]), self.assertRaises(ProtocolError):
@@ -111,6 +117,9 @@ class AppServerProtocolTests(unittest.TestCase):
             self.assertFalse(config["mcp_servers.other-tool.enabled"])
             self.assertEqual(config["mcp_servers.other-tool.command"], "/usr/bin/false")
             self.assertTrue(config["mcp_servers.aeroworkbench.enabled"])
+            self.assertNotIn(
+                "mcp_servers.aeroworkbench.default_tools_approval_mode", config
+            )
             run.return_value.stdout = '[{"name":"unsafe.name"}]'
             with self.assertRaises(ValueError):
                 cad_only_config(Path("/synthetic"), Path("/synthetic/endpoint"))

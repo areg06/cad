@@ -310,14 +310,26 @@ class AppServerClient:
     def models(self):
         return self.request("model/list", {"limit": 50, "includeHidden": False})
 
-    def start_thread(self, model, *, ephemeral=False, instructions=""):
+    def start_thread(
+        self,
+        model,
+        *,
+        ephemeral=False,
+        instructions="",
+        approval_policy="never",
+        sandbox="read-only",
+    ):
         return self.request(
             "thread/start",
             {
                 "model": model,
                 "cwd": str(self.cwd) if self.cwd else None,
-                "approvalPolicy": "never",
-                "sandbox": "read-only",
+                **(
+                    {"approvalPolicy": approval_policy}
+                    if approval_policy is not None
+                    else {}
+                ),
+                **({"sandbox": sandbox} if sandbox is not None else {}),
                 "ephemeral": ephemeral,
                 "developerInstructions": instructions,
             },

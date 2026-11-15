@@ -1,0 +1,175 @@
+"""Synthetic events on actual Qt controls; no real model/approval execution."""
+
+import json
+import os
+import sys
+import threading
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import assistant_panel, bridge
+from aeroworkbench.adapters.freecad.host import create_project_document
+from aeroworkbench.domain.model import Project
+
+
+class SyntheticWorker:
+    thread_id = "synthetic-thread"
+
+    def __init__(self):
+        self.responses = []
+        self.closing = threading.Event()
+
+    def submit(self, action, **data):
+        self.responses.append({"action": action, **data})
+
+    def close(self):
+        self.closing.set()
+
+
+def run():
+    panel = None
+    report = {
+        "status": "FAIL",
+        "kind": "synthetic events on actual native Qt widgets",
+        "checks": [],
+        "no_real_codex_or_approval_execution": True,
+    }
+    try:
+        Gui.activateWorkbench("AeroWorkbench")
+        doc = create_project_document("AssistantSyntheticUI")
+        bridge.start_bridge()
+        context = bridge._controller.context
+        context.sync()
+        revision = Project.from_json(doc.AeroProject.ProjectJSON).geometry.id
+        context.bind_turn(context.session_id, revision)
+        assistant_panel.show_assistant()
+        panel = assistant_panel._panel
+        fake = SyntheticWorker()
+        panel.worker = fake
+        panel.thread_id, panel.turn_id = "synthetic-thread", "synthetic-turn"
+        panel.running = panel.connected = True
+        panel.model.addItem("synthetic-model")
+        panel.active_model = "synthetic-model"
+
+        def request(method, **params):
+            panel.handle_event(
+                {
+                    "id": "synthetic-request",
+                    "method": method,
+                    "params": {
+                        "threadId": panel.thread_id,
+                        "turnId": panel.turn_id,
+                        **params,
+                    },
+                }
+            )
+
+        request(
+            "item/commandExecution/requestApproval",
+            command="synthetic-command",
+            availableDecisions=["accept", "decline", "cancel"],
+        )
+        assert panel.approval.isVisible() and panel.allow.isEnabled()
+        assert not fake.responses
+        panel.allow.click()
+        assert fake.responses[-1]["result"] == {"decision": "accept"}
+        request(
+            "item/commandExecution/requestApproval",
+            command="synthetic-command",
+            availableDecisions=["decline", "cancel"],
+        )
+        assert not panel.allow.isEnabled()
+        panel.deny.click()
+        assert fake.responses[-1]["result"] == {"decision": "decline"}
+        report["checks"].append(
+            "one-time decisions only; unavailable accept disabled; no automatic answer"
+        )
+
+        request(
+            "item/permissions/requestApproval",
+            permissions={"network": {"enabled": True}},
+        )
+        panel.allow.click()
+        assert fake.responses[-1]["result"] == {
+            "permissions": {"network": {"enabled": True}},
+            "scope": "turn",
+        }
+        request("item/fileChange/requestApproval", itemId="missing-preview")
+        assert not panel.allow.isEnabled()
+        panel.deny.click()
+        report["checks"].append(
+            "turn-scoped permission grants; no file approval without preview"
+        )
+
+        request(
+            "item/tool/requestUserInput",
+            questions=[
+                {
+                    "id": "choice",
+                    "question": "Synthetic approval question?",
+                    "header": "Synthetic",
+                    "options": [{"label": "Accept", "description": "Synthetic only"}],
+                }
+            ],
+        )
+        count = len(fake.responses)
+        panel.allow.click()
+        assert len(fake.responses) == count
+        panel.answer_fields["choice"].setText("Accept")
+        panel.allow.click()
+        assert fake.responses[-1]["result"] == {
+            "answers": {"choice": {"answers": ["Accept"]}}
+        }
+        report["checks"].append("user-input request requires an explicit answer")
+
+        request("item/commandExecution/requestApproval", command="synthetic-command")
+        context.turn_scope.invalidate("Synthetic manual change")
+        panel.allow.click()
+        assert fake.responses[-1]["result"] == {"decision": "decline"}
+        report["checks"].append("context rechecked on Allow; stale request declined")
+
+        panel.append("x" * 90000)
+        assert panel.transcript.document().characterCount() <= 65536
+        for widget in (panel.prompt, panel.transcript, panel.model, panel.stop_button):
+            assert widget.accessibleName()
+        report["transcript_character_count"] = (
+            panel.transcript.document().characterCount()
+        )
+        report["checks"].append(
+            "long single paragraph bounded; control accessible names present"
+        )
+        try:
+            panel.handle_event(
+                {"method": "item/agentMessage/delta", "params": "malformed"}
+            )
+            raise AssertionError("Malformed event accepted")
+        except ValueError as exc:
+            panel.error(str(exc))
+        assert "Malformed" in panel.status.text() and not panel.connected
+        report["checks"].append(
+            "malformed UI event fails visibly without executing a tool"
+        )
+        report["status"] = "PASS"
+    except Exception:
+        report["error"] = traceback.format_exc()
+    finally:
+        if panel is not None:
+            panel.worker = None
+            panel.running = False
+            panel.timer.stop()
+        bridge.stop_bridge()
+        for name in list(App.listDocuments()):
+            App.closeDocument(name)
+        (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+        QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+QtCore.QTimer.singleShot(500, run)

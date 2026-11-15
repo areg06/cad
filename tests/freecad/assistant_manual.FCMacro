@@ -1,0 +1,122 @@
+"""Generated fixture for Terra's manual native assistant verification."""
+
+import json
+import os
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import assistant_panel, bridge
+from aeroworkbench.adapters.freecad.host import create_project_document
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.commands.editing import ApplyEdits, CreateWing
+from aeroworkbench.commands.inspection import GetProjectState
+
+report = {
+    "kind": "native capture supporting Terra manual UI observation",
+    "status": "PENDING",
+    "pid": os.getpid(),
+    "completed_turns": [],
+}
+panel = None
+timer = None
+started = time.monotonic()
+last_turn = None
+
+
+def finish():
+    timer.stop()
+    if panel is not None and panel.worker is not None:
+        panel.shutdown()
+        QtCore.QTimer.singleShot(100, finish)
+        return
+    bridge.stop_bridge()
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    report["bridge_endpoint_removed"] = not (
+        Path(App.getUserAppDataDir()) / "AeroWorkbench/bridge/endpoint.json"
+    ).exists()
+    report["status"] = "CAPTURED" if "error" not in report else "FAIL"
+    (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+    QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+def poll():
+    global last_turn
+    try:
+        if panel.turn_id and panel.turn_id != last_turn and not panel.running:
+            last_turn = panel.turn_id
+            report["completed_turns"].append(
+                {"turn_id": last_turn, "outcome": panel.last_outcome}
+            )
+        if (work / "finish").exists() or time.monotonic() - started > 600:
+            result = create_dispatcher().execute(GetProjectState())
+            report["final_native_state"] = result.to_dict()
+            report["actual_tool_results"] = list(panel.live_tools)
+            report["transcript_tail"] = panel.transcript.toPlainText()[-5000:]
+            report["assistant_dock_count"] = len(
+                Gui.getMainWindow().findChildren(
+                    QtWidgets.QDockWidget, assistant_panel.PANEL_ID
+                )
+            )
+            report["assistant_timer_count"] = len(
+                Gui.getMainWindow().findChildren(
+                    QtCore.QTimer, "AeroWorkbenchAssistantTimer"
+                )
+            )
+            report["controls_on_screen"] = {
+                name: widget.isVisible()
+                and widget.screen()
+                .availableGeometry()
+                .contains(widget.mapToGlobal(widget.rect().center()))
+                for name, widget in (
+                    ("prompt", panel.prompt),
+                    ("send", panel.send_button),
+                    ("stop", panel.stop_button),
+                )
+            }
+            finish()
+    except Exception:
+        report["error"] = traceback.format_exc()
+        finish()
+
+
+def start():
+    global panel, timer
+    try:
+        Gui.activateWorkbench("AeroWorkbench")
+        doc = create_project_document("AssistantManualWing")
+        dispatcher = create_dispatcher()
+        state = dispatcher.execute(GetProjectState())
+        result = dispatcher.execute(
+            ApplyEdits((CreateWing(),), expected_revision=state.data.revision.id)
+        )
+        assert result.status == "ok", result.to_dict()
+        Gui.Selection.addSelection(doc.Name, "Wing")
+        Gui.activeDocument().activeView().viewAxonometric()
+        Gui.activeDocument().activeView().fitAll()
+        assistant_panel.show_assistant()
+        panel = assistant_panel._panel
+        # Actual production defaults: no generated-fixture approval override.
+        assert not panel.approve_fixture
+        timer = QtCore.QTimer(Gui.getMainWindow())
+        timer.setInterval(100)
+        timer.timeout.connect(poll)
+        timer.start()
+        (work / "ready").write_text("Terra may use visible controls")
+    except Exception:
+        report["error"] = traceback.format_exc()
+        (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+        Gui.getMainWindow().close()
+
+
+QtCore.QTimer.singleShot(500, start)

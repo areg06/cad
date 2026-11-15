@@ -26,6 +26,15 @@ def parse_frame(raw):
         raise ProtocolError("Expected a finite strict UTF-8 protocol object") from None
     if not isinstance(value, dict):
         raise ProtocolError("Expected an app-server object")
+    stack = [(value, 0)]
+    while stack:
+        node, depth = stack.pop()
+        if depth > 64:
+            raise ProtocolError("App-server frame exceeds64 levels")
+        if isinstance(node, dict):
+            stack.extend((child, depth + 1) for child in node.values())
+        elif isinstance(node, list):
+            stack.extend((child, depth + 1) for child in node)
     identifier = value.get("id")
     if "id" in value and type(identifier) not in (str, int):
         raise ProtocolError("Invalid app-server request ID")

@@ -484,3 +484,33 @@ Real PID12650 integration streams model replies and native MCP inspection,
 interrupts, propagates an RPC error and resumes/recalls the synthetic conversation
 in a new child. Both child and GUI stop cleanly; independent CAD state unchanged.
 Accept15 and continue16. See [protocol/lifecycle/evidence](app-server.md).
+
+## 2026-11-15 - Native assistant turn binding and visible dock controls
+
+Use the installed Qt bindings and a bounded host-independent request worker;
+readers retain bounded app-server events, one GUI timer updates widgets. Keep all
+CAD state capture/mutations on the host main thread. Explicit context includes
+current document/session/revision and selected stable IDs. Latch scope in the
+bridge: only its own successful operations advance the allowed revision. Manual
+edits/document switches invalidate access even if a tool refreshes its arguments.
+Stop invalidates access immediately and interrupts asynchronously; never claim
+native preemption/rollback or automatically retry uncertain CAD/model work.
+
+Preserve inherited production approval/sandbox policy. Installed-schema requests
+require explicit UI responses, one-time or turn-scoped grants only; no automatic
+acceptance or persistent policy amendments. Guard context again at Allow. Keep
+unsupported structured forms/auth input closed rather than inventing protocols.
+Only generated automation opts into its explicit fixture approval override.
+
+Terra found vertical dock stacking clipped Send/Stop. Tabify the assistant with
+the project dock; switching tabs must not stop a conversation. Explicit dock Close
+or workbench deactivation asynchronously closes its child. Revised visible
+controls, actual streamed Stop, Close/reopen and reconnect pass. One dock/timer,
+endpoint cleanup and exact original preference restoration observed. A direct
+executable launch was not correctly bound by CUA; LaunchServices launch resolved
+the native verification session. No personal document/config/auth changes.
+
+Native GUI-API tests also pass live1000→1100mm editing, context invalidation and
+actual disconnect with usable native editing. Synthetic approval/malformed/bounds
+checks remain labelled separately. Accept16 and continue17's terminal dependency
+spike. See [assistant behavior/evidence](assistant-panel.md).

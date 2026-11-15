@@ -937,3 +937,52 @@ Manual assistant-panel controls remain prompt16's separate gate.
 
 Evidence: docs/evidence/prompt15-live-app-server.json. Reproduce with the separate
 live runner and a fresh work directory. Next eligible prompt:16.
+
+## Prompt 16 - Docked asynchronous assistant
+
+Date: 2026-11-15. Status: PASS. Prerequisite15 passed before implementation.
+
+Changed: native assistant dock/workbench command, bounded request worker,
+host-independent turn scope/approval decisions, bridge scope enforcement,
+installed approval schemas, automated/synthetic/manual harnesses and
+docs/assistant-panel.md. Original global preferences restored with exact hash.
+
+- PASS (live GUI-API/model/native): PID13581 panel streams actual CAD calls,
+  measures1000.0000002mm, edits span1100mm, then measures1100.0000002mm. Native
+  measurements/results appear in the transcript. Own bridge edits advance the
+  allowed revision; changing model while running is rejected. Stop after text
+  streaming gives interrupted completion while direct native editing succeeds.
+- PASS (native context/lifecycle): manual edit invalidates the turn, including
+  a deliberately constructed fresh-argument native request; document switch
+  rejects access to the new unchanged project. Both interrupt. Actual child
+  termination surfaces an error, disables Send and leaves native editing usable.
+  Generated final span1160mm reflects explicit harness edits.2861 GUI/1161 panel
+  timer ticks observed; maximum1.873s gap includes startup/native rebuilding,
+  not a strict real-time latency claim. Automated host exit0.
+- PASS (Terra actual native controls): production permission defaults, actual
+  measured span1000→1200mm and valid-solid results displayed; manual Load selected
+  wing works afterward. An initial stacked-dock clipping bug was observed and
+  fixed with native dock tabs. Fresh session confirms all input/Send/Stop controls
+  visible; PANEL_READY reply, numbered text streamed through163 then actual Stop
+  produces interrupted completion. Close/reopen/reconnect returns Idle with one
+  dock/one timer. Normal window close, bridge endpoints removed and exact original
+  preferences restored. First no-text Stop is recorded separately, not streaming proof.
+- PASS (synthetic checks, separately labelled): actual Qt widgets with fake
+  worker require explicit approval/answers, respect available decisions, limit
+  grants to request/turn, refuse missing file previews/stale grants, reject malformed
+  events and bound a single paragraph to65536 characters. Pure scope/worker tests
+  and protocol/version/privacy tests total72; embedded Python and external SDK
+  check also pass. Lint/format86 Python files, macro lint and diff checks pass.
+
+Evidence: docs/evidence/prompt16-live-panel.json, prompt16-synthetic-ui.json and
+prompt16-manual-ui.json. Initial revision-access and harness session-argument
+errors were fixed; failed attempts remain in tmp. CUA initially launched a second
+Start-only app; LaunchServices relaunch resolved binding, without personal edits.
+
+Limits: only one assistant turn owns the shared private bridge. Stop prevents
+further queued access but cannot preempt an executing native command. The UI
+preserves configured sandbox/approval policy; generated automation explicitly
+authorizes its fixture. Generic structured MCP forms support Decline only; secret
+input/auth collection and persistent grants are not implemented. Event loss or
+malformed streams require reconnect and fresh state; no automatic work replay.
+Retention bounds are not OS process-memory limits. Next eligible prompt:17.

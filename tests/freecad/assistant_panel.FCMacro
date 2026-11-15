@@ -1,0 +1,258 @@
+"""Actual native GUI/app-server test; GUI-API automation, not manual evidence."""
+
+import json
+import os
+import sys
+import time
+import traceback
+from dataclasses import replace
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import assistant_panel, bridge
+from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.adapters.local_bridge import Request
+from aeroworkbench.commands.editing import ApplyEdits, CreateWing, EditWing
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.domain.validation import new_id
+
+report = {
+    "status": "FAIL",
+    "kind": "live native GUI-API assistant panel",
+    "pid": os.getpid(),
+    "host": diagnostics(),
+    "checks": [],
+}
+started = time.monotonic()
+phase = "setup"
+panel = None
+first_doc = None
+timer = None
+beat = time.monotonic()
+ticks = 0
+max_gap = 0
+text_size = 0
+
+
+def state():
+    result = create_dispatcher().execute(GetProjectState())
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def edit_span(value):
+    current = state()
+    wing = current.components[0]
+    edited = replace(wing, parameters=replace(wing.parameters, total_span_mm=value))
+    result = create_dispatcher().execute(
+        ApplyEdits((EditWing(edited),), expected_revision=current.revision.id)
+    )
+    assert result.status == "ok", result.to_dict()
+    return state()
+
+
+def send(text):
+    panel.prompt.setPlainText(text)
+    panel.send_button.click()
+    assert panel.running, panel.status.text()
+
+
+def complete():
+    return not panel.running and panel.last_outcome is not None
+
+
+def reject_fresh_mutation():
+    current = state()
+    context = bridge._controller.context
+    context.sync()
+    request = Request(
+        new_id(),
+        "set_parameter",
+        {
+            "expected_revision": current.revision.id,
+            "object_id": current.components[0].id,
+            "parameter": "total_span_mm",
+            "value": 1300,
+            "unit": "mm",
+            "discard_redo": False,
+        },
+        context.session_id,
+    )
+    result = context.handle(request)
+    assert (
+        result["status"] == "error"
+        and result["error"]["code"] == "turn_context_changed"
+    )
+    return result
+
+
+def finish():
+    timer.stop()
+    if panel is not None and panel.worker is not None:
+        panel.shutdown()
+        QtCore.QTimer.singleShot(100, finish)
+        return
+    report["ui_timer_ticks"] = ticks
+    report["largest_observed_gui_timer_gap_ms"] = max_gap * 1000
+    report["assistant_ui_ticks"] = panel.ui_ticks if panel else 0
+    if panel is not None:
+        report["last_status"] = panel.status.text()
+        panel.shutdown()
+    bridge.stop_bridge()
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+    QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+def poll():
+    global phase, beat, ticks, max_gap, text_size, first_doc, panel
+    now = time.monotonic()
+    ticks += 1
+    max_gap = max(max_gap, now - beat)
+    beat = now
+    try:
+        if now - started > 420:
+            raise TimeoutError("Assistant panel acceptance exceeded420s")
+        if phase == "setup":
+            Gui.activateWorkbench("AeroWorkbench")
+            first_doc = create_project_document("AssistantAcceptance")
+            current = state()
+            result = create_dispatcher().execute(
+                ApplyEdits((CreateWing(),), expected_revision=current.revision.id)
+            )
+            assert result.status == "ok", result.to_dict()
+            Gui.Selection.addSelection(first_doc.Name, "Wing")
+            Gui.activeDocument().activeView().viewAxonometric()
+            Gui.activeDocument().activeView().fitAll()
+            assistant_panel.show_assistant()
+            panel = assistant_panel._panel
+            panel.approve_fixture = True
+            panel.connect_button.click()
+            phase = "connect"
+        elif phase == "connect" and panel.connected:
+            context = panel.snapshot()
+            assert context["selected_object_ids"] == [state().components[0].id]
+            report["explicit_context"] = context
+            send(
+                "Use actual CAD tools to measure the selected wing. Then change "
+                "total_span_mm to1100 mm and measure it again. No other changes."
+            )
+            active = panel.model.currentText()
+            assert panel.model.count() > 1
+            panel.model.setCurrentIndex(
+                (panel.model.currentIndex() + 1) % panel.model.count()
+            )
+            assert panel.model.currentText() == active
+            report["checks"].append(
+                "model change during work rejected and selection IDs captured"
+            )
+            phase = "live-task"
+        elif phase == "live-task" and complete():
+            assert panel.last_outcome == "completed", panel.status.text()
+            report["live_tools"] = list(panel.live_tools)
+            measured = [
+                f
+                for f in panel.live_tools
+                if f["command"] == "measure_object" and f["status"] == "ok"
+            ]
+            assert len(measured) >= 2, measured
+            spans = [f["data"]["dimensions"][1] for f in measured]
+            assert abs(spans[0] - 1000) < 1e-5 and abs(spans[-1] - 1100) < 1e-5, spans
+            assert state().components[0].parameters.total_span_mm == 1100
+            assert (
+                "1100" in panel.transcript.toPlainText()
+                and "mm" in panel.transcript.toPlainText()
+            )
+            report["measured_spans_mm"] = spans
+            report["checks"].append(
+                "actual panel tool edits/measurements displayed, own revisions accepted"
+            )
+            send("Write at least2000 words explaining wing terminology. No tools.")
+            text_size = len(panel.transcript.toPlainText())
+            phase = "stop-stream"
+        elif (
+            phase == "stop-stream"
+            and len(panel.transcript.toPlainText()) > text_size + 30
+        ):
+            panel.stop_button.click()
+            edit_span(1120)
+            report["checks"].append("native manual edit accepted while Stop is pending")
+            phase = "interrupted"
+        elif phase == "interrupted" and complete():
+            assert panel.last_outcome == "interrupted", panel.status.text()
+            assert state().components[0].parameters.total_span_mm == 1120
+            send("Write at least2000 words about airfoil terminology. No tools.")
+            edit_span(1140)
+            report["manual_revision_rejection"] = reject_fresh_mutation()
+            phase = "manual-change"
+        elif phase == "manual-change" and complete():
+            assert panel.last_outcome == "interrupted", panel.status.text()
+            assert state().components[0].parameters.total_span_mm == 1140
+            report["checks"].append(
+                "manual edit invalidates turn even with refreshed tool arguments"
+            )
+            send(
+                "Write at least2000 words about aircraft coordinate systems. No tools."
+            )
+            second = create_project_document("AssistantSwitchedDocument")
+            context = bridge._controller.context
+            context.sync()
+            blocked = context.handle(
+                Request(
+                    new_id(), "get_project_state", {"expected_revision": None}, None
+                )
+            )
+            assert blocked["error"]["code"] == "turn_context_changed", blocked
+            assert not state().components
+            report["document_switch_rejection"] = blocked
+            report["switched_document_name"] = second.Name
+            phase = "document-change"
+        elif phase == "document-change" and complete():
+            assert panel.last_outcome == "interrupted", panel.status.text()
+            App.setActiveDocument(first_doc.Name)
+            report["checks"].append(
+                "document switch blocks access and interrupts; new document unchanged"
+            )
+            send("Write at least2000 words about aerospace materials. No tools.")
+            phase = "disconnect"
+        elif phase == "disconnect" and panel.turn_id:
+            panel.worker.client.connection.process.terminate()
+            phase = "disconnected"
+        elif phase == "disconnected" and panel.worker is None:
+            assert panel.last_outcome == "error" and not panel.connected
+            assert "Error" in panel.status.text()
+            assert not panel.send_button.isEnabled()
+            edit_span(1160)
+            report["checks"].append(
+                "actual child disconnect surfaced; native editing remains usable"
+            )
+            report["final_span_mm"] = state().components[0].parameters.total_span_mm
+            report["transcript_characters"] = (
+                panel.transcript.document().characterCount()
+            )
+            report["status"] = "PASS"
+            finish()
+        elif (
+            panel is not None
+            and panel.last_outcome == "error"
+            and phase not in ("disconnected", "disconnect")
+        ):
+            raise RuntimeError(panel.status.text())
+    except Exception:
+        report["error"] = traceback.format_exc()
+        finish()
+
+
+timer = QtCore.QTimer(Gui.getMainWindow())
+timer.setInterval(20)
+timer.timeout.connect(poll)
+timer.start()

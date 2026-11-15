@@ -1,0 +1,290 @@
+{
+  "status": "PASS",
+  "kind": "live native GUI-API assistant panel",
+  "pid": 13581,
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": true
+  },
+  "checks": [
+    "model change during work rejected and selection IDs captured",
+    "actual panel tool edits/measurements displayed, own revisions accepted",
+    "native manual edit accepted while Stop is pending",
+    "manual edit invalidates turn even with refreshed tool arguments",
+    "document switch blocks access and interrupts; new document unchanged",
+    "actual child disconnect surfaced; native editing remains usable"
+  ],
+  "explicit_context": {
+    "document_label": "AssistantAcceptance",
+    "document_name": "AssistantAcceptance",
+    "document_session_id": "3729cae2-9fd6-4bce-90a3-9d9a5c22a492",
+    "project_id": "78a178f3-e7cc-4fdd-8e08-15e73bbd413c",
+    "revision": {
+      "id": "81ee947e-5e35-471a-b761-16099612fad9",
+      "number": 1
+    },
+    "selected_object_ids": [
+      "01d0669f-b832-4df2-b5f6-04a0516a9ece"
+    ],
+    "units": {
+      "length": "mm",
+      "angle": "deg"
+    }
+  },
+  "live_tools": [
+    {
+      "version": 1,
+      "request_id": "288819cf-1a5a-41d6-8bda-bb3c83349976",
+      "document_session_id": "3729cae2-9fd6-4bce-90a3-9d9a5c22a492",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "command": "get_project_state",
+      "status": "ok",
+      "data": {
+        "project_id": "78a178f3-e7cc-4fdd-8e08-15e73bbd413c",
+        "name": "AssistantAcceptance",
+        "revision": {
+          "id": "81ee947e-5e35-471a-b761-16099612fad9",
+          "number": 1
+        },
+        "objects": [
+          {
+            "object_id": "01d0669f-b832-4df2-b5f6-04a0516a9ece",
+            "name": "Wing",
+            "label": "Wing",
+            "object_type": "Part::FeaturePython",
+            "project_id": "78a178f3-e7cc-4fdd-8e08-15e73bbd413c",
+            "revision": {
+              "id": "81ee947e-5e35-471a-b761-16099612fad9",
+              "number": 1
+            },
+            "dimensions": [
+              200.0000002,
+              1000.0000002,
+              23.995373592507196
+            ],
+            "dimension_unit": "mm",
+            "bounding_box": {
+              "minimum": [
+                -200.0000001,
+                -500.0000001,
+                -11.997686796253598
+              ],
+              "maximum": [
+                1.0000000002301561e-07,
+                500.0000001,
+                11.997686796253598
+              ],
+              "unit": "mm",
+              "frame": "cad_flu"
+            },
+            "solid_count": 1,
+            "volume": {
+              "value": 2133055.739160021,
+              "unit": "mm^3"
+            },
+            "kernel_valid": true,
+            "topology": "closed_solid",
+            "findings": []
+          }
+        ],
+        "unsupported_objects": [],
+        "components": [
+          {
+            "id": "01d0669f-b832-4df2-b5f6-04a0516a9ece",
+            "name": "Wing",
+            "parameters": {
+              "total_span_mm": 1000.0,
+              "root_chord_mm": 200.0,
+              "tip_chord_mm": 120.0,
+              "sweep_deg": 0.0,
+              "dihedral_deg": 0.0,
+              "twist_deg": 0.0,
+              "airfoil": "0012"
+            },
+            "transform": {
+              "translation_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "roll_deg": 0.0,
+              "pitch_deg": 0.0,
+              "yaw_deg": 0.0
+            }
+          }
+        ],
+        "undo_count": 1,
+        "redo_count": 0,
+        "units": {
+          "length": "mm",
+          "angle": "deg"
+        }
+      },
+      "error": null
+    },
+    {
+      "version": 1,
+      "request_id": "6e6c3205-657f-4d8c-9f06-941323314a89",
+      "document_session_id": "3729cae2-9fd6-4bce-90a3-9d9a5c22a492",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "command": "measure_object",
+      "status": "ok",
+      "data": {
+        "object_id": "01d0669f-b832-4df2-b5f6-04a0516a9ece",
+        "name": "Wing",
+        "label": "Wing",
+        "object_type": "Part::FeaturePython",
+        "project_id": "78a178f3-e7cc-4fdd-8e08-15e73bbd413c",
+        "revision": {
+          "id": "81ee947e-5e35-471a-b761-16099612fad9",
+          "number": 1
+        },
+        "dimensions": [
+          200.0000002,
+          1000.0000002,
+          23.995373592507196
+        ],
+        "dimension_unit": "mm",
+        "bounding_box": {
+          "minimum": [
+            -200.0000001,
+            -500.0000001,
+            -11.997686796253598
+          ],
+          "maximum": [
+            1.0000000002301561e-07,
+            500.0000001,
+            11.997686796253598
+          ],
+          "unit": "mm",
+          "frame": "cad_flu"
+        },
+        "solid_count": 1,
+        "volume": {
+          "value": 2133055.739160021,
+          "unit": "mm^3"
+        },
+        "kernel_valid": true,
+        "topology": "closed_solid",
+        "findings": []
+      },
+      "error": null
+    },
+    {
+      "version": 1,
+      "request_id": "3fc94ce3-ae0b-4e57-a37c-b110f7a57e3c",
+      "document_session_id": "3729cae2-9fd6-4bce-90a3-9d9a5c22a492",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "command": "set_parameter",
+      "status": "ok",
+      "data": {
+        "project_id": "78a178f3-e7cc-4fdd-8e08-15e73bbd413c",
+        "previous_revision": {
+          "id": "81ee947e-5e35-471a-b761-16099612fad9",
+          "number": 1
+        },
+        "revision": {
+          "id": "ef10fd4b-ba35-443e-9ced-602d6912865c",
+          "number": 2
+        },
+        "created": [],
+        "edited": [
+          "01d0669f-b832-4df2-b5f6-04a0516a9ece"
+        ],
+        "deleted": []
+      },
+      "error": null
+    },
+    {
+      "version": 1,
+      "request_id": "0a08b341-2a24-45fa-8f2d-ef8b30d76994",
+      "document_session_id": "3729cae2-9fd6-4bce-90a3-9d9a5c22a492",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "command": "measure_object",
+      "status": "ok",
+      "data": {
+        "object_id": "01d0669f-b832-4df2-b5f6-04a0516a9ece",
+        "name": "Wing",
+        "label": "Wing",
+        "object_type": "Part::FeaturePython",
+        "project_id": "78a178f3-e7cc-4fdd-8e08-15e73bbd413c",
+        "revision": {
+          "id": "ef10fd4b-ba35-443e-9ced-602d6912865c",
+          "number": 2
+        },
+        "dimensions": [
+          200.0000002,
+          1100.0000002,
+          23.995373592507196
+        ],
+        "dimension_unit": "mm",
+        "bounding_box": {
+          "minimum": [
+            -200.0000001,
+            -550.0000001,
+            -11.997686796253598
+          ],
+          "maximum": [
+            1.0000000002301561e-07,
+            550.0000001,
+            11.997686796253598
+          ],
+          "unit": "mm",
+          "frame": "cad_flu"
+        },
+        "solid_count": 1,
+        "volume": {
+          "value": 2346361.313076025,
+          "unit": "mm^3"
+        },
+        "kernel_valid": true,
+        "topology": "closed_solid",
+        "findings": []
+      },
+      "error": null
+    }
+  ],
+  "measured_spans_mm": [
+    1000.0000002,
+    1100.0000002
+  ],
+  "manual_revision_rejection": {
+    "document_session_id": "3729cae2-9fd6-4bce-90a3-9d9a5c22a492",
+    "host_main_thread": true,
+    "host_gui_up": true,
+    "command": "set_parameter",
+    "status": "error",
+    "data": null,
+    "error": {
+      "code": "turn_context_changed",
+      "message": "Project changed outside this turn; start a new turn"
+    }
+  },
+  "document_switch_rejection": {
+    "document_session_id": "caf8fddd-3010-4ea3-8a0f-013a1fa5defc",
+    "host_main_thread": true,
+    "host_gui_up": true,
+    "command": "get_project_state",
+    "status": "error",
+    "data": null,
+    "error": {
+      "code": "turn_context_changed",
+      "message": "Active document changed; start a new turn"
+    }
+  },
+  "switched_document_name": "AssistantSwitchedDocument",
+  "final_span_mm": 1160.0,
+  "transcript_characters": 1457,
+  "ui_timer_ticks": 2861,
+  "largest_observed_gui_timer_gap_ms": 1872.7856669574976,
+  "assistant_ui_ticks": 1161,
+  "last_status": "Error: App-server transport disconnected",
+  "host_exit_code": 0
+}

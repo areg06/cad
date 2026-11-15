@@ -1,0 +1,367 @@
+{
+  "status": "PASS",
+  "kind": "Terra manual Computer Use with separate native capture",
+  "date": "2026-11-15",
+  "production_permission_defaults": true,
+  "observer": "Terra Computer Use",
+  "initial_layout": {
+    "status": "FAIL, fixed before acceptance",
+    "observation": "Vertically stacked docks clipped input/Send/Stop below screen",
+    "fix": "Native tabified right-side Project and Codex docks",
+    "subsequent_visible_fit_observed": true
+  },
+  "manual_observations": [
+    "Connected installed account/model and saw actual tool activity/results",
+    "Measured generated wing1000mm, changed only full span to1200mm and measured again",
+    "Stopped first long request before text; manual Load selected wing remained usable at revision2/span1200",
+    "After layout fix prompt/Send/Stop fully visible; short turn returned PANEL_READY",
+    "Second long request visibly streamed numbers through163; actual Stop clicked during streaming, Send enabled/Stop disabled afterward",
+    "Native dock Close removed controls; toolbar command reopened one tabbed dock; Connect returned to Idle with configured permissions retained"
+  ],
+  "cad_session": {
+    "pid": 14166,
+    "completed_turns": [
+      {
+        "turn_id": "01a1de03-19c7-75d0-bdc0-90d32ecf05d7",
+        "outcome": "completed"
+      },
+      {
+        "turn_id": "01a1de03-df48-77c3-ae43-14cb5d87ed67",
+        "outcome": "interrupted"
+      }
+    ],
+    "actual_tool_results": [
+      {
+        "version": 1,
+        "request_id": "b33bb133-a229-46b2-a64a-7e9ee98987ba",
+        "document_session_id": "72584be2-1017-44d9-8c8a-6e008663b0a4",
+        "host_main_thread": true,
+        "host_gui_up": true,
+        "command": "get_project_state",
+        "status": "ok",
+        "data": {
+          "project_id": "679b5b2c-7a1f-402b-b5d9-2d35de8a8998",
+          "name": "AssistantManualWing",
+          "revision": {
+            "id": "2715a7e4-3f8d-45fc-a7b5-3f7596ed9547",
+            "number": 1
+          },
+          "objects": [
+            {
+              "object_id": "ce9e2b8c-1419-42ab-993b-1b835ee60dea",
+              "name": "Wing",
+              "label": "Wing",
+              "object_type": "Part::FeaturePython",
+              "project_id": "679b5b2c-7a1f-402b-b5d9-2d35de8a8998",
+              "revision": {
+                "id": "2715a7e4-3f8d-45fc-a7b5-3f7596ed9547",
+                "number": 1
+              },
+              "dimensions": [
+                200.0000002,
+                1000.0000002,
+                23.995373592507196
+              ],
+              "dimension_unit": "mm",
+              "bounding_box": {
+                "minimum": [
+                  -200.0000001,
+                  -500.0000001,
+                  -11.997686796253598
+                ],
+                "maximum": [
+                  1.0000000002301561e-07,
+                  500.0000001,
+                  11.997686796253598
+                ],
+                "unit": "mm",
+                "frame": "cad_flu"
+              },
+              "solid_count": 1,
+              "volume": {
+                "value": 2133055.739160021,
+                "unit": "mm^3"
+              },
+              "kernel_valid": true,
+              "topology": "closed_solid",
+              "findings": []
+            }
+          ],
+          "unsupported_objects": [],
+          "components": [
+            {
+              "id": "ce9e2b8c-1419-42ab-993b-1b835ee60dea",
+              "name": "Wing",
+              "parameters": {
+                "total_span_mm": 1000.0,
+                "root_chord_mm": 200.0,
+                "tip_chord_mm": 120.0,
+                "sweep_deg": 0.0,
+                "dihedral_deg": 0.0,
+                "twist_deg": 0.0,
+                "airfoil": "0012"
+              },
+              "transform": {
+                "translation_mm": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "roll_deg": 0.0,
+                "pitch_deg": 0.0,
+                "yaw_deg": 0.0
+              }
+            }
+          ],
+          "undo_count": 1,
+          "redo_count": 0,
+          "units": {
+            "length": "mm",
+            "angle": "deg"
+          }
+        },
+        "error": null
+      },
+      {
+        "version": 1,
+        "request_id": "a64434b8-473b-4a2e-9b43-6cb13df590e5",
+        "document_session_id": "72584be2-1017-44d9-8c8a-6e008663b0a4",
+        "host_main_thread": true,
+        "host_gui_up": true,
+        "command": "measure_object",
+        "status": "ok",
+        "data": {
+          "object_id": "ce9e2b8c-1419-42ab-993b-1b835ee60dea",
+          "name": "Wing",
+          "label": "Wing",
+          "object_type": "Part::FeaturePython",
+          "project_id": "679b5b2c-7a1f-402b-b5d9-2d35de8a8998",
+          "revision": {
+            "id": "2715a7e4-3f8d-45fc-a7b5-3f7596ed9547",
+            "number": 1
+          },
+          "dimensions": [
+            200.0000002,
+            1000.0000002,
+            23.995373592507196
+          ],
+          "dimension_unit": "mm",
+          "bounding_box": {
+            "minimum": [
+              -200.0000001,
+              -500.0000001,
+              -11.997686796253598
+            ],
+            "maximum": [
+              1.0000000002301561e-07,
+              500.0000001,
+              11.997686796253598
+            ],
+            "unit": "mm",
+            "frame": "cad_flu"
+          },
+          "solid_count": 1,
+          "volume": {
+            "value": 2133055.739160021,
+            "unit": "mm^3"
+          },
+          "kernel_valid": true,
+          "topology": "closed_solid",
+          "findings": []
+        },
+        "error": null
+      },
+      {
+        "version": 1,
+        "request_id": "391d8e71-9dec-4186-9b07-a840e8fbde41",
+        "document_session_id": "72584be2-1017-44d9-8c8a-6e008663b0a4",
+        "host_main_thread": true,
+        "host_gui_up": true,
+        "command": "set_parameter",
+        "status": "ok",
+        "data": {
+          "project_id": "679b5b2c-7a1f-402b-b5d9-2d35de8a8998",
+          "previous_revision": {
+            "id": "2715a7e4-3f8d-45fc-a7b5-3f7596ed9547",
+            "number": 1
+          },
+          "revision": {
+            "id": "b00507cc-f183-4385-978a-a71a71953285",
+            "number": 2
+          },
+          "created": [],
+          "edited": [
+            "ce9e2b8c-1419-42ab-993b-1b835ee60dea"
+          ],
+          "deleted": []
+        },
+        "error": null
+      },
+      {
+        "version": 1,
+        "request_id": "795b5393-312e-451e-967d-1b785a77532a",
+        "document_session_id": "72584be2-1017-44d9-8c8a-6e008663b0a4",
+        "host_main_thread": true,
+        "host_gui_up": true,
+        "command": "measure_object",
+        "status": "ok",
+        "data": {
+          "object_id": "ce9e2b8c-1419-42ab-993b-1b835ee60dea",
+          "name": "Wing",
+          "label": "Wing",
+          "object_type": "Part::FeaturePython",
+          "project_id": "679b5b2c-7a1f-402b-b5d9-2d35de8a8998",
+          "revision": {
+            "id": "b00507cc-f183-4385-978a-a71a71953285",
+            "number": 2
+          },
+          "dimensions": [
+            200.0000002,
+            1200.0000002,
+            23.995373592507196
+          ],
+          "dimension_unit": "mm",
+          "bounding_box": {
+            "minimum": [
+              -200.0000001,
+              -600.0000001,
+              -11.997686796253598
+            ],
+            "maximum": [
+              1.0000000002301561e-07,
+              600.0000001,
+              11.997686796253598
+            ],
+            "unit": "mm",
+            "frame": "cad_flu"
+          },
+          "solid_count": 1,
+          "volume": {
+            "value": 2559666.8869920257,
+            "unit": "mm^3"
+          },
+          "kernel_valid": true,
+          "topology": "closed_solid",
+          "findings": []
+        },
+        "error": null
+      }
+    ],
+    "final_native_state": {
+      "command": "get_project_state",
+      "status": "ok",
+      "data": {
+        "project_id": "679b5b2c-7a1f-402b-b5d9-2d35de8a8998",
+        "name": "AssistantManualWing",
+        "revision": {
+          "id": "b00507cc-f183-4385-978a-a71a71953285",
+          "number": 2
+        },
+        "objects": [
+          {
+            "object_id": "ce9e2b8c-1419-42ab-993b-1b835ee60dea",
+            "name": "Wing",
+            "label": "Wing",
+            "object_type": "Part::FeaturePython",
+            "project_id": "679b5b2c-7a1f-402b-b5d9-2d35de8a8998",
+            "revision": {
+              "id": "b00507cc-f183-4385-978a-a71a71953285",
+              "number": 2
+            },
+            "dimensions": [
+              200.0000002,
+              1200.0000002,
+              23.995373592507196
+            ],
+            "dimension_unit": "mm",
+            "bounding_box": {
+              "minimum": [
+                -200.0000001,
+                -600.0000001,
+                -11.997686796253598
+              ],
+              "maximum": [
+                1.0000000002301561e-07,
+                600.0000001,
+                11.997686796253598
+              ],
+              "unit": "mm",
+              "frame": "cad_flu"
+            },
+            "solid_count": 1,
+            "volume": {
+              "value": 2559666.8869920257,
+              "unit": "mm^3"
+            },
+            "kernel_valid": true,
+            "topology": "closed_solid",
+            "findings": []
+          }
+        ],
+        "unsupported_objects": [],
+        "components": [
+          {
+            "id": "ce9e2b8c-1419-42ab-993b-1b835ee60dea",
+            "name": "Wing",
+            "parameters": {
+              "total_span_mm": 1200.0,
+              "root_chord_mm": 200.0,
+              "tip_chord_mm": 120.0,
+              "sweep_deg": 0.0,
+              "dihedral_deg": 0.0,
+              "twist_deg": 0.0,
+              "airfoil": "0012"
+            },
+            "transform": {
+              "translation_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "roll_deg": 0.0,
+              "pitch_deg": 0.0,
+              "yaw_deg": 0.0
+            }
+          }
+        ],
+        "undo_count": 2,
+        "redo_count": 0
+      },
+      "error": null
+    }
+  },
+  "layout_stream_lifecycle_session": {
+    "pid": 14627,
+    "completed_turns": [
+      {
+        "turn_id": "01a1de06-64ee-7262-ba2d-22d5a364eeec",
+        "outcome": "completed"
+      },
+      {
+        "turn_id": "01a1de06-a975-7e83-a9dc-51a1bf2c4a92",
+        "outcome": "interrupted"
+      }
+    ],
+    "maximum_numeric_line_retained": 163,
+    "controls_on_screen": {
+      "prompt": true,
+      "send": true,
+      "stop": true
+    },
+    "assistant_dock_count": 1,
+    "assistant_timer_count": 1
+  },
+  "cleanup": {
+    "both_launcher_exit_codes": 0,
+    "normal_main_window_close_requested": true,
+    "bridge_endpoints_removed": true,
+    "profile_active": false,
+    "original_preferences_hash_verified_by_restore": true
+  },
+  "limits": [
+    "Manual observation is distinct from automated GUI-API and synthetic permission tests",
+    "No claim that the first long request streamed before its Stop",
+    "open -W launcher exit is not a separately observed native process exit code; automated host integration separately exits0",
+    "Only generated local wing used; no credentials copied or global configuration/auth changes"
+  ]
+}

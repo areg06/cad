@@ -21,6 +21,7 @@ COMMANDS = (
     "Aero_EditRecipe",
     "Aero_StartBridge",
     "Aero_StopBridge",
+    "Aero_ShowAssistant",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -222,6 +223,7 @@ def register_commands():
     ensure_main_thread()
     import FreeCADGui as Gui
 
+    from .assistant_panel import show_assistant
     from .panel import show_panel
     from .recipe_panel import edit_selected_recipe
 
@@ -318,6 +320,12 @@ def register_commands():
             "panel.svg",
             lambda: _bridge(False),
         ),
+        _Command(
+            "Codex assistant",
+            "Open the docked Codex assistant",
+            "panel.svg",
+            show_assistant,
+        ),
     )
     existing = set(Gui.listCommands())
     for name, command in zip(COMMANDS, definitions):
@@ -351,9 +359,11 @@ def register_workbench():
             show_panel()
 
         def Deactivated(self):
+            from .assistant_panel import hide_assistant
             from .bridge import stop_bridge
             from .panel import hide_panel
 
+            hide_assistant()
             stop_bridge()
             hide_panel()
 

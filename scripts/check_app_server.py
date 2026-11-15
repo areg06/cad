@@ -106,7 +106,7 @@ def run_adapter(endpoint, workspace, report):
     )
     assert created["status"] == "ok", created
     baseline = call_local(endpoint, "get_project_state", {"expected_revision": None})
-    config = cad_only_config(ROOT, endpoint)
+    config = cad_only_config(ROOT, endpoint, approve_tools=True)
     report["scope"] = {
         "other_mcp_servers_explicitly_disabled": sum(
             key.startswith("mcp_servers.") and key.endswith(".enabled") and not value
