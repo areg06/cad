@@ -28,5 +28,6 @@ Creation and fresh-process reopen/edit/Undo/Redo evidence are
 [recorded separately](../../docs/evidence/prompt12-processes.json).
 Both plate and fuselage were also reopened, edited, saved and rendered in the
 actual GUI runtime through its native API. This is distinct from manual controls;
-the latter were interrupted by the locked macOS session. Check current progress
-for the latest manual result. File hashes are in fixture-checks.json.
+the initial manual run was interrupted by the locked macOS session. The unlocked
+Terra follow-up also passed recipe editing and Save As for both fixtures; see
+current progress. File hashes are in fixture-checks.json.

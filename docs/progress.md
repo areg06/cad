@@ -833,3 +833,68 @@ physical print/structural acceptance. Manual Computer Use is not inferred from
 the SDK/GUI-API harness. No global Codex configuration or account change.
 
 Next eligible prompt: 14 - integrate the supported Codex client.
+
+### Prompt 12 additional manual controls - unlocked follow-up
+
+Date: 2026-11-15. Status: PASS. The user unlocked the session. Terra verified
+visible four-hole/rounded plate, actual recipe defaults and length 120→140 mm,
+reopened editor, Undo/Redo and Save As. Fuselage shows an open ring end; actual
+station defaults and radial wall 2→3 mm persist in the reopened editor and saved
+pair. Independent hashes match both manifests, revision 2. All generated docs
+closed, native Quit observed; original preferences restored exactly and profile
+inactive. Earlier lock/blank-viewport evidence remains historical and is
+superseded by the fixed-source native control pass. Evidence:
+docs/evidence/prompt12-unlocked-gui.json. This closes the extra manual gap; prompt
+14 remains the next numbered task.
+
+## Prompt 14 - Prove direct Codex CLI operation
+
+Date: 2026-11-15. Status: PASS. Prerequisite 13 passed before the real CLI turn.
+
+Changed: agent-facing docs/cad-tool-guide.md, scoped CLI/evidence runner,
+docs/codex-cli.md, parser/privacy checks and sanitized live proof. Extended the
+existing generated GUI harness deadline for a model turn; no new CAD transport.
+
+- PASS (scope/flags): installed Codex 0.169.0 and current official docs confirm
+  ignore-user-config (auth preserved), ephemeral, per-run -c, JSON events,
+  read-only sandbox and skip-git-repo-check. Existing ChatGPT login used without
+  credential access. Personal config/auth home/trust/rules remain unchanged;
+  no global MCP add/remove. App/plugin/shell/memory sources disabled for the
+  one-off test, using one declared CAD server and empty temporary workspace.
+- PASS (actual model/CLI/native integration): gpt-6.1-sol through real Codex CLI
+  makes 14 actual aeroworkbench MCP calls against live GUI host PID 9953. Captured
+  tool events include create_wing, set_parameter, inspect_selection,
+  get_project_state, measure_object and undo_transaction. Assistant text is
+  not used to establish execution. No other MCP server/tool execution recorded.
+- MEASURED (tool-returned geometry): baseline span 1000.0000002 mm and
+  volume 2133055.739160021 mm³; span edit 1200.0000002 mm and
+  volume 2559666.8869920257 mm³; Undo restores 1000.0000002 mm and
+  volume 2133055.739160021 mm³. Kernel bbox tolerance expansion differs from exact
+  canonical parameters; independent native state confirms full-span 1000 mm,
+  one wing and restored geometry revision 1.
+- PASS (real deliberate rejections): unknown UUID returns missing_object;
+  total_span_mm with deg returns invalid_request; old geometry UUID returns
+  stale_revision. Agent refresh/measurement confirms unchanged 1200 mm after
+  rejections, before Undo. These are executed negative calls, not sample text.
+- PASS (cleanup/preservation): CLI exit 0 and host exit 0; bridge timer remains1,
+  zero clients/worker refs, native document reference released and discovery
+  removed. Isolated GUI preferences used; generated document only. No design
+  uploaded, exported or published in this task. Only CAD native results/error
+  summaries retained, no raw CLI transcript or secrets.
+- PASS (focused checks): 56 core/parser/privacy tests on developer 3.13.0 and
+  embedded 3.13.18; separate SDK protocol test passes. Ruff lint/format includes
+  the CLI runner and external integration; diff checks clean. Parser fixtures
+  are explicitly protocol-only, not agent integration proof.
+
+The first local CLI run timed out with zero tool events while the desktop was
+unavailable; it is not counted as a pass. The unlocked real startup/auth probe
+returned exact READY in 9.4 seconds, then the full live run passed. No auth or
+workspace-policy bypass was used. Exact original GUI preferences from Terra's
+additional prompt12 controls were also restored; that manual gap is now closed.
+
+Evidence: docs/evidence/prompt14-live-codex.json and prompt14-startup-probe.json.
+Reproduce: scripts/check_codex_cli.py with a new work directory. Limitations:
+one generated wing/model turn, not a broad agent reliability guarantee; later
+embedded UI/cancellation flows remain separate gates. No manufacturing claim.
+
+Next eligible prompt: 15.

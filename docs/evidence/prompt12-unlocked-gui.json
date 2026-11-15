@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-15",
+  "type": "manual native controls via Computer Use",
+  "status": "PASS",
+  "profile_limitation": "Temporary startup profile omitted native Model/tree/property views; no default-profile Qt accessibility stability claim.",
+  "observations": [
+    "Create plate rendered a plate with four holes and rounded corners. Viewport selection opened Edit recipe: Plate with length 120, width 80, thickness 6, hole diameter 6, inset 15, corner radius 4 mm.",
+    "Changed length to 140 and applied; geometry revision 2. Reopened dialog showed 140. Undo showed revision 1 and Redo revision 2. Save project as invoked for tmp/prompt12/gui-unlocked-save/plate.FCStd.",
+    "Create fuselage section rendered a ruled tapered shell with visible open ring end. Actual recipe dialog showed stations (0,60), (200,80), (400,60) mm and radial wall 2 mm. Changed wall to 3 and applied revision 2; reopened dialog showed 3. Save project as invoked for tmp/prompt12/gui-unlocked-save/fuselage.FCStd.",
+    "After fuselage creation a Cua elementHasNoFrame error occurred; a fresh AX state and screenshot recovered without restarting.",
+    "Close All, Don't Save with Apply to all checked, yielded No document. Native Quit invoked. Parent independently verifies file pairs and restores original configuration."
+  ],
+  "limitations": "Prior locked-session and pre-fix blank viewport remain in prompt12-gui-controls.json. Digital checks do not establish manufacturing fitness.",
+  "independent_pair_verification": [
+    {
+      "recipe": "plate",
+      "native_sha256_matches_manifest": true,
+      "revision": 2,
+      "changed_value_mm": 140.0
+    },
+    {
+      "recipe": "fuselage",
+      "native_sha256_matches_manifest": true,
+      "revision": 2,
+      "changed_value_mm": 3.0
+    }
+  ],
+  "original_preferences_restored": true,
+  "temporary_profile_active": false,
+  "host_process_exited": true
+}

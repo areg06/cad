@@ -118,8 +118,8 @@ The live host reports one bridge timer after repeated start, no SDK importable
 inside embedded FreeCAD, and zero clients/worker references after shutdown.
 The socket thread stops, native document reference is released, discovery file
 is removed and host exits 0. This uses isolated GUI configuration and native API
-test controls, not manual Computer Use. Prompt12's extra manual controls still
-await an unlocked session and are not inferred from this run.
+test controls, not manual Computer Use. Prompt12's separate Terra control checks
+subsequently passed after the user unlocked; see prompt12-unlocked-gui.json.
 
 Host-free tests separately exercise real local socket permissions/cleanup with
 fake handlers, duplicate/bounded/deep/nonfinite requests, pending cancellation

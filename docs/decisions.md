@@ -425,3 +425,37 @@ checks. Test GUI stalls are simulated but the socket/client/queue/CAD are real.
 One timer and zero worker/client/document references after shutdown are observed;
 host exits 0. Protocol-only socket/SDK tests remain labelled separately. Accept 13
 and proceed to actual Codex integration 14. See [MCP contracts/evidence](mcp-service.md).
+
+## 2026-11-15 - Unlocked recipe control follow-up
+
+The user unlocked macOS. Terra's actual plate and hollow-fuselage recipe dialogs,
+edits, reopened values and Save As now pass; plate Undo/Redo also observed. Root
+verified hashes and revision 2 in both generated pairs, host exit and exact original
+preference restoration. Close the extra prompt12 manual gap; retain the earlier
+blocked/blank observation as superseded history. See
+[unlocked native controls](evidence/prompt12-unlocked-gui.json).
+
+## 2026-11-15 - Scoped direct Codex CLI proof
+
+Use installed Codex 0.169.0's official exec --ignore-user-config plus ephemeral
+mode and per-process overrides. An empty mcp_servers override merges inherited
+entries and does not isolate the server list. Skip personal configuration for
+this generated-fixture turn while preserving the existing authentication store;
+do not change HOME/CODEX_HOME, persistent config/trust/rules or login state.
+Disable app/plugin/shell/memory sources for the one-off test and work in a new
+empty temporary directory. Retain only allowed CAD tool events/native results
+and bounded sanitized errors, not raw CLI streams or auth material.
+
+The tool guide requires explicit mm/deg, live session/revision guards, stable and
+semantic references, real measurements after edits/Undo and no blind retry of
+unknown timeout outcomes. CLI text alone is never CAD evidence. Use current
+official flag documentation and installed help before selecting these options.
+
+After one no-tool local timeout during the unavailable desktop period, the
+unlocked startup/auth probe passed and the full real turn passed: 14 native MCP
+calls against host PID 9953 create/measure 1000, edit/measure 1200, reject missing
+object/wrong unit/stale revision, Undo/measure 1000. The independent final state
+matches the baseline snapshot with one wing. No mock or model-only claim is
+accepted. Both processes exit 0 with endpoint/worker cleanup. Accept 14 and
+continue 15; no global configuration or account change was needed.
+See [CLI procedure/evidence](codex-cli.md).

@@ -57,7 +57,7 @@ def finish():
 def poll():
     global document, selected
     try:
-        if time.monotonic() - started > 150:
+        if time.monotonic() - started > float(os.environ.get("AWB_HARNESS_TIMEOUT", "150")):
             raise TimeoutError("Bounded native harness exceeded its deadline")
         if (work / "finish").exists():
             report["status"] = "PASS"
