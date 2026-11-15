@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "kind": "portable acceptance-runner checks; NOT a native SU2 gate",
+  "recorded_utc": "2026-11-15T21:08:12.169396+00:00",
+  "reports": {
+    "core-developer": {
+      "path": "docs/evidence/prompt29-continuation-01-core-developer.json",
+      "sha256": "5fd4770116ed990f384284da6f410bcab49679015aa95da972348bb826a2d520",
+      "status": "PASS",
+      "tests_run": 169,
+      "python": "3.13.0"
+    },
+    "runner-embedded": {
+      "path": "docs/evidence/prompt29-continuation-01-runner-embedded.json",
+      "sha256": "5a69b67273579ebcf21000bdaf8573c6b2c5588e0e2aa0bb5ccbc909f48830e1",
+      "status": "PASS",
+      "tests_run": 3,
+      "python": "3.13.18"
+    },
+    "runner-worker": {
+      "path": "docs/evidence/prompt29-continuation-01-runner-worker.json",
+      "sha256": "6c11c9169fd4b91ab4bf3124079311cf28ce6eb90f907869cddfd3791ee98d2a",
+      "status": "PASS",
+      "tests_run": 3,
+      "python": "3.13.0"
+    },
+    "memory-ui": {
+      "path": "docs/evidence/prompt29-continuation-01-memory-ui.json",
+      "sha256": "1f673a59fb82a8819d0333352352cc4324baf1f658194ceda6207f49d7c6ab59",
+      "status": null,
+      "tests_run": null,
+      "python": null
+    }
+  },
+  "static_checks": [
+    {
+      "args": [
+        ".venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "exit": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "args": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit": 0,
+      "output": "169 files already formatted\n"
+    }
+  ],
+  "python3_10_syntax_files": 169,
+  "execution_sources": {
+    "scripts/check_su2.py": "7e8aaa9e74e1cfc1247f6a278fce169b6692b1ece68bb336bd583dd2f8d56090",
+    "tests/test_su2_acceptance_runner.py": "2aa9e4a51e691c90b1e3fbd1776d3c983e1d8390891f154fc72cab1f39678316"
+  },
+  "native_CFD_runs_at_recording": 0,
+  "native_cleanup": "PENDING",
+  "native_build": "active single guarded serial build owned by runtime agent",
+  "qualification": "Actual small SYNTHETIC child processes test runner cancellation/deadline; native solver remains unrun"
+}

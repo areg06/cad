@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 2.2448750000912696,
+  "tests_run": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_su2_acceptance_runner.Su2AcceptanceRunnerTests.test_actual_synthetic_child_cancel_and_deadline_require_cleanup_and_no_result",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_acceptance_runner.Su2AcceptanceRunnerTests.test_fast_completion_without_child_does_not_pass_a_stop_check",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_acceptance_runner.Su2AcceptanceRunnerTests.test_wrong_action_or_classification_and_reused_job_refuse_before_stop",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}
