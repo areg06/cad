@@ -8,6 +8,7 @@ import threading
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from aeroworkbench.adapters.local_bridge import (
     MAX_REQUEST,
@@ -33,6 +34,14 @@ def until(predicate):
 
 
 class BridgeProtocolTests(unittest.TestCase):
+    def test_client_failure_keeps_mutation_attempt_identity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = call_local(
+                Path(directory) / "missing.json", "create_wing", {}, new_id()
+            )
+            self.assertEqual(result["error"]["code"], "bridge_offline")
+            self.assertEqual(result["transaction_id"], result["request_id"])
+
     def test_pending_timeout_and_running_uncertainty_have_different_meanings(self):
         now = [100.0]
         request = Request(new_id(), "get_project_state", {}, None, 100)
@@ -43,11 +52,36 @@ class BridgeProtocolTests(unittest.TestCase):
         running = PendingCall(request, lambda: now[0])
         self.assertTrue(running.begin())
         self.assertFalse(running.cancel_pending())
+        self.assertTrue(running.should_cancel())
         self.assertEqual(running.response()["error"]["code"], "timeout_outcome_unknown")
         running.finish({"status": "ok"})
         self.assertEqual(running.response(), {"status": "ok"})
 
+    def test_draining_can_supply_running_cancellation_without_partial_replay(self):
+        calls = CallQueue()
+        request = Request(new_id(), "get_project_state", {}, None)
+        pending = calls.submit(request)
+        checkpoints = []
+
+        def handler(value, *, cancel_requested):
+            checkpoints.append(cancel_requested())
+            pending.cancel_pending()
+            checkpoints.append(cancel_requested())
+            return {"status": "error", "error": {"code": "cancelled"}}
+
+        calls.drain(handler, with_cancellation=True)
+        self.assertEqual(checkpoints, [False, True])
+        self.assertEqual(pending.response()["error"]["code"], "cancelled")
+        calls.drain(handler, with_cancellation=True)
+        self.assertEqual(checkpoints, [False, True])
+
     def test_bounds_strict_json_method_and_duplicate_request_guards(self):
+        actor = new_id()
+        routed = Request(new_id(), "get_project_state", {}, None, client_id=actor)
+        self.assertEqual(Request.parse(routed.to_dict()).client_id, actor)
+        for kwargs in ({"client_id": "invalid"}, {"version": 1}):
+            with self.assertRaises(ValueError):
+                Request(new_id(), "get_project_state", {}, None, **kwargs)
         for method, session in (("python_exec", None), ("create_wing", None)):
             with self.assertRaises(ValueError):
                 Request(new_id(), method, {}, session)
@@ -157,6 +191,37 @@ class BridgeProtocolTests(unittest.TestCase):
             path.chmod(0o644)
             with self.assertRaisesRegex(BridgeError, "owner-only"):
                 read_endpoint(path)
+
+    def test_known_old_discovery_only_replaced_after_owner_is_dead(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "private" / "endpoint.json"
+            path.parent.mkdir(mode=0o700)
+            path.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "server_id": new_id(),
+                        "pid": os.getpid(),
+                        "socket": "/tmp/old-awb/cad.sock",
+                    }
+                )
+            )
+            path.chmod(0o600)
+            before = path.read_bytes()
+            with self.assertRaises(ValueError):
+                read_endpoint(path)
+            with self.assertRaisesRegex(BridgeError, "live bridge"):
+                LocalServer(path, CallQueue())
+            self.assertEqual(path.read_bytes(), before)
+            with patch(
+                "aeroworkbench.adapters.local_bridge.os.kill",
+                side_effect=ProcessLookupError,
+            ):
+                server = LocalServer(path, CallQueue())
+            try:
+                self.assertEqual(read_endpoint(path)["version"], 2)
+            finally:
+                server.close()
 
 
 if __name__ == "__main__":

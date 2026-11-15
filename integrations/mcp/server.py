@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -13,7 +14,12 @@ from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from aeroworkbench.adapters.local_bridge import call_local, error_result  # noqa: E402
+from aeroworkbench.adapters.local_bridge import (  # noqa: E402
+    PROTOCOL_VERSION,
+    call_local,
+    error_result,
+)
+from aeroworkbench.adapters.turn_context import read_turn_context  # noqa: E402
 
 UUID = Annotated[
     str,
@@ -47,7 +53,7 @@ class WingInput(BaseModel):
     airfoil: Literal["0012"] = "0012"
 
 
-def build_server(endpoint):
+def build_server(endpoint, turn_context=None):
     server = MCPServer(
         "AeroWorkbench",
         version="0.1.0",
@@ -70,13 +76,39 @@ def build_server(endpoint):
         )
 
     async def invoke(method, arguments, session_id, timeout_ms):
+        client_id = None
+        if turn_context is not None:
+            try:
+                # Capture before awaiting the worker; delayed old calls keep
+                # their original turn correlation rather than a future value.
+                client_id = read_turn_context(turn_context)
+            except (ValueError, OSError):
+                value = {
+                    "version": PROTOCOL_VERSION,
+                    "request_id": None,
+                    "document_session_id": None,
+                    **error_result(method, "turn_inactive", "No active assistant turn"),
+                }
+                return CallToolResult(
+                    content=[TextContent(type="text", text=json.dumps(value))],
+                    structured_content=value,
+                    is_error=True,
+                )
         try:
             value = await anyio.to_thread.run_sync(
-                call_local, endpoint, method, arguments, session_id, timeout_ms
+                partial(
+                    call_local,
+                    endpoint,
+                    method,
+                    arguments,
+                    session_id,
+                    timeout_ms,
+                    client_id=client_id,
+                )
             )
         except ValueError:
             value = {
-                "version": 1,
+                "version": PROTOCOL_VERSION,
                 "request_id": None,
                 "document_session_id": None,
                 **error_result(
@@ -240,8 +272,9 @@ def build_server(endpoint):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--endpoint", type=Path, required=True)
+    parser.add_argument("--turn-context", type=Path)
     args = parser.parse_args()
-    build_server(args.endpoint).run(transport="stdio")
+    build_server(args.endpoint, args.turn_context).run(transport="stdio")
 
 
 if __name__ == "__main__":

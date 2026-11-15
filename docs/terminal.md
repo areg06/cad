@@ -1,5 +1,10 @@
 # Embedded local terminal
 
+Use [`scripts/cad_cli.py`](../scripts/cad_cli.py) through the live command bridge
+for supported revision-tracked CAD edits from this shell. These edits share
+native transactions/Undo and invalidate an overlapping assistant turn. See
+[commands and conflict handling](concurrency.md).
+
 Open **AeroWorkbench → Terminal** and Start shell. The native QTermWidget2.5.0
 widget runs `/bin/zsh -l -i` on its own real POSIX PTY. It supports shell editing,
 ANSI/VT screen behavior, fullscreen applications, resize, Ctrl-C and bounded

@@ -10,12 +10,13 @@ from aeroworkbench.commands.runtime import (
     RunDiagnostics,
 )
 
+from .execution import native_command
 from .runtime import FreeCADRuntime
 
 
 def create_dispatcher(document_source=None, selection_source=None, **dependencies):
     backend = FreeCADRuntime(document_source, selection_source, **dependencies)
-    dispatcher = Dispatcher(backend)
+    dispatcher = Dispatcher(backend, execution_guard=native_command)
     dispatcher.register(ApplyEdits, "apply_edits", backend.apply_edits)
     dispatcher.register(Undo, "undo", backend.undo)
     dispatcher.register(Redo, "redo", backend.redo)

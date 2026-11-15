@@ -1,0 +1,299 @@
+{
+  "status": "PASS",
+  "kind": "Terra manual native controls with separate native API capture",
+  "observations": [
+    "Production-default assistant changes generated wing to1100mm; transaction UUID, 1 edited; revision2 and measured200x1100x23.9954mm visible",
+    "Manual Load selected wing/Apply1160mm shows transaction UUID, 1 edited; revision3 and real measurement",
+    "Actual text streamed through138+; normal document-tab close and Dont Save closes last document; text stops at162; Active document none and Idle interrupted visible; Stop disabled; app responsive"
+  ],
+  "incident": "A stale accessibility index created an extra generated plate. It was discarded normally before the final streaming/last-document-close check. No personal file changed.",
+  "native_capture": {
+    "kind": "native capture supporting Terra manual UI observation",
+    "status": "CAPTURED",
+    "pid": 20966,
+    "completed_turns": [
+      {
+        "turn_id": "01a1de57-5b1a-7a32-ae12-c8ec344be9f2",
+        "outcome": "completed"
+      },
+      {
+        "turn_id": "01a1de58-708e-7020-921b-7f03cffafe32",
+        "outcome": "interrupted"
+      },
+      {
+        "turn_id": "01a1de58-b708-7001-8eaa-e591f616da8b",
+        "outcome": "interrupted"
+      }
+    ],
+    "manual_transactions": [
+      {
+        "transaction_id": "792c0fff-9fa1-4ccc-a9af-7fa2e0f3f866",
+        "status_text": "1 edited; revision 3\nTransaction: 792c0fff-9fa1-4ccc-a9af-7fa2e0f3f866",
+        "span_mm": 1160.0
+      }
+    ],
+    "document_changes_during_turn": [
+      {
+        "before": "AssistantManualWing",
+        "after": null
+      }
+    ],
+    "final_native_state": {
+      "command": "get_project_state",
+      "status": "error",
+      "data": null,
+      "error": {
+        "code": "missing_project",
+        "message": "No active project"
+      },
+      "transaction_id": null,
+      "summary": "missing_project"
+    },
+    "actual_tool_results": [
+      {
+        "version": 2,
+        "request_id": "9424b668-94f2-4953-b7b9-953863e15668",
+        "document_session_id": "1ea7eb55-4b6a-448a-a4fc-1057168ef69b",
+        "host_main_thread": true,
+        "host_gui_up": true,
+        "transaction_id": null,
+        "command": "get_project_state",
+        "status": "ok",
+        "data": {
+          "project_id": "9e318013-d146-4234-9635-e0f7d7afe345",
+          "name": "AssistantManualWing",
+          "revision": {
+            "id": "3210dd90-328d-4682-b735-9a3c370ed756",
+            "number": 1
+          },
+          "objects": [
+            {
+              "object_id": "346ae123-80cb-4daa-b3e2-c2717a58ae25",
+              "name": "Wing",
+              "label": "Wing",
+              "object_type": "Part::FeaturePython",
+              "project_id": "9e318013-d146-4234-9635-e0f7d7afe345",
+              "revision": {
+                "id": "3210dd90-328d-4682-b735-9a3c370ed756",
+                "number": 1
+              },
+              "dimensions": [
+                200.0000002,
+                1000.0000002,
+                23.995373592507196
+              ],
+              "dimension_unit": "mm",
+              "bounding_box": {
+                "minimum": [
+                  -200.0000001,
+                  -500.0000001,
+                  -11.997686796253598
+                ],
+                "maximum": [
+                  1.0000000002301561e-07,
+                  500.0000001,
+                  11.997686796253598
+                ],
+                "unit": "mm",
+                "frame": "cad_flu"
+              },
+              "solid_count": 1,
+              "volume": {
+                "value": 2133055.739160021,
+                "unit": "mm^3"
+              },
+              "kernel_valid": true,
+              "topology": "closed_solid",
+              "findings": []
+            }
+          ],
+          "unsupported_objects": [],
+          "components": [
+            {
+              "id": "346ae123-80cb-4daa-b3e2-c2717a58ae25",
+              "name": "Wing",
+              "parameters": {
+                "total_span_mm": 1000.0,
+                "root_chord_mm": 200.0,
+                "tip_chord_mm": 120.0,
+                "sweep_deg": 0.0,
+                "dihedral_deg": 0.0,
+                "twist_deg": 0.0,
+                "airfoil": "0012"
+              },
+              "transform": {
+                "translation_mm": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "roll_deg": 0.0,
+                "pitch_deg": 0.0,
+                "yaw_deg": 0.0
+              }
+            }
+          ],
+          "undo_count": 1,
+          "redo_count": 0,
+          "units": {
+            "length": "mm",
+            "angle": "deg"
+          }
+        },
+        "error": null,
+        "summary": "completed; revision 1"
+      },
+      {
+        "version": 2,
+        "request_id": "39d06223-de60-4a3f-8258-d2c936eb59b9",
+        "document_session_id": "1ea7eb55-4b6a-448a-a4fc-1057168ef69b",
+        "host_main_thread": true,
+        "host_gui_up": true,
+        "transaction_id": null,
+        "command": "inspect_selection",
+        "status": "ok",
+        "data": {
+          "objects": [
+            {
+              "object_id": "346ae123-80cb-4daa-b3e2-c2717a58ae25",
+              "name": "Wing",
+              "label": "Wing",
+              "object_type": "Part::FeaturePython",
+              "project_id": "9e318013-d146-4234-9635-e0f7d7afe345",
+              "revision": {
+                "id": "3210dd90-328d-4682-b735-9a3c370ed756",
+                "number": 1
+              },
+              "dimensions": [
+                200.0000002,
+                1000.0000002,
+                23.995373592507196
+              ],
+              "dimension_unit": "mm",
+              "bounding_box": {
+                "minimum": [
+                  -200.0000001,
+                  -500.0000001,
+                  -11.997686796253598
+                ],
+                "maximum": [
+                  1.0000000002301561e-07,
+                  500.0000001,
+                  11.997686796253598
+                ],
+                "unit": "mm",
+                "frame": "cad_flu"
+              },
+              "solid_count": 1,
+              "volume": {
+                "value": 2133055.739160021,
+                "unit": "mm^3"
+              },
+              "kernel_valid": true,
+              "topology": "closed_solid",
+              "findings": []
+            }
+          ]
+        },
+        "error": null,
+        "summary": "completed"
+      },
+      {
+        "version": 2,
+        "request_id": "f49fac7a-031b-405f-9400-56ec15c4128d",
+        "document_session_id": "1ea7eb55-4b6a-448a-a4fc-1057168ef69b",
+        "host_main_thread": true,
+        "host_gui_up": true,
+        "transaction_id": "f49fac7a-031b-405f-9400-56ec15c4128d",
+        "command": "set_parameter",
+        "status": "ok",
+        "data": {
+          "project_id": "9e318013-d146-4234-9635-e0f7d7afe345",
+          "previous_revision": {
+            "id": "3210dd90-328d-4682-b735-9a3c370ed756",
+            "number": 1
+          },
+          "revision": {
+            "id": "2dec444d-a3e7-410a-9738-9b7a5a2e7d2a",
+            "number": 2
+          },
+          "created": [],
+          "edited": [
+            "346ae123-80cb-4daa-b3e2-c2717a58ae25"
+          ],
+          "deleted": [],
+          "source_transaction_id": null
+        },
+        "error": null,
+        "summary": "1 edited; revision 2"
+      },
+      {
+        "version": 2,
+        "request_id": "9666fff3-b24d-4f6a-a609-73ec1b1b5cc0",
+        "document_session_id": "1ea7eb55-4b6a-448a-a4fc-1057168ef69b",
+        "host_main_thread": true,
+        "host_gui_up": true,
+        "transaction_id": null,
+        "command": "measure_object",
+        "status": "ok",
+        "data": {
+          "object_id": "346ae123-80cb-4daa-b3e2-c2717a58ae25",
+          "name": "Wing",
+          "label": "Wing",
+          "object_type": "Part::FeaturePython",
+          "project_id": "9e318013-d146-4234-9635-e0f7d7afe345",
+          "revision": {
+            "id": "2dec444d-a3e7-410a-9738-9b7a5a2e7d2a",
+            "number": 2
+          },
+          "dimensions": [
+            200.0000002,
+            1100.0000002,
+            23.995373592507196
+          ],
+          "dimension_unit": "mm",
+          "bounding_box": {
+            "minimum": [
+              -200.0000001,
+              -550.0000001,
+              -11.997686796253598
+            ],
+            "maximum": [
+              1.0000000002301561e-07,
+              550.0000001,
+              11.997686796253598
+            ],
+            "unit": "mm",
+            "frame": "cad_flu"
+          },
+          "solid_count": 1,
+          "volume": {
+            "value": 2346361.313076025,
+            "unit": "mm^3"
+          },
+          "kernel_valid": true,
+          "topology": "closed_solid",
+          "findings": []
+        },
+        "error": null,
+        "summary": "completed; revision 2"
+      }
+    ],
+    "assistant_dock_count": 1,
+    "assistant_timer_count": 1,
+    "controls_on_screen": {
+      "prompt": true,
+      "send": true,
+      "stop": true
+    },
+    "bridge_endpoint_removed": true
+  },
+  "launch_services_exit_code": 0,
+  "host_process_gone": true,
+  "original_preferences_restored": true,
+  "original_preferences_sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+  "original_preferences_mode_verified": true,
+  "codesign_deep_strict_exit_code": 0,
+  "limits": "Manual observations are distinct from API/model harnesses. LaunchServices exit is not asserted as the host process exit code. Separate direct-host acceptance reports actual exit0.",
+  "added_bytecode_preserved_in_recovery": 146
+}

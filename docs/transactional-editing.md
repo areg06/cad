@@ -1,5 +1,10 @@
 # Transactional editing and native history
 
+Prompt18 extends these contracts with transaction UUIDs in native history labels,
+source transaction IDs for Undo/Redo, serialized native reads and cancellation at
+safe checkpoints. Legacy exact-name history entries remain accepted. The existing
+explicit-discard Redo policy still applies. See [concurrency](concurrency.md).
+
 Prompt 06, 2026-11-14: PASS. Prompt 05 passed before this implementation began.
 
 The host-free `BoxDimensions` record validates finite positive mm dimensions in

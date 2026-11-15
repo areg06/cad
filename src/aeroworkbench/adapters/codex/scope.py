@@ -8,6 +8,7 @@ class TurnScope:
     session_id: str
     revision_id: str
     invalid_reason: str = ""
+    client_id: str | None = None
 
     def invalidate(self, reason):
         if not self.invalid_reason:

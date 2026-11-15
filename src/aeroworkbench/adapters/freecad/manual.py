@@ -27,6 +27,8 @@ class LoadedWing:
     measured: ObjectInspection
     elapsed_ms: float = 0.0
     redo_count: int = 0
+    transaction_id: str | None = None
+    result_summary: str = ""
 
 
 class WingEditSession:
@@ -61,7 +63,7 @@ class WingEditSession:
         return result.data
 
     @staticmethod
-    def _loaded(state, object_id, elapsed_ms=0.0):
+    def _loaded(state, object_id, elapsed_ms=0.0, *, transaction_id=None, summary=""):
         component = next((c for c in state.components if c.id == object_id), None)
         measured = next((o for o in state.objects if o.object_id == object_id), None)
         if not isinstance(component, WingComponent) or measured is None:
@@ -83,6 +85,8 @@ class WingEditSession:
             measured,
             elapsed_ms,
             state.redo_count,
+            transaction_id,
+            summary,
         )
 
     def load(self):
@@ -157,5 +161,11 @@ class WingEditSession:
         elapsed = (perf_counter() - started) * 1000
         if result.status != "ok":
             raise CommandFailure(result.error.code, result.error.message)
-        self.loaded = self._loaded(self._state(), component.id, elapsed)
+        self.loaded = self._loaded(
+            self._state(),
+            component.id,
+            elapsed,
+            transaction_id=result.transaction_id,
+            summary=result.summary,
+        )
         return self.loaded

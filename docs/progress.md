@@ -1040,3 +1040,68 @@ loader/keyboard runs remain in ignored tmp. Limitations: exact tested native
 Qt/architecture requires rebuild/retest on host upgrade; source/package licensing
 and redistribution are later gates. No OS cap on arbitrary shell jobs or promise
 for uncontrolled external CAD edits. Next eligible prompt:18.
+
+## Prompt 18 - Agent workflows, transaction identity and concurrency
+
+Date: 2026-11-15. Status: PASS. Prompt17 accepted before implementation.
+
+Changed: typed transaction IDs/results, native checkpoint cancellation and command
+execution guard, per-turn bridge correlation/private protocol2, tracked terminal
+CLI, assistant/manual summaries, native/live/manual harnesses and tool/failure
+documentation. Project/manifest formats and eight MCP tool schemas unchanged.
+
+- PASS (actual model/panel/MCP/native): gpt-6.1-sol makes nine real CAD calls
+  against GUI PID20814: inspect, create wing, measure1000.0000002mm, set span1200,
+  measure1200.0000002mm, STEP/STL export, Undo, measure1000.0000002mm. Independent
+  native state/solid checks confirm one restored wing. STEP474852 bytes and
+  STL39884 bytes match actual hashes; fresh native readers confirm1200mm scale.
+  STEP volume2559666.886991437mm³ matches the independently restored solid scaled
+  by1.2. STL796 facets/bounds are observed; full mesh-quality acceptance is19.
+- PASS (actual model conflicts): the manual editor commits1160mm while text
+  streams, invalidates the old turn even with fresh arguments, then actual model
+  interruption completes. Closing the last document during another real stream
+  blocks that actor and interrupts, leaving no document. Transaction UUIDs and
+  summaries are asserted in the actual Qt transcript. Direct GUI host exits0.
+- PASS (native transactions and real terminal/socket): final PID21410 commits a
+  two-action group once; Undo/Redo and native history/source UUID agree. The real
+  embedded PTY runs supported cad_cli.py, commits1160mm with matching transaction
+  identity/revision, invalidates the agent and permits independent inspection.
+  Stale revision, invalid negative span and late prior-turn actor reject without
+  an edit. Document closure rejects the bound actor. Host exits0, zero bridge
+  worker/client references after shutdown.
+- PASS (simulated cancellation inside actual native transactions): cancellation
+  after the first of two actions, after metadata write/before commit, and during
+  Undo restore exact snapshots of native BREP hashes, objects, canonical metadata
+  and Undo/Redo stacks. The real socket's500ms running deadline plus a deliberately
+  injected1000ms recompute stall returns timeout_outcome_unknown; independent
+  post-idle snapshot proves rollback in this case. These injections are not
+  physical races, measured kernel delays or native preemption.
+- PASS (Terra native controls): production-default assistant edits/measures1100mm;
+  manual Load/Apply1160mm displays actual revision/transaction summary. During
+  streamed text, normal document-tab close/Don't Save yields Active document none
+  and Idle interrupted. One dock/timer; controls visible. A stale AX index created
+  an extra generated plate, discarded normally before the final close check.
+  Capture and normal app cleanup completed; original preferences restored exactly.
+- PASS (checks/preservation):80 core/protocol tests on developer3.13.0 and embedded
+  3.13.18, plus two separate SDK tests. Ruff lint/format97 Python files, four changed
+  native macros and diff checks pass. Signature check found146 added bytecode
+  caches whose times match the diagnostic debugger run; only signature-reported
+  added .pyc files were preserved outside the app. Deep/strict signature then
+  exits0. No original vendor resource, credentials or global Codex config changed.
+
+Earlier native runs crashed: first a reentrant harness inspected/closed during a
+running callback; the bridge/dispatcher now guard reentry and the harness waits
+for idle. Later camera-action teardown failures were resolved in API harnesses by
+flushing deferred view deletion after programmatic closure. This is not a vendor
+binary fix; Terra separately verified normal native closure. Failed/debug runs
+remain under ignored tmp/prompt18 and are excluded from acceptance.
+
+Evidence: docs/evidence/prompt18-live-workflows.json,
+prompt18-native-concurrency.json, prompt18-manual-controls.json and
+prompt18-host-preservation.json. Reproduce with check_assistant_panel.py --workflows
+and check_concurrency.py; see docs/concurrency.md. Limits: cooperative cancellation
+cannot preempt OCCT or undo an already committed result; uncertain timeouts require
+fresh inspection, never automatic replay. Explicit discard_redo retains the prior
+authorized-loss policy even on an aborted new branch. Arbitrary external scripts
+cannot acquire tracked-edit guarantees. No publication, design-file upload or
+manufacturing action. Next eligible prompt:19.

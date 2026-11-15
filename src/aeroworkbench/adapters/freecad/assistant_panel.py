@@ -12,6 +12,7 @@ from aeroworkbench.adapters.codex.approvals import approval_response
 from aeroworkbench.adapters.codex.assistant import AssistantWorker
 from aeroworkbench.adapters.codex.protocol import redact
 from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.domain.validation import new_id
 
 from .host import ensure_main_thread
 from .service import create_dispatcher
@@ -141,6 +142,7 @@ class AssistantPanel:
         self.connected = False
         self.running = False
         self.turn_id = self.thread_id = None
+        self.active_client_id = None
         self.active_model = ""
         self.last_sequence = 0
         self.stop_requested = False
@@ -256,6 +258,11 @@ class AssistantPanel:
             f"Revision: {info['revision']} · {info['status']}"
         )
         controller = self.controller()
+        if controller is not None and controller.pumping:
+            self.context.setText(
+                f"Active document: {doc.Label if doc else 'none'}\nCAD command running…"
+            )
+            return
         if self.running and controller is not None:
             controller.context.sync()
             reason = controller.context.turn_context_error()
@@ -308,8 +315,11 @@ class AssistantPanel:
             context = self.snapshot()
             self.context.setToolTip(json.dumps(context, indent=2))
             self.active_model = self.model.currentText()
+            self.active_client_id = new_id()
             self.controller().context.bind_turn(
-                context["document_session_id"], context["revision"]["id"]
+                context["document_session_id"],
+                context["revision"]["id"],
+                client_id=self.active_client_id,
             )
             self.running = True
             self.turn_id = self.thread_id = None
@@ -320,6 +330,7 @@ class AssistantPanel:
                 "turn",
                 model=self.active_model,
                 session_id=context["document_session_id"],
+                client_id=self.active_client_id,
                 text="Explicit active-document context (IDs, mm/deg):\n"
                 + json.dumps(context)
                 + "\nUser request:\n"
@@ -342,7 +353,7 @@ class AssistantPanel:
         if not self.running:
             return
         self.stop_requested = True
-        self.status.setText("Stopping… CAD work already started will finish")
+        self.status.setText("Stopping… native edits cancel at safe checkpoints")
         controller = self.controller()
         if controller is not None and controller.context.turn_scope is not None:
             controller.context.turn_scope.invalidate("Turn stopped; start a new turn")
@@ -491,6 +502,13 @@ class AssistantPanel:
                 frame = native_result(item.get("result"))
                 if frame is not None:
                     self.live_tools.append(frame)
+                    if frame.get("transaction_id"):
+                        self.append(
+                            f"\nTransaction: {frame['transaction_id']}\n"
+                            f"{frame.get('summary', '')}\n"
+                        )
+                    elif frame.get("summary") not in (None, "", "completed"):
+                        self.append("\n" + frame["summary"] + "\n")
                     if frame["status"] == "ok":
                         data = frame["data"] or {}
                         dimensions = data.get("dimensions")

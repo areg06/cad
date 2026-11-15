@@ -1,8 +1,10 @@
 # Prompt 13 implementation notes
 
 Status: implemented; live SDK/GUI acceptance passed. See mcp-service.md for actual contracts, evidence and limitations.
-Prerequisite 12's stated editability/geometry gate passed. Its extra manual
-dialog checks remain separately blocked by the locked macOS session.
+Prerequisite 12's editability/geometry gate and subsequent unlocked manual
+dialogs passed; the original locked-session limitation is historical.
+Prompt18 extends the private wire to version2 and adds client correlation,
+transaction summaries and checkpoint cancellation; see concurrency.md.
 
 Verified 2026-11-15: official Python MCP SDK stable 2.3.0 (PyPI, official repo
 and v2 docs). Selected external developer Python 3.13.0 in `.venv-mcp`; actual

@@ -19,12 +19,25 @@ from aeroworkbench.commands.inspection import CommandFailure, ErrorCode, Revisio
 from aeroworkbench.domain.model import GeometryRevision, Project
 from aeroworkbench.domain.recipes import RecipeComponent
 from aeroworkbench.domain.references import UnresolvedReference
+from aeroworkbench.domain.validation import stable_id
 
 from .host import ensure_main_thread
 from .inspection import FreeCADInspection
 
 _MUTATIONS = threading.Lock()
 TRANSACTION_NAME = "AeroWorkbench: Edit geometry"
+
+
+def managed_transaction_id(name):
+    if name == TRANSACTION_NAME:
+        return None  # Backward-compatible managed entries from earlier tasks.
+    prefix = TRANSACTION_NAME + " ["
+    if isinstance(name, str) and name.startswith(prefix) and name.endswith("]"):
+        try:
+            return stable_id(name[len(prefix) : -1], "transaction id")
+        except ValueError:
+            pass
+    raise CommandFailure(ErrorCode.HISTORY_UNAVAILABLE, "No managed history entry")
 
 
 def _write_project(doc, project):
@@ -54,12 +67,25 @@ class FreeCADCommands(FreeCADInspection):
         *,
         write_project=None,
         recompute=None,
+        cancel_requested=None,
     ):
         super().__init__(document_source, selection_source)
         # Trusted adapter dependencies permit failure-injection acceptance tests.
         # These callables are never supplied through command requests/transport.
         self._write_project = write_project or _write_project
         self._recompute_document = recompute or _recompute
+        self._cancel_requested = cancel_requested or (lambda: False)
+
+    def _check_cancelled(self):
+        # Trusted execution context only; never supplied as a transport field.
+        try:
+            cancelled = self._cancel_requested()
+        except Exception:
+            cancelled = True
+        if cancelled:
+            raise CommandFailure(
+                ErrorCode.CANCELLED, "Operation cancelled at a safe checkpoint"
+            )
 
     @contextmanager
     def _exclusive(self, request, *, check_durability=True):
@@ -270,6 +296,7 @@ class FreeCADCommands(FreeCADInspection):
 
     def apply_edits(self, request):
         with self._exclusive(request) as (doc, project):
+            self._check_cancelled()
             if doc.RedoCount and not request.discard_redo:
                 raise CommandFailure(
                     ErrorCode.REDO_PENDING,
@@ -279,15 +306,18 @@ class FreeCADCommands(FreeCADInspection):
             modified = gui.Modified if gui is not None else None
             changes = {"created": [], "edited": [], "deleted": []}
             components = {c.id: c for c in project.geometry.components}
-            doc.openTransaction(TRANSACTION_NAME)
+            doc.openTransaction(f"{TRANSACTION_NAME} [{request.transaction_id}]")
             try:
                 for action in request.actions:
+                    self._check_cancelled()
                     changes[self._apply(doc, action)].append(action.object_id)
                     if type(action) in (CreateWing, EditWing, CreateRecipe, EditRecipe):
                         components[action.object_id] = action.component
                     elif type(action) is DeleteObject:
                         components.pop(action.object_id, None)
+                    self._check_cancelled()
                 self._recompute_checked(doc)
+                self._check_cancelled()
                 self._validate(doc, project)
                 updated = replace(
                     project,
@@ -313,6 +343,7 @@ class FreeCADCommands(FreeCADInspection):
                     raise CommandFailure(
                         ErrorCode.PERSISTENCE_FAILED, "Project record mismatch"
                     )
+                self._check_cancelled()
                 doc.commitTransaction()
             except Exception:
                 try:
@@ -333,11 +364,13 @@ class FreeCADCommands(FreeCADInspection):
 
     def _history(self, request, *, redo):
         with self._exclusive(request) as (doc, project):
+            self._check_cancelled()
             names = doc.RedoNames if redo else doc.UndoNames
-            if not names or names[0] != TRANSACTION_NAME:
+            if not names:
                 raise CommandFailure(
                     ErrorCode.HISTORY_UNAVAILABLE, "No managed history entry"
                 )
+            source_transaction_id = managed_transaction_id(names[0])
             gui = _gui_document(doc)
             modified = gui.Modified if gui is not None else None
             operation, reverse = (doc.redo, doc.undo) if redo else (doc.undo, doc.redo)
@@ -346,6 +379,7 @@ class FreeCADCommands(FreeCADInspection):
                 self._recompute_checked(doc)
                 restored = Project.from_json(doc.getObject("AeroProject").ProjectJSON)
                 self._validate(doc, restored)
+                self._check_cancelled()
             except Exception:
                 try:
                     reverse()
@@ -362,6 +396,7 @@ class FreeCADCommands(FreeCADInspection):
                 project.id,
                 Revision(project.geometry.id, project.geometry.number),
                 Revision(restored.geometry.id, restored.geometry.number),
+                source_transaction_id=source_transaction_id,
             )
 
     def undo(self, request):

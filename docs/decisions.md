@@ -545,3 +545,36 @@ cache files found by deep signature verification moved to owned recovery storage
 and the original seal verifies again. All temporary preference profiles restored
 exactly. Distribution/source-license decisions remain unresolved for the later
 packaging gate. Accept17 and continue18. See [terminal build/evidence](terminal.md).
+
+## 2026-11-15 - Correlate assistant turns and cancel native batches coherently
+
+Give each user turn a private client UUID captured by the external MCP adapter
+before dispatch, outside model tool arguments. The bridge checks that client,
+document session and revision. Independent manual/terminal clients retain normal
+guards and invalidate an overlapping agent turn; an old client cannot rebind by
+refreshing its arguments or enter a subsequent turn. The routing UUID is not an
+authentication secret or a boundary against arbitrary same-user scripts.
+
+Advance private wire protocol to2 and restart bridge/server together; do not
+change project/manifest schemas or the eight MCP tools. Refuse old clients;
+replace a validated old discovery record only after its owner PID dies. Preserve
+unknown versions/live owners. Use the common native dispatcher for supported
+terminal CLI edits; do not parse shell output as revision evidence.
+
+Serialize all supported native reads/writes even during Qt progress reentry.
+Native cancellation checks safe checkpoints between actions and before commit,
+aborting a group coherently when observed. It cannot preempt OCCT or reverse a
+commit already completed. Keep timeout_outcome_unknown conservative and never
+replay automatically. Explicit discard_redo still authorizes its documented loss
+on an attempted new branch. Transaction UUIDs identify attempts/history entries,
+separately from restored revision UUIDs; show IDs/summaries in both editing UIs.
+
+Accept18 from nine actual model/CAD calls with independent geometry/hash/reimport
+checks, real PTY edits and conflicts, labelled simulated native cancellation/
+stall checks, and Terra's actual transaction summaries/last-document close.
+Earlier failed API runs expose reentry and deferred camera-view teardown; guards
+and explicit deferred deletion in harnesses resolve those runs. Do not claim a
+vendor-internal fix. Native/model hosts exit0; manual normal closure passes.
+Preserve146 debugger-era added caches outside the signed host; strict seal and
+exact original preferences verify. Continue19's format-specific verified export.
+See [contracts, limits and evidence](concurrency.md).

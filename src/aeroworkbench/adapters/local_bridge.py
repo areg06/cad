@@ -32,6 +32,8 @@ METHODS = frozenset(
 )
 MAX_REQUEST = 65536
 MAX_RESPONSE = 262144
+PROTOCOL_VERSION = 2
+MUTATING_METHODS = frozenset(("create_wing", "set_parameter", "undo_transaction"))
 
 
 class BridgeError(ValueError):
@@ -104,11 +106,14 @@ class Request:
     arguments: dict
     session_id: str | None
     timeout_ms: int = 10000
-    version: int = 1
+    version: int = PROTOCOL_VERSION
+    client_id: str | None = None
 
     def __post_init__(self):
         stable_id(self.id, "request id")
-        integer(self.version, "bridge version", 1, 1)
+        integer(self.version, "bridge version", PROTOCOL_VERSION, PROTOCOL_VERSION)
+        if self.client_id is not None:
+            stable_id(self.client_id, "turn client id")
         integer(self.timeout_ms, "request timeout ms", 100, 30000)
         if (
             not isinstance(self.method, str)
@@ -142,13 +147,14 @@ class PendingCall:
         self.event = threading.Event()
         self.lock = threading.Lock()
         self.state = "pending"
+        self.cancellation = threading.Event()
         self.result = None
 
     def begin(self):
         with self.lock:
             if self.state != "pending":
                 return False
-            if self.clock() >= self.deadline or not self.alive():
+            if self.should_cancel():
                 self.state = "cancelled"
                 self.event.set()
                 return False
@@ -156,11 +162,20 @@ class PendingCall:
             return True
 
     def cancel_pending(self):
+        self.cancellation.set()  # Running handlers can cooperate at safe checkpoints.
         with self.lock:
             if self.state == "pending":
                 self.state = "cancelled"
                 self.event.set()
             return self.state == "cancelled"
+
+    def should_cancel(self):
+        if self.cancellation.is_set() or self.clock() >= self.deadline:
+            return True
+        try:
+            return not self.alive()
+        except (OSError, ValueError):
+            return True
 
     def finish(self, result):
         with self.lock:
@@ -179,6 +194,9 @@ class PendingCall:
             )
         return {
             "document_session_id": None,
+            "transaction_id": self.request.id
+            if self.request.method in MUTATING_METHODS
+            else None,
             **error_result(
                 self.request.method,
                 code,
@@ -217,7 +235,7 @@ class CallQueue:
                 self.seen.popitem(last=False)
             return call
 
-    def drain(self, handler, maximum=4):
+    def drain(self, handler, maximum=4, *, with_cancellation=False):
         for _ in range(maximum):
             try:
                 call = self.pending.get_nowait()
@@ -225,7 +243,11 @@ class CallQueue:
                 break
             if call.begin():
                 try:
-                    result = handler(call.request)
+                    result = (
+                        handler(call.request, cancel_requested=call.should_cancel)
+                        if with_cancellation
+                        else handler(call.request)
+                    )
                 except Exception:
                     result = {
                         "document_session_id": None,
@@ -276,7 +298,7 @@ class LocalServer:
         self.discovery = Path(discovery_file)
         private_directory(self.discovery.parent)
         if self.discovery.exists() or self.discovery.is_symlink():
-            old = read_endpoint(self.discovery)
+            old = read_endpoint(self.discovery, allow_legacy=True)
             try:
                 os.kill(old["pid"], 0)
             except ProcessLookupError:
@@ -305,7 +327,7 @@ class LocalServer:
                 self.discovery,
                 encode(
                     {
-                        "version": 1,
+                        "version": PROTOCOL_VERSION,
                         "server_id": self.identifier,
                         "pid": os.getpid(),
                         "socket": str(self.path),
@@ -393,7 +415,7 @@ class LocalServer:
             return
         try:
             frame = {
-                "version": 1,
+                "version": PROTOCOL_VERSION,
                 "request_id": request.id if request else None,
                 **result,
             }
@@ -402,7 +424,7 @@ class LocalServer:
             except (ValueError, TypeError):
                 raw = encode(
                     {
-                        "version": 1,
+                        "version": PROTOCOL_VERSION,
                         "request_id": frame["request_id"],
                         "document_session_id": None,
                         **error_result(
@@ -450,7 +472,7 @@ class LocalServer:
             pass
 
 
-def read_endpoint(path):
+def read_endpoint(path, *, allow_legacy=False):
     path = Path(path)
     info = path.lstat()
     if (
@@ -470,7 +492,12 @@ def read_endpoint(path):
         ("version", "server_id", "pid", "socket"),
         "bridge discovery",
     )
-    integer(data["version"], "bridge version", 1, 1)
+    integer(
+        data["version"],
+        "bridge version",
+        1 if allow_legacy else PROTOCOL_VERSION,
+        PROTOCOL_VERSION,
+    )
     integer(data["pid"], "host pid", 1)
     stable_id(data["server_id"])
     if not isinstance(data["socket"], str) or len(data["socket"].encode()) > 103:
@@ -478,8 +505,18 @@ def read_endpoint(path):
     return data
 
 
-def call_local(discovery_file, method, arguments, session_id=None, timeout_ms=10000):
-    request = Request(new_id(), method, arguments, session_id, timeout_ms)
+def call_local(
+    discovery_file,
+    method,
+    arguments,
+    session_id=None,
+    timeout_ms=10000,
+    *,
+    client_id=None,
+):
+    request = Request(
+        new_id(), method, arguments, session_id, timeout_ms, client_id=client_id
+    )
     try:
         endpoint = read_endpoint(discovery_file)
         path = Path(endpoint["socket"])
@@ -502,7 +539,7 @@ def call_local(discovery_file, method, arguments, session_id=None, timeout_ms=10
             response = receive(connection, MAX_RESPONSE)
         if (
             not isinstance(response, dict)
-            or response.get("version") != 1
+            or response.get("version") != PROTOCOL_VERSION
             or response.get("request_id") != request.id
         ):
             raise BridgeError("invalid_response", "Bridge response identity mismatch")
@@ -517,8 +554,9 @@ def call_local(discovery_file, method, arguments, session_id=None, timeout_ms=10
     except (OSError, ValueError):
         code, message = "bridge_offline", "Local workbench bridge is unavailable"
     return {
-        "version": 1,
+        "version": PROTOCOL_VERSION,
         "request_id": request.id,
         "document_session_id": None,
+        "transaction_id": request.id if method in MUTATING_METHODS else None,
         **error_result(method, code, message),
     }

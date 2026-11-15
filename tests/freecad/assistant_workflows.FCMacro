@@ -1,0 +1,304 @@
+"""Prompt18 actual model/workbench workflow; native API controls, not manual UI."""
+
+import hashlib
+import json
+import math
+import os
+import sys
+import time
+import traceback
+from dataclasses import replace
+from pathlib import Path
+
+import FreeCADGui as Gui
+import Mesh
+import Part
+from PySide import QtCore
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import assistant_panel, bridge
+from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+from aeroworkbench.adapters.freecad.manual import WingEditSession
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.adapters.local_bridge import Request
+from aeroworkbench.domain.validation import new_id
+
+report = {
+    "status": "FAIL",
+    "kind": "actual app-owned assistant/model/MCP/native workflow",
+    "pid": os.getpid(),
+    "host": diagnostics(),
+    "checks": [],
+}
+phase = "setup"
+started = time.monotonic()
+panel = None
+document = None
+timer = None
+polling = False
+text_size = 0
+saved_tools = []
+controller = None
+
+
+def state():
+    from aeroworkbench.commands.inspection import GetProjectState
+
+    result = create_dispatcher().execute(GetProjectState())
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def send(text):
+    panel.prompt.setPlainText(text)
+    panel.send_button.click()
+    assert panel.running, panel.status.text()
+
+
+def completed():
+    return not panel.running and panel.last_outcome is not None
+
+
+def actual_span(shape):
+    box = shape.optimalBoundingBox(False, False)
+    return box.YLength
+
+
+def verify_workflow():
+    global saved_tools
+    assert panel.last_outcome == "completed", panel.status.text()
+    saved_tools = list(panel.live_tools)
+    successful = [f for f in saved_tools if f["status"] == "ok"]
+    for command in (
+        "create_wing",
+        "set_parameter",
+        "measure_object",
+        "export_part",
+        "undo_transaction",
+    ):
+        assert any(f["command"] == command for f in successful), command
+    measures = [
+        f["data"]["dimensions"][1]
+        for f in successful
+        if f["command"] == "measure_object"
+    ]
+    assert len(measures) >= 3, measures
+    assert abs(measures[0] - 1000) < 1e-5, measures
+    assert any(abs(value - 1200) < 1e-5 for value in measures), measures
+    assert abs(measures[-1] - 1000) < 1e-5, measures
+    current = state()
+    assert len(current.components) == 1
+    assert current.components[0].parameters.total_span_mm == 1000
+    wing = next(
+        o
+        for o in document.Objects
+        if getattr(o, "StableId", None) == current.components[0].id
+    )
+    assert wing.Shape.isValid() and len(wing.Shape.Solids) == 1
+    assert abs(actual_span(wing.Shape) - 1000) < 1e-5
+    exports = [f["data"] for f in successful if f["command"] == "export_part"]
+    assert {item["format"] for item in exports} == {"step", "stl"}
+    independently_checked = []
+    for item in exports:
+        path = Path(item["path"])
+        raw = path.read_bytes()
+        assert len(raw) == item["bytes"] > 0
+        assert hashlib.sha256(raw).hexdigest() == item["sha256"]
+        assert not item["manufacturing_validated"]
+        check = {"format": item["format"], "bytes": len(raw), "sha256": item["sha256"]}
+        if item["format"] == "step":
+            imported = Part.read(str(path))
+            assert imported.isValid() and len(imported.Solids) == 1
+            span = actual_span(imported)
+            assert abs(span - 1200) < 1e-4
+            # Same chord/airfoil, scaled full span: independent restored solid.
+            assert math.isclose(imported.Volume, wing.Shape.Volume * 1.2, rel_tol=1e-7)
+            check.update(
+                reimport_span_mm=span,
+                reimport_volume_mm3=imported.Volume,
+                valid_closed_solid=True,
+            )
+        else:
+            imported = Mesh.Mesh(str(path))
+            assert imported.CountFacets > 0
+            span = imported.BoundBox.YLength
+            assert abs(span - 1200) < 1e-3
+            check.update(
+                reimport_span_mm=span,
+                facets=imported.CountFacets,
+                coordinate_unit="mm; STL carries no unit metadata",
+            )
+        independently_checked.append(check)
+    mutations = [
+        f
+        for f in successful
+        if f["command"] in ("create_wing", "set_parameter", "undo_transaction")
+    ]
+    for frame in mutations:
+        assert frame["transaction_id"] == frame["request_id"]
+        assert frame["transaction_id"] in panel.transcript.toPlainText()
+        assert frame["summary"] in panel.transcript.toPlainText()
+    changed = next(f for f in mutations if f["command"] == "set_parameter")
+    undone = next(f for f in mutations if f["command"] == "undo_transaction")
+    assert undone["data"]["source_transaction_id"] == changed["transaction_id"]
+    report["live_tools"] = saved_tools
+    report["independent_exports"] = independently_checked
+    report["measured_spans_mm"] = measures
+    report["independent_restored_span_mm"] = actual_span(wing.Shape)
+    report["checks"].append(
+        "actual create/edit/measure/STEP+STL/Undo workflow; "
+        "hashes and fresh reimports agree"
+    )
+    report["checks"].append(
+        "native transaction UUIDs and summaries appear in assistant UI"
+    )
+
+
+def reject_actor():
+    context = bridge._controller.context
+    context.sync()
+    result = context.handle(
+        Request(
+            new_id(),
+            "get_project_state",
+            {"expected_revision": None},
+            None,
+            client_id=panel.active_client_id,
+        )
+    )
+    assert result["error"]["code"] == "turn_context_changed", result
+    return result
+
+
+def finish():
+    timer.stop()
+    if panel is not None and panel.worker is not None:
+        panel.shutdown()
+        QtCore.QTimer.singleShot(100, finish)
+        return
+    global controller
+    controller = bridge._controller
+    bridge.stop_bridge()
+    if controller:
+        report["bridge_workers_after"] = len(controller.server.workers)
+        report["bridge_clients_after"] = len(controller.server.clients)
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+        QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
+    (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+    QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+def poll():
+    global phase, panel, document, polling, text_size
+    if polling or (bridge._controller is not None and bridge._controller.pumping):
+        return
+    polling = True
+    try:
+        if time.monotonic() - started > 420:
+            raise TimeoutError("Workflow exceeded420s at " + phase)
+        if phase == "setup":
+            Gui.activateWorkbench("AeroWorkbench")
+            document = create_project_document("AssistantWorkflows18")
+            Gui.activeDocument().activeView().viewAxonometric()
+            Gui.activeDocument().activeView().fitAll()
+            assistant_panel.show_assistant()
+            panel = assistant_panel._panel
+            panel.approve_fixture = (
+                True  # Explicit authorization for generated fixture.
+            )
+            panel.connect_button.click()
+            phase = "connect"
+        elif phase == "connect" and panel.connected:
+            report["model"] = panel.model.currentText()
+            send(
+                "Using actual CAD tools, perform this exact sequence on this empty "
+                "generated project: create one default NACA0012 wing "
+                "(full span 1000 mm, "
+                "root 200 mm, tip 120 mm, all angles 0 deg). Measure it. Change only "
+                "total_span_mm to 1200 mm and measure again. Export that 1200 mm wing "
+                "once as STEP and once as STL with explicit mm. Undo ONLY the span "
+                "change, then measure the restored 1000 mm wing. Refresh IDs/revisions "
+                "from real results. Do not create additional wings or undo creation. "
+                "All these generated-fixture operations are authorized. Finish briefly."
+            )
+            phase = "workflow"
+        elif phase == "workflow" and completed():
+            verify_workflow()
+            send("Write at least2000 words about wing terminology. No tools.")
+            text_size = len(panel.transcript.toPlainText())
+            phase = "manual-stream"
+        elif (
+            phase == "manual-stream"
+            and len(panel.transcript.toPlainText()) > text_size + 30
+        ):
+            current = state()
+            wing = next(
+                o
+                for o in document.Objects
+                if getattr(o, "StableId", None) == current.components[0].id
+            )
+            Gui.Selection.clearSelection()
+            Gui.Selection.addSelection(wing)
+            editor = WingEditSession()
+            loaded = editor.load()
+            edited = editor.apply(
+                replace(loaded.component.parameters, total_span_mm=1160),
+                discard_redo=True,
+            )
+            assert edited.transaction_id and "1 edited" in edited.result_summary
+            # Explicit refresh checks the current turn without changing its binding.
+            panel.refresh_context()
+            report["manual_change_rejection"] = reject_actor()
+            report["manual_transaction_id"] = edited.transaction_id
+            phase = "manual-interrupted"
+        elif phase == "manual-interrupted" and completed():
+            assert panel.last_outcome == "interrupted", panel.status.text()
+            assert state().components[0].parameters.total_span_mm == 1160
+            report["checks"].append(
+                "manual editor while model streams commits 1160 mm, "
+                "invalidates and interrupts turn"
+            )
+            send(
+                "Write at least2000 words about aircraft coordinate systems. No tools."
+            )
+            text_size = len(panel.transcript.toPlainText())
+            phase = "close-stream"
+        elif (
+            phase == "close-stream"
+            and len(panel.transcript.toPlainText()) > text_size + 30
+        ):
+            phase = "closed-interrupted"
+            App.closeDocument(document.Name)
+            QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
+            panel.refresh_context()
+            report["closed_document_rejection"] = reject_actor()
+        elif phase == "closed-interrupted" and completed():
+            assert panel.last_outcome == "interrupted", panel.status.text()
+            assert not App.listDocuments()
+            report["checks"].append(
+                "last document closed during actual text streaming; "
+                "turn blocked and interrupted"
+            )
+            report["status"] = "PASS"
+            phase = "finishing"
+            finish()
+        elif panel is not None and panel.last_outcome == "error":
+            raise RuntimeError(panel.status.text())
+        (work / "phase.json").write_text(json.dumps({"phase": phase}))
+    except Exception:
+        report["error"] = traceback.format_exc()
+        phase = "finishing"
+        finish()
+    finally:
+        polling = False
+
+
+timer = QtCore.QTimer(Gui.getMainWindow())
+timer.setInterval(30)
+timer.timeout.connect(poll)
+timer.start()

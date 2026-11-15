@@ -85,6 +85,7 @@ def reject_fresh_mutation():
             "discard_redo": False,
         },
         context.session_id,
+        client_id=panel.active_client_id,
     )
     result = context.handle(request)
     assert (
@@ -109,6 +110,7 @@ def finish():
     bridge.stop_bridge()
     for name in list(App.listDocuments()):
         App.closeDocument(name)
+        QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
     (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
     QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
 
@@ -208,7 +210,11 @@ def poll():
             context.sync()
             blocked = context.handle(
                 Request(
-                    new_id(), "get_project_state", {"expected_revision": None}, None
+                    new_id(),
+                    "get_project_state",
+                    {"expected_revision": None},
+                    None,
+                    client_id=panel.active_client_id,
                 )
             )
             assert blocked["error"]["code"] == "turn_context_changed", blocked

@@ -1,0 +1,421 @@
+"""Native atomicity plus actual socket/terminal conflicts; simulation labelled."""
+
+import hashlib
+import json
+import os
+import shlex
+import sys
+import threading
+import time
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import bridge, terminal_panel
+from aeroworkbench.adapters.freecad.editing import (
+    _write_project,
+    managed_transaction_id,
+)
+from aeroworkbench.adapters.freecad.host import create_project_document
+from aeroworkbench.adapters.freecad.runtime import FreeCADRuntime
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.adapters.local_bridge import Request
+from aeroworkbench.commands.editing import (
+    ApplyEdits,
+    CreateBox,
+    CreateWing,
+    EditBox,
+    Redo,
+    Undo,
+)
+from aeroworkbench.commands.inspection import Dispatcher, GetProjectState
+from aeroworkbench.domain.primitives import BoxDimensions
+from aeroworkbench.domain.validation import new_id
+
+report = {
+    "status": "FAIL",
+    "kind": "native transactions and real socket/terminal conflicts",
+    "pid": os.getpid(),
+    "checks": [],
+    "simulated_cancel_checks": [],
+}
+dispatcher = create_dispatcher()
+document = None
+endpoint = None
+panel = None
+timer = None
+phase = "setup"
+started = time.monotonic()
+previous = None
+timeout_stalled = False
+polling = False
+closing_actor = None
+
+
+def mark(value):
+    (work / "phase.json").write_text(json.dumps({"phase": value}))
+
+
+def state():
+    result = dispatcher.execute(GetProjectState())
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def snapshot():
+    return {
+        "record": document.AeroProject.ProjectJSON,
+        "objects": sorted(obj.Name for obj in document.Objects),
+        "brep": {
+            obj.Name: hashlib.sha256(
+                obj.Shape.exportBrepToString().encode()
+            ).hexdigest()
+            for obj in document.Objects
+            if hasattr(obj, "Shape")
+        },
+        "undo": document.UndoCount,
+        "redo": document.RedoCount,
+        "undo_names": list(document.UndoNames),
+        "redo_names": list(document.RedoNames),
+    }
+
+
+def composed(backend):
+    result = Dispatcher(backend)
+    result.register(ApplyEdits, "apply_edits", backend.apply_edits)
+    result.register(Undo, "undo", backend.undo)
+    return result
+
+
+def local_request(method, arguments, client_id=None):
+    context = bridge._controller.context
+    context.sync()
+    return context.handle(
+        Request(new_id(), method, arguments, context.session_id, client_id=client_id)
+    )
+
+
+def set_arguments(revision, value):
+    return {
+        "expected_revision": revision,
+        "object_id": state().components[0].id,
+        "parameter": "total_span_mm",
+        "value": value,
+        "unit": "mm",
+        "discard_redo": False,
+    }
+
+
+def core_checks():
+    cancelled = threading.Event()
+    calls = []
+
+    class MidBatchCancel(FreeCADRuntime):
+        def _apply(self, doc, action):
+            result = super()._apply(doc, action)
+            calls.append(action.object_id)
+            read = dispatcher.execute(GetProjectState())
+            assert read.error.code.value == "busy"  # no partial inspection
+            cancelled.set()
+            return result
+
+    before = snapshot()
+    request = ApplyEdits(
+        (CreateBox(BoxDimensions(10, 20, 2)), CreateBox(BoxDimensions(5, 8, 3))),
+        expected_revision=state().revision.id,
+    )
+    result = composed(MidBatchCancel(cancel_requested=cancelled.is_set)).execute(
+        request
+    )
+    assert result.error.code.value == "cancelled" and len(calls) == 1
+    assert snapshot() == before
+    assert result.transaction_id == request.transaction_id
+    report["simulated_cancel_checks"].append(
+        {
+            "stage": "after first native action",
+            "result": result.to_dict(),
+            "completed_actions": len(calls),
+            "exact_snapshot_restored": True,
+        }
+    )
+
+    a, b = CreateBox(BoxDimensions(10, 20, 2)), CreateBox(BoxDimensions(5, 8, 3))
+    committed = dispatcher.execute(
+        ApplyEdits((a, b), expected_revision=state().revision.id)
+    )
+    assert committed.status == "ok" and len(committed.data.created) == 2
+    assert managed_transaction_id(document.UndoNames[0]) == committed.transaction_id
+    undone = dispatcher.execute(Undo(expected_revision=state().revision.id))
+    assert (
+        undone.status == "ok"
+        and undone.data.source_transaction_id == committed.transaction_id
+    )
+    assert not any(
+        getattr(obj, "StableId", "") in (a.object_id, b.object_id)
+        for obj in document.Objects
+    )
+    redone = dispatcher.execute(Redo(expected_revision=state().revision.id))
+    assert redone.status == "ok"
+    report["checks"].append(
+        "two actions commit once; Undo/Redo and UUID native label agree"
+    )
+    before = snapshot()
+    cancelled.clear()
+
+    def write_then_cancel(doc, project):
+        _write_project(doc, project)
+        cancelled.set()
+
+    result = composed(
+        FreeCADRuntime(
+            write_project=write_then_cancel, cancel_requested=cancelled.is_set
+        )
+    ).execute(
+        ApplyEdits(
+            (
+                EditBox(a.object_id, BoxDimensions(30, 20, 2)),
+                EditBox(b.object_id, BoxDimensions(10, 8, 3)),
+            ),
+            expected_revision=state().revision.id,
+        )
+    )
+    assert result.error.code.value == "cancelled" and snapshot() == before
+    report["simulated_cancel_checks"].append(
+        {
+            "stage": "after metadata write, before commit",
+            "result": result.to_dict(),
+            "exact_snapshot_restored": True,
+        }
+    )
+    cancelled.clear()
+
+    def recompute_then_cancel(doc):
+        doc.recompute()
+        cancelled.set()
+
+    result = composed(
+        FreeCADRuntime(
+            recompute=recompute_then_cancel, cancel_requested=cancelled.is_set
+        )
+    ).execute(Undo(expected_revision=state().revision.id))
+    assert result.error.code.value == "cancelled" and snapshot() == before
+    report["simulated_cancel_checks"].append(
+        {
+            "stage": "cancelled Undo reverses itself",
+            "result": result.to_dict(),
+            "exact_snapshot_restored": True,
+        }
+    )
+    report["group_transaction_id"] = committed.transaction_id
+
+
+def issue_cli(name, value, revision, timeout=10000):
+    context = bridge._controller.context
+    arguments = [
+        str(root / ".venv/bin/python"),
+        str(root / "scripts/cad_cli.py"),
+        "--endpoint",
+        str(endpoint),
+        "--timeout-ms",
+        str(timeout),
+        "set",
+        "--session",
+        context.session_id,
+        "--revision",
+        revision,
+        "--object",
+        state().components[0].id,
+        "--parameter",
+        "total_span_mm",
+        "--value",
+        str(value),
+        "--unit",
+        "mm",
+    ]
+    path = work / (name + ".json")
+    panel.terminal.send(shlex.join(arguments) + " > " + shlex.quote(str(path)) + "\n")
+
+
+def read_cli(name):
+    try:
+        if bridge._controller is not None and bridge._controller.pumping:
+            return
+        return json.loads((work / (name + ".json")).read_text())
+    except (FileNotFoundError, ValueError):
+        return None
+
+
+def finish():
+    mark("finish")
+    timer.stop()
+    if panel:
+        panel.end()
+    controller = bridge._controller
+    bridge.stop_bridge()
+    if controller:
+        report["bridge_workers_after"] = len(controller.server.workers)
+        report["bridge_clients_after"] = len(controller.server.clients)
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+    QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+def poll():
+    global document, endpoint, panel, phase, previous, timeout_stalled
+    global polling, closing_actor
+    if polling:
+        return
+    polling = True
+    try:
+        if bridge._controller is not None and bridge._controller.pumping:
+            return
+        if time.monotonic() - started > 75:
+            raise TimeoutError("Concurrency acceptance exceeded75s at " + phase)
+        if phase == "setup":
+            Gui.activateWorkbench("AeroWorkbench")
+            document = create_project_document("ConcurrencyAcceptance")
+            created = dispatcher.execute(
+                ApplyEdits((CreateWing(),), expected_revision=state().revision.id)
+            )
+            assert created.status == "ok"
+            Gui.activeDocument().activeView().viewAxonometric()
+            Gui.activeDocument().activeView().fitAll()
+            core_checks()
+            endpoint = bridge.start_bridge()
+            context = bridge._controller.context
+            context.sync()
+            actor = new_id()
+            context.bind_turn(context.session_id, state().revision.id, client_id=actor)
+            original = state().revision.id
+            changed = local_request(
+                "set_parameter", set_arguments(original, 1100), actor
+            )
+            assert changed["status"] == "ok" and changed["transaction_id"]
+            stale = local_request("set_parameter", set_arguments(original, 1200), actor)
+            assert stale["error"]["code"] == "stale_revision"
+            report["checks"].append(
+                "own agent edit advances scope; stale expected revision rejected"
+            )
+            report["agent_actor"] = actor
+            previous = state().revision.id
+            terminal_panel.show_terminal()
+            panel = terminal_panel._panel
+            panel.directory = work
+            panel.start(clean=True)
+            issue_cli("terminal-edit", 1160, previous)
+            phase = "terminal-edit"
+        elif phase == "terminal-edit" and read_cli("terminal-edit"):
+            result = read_cli("terminal-edit")
+            assert result["status"] == "ok", result
+            assert result["transaction_id"] == managed_transaction_id(
+                document.UndoNames[0]
+            )
+            assert state().components[0].parameters.total_span_mm == 1160
+            denied = local_request(
+                "get_project_state", {"expected_revision": None}, report["agent_actor"]
+            )
+            assert denied["error"]["code"] == "turn_context_changed"
+            allowed = local_request("get_project_state", {"expected_revision": None})
+            assert allowed["status"] == "ok"
+            report["terminal_mutation"] = result
+            report["checks"].append(
+                "PTY CLI edit tracks revision/UUID, invalidates agent; "
+                "manual read works"
+            )
+            actor = new_id()
+            bridge._controller.context.bind_turn(
+                bridge._controller.context.session_id,
+                state().revision.id,
+                client_id=actor,
+            )
+            late = local_request(
+                "set_parameter",
+                set_arguments(state().revision.id, 1300),
+                report["agent_actor"],
+            )
+            assert late["error"]["code"] == "turn_context_changed"
+            report["late_old_turn_rejection"] = late
+            issue_cli("terminal-stale", 1200, previous)
+            phase = "terminal-stale"
+        elif phase == "terminal-stale" and read_cli("terminal-stale"):
+            result = read_cli("terminal-stale")
+            assert result["error"]["code"] == "stale_revision"
+            report["checks"].append(
+                "stale terminal edit and late prior actor both rejected"
+            )
+            issue_cli("terminal-invalid", -1, state().revision.id)
+            phase = "terminal-invalid"
+        elif phase == "terminal-invalid" and read_cli("terminal-invalid"):
+            assert read_cli("terminal-invalid")["error"]["code"] == "invalid_request"
+            previous = snapshot()
+            context = bridge._controller.context
+
+            def delayed_recompute(doc):
+                global timeout_stalled
+                doc.recompute()
+                timeout_stalled = True
+                time.sleep(1.0)  # Simulated stall; actual socket/deadline/rollback.
+
+            context.dispatcher = create_dispatcher(
+                recompute=delayed_recompute,
+                cancel_requested=lambda: context._cancel_requested(),
+            )
+            issue_cli("running-timeout", 1180, state().revision.id, timeout=500)
+            phase = "running-timeout"
+        elif phase == "running-timeout" and read_cli("running-timeout"):
+            mark("timeout-result")
+            result = read_cli("running-timeout")
+            assert timeout_stalled, result
+            assert result["error"]["code"] == "timeout_outcome_unknown", result
+            assert snapshot() == previous
+            mark("timeout-snapshot-verified")
+            report["running_timeout"] = {
+                "transport_result": result,
+                "deliberate_stall_ms": 1000,
+                "native_work_started": timeout_stalled,
+                "exact_snapshot_restored": True,
+            }
+            report["checks"].append(
+                "running timeout stays uncertain; "
+                "native rollback independently verified"
+            )
+            context = bridge._controller.context
+            actor = new_id()
+            context.bind_turn(context.session_id, state().revision.id, client_id=actor)
+            closing_actor = actor
+            phase = "document-closed"
+            mark("before-close-document")
+            App.closeDocument(document.Name)
+            QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
+            mark("after-close-document")
+        elif phase == "document-closed":
+            mark("closed-document-tick")
+            closed = local_request(
+                "get_project_state", {"expected_revision": None}, closing_actor
+            )
+            assert closed["error"]["code"] == "turn_context_changed"
+            report["closed_document_result"] = closed
+            report["checks"].append(
+                "closed document invalidates actor; no other document changes"
+            )
+            report["status"] = "PASS"
+            finish()
+    except Exception:
+        report["error"] = traceback.format_exc()
+        finish()
+    finally:
+        polling = False
+
+
+timer = QtCore.QTimer(Gui.getMainWindow())
+timer.setInterval(30)
+timer.timeout.connect(poll)
+timer.start()

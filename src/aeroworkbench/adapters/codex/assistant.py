@@ -2,6 +2,9 @@
 
 import queue
 import threading
+from pathlib import Path
+
+from aeroworkbench.adapters.turn_context import write_turn_context
 
 from .app_server import AppServerClient
 from .configuration import cad_only_config
@@ -12,6 +15,9 @@ class AssistantWorker:
     def __init__(self, root, endpoint, executable, cwd, *, approve_fixture=False):
         self.root, self.endpoint = root, endpoint
         self.client = AppServerClient(executable, cwd=cwd, interactive=True)
+        self.turn_context = Path(cwd) / "cad-turn.json" if cwd is not None else None
+        if self.turn_context is not None:
+            write_turn_context(self.turn_context, None)
         self.approve_fixture = approve_fixture
         self.jobs = queue.Queue(maxsize=8)
         self.results = queue.Queue(maxsize=16)
@@ -41,11 +47,15 @@ class AssistantWorker:
                 self.endpoint,
                 self.client.executable,
                 approve_tools=self.approve_fixture,
+                turn_context=self.turn_context,
             )
             self.client.start()
             self.thread_id = self.thread_key = None
             return self.client.models()
         if action == "turn":
+            if self.turn_context is None:
+                raise ValueError("Assistant context directory is required")
+            write_turn_context(self.turn_context, data["client_id"])
             key = (data["session_id"], data["model"])
             if key != self.thread_key:
                 guide = (self.root / "docs/cad-tool-guide.md").read_text()

@@ -101,6 +101,10 @@ class WingParameterForm:
         self.apply_button.setEnabled(True)
         self.status.setStyleSheet("")
         self.status.setText("Ready. Changes are grouped into one undo step.")
+        if loaded.transaction_id:
+            self.status.setText(
+                f"{loaded.result_summary}\nTransaction: {loaded.transaction_id}"
+            )
 
     def load(self):
         try:

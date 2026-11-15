@@ -5,7 +5,9 @@ import re
 import subprocess
 
 
-def cad_only_config(root, endpoint, executable="codex", *, approve_tools=False):
+def cad_only_config(
+    root, endpoint, executable="codex", *, approve_tools=False, turn_context=None
+):
     # app-server0.169 has no exec --ignore-user-config. An empty root map merges
     # inherited entries, so explicitly disable every discovered other server.
     result = subprocess.run(
@@ -59,4 +61,9 @@ def cad_only_config(root, endpoint, executable="codex", *, approve_tools=False):
     if approve_tools:
         # Only explicitly authorized generated-fixture runners select this.
         values["mcp_servers.aeroworkbench.default_tools_approval_mode"] = "approve"
+    if turn_context is not None:
+        values["mcp_servers.aeroworkbench.args"] += [
+            "--turn-context",
+            str(turn_context),
+        ]
     return values

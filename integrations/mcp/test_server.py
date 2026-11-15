@@ -4,6 +4,7 @@ import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from mcp import Client
 
@@ -14,6 +15,29 @@ spec.loader.exec_module(module)
 
 
 class SDKProtocolTests(unittest.IsolatedAsyncioTestCase):
+    async def test_turn_file_refuses_inactive_and_passes_private_actor(self):
+        from aeroworkbench.adapters.turn_context import write_turn_context
+        from aeroworkbench.domain.validation import new_id
+
+        with tempfile.TemporaryDirectory() as directory:
+            turn = Path(directory) / "turn.json"
+            write_turn_context(turn, None)
+            async with Client(
+                module.build_server(Path(directory) / "offline", turn)
+            ) as client:
+                with patch.object(module, "call_local") as bridge:
+                    inactive = await client.call_tool("get_project_state", {})
+                    self.assertEqual(
+                        inactive.structured_content["error"]["code"], "turn_inactive"
+                    )
+                    bridge.assert_not_called()
+                    actor = new_id()
+                    write_turn_context(turn, actor)
+                    bridge.return_value = {"status": "ok", "data": {"fixture": True}}
+                    result = await client.call_tool("get_project_state", {})
+                    self.assertFalse(result.is_error)
+                    self.assertEqual(bridge.call_args.kwargs["client_id"], actor)
+
     async def test_eight_tools_schemas_annotations_and_structured_offline_error(self):
         with tempfile.TemporaryDirectory() as directory:
             async with Client(

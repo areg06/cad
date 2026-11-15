@@ -95,9 +95,11 @@ class CreateWingDatum:
 @dataclass(frozen=True, kw_only=True)
 class HistoryRequest:
     expected_revision: str
+    transaction_id: str = field(default_factory=new_id)
 
     def __post_init__(self):
         stable_id(self.expected_revision, "expected revision")
+        stable_id(self.transaction_id, "transaction id")
 
 
 @dataclass(frozen=True)
@@ -158,3 +160,4 @@ class MutationOutcome:
     created: tuple[str, ...] = ()
     edited: tuple[str, ...] = ()
     deleted: tuple[str, ...] = ()
+    source_transaction_id: str | None = None

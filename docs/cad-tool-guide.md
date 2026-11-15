@@ -47,7 +47,21 @@ authorized starting a new branch. Avoid parallel CAD mutations.
 
 An expired pending request is skipped. timeout_outcome_unknown means native work
 may have committed; refresh state before deciding what to do, and never blindly
-retry. If the bridge is offline or authentication/workspace policy blocks a turn,
+retry. Geometry mutations include transaction_id and a concise summary. A UUID
+identifies the attempt, not proof of commit; Undo returns source_transaction_id
+for its original history entry. Confirm state through real measurements.
+Cancellation observed before commit rolls back at safe checkpoints; kernel calls
+cannot be preempted. Read-only calls also wait for a native command boundary.
+
+The app-owned panel privately binds tools to one user turn. Manual/terminal edits,
+document closure/switch, Stop and completion invalidate that binding. On
+turn_context_changed or turn_inactive, report the conflict and end the task;
+get_project_state cannot grant the old turn permission to continue. Wait for a
+new user turn. Supported scripts/cad_cli.py commands provide tracked terminal
+edits; raw scripts/properties do not inherit revision/transaction guarantees.
+See concurrency.md for details.
+
+If the bridge is offline or authentication/workspace policy blocks a turn,
 report the exact limitation; do not present a mock or narrative as a live result.
 
 export_part writes local digital STEP/STL under owned exports, with measured

@@ -16,11 +16,18 @@ def main():
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--evidence", type=Path, required=True)
     parser.add_argument(
+        "--workflows",
+        action="store_true",
+        help="Prompt18 live create/edit/export/Undo and conflict workflows",
+    )
+    parser.add_argument(
         "--synthetic-ui",
         action="store_true",
         help="Synthetic events on native Qt; no real model execution",
     )
     args = parser.parse_args()
+    if args.synthetic_ui and args.workflows:
+        parser.error("Choose either synthetic fixtures or live workflows")
     work = args.work_dir.resolve()
     work.mkdir(parents=True, exist_ok=False)
     spec = importlib.util.spec_from_file_location(
@@ -40,11 +47,11 @@ def main():
         AWB_SOURCE_ROOT=str(ROOT),
         AWB_WORK_DIR=str(work),
     )
-    macro = (
-        "assistant_ui_fixtures.FCMacro"
-        if args.synthetic_ui
-        else "assistant_panel.FCMacro"
-    )
+    macro = "assistant_panel.FCMacro"
+    if args.synthetic_ui:
+        macro = "assistant_ui_fixtures.FCMacro"
+    elif args.workflows:
+        macro = "assistant_workflows.FCMacro"
     with (work / "host.log").open("wb") as log:
         host = subprocess.Popen(
             [

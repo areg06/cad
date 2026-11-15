@@ -36,7 +36,9 @@ redirect an already-bound mutation. Source parameters use the project's aircraft
 wing conventions; measured geometry is in declared CAD FLU coordinates.
 
 Results contain version, request_id, document_session_id, command, status, data
-and error. Native responses include observed host_main_thread/host_gui_up fields.
+and error, plus native transaction_id/summary when applicable. Private wire
+version is 2 since prompt18; this is independent of the official MCP/SDK version.
+Native responses include observed host_main_thread/host_gui_up fields.
 SDK CallToolResult contains the same structured_content and text, with is_error
 set for command errors. No mock values substitute for absent geometry. Tool
 schemas and actual results are captured in the live evidence file.
@@ -65,7 +67,8 @@ OS or cross-process memory cap.
 
 Socket threads handle pure data only. One QTimer polls the bounded queue every
 20 ms on the real GUI thread. Even read-only native APIs go through that queue.
-CAD operations remain serialized by the shared native mutation lock. Starting
+CAD calls serialize under the native dispatcher execution guard and shared
+mutation lock; reentrant calls return busy. Starting
 twice reuses one controller/timer. Stopping, workbench deactivation and application
 shutdown stop the timer, cancel pending work, close sockets, join bounded worker
 threads, release the native document reference and remove only the owned endpoint.
@@ -74,10 +77,17 @@ Unknown files in the private directory are not removed recursively.
 timeout_ms defaults to 10000 and is restricted to 100–30000. Expired pending calls
 are marked cancelled and skipped before native access; an observed disconnected
 queued peer is also skipped, with a final nonblocking liveness check before start.
-Once native work runs it cannot safely be preempted. timeout_outcome_unknown
+Running edits check cancellation at safe checkpoints and abort before commit
+when observed. Kernel work cannot safely be preempted. timeout_outcome_unknown
 means it may have committed: refresh project state before deciding the next
 action. No automatic mutation retry occurs. Deadlines and Python scheduling do
 not impose a precise kernel execution-time cap.
+
+Prompt18 adds private per-turn client correlation for the app-owned assistant.
+Independent manual/terminal clients retain normal revision guards and invalidate
+an old turn when editing. Restart bridge/server together for private protocol2.
+A validated version1 discovery record can be replaced only after its owner PID
+dies; clients still reject version1. See [concurrency and CLI](concurrency.md).
 
 ## Digital exports
 

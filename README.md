@@ -39,7 +39,8 @@ checks. The supported [Codex app-server adapter](docs/app-server.md) and docked
 [assistant panel](docs/assistant-panel.md) pass real model/CAD/Stop checks. The
 optional [native PTY terminal](docs/terminal.md) builds maintained QTermWidget
 against the existing host Qt. FreeCAD and solver packages are not Python
-dependencies of the core.
+dependencies of the core. [Concurrent editing and failure handling](docs/concurrency.md)
+cover transaction summaries, cooperative cancellation and tracked terminal edits.
 
 ## Develop the core
 

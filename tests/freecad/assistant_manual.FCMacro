@@ -15,7 +15,13 @@ import FreeCAD as App
 root = Path(os.environ["AWB_SOURCE_ROOT"])
 work = Path(os.environ["AWB_WORK_DIR"])
 sys.path.insert(0, str(root / "src"))
-from aeroworkbench.adapters.freecad import assistant_panel, bridge
+from aeroworkbench.adapters.freecad import (
+    assistant_panel,
+    bridge,
+)
+from aeroworkbench.adapters.freecad import (
+    panel as project_panel,
+)
 from aeroworkbench.adapters.freecad.host import create_project_document
 from aeroworkbench.adapters.freecad.service import create_dispatcher
 from aeroworkbench.commands.editing import ApplyEdits, CreateWing
@@ -26,11 +32,15 @@ report = {
     "status": "PENDING",
     "pid": os.getpid(),
     "completed_turns": [],
+    "manual_transactions": [],
+    "document_changes_during_turn": [],
 }
 panel = None
 timer = None
 started = time.monotonic()
 last_turn = None
+last_document = None
+polling = False
 
 
 def finish():
@@ -42,6 +52,7 @@ def finish():
     bridge.stop_bridge()
     for name in list(App.listDocuments()):
         App.closeDocument(name)
+        QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
     report["bridge_endpoint_removed"] = not (
         Path(App.getUserAppDataDir()) / "AeroWorkbench/bridge/endpoint.json"
     ).exists()
@@ -51,8 +62,35 @@ def finish():
 
 
 def poll():
-    global last_turn
+    global last_turn, last_document, polling
+    if polling or (bridge._controller is not None and bridge._controller.pumping):
+        return
+    polling = True
     try:
+        current = App.ActiveDocument.Name if App.ActiveDocument else None
+        if current != last_document:
+            if panel.running:
+                report["document_changes_during_turn"].append(
+                    {"before": last_document, "after": current}
+                )
+            last_document = current
+        form = project_panel._form
+        loaded = form.session.loaded if form else None
+        if (
+            loaded
+            and loaded.transaction_id
+            and not any(
+                item["transaction_id"] == loaded.transaction_id
+                for item in report["manual_transactions"]
+            )
+        ):
+            report["manual_transactions"].append(
+                {
+                    "transaction_id": loaded.transaction_id,
+                    "status_text": form.status.text(),
+                    "span_mm": loaded.component.parameters.total_span_mm,
+                }
+            )
         if panel.turn_id and panel.turn_id != last_turn and not panel.running:
             last_turn = panel.turn_id
             report["completed_turns"].append(
@@ -88,13 +126,16 @@ def poll():
     except Exception:
         report["error"] = traceback.format_exc()
         finish()
+    finally:
+        polling = False
 
 
 def start():
-    global panel, timer
+    global panel, timer, last_document
     try:
         Gui.activateWorkbench("AeroWorkbench")
         doc = create_project_document("AssistantManualWing")
+        last_document = doc.Name
         dispatcher = create_dispatcher()
         state = dispatcher.execute(GetProjectState())
         result = dispatcher.execute(

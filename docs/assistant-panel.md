@@ -30,24 +30,32 @@ explicit mm/deg units. These are included in the turn's explicit context and
 available in the context label's tooltip. No face-index guesses or implicit
 document selection are used. Context capture uses the common dispatcher.
 
-The private bridge latches a turn scope. Each CAD request rechecks active session
-and canonical revision on the GUI thread. Only a successful operation on that
-serialized bridge advances its allowed revision. Switching away and back or
+The private bridge latches a turn scope with a per-turn client UUID captured by
+the external adapter, absent from model tool arguments. Each CAD request rechecks
+this client, active session and canonical revision on the GUI thread. Only a
+successful operation from that turn advances its allowed revision. Switching away and back or
 manually changing a revision invalidates the entire scope; even freshly obtained
 arguments cannot rebind it. Subsequent requests return `turn_context_changed`.
 The panel detects changed context and requests interruption. A new user turn
 must capture a fresh binding. Outside an assistant connection, existing bridge
-contracts continue unchanged. This guard applies to all clients sharing the
-single enabled bridge while an assistant turn owns it; simultaneous independent
-agent turns are not supported.
+contracts continue unchanged. Independent manual/terminal callers remain usable;
+their edits invalidate an old assistant turn. Old clients cannot join a newly
+bound turn. Simultaneous independent agent turns are not supported.
 
 Stop immediately invalidates further CAD access and sends `turn/interrupt`
 asynchronously. The installed start-response/activation race is handled by a
 bounded-rate retry of the interruption control, never a replay of CAD/model work.
-The UI waits for actual interrupted completion. Already executing native work
-finishes; this is no rollback/preemption guarantee. Disconnect/error prevents new
+The UI waits for actual interrupted completion. Native edits check cancellation
+between actions and before commit, rolling back a group cancelled at a checkpoint.
+A running kernel call cannot be preempted and may have committed before
+cancellation is observed. Disconnect/error prevents new
 sends, invalidates the binding and stops only the owned child. Native editing
 remains available. A new connection starts a fresh ephemeral conversation.
+
+The transcript shows geometry mutation transaction UUIDs and concise summaries.
+Undo identifies its original transaction separately. See
+[concurrency and failure handling](concurrency.md) for terminal commands, unknown
+timeout outcomes and separately labelled simulated/native/live-model evidence.
 
 ## Permissions and authentication
 

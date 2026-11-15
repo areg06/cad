@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import asdict, dataclass
+from contextlib import nullcontext
+from dataclasses import asdict, dataclass, replace
 from enum import Enum
 from time import perf_counter
 from typing import TYPE_CHECKING, Protocol
@@ -45,6 +46,7 @@ class ErrorCode(str, Enum):
     UNSUPPORTED_SCHEMA = "unsupported_schema"
     UNRESOLVED_REFERENCE = "unresolved_reference"
     MEMORY_ADMISSION = "memory_admission"
+    CANCELLED = "cancelled"
 
 
 @dataclass(frozen=True)
@@ -189,6 +191,8 @@ class CommandResult:
         | None
     ) = None
     error: CommandError | None = None
+    transaction_id: str | None = None
+    summary: str = ""
 
     def to_dict(self):
         return asdict(self)
@@ -202,7 +206,8 @@ class InspectionPort(Protocol):
 
 
 class Dispatcher:
-    def __init__(self, backend: InspectionPort):
+    def __init__(self, backend: InspectionPort, *, execution_guard=nullcontext):
+        self._execution_guard = execution_guard
         self._handlers = {
             GetProjectState: ("get_project_state", backend.get_project_state),
             InspectSelection: ("inspect_selection", backend.inspect_selection),
@@ -221,7 +226,8 @@ class Dispatcher:
         try:
             if handler is None:
                 raise CommandFailure(ErrorCode.INVALID_REQUEST, "Unknown request type")
-            result = CommandResult(name, "ok", data=handler(request))
+            with self._execution_guard():
+                result = CommandResult(name, "ok", data=handler(request))
         except CommandFailure as exc:
             result = CommandResult(name, "error", error=exc.error)
         except Exception:
@@ -231,6 +237,27 @@ class Dispatcher:
                 "error",
                 error=CommandError(ErrorCode.HOST_ERROR, "Host operation failed"),
             )
+        summary = result.error.code.value if result.error else "completed"
+        if result.data is not None:
+            changes = [
+                f"{len(getattr(result.data, key))} {key}"
+                for key in ("created", "edited", "deleted")
+                if getattr(result.data, key, ())
+            ]
+            revision = getattr(result.data, "revision", None)
+            if changes:
+                summary = "; ".join(changes)
+            if revision is not None and hasattr(revision, "number"):
+                summary += f"; revision {revision.number}"
+            if hasattr(result.data, "bytes") and hasattr(result.data, "format"):
+                summary = (
+                    f"{result.data.format.upper()} export; {result.data.bytes} bytes"
+                )
+        result = replace(
+            result,
+            transaction_id=getattr(request, "transaction_id", None),
+            summary=summary,
+        )
         elapsed_ms = (perf_counter() - started) * 1000
         LOG.info(
             "command=%s duration_ms=%.3f status=%s",
@@ -243,6 +270,7 @@ class Dispatcher:
                     "command": name,
                     "duration_ms": elapsed_ms,
                     "status": result.status,
+                    "transaction_id": result.transaction_id,
                 }
             },
         )
