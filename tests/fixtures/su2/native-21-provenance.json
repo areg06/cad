@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "classification": "ACTUAL SU2 native raw output; first integration FAILED on padded history header before result publication",
+  "job_id": "43ffd45c-025e-4168-9c60-a613817fc519",
+  "fingerprint": "73f8decc88d35a48ff133099b411fb53234d4cc6154e16d2e041d8ed5cd7a837",
+  "native_exit_code": 0,
+  "requested_iterations": 21,
+  "accepted_result_published": false,
+  "solver": "SU2 8.6.0 arm64 serial",
+  "binary_sha256": "2686b8064c02a4de21f67fe23f9a4b11a71cfb3d02a6801943bb809a370291b8",
+  "build_receipt_sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc",
+  "geometry": {
+    "angle_unit": "deg",
+    "frame": "airfoil_xy_aft_up",
+    "length_unit": "m",
+    "project_id": "6ce8162b-b83d-41ef-98aa-b7532c0706ba",
+    "representation": "airfoil_coordinates",
+    "revision_id": "03eb1e51-592f-4193-bd2a-4f41e7afe7dd",
+    "sha256": "c68fe82a64e941341d726ef43cdd144c4e152f8671372f13a5d9dabaa7a74366"
+  },
+  "mesh": {
+    "id": "2d6924c2-3811-4b86-944d-5f9b012c5c0f",
+    "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+  },
+  "inputs": [
+    {
+      "bytes": 8369,
+      "name": "geometry.json",
+      "role": "geometry",
+      "sha256": "c68fe82a64e941341d726ef43cdd144c4e152f8671372f13a5d9dabaa7a74366"
+    },
+    {
+      "bytes": 485272,
+      "name": "mesh_NACA0012_inv.su2",
+      "role": "mesh",
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+    },
+    {
+      "bytes": 3132,
+      "name": "source.cfg",
+      "role": "reference",
+      "sha256": "2592a85c04e0039f95b9c282401281efb82b2ca8a8bd5cca8a7f86b35d50a882"
+    },
+    {
+      "bytes": 3407,
+      "name": "run.cfg",
+      "role": "configuration",
+      "sha256": "720bb09423533a1e8a97ce6fbd44d8a23355b2e31d9adf7698c7a21547f1567a"
+    },
+    {
+      "bytes": 15420,
+      "name": "proposal.json",
+      "role": "reference",
+      "sha256": "11ce11e817de3d5fe01e1700a1d4994b385393dd02a9d3aced48cbe01d7bc460"
+    },
+    {
+      "bytes": 8577,
+      "name": "surface-format-erratum.json",
+      "role": "reference",
+      "sha256": "d06c5ee851ec0bb6b7c3edb2ded5ef706f3f2447c95dcb4b829dabf86c356a39"
+    },
+    {
+      "bytes": 27509,
+      "name": "build-receipt.json",
+      "role": "reference",
+      "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+    }
+  ],
+  "files": {
+    "native-21-history.csv": {
+      "bytes": 7106,
+      "sha256": "4b8167e5bffeae5420c3aa587d5e995aece9cc082e0ac3e00048ac5f322b5da2"
+    },
+    "native-21-surface.csv": {
+      "bytes": 56424,
+      "sha256": "f3ce3bad7b7b0e246ae906ac8402ca317e1b1dc453773524b41781fcac3abee4"
+    },
+    "native-21-screen.log": {
+      "bytes": 14937,
+      "sha256": "db4f17cd777cc7b098897c17d3aa63d67f6d92deb2ebf598e5d0ec0a17264cbb"
+    }
+  },
+  "physical_validation": "not_validated",
+  "scope": "frozen supplied-mesh21-iteration numerical reference; not a converged solution",
+  "source_config_commit": "7048fd35f56d4bf52e586429d6746a36a10255f8"
+}

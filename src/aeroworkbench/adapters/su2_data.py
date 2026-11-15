@@ -368,9 +368,15 @@ def parse_mesh(raw):
 
 def _csv(raw, required, allowed, max_rows, label):
     text = _ascii(raw, MAX_CSV_BYTES, label)
-    reader = csv.reader(io.StringIO(text), strict=True)
+    stream = io.StringIO(text)
+    # COutput's history table pads quoted labels on both sides with spaces.
+    # Normalize only the header's outside-field padding; preserve native rows.
+    # Supported field names contain no commas or quotes and remain whitelisted.
+    first = stream.readline()
+    header_line = ",".join(token.strip() for token in first.split(","))
+    reader = csv.reader(stream, strict=True)
     try:
-        header = next(reader, None)
+        header = next(csv.reader([header_line], strict=True), None)
         if header is None:
             raise ValueError(f"{label} header missing")
         header = [name.strip() for name in header]

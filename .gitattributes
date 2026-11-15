@@ -7,3 +7,7 @@ examples/aerodynamic-benchmarks/finite-wing/** -whitespace
 examples/worker-bundles/bundle-airfoil/** -whitespace
 examples/worker-bundles/request-bundle/** -whitespace
 examples/worker-bundles/result-bundle/** -whitespace
+# Actual SU2 output uses fixed-width CSV labels and solver log padding.
+tests/fixtures/su2/native-21-history.csv -whitespace
+tests/fixtures/su2/native-21-surface.csv -whitespace
+tests/fixtures/su2/native-21-screen.log -whitespace
