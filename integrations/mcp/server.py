@@ -53,6 +53,14 @@ class WingInput(BaseModel):
     airfoil: Literal["0012"] = "0012"
 
 
+class ExportInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+    linear_deflection_mm: float = Field(default=0.1, ge=0.01, le=5)
+    angular_deflection_deg: float = Field(default=10, ge=1, le=60)
+    stl_encoding: Literal["binary", "ascii"] = "binary"
+    step_file_unit: Literal["mm", "inch"] = "mm"
+
+
 def build_server(endpoint, turn_context=None):
     server = MCPServer(
         "AeroWorkbench",
@@ -237,11 +245,12 @@ def build_server(endpoint, turn_context=None):
         document_session_id: UUID,
         expected_revision: UUID,
         object_id: UUID,
-        format: Literal["step", "stl"],
+        format: Literal["step", "stl", "3mf"],
         length_unit: Literal["mm"],
+        settings: ExportInput | None = None,
         timeout_ms: Timeout = 10000,
     ) -> CallToolResult:
-        """Export local digital STEP/STL. No arbitrary path or manufacturing claim."""
+        """Verified local STEP/STL/3MF with settings; no arbitrary output path."""
         return await invoke(
             "export_part",
             {
@@ -249,6 +258,7 @@ def build_server(endpoint, turn_context=None):
                 "object_id": object_id,
                 "format": format,
                 "length_unit": length_unit,
+                "settings": settings.model_dump() if settings is not None else None,
             },
             document_session_id,
             timeout_ms,

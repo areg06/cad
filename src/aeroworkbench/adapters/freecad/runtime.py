@@ -11,7 +11,6 @@ from aeroworkbench.adapters.process_metrics import admission_bytes, own_process_
 from aeroworkbench.adapters.recovery_store import read_record
 from aeroworkbench.adapters.runtime_state import get_runtime, peek_runtime
 from aeroworkbench.adapters.sidecar import atomic_bytes
-from aeroworkbench.commands.exporting import ExportOutcome
 from aeroworkbench.commands.inspection import CommandFailure, ErrorCode
 from aeroworkbench.commands.persistence import PersistenceOutcome
 from aeroworkbench.commands.runtime import CheckpointOutcome, DiagnosticOutcome
@@ -319,110 +318,24 @@ class FreeCADRuntime(FreeCADPersistence):
                 ) from None
 
     def export_part(self, request):
+        from .exporting import export_verified
+
         with self._exclusive(request) as (doc, project):
-            runtime = self.runtime()
-            directory = runtime.root / "exports" / new_id()
             try:
-                with runtime.admission.claim(admission_bytes(own_process_memory())):
-                    saved_objects(doc, project)
-                    obj = self._find(doc, request.object_id)
-                    if not getattr(obj, "StableId", None):
-                        raise CommandFailure(
-                            ErrorCode.UNSUPPORTED_OBJECT_TYPE,
-                            "Select a managed solid for export",
-                        )
-                    inspected = self._inspect(project, obj)
-                    if (
-                        inspected.topology != "closed_solid"
-                        or not inspected.kernel_valid
-                    ):
-                        raise CommandFailure(
-                            ErrorCode.GEOMETRY_INVALID,
-                            "Export requires a valid managed closed solid",
-                        )
-                    directory.mkdir(parents=True, exist_ok=False)
-                    path = directory / f"{request.object_id}.{request.format}"
-                    candidate = obj.Shape.copy()
-                    if request.format == "step":
-                        candidate.exportStep(str(path))
-                        import Part
-
-                        reopened = Part.read(str(path))
-                        if (
-                            not reopened.isValid()
-                            or not reopened.isClosed()
-                            or len(reopened.Solids) != inspected.solid_count
-                        ):
-                            raise ValueError(
-                                "Exported STEP did not reopen as a valid solid"
-                            )
-                        bb = reopened.optimalBoundingBox(False, False)
-                        if any(
-                            abs(a - b) > 1e-4
-                            for a, b in zip(
-                                (bb.XLength, bb.YLength, bb.ZLength),
-                                inspected.dimensions,
-                            )
-                        ) or not math.isclose(
-                            reopened.Volume,
-                            inspected.volume.value,
-                            rel_tol=1e-7,
-                            abs_tol=1e-3,
-                        ):
-                            raise ValueError("Exported STEP measurements changed")
-                        file_units = "declared in STEP; reimport verified in model mm"
-                        del reopened
-                    else:
-                        import MeshPart
-
-                        mesh = MeshPart.meshFromShape(
-                            Shape=candidate,
-                            LinearDeflection=1.0,
-                            AngularDeflection=math.radians(30),
-                            Relative=False,
-                        )
-                        if not mesh.CountFacets:
-                            raise ValueError("Exported mesh is empty")
-                        mesh.write(str(path))
-                        del mesh
-                        file_units = "unitless STL; coordinates represent mm"
-                    del candidate
-                    size = path.stat().st_size
-                    if not 0 < size <= 16 * 1024 * 1024:
-                        raise ValueError(
-                            "Export exceeds the supported 16 MiB file size"
-                        )
-                    from .durability import file_sha256
-
-                    return ExportOutcome(
-                        project.id,
-                        project.geometry.id,
-                        obj.StableId,
-                        str(path),
-                        request.format,
-                        "mm",
-                        file_units,
-                        size,
-                        file_sha256(path),
-                    )
+                with self.runtime().admission.claim(
+                    admission_bytes(own_process_memory())
+                ):
+                    return export_verified(self, doc, project, request)
             except AdmissionRejected as exc:
                 raise CommandFailure(ErrorCode.MEMORY_ADMISSION, str(exc)) from None
             except CommandFailure:
                 raise
-            except (ValueError, OSError, RuntimeError):
+            except ValueError as exc:
                 raise CommandFailure(
-                    ErrorCode.PERSISTENCE_FAILED, "Digital export failed validation"
+                    ErrorCode.PERSISTENCE_FAILED, "Export rejected: " + str(exc)[:1200]
                 ) from None
-            finally:
-                # Retain only successful artifacts; remove only this job's known file.
-                import sys
-
-                if sys.exc_info()[0] is not None and directory.exists():
-                    for suffix in ("step", "stl"):
-                        (directory / f"{request.object_id}.{suffix}").unlink(
-                            missing_ok=True
-                        )
-                    try:
-                        directory.rmdir()
-                    except OSError:
-                        pass
+            except (OSError, RuntimeError):
+                raise CommandFailure(
+                    ErrorCode.PERSISTENCE_FAILED,
+                    "Export did not complete; inspect destination before retrying",
+                ) from None

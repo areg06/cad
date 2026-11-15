@@ -1,0 +1,641 @@
+{
+  "status": "PASS",
+  "kind": "Terra native Computer Use observations plus separate captured/native-file checks",
+  "observations": [
+    "Initial session: real3MF export; No on overwrite preserves existing file, Yes produces verified replacement",
+    "Initial session: STEP inches verifies; mesh controls disabled",
+    "Fixed fresh session: nondefault0.05mm/8degrees real3MF verifies24916 bytes; ASCII STL verifies536377 bytes"
+  ],
+  "resolved_failure": "Initial nondefault3MF and ASCII STL attempts were rejected by a document/selection guard. The exact source of incidental selection changes was not established. The dialog now binds the named stable object/revision and retains document/object/revision guards without requiring live selection equality. Fresh manual controls pass; native Qt regression also deliberately clears selection and verifies export/reopening.",
+  "sessions": [
+    {
+      "session": "manual",
+      "capture": {
+        "kind": "native capture supporting Terra manual UI observation",
+        "status": "CAPTURED",
+        "pid": 22337,
+        "completed_turns": [],
+        "manual_transactions": [],
+        "document_changes_during_turn": [],
+        "exports": [
+          {
+            "command": "export_part",
+            "status": "ok",
+            "data": {
+              "project_id": "2a1d6d60-cce2-4973-b58b-83df9238ebdd",
+              "geometry_revision_id": "7ee1b7ca-74ae-4f70-aee9-846db5fbdcfa",
+              "object_id": "9f74c351-3737-4fda-b24a-7dbbe57c3f8c",
+              "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/manual/generated-project/exports/Wing.3mf",
+              "format": "3mf",
+              "model_length_unit": "mm",
+              "file_units": "millimeter",
+              "bytes": 11750,
+              "sha256": "72f73e96d8ff997b55024d1b7f8b15c7675146471139a8b554a74d7fb38476a9",
+              "manufacturing_validated": false,
+              "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/manual/generated-project/exports/.awb-export-records/4aa1eba6-4180-4742-a5ee-21d7e4a3ca79.json",
+              "elapsed_ms": 492.49166692607105,
+              "verification": {
+                "facets": 1120,
+                "vertices": 562,
+                "bounds_mm": [
+                  [
+                    -200.0,
+                    -500.0,
+                    -11.9977
+                  ],
+                  [
+                    0.0,
+                    500.0,
+                    11.9977
+                  ]
+                ],
+                "dimensions_mm": [
+                  200.0,
+                  1000.0,
+                  23.9954
+                ],
+                "degenerate_triangles": 0,
+                "duplicate_triangles": 0,
+                "open_edges": 0,
+                "nonmanifold_edges": 0,
+                "inconsistent_edges": 0,
+                "components": 1,
+                "signed_volumes_mm3": [
+                  2133056.3769264314
+                ],
+                "expected_components": 1,
+                "passed": true,
+                "bounds_tolerance_mm": 0.2,
+                "exact_coordinate_welding": true,
+                "self_intersection_checked": false,
+                "volume_error_mm3": 0.6377664105966687
+              }
+            },
+            "error": null,
+            "transaction_id": null,
+            "summary": "3MF export; 11750 bytes"
+          },
+          {
+            "command": "export_part",
+            "status": "ok",
+            "data": {
+              "project_id": "2a1d6d60-cce2-4973-b58b-83df9238ebdd",
+              "geometry_revision_id": "7ee1b7ca-74ae-4f70-aee9-846db5fbdcfa",
+              "object_id": "9f74c351-3737-4fda-b24a-7dbbe57c3f8c",
+              "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/manual/generated-project/exports/Wing.3mf",
+              "format": "3mf",
+              "model_length_unit": "mm",
+              "file_units": "millimeter",
+              "bytes": 11750,
+              "sha256": "0d15b2886b17e20e6f032ed9c0e567d1e8e821216b6b18ef061e1d49d574a2df",
+              "manufacturing_validated": false,
+              "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/manual/generated-project/exports/.awb-export-records/52dcc939-6ff6-4ba5-b207-1ed1375c5dc9.json",
+              "elapsed_ms": 170.1975829200819,
+              "verification": {
+                "facets": 1120,
+                "vertices": 562,
+                "bounds_mm": [
+                  [
+                    -200.0,
+                    -500.0,
+                    -11.9977
+                  ],
+                  [
+                    0.0,
+                    500.0,
+                    11.9977
+                  ]
+                ],
+                "dimensions_mm": [
+                  200.0,
+                  1000.0,
+                  23.9954
+                ],
+                "degenerate_triangles": 0,
+                "duplicate_triangles": 0,
+                "open_edges": 0,
+                "nonmanifold_edges": 0,
+                "inconsistent_edges": 0,
+                "components": 1,
+                "signed_volumes_mm3": [
+                  2133056.3769264314
+                ],
+                "expected_components": 1,
+                "passed": true,
+                "bounds_tolerance_mm": 0.2,
+                "exact_coordinate_welding": true,
+                "self_intersection_checked": false,
+                "volume_error_mm3": 0.6377664105966687
+              }
+            },
+            "error": null,
+            "transaction_id": null,
+            "summary": "3MF export; 11750 bytes"
+          },
+          {
+            "command": "export_part",
+            "status": "ok",
+            "data": {
+              "project_id": "2a1d6d60-cce2-4973-b58b-83df9238ebdd",
+              "geometry_revision_id": "7ee1b7ca-74ae-4f70-aee9-846db5fbdcfa",
+              "object_id": "9f74c351-3737-4fda-b24a-7dbbe57c3f8c",
+              "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/manual/generated-project/exports/Wing.step",
+              "format": "step",
+              "model_length_unit": "mm",
+              "file_units": "inch",
+              "bytes": 516818,
+              "sha256": "87b81927714c8ea3ae5ee87cb0b2ab4b7cb866131bc7b7dfa5fb1ec17ba7ecc2",
+              "manufacturing_validated": false,
+              "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/manual/generated-project/exports/.awb-export-records/cf539e6c-eb77-4d12-9fff-ae2f5068c75a.json",
+              "elapsed_ms": 400.38795804139227,
+              "verification": {
+                "fresh_document": true,
+                "dimensions_mm": [
+                  200.0000001999878,
+                  1000.0000001997846,
+                  23.9953735924991
+                ],
+                "volume_mm3": 2133055.7391599277,
+                "solid_count": 1,
+                "dimension_tolerance_mm": 0.0001,
+                "volume_relative_tolerance": 1e-07,
+                "volume_absolute_tolerance_mm3": 0.001,
+                "file_schema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'",
+                "file_unit": "inch",
+                "file_unit_verified": true,
+                "native_units_restored": true
+              }
+            },
+            "error": null,
+            "transaction_id": null,
+            "summary": "STEP export; 516818 bytes"
+          }
+        ],
+        "final_native_state": {
+          "command": "get_project_state",
+          "status": "ok",
+          "data": {
+            "project_id": "2a1d6d60-cce2-4973-b58b-83df9238ebdd",
+            "name": "AssistantManualWing",
+            "revision": {
+              "id": "7ee1b7ca-74ae-4f70-aee9-846db5fbdcfa",
+              "number": 1
+            },
+            "objects": [
+              {
+                "object_id": "9f74c351-3737-4fda-b24a-7dbbe57c3f8c",
+                "name": "Wing",
+                "label": "Wing",
+                "object_type": "Part::FeaturePython",
+                "project_id": "2a1d6d60-cce2-4973-b58b-83df9238ebdd",
+                "revision": {
+                  "id": "7ee1b7ca-74ae-4f70-aee9-846db5fbdcfa",
+                  "number": 1
+                },
+                "dimensions": [
+                  200.0000002,
+                  1000.0000002,
+                  23.995373592507196
+                ],
+                "dimension_unit": "mm",
+                "bounding_box": {
+                  "minimum": [
+                    -200.0000001,
+                    -500.0000001,
+                    -11.997686796253598
+                  ],
+                  "maximum": [
+                    1.0000000002301561e-07,
+                    500.0000001,
+                    11.997686796253598
+                  ],
+                  "unit": "mm",
+                  "frame": "cad_flu"
+                },
+                "solid_count": 1,
+                "volume": {
+                  "value": 2133055.739160021,
+                  "unit": "mm^3"
+                },
+                "kernel_valid": true,
+                "topology": "closed_solid",
+                "findings": []
+              }
+            ],
+            "unsupported_objects": [],
+            "components": [
+              {
+                "id": "9f74c351-3737-4fda-b24a-7dbbe57c3f8c",
+                "name": "Wing",
+                "parameters": {
+                  "total_span_mm": 1000.0,
+                  "root_chord_mm": 200.0,
+                  "tip_chord_mm": 120.0,
+                  "sweep_deg": 0.0,
+                  "dihedral_deg": 0.0,
+                  "twist_deg": 0.0,
+                  "airfoil": "0012"
+                },
+                "transform": {
+                  "translation_mm": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "roll_deg": 0.0,
+                  "pitch_deg": 0.0,
+                  "yaw_deg": 0.0
+                }
+              }
+            ],
+            "undo_count": 1,
+            "redo_count": 0
+          },
+          "error": null,
+          "transaction_id": null,
+          "summary": "completed; revision 1"
+        },
+        "actual_tool_results": [],
+        "assistant_dock_count": 1,
+        "assistant_timer_count": 1,
+        "controls_on_screen": {
+          "prompt": true,
+          "send": true,
+          "stop": true
+        },
+        "bridge_endpoint_removed": true
+      },
+      "verified_final_files": [
+        {
+          "format": "3mf",
+          "bytes": 11750,
+          "sha256": "0d15b2886b17e20e6f032ed9c0e567d1e8e821216b6b18ef061e1d49d574a2df",
+          "settings": {
+            "angular_deflection_deg": 10.0,
+            "linear_deflection_mm": 0.1,
+            "step_file_unit": "mm",
+            "stl_encoding": "binary"
+          },
+          "independent_mesh": {
+            "facets": 1120,
+            "vertices": 562,
+            "bounds_mm": [
+              [
+                -200.0,
+                -500.0,
+                -11.9977
+              ],
+              [
+                0.0,
+                500.0,
+                11.9977
+              ]
+            ],
+            "dimensions_mm": [
+              200.0,
+              1000.0,
+              23.9954
+            ],
+            "degenerate_triangles": 0,
+            "duplicate_triangles": 0,
+            "open_edges": 0,
+            "nonmanifold_edges": 0,
+            "inconsistent_edges": 0,
+            "components": 1,
+            "signed_volumes_mm3": [
+              2133056.3769264314
+            ],
+            "expected_components": 1
+          }
+        },
+        {
+          "format": "step",
+          "bytes": 516818,
+          "sha256": "87b81927714c8ea3ae5ee87cb0b2ab4b7cb866131bc7b7dfa5fb1ec17ba7ecc2",
+          "settings": {
+            "angular_deflection_deg": 10,
+            "linear_deflection_mm": 0.1,
+            "step_file_unit": "inch",
+            "stl_encoding": "binary"
+          },
+          "declared_unit": "inch"
+        }
+      ],
+      "launch_services_exit_code": 0,
+      "host_process_gone": true
+    },
+    {
+      "session": "manual-final",
+      "capture": {
+        "kind": "native capture supporting Terra manual UI observation",
+        "status": "CAPTURED",
+        "pid": 22623,
+        "completed_turns": [],
+        "manual_transactions": [],
+        "document_changes_during_turn": [],
+        "exports": [
+          {
+            "command": "export_part",
+            "status": "ok",
+            "data": {
+              "project_id": "413d322a-f100-4fad-a930-5225195c48a0",
+              "geometry_revision_id": "243bd006-2717-4ae9-a577-b59b0d71cac5",
+              "object_id": "c1a5f8b9-ffbe-4b24-9c0c-af408b8377b6",
+              "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/manual-final/generated-project/exports/Wing.3mf",
+              "format": "3mf",
+              "model_length_unit": "mm",
+              "file_units": "millimeter",
+              "bytes": 24916,
+              "sha256": "93503330162e2fa0a2e625c5268a3e156c1e32344f683ab5f48d5c1ab313c4c0",
+              "manufacturing_validated": false,
+              "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/manual-final/generated-project/exports/.awb-export-records/a4ef4efb-892b-48f1-9f25-5337b1943972.json",
+              "elapsed_ms": 551.5462920302525,
+              "verification": {
+                "facets": 2476,
+                "vertices": 1240,
+                "bounds_mm": [
+                  [
+                    -200.0,
+                    -500.0,
+                    -11.9977
+                  ],
+                  [
+                    0.0,
+                    500.0,
+                    11.9977
+                  ]
+                ],
+                "dimensions_mm": [
+                  200.0,
+                  1000.0,
+                  23.9954
+                ],
+                "degenerate_triangles": 0,
+                "duplicate_triangles": 0,
+                "open_edges": 0,
+                "nonmanifold_edges": 0,
+                "inconsistent_edges": 0,
+                "components": 1,
+                "signed_volumes_mm3": [
+                  2133056.104391081
+                ],
+                "expected_components": 1,
+                "passed": true,
+                "bounds_tolerance_mm": 0.1,
+                "exact_coordinate_welding": true,
+                "self_intersection_checked": false,
+                "volume_error_mm3": 0.36523105995729566
+              }
+            },
+            "error": null,
+            "transaction_id": null,
+            "summary": "3MF export; 24916 bytes"
+          },
+          {
+            "command": "export_part",
+            "status": "ok",
+            "data": {
+              "project_id": "413d322a-f100-4fad-a930-5225195c48a0",
+              "geometry_revision_id": "243bd006-2717-4ae9-a577-b59b0d71cac5",
+              "object_id": "c1a5f8b9-ffbe-4b24-9c0c-af408b8377b6",
+              "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/manual-final/generated-project/exports/Wing.stl",
+              "format": "stl",
+              "model_length_unit": "mm",
+              "file_units": "unitless; coordinates mm",
+              "bytes": 536377,
+              "sha256": "f26a786699f2695a9cefc764e7cb4ce56406445661969abbab7f7d0c3eab5f89",
+              "manufacturing_validated": false,
+              "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/manual-final/generated-project/exports/.awb-export-records/a434962c-e388-4cd9-bb1f-c8a972fc8b3a.json",
+              "elapsed_ms": 195.34137495793402,
+              "verification": {
+                "facets": 2476,
+                "vertices": 1240,
+                "bounds_mm": [
+                  [
+                    -200.0,
+                    -500.0,
+                    -11.997686
+                  ],
+                  [
+                    0.0,
+                    500.0,
+                    11.997686
+                  ]
+                ],
+                "dimensions_mm": [
+                  200.0,
+                  1000.0,
+                  23.995372
+                ],
+                "degenerate_triangles": 0,
+                "duplicate_triangles": 0,
+                "open_edges": 0,
+                "nonmanifold_edges": 0,
+                "inconsistent_edges": 0,
+                "components": 1,
+                "signed_volumes_mm3": [
+                  2133055.714969137
+                ],
+                "expected_components": 1,
+                "passed": true,
+                "bounds_tolerance_mm": 0.1,
+                "exact_coordinate_welding": true,
+                "self_intersection_checked": false,
+                "volume_error_mm3": -0.024190883617848158
+              }
+            },
+            "error": null,
+            "transaction_id": null,
+            "summary": "STL export; 536377 bytes"
+          }
+        ],
+        "final_native_state": {
+          "command": "get_project_state",
+          "status": "ok",
+          "data": {
+            "project_id": "413d322a-f100-4fad-a930-5225195c48a0",
+            "name": "AssistantManualWing",
+            "revision": {
+              "id": "243bd006-2717-4ae9-a577-b59b0d71cac5",
+              "number": 1
+            },
+            "objects": [
+              {
+                "object_id": "c1a5f8b9-ffbe-4b24-9c0c-af408b8377b6",
+                "name": "Wing",
+                "label": "Wing",
+                "object_type": "Part::FeaturePython",
+                "project_id": "413d322a-f100-4fad-a930-5225195c48a0",
+                "revision": {
+                  "id": "243bd006-2717-4ae9-a577-b59b0d71cac5",
+                  "number": 1
+                },
+                "dimensions": [
+                  200.0000002,
+                  1000.0000002,
+                  23.995373592507196
+                ],
+                "dimension_unit": "mm",
+                "bounding_box": {
+                  "minimum": [
+                    -200.0000001,
+                    -500.0000001,
+                    -11.997686796253598
+                  ],
+                  "maximum": [
+                    1.0000000002301561e-07,
+                    500.0000001,
+                    11.997686796253598
+                  ],
+                  "unit": "mm",
+                  "frame": "cad_flu"
+                },
+                "solid_count": 1,
+                "volume": {
+                  "value": 2133055.739160021,
+                  "unit": "mm^3"
+                },
+                "kernel_valid": true,
+                "topology": "closed_solid",
+                "findings": []
+              }
+            ],
+            "unsupported_objects": [],
+            "components": [
+              {
+                "id": "c1a5f8b9-ffbe-4b24-9c0c-af408b8377b6",
+                "name": "Wing",
+                "parameters": {
+                  "total_span_mm": 1000.0,
+                  "root_chord_mm": 200.0,
+                  "tip_chord_mm": 120.0,
+                  "sweep_deg": 0.0,
+                  "dihedral_deg": 0.0,
+                  "twist_deg": 0.0,
+                  "airfoil": "0012"
+                },
+                "transform": {
+                  "translation_mm": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "roll_deg": 0.0,
+                  "pitch_deg": 0.0,
+                  "yaw_deg": 0.0
+                }
+              }
+            ],
+            "undo_count": 1,
+            "redo_count": 0
+          },
+          "error": null,
+          "transaction_id": null,
+          "summary": "completed; revision 1"
+        },
+        "actual_tool_results": [],
+        "assistant_dock_count": 1,
+        "assistant_timer_count": 1,
+        "controls_on_screen": {
+          "prompt": true,
+          "send": true,
+          "stop": true
+        },
+        "bridge_endpoint_removed": true
+      },
+      "verified_final_files": [
+        {
+          "format": "3mf",
+          "bytes": 24916,
+          "sha256": "93503330162e2fa0a2e625c5268a3e156c1e32344f683ab5f48d5c1ab313c4c0",
+          "settings": {
+            "angular_deflection_deg": 8.0,
+            "linear_deflection_mm": 0.05,
+            "step_file_unit": "mm",
+            "stl_encoding": "binary"
+          },
+          "independent_mesh": {
+            "facets": 2476,
+            "vertices": 1240,
+            "bounds_mm": [
+              [
+                -200.0,
+                -500.0,
+                -11.9977
+              ],
+              [
+                0.0,
+                500.0,
+                11.9977
+              ]
+            ],
+            "dimensions_mm": [
+              200.0,
+              1000.0,
+              23.9954
+            ],
+            "degenerate_triangles": 0,
+            "duplicate_triangles": 0,
+            "open_edges": 0,
+            "nonmanifold_edges": 0,
+            "inconsistent_edges": 0,
+            "components": 1,
+            "signed_volumes_mm3": [
+              2133056.104391081
+            ],
+            "expected_components": 1
+          }
+        },
+        {
+          "format": "stl",
+          "bytes": 536377,
+          "sha256": "f26a786699f2695a9cefc764e7cb4ce56406445661969abbab7f7d0c3eab5f89",
+          "settings": {
+            "angular_deflection_deg": 8.0,
+            "linear_deflection_mm": 0.05,
+            "step_file_unit": "mm",
+            "stl_encoding": "ascii"
+          },
+          "independent_mesh": {
+            "facets": 2476,
+            "vertices": 1240,
+            "bounds_mm": [
+              [
+                -200.0,
+                -500.0,
+                -11.997686
+              ],
+              [
+                0.0,
+                500.0,
+                11.997686
+              ]
+            ],
+            "dimensions_mm": [
+              200.0,
+              1000.0,
+              23.995372
+            ],
+            "degenerate_triangles": 0,
+            "duplicate_triangles": 0,
+            "open_edges": 0,
+            "nonmanifold_edges": 0,
+            "inconsistent_edges": 0,
+            "components": 1,
+            "signed_volumes_mm3": [
+              2133055.714969137
+            ],
+            "expected_components": 1
+          }
+        }
+      ],
+      "launch_services_exit_code": 0,
+      "host_process_gone": true
+    }
+  ],
+  "original_preferences_restored": true,
+  "original_preferences_sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+  "original_preferences_mode_verified": true,
+  "codesign_deep_strict_exit_code": 0,
+  "limits": "LaunchServices exit is distinct from a direct host process exit code. Direct native/SDK/model harnesses separately report host exit0. These are digital checks; no physical print or fit measurement."
+}

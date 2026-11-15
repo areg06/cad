@@ -1,0 +1,447 @@
+{
+  "status": "PASS",
+  "kind": "actual app-owned assistant/model/MCP/native workflow",
+  "pid": 21972,
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": true
+  },
+  "checks": [
+    "actual create/edit/measure/STEP+STL/Undo workflow; hashes and fresh reimports agree",
+    "native transaction UUIDs and summaries appear in assistant UI",
+    "manual editor while model streams commits 1160 mm, invalidates and interrupts turn",
+    "last document closed during actual text streaming; turn blocked and interrupted"
+  ],
+  "model": "gpt-6.1-sol",
+  "live_tools": [
+    {
+      "version": 2,
+      "request_id": "d34023a6-9651-495f-b5e7-23fa193f8c3b",
+      "document_session_id": "5df20553-a247-4231-b474-18e683c14d7e",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "transaction_id": null,
+      "command": "get_project_state",
+      "status": "ok",
+      "data": {
+        "project_id": "51f6f778-8d7c-4b87-a3c0-778d5121b201",
+        "name": "AssistantWorkflows18",
+        "revision": {
+          "id": "a6bdaf70-6655-40ef-8af0-4bb519d33266",
+          "number": 0
+        },
+        "objects": [],
+        "unsupported_objects": [],
+        "components": [],
+        "undo_count": 0,
+        "redo_count": 0,
+        "units": {
+          "length": "mm",
+          "angle": "deg"
+        }
+      },
+      "error": null,
+      "summary": "completed; revision 0"
+    },
+    {
+      "version": 2,
+      "request_id": "7b0cfbdd-e7e9-40e2-8b33-40e2061aee0f",
+      "document_session_id": "5df20553-a247-4231-b474-18e683c14d7e",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "transaction_id": "7b0cfbdd-e7e9-40e2-8b33-40e2061aee0f",
+      "command": "create_wing",
+      "status": "ok",
+      "data": {
+        "project_id": "51f6f778-8d7c-4b87-a3c0-778d5121b201",
+        "previous_revision": {
+          "id": "a6bdaf70-6655-40ef-8af0-4bb519d33266",
+          "number": 0
+        },
+        "revision": {
+          "id": "70291bbd-ab73-4a3b-888b-3fcf21021d3f",
+          "number": 1
+        },
+        "created": [
+          "152c5e61-5164-4c35-ba15-22404975ccb0"
+        ],
+        "edited": [],
+        "deleted": [],
+        "source_transaction_id": null
+      },
+      "error": null,
+      "summary": "1 created; revision 1"
+    },
+    {
+      "version": 2,
+      "request_id": "3bfd5aed-0d88-4050-a520-2a1fde75fe17",
+      "document_session_id": "5df20553-a247-4231-b474-18e683c14d7e",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "transaction_id": null,
+      "command": "measure_object",
+      "status": "ok",
+      "data": {
+        "object_id": "152c5e61-5164-4c35-ba15-22404975ccb0",
+        "name": "Wing",
+        "label": "Wing",
+        "object_type": "Part::FeaturePython",
+        "project_id": "51f6f778-8d7c-4b87-a3c0-778d5121b201",
+        "revision": {
+          "id": "70291bbd-ab73-4a3b-888b-3fcf21021d3f",
+          "number": 1
+        },
+        "dimensions": [
+          200.0000002,
+          1000.0000002,
+          23.995373592507196
+        ],
+        "dimension_unit": "mm",
+        "bounding_box": {
+          "minimum": [
+            -200.0000001,
+            -500.0000001,
+            -11.997686796253598
+          ],
+          "maximum": [
+            1.0000000002301561e-07,
+            500.0000001,
+            11.997686796253598
+          ],
+          "unit": "mm",
+          "frame": "cad_flu"
+        },
+        "solid_count": 1,
+        "volume": {
+          "value": 2133055.739160021,
+          "unit": "mm^3"
+        },
+        "kernel_valid": true,
+        "topology": "closed_solid",
+        "findings": []
+      },
+      "error": null,
+      "summary": "completed; revision 1"
+    },
+    {
+      "version": 2,
+      "request_id": "277a02da-5e00-4787-a8e2-d80f83dd4ccc",
+      "document_session_id": "5df20553-a247-4231-b474-18e683c14d7e",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "transaction_id": "277a02da-5e00-4787-a8e2-d80f83dd4ccc",
+      "command": "set_parameter",
+      "status": "ok",
+      "data": {
+        "project_id": "51f6f778-8d7c-4b87-a3c0-778d5121b201",
+        "previous_revision": {
+          "id": "70291bbd-ab73-4a3b-888b-3fcf21021d3f",
+          "number": 1
+        },
+        "revision": {
+          "id": "644622ec-077e-4751-be78-e20693334db6",
+          "number": 2
+        },
+        "created": [],
+        "edited": [
+          "152c5e61-5164-4c35-ba15-22404975ccb0"
+        ],
+        "deleted": [],
+        "source_transaction_id": null
+      },
+      "error": null,
+      "summary": "1 edited; revision 2"
+    },
+    {
+      "version": 2,
+      "request_id": "a1f0601c-edc5-4327-a350-4f87da20d96b",
+      "document_session_id": "5df20553-a247-4231-b474-18e683c14d7e",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "transaction_id": null,
+      "command": "measure_object",
+      "status": "ok",
+      "data": {
+        "object_id": "152c5e61-5164-4c35-ba15-22404975ccb0",
+        "name": "Wing",
+        "label": "Wing",
+        "object_type": "Part::FeaturePython",
+        "project_id": "51f6f778-8d7c-4b87-a3c0-778d5121b201",
+        "revision": {
+          "id": "644622ec-077e-4751-be78-e20693334db6",
+          "number": 2
+        },
+        "dimensions": [
+          200.0000002,
+          1200.0000002,
+          23.995373592507196
+        ],
+        "dimension_unit": "mm",
+        "bounding_box": {
+          "minimum": [
+            -200.0000001,
+            -600.0000001,
+            -11.997686796253598
+          ],
+          "maximum": [
+            1.0000000002301561e-07,
+            600.0000001,
+            11.997686796253598
+          ],
+          "unit": "mm",
+          "frame": "cad_flu"
+        },
+        "solid_count": 1,
+        "volume": {
+          "value": 2559666.8869920257,
+          "unit": "mm^3"
+        },
+        "kernel_valid": true,
+        "topology": "closed_solid",
+        "findings": []
+      },
+      "error": null,
+      "summary": "completed; revision 2"
+    },
+    {
+      "version": 2,
+      "request_id": "20a9d10c-3669-45cd-afa5-7035a20d53ee",
+      "document_session_id": "5df20553-a247-4231-b474-18e683c14d7e",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "transaction_id": null,
+      "command": "export_part",
+      "status": "ok",
+      "data": {
+        "project_id": "51f6f778-8d7c-4b87-a3c0-778d5121b201",
+        "geometry_revision_id": "644622ec-077e-4751-be78-e20693334db6",
+        "object_id": "152c5e61-5164-4c35-ba15-22404975ccb0",
+        "path": "/Users/aregkhachatryan/Library/Application Support/FreeCAD/v27-1/AeroWorkbench/exports/51f6f778-8d7c-4b87-a3c0-778d5121b201/152c5e61-5164-4c35-ba15-22404975ccb0-a61f0922-34ea-401d-a030-1374d3e3481c.step",
+        "format": "step",
+        "model_length_unit": "mm",
+        "file_units": "mm",
+        "bytes": 474852,
+        "sha256": "dcd1d2108f441c542f0d7743eecc44bed7f6ce768c61fb9cc212e396511a0c99",
+        "manufacturing_validated": false,
+        "metadata_path": "/Users/aregkhachatryan/Library/Application Support/FreeCAD/v27-1/AeroWorkbench/exports/51f6f778-8d7c-4b87-a3c0-778d5121b201/.awb-export-records/82f98521-178c-4f45-8800-2540a525bd0a.json",
+        "elapsed_ms": 372.79350007884204,
+        "verification": {
+          "fresh_document": true,
+          "dimensions_mm": [
+            200.00000020000041,
+            1200.0000002,
+            23.995373592504
+          ],
+          "volume_mm3": 2559666.886991437,
+          "solid_count": 1,
+          "dimension_tolerance_mm": 0.0001,
+          "volume_relative_tolerance": 1e-07,
+          "volume_absolute_tolerance_mm3": 0.001,
+          "file_schema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'",
+          "file_unit": "mm",
+          "file_unit_verified": true,
+          "native_units_restored": true
+        }
+      },
+      "error": null,
+      "summary": "STEP export; 474852 bytes"
+    },
+    {
+      "version": 2,
+      "request_id": "f647afe2-274c-4cd4-a62c-7b76cf3a2414",
+      "document_session_id": "5df20553-a247-4231-b474-18e683c14d7e",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "transaction_id": null,
+      "command": "export_part",
+      "status": "ok",
+      "data": {
+        "project_id": "51f6f778-8d7c-4b87-a3c0-778d5121b201",
+        "geometry_revision_id": "644622ec-077e-4751-be78-e20693334db6",
+        "object_id": "152c5e61-5164-4c35-ba15-22404975ccb0",
+        "path": "/Users/aregkhachatryan/Library/Application Support/FreeCAD/v27-1/AeroWorkbench/exports/51f6f778-8d7c-4b87-a3c0-778d5121b201/152c5e61-5164-4c35-ba15-22404975ccb0-90fa612f-c3c0-4113-80c5-2084c5ad3726.stl",
+        "format": "stl",
+        "model_length_unit": "mm",
+        "file_units": "unitless; coordinates mm",
+        "bytes": 53884,
+        "sha256": "7807e5072b50b6edb34e09df48b4b4da848fa68c8ae978fcaaca6d44ac9a4cbf",
+        "manufacturing_validated": false,
+        "metadata_path": "/Users/aregkhachatryan/Library/Application Support/FreeCAD/v27-1/AeroWorkbench/exports/51f6f778-8d7c-4b87-a3c0-778d5121b201/.awb-export-records/ec3805c7-2965-40d4-82ac-7179e5900fe9.json",
+        "elapsed_ms": 440.1252920506522,
+        "verification": {
+          "facets": 1076,
+          "vertices": 540,
+          "bounds_mm": [
+            [
+              -200.0,
+              -600.0,
+              -11.997686386108398
+            ],
+            [
+              0.0,
+              600.0,
+              11.997686386108398
+            ]
+          ],
+          "dimensions_mm": [
+            200.0,
+            1200.0,
+            23.995372772216797
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            2559666.871888574
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "bounds_tolerance_mm": 0.2,
+          "exact_coordinate_welding": true,
+          "self_intersection_checked": false,
+          "volume_error_mm3": -0.015103451441973448
+        }
+      },
+      "error": null,
+      "summary": "STL export; 53884 bytes"
+    },
+    {
+      "version": 2,
+      "request_id": "8b3a0d25-85b2-496e-8a05-762ec86bb3e2",
+      "document_session_id": "5df20553-a247-4231-b474-18e683c14d7e",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "transaction_id": "8b3a0d25-85b2-496e-8a05-762ec86bb3e2",
+      "command": "undo_transaction",
+      "status": "ok",
+      "data": {
+        "project_id": "51f6f778-8d7c-4b87-a3c0-778d5121b201",
+        "previous_revision": {
+          "id": "644622ec-077e-4751-be78-e20693334db6",
+          "number": 2
+        },
+        "revision": {
+          "id": "70291bbd-ab73-4a3b-888b-3fcf21021d3f",
+          "number": 1
+        },
+        "created": [],
+        "edited": [],
+        "deleted": [],
+        "source_transaction_id": "277a02da-5e00-4787-a8e2-d80f83dd4ccc"
+      },
+      "error": null,
+      "summary": "completed; revision 1"
+    },
+    {
+      "version": 2,
+      "request_id": "c75485de-706a-4b09-95e5-354ae0007796",
+      "document_session_id": "5df20553-a247-4231-b474-18e683c14d7e",
+      "host_main_thread": true,
+      "host_gui_up": true,
+      "transaction_id": null,
+      "command": "measure_object",
+      "status": "ok",
+      "data": {
+        "object_id": "152c5e61-5164-4c35-ba15-22404975ccb0",
+        "name": "Wing",
+        "label": "Wing",
+        "object_type": "Part::FeaturePython",
+        "project_id": "51f6f778-8d7c-4b87-a3c0-778d5121b201",
+        "revision": {
+          "id": "70291bbd-ab73-4a3b-888b-3fcf21021d3f",
+          "number": 1
+        },
+        "dimensions": [
+          200.0000002,
+          1000.0000002,
+          23.995373592507196
+        ],
+        "dimension_unit": "mm",
+        "bounding_box": {
+          "minimum": [
+            -200.0000001,
+            -500.0000001,
+            -11.997686796253598
+          ],
+          "maximum": [
+            1.0000000002301561e-07,
+            500.0000001,
+            11.997686796253598
+          ],
+          "unit": "mm",
+          "frame": "cad_flu"
+        },
+        "solid_count": 1,
+        "volume": {
+          "value": 2133055.739160021,
+          "unit": "mm^3"
+        },
+        "kernel_valid": true,
+        "topology": "closed_solid",
+        "findings": []
+      },
+      "error": null,
+      "summary": "completed; revision 1"
+    }
+  ],
+  "independent_exports": [
+    {
+      "format": "step",
+      "bytes": 474852,
+      "sha256": "dcd1d2108f441c542f0d7743eecc44bed7f6ce768c61fb9cc212e396511a0c99",
+      "reimport_span_mm": 1200.0000002,
+      "reimport_volume_mm3": 2559666.886991437,
+      "valid_closed_solid": true
+    },
+    {
+      "format": "stl",
+      "bytes": 53884,
+      "sha256": "7807e5072b50b6edb34e09df48b4b4da848fa68c8ae978fcaaca6d44ac9a4cbf",
+      "reimport_span_mm": 1200.0,
+      "facets": 1076,
+      "coordinate_unit": "mm; STL carries no unit metadata"
+    }
+  ],
+  "measured_spans_mm": [
+    1000.0000002,
+    1200.0000002,
+    1000.0000002
+  ],
+  "independent_restored_span_mm": 1000.0000002,
+  "manual_change_rejection": {
+    "document_session_id": "5df20553-a247-4231-b474-18e683c14d7e",
+    "host_main_thread": true,
+    "host_gui_up": true,
+    "transaction_id": null,
+    "command": "get_project_state",
+    "status": "error",
+    "data": null,
+    "error": {
+      "code": "turn_context_changed",
+      "message": "Project changed outside this turn; start a new turn"
+    }
+  },
+  "manual_transaction_id": "a9c13131-7665-4020-a973-3006d90b63ed",
+  "closed_document_rejection": {
+    "document_session_id": null,
+    "host_main_thread": true,
+    "host_gui_up": true,
+    "transaction_id": null,
+    "command": "get_project_state",
+    "status": "error",
+    "data": null,
+    "error": {
+      "code": "turn_context_changed",
+      "message": "Active document changed; start a new turn"
+    }
+  },
+  "bridge_workers_after": 0,
+  "bridge_clients_after": 0,
+  "host_exit_code": 0
+}

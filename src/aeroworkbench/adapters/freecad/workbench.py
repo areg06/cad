@@ -23,6 +23,7 @@ COMMANDS = (
     "Aero_StopBridge",
     "Aero_ShowAssistant",
     "Aero_ShowTerminal",
+    "Aero_ExportPart",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -225,6 +226,7 @@ def register_commands():
     import FreeCADGui as Gui
 
     from .assistant_panel import show_assistant
+    from .export_panel import show_export
     from .panel import show_panel
     from .recipe_panel import edit_selected_recipe
     from .terminal_panel import show_terminal
@@ -333,6 +335,13 @@ def register_commands():
             "Open the interactive local terminal",
             "panel.svg",
             show_terminal,
+        ),
+        _Command(
+            "Export selected part…",
+            "Verify and export precise STEP or derived STL/3MF",
+            "panel.svg",
+            show_export,
+            True,
         ),
     )
     existing = set(Gui.listCommands())

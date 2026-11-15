@@ -29,8 +29,9 @@ fresh context to continue.
 
 Independent manual/terminal requests carry no assistant client UUID. They retain
 session/revision guards and can edit without granting an old agent access. The
-private socket protocol is now **2**; the eight MCP tools and public argument
-schemas are unchanged. Restart the host bridge and external MCP process together
+private socket protocol is now **2**; there are still eight MCP tools. Prompt19's
+optional export settings/3MF are documented in [verified export](verified-export.md).
+Restart the host bridge and external MCP process together
 on upgrade. Clients reject version 1. The host can replace a validated version 1
 discovery record only after its owner PID dies; unknown versions and live owners
 remain preserved. Project/manifest formats and the official MCP SDK are unchanged.

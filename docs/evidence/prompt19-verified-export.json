@@ -1,0 +1,719 @@
+{
+  "status": "PASS",
+  "kind": "actual native export/scale/atomicity acceptance",
+  "pid": 22879,
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": true
+  },
+  "exports": [
+    {
+      "command": "export_part",
+      "status": "ok",
+      "data": {
+        "project_id": "e0d8219a-0b3a-4969-8a90-5a17378ff946",
+        "geometry_revision_id": "4d25a90a-19ee-432f-bf35-ea01752e2864",
+        "object_id": "586b5ff6-fa21-45b0-9165-acc71613a054",
+        "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/scale-100-mm.step",
+        "format": "step",
+        "model_length_unit": "mm",
+        "file_units": "mm",
+        "bytes": 6863,
+        "sha256": "9b2fe489d76ab1adc5853b6a27e50bacb89e918c44dda9b57bd934bcdba17b36",
+        "manufacturing_validated": false,
+        "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/.awb-export-records/c6134860-bb50-436a-8826-b94ccd12248f.json",
+        "elapsed_ms": 105.01662502065301,
+        "verification": {
+          "fresh_document": true,
+          "dimensions_mm": [
+            100.0,
+            20.0,
+            10.0
+          ],
+          "volume_mm3": 19999.999999999996,
+          "solid_count": 1,
+          "dimension_tolerance_mm": 0.0001,
+          "volume_relative_tolerance": 1e-07,
+          "volume_absolute_tolerance_mm3": 0.001,
+          "file_schema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'",
+          "file_unit": "mm",
+          "file_unit_verified": true,
+          "native_units_restored": true
+        }
+      },
+      "error": null,
+      "transaction_id": null,
+      "summary": "STEP export; 6863 bytes"
+    },
+    {
+      "command": "export_part",
+      "status": "ok",
+      "data": {
+        "project_id": "e0d8219a-0b3a-4969-8a90-5a17378ff946",
+        "geometry_revision_id": "4d25a90a-19ee-432f-bf35-ea01752e2864",
+        "object_id": "586b5ff6-fa21-45b0-9165-acc71613a054",
+        "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/scale-100-inch.step",
+        "format": "step",
+        "model_length_unit": "mm",
+        "file_units": "inch",
+        "bytes": 7535,
+        "sha256": "4bc32a22b85e52f4084a61dd8ff33404ca874bd502da82c1ef1fc30f62e3649a",
+        "manufacturing_validated": false,
+        "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/.awb-export-records/87fa4f29-b2d4-4c96-91bc-1af7877937e9.json",
+        "elapsed_ms": 54.154417011886835,
+        "verification": {
+          "fresh_document": true,
+          "dimensions_mm": [
+            100.0000000000064,
+            19.9999999999962,
+            10.000000000010798
+          ],
+          "volume_mm3": 20000.000000019074,
+          "solid_count": 1,
+          "dimension_tolerance_mm": 0.0001,
+          "volume_relative_tolerance": 1e-07,
+          "volume_absolute_tolerance_mm3": 0.001,
+          "file_schema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'",
+          "file_unit": "inch",
+          "file_unit_verified": true,
+          "native_units_restored": true
+        }
+      },
+      "error": null,
+      "transaction_id": null,
+      "summary": "STEP export; 7535 bytes"
+    },
+    {
+      "command": "export_part",
+      "status": "ok",
+      "data": {
+        "project_id": "e0d8219a-0b3a-4969-8a90-5a17378ff946",
+        "geometry_revision_id": "4d25a90a-19ee-432f-bf35-ea01752e2864",
+        "object_id": "586b5ff6-fa21-45b0-9165-acc71613a054",
+        "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/scale-100-binary.stl",
+        "format": "stl",
+        "model_length_unit": "mm",
+        "file_units": "unitless; coordinates mm",
+        "bytes": 684,
+        "sha256": "8e5af0718b5c7c4f46df4d66302cb276aab1637929cc9cb535742ba07b506a1f",
+        "manufacturing_validated": false,
+        "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/.awb-export-records/8bc36a1c-b18a-4abd-8daf-9fb4ba99f09c.json",
+        "elapsed_ms": 316.83620903640985,
+        "verification": {
+          "facets": 12,
+          "vertices": 8,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              100.0,
+              20.0,
+              10.0
+            ]
+          ],
+          "dimensions_mm": [
+            100.0,
+            20.0,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            20000.0
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "bounds_tolerance_mm": 0.2,
+          "exact_coordinate_welding": true,
+          "self_intersection_checked": false,
+          "volume_error_mm3": 3.637978807091713e-12
+        }
+      },
+      "error": null,
+      "transaction_id": null,
+      "summary": "STL export; 684 bytes"
+    },
+    {
+      "command": "export_part",
+      "status": "ok",
+      "data": {
+        "project_id": "e0d8219a-0b3a-4969-8a90-5a17378ff946",
+        "geometry_revision_id": "4d25a90a-19ee-432f-bf35-ea01752e2864",
+        "object_id": "586b5ff6-fa21-45b0-9165-acc71613a054",
+        "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/scale-100-ascii.stl",
+        "format": "stl",
+        "model_length_unit": "mm",
+        "file_units": "unitless; coordinates mm",
+        "bytes": 2504,
+        "sha256": "72898f146e82c8fb050f1086baa24f2d56eca69d2317598ddf7986cd210804d8",
+        "manufacturing_validated": false,
+        "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/.awb-export-records/e7fdf49d-abdc-442c-a39c-11d09f4abc21.json",
+        "elapsed_ms": 55.87641603779048,
+        "verification": {
+          "facets": 12,
+          "vertices": 8,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              100.0,
+              20.0,
+              10.0
+            ]
+          ],
+          "dimensions_mm": [
+            100.0,
+            20.0,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            20000.0
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "bounds_tolerance_mm": 0.2,
+          "exact_coordinate_welding": true,
+          "self_intersection_checked": false,
+          "volume_error_mm3": 3.637978807091713e-12
+        }
+      },
+      "error": null,
+      "transaction_id": null,
+      "summary": "STL export; 2504 bytes"
+    },
+    {
+      "command": "export_part",
+      "status": "ok",
+      "data": {
+        "project_id": "e0d8219a-0b3a-4969-8a90-5a17378ff946",
+        "geometry_revision_id": "4d25a90a-19ee-432f-bf35-ea01752e2864",
+        "object_id": "586b5ff6-fa21-45b0-9165-acc71613a054",
+        "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/scale-100.3mf",
+        "format": "3mf",
+        "model_length_unit": "mm",
+        "file_units": "millimeter",
+        "bytes": 1112,
+        "sha256": "a16e82d84faeaf3d803bcbe6f1639bd8ee5bbddf5a5876809cf4fde64190d381",
+        "manufacturing_validated": false,
+        "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/.awb-export-records/9b1fd253-46f1-4e62-a966-99aa956336e4.json",
+        "elapsed_ms": 51.62570800166577,
+        "verification": {
+          "facets": 12,
+          "vertices": 8,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              100.0,
+              20.0,
+              10.0
+            ]
+          ],
+          "dimensions_mm": [
+            100.0,
+            20.0,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            20000.0
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "bounds_tolerance_mm": 0.2,
+          "exact_coordinate_welding": true,
+          "self_intersection_checked": false,
+          "volume_error_mm3": 3.637978807091713e-12
+        }
+      },
+      "error": null,
+      "transaction_id": null,
+      "summary": "3MF export; 1112 bytes"
+    },
+    {
+      "command": "export_part",
+      "status": "ok",
+      "data": {
+        "project_id": "e0d8219a-0b3a-4969-8a90-5a17378ff946",
+        "geometry_revision_id": "4d25a90a-19ee-432f-bf35-ea01752e2864",
+        "object_id": "1a5314ba-b252-4fcb-8af8-33339f911a54",
+        "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/wing.stl",
+        "format": "stl",
+        "model_length_unit": "mm",
+        "file_units": "unitless; coordinates mm",
+        "bytes": 56084,
+        "sha256": "d6b4ae7ae1fe12a33e8ec4e4ae6387f8dcdd962f236dc7f87aa2d4dabde87748",
+        "manufacturing_validated": false,
+        "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/.awb-export-records/e46843f9-982f-400e-8e76-fb93512bef14.json",
+        "elapsed_ms": 138.43733409885317,
+        "verification": {
+          "facets": 1120,
+          "vertices": 562,
+          "bounds_mm": [
+            [
+              -200.0,
+              -500.0,
+              -11.997686386108398
+            ],
+            [
+              0.0,
+              500.0,
+              11.997686386108398
+            ]
+          ],
+          "dimensions_mm": [
+            200.0,
+            1000.0,
+            23.995372772216797
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            2133055.7243499067
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "bounds_tolerance_mm": 0.2,
+          "exact_coordinate_welding": true,
+          "self_intersection_checked": false,
+          "volume_error_mm3": -0.014810114167630672
+        }
+      },
+      "error": null,
+      "transaction_id": null,
+      "summary": "STL export; 56084 bytes"
+    },
+    {
+      "command": "export_part",
+      "status": "ok",
+      "data": {
+        "project_id": "e0d8219a-0b3a-4969-8a90-5a17378ff946",
+        "geometry_revision_id": "4d25a90a-19ee-432f-bf35-ea01752e2864",
+        "object_id": "1a5314ba-b252-4fcb-8af8-33339f911a54",
+        "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/wing.3mf",
+        "format": "3mf",
+        "model_length_unit": "mm",
+        "file_units": "millimeter",
+        "bytes": 11750,
+        "sha256": "c6e95be14eb5d3d1f598172c39259557a73aa110686ca494e7ff7ee113dc927b",
+        "manufacturing_validated": false,
+        "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/.awb-export-records/284d647e-107b-4e29-bd4f-a7b03e632a75.json",
+        "elapsed_ms": 137.5371249159798,
+        "verification": {
+          "facets": 1120,
+          "vertices": 562,
+          "bounds_mm": [
+            [
+              -200.0,
+              -500.0,
+              -11.9977
+            ],
+            [
+              0.0,
+              500.0,
+              11.9977
+            ]
+          ],
+          "dimensions_mm": [
+            200.0,
+            1000.0,
+            23.9954
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            2133056.3769264314
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "bounds_tolerance_mm": 0.2,
+          "exact_coordinate_welding": true,
+          "self_intersection_checked": false,
+          "volume_error_mm3": 0.6377664105966687
+        }
+      },
+      "error": null,
+      "transaction_id": null,
+      "summary": "3MF export; 11750 bytes"
+    },
+    {
+      "command": "export_part",
+      "status": "ok",
+      "data": {
+        "project_id": "e0d8219a-0b3a-4969-8a90-5a17378ff946",
+        "geometry_revision_id": "4d25a90a-19ee-432f-bf35-ea01752e2864",
+        "object_id": "586b5ff6-fa21-45b0-9165-acc71613a054",
+        "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/bound-dialog.3mf",
+        "format": "3mf",
+        "model_length_unit": "mm",
+        "file_units": "millimeter",
+        "bytes": 1112,
+        "sha256": "a16e82d84faeaf3d803bcbe6f1639bd8ee5bbddf5a5876809cf4fde64190d381",
+        "manufacturing_validated": false,
+        "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/.awb-export-records/ca469b40-2b67-405a-99fa-e8d9e63b93ac.json",
+        "elapsed_ms": 54.02758403215557,
+        "verification": {
+          "facets": 12,
+          "vertices": 8,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              100.0,
+              20.0,
+              10.0
+            ]
+          ],
+          "dimensions_mm": [
+            100.0,
+            20.0,
+            10.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            20000.0
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "bounds_tolerance_mm": 0.1,
+          "exact_coordinate_welding": true,
+          "self_intersection_checked": false,
+          "volume_error_mm3": 3.637978807091713e-12
+        }
+      },
+      "error": null,
+      "transaction_id": null,
+      "summary": "3MF export; 1112 bytes"
+    }
+  ],
+  "checks": [
+    "100mm fixture reopens in STEP mm/inch, binary/ASCII STL and real 3MF",
+    "wing STL/3MF independently pass outward/manifold/component/bounds checks",
+    "unconfirmed overwrite rejects; confirmed fingerprint replaces atomically",
+    "simulated publish failure preserves prior real export; no staging file remains",
+    "native Qt regression: bound object exports after selection clear; no-selection warning and dialog reopening remain usable"
+  ],
+  "memory_before": {
+    "rss_bytes": 664207360,
+    "physical_footprint_bytes": 603391584,
+    "lifetime_peak_rss_bytes": 763576320,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "confirmed_overwrite": {
+    "project_id": "e0d8219a-0b3a-4969-8a90-5a17378ff946",
+    "geometry_revision_id": "4d25a90a-19ee-432f-bf35-ea01752e2864",
+    "object_id": "586b5ff6-fa21-45b0-9165-acc71613a054",
+    "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/scale-100-mm.step",
+    "format": "step",
+    "model_length_unit": "mm",
+    "file_units": "inch",
+    "bytes": 7535,
+    "sha256": "48e1a50fd855a13b58be30a4a20c2d896a42f81036671682727d6d1e248f054d",
+    "manufacturing_validated": false,
+    "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/.awb-export-records/eed31a22-468e-4a28-a05a-64b51b8210d7.json",
+    "elapsed_ms": 55.314459023065865,
+    "verification": {
+      "fresh_document": true,
+      "dimensions_mm": [
+        100.0000000000064,
+        19.9999999999962,
+        10.000000000010798
+      ],
+      "volume_mm3": 20000.000000019074,
+      "solid_count": 1,
+      "dimension_tolerance_mm": 0.0001,
+      "volume_relative_tolerance": 1e-07,
+      "volume_absolute_tolerance_mm3": 0.001,
+      "file_schema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'",
+      "file_unit": "inch",
+      "file_unit_verified": true,
+      "native_units_restored": true
+    }
+  },
+  "simulated_publish_failure": {
+    "command": "export_part",
+    "status": "error",
+    "data": null,
+    "error": {
+      "code": "persistence_failed",
+      "message": "Export did not complete; inspect destination before retrying"
+    },
+    "transaction_id": null,
+    "summary": "persistence_failed"
+  },
+  "master_snapshot_unchanged": true,
+  "memory_after": {
+    "rss_bytes": 572506112,
+    "physical_footprint_bytes": 598886128,
+    "lifetime_peak_rss_bytes": 763576320,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "host_exit_code": 0,
+  "external_host_free_checks": [
+    {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/scale-100-mm.step",
+      "hash_and_metadata_match": true,
+      "declared_step_unit": "inch"
+    },
+    {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/scale-100-inch.step",
+      "hash_and_metadata_match": true,
+      "declared_step_unit": "inch"
+    },
+    {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/scale-100-binary.stl",
+      "hash_and_metadata_match": true,
+      "independent_parse": {
+        "facets": 12,
+        "vertices": 8,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            100.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "dimensions_mm": [
+          100.0,
+          20.0,
+          10.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          20000.0
+        ],
+        "expected_components": 1
+      }
+    },
+    {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/scale-100-ascii.stl",
+      "hash_and_metadata_match": true,
+      "independent_parse": {
+        "facets": 12,
+        "vertices": 8,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            100.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "dimensions_mm": [
+          100.0,
+          20.0,
+          10.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          20000.0
+        ],
+        "expected_components": 1
+      }
+    },
+    {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/scale-100.3mf",
+      "hash_and_metadata_match": true,
+      "independent_parse": {
+        "facets": 12,
+        "vertices": 8,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            100.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "dimensions_mm": [
+          100.0,
+          20.0,
+          10.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          20000.0
+        ],
+        "expected_components": 1
+      }
+    },
+    {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/wing.stl",
+      "hash_and_metadata_match": true,
+      "independent_parse": {
+        "facets": 1120,
+        "vertices": 562,
+        "bounds_mm": [
+          [
+            -200.0,
+            -500.0,
+            -11.997686386108398
+          ],
+          [
+            0.0,
+            500.0,
+            11.997686386108398
+          ]
+        ],
+        "dimensions_mm": [
+          200.0,
+          1000.0,
+          23.995372772216797
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          2133055.7243499067
+        ],
+        "expected_components": 1
+      }
+    },
+    {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/wing.3mf",
+      "hash_and_metadata_match": true,
+      "independent_parse": {
+        "facets": 1120,
+        "vertices": 562,
+        "bounds_mm": [
+          [
+            -200.0,
+            -500.0,
+            -11.9977
+          ],
+          [
+            0.0,
+            500.0,
+            11.9977
+          ]
+        ],
+        "dimensions_mm": [
+          200.0,
+          1000.0,
+          23.9954
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          2133056.3769264314
+        ],
+        "expected_components": 1
+      }
+    },
+    {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt19/native-final/generated-project/exports/bound-dialog.3mf",
+      "hash_and_metadata_match": true,
+      "independent_parse": {
+        "facets": 12,
+        "vertices": 8,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            100.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "dimensions_mm": [
+          100.0,
+          20.0,
+          10.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          20000.0
+        ],
+        "expected_components": 1
+      }
+    }
+  ]
+}

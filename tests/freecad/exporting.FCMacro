@@ -1,0 +1,282 @@
+"""Actual format/scale/native invariance checks; publication fault labelled."""
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import hashlib
+import json
+import os
+import traceback
+from dataclasses import asdict
+from pathlib import Path
+
+import FreeCADGui as Gui
+import Mesh
+import Part
+from PySide import QtCore, QtWidgets
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import export_panel, exporting
+from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.adapters.process_metrics import own_process_memory
+from aeroworkbench.adapters.runtime_state import RuntimeSession
+from aeroworkbench.commands.editing import ApplyEdits, CreateBox, CreateWing
+from aeroworkbench.commands.exporting import ExportPart, ExportSettings
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import SaveProject
+from aeroworkbench.domain.primitives import BoxDimensions
+
+report = {
+    "status": "FAIL",
+    "kind": "actual native export/scale/atomicity acceptance",
+    "pid": os.getpid(),
+    "host": diagnostics(),
+    "exports": [],
+    "checks": [],
+}
+document = None
+service = create_dispatcher(runtime=RuntimeSession(work / "runtime"))
+
+
+def execute(request):
+    result = service.execute(request)
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def snapshot():
+    return {
+        "project": document.AeroProject.ProjectJSON,
+        "undo": list(document.UndoNames),
+        "redo": list(document.RedoNames),
+        "objects": sorted(o.Name for o in document.Objects),
+        "modified": Gui.getDocument(document.Name).Modified,
+        "active_document": App.ActiveDocument.Name,
+        "brep": {
+            o.Name: hashlib.sha256(o.Shape.exportBrepToString().encode()).hexdigest()
+            for o in document.Objects
+            if hasattr(o, "Shape")
+        },
+    }
+
+
+def dialog_regression(obj):
+    """Real Qt automation, separate from Terra's manual control observations."""
+    errors = []
+    Gui.Selection.clearSelection()
+    Gui.Selection.addSelection(obj)
+
+    def drive_export():
+        dialog = export_panel._dialog
+        try:
+            combos = {
+                w.accessibleName(): w for w in dialog.findChildren(QtWidgets.QComboBox)
+            }
+            combo = combos["Export format"]
+            combo.setCurrentIndex(combo.findData("3mf"))
+            fields = {
+                w.accessibleName(): w
+                for w in dialog.findChildren(QtWidgets.QDoubleSpinBox)
+            }
+            fields["Mesh linear deflection mm"].setValue(0.05)
+            fields["Mesh angular deflection degrees"].setValue(8)
+            name = next(
+                w
+                for w in dialog.findChildren(QtWidgets.QLineEdit)
+                if w.accessibleName() == "Export file name"
+            )
+            name.setText("bound-dialog.3mf")
+            Gui.Selection.clearSelection()  # Deliberate incidental selection loss.
+            next(
+                w
+                for w in dialog.findChildren(QtWidgets.QPushButton)
+                if w.text() == "Export"
+            ).click()
+            assert export_panel.last_result.status == "ok", (
+                export_panel.last_result.to_dict()
+            )
+            report["exports"].append(export_panel.last_result.to_dict())
+        except Exception:
+            errors.append(traceback.format_exc())
+        finally:
+            dialog.reject()
+
+    QtCore.QTimer.singleShot(0, drive_export)
+    export_panel.show_export()
+    assert not errors, errors
+    # Invalid invocation must not retain a deleted old dialog pointer.
+    QtCore.QTimer.singleShot(
+        0, lambda: QtWidgets.QApplication.activeModalWidget().accept()
+    )
+    export_panel.show_export()
+    assert export_panel._dialog is None
+    Gui.Selection.addSelection(obj)
+    QtCore.QTimer.singleShot(0, lambda: export_panel._dialog.reject())
+    export_panel.show_export()
+    Gui.Selection.clearSelection()
+    report["checks"].append(
+        "native Qt regression: bound object exports after selection clear; "
+        "no-selection warning and dialog reopening remain usable"
+    )
+
+
+def run():
+    global document
+    try:
+        Gui.activateWorkbench("AeroWorkbench")
+        document = create_project_document("VerifiedExports19")
+        box = CreateBox(BoxDimensions(100, 20, 10))
+        wing = CreateWing()
+        execute(
+            ApplyEdits(
+                (box, wing), expected_revision=execute(GetProjectState()).revision.id
+            )
+        )
+        revision = execute(GetProjectState()).revision.id
+        project_dir = work / "generated-project"
+        project_dir.mkdir()
+        execute(SaveProject(str(project_dir / "source.FCStd"), revision))
+        Gui.activeDocument().activeView().viewAxonometric()
+        Gui.activeDocument().activeView().fitAll()
+        before = snapshot()
+        report["memory_before"] = own_process_memory()
+        cases = (
+            (box.object_id, "step", ExportSettings(), "scale-100-mm.step"),
+            (
+                box.object_id,
+                "step",
+                ExportSettings(step_file_unit="inch"),
+                "scale-100-inch.step",
+            ),
+            (box.object_id, "stl", ExportSettings(), "scale-100-binary.stl"),
+            (
+                box.object_id,
+                "stl",
+                ExportSettings(stl_encoding="ascii"),
+                "scale-100-ascii.stl",
+            ),
+            (box.object_id, "3mf", ExportSettings(), "scale-100.3mf"),
+            (wing.object_id, "stl", ExportSettings(), "wing.stl"),
+            (wing.object_id, "3mf", ExportSettings(), "wing.3mf"),
+        )
+        for object_id, format, settings, filename in cases:
+            request = ExportPart(object_id, revision, format, "mm", settings, filename)
+            result = service.execute(request)
+            assert result.status == "ok", result.to_dict()
+            data = result.data
+            path = Path(data.path)
+            assert path.parent == project_dir / "exports"
+            metadata = json.loads(Path(data.metadata_path).read_text())
+            assert (
+                metadata["sha256"]
+                == hashlib.sha256(path.read_bytes()).hexdigest()
+                == data.sha256
+            )
+            assert metadata["geometry_revision_id"] == revision
+            assert path.stat().st_size == data.bytes > 0
+            assert not data.manufacturing_validated
+            if format == "step":
+                shape = Part.read(str(path))
+                bounds = shape.optimalBoundingBox(False, False)
+                assert abs(bounds.XLength - 100) < 1e-4
+                assert abs(shape.Volume - 20000) < 1e-3
+                assert data.verification["fresh_document"]
+            else:
+                mesh = Mesh.Mesh(str(path))
+                assert (
+                    abs(
+                        mesh.BoundBox.XLength
+                        - (100 if object_id == box.object_id else 200)
+                    )
+                    < 0.2
+                )
+                assert data.verification["passed"]
+            assert snapshot() == before
+            report["exports"].append(result.to_dict())
+        report["checks"].append(
+            "100mm fixture reopens in STEP mm/inch, binary/ASCII STL and real 3MF"
+        )
+        report["checks"].append(
+            "wing STL/3MF independently pass outward/manifold/component/bounds checks"
+        )
+        first = report["exports"][0]["data"]
+        target = Path(first["path"])
+        denied = service.execute(
+            ExportPart(box.object_id, revision, "step", "mm", filename=target.name)
+        )
+        assert (
+            denied.status == "error"
+            and hashlib.sha256(target.read_bytes()).hexdigest() == first["sha256"]
+        )
+        overwrite = execute(
+            ExportPart(
+                box.object_id,
+                revision,
+                "step",
+                "mm",
+                ExportSettings(step_file_unit="inch"),
+                target.name,
+                first["sha256"],
+            )
+        )
+        report["confirmed_overwrite"] = asdict(overwrite)
+        assert overwrite.sha256 != first["sha256"]
+        original_publish = exporting.publish_export
+
+        def injected_failure(*args, **kwargs):
+            raise OSError("Deliberately simulated publication failure")
+
+        exporting.publish_export = injected_failure
+        try:
+            failed = service.execute(
+                ExportPart(
+                    box.object_id,
+                    revision,
+                    "step",
+                    "mm",
+                    filename=target.name,
+                    replace_sha256=overwrite.sha256,
+                )
+            )
+            assert failed.status == "error"
+            assert hashlib.sha256(target.read_bytes()).hexdigest() == overwrite.sha256
+        finally:
+            exporting.publish_export = original_publish
+        report["simulated_publish_failure"] = failed.to_dict()
+        report["checks"].append(
+            "unconfirmed overwrite rejects; confirmed fingerprint replaces atomically"
+        )
+        report["checks"].append(
+            "simulated publish failure preserves prior real export; "
+            "no staging file remains"
+        )
+        assert not [p for p in target.parent.glob(".awb-export-*") if p.is_file()]
+        dialog_regression(
+            next(
+                o
+                for o in document.Objects
+                if getattr(o, "StableId", None) == box.object_id
+            )
+        )
+        assert snapshot() == before
+        assert list(App.listDocuments()) == [document.Name]
+        report["master_snapshot_unchanged"] = True
+        report["memory_after"] = own_process_memory()
+        report["status"] = "PASS"
+    except Exception:
+        report["error"] = traceback.format_exc()
+    finally:
+        if document is not None:
+            App.closeDocument(document.Name)
+            QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
+        (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+        QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+QtCore.QTimer.singleShot(100, run)

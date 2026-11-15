@@ -11,7 +11,7 @@ from aeroworkbench.adapters.local_bridge import (
     error_result,
 )
 from aeroworkbench.commands.editing import ApplyEdits, CreateWing, EditWing, Undo
-from aeroworkbench.commands.exporting import ExportPart
+from aeroworkbench.commands.exporting import ExportPart, ExportSettings
 from aeroworkbench.commands.inspection import (
     GetProjectState,
     InspectSelection,
@@ -255,11 +255,23 @@ class NativeCommands:
             elif operation == "export_part":
                 fields(
                     args,
-                    ("expected_revision", "object_id", "format", "length_unit"),
+                    ("expected_revision", "object_id", "format", "length_unit")
+                    + (("settings",) if "settings" in args else ()),
                     "command arguments",
                 )
+                settings = args.get("settings")
+                if settings is not None:
+                    fields(
+                        settings, ExportSettings.__dataclass_fields__, "export settings"
+                    )
                 command = ExportPart(
-                    args["object_id"], expected, args["format"], args["length_unit"]
+                    args["object_id"],
+                    expected,
+                    args["format"],
+                    args["length_unit"],
+                    settings=ExportSettings(**settings)
+                    if settings is not None
+                    else ExportSettings(),
                 )
             else:
                 raise ValueError("Unsupported command")

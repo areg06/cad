@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "kind": "actual native console format/API probe",
+  "host_exit_code": 0,
+  "probe": {
+    "version": [
+      "27",
+      "1",
+      "0",
+      "20261110 (Git shallow)",
+      "Unknown",
+      "2026/11/10 23:30:01",
+      "(HEAD detached at e140bd89c)",
+      "e140bd89c38a1822d5584348355489cb5515e33a"
+    ],
+    "write_doc": "write(Filename: str, Format: str=..., Name: str=..., Material: dict=...) -> None\nwrite(Stream: object, Format: str=..., Name: str=..., Material: dict=...) -> None\n\nWrite the mesh object into file.\nmesh.write(Filename='mymesh.stl',[Format='STL',Name='Object name',Material=colors])\nmesh.write(Stream=file,Format='STL',[Name='Object name',Material=colors])",
+    "export_doc": "export(list,string) -- Export a list of objects into a single file.",
+    "sys_ignore_environment": 1,
+    "dont_write_bytecode": true,
+    "mesh_facets": 12,
+    "stl": {
+      "bytes": 684,
+      "zip": false
+    },
+    "3mf": {
+      "bytes": 1112,
+      "zip": true,
+      "entries": [
+        "3D/3dmodel.model",
+        "_rels/.rels",
+        "[Content_Types].xml"
+      ],
+      "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<model unit=\"millimeter\" xml:lang=\"en-US\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\">\n <metadata name=\"Application\">FreeCAD</metadata>\n <resources>\n  <object id=\"1\" type=\"model\">\n   <mesh>\n    <vertices>\n     <vertex x=\"0\" y=\"0\" z=\"0\" />\n     <vertex x=\"0\" y=\"0\" z=\"10\" />\n     <vertex x=\"0\" y=\"20\" z=\"0\" />\n     <vertex x=\"0\" y=\"20\" z=\"10\" />\n     <vertex x=\"100\" y=\"0\" z=\"10\" />\n     <vertex x=\"100\" y=\"0\" z=\"0\" />\n     <vertex x=\"100\" y=\"20\" z=\"0\" />\n     <vertex x=\"100\" y=\"20\" z=\"10\" />\n    </vertices>\n    <triangles>\n     <triangle v1=\"0\" v2=\"1\" v3=\"2\" />\n     <triangle v1=\"2\" v2=\"1\" v3=\"3\" />\n     <triangle v1=\"4\" v2=\"5\" v3=\"6\" />\n     <triangle v1=\"4\" v2=\"6\" v3=\"7\" />\n     <triangle v1=\"0\" v2=\"5\" v3=\"1\" />\n     <triangle v1=\"5\" v2=\"4\" v3=\"1\" />\n     <triangle v1=\"6\" v2=\"2\" v3=\"3\" />\n     <triangle v1=\"7\" v2=\"6\" v3=\"3\" />\n     <triangle v1=\"2\" v2=\"6\" v3=\"0\" />\n     <triangle v1=\"0\" v2=\"6\" v3=\"5\" />\n     <triangle v1=\"7\" v2=\"3\" v3=\"1\" />\n     <triangle v1=\"7\" v2=\"1\" v3=\"4\" />\n    </triangles>\n   </mesh>\n  </object>\n </resources>\n <build>\n  <item objectid=\"1\" transform=\"1 0 0 0 1 0 0 0 1 0 0 0\" />\n </build>\n</model>\n"
+    }
+  }
+}

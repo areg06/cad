@@ -47,6 +47,7 @@ def finish():
         )
     for name in list(App.listDocuments()):
         App.closeDocument(name)
+        QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
     report["bridge_endpoint_removed"] = not (
         Path(App.getUserAppDataDir()) / "AeroWorkbench/bridge/endpoint.json"
     ).exists()
@@ -57,7 +58,11 @@ def finish():
 def poll():
     global document, selected
     try:
-        if time.monotonic() - started > float(os.environ.get("AWB_HARNESS_TIMEOUT", "150")):
+        if bridge_module._controller is not None and bridge_module._controller.pumping:
+            return
+        if time.monotonic() - started > float(
+            os.environ.get("AWB_HARNESS_TIMEOUT", "150")
+        ):
             raise TimeoutError("Bounded native harness exceeded its deadline")
         if (work / "finish").exists():
             report["status"] = "PASS"
@@ -76,6 +81,9 @@ def poll():
             if document is not None:
                 App.closeDocument(document.Name)
                 document = None
+                QtCore.QCoreApplication.sendPostedEvents(
+                    None, QtCore.QEvent.DeferredDelete
+                )
             (work / "document-closed").write_text(
                 "generated document closed on main thread"
             )

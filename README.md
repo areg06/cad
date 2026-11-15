@@ -41,6 +41,8 @@ optional [native PTY terminal](docs/terminal.md) builds maintained QTermWidget
 against the existing host Qt. FreeCAD and solver packages are not Python
 dependencies of the core. [Concurrent editing and failure handling](docs/concurrency.md)
 cover transaction summaries, cooperative cancellation and tracked terminal edits.
+The [verified export workflow](docs/verified-export.md) provides precise STEP,
+derived STL/3MF, format settings and independent geometry/scale validation.
 
 ## Develop the core
 

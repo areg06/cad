@@ -146,7 +146,13 @@ async def exercise(work, endpoint, report):
             False,
         )
         assert mismatched["error"]["code"] == "wrong_session"
-        for fmt in ("step", "stl"):
+        for fmt in ("step", "stl", "3mf"):
+            settings = {
+                "linear_deflection_mm": 0.1 if fmt == "step" else 0.05,
+                "angular_deflection_deg": 10.0 if fmt == "step" else 8.0,
+                "stl_encoding": "ascii" if fmt == "stl" else "binary",
+                "step_file_unit": "inch" if fmt == "step" else "mm",
+            }
             exported = await call(
                 "export_part",
                 {
@@ -155,6 +161,7 @@ async def exercise(work, endpoint, report):
                     "object_id": wing,
                     "format": fmt,
                     "length_unit": "mm",
+                    "settings": settings,
                 },
             )
             path = Path(exported["data"]["path"])
@@ -164,6 +171,10 @@ async def exercise(work, endpoint, report):
                 == exported["data"]["sha256"]
             )
             assert not exported["data"]["manufacturing_validated"]
+            metadata = json.loads(Path(exported["data"]["metadata_path"]).read_text())
+            assert metadata["settings"] == settings
+            assert metadata["geometry_revision_id"] == changed_revision
+            assert metadata["sha256"] == exported["data"]["sha256"]
         # Pause the real GUI loop, then ensure a valid queued mutation expires.
         (work / "stall").write_text("stall once")
         await wait_for(work / "stall-started")
@@ -236,7 +247,7 @@ async def exercise(work, endpoint, report):
             "queued mutation expires during simulated GUI stall and never executes",
             "queued client disconnect skips mutation",
             "closed generated document produces structured missing_project",
-            "local STEP/STL byte lengths and hashes verified",
+            "local STEP/STL/3MF settings, metadata, byte lengths and hashes verified",
         ]
 
 

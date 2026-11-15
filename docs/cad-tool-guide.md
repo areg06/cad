@@ -64,8 +64,15 @@ See concurrency.md for details.
 If the bridge is offline or authentication/workspace policy blocks a turn,
 report the exact limitation; do not present a mock or narrative as a live result.
 
-export_part writes local digital STEP/STL under owned exports, with measured
-bytes/hash and model-mm provenance. STL is unitless; STEP declares file units.
+export_part writes verified local digital STEP/STL/3MF under project-owned exports,
+with measured bytes/hash and immutable revision-linked metadata. Optional settings:
+linear_deflection_mm (0.01–5, default0.1), angular_deflection_deg (1–60, default10),
+stl_encoding (binary/ascii) and step_file_unit (mm/inch). Inapplicable nondefault
+settings reject. Model lengths remain mm; STL coordinates are mm without a
+universal unit declaration. STEP declares verified file units; 3MF declares mm.
+The tool chooses a fresh name and has no arbitrary path/overwrite argument.
+Validation precedes atomic final-file publication. Mesh checks do not include
+self-intersections or physical fit. See verified-export.md for bounds/limitations.
 Neither export nor a valid solid grants manufacturing/flight approval. Never
 upload a design, publish, purchase or start physical manufacturing unless the
 user explicitly instructs it.

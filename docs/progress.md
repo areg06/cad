@@ -1105,3 +1105,72 @@ fresh inspection, never automatic replay. Explicit discard_redo retains the prio
 authorized-loss policy even on an aborted new branch. Arbitrary external scripts
 cannot acquire tracked-edit guarantees. No publication, design-file upload or
 manufacturing action. Next eligible prompt:19.
+
+## Prompt 19 - Verified STEP, STL and 3MF export
+
+Date: 2026-11-15. Status: PASS. Prompt18 accepted and committed before this work.
+
+Changed: host-free export settings and bounded independent format/topology checks,
+project-contained atomic publication/metadata, native export adapter/dialog/command,
+optional MCP settings/3MF, reproducible native/SDK/manual checks and export guide.
+
+- PASS (actual format/API capability): installed FreeCAD 27.1.0dev build20261110
+  writes genuine 3MF through its maintained native Mesh library; a 100 mm fixture
+  produces a 1112-byte ZIP/OPC package declaring millimeters. Matching primary
+  sources and installed signatures verify STEP units, copied geometry, native
+  tessellation and 3MF APIs. No additional library or second Qt installed.
+- PASS (actual native GUI API/files): final PID22879 exports a 100×20×10 mm box
+  as STEP mm/inch, binary/ASCII STL and 3MF. Fresh temporary-document STEP reimports
+  preserve 100 mm scale and 20000 mm³ within documented tolerances; actual context
+  unit references match the selected units. Meshes independently parse with zero
+  degenerate/duplicate triangles, open/non-manifold or inconsistent edges, one
+  outward closed component and correct bounds. Baseline wing STL/3MF also pass.
+  File hashes/metadata are checked again outside FreeCAD. Direct host exits0.
+- PASS (precision/source preservation): source BREP hashes, project metadata,
+  object inventory, active document, Modified flag and native history match the
+  pre-export snapshot after all exports/overwrites/dialog checks. STEP stays BREP;
+  meshes derive from an independent copy with no copied triangulation. STEP's
+  prior output units are observed restored. No hidden verification document leaks.
+- PASS (actual publication/boundaries): saved projects write inside their exports
+  folder; validated basenames cannot escape it. Unconfirmed/stale-fingerprint
+  overwrites reject; a confirmed fingerprint publishes the verified replacement.
+  Pure checks cover symlink refusal and exclusive creation. An explicitly injected
+  publication failure preserves the old real file and removes staging; this is
+  not a disk-full measurement. Immutable metadata is ready before atomic final-file
+  publication; no cross-file/power-loss transaction guarantee is claimed.
+- MEASURED (modest native fixtures): box files are STEP6863/7535 bytes, binary
+  STL684, ASCII STL2504 and 3MF1112; successful initial export times51.63–316.84 ms.
+  Wing STL56084/3MF11750 bytes each contain1120 facets, taking138.44/137.54 ms.
+  RSS664207360→572506112 and footprint603391584→598886128 bytes are process
+  snapshots; lifetime peak RSS763576320 bytes is not an export-only or OS-cap claim.
+- PASS (actual external SDK/model): SDK2.3 stdio/private-socket run PID21924 makes
+  18 calls, exercising all eight tools and STEP inch/ASCII STL/3MF settings with
+  actual files/receipts. Both simulated GUI stalls remain explicitly labelled.
+  App-owned gpt-6.1-sol run PID21972 separately repeats live create/edit/export/Undo
+  and conflict/interruption checks, restoring 1000→1200→1000 mm. Both hosts exit0;
+  bridge clients/workers clear and native references/endpoints release.
+- PASS (Terra actual controls): 3MF export and overwrite No/Yes, STEP inches with
+  disabled mesh controls, then a fresh fixed session with0.05 mm/8° produces
+  24916-byte 3MF and536377-byte ASCII STL. An initial live-selection predicate
+  rejected two attempts; its incidental trigger was not established. The dialog
+  now binds the named stable part/revision and retains document/object/revision
+  guards. A deterministic real-Qt regression deliberately clears selection,
+  exports successfully, handles no-selection warning and reopens the dialog.
+- PASS (checks/preservation):86 core tests on developer3.13.0 and embedded3.13.18,
+  three separate SDK tests, Ruff lint/format103 Python files, three changed native
+  macros and diff checks. Both manual hosts close normally; original preferences
+  restore with exact hash/mode. Signature verification found145 added startup
+  bytecode files; only reported added .pyc files were preserved outside the app.
+  Deep/strict signature then exits0; no original vendor resource changed.
+
+Evidence: prompt19-format-probe.json, prompt19-verified-export.json,
+prompt19-live-mcp.json, prompt19-live-model.json, prompt19-manual-controls.json and
+prompt19-host-preservation.json under docs/evidence. Reproduce with check_exports.py,
+check_mcp.py and check_assistant_panel.py --workflows using fresh work directories.
+See docs/verified-export.md for settings, API sources and tolerances.
+
+Limits:16 MiB/output and100000 facets; bounded own-export 3MF subset, separate
+enclosed cavity shells unsupported pending containment checks, self-intersections
+unverified. Mesh bounds tolerance is max(0.001 mm,2×linear deflection); approximation
+is distinct from precise master geometry. No physical print/fit, design upload,
+publication or manufacturing action. Next eligible prompt:20.

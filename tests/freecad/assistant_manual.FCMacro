@@ -26,6 +26,7 @@ from aeroworkbench.adapters.freecad.host import create_project_document
 from aeroworkbench.adapters.freecad.service import create_dispatcher
 from aeroworkbench.commands.editing import ApplyEdits, CreateWing
 from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import SaveProject
 
 report = {
     "kind": "native capture supporting Terra manual UI observation",
@@ -34,6 +35,7 @@ report = {
     "completed_turns": [],
     "manual_transactions": [],
     "document_changes_during_turn": [],
+    "exports": [],
 }
 panel = None
 timer = None
@@ -41,6 +43,7 @@ started = time.monotonic()
 last_turn = None
 last_document = None
 polling = False
+last_export = None
 
 
 def finish():
@@ -62,12 +65,21 @@ def finish():
 
 
 def poll():
-    global last_turn, last_document, polling
+    global last_turn, last_document, polling, last_export
     if polling or (bridge._controller is not None and bridge._controller.pumping):
         return
     polling = True
     try:
         current = App.ActiveDocument.Name if App.ActiveDocument else None
+        if os.environ.get("AWB_MANUAL_EXPORT") == "1":
+            from aeroworkbench.adapters.freecad import export_panel
+
+            if (
+                export_panel.last_result is not None
+                and export_panel.last_result is not last_export
+            ):
+                last_export = export_panel.last_result
+                report["exports"].append(last_export.to_dict())
         if current != last_document:
             if panel.running:
                 report["document_changes_during_turn"].append(
@@ -142,6 +154,13 @@ def start():
             ApplyEdits((CreateWing(),), expected_revision=state.data.revision.id)
         )
         assert result.status == "ok", result.to_dict()
+        if os.environ.get("AWB_MANUAL_EXPORT") == "1":
+            destination = work / "generated-project"
+            destination.mkdir()
+            saved = dispatcher.execute(
+                SaveProject(str(destination / "source.FCStd"), result.data.revision.id)
+            )
+            assert saved.status == "ok", saved.to_dict()
         Gui.Selection.addSelection(doc.Name, "Wing")
         Gui.activeDocument().activeView().viewAxonometric()
         Gui.activeDocument().activeView().fitAll()

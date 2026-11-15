@@ -16,7 +16,7 @@ revision guards, validation and transaction/Undo infrastructure.
 | set_parameter | One supported numeric wing parameter with matching mm/deg unit | write, non-idempotent |
 | measure_object | Native geometric bounds/solid count/volume in mm and mm³ | read-only |
 | validate_geometry | Native validity/topology; closed solids by default | read-only |
-| export_part | New local digital STEP/STL file under owned exports | filesystem write, non-idempotent |
+| export_part | Verified local STEP/STL/3MF file with typed format settings | filesystem write, non-idempotent |
 | undo_transaction | One most-recent managed native geometry transaction | write, destructive hint |
 
 All tool annotations set openWorldHint false. Source type hints and strict
@@ -91,19 +91,23 @@ dies; clients still reject version1. See [concurrency and CLI](concurrency.md).
 
 ## Digital exports
 
-The adapter writes UUID-named files under the owned runtime exports directory,
-with at most 16 MiB per file checked after writing (not an OS disk quota). It
-requires a valid managed closed solid and matching revision. Successful files
-are retained; the user controls their later retention. Known partial files for
-a failed job are removed without traversing unrelated user files.
+Since prompt19, saved projects export only under their sibling exports directory;
+unsaved projects use a project-specific runtime exports directory. The tool
+chooses fresh UUID names and exposes no arbitrary path or overwrite argument.
+The application dialog separately confirms overwrites by fingerprint. Files are
+limited to16MiB, checked after native writing, not an OS disk quota. Verified
+temporary files publish atomically, with immutable hash/revision-linked metadata
+ready first. Successful exports/receipts remain under user retention control.
 
 STEP is reimported through the native reader and compared for closed-solid
 validity, solid count, dimensions (1e-4 mm) and volume (1e-7 relative/1e-3 mm³).
-STEP carries its declared file units; reimport verifies the original model mm.
-STL is unitless with coordinates representing mm, using explicit 1 mm linear /
-30 degree angular deflection. Return actual bytes and SHA256. This establishes
-digital export provenance, not watertight-print acceptance, physical tolerances,
-materials, strength or manufacturing approval. manufacturing_validated is false.
+STEP file units are verified mm/inch while model geometry stays mm. STL is unitless
+with coordinates in mm; real3MF declares millimeters. Mesh defaults are0.1mm /
+10degrees, configurable with typed bounded settings. Separate parsers check finite
+coordinates, degenerate/duplicate triangles, open/non-manifold edges, winding,
+closed components and bounds. Meshes remain derived. Self-intersection/physical
+fit are unverified; manufacturing_validated is false. See
+[settings, atomic publication and limitations](verified-export.md).
 
 ## Observed evidence
 

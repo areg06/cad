@@ -15,6 +15,41 @@ spec.loader.exec_module(module)
 
 
 class SDKProtocolTests(unittest.IsolatedAsyncioTestCase):
+    async def test_export_formats_settings_are_typed_and_do_not_expose_output_paths(
+        self,
+    ):
+        from aeroworkbench.domain.validation import new_id
+
+        async with Client(module.build_server(Path("/offline"))) as client:
+            tools = {tool.name: tool for tool in (await client.list_tools()).tools}
+            schema = tools["export_part"].input_schema
+            self.assertIn("3mf", schema["properties"]["format"]["enum"])
+            self.assertIn("settings", schema["properties"])
+            self.assertNotIn("filename", schema["properties"])
+            args = {
+                "document_session_id": new_id(),
+                "expected_revision": new_id(),
+                "object_id": new_id(),
+                "format": "3mf",
+                "length_unit": "mm",
+                "settings": {
+                    "linear_deflection_mm": 0.05,
+                    "angular_deflection_deg": 8.0,
+                },
+            }
+            with patch.object(module, "call_local") as bridge:
+                bridge.return_value = {"status": "ok", "data": {"fixture": True}}
+                accepted = await client.call_tool("export_part", args)
+                self.assertFalse(accepted.is_error)
+                settings = bridge.call_args.args[2]["settings"]
+                self.assertEqual(settings["linear_deflection_mm"], 0.05)
+                self.assertEqual(settings["step_file_unit"], "mm")
+                bridge.reset_mock()
+                args["settings"] = {"linear_deflection_mm": -1}
+                rejected = await client.call_tool("export_part", args)
+                self.assertTrue(rejected.is_error)
+                bridge.assert_not_called()
+
     async def test_turn_file_refuses_inactive_and_passes_private_actor(self):
         from aeroworkbench.adapters.turn_context import write_turn_context
         from aeroworkbench.domain.validation import new_id

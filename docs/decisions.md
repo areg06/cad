@@ -578,3 +578,36 @@ vendor-internal fix. Native/model hosts exit0; manual normal closure passes.
 Preserve146 debugger-era added caches outside the signed host; strict seal and
 exact original preferences verify. Continue19's format-specific verified export.
 See [contracts, limits and evidence](concurrency.md).
+
+## 2026-11-15 - Native verified formats and atomic export publication
+
+Use the installed maintained FreeCAD Mesh library's real 3MF writer; actual
+ZIP/XML/units checks prove compatibility without installing another runtime.
+Keep STEP precise and record its observed native AP214 schema. Expose mm/inch
+STEP storage units, binary/ASCII STL and bounded absolute mesh deflections;
+model units remain mm. Reject nondefault settings for inapplicable formats.
+
+Validate derived meshes with host-free parsers/topology checks, distinct from the
+native writer and reader. Require the intended closed components and outward
+winding. Do not claim self-intersection, full 3MF extension conformance or physical
+print fit. Separate enclosed cavity shells need containment classification and
+currently refuse mesh export. Retain explicit memory/file/facet bounds and one
+heavy-job admission; these are not OS resource caps.
+
+Restrict output to the selected project's export root. Stage native output, verify
+it, save an immutable hash/revision receipt, then publish the final file atomically.
+Keep the limitation explicit: receipt and data are not one filesystem transaction,
+and fingerprint review is not OS compare-and-swap against arbitrary external
+writers. Application overwrite requires visible confirmation; MCP chooses fresh
+names and gains no output-path or overwrite authority. Private wire stays2 and
+the MCP surface remains eight tools with additive export settings/3MF.
+
+Bind the export dialog to its named stable object/revision, not incidental live
+selection equality. The initial manual rejection and fresh fixed controls are
+separate evidence; exact selection-loss cause is unresolved. Native Qt regression
+covers deliberate clearing plus warning/reopen lifecycle. Document/object/revision
+changes still refuse. Accept19 from real scale/geometry/files, SDK/model and Terra
+controls. Preserve145 added startup caches outside the sealed host and restore
+original preferences exactly. Continue20's derived print-preparation workflow;
+printer/material inputs and actual physical fit remain unresolved.
+See [verified export contracts and evidence](verified-export.md).
