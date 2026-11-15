@@ -120,6 +120,22 @@ disk free. The guarded CFD-only serial native build started. This clears that
 preflight snapshot's resource hold; no completed build or CFD pass follows from
 startup. The next section's live acceptance steps remain required.
 
+Native build subsequently completed301steps with full owned-tree monitoring.
+All2626 original release files remain unchanged. A verified Meson include-search
+option resolves a release header's incorrect relative lookup; original failed
+and intentionally paused builds remain in the bounded native receipt. Actual
+arm64 binary/help/strict signature pass. The initial native integration completed
+21iterations but failed on padded quoted history labels. The parser now accepts
+the observed header padding; original failed job/raw fixture retained.
+
+Fresh native reference comparison matches all four frozen printed targets
+exactly. The separate1000iteration assessment exits0 but **FAILS convergence**:
+last density-4.67375766, CL/CD/CMz stability means about5.91e-4/1.74e-4/4.41e-4,
+each above the original1e-6 bound. These criteria/results remain unchanged.
+The checker now finishes independent stop/plot checks even after that failure.
+Its top-level status concerns the original playbook reference-adapter gate;
+individual numerical outcomes and physical not_validated remain separate.
+
 ## Remaining acceptance and resumption
 
 1. Measure normal pressure1 and sufficient disk reserve, then complete only the

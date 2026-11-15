@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "classification": "ACTUAL1000iteration native output; frozen convergence assessment FAIL, retained without tuning",
+  "job_id": "5847a5e6-df3c-4b41-a46a-9575d676964b",
+  "fingerprint": "56f86251305555ba0cf83794875f8ff9e947a9f4d264217d44dcc6233ae1b5ec",
+  "execution": {
+    "adapter_exit_code": 0,
+    "elapsed_s": 14.750533874961548,
+    "owned_group_cleaned": true,
+    "status": "completed",
+    "supervisor_exit_code": -9,
+    "supervisor_exit_reason": "owned_group_cleanup_after_adapter_exit"
+  },
+  "numerical_checks": {
+    "authority": "adapter_report",
+    "checks": [
+      {
+        "name": "separate_longer_run_convergence",
+        "status": "failed"
+      }
+    ],
+    "status": "failed"
+  },
+  "physical_validation": "not_validated",
+  "quality": {
+    "coefficient_normalized_mean_limit_exclusive": 1e-06,
+    "coefficient_normalized_means": {
+      "CD": 0.0001737857000000051,
+      "CL": 0.0005910169557355744,
+      "CMz": 0.00044125659999998124
+    },
+    "coefficient_window_differences": 100,
+    "density_threshold": -10.0,
+    "failures": [
+      "Native RMS density convergence criterion not met",
+      "CL coefficient stability criterion not met",
+      "CD coefficient stability criterion not met",
+      "CMz coefficient stability criterion not met"
+    ],
+    "history_rows": 1000,
+    "kind": "separate_longer_run_convergence",
+    "last_iteration": 999,
+    "last_log10_rms_density": -4.67375766,
+    "moment_convention": "native CMz, positive nose-down; x-aft/y-up",
+    "native_residual_converged": false,
+    "physical_validation": "not_validated",
+    "status": "fail"
+  },
+  "native_solver_execution": {
+    "elapsed_s": 14.205838333000429,
+    "exit_code": 0,
+    "group": "inherits worker supervisor group",
+    "log_bytes": 80534,
+    "max_sampled_footprint_bytes": 33358232,
+    "max_sampled_rss_bytes": 37797888,
+    "memory_hard_cap": false,
+    "memory_stop_threshold_bytes": 536870912,
+    "peak_basis": "process-wide child maximum; one solver child per production worker",
+    "pid": 51303,
+    "pressure_flags_seen": [
+      1
+    ],
+    "pressure_monitor": "Darwin sysctl dispatch flag",
+    "process_child_lifetime_max_rss_bytes": 37797888,
+    "status": "executed_not_yet_numerically_validated"
+  },
+  "solver_version": "8.6.0;arm64;serial;sha256=2686b8064c02a4de21f67fe23f9a4b11a71cfb3d02a6801943bb809a370291b8",
+  "geometry": {
+    "angle_unit": "deg",
+    "frame": "airfoil_xy_aft_up",
+    "length_unit": "m",
+    "project_id": "da840153-7efb-435e-90d3-c968871da072",
+    "representation": "airfoil_coordinates",
+    "revision_id": "d712b4fe-d06a-432c-a9db-a67d2176cba3",
+    "sha256": "c68fe82a64e941341d726ef43cdd144c4e152f8671372f13a5d9dabaa7a74366"
+  },
+  "mesh": {
+    "id": "22ce04a2-c65e-4ee1-98b6-504991d68c72",
+    "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+  },
+  "inputs": [
+    {
+      "bytes": 8369,
+      "name": "geometry.json",
+      "role": "geometry",
+      "sha256": "c68fe82a64e941341d726ef43cdd144c4e152f8671372f13a5d9dabaa7a74366"
+    },
+    {
+      "bytes": 485272,
+      "name": "mesh_NACA0012_inv.su2",
+      "role": "mesh",
+      "sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb"
+    },
+    {
+      "bytes": 3132,
+      "name": "source.cfg",
+      "role": "reference",
+      "sha256": "2592a85c04e0039f95b9c282401281efb82b2ca8a8bd5cca8a7f86b35d50a882"
+    },
+    {
+      "bytes": 3409,
+      "name": "run.cfg",
+      "role": "configuration",
+      "sha256": "a7452c72d60aeb444e59acac5722a0201c3453ead47f783f17f1027affa29337"
+    },
+    {
+      "bytes": 15420,
+      "name": "proposal.json",
+      "role": "reference",
+      "sha256": "11ce11e817de3d5fe01e1700a1d4994b385393dd02a9d3aced48cbe01d7bc460"
+    },
+    {
+      "bytes": 8577,
+      "name": "surface-format-erratum.json",
+      "role": "reference",
+      "sha256": "d06c5ee851ec0bb6b7c3edb2ded5ef706f3f2447c95dcb4b829dabf86c356a39"
+    },
+    {
+      "bytes": 27509,
+      "name": "build-receipt.json",
+      "role": "reference",
+      "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+    }
+  ],
+  "file": "native-1000-history.csv",
+  "bytes": 323323,
+  "sha256": "ccb6858a60996700acb9608c2016f3f4b11d705aa5cc1c62363cc4a6eca84417"
+}

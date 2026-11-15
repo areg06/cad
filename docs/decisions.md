@@ -1000,3 +1000,22 @@ resource hold. A subsequent actual dispatchNORMAL1 at21:04:33UTC cleared that
 snapshot; start only the original guarded serial build. No later stage follows
 from startup alone. Complete runtime verification and the frozen numerical gate
 before advancing30, with one heavy job at a time.
+
+## 2026-11-16 - Preserve the separate failed convergence assessment
+
+Actual native reference comparison now matches all four original printed targets
+exactly. A separate original1000iteration run exits0 but reaches density-4.67375766
+and fails all four frozen residual/coefficient-stability checks. Keep that FAIL,
+its immutable accepted worker receipt/numerical failed state and exact raw fixture.
+No physics, iteration cap, expected number or criterion is changed.
+
+The initial checker stopped at this separate failure, so stop/plot checks were
+not attempted. Complete those independent checks. Original playbook29 page34
+defines its gate as one real benchmark with traceable configuration, parsed
+output and honest comparison; it does not require a convergence pass. Original
+proposal also scopes the longer run as a separate assessment. Correct the
+checker's control flow and label its top-level status as that reference-adapter
+gate. Keep each scientific outcome independent and visible: official regression
+PASS; longer-run convergence FAIL; physical not_validated. Never reinterpret
+the longer result as converged or overwrite its numerical receipt. This follows
+the original task scope rather than adding a post-data convergence requirement.

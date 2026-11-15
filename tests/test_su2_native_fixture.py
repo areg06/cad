@@ -1,4 +1,4 @@
-"""ACTUAL native21 output from the first failed parser integration, not convergence."""
+"""ACTUAL native output: failed parser integration and nonconverged longer run."""
 
 import hashlib
 import json
@@ -18,6 +18,23 @@ FIXTURE = Path(__file__).parent / "fixtures/su2"
 
 
 class Su2NativeFixtureTests(unittest.TestCase):
+    def test_actual_1000iteration_exit_zero_keeps_all_four_convergence_failures(self):
+        p = json.loads((FIXTURE / "native-1000-provenance.json").read_text())
+        raw = (FIXTURE / p["file"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), p["sha256"])
+        self.assertEqual(len(raw), p["bytes"])
+        rows = parse_history(raw)
+        self.assertEqual(len(rows), 1000)
+        quality = evaluate_convergence(rows, returncode=0)
+        self.assertEqual(quality, p["quality"])
+        self.assertEqual(quality["status"], "fail")
+        self.assertFalse(quality["native_residual_converged"])
+        self.assertEqual(len(quality["failures"]), 4)
+        self.assertTrue(
+            all(v >= 1e-6 for v in quality["coefficient_normalized_means"].values())
+        )
+        self.assertEqual(p["numerical_checks"]["status"], "failed")
+
     def test_actual_padded_history_complete_surface_and_unchanged_reference(self):
         provenance = json.loads((FIXTURE / "native-21-provenance.json").read_text())
         self.assertFalse(provenance["accepted_result_published"])
