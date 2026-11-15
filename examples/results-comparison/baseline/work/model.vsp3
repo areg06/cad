@@ -1,0 +1,1613 @@
+<?xml version="1.0"?>
+<Vsp_Geometry>
+  <Version>5</Version>
+  <Vehicle>
+    <ParmContainer>
+      <ID>HUNLELQIIE</ID>
+      <Name>Vehicle</Name>
+      <AttributeCollection ID="XLSQGQUZS" AttachID="HUNLELQIIE" AttachType="2">
+        <Attribute ID="_AttrVehNotes" AttachID="XLSQGQUZS" Name="VSP::VehicleNotes" Type="3" EventGroup="-1" StrData="" Desc="Vehicle level notes for users" Protection="1"/>
+        <Attribute ID="_AttrWMGroup" AttachID="XLSQGQUZS" Name="VSP::WatermarkGroup" Type="8" EventGroup="0" Desc="Watermark attributes for text &amp; display control" Protection="1">
+          <AttributeCollection ID="MVKCZPCZX" AttachID="_AttrWMGroup" AttachType="7">
+            <Attribute ID="_AttrWMEdgeAlpha" AttachID="MVKCZPCZX" Name="VSP::EdgeAlpha" Type="2" EventGroup="0" DblData="0.000000000000000000e+00" Desc="Alpha for watermark box" Protection="1"/>
+            <Attribute ID="_AttrWMEdgeColor" AttachID="MVKCZPCZX" Name="VSP::EdgeColor" Type="4" EventGroup="0" Desc="RGB Color for watermark box" Protection="1">
+              <Vec3dData>0.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, </Vec3dData>
+            </Attribute>
+            <Attribute ID="_AttrWMFillAlpha" AttachID="MVKCZPCZX" Name="VSP::FillAlpha" Type="2" EventGroup="0" DblData="1.000000000000000000e+00" Desc="Alpha for watermark fill" Protection="1"/>
+            <Attribute ID="_AttrWMFillColor" AttachID="MVKCZPCZX" Name="VSP::FillColor" Type="4" EventGroup="0" Desc="RGB Color for watermark fill" Protection="1">
+              <Vec3dData>1.000000000000000021e-02, 5.000000000000000000e-01, 3.200000000000000067e-01, </Vec3dData>
+            </Attribute>
+            <Attribute ID="_AttrWMShow" AttachID="MVKCZPCZX" Name="VSP::ShowWatermark" Type="0" EventGroup="0" BoolData="0" Desc="Toggle watermark display state" Protection="1"/>
+            <Attribute ID="_AttrWMText" AttachID="MVKCZPCZX" Name="VSP::Text" Type="3" EventGroup="0" StrData="Watermark" Desc="Watermark text" Protection="1"/>
+            <Attribute ID="_AttrWMTextAlpha" AttachID="MVKCZPCZX" Name="VSP::TextAlpha" Type="2" EventGroup="0" DblData="1.000000000000000000e+00" Desc="Alpha for watermark text" Protection="1"/>
+            <Attribute ID="_AttrWMTextColor" AttachID="MVKCZPCZX" Name="VSP::TextColor" Type="4" EventGroup="0" Desc="RGB color for watermark text" Protection="1">
+              <Vec3dData>1.000000000000000000e+00, 1.000000000000000000e+00, 1.000000000000000000e+00, </Vec3dData>
+            </Attribute>
+            <Attribute ID="_AttrWMTextScale" AttachID="MVKCZPCZX" Name="VSP::TextScale" Type="2" EventGroup="0" DblData="2.000000000000000000e+00" Desc="Scale factor for watermark text" Protection="1"/>
+          </AttributeCollection>
+        </Attribute>
+      </AttributeCollection>
+      <AdjustView>
+        <CORX Value="0.000000000000000000e+00" ID="DGERNEDSMMW"/>
+        <CORY Value="0.000000000000000000e+00" ID="LVQPENWBSRM"/>
+        <CORZ Value="0.000000000000000000e+00" ID="FPMJESWSDRS"/>
+        <PanX Value="0.000000000000000000e+00" ID="VCEYEVSNWJR"/>
+        <PanY Value="0.000000000000000000e+00" ID="EQIRRMJWMDM"/>
+        <RotationX Value="0.000000000000000000e+00" ID="DRCECCKJJGW"/>
+        <RotationY Value="0.000000000000000000e+00" ID="RUMTNEUZXOP"/>
+        <RotationZ Value="0.000000000000000000e+00" ID="INWVGXBKIKZ"/>
+        <ViewportX Value="-1.000000000000000000e+00" ID="GJPESGJEGYR"/>
+        <ViewportY Value="-1.000000000000000000e+00" ID="DICGLKJQXZV"/>
+        <Zoom Value="1.799999999999999864e-02" ID="ISPPFZUXEAC"/>
+      </AdjustView>
+      <AdvLinkSettings>
+        <AdvLinkDefNameAlias Value="0.000000000000000000e+00" ID="JBFWWVFVTNW"/>
+        <AdvLinkDefNameContainer Value="1.000000000000000000e+00" ID="MTVVQAXDBGF"/>
+        <AdvLinkDefNameGroup Value="0.000000000000000000e+00" ID="SVTKGSSMJPR"/>
+        <AdvLinkGenDefName Value="0.000000000000000000e+00" ID="SCRJKITJWUU"/>
+      </AdvLinkSettings>
+      <AirfoilExport>
+        <AFAppendGeomIDFlag Value="1.000000000000000000e+00" ID="DBDYWYFTQFE"/>
+        <AFExportType Value="1.000000000000000000e+00" ID="MGTWDPZYFVJ"/>
+        <AFWTessFactor Value="1.000000000000000000e+00" ID="XIUZDOZSBAG"/>
+      </AirfoilExport>
+      <AttributeExplorerGUI>
+        <AttrBool Value="0.000000000000000000e+00" ID="EMTOZZSECBT"/>
+        <CaseSens Value="0.000000000000000000e+00" ID="HCQRFICKLMU"/>
+      </AttributeExplorerGUI>
+      <Axis>
+        <AxisLength Value="1.000000000000000000e+00" ID="TNSBZJHMQGE"/>
+      </Axis>
+      <BBox>
+        <ScaleIndependentX_Len Value="2.000000000000000111e-01" ID="UJQTZNIOIDY"/>
+        <ScaleIndependentX_Min Value="0.000000000000000000e+00" ID="VHVTJVKOACL"/>
+        <ScaleIndependentY_Len Value="1.100000000000000089e+00" ID="FMNYZITULSL"/>
+        <ScaleIndependentY_Min Value="-5.500000000000000444e-01" ID="TURIOQATBJT"/>
+        <ScaleIndependentZ_Len Value="2.400416064849182629e-02" ID="VDOVRMJYADV"/>
+        <ScaleIndependentZ_Min Value="-1.200208032424591141e-02" ID="WHNSUGXQKRF"/>
+        <X_Len Value="2.000000000000000111e-01" ID="REHJCAQPSKZ"/>
+        <X_Min Value="0.000000000000000000e+00" ID="DOHZECRTCAF"/>
+        <Y_Len Value="1.100000000000000089e+00" ID="TUFJKMXZMYQ"/>
+        <Y_Min Value="-5.500000000000000444e-01" ID="AZEQBPJIFUJ"/>
+        <Z_Len Value="2.400416064849182629e-02" ID="JWORBLEWCHI"/>
+        <Z_Min Value="-1.200208032424591141e-02" ID="TJMZLYDLXWG"/>
+      </BBox>
+      <Background>
+        <HeightScale Value="1.000000000000000000e+00" ID="QFAIGWNGSGN"/>
+        <WidthScale Value="1.000000000000000000e+00" ID="TXVFOAJDZPL"/>
+        <XOffset Value="0.000000000000000000e+00" ID="SJYJQWMXAFL"/>
+        <YOffset Value="0.000000000000000000e+00" ID="QWVMTSBNFCI"/>
+      </Background>
+      <CompGeom>
+        <UseModeCompGeomFlag Value="0.000000000000000000e+00" ID="TQREJSXRLYS"/>
+      </CompGeom>
+      <DXFSettings>
+        <BottomLeftRotation Value="0.000000000000000000e+00" ID="QLSMEZMLJFE"/>
+        <BottomLeftView Value="4.000000000000000000e+00" ID="MDFVOEHVRVG"/>
+        <BottomRightRotation Value="0.000000000000000000e+00" ID="KTNIYQIWPFH"/>
+        <BottomRightView Value="0.000000000000000000e+00" ID="LNTLIFZPEBG"/>
+        <DXFAllXSecFlag Value="0.000000000000000000e+00" ID="RJAYYXRIZZO"/>
+        <DXFColorFlag Value="0.000000000000000000e+00" ID="EDJJPZHFCAE"/>
+        <DXFProjectionFlag Value="0.000000000000000000e+00" ID="ZOSLLRNPKJR"/>
+        <DXFTessFactor Value="2.000000000000000000e+00" ID="HREWXVDKOAN"/>
+        <DimFlag Value="0.000000000000000000e+00" ID="XBJHOLXHQXS"/>
+        <LenUnit Value="4.000000000000000000e+00" ID="EBNMWWNKOJU"/>
+        <TopLeftRotation Value="1.000000000000000000e+00" ID="PKQPJLWQDSM"/>
+        <TopLeftView Value="2.000000000000000000e+00" ID="GNSYTJAQXLA"/>
+        <TopRightRotation Value="0.000000000000000000e+00" ID="GMHYKWQRPBP"/>
+        <TopRightView Value="6.000000000000000000e+00" ID="SBWSBJIEPMU"/>
+        <ViewType Value="3.000000000000000000e+00" ID="JSMTVYSBNNE"/>
+      </DXFSettings>
+      <DegenGeom>
+        <DegenGeomMeshType Value="0.000000000000000000e+00" ID="ZHKAVNQYEHJ"/>
+        <UseModeDegenGeomFlag Value="0.000000000000000000e+00" ID="VUQTMYARUFZ"/>
+      </DegenGeom>
+      <Design>
+        <WorkingDVMax Value="0.000000000000000000e+00" ID="SOIILMVXGDO"/>
+        <WorkingDVMin Value="0.000000000000000000e+00" ID="LBGWXCEKXTN"/>
+        <Working_XDDM_Type Value="0.000000000000000000e+00" ID="LPNUFPCRXUH"/>
+      </Design>
+      <ExportFlag>
+        <CompGeom_CSV_Export Value="1.000000000000000000e+00" ID="VOESZJRHTUV"/>
+        <CompGeom_TXT_Export Value="1.000000000000000000e+00" ID="SZZYMRPFIQH"/>
+        <DegenGeom_CSV_Export Value="1.000000000000000000e+00" ID="YZCQDEMNAYF"/>
+        <DegenGeom_M_Export Value="1.000000000000000000e+00" ID="ZUFAEZNZPSP"/>
+        <UseModeExportFlag Value="0.000000000000000000e+00" ID="CJKHGVYXYKA"/>
+      </ExportFlag>
+      <FeaStructure>
+        <StructModelUnit Value="6.000000000000000000e+00" ID="OXWVUEKUKZE"/>
+        <StructUnit Value="3.000000000000000000e+00" ID="VPTFGNSNOQW"/>
+      </FeaStructure>
+      <FitModel>
+        <Select_Box_Flag Value="0.000000000000000000e+00" ID="XEWTMVLECJV"/>
+        <Select_One_Flag Value="0.000000000000000000e+00" ID="TQNREHUNGIA"/>
+        <SurfIndx Value="0.000000000000000000e+00" ID="QWYNDRLIMVV"/>
+        <U_TargetPt Value="0.000000000000000000e+00" ID="LEBHWSPGTHW"/>
+        <U_Type Value="1.000000000000000000e+00" ID="HRFWFMHUAIF"/>
+        <W_TargetPt Value="0.000000000000000000e+00" ID="VHACBNKLUOD"/>
+        <W_Type Value="1.000000000000000000e+00" ID="XRQEDPMBMNG"/>
+      </FitModel>
+      <IGESSettings>
+        <ExportPropMainSurf Value="0.000000000000000000e+00" ID="MVHMMGDOIBQ"/>
+        <LabelAirfoilPart Value="1.000000000000000000e+00" ID="AKQIVXODMFB"/>
+        <LabelDelim Value="0.000000000000000000e+00" ID="UDSBQQNSYKK"/>
+        <LabelID Value="1.000000000000000000e+00" ID="VZPWOJWJVTL"/>
+        <LabelName Value="1.000000000000000000e+00" ID="ZCJXTCOYDZX"/>
+        <LabelSplitNo Value="1.000000000000000000e+00" ID="RTQPBTTPRUQ"/>
+        <LabelSurfNo Value="1.000000000000000000e+00" ID="MQYPHPMXFIF"/>
+        <LenUnit Value="4.000000000000000000e+00" ID="HAYSBWPSKDL"/>
+        <MergeLETE Value="0.000000000000000000e+00" ID="DFZGBYRSWBE"/>
+        <SplitSubSurfs Value="0.000000000000000000e+00" ID="TSSHCILSWQO"/>
+        <SplitSurfs Value="1.000000000000000000e+00" ID="SMADCDYFGOD"/>
+        <StructureExportIndex Value="0.000000000000000000e+00" ID="VHUJLOSSZCP"/>
+        <StructureLabelAirfoilPart Value="1.000000000000000000e+00" ID="MUIBYNJHEIH"/>
+        <StructureLabelDelim Value="0.000000000000000000e+00" ID="CTEWJHWEJIU"/>
+        <StructureLabelID Value="1.000000000000000000e+00" ID="XGDKUNVNTER"/>
+        <StructureLabelName Value="1.000000000000000000e+00" ID="ARANTFJJGSZ"/>
+        <StructureLabelSplitNo Value="1.000000000000000000e+00" ID="HRSFBYIQUBZ"/>
+        <StructureLabelSurfNo Value="1.000000000000000000e+00" ID="GDPMIEGAKTQ"/>
+        <StructureSplitSurfs Value="1.000000000000000000e+00" ID="VAJZBIQUQRY"/>
+        <StructureToCubic Value="0.000000000000000000e+00" ID="SIMFUEEHZTU"/>
+        <StructureToCubicTol Value="9.999999999999999547e-07" ID="ZLFVHVJUTBT"/>
+        <ToCubic Value="0.000000000000000000e+00" ID="UYXLQYSDRPV"/>
+        <ToCubicTol Value="9.999999999999999547e-07" ID="OTNASZRYUDN"/>
+        <TrimTE Value="0.000000000000000000e+00" ID="NSFBKUQFMNO"/>
+      </IGESSettings>
+      <MassProperties>
+        <DrawCgFlag Value="1.000000000000000000e+00" ID="FQODVVVLWEY"/>
+        <MassSliceDir Value="0.000000000000000000e+00" ID="EZCNAHBBCVT"/>
+        <NumMassSlices Value="2.000000000000000000e+01" ID="AWAHTKEVVZK"/>
+        <UseModeMassFlag Value="0.000000000000000000e+00" ID="HVKNOMJNOVK"/>
+      </MassProperties>
+      <Measure>
+        <LenUnit Value="6.000000000000000000e+00" ID="FWTZPFEKZFK"/>
+      </Measure>
+      <ModelNotesGUI>
+        <ShowNotes Value="0.000000000000000000e+00" ID="LNXGXWQIYZF"/>
+      </ModelNotesGUI>
+      <PSlice>
+        <AutoBoundsFlag Value="1.000000000000000000e+00" ID="PAUMSOWTWFJ"/>
+        <MeasureDuctFlag Value="0.000000000000000000e+00" ID="ASMLBRCBIDU"/>
+        <NumPlanerSlices Value="1.000000000000000000e+01" ID="WRJZCZOUTFL"/>
+        <PlanarAxisType Value="0.000000000000000000e+00" ID="EZWVSPMQLOM"/>
+        <PlanarEndLocation Value="1.000000000000000000e+01" ID="AOXTXHGPSHT"/>
+        <PlanarStartLocation Value="0.000000000000000000e+00" ID="PMKVOJXOZEC"/>
+        <UseModePlanarSliceFlag Value="0.000000000000000000e+00" ID="WYKJNRYBHAJ"/>
+      </PSlice>
+      <Projection>
+        <BoundaryHullFlag Value="0.000000000000000000e+00" ID="EOQYYWDHHGU"/>
+        <BoundaryType Value="0.000000000000000000e+00" ID="FYJWNEHLTLB"/>
+        <DirectionType Value="0.000000000000000000e+00" ID="RKFOBUVXVXH"/>
+        <DiskSegmentBreakdownFlag Value="0.000000000000000000e+00" ID="CECXJSCLKXI"/>
+        <TargetHullFlag Value="0.000000000000000000e+00" ID="MHNMZUZEHBT"/>
+        <TargetType Value="0.000000000000000000e+00" ID="JQDVVCQDXLH"/>
+        <XComp Value="0.000000000000000000e+00" ID="WEECENNVMVL"/>
+        <YComp Value="0.000000000000000000e+00" ID="DBCRIPFHIOI"/>
+        <ZComp Value="0.000000000000000000e+00" ID="EEEIRKBTFTO"/>
+      </Projection>
+      <STEPSettings>
+        <ExportPropMainSurf Value="0.000000000000000000e+00" ID="QBSVWKZGZGJ"/>
+        <LabelAirfoilPart Value="1.000000000000000000e+00" ID="QFBHWBYXYVW"/>
+        <LabelDelim Value="0.000000000000000000e+00" ID="EUGCUVAUQLM"/>
+        <LabelID Value="1.000000000000000000e+00" ID="HWMZKIWHMUY"/>
+        <LabelName Value="1.000000000000000000e+00" ID="XMNBBYRRAVD"/>
+        <LabelSplitNo Value="1.000000000000000000e+00" ID="CTAEYJZTVLY"/>
+        <LabelSurfNo Value="1.000000000000000000e+00" ID="AHWNTEFQPGJ"/>
+        <LenUnit Value="4.000000000000000000e+00" ID="RXSWRDLOEPJ"/>
+        <MergeLETE Value="0.000000000000000000e+00" ID="CYUKVJXSWNC"/>
+        <MergePoints Value="0.000000000000000000e+00" ID="RJPLWQPKPHB"/>
+        <SplitSubSurfs Value="0.000000000000000000e+00" ID="ETNLEINRNCV"/>
+        <SplitSurfs Value="1.000000000000000000e+00" ID="BZJNZCEFMXA"/>
+        <StructureExportIndex Value="0.000000000000000000e+00" ID="ACEDDWRGJVZ"/>
+        <StructureLabelAirfoilPart Value="1.000000000000000000e+00" ID="SHTSDEEMAGJ"/>
+        <StructureLabelDelim Value="0.000000000000000000e+00" ID="YSTHSDFXIWC"/>
+        <StructureLabelID Value="1.000000000000000000e+00" ID="LIQHQZFGKMQ"/>
+        <StructureLabelName Value="1.000000000000000000e+00" ID="FWRBDEXSNAP"/>
+        <StructureLabelSplitNo Value="1.000000000000000000e+00" ID="MNPXACACFDE"/>
+        <StructureLabelSurfNo Value="1.000000000000000000e+00" ID="ATNEUTNVYPN"/>
+        <StructureMergePoints Value="0.000000000000000000e+00" ID="OUIUMJGVLOB"/>
+        <StructureSplitSurfs Value="1.000000000000000000e+00" ID="SQOCKTMXCGK"/>
+        <StructureToCubic Value="0.000000000000000000e+00" ID="RMTIZKTQZQD"/>
+        <StructureToCubicTol Value="9.999999999999999547e-07" ID="EGVMLDWAJQU"/>
+        <StructureTolerance Value="9.999999999999999547e-07" ID="JHIWZELLAOU"/>
+        <ToCubic Value="0.000000000000000000e+00" ID="TPCCNCILXYT"/>
+        <ToCubicTol Value="9.999999999999999547e-07" ID="CPFADDGGLFM"/>
+        <Tolerance Value="9.999999999999999547e-07" ID="GEAEIJLDAWN"/>
+        <TrimTE Value="0.000000000000000000e+00" ID="UMHKYHRXGXE"/>
+      </STEPSettings>
+      <STLSettings>
+        <ExportPropMainSurf Value="0.000000000000000000e+00" ID="UGLVKEMXJLF"/>
+        <MultiSolid Value="0.000000000000000000e+00" ID="YGDBETPCKZJ"/>
+      </STLSettings>
+      <SVGSettings>
+        <BottomLeftRotation Value="0.000000000000000000e+00" ID="LRFOEAMNQVZ"/>
+        <BottomLeftView Value="4.000000000000000000e+00" ID="NYWGYRDJIZT"/>
+        <BottomRightRotation Value="0.000000000000000000e+00" ID="PVULZZZIWYO"/>
+        <BottomRightView Value="0.000000000000000000e+00" ID="SXZLOXHSYNV"/>
+        <LenUnit Value="4.000000000000000000e+00" ID="ALBPMDTGKVQ"/>
+        <SVGAllXSecFlag Value="0.000000000000000000e+00" ID="MBPHQWCVSYT"/>
+        <SVGProjectionFlag Value="0.000000000000000000e+00" ID="QUNOTZUWKQI"/>
+        <SVGSet Value="0.000000000000000000e+00" ID="OISBWMXESTE"/>
+        <SVGTessFactor Value="2.000000000000000000e+00" ID="OPMZPAUYHHZ"/>
+        <Scale Value="0.000000000000000000e+00" ID="BEUEZWYPODS"/>
+        <TopLeftRotation Value="1.000000000000000000e+00" ID="QFUQQIYCOGG"/>
+        <TopLeftView Value="2.000000000000000000e+00" ID="LRCPWIXWQIC"/>
+        <TopRightRotation Value="0.000000000000000000e+00" ID="GYZKMZKKHZU"/>
+        <TopRightView Value="6.000000000000000000e+00" ID="PTHMDHGUFMD"/>
+        <ViewType Value="3.000000000000000000e+00" ID="GHJCDXZWRXO"/>
+      </SVGSettings>
+      <Screenshot>
+        <AutoCropFlag Value="0.000000000000000000e+00" ID="NUIKYHACNQT"/>
+        <Height Value="1.000000000000000000e+00" ID="CZLNJDKYGJX"/>
+        <Ratio Value="1.000000000000000000e+00" ID="FSVALMBMJOE"/>
+        <TransparentBGFlag Value="1.000000000000000000e+00" ID="UUMRKQLOHBW"/>
+        <Width Value="1.000000000000000000e+00" ID="ALKBGINQXNB"/>
+      </Screenshot>
+      <SetEditor>
+        <CopySetsWithGeomsFlag Value="1.000000000000000000e+00" ID="UAJIOGKMEUH"/>
+      </SetEditor>
+      <Sets>
+        <NumUserSets Value="2.000000000000000000e+01" ID="OVDNABEQHJG"/>
+      </Sets>
+      <Text>
+        <TextSize Value="2.000000000000000000e+00" ID="ZGTEJARDDHU"/>
+      </Text>
+      <UserParm>
+        <Max Value="1.000000000000000000e+05" ID="TXKCMJERCQD"/>
+        <Min Value="-1.000000000000000000e+05" ID="QSLYJMMTLZU"/>
+        <Val Value="0.000000000000000000e+00" ID="ANUZQPUATZZ"/>
+      </UserParm>
+      <VectorScreenshot>
+        <AutoCropFlag Value="0.000000000000000000e+00" ID="FGYMFPLMGQC"/>
+        <FileType Value="0.000000000000000000e+00" ID="YXLUCQDGTXP"/>
+        <PageHeight Value="3.000000000000000000e+00" ID="YDEGUHFOZUM"/>
+        <PageUnits Value="3.000000000000000000e+00" ID="YISPBKCBZEC"/>
+        <PageWidth Value="4.000000000000000000e+00" ID="AEUJURIEXWV"/>
+        <ScaleToPageFlag Value="0.000000000000000000e+00" ID="NROLTVWHZCU"/>
+      </VectorScreenshot>
+    </ParmContainer>
+    <Lights>
+      <Num_of_Lights>8</Num_of_Lights>
+      <Light0>
+        <ParmContainer>
+          <ID>GRDJCLNTLU</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="1.000000000000000000e+00" ID="ISKOTTDKRNC"/>
+            <Ambient Value="5.000000000000000000e-01" ID="WHKJLSQNRQT"/>
+            <Diffuse Value="3.499999999999999778e-01" ID="LXSFDNGXILL"/>
+            <Specular Value="1.000000000000000000e+00" ID="NOSOUICWDIT"/>
+            <X Value="1.000000000000000000e+01" ID="NAFOJGJPHOO"/>
+            <Y Value="-5.000000000000000000e+01" ID="FWYEFWVBTVE"/>
+            <Z Value="2.000000000000000000e+01" ID="FCTOOFATKDX"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light0>
+      <Light1>
+        <ParmContainer>
+          <ID>OEEOUVGWXK</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="1.000000000000000000e+00" ID="NWFPYXBKJPJ"/>
+            <Ambient Value="5.000000000000000000e-01" ID="DBADMQEDQPL"/>
+            <Diffuse Value="5.000000000000000000e-01" ID="UOCJMMDXUKS"/>
+            <Specular Value="1.000000000000000000e+00" ID="URNGWAQESRM"/>
+            <X Value="1.000000000000000000e+01" ID="MBSTYOHHVON"/>
+            <Y Value="1.500000000000000000e+01" ID="CDXIDZMCZZP"/>
+            <Z Value="3.000000000000000000e+01" ID="NCQNSJJAMFD"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light1>
+      <Light2>
+        <ParmContainer>
+          <ID>SISJSZVOZO</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="1.000000000000000000e+00" ID="RPCQTOBKENW"/>
+            <Ambient Value="0.000000000000000000e+00" ID="RIOWLKJKYQV"/>
+            <Diffuse Value="5.000000000000000000e-01" ID="NYTLFCEYUVV"/>
+            <Specular Value="5.000000000000000000e-01" ID="EPPGZHZSZIB"/>
+            <X Value="-5.000000000000000000e+01" ID="RDSVIKOULQR"/>
+            <Y Value="3.000000000000000000e+01" ID="RGFEZHHMNOE"/>
+            <Z Value="1.000000000000000000e+01" ID="YRDJXBKEYRF"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light2>
+      <Light3>
+        <ParmContainer>
+          <ID>RNQPCCZRSZ</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="0.000000000000000000e+00" ID="XHKHVYQHKBW"/>
+            <Ambient Value="0.000000000000000000e+00" ID="FFRMDOPOZMB"/>
+            <Diffuse Value="0.000000000000000000e+00" ID="CQSGDCHUTCF"/>
+            <Specular Value="0.000000000000000000e+00" ID="IHHHAUXUAVV"/>
+            <X Value="0.000000000000000000e+00" ID="AHIZJNTPFYF"/>
+            <Y Value="0.000000000000000000e+00" ID="ZJECIFYBEGL"/>
+            <Z Value="0.000000000000000000e+00" ID="NOWAJTGRIEV"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light3>
+      <Light4>
+        <ParmContainer>
+          <ID>YOPTWSLRSU</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="0.000000000000000000e+00" ID="CCBGBXWDOTD"/>
+            <Ambient Value="0.000000000000000000e+00" ID="DIHAYWDQWXF"/>
+            <Diffuse Value="0.000000000000000000e+00" ID="FGVIVLUHYNU"/>
+            <Specular Value="0.000000000000000000e+00" ID="SEUGTTROWPE"/>
+            <X Value="0.000000000000000000e+00" ID="ZRVSEPQIZNJ"/>
+            <Y Value="0.000000000000000000e+00" ID="XAFGDFIKHPR"/>
+            <Z Value="0.000000000000000000e+00" ID="ECOUGXDJXEO"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light4>
+      <Light5>
+        <ParmContainer>
+          <ID>RTRWGVLWEV</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="0.000000000000000000e+00" ID="QRIXJMIUOYV"/>
+            <Ambient Value="0.000000000000000000e+00" ID="BZYIDNMJKGY"/>
+            <Diffuse Value="0.000000000000000000e+00" ID="VJUMXGEHGCF"/>
+            <Specular Value="0.000000000000000000e+00" ID="RJIPTNBBRQC"/>
+            <X Value="0.000000000000000000e+00" ID="NBTRPPKKEBB"/>
+            <Y Value="0.000000000000000000e+00" ID="ZVRYKCWOEEX"/>
+            <Z Value="0.000000000000000000e+00" ID="CLHVVPLHURU"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light5>
+      <Light6>
+        <ParmContainer>
+          <ID>PBNVMRXYUD</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="0.000000000000000000e+00" ID="CFGWVDWMEOB"/>
+            <Ambient Value="0.000000000000000000e+00" ID="DAYALSABQRV"/>
+            <Diffuse Value="0.000000000000000000e+00" ID="PADWYCRHAHP"/>
+            <Specular Value="0.000000000000000000e+00" ID="ZQLBPOZOYKX"/>
+            <X Value="0.000000000000000000e+00" ID="DBIUBJLRJQV"/>
+            <Y Value="0.000000000000000000e+00" ID="HTFLCTLTZVB"/>
+            <Z Value="0.000000000000000000e+00" ID="GYQOZIWESLO"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light6>
+      <Light7>
+        <ParmContainer>
+          <ID>XHMVYMUNPH</ID>
+          <Name>Light</Name>
+          <Light_Parm>
+            <ActiveFlag Value="0.000000000000000000e+00" ID="BOPOELLAAHQ"/>
+            <Ambient Value="0.000000000000000000e+00" ID="EMQHSFNRPGK"/>
+            <Diffuse Value="0.000000000000000000e+00" ID="TEFNUIIZGVH"/>
+            <Specular Value="0.000000000000000000e+00" ID="LFNHUZZYWBV"/>
+            <X Value="0.000000000000000000e+00" ID="HTPUPFLADGE"/>
+            <Y Value="0.000000000000000000e+00" ID="TWESOJRQFHE"/>
+            <Z Value="0.000000000000000000e+00" ID="ZDTFBJQBXMZ"/>
+          </Light_Parm>
+        </ParmContainer>
+      </Light7>
+    </Lights>
+    <Measure>
+      <Num_of_Protractors>0</Num_of_Protractors>
+      <Num_of_Rulers>0</Num_of_Rulers>
+      <Num_of_Probes>0</Num_of_Probes>
+      <Num_of_RSTprobes>0</Num_of_RSTprobes>
+    </Measure>
+    <Geom>
+      <ParmContainer>
+        <ID>QUJLPUNSWF</ID>
+        <Name>AeroWorkbench_wing</Name>
+        <Attach>
+          <Eta_Attach_Location Value="0.000000000000000000e+00" ID="XYGUBWUSHKK"/>
+          <L_01 Value="1.000000000000000000e+00" ID="YMALKXWJFSO"/>
+          <L_Attach_Location Value="0.000000000000000000e+00" ID="UPHUROFKSRE"/>
+          <L_Attach_Location0Len Value="0.000000000000000000e+00" ID="IKYDGYMOXFG"/>
+          <M_Attach_Location Value="5.000000000000000000e-01" ID="SVYXUIOVLIX"/>
+          <N_Attach_Location Value="5.000000000000000000e-01" ID="TCBGQMRVKQR"/>
+          <R_01 Value="1.000000000000000000e+00" ID="INLYDGXXTHP"/>
+          <R_Attach_Location Value="0.000000000000000000e+00" ID="WMXVKLJJBAO"/>
+          <R_Attach_Location0N Value="0.000000000000000000e+00" ID="PHJWDZEKMTI"/>
+          <Rots_Attach_Flag Value="0.000000000000000000e+00" ID="BZIIACPKRNE"/>
+          <S_Attach_Location Value="5.000000000000000000e-01" ID="IQQKFBEBMAK"/>
+          <T_Attach_Location Value="5.000000000000000000e-01" ID="BORIVQKPATD"/>
+          <Trans_Attach_Flag Value="0.000000000000000000e+00" ID="NZMEVOPJHJE"/>
+          <U_01 Value="1.000000000000000000e+00" ID="ZODWDIUURCS"/>
+          <U_Attach_Location Value="0.000000000000000000e+00" ID="ANKXBPRTJKB"/>
+          <U_Attach_Location0N Value="0.000000000000000000e+00" ID="OFMVOBSMCFS"/>
+          <V_Attach_Location Value="0.000000000000000000e+00" ID="ONYGIZYHVCE"/>
+        </Attach>
+        <BBox>
+          <X_Len Value="2.000000000000000111e-01" ID="VMRORUNELWO"/>
+          <X_Min Value="0.000000000000000000e+00" ID="ETDYXTLJUKH"/>
+          <Y_Len Value="1.100000000000000089e+00" ID="LLHEVBQTKVY"/>
+          <Y_Min Value="-5.500000000000000444e-01" ID="XCPCMUENHKU"/>
+          <Z_Len Value="2.400416064849182629e-02" ID="QBZYAXECGGX"/>
+          <Z_Min Value="-1.200208032424591141e-02" ID="DLTXVKWJMRN"/>
+        </BBox>
+        <Blending>
+          <ShowBlendingFlag Value="0.000000000000000000e+00" ID="NEWXVOMWIUA"/>
+        </Blending>
+        <EndCap>
+          <CapUMaxLength Value="1.000000000000000000e+00" ID="WLRDUMURJVN"/>
+          <CapUMaxOffset Value="0.000000000000000000e+00" ID="YQGNHHJOVBV"/>
+          <CapUMaxOption Value="1.000000000000000000e+00" ID="AEHJMXGZHHX"/>
+          <CapUMaxStrength Value="5.000000000000000000e-01" ID="JOHYJTKJSJD"/>
+          <CapUMaxSweepFlag Value="0.000000000000000000e+00" ID="HJELTRCRLSI"/>
+          <CapUMinLength Value="1.000000000000000000e+00" ID="IEVPSPQYUFI"/>
+          <CapUMinOffset Value="0.000000000000000000e+00" ID="MKMDADBCATQ"/>
+          <CapUMinOption Value="1.000000000000000000e+00" ID="SWKJSRWFKQQ"/>
+          <CapUMinStrength Value="5.000000000000000000e-01" ID="XMXYIENWZNC"/>
+          <CapUMinSweepFlag Value="0.000000000000000000e+00" ID="NLPTCFWEUAI"/>
+          <CapUMinTess Value="3.000000000000000000e+00" ID="EEYWQGYPBIP"/>
+        </EndCap>
+        <Index>
+          <ActiveAirfoil Value="2.000000000000000000e+00" ID="QCPUNDYJNQU"/>
+          <ActiveXSec Value="0.000000000000000000e+00" ID="SHLYRHQGPAN"/>
+        </Index>
+        <Mass_Props>
+          <CGx Value="0.000000000000000000e+00" ID="SHYNNKWTHRS"/>
+          <CGy Value="0.000000000000000000e+00" ID="NTPAVRICOGD"/>
+          <CGz Value="0.000000000000000000e+00" ID="PSLFSFFSTKO"/>
+          <Density Value="1.000000000000000000e+00" ID="ENHHFYEWWDZ"/>
+          <Ixx Value="0.000000000000000000e+00" ID="VWVLESTUKNK"/>
+          <Ixy Value="0.000000000000000000e+00" ID="IJJUBRZKMNV"/>
+          <Ixz Value="0.000000000000000000e+00" ID="GPBNXWLHQEK"/>
+          <Iyy Value="0.000000000000000000e+00" ID="MYHJZSIBBIY"/>
+          <Iyz Value="0.000000000000000000e+00" ID="CPDRSUBSMXD"/>
+          <Izz Value="0.000000000000000000e+00" ID="VDOBMYNQLUB"/>
+          <Mass_Area Value="1.000000000000000000e+00" ID="OFWTEROQVZX"/>
+          <Mass_Prior Value="0.000000000000000000e+00" ID="DZWGDKKDOHH"/>
+          <PointMass Value="0.000000000000000000e+00" ID="KCWJCGHZQBH"/>
+          <Shell_Flag Value="0.000000000000000000e+00" ID="ZFYJEQXVDTR"/>
+        </Mass_Props>
+        <Negative_Volume_Props>
+          <Negative_Volume_Flag Value="0.000000000000000000e+00" ID="RLVTVWUWJCW"/>
+        </Negative_Volume_Props>
+        <ParasiteDragProps>
+          <ExpandedList Value="0.000000000000000000e+00" ID="HKJORVFHFYT"/>
+          <FFBodyEqnType Value="3.000000000000000000e+00" ID="AIUMASUUBWM"/>
+          <FFUser Value="1.000000000000000000e+00" ID="UMINJZAMVSW"/>
+          <FFWingEqnType Value="3.000000000000000000e+00" ID="CPSOYEGLFUZ"/>
+          <IncorporatedGen Value="0.000000000000000000e+00" ID="LEJICKKRFSK"/>
+          <PercLam Value="0.000000000000000000e+00" ID="KTNVUUJRRMB"/>
+          <Q Value="1.000000000000000000e+00" ID="FBRDNSZGXFN"/>
+          <Roughness Value="0.000000000000000000e+00" ID="UWGGHDBGWRJ"/>
+          <TawTwRatio Value="1.000000000000000000e+00" ID="TVETJXZCJIA"/>
+          <TeTwRatio Value="1.000000000000000000e+00" ID="UGNYDLWZOXP"/>
+        </ParasiteDragProps>
+        <Shape>
+          <Tess_U Value="1.600000000000000000e+01" ID="AOGABOUCZDF"/>
+          <Tess_W Value="3.300000000000000000e+01" ID="TPAWWKSXTXD"/>
+          <Wake Value="0.000000000000000000e+00" ID="RGFDQBLDVUB"/>
+        </Shape>
+        <Skinning>
+          <ShowSkinningCurveFlag Value="0.000000000000000000e+00" ID="INKYBCITEDK"/>
+          <ShowSkinningTanFlag Value="1.000000000000000000e+00" ID="VAKPEKLRXZY"/>
+        </Skinning>
+        <Sym>
+          <Flip_Flag Value="0.000000000000000000e+00" ID="MHUEWHWULMU"/>
+          <Sym_Ancestor Value="1.000000000000000000e+00" ID="KMSGIBXFVHD"/>
+          <Sym_Ancestor_Origin_Flag Value="1.000000000000000000e+00" ID="ARURFUZGZRD"/>
+          <Sym_Axial_Flag Value="0.000000000000000000e+00" ID="EXGAHMSAKGH"/>
+          <Sym_Planar_Flag Value="2.000000000000000000e+00" ID="PVHPPDATNAZ"/>
+          <Sym_Rot_N Value="2.000000000000000000e+00" ID="TJYYZJYKWLF"/>
+        </Sym>
+        <WakeSettings>
+          <WakeAngle Value="0.000000000000000000e+00" ID="ZMOHGZYDPQR"/>
+          <WakeScale Value="2.000000000000000000e+00" ID="EYSTMBTCWDC"/>
+        </WakeSettings>
+        <WingGeom>
+          <CorrectAirfoilthicknessFlag Value="1.000000000000000000e+00" ID="EQYSBRFWZLL"/>
+          <CurvedArea Value="1.759999999999999898e-01" ID="YZHTJXXKGRE"/>
+          <LECluster Value="2.500000000000000000e-01" ID="RGHLNCMKJWV"/>
+          <MAC Value="1.633333333333333304e-01" ID="FHMLLOLMYAB"/>
+          <MaxGrowth Value="1.437005756083839181e+00" ID="ZPDGGQNXFKH"/>
+          <RelativeDihedralFlag Value="0.000000000000000000e+00" ID="COKFCSVYKRS"/>
+          <RelativeTwistFlag Value="0.000000000000000000e+00" ID="DFBGGWMCXQZ"/>
+          <RotateAirfoilMatchDideralFlag Value="0.000000000000000000e+00" ID="PGNYALVJTQQ"/>
+          <SmallPanelW Value="1.101975820747679935e-03" ID="BUGSZWHPZQD"/>
+          <TECluster Value="2.500000000000000000e-01" ID="WLFNDHIAOTI"/>
+          <TotalAR Value="6.875000000000000000e+00" ID="YLPMRDPKTRI"/>
+          <TotalArea Value="1.760000000000000175e-01" ID="OQOYLGGPFZJ"/>
+          <TotalChord Value="1.600000000000000033e-01" ID="BARPCPHPCAJ"/>
+          <TotalProjectedSpan Value="1.100000000000000089e+00" ID="YWGTIPRSBKW"/>
+          <TotalSpan Value="1.100000000000000089e+00" ID="DBHVYRBEPNL"/>
+          <TwistAllInXZPlaneFlag Value="1.000000000000000000e+00" ID="PVVJXTWQTOM"/>
+        </WingGeom>
+        <XForm>
+          <Abs_Or_Relitive_flag Value="1.000000000000000000e+00" ID="VGPSCAIEWBR"/>
+          <Last_Scale Value="1.000000000000000000e+00" ID="DDOAHWYHAMI"/>
+          <Origin Value="0.000000000000000000e+00" ID="WKUGWOPBGAW"/>
+          <Scale Value="1.000000000000000000e+00" ID="ZCXCPNGKCDC"/>
+          <X_Location Value="0.000000000000000000e+00" ID="AFRIZGSQUAL"/>
+          <X_Rel_Location Value="0.000000000000000000e+00" ID="NBTFAXSKHCB"/>
+          <X_Rel_Rotation Value="0.000000000000000000e+00" ID="PJXTLPVBFLU"/>
+          <X_Rotation Value="0.000000000000000000e+00" ID="QEHLRDJNRCR"/>
+          <Y_Location Value="0.000000000000000000e+00" ID="WZCBGAEPLSF"/>
+          <Y_Rel_Location Value="0.000000000000000000e+00" ID="PCEPCPSGGIV"/>
+          <Y_Rel_Rotation Value="0.000000000000000000e+00" ID="WGOOAWFNKTZ"/>
+          <Y_Rotation Value="0.000000000000000000e+00" ID="XPOILVVLYRL"/>
+          <Z_Location Value="0.000000000000000000e+00" ID="QMYYSVAGGVM"/>
+          <Z_Rel_Location Value="0.000000000000000000e+00" ID="UJLQWUNQGHP"/>
+          <Z_Rel_Rotation Value="0.000000000000000000e+00" ID="XVOLDMGBZZL"/>
+          <Z_Rotation Value="0.000000000000000000e+00" ID="ZEOOZYYTRXB"/>
+        </XForm>
+      </ParmContainer>
+      <GeomBase>
+        <TypeName>Wing</TypeName>
+        <TypeID>5</TypeID>
+        <TypeFixed>0</TypeFixed>
+        <ParentID>NONE</ParentID>
+        <Child_List/>
+        <Step_Child_List/>
+      </GeomBase>
+      <Material>
+        <Name>Default</Name>
+      </Material>
+      <Wire_Color>
+        <ParmContainer>
+          <ID>FSFLFQLFEA</ID>
+          <Name>Default</Name>
+          <Color_Parm>
+            <Alpha Value="2.550000000000000000e+02" ID="RRAVHECAAIP"/>
+            <Blue Value="2.550000000000000000e+02" ID="COINHRTWFAI"/>
+            <Green Value="0.000000000000000000e+00" ID="JMWSELPNIGY"/>
+            <Red Value="0.000000000000000000e+00" ID="LVZCAQMWAAX"/>
+          </Color_Parm>
+        </ParmContainer>
+      </Wire_Color>
+      <Textures>
+        <Num_of_Tex>0</Num_of_Tex>
+      </Textures>
+      <Geom>
+        <Set_List>1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, </Set_List>
+        <SubSurfaces/>
+        <FeaStructures/>
+      </Geom>
+      <WingGeom>
+        <ParmContainer>
+          <ID>MAQRRFWHQD</ID>
+          <Name>Default</Name>
+        </ParmContainer>
+        <XSecSurf>
+          <XSec>
+            <ParmContainer>
+              <ID>GWIGIALRSJ</ID>
+              <Name>XSec</Name>
+              <XSec>
+                <Area Value="2.500000000000000000e+00" ID="FXFFROKOIVP"/>
+                <Aspect Value="4.000000000000000222e-01" ID="BZOSWNUCTCH"/>
+                <Avg_Chord Value="2.500000000000000000e+00" ID="ULCZMKQSQCP"/>
+                <Dihedral Value="0.000000000000000000e+00" ID="RVPTDPUKCDL"/>
+                <InCluster Value="1.000000000000000000e+00" ID="UEBITFRNOZN"/>
+                <InLEDihedral Value="-7.016709298534876753e-15" ID="FKDAVIRKFXB"/>
+                <InLEMode Value="0.000000000000000000e+00" ID="NFEGCKUTUAR"/>
+                <InLEStrength Value="1.000000000000000000e+00" ID="LEQAKOGADIA"/>
+                <InLESweep Value="-0.000000000000000000e+00" ID="WLBYQNIDCSE"/>
+                <InTEDihedral Value="7.222591237899946819e-15" ID="WOEVTBWNJEA"/>
+                <InTEMode Value="0.000000000000000000e+00" ID="LQSUEYPOMNI"/>
+                <InTEStrength Value="1.000000000000000000e+00" ID="WHHSJKDBKPF"/>
+                <InTESweep Value="-8.275892827075182367e+00" ID="IANGUBEZTIO"/>
+                <OutCluster Value="1.000000000000000000e+00" ID="ZENEZAHOYDD"/>
+                <OutLEDihedral Value="-7.016709298534876753e-15" ID="VEMYQBHFOFI"/>
+                <OutLEMode Value="0.000000000000000000e+00" ID="NXNAJJLSSRY"/>
+                <OutLEStrength Value="1.000000000000000000e+00" ID="EUWZDATKSZC"/>
+                <OutLESweep Value="-0.000000000000000000e+00" ID="RAUEJHZOAKW"/>
+                <OutTEDihedral Value="7.222591237899946819e-15" ID="AFYNNTIIOPY"/>
+                <OutTEMode Value="0.000000000000000000e+00" ID="AKHWOWGOTWY"/>
+                <OutTEStrength Value="1.000000000000000000e+00" ID="ZAGFLLIRODQ"/>
+                <OutTESweep Value="-8.275892827075182367e+00" ID="XYSYRDBJQYE"/>
+                <ProjectedSpan Value="0.000000000000000000e+00" ID="ASUFVWJDASJ"/>
+                <Root_Chord Value="1.000000000000000000e+00" ID="QSAAQVQBOIV"/>
+                <RotateMatchDideralFlag Value="0.000000000000000000e+00" ID="CIVQKUECKBY"/>
+                <Sec_Sweep Value="7.156505117707799002e+01" ID="NYJFAEOGQKB"/>
+                <Sec_Sweep_Location Value="1.000000000000000000e+00" ID="YYOCEBLFIYT"/>
+                <SectTess_U Value="6.000000000000000000e+00" ID="ZOQNZZRJLXA"/>
+                <Span Value="1.000000000000000000e+00" ID="MSGHZJVMHHZ"/>
+                <Sweep Value="0.000000000000000000e+00" ID="LFDCUEFILCZ"/>
+                <Sweep_Location Value="0.000000000000000000e+00" ID="HPNMDWLZYDZ"/>
+                <Taper Value="4.000000000000000000e+00" ID="SPDCWXTETXJ"/>
+                <Tip_Chord Value="2.000000000000000111e-01" ID="EVMWQKBABPK"/>
+                <Twist Value="0.000000000000000000e+00" ID="IACBSQFYNFA"/>
+                <TwistInXZPlaneFlag Value="0.000000000000000000e+00" ID="BXBBDTGXZHP"/>
+                <Twist_Location Value="2.500000000000000000e-01" ID="OWSJYKZNIDV"/>
+              </XSec>
+            </ParmContainer>
+            <XSec>
+              <Type>2</Type>
+              <GroupName>XSec</GroupName>
+              <DriverGroup>
+                <NumVar>8</NumVar>
+                <NumChoices>3</NumChoices>
+                <ChoiceVec>1, 5, 6, </ChoiceVec>
+              </DriverGroup>
+              <XSecCurve>
+                <ParmContainer>
+                  <ID>LWYIVHTYQZ</ID>
+                  <Name>FileAirfoil</Name>
+                  <Cap>
+                    <LE_Cap_Length Value="1.000000000000000000e+00" ID="HVEBEHQAHEY"/>
+                    <LE_Cap_Offset Value="0.000000000000000000e+00" ID="PGNJIGHHLSN"/>
+                    <LE_Cap_Strength Value="5.000000000000000000e-01" ID="MIKBRZTJTEY"/>
+                    <LE_Cap_Type Value="1.000000000000000000e+00" ID="SEFWVBLOTCH"/>
+                    <TE_Cap_Length Value="1.000000000000000000e+00" ID="PVDXRNWEAYD"/>
+                    <TE_Cap_Offset Value="0.000000000000000000e+00" ID="EUIXQXAMUTW"/>
+                    <TE_Cap_Strength Value="5.000000000000000000e-01" ID="NUVTTZDQBBG"/>
+                    <TE_Cap_Type Value="1.000000000000000000e+00" ID="YOBCAUAOXGG"/>
+                  </Cap>
+                  <Chevron>
+                    <AllSym Value="1.000000000000000000e+00" ID="HBVEQXJHFOL"/>
+                    <BottomAmplitude Value="1.000000000000000000e+00" ID="VATANCJAHUI"/>
+                    <Bottom_Angle Value="0.000000000000000000e+00" ID="VDQYNRABTBG"/>
+                    <Bottom_Slew Value="0.000000000000000000e+00" ID="TRJWPFQLELU"/>
+                    <Chevron_Type Value="0.000000000000000000e+00" ID="QHJKLUVRLPE"/>
+                    <LeftAmplitude Value="1.000000000000000000e+00" ID="JTFCIHUONTZ"/>
+                    <Left_Angle Value="0.000000000000000000e+00" ID="KTYSMADIJIJ"/>
+                    <Left_Slew Value="0.000000000000000000e+00" ID="CJKPEKTMMRT"/>
+                    <Number Value="8.000000000000000000e+00" ID="ZWRLZOZSUCN"/>
+                    <Off_Duty Value="0.000000000000000000e+00" ID="GIPSETDAJBN"/>
+                    <On_Duty Value="0.000000000000000000e+00" ID="MZWXETJGTGA"/>
+                    <Peak_Radius Value="0.000000000000000000e+00" ID="VZSYRAHADFE"/>
+                    <RLSym Value="1.000000000000000000e+00" ID="OBQSGTVYVJY"/>
+                    <RightAmplitude Value="1.000000000000000000e+00" ID="NHXAEKXRTAS"/>
+                    <Right_Angle Value="0.000000000000000000e+00" ID="BEGEIYOAUIS"/>
+                    <Right_Slew Value="0.000000000000000000e+00" ID="UDWSNSHTUUW"/>
+                    <TBSym Value="1.000000000000000000e+00" ID="WMVOCFGIIWF"/>
+                    <TopAmplitude Value="1.000000000000000000e+00" ID="DBVEUQKAMES"/>
+                    <Top_Angle Value="0.000000000000000000e+00" ID="WLVEMKDZXFD"/>
+                    <Top_Slew Value="0.000000000000000000e+00" ID="FJKHLPMVWEF"/>
+                    <Valley_Radius Value="0.000000000000000000e+00" ID="XVRERVRRZZQ"/>
+                    <W01_Center Value="2.500000000000000000e-01" ID="MLTECKZPYKE"/>
+                    <W01_Center_Guide Value="5.000000000000000000e+00" ID="QSBJYEHNELS"/>
+                    <W01_End Value="5.000000000000000000e-01" ID="PNBYUXCMNST"/>
+                    <W01_End_Guide Value="5.000000000000000000e+00" ID="WOOCAHGUKYA"/>
+                    <W01_Mode Value="0.000000000000000000e+00" ID="KUCTGTLTZON"/>
+                    <W01_Start Value="0.000000000000000000e+00" ID="YISHFMZXLJK"/>
+                    <W01_Start_Guide Value="5.000000000000000000e+00" ID="QRSYFMYKSIK"/>
+                    <W01_Width Value="5.000000000000000000e-01" ID="DUVDMDDVXRE"/>
+                  </Chevron>
+                  <Close>
+                    <LE_Close_AbsRel Value="0.000000000000000000e+00" ID="WMRWADYMLIZ"/>
+                    <LE_Close_Thick Value="0.000000000000000000e+00" ID="OLDNZWBWHCL"/>
+                    <LE_Close_Thick_Chord Value="0.000000000000000000e+00" ID="BJBBYHKGWXE"/>
+                    <LE_Close_Type Value="0.000000000000000000e+00" ID="ETUTTQMINXP"/>
+                    <TE_Close_AbsRel Value="0.000000000000000000e+00" ID="UBJNDHIFMLL"/>
+                    <TE_Close_Thick Value="0.000000000000000000e+00" ID="ATYZDGWIBJD"/>
+                    <TE_Close_Thick_Chord Value="0.000000000000000000e+00" ID="WTDRMWTPUVQ"/>
+                    <TE_Close_Type Value="0.000000000000000000e+00" ID="GRMXHUYHOHB"/>
+                  </Close>
+                  <Flap>
+                    <TE_Flap_AbsRel Value="1.000000000000000000e+00" ID="BWZMALONPQZ"/>
+                    <TE_Flap_DT Value="0.000000000000000000e+00" ID="ASBDRVPTHWM"/>
+                    <TE_Flap_Deflection Value="0.000000000000000000e+00" ID="STPCBVNOXQH"/>
+                    <TE_Flap_Flag Value="0.000000000000000000e+00" ID="QKPPMFAFVLU"/>
+                    <TE_Flap_T Value="2.000000000000000111e-01" ID="IWOOREXDZWN"/>
+                    <TE_Flap_Type Value="0.000000000000000000e+00" ID="DELZSDPRGLD"/>
+                    <TE_Flap_X Value="0.000000000000000000e+00" ID="VXPZDKODKYG"/>
+                    <TE_Flap_X_Chord Value="2.000000000000000111e-01" ID="HBZFSBFLKRL"/>
+                    <TE_Flap_Y_Frc Value="5.000000000000000000e-01" ID="NHWDVHQOQOI"/>
+                  </Flap>
+                  <Trim>
+                    <LE_Trim_AbsRel Value="0.000000000000000000e+00" ID="ZGHGRIBSNNG"/>
+                    <LE_Trim_Thick Value="0.000000000000000000e+00" ID="KCVRBDVMHTQ"/>
+                    <LE_Trim_Thick_Chord Value="0.000000000000000000e+00" ID="YZSVGCVNDXP"/>
+                    <LE_Trim_Type Value="0.000000000000000000e+00" ID="QEVFAGTPMSG"/>
+                    <LE_Trim_X Value="0.000000000000000000e+00" ID="TBTVWBDHHGD"/>
+                    <LE_Trim_X_Chord Value="0.000000000000000000e+00" ID="ACVUVVILMJY"/>
+                    <TE_Trim_AbsRel Value="0.000000000000000000e+00" ID="FRTKJRCUEDC"/>
+                    <TE_Trim_Thick Value="0.000000000000000000e+00" ID="XADJEVGYZCY"/>
+                    <TE_Trim_Thick_Chord Value="0.000000000000000000e+00" ID="UVHBCWKGMQH"/>
+                    <TE_Trim_Type Value="0.000000000000000000e+00" ID="GFRDDVXHOGX"/>
+                    <TE_Trim_X Value="0.000000000000000000e+00" ID="DMSGGZGVCJH"/>
+                    <TE_Trim_X_Chord Value="0.000000000000000000e+00" ID="NUQYMOYLACG"/>
+                  </Trim>
+                  <XSecCurve>
+                    <Area Value="3.268274276076955833e-03" ID="JZGDVCZRLOD"/>
+                    <BaseThickChord Value="1.200118937103069883e-01" ID="LJDGICEQGOS"/>
+                    <Chord Value="2.000000000000000111e-01" ID="SZIEJSBYCLF"/>
+                    <DeltaX Value="0.000000000000000000e+00" ID="AOZBHLCCCCH"/>
+                    <DeltaY Value="0.000000000000000000e+00" ID="JPLCHAPGQJY"/>
+                    <FitDegree Value="7.000000000000000000e+00" ID="AEZJENQPDXP"/>
+                    <HWRatio Value="1.200118937103069883e-01" ID="WZIQRKWRFPC"/>
+                    <Invert Value="0.000000000000000000e+00" ID="PIMYKTRBNXG"/>
+                    <Scale Value="1.000000000000000000e+00" ID="JERWYMWSXIQ"/>
+                    <ShiftLE Value="0.000000000000000000e+00" ID="OPMJFJAYMYL"/>
+                    <Theta Value="0.000000000000000000e+00" ID="HNTITKKFAYQ"/>
+                    <ThickChord Value="1.200118937103069883e-01" ID="WNTRTZVGWCK"/>
+                  </XSecCurve>
+                  <XSecCurve_Background>
+                    <XSecFlipImageFlag Value="0.000000000000000000e+00" ID="FEWYZPIOQUM"/>
+                    <XSecImageFlag Value="0.000000000000000000e+00" ID="MCAOUJYGYHW"/>
+                    <XSecImageH Value="1.000000000000000000e+00" ID="LEPKJMCSGJC"/>
+                    <XSecImagePreserveAR Value="1.000000000000000000e+00" ID="BOPZCIWXUYF"/>
+                    <XSecImageW Value="1.000000000000000000e+00" ID="UZSDYAGDSPS"/>
+                    <XSecImageXOffset Value="0.000000000000000000e+00" ID="SRQEMPHEJDS"/>
+                    <XSecImageYOffset Value="0.000000000000000000e+00" ID="CHVTWZKHSQO"/>
+                    <XSecLockImageFlag Value="0.000000000000000000e+00" ID="OOCFOIXWRXD"/>
+                  </XSecCurve_Background>
+                </ParmContainer>
+                <XSecCurve>
+                  <Type>12</Type>
+                  <GroupName>XSecCurve</GroupName>
+                  <XSecCurveDriverGroup>
+                    <NumVar>4</NumVar>
+                    <NumChoices>2</NumChoices>
+                    <ChoiceVec>0, 2, </ChoiceVec>
+                  </XSecCurveDriverGroup>
+                </XSecCurve>
+                <FileAirfoil>
+                  <AirfoilName>AWB_isolated_2D</AirfoilName>
+                  <UpperPnts>0.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, 1.541333156637847424e-03, 6.876718252897262573e-03, 0.000000000000000000e+00, 6.155829876661300659e-03, 1.350336801260709763e-02, 0.000000000000000000e+00, 1.381503976881504059e-02, 1.985387876629829407e-02, 0.000000000000000000e+00, 2.447174116969108582e-02, 2.589331194758415222e-02, 0.000000000000000000e+00, 3.806023299694061279e-02, 3.157971799373626709e-02, 0.000000000000000000e+00, 5.449673905968666077e-02, 3.686653450131416321e-02, 0.000000000000000000e+00, 7.367991656064987183e-02, 4.170535132288932800e-02, 0.000000000000000000e+00, 9.549150615930557251e-02, 4.604882746934890747e-02, 0.000000000000000000e+00, 1.197970137000083923e-01, 4.985354840755462646e-02, 0.000000000000000000e+00, 1.464466154575347900e-01, 5.308264866471290588e-02, 0.000000000000000000e+00, 1.752759814262390137e-01, 5.570800602436065674e-02, 0.000000000000000000e+00, 2.061073780059814453e-01, 5.771185830235481262e-02, 0.000000000000000000e+00, 2.387507110834121704e-01, 5.908780544996261597e-02, 0.000000000000000000e+00, 2.730047404766082764e-01, 5.984112620353698730e-02, 0.000000000000000000e+00, 3.086582720279693604e-01, 5.998843163251876831e-02, 0.000000000000000000e+00, 3.454914987087249756e-01, 5.955676361918449402e-02, 0.000000000000000000e+00, 3.832773268222808838e-01, 5.858221277594566345e-02, 0.000000000000000000e+00, 4.217827618122100830e-01, 5.710823088884353638e-02, 0.000000000000000000e+00, 4.607704579830169678e-01, 5.518378689885139465e-02, 0.000000000000000000e+00, 5.000000000000000000e-01, 5.286150053143501282e-02, 0.000000000000000000e+00, 5.392295718193054199e-01, 5.019593983888626099e-02, 0.000000000000000000e+00, 5.782172083854675293e-01, 4.724214971065521240e-02, 0.000000000000000000e+00, 6.167227029800415039e-01, 4.405455291271209717e-02, 0.000000000000000000e+00, 6.545084714889526367e-01, 4.068618267774581909e-02, 0.000000000000000000e+00, 6.913416981697082520e-01, 3.718832135200500488e-02, 0.000000000000000000e+00, 7.269952297210693359e-01, 3.361042961478233337e-02, 0.000000000000000000e+00, 7.612493038177490234e-01, 3.000035136938095093e-02, 0.000000000000000000e+00, 7.938926219940185547e-01, 2.640465088188648224e-02, 0.000000000000000000e+00, 8.247240185737609863e-01, 2.286899648606777191e-02, 0.000000000000000000e+00, 8.535534143447875977e-01, 1.943847723305225372e-02, 0.000000000000000000e+00, 8.802030086517333984e-01, 1.615774445235729218e-02, 0.000000000000000000e+00, 9.045084714889526367e-01, 1.307094562798738480e-02, 0.000000000000000000e+00, 9.263200759887695312e-01, 1.022136770188808441e-02, 0.000000000000000000e+00, 9.455032348632812500e-01, 7.650821469724178314e-03, 0.000000000000000000e+00, 9.619397521018981934e-01, 5.398784298449754715e-03, 0.000000000000000000e+00, 9.755282402038574219e-01, 3.501362167298793793e-03, 0.000000000000000000e+00, 9.861849546432495117e-01, 1.990164164453744888e-03, 0.000000000000000000e+00, 9.938441514968872070e-01, 8.911863551475107670e-04, 0.000000000000000000e+00, 9.984586834907531738e-01, 2.238086308352649212e-04, 0.000000000000000000e+00, 1.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, </UpperPnts>
+                  <LowerPnts>0.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, 1.541333156637847424e-03, -6.876718252897262573e-03, 0.000000000000000000e+00, 6.155829876661300659e-03, -1.350336801260709763e-02, 0.000000000000000000e+00, 1.381503976881504059e-02, -1.985387876629829407e-02, 0.000000000000000000e+00, 2.447174116969108582e-02, -2.589331194758415222e-02, 0.000000000000000000e+00, 3.806023299694061279e-02, -3.157971799373626709e-02, 0.000000000000000000e+00, 5.449673905968666077e-02, -3.686653450131416321e-02, 0.000000000000000000e+00, 7.367991656064987183e-02, -4.170535132288932800e-02, 0.000000000000000000e+00, 9.549150615930557251e-02, -4.604882746934890747e-02, 0.000000000000000000e+00, 1.197970137000083923e-01, -4.985354840755462646e-02, 0.000000000000000000e+00, 1.464466154575347900e-01, -5.308264866471290588e-02, 0.000000000000000000e+00, 1.752759814262390137e-01, -5.570800602436065674e-02, 0.000000000000000000e+00, 2.061073780059814453e-01, -5.771185830235481262e-02, 0.000000000000000000e+00, 2.387507110834121704e-01, -5.908780544996261597e-02, 0.000000000000000000e+00, 2.730047404766082764e-01, -5.984112620353698730e-02, 0.000000000000000000e+00, 3.086582720279693604e-01, -5.998843163251876831e-02, 0.000000000000000000e+00, 3.454914987087249756e-01, -5.955676361918449402e-02, 0.000000000000000000e+00, 3.832773268222808838e-01, -5.858221277594566345e-02, 0.000000000000000000e+00, 4.217827618122100830e-01, -5.710823088884353638e-02, 0.000000000000000000e+00, 4.607704579830169678e-01, -5.518378689885139465e-02, 0.000000000000000000e+00, 5.000000000000000000e-01, -5.286150053143501282e-02, 0.000000000000000000e+00, 5.392295718193054199e-01, -5.019593983888626099e-02, 0.000000000000000000e+00, 5.782172083854675293e-01, -4.724214971065521240e-02, 0.000000000000000000e+00, 6.167227029800415039e-01, -4.405455291271209717e-02, 0.000000000000000000e+00, 6.545084714889526367e-01, -4.068618267774581909e-02, 0.000000000000000000e+00, 6.913416981697082520e-01, -3.718832135200500488e-02, 0.000000000000000000e+00, 7.269952297210693359e-01, -3.361042961478233337e-02, 0.000000000000000000e+00, 7.612493038177490234e-01, -3.000035136938095093e-02, 0.000000000000000000e+00, 7.938926219940185547e-01, -2.640465088188648224e-02, 0.000000000000000000e+00, 8.247240185737609863e-01, -2.286899648606777191e-02, 0.000000000000000000e+00, 8.535534143447875977e-01, -1.943847723305225372e-02, 0.000000000000000000e+00, 8.802030086517333984e-01, -1.615774445235729218e-02, 0.000000000000000000e+00, 9.045084714889526367e-01, -1.307094562798738480e-02, 0.000000000000000000e+00, 9.263200759887695312e-01, -1.022136770188808441e-02, 0.000000000000000000e+00, 9.455032348632812500e-01, -7.650821469724178314e-03, 0.000000000000000000e+00, 9.619397521018981934e-01, -5.398784298449754715e-03, 0.000000000000000000e+00, 9.755282402038574219e-01, -3.501362167298793793e-03, 0.000000000000000000e+00, 9.861849546432495117e-01, -1.990164164453744888e-03, 0.000000000000000000e+00, 9.938441514968872070e-01, -8.911863551475107670e-04, 0.000000000000000000e+00, 9.984586834907531738e-01, -2.238086308352649212e-04, 0.000000000000000000e+00, 1.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, </LowerPnts>
+                </FileAirfoil>
+              </XSecCurve>
+            </XSec>
+          </XSec>
+          <XSec>
+            <ParmContainer>
+              <ID>XOGAPAGAZZ</ID>
+              <Name>XSec</Name>
+              <XSec>
+                <Area Value="4.950000000000000233e-02" ID="EJRMKFUTAPQ"/>
+                <Aspect Value="1.527777777777777901e+00" ID="OJTBQGPPFUH"/>
+                <Avg_Chord Value="1.799999999999999933e-01" ID="LGLMYHCCAYU"/>
+                <Dihedral Value="0.000000000000000000e+00" ID="YZOOVFFRYDF"/>
+                <InCluster Value="1.000000000000000000e+00" ID="ELSPNBBMSXI"/>
+                <InLEDihedral Value="-7.016709298534876753e-15" ID="UDIIJRNJIWB"/>
+                <InLEMode Value="0.000000000000000000e+00" ID="TMQBQYXYYJJ"/>
+                <InLEStrength Value="1.000000000000000000e+00" ID="ZSVNHFPHGKG"/>
+                <InLESweep Value="-0.000000000000000000e+00" ID="TFRUKNPQJQY"/>
+                <InTEDihedral Value="7.222591237899946819e-15" ID="QMZLBQGCRKX"/>
+                <InTEMode Value="0.000000000000000000e+00" ID="SIQMJRLHSOH"/>
+                <InTEStrength Value="1.000000000000000000e+00" ID="GVLUVOTNCCR"/>
+                <InTESweep Value="-8.275892827075182367e+00" ID="DIDPQUVVRIP"/>
+                <OutCluster Value="1.000000000000000000e+00" ID="HKNPRSANSMT"/>
+                <OutLEDihedral Value="-7.016709298534876753e-15" ID="WAZSAIFFNUS"/>
+                <OutLEMode Value="0.000000000000000000e+00" ID="UMLZQUNXUNK"/>
+                <OutLEStrength Value="1.000000000000000000e+00" ID="LZUJZBWJKFJ"/>
+                <OutLESweep Value="0.000000000000000000e+00" ID="HHNDHAVJTPJ"/>
+                <OutTEDihedral Value="7.222591237899946819e-15" ID="SXQLRIXIKWR"/>
+                <OutTEMode Value="0.000000000000000000e+00" ID="LPEKDDRTCCL"/>
+                <OutTEStrength Value="1.000000000000000000e+00" ID="RHMZZSEWHKR"/>
+                <OutTESweep Value="-8.275892827075182367e+00" ID="DCOJBSJSDWR"/>
+                <ProjectedSpan Value="2.750000000000000222e-01" ID="TATAQWZRDEL"/>
+                <Root_Chord Value="2.000000000000000111e-01" ID="QWWXSEOBWQU"/>
+                <RotateMatchDideralFlag Value="0.000000000000000000e+00" ID="RRJYPKCKBLO"/>
+                <Sec_Sweep Value="-8.275892827075201907e+00" ID="HTEXAKKLGTZ"/>
+                <Sec_Sweep_Location Value="1.000000000000000000e+00" ID="ANJOPUJACYE"/>
+                <SectTess_U Value="6.000000000000000000e+00" ID="UKVUZUTQWBY"/>
+                <Span Value="2.750000000000000222e-01" ID="RPRPJZERBBH"/>
+                <Sweep Value="0.000000000000000000e+00" ID="TWMWRIOUDBM"/>
+                <Sweep_Location Value="0.000000000000000000e+00" ID="WZLQWZYGOWJ"/>
+                <Taper Value="7.999999999999999334e-01" ID="MNUKVBKPXBY"/>
+                <Tip_Chord Value="1.600000000000000033e-01" ID="JCWCQMNQESJ"/>
+                <Twist Value="0.000000000000000000e+00" ID="LCTGZRXPKZS"/>
+                <TwistInXZPlaneFlag Value="1.000000000000000000e+00" ID="JVBMONTJMCR"/>
+                <Twist_Location Value="2.500000000000000000e-01" ID="TEEUTZVFHDI"/>
+              </XSec>
+            </ParmContainer>
+            <XSec>
+              <Type>2</Type>
+              <GroupName>XSec</GroupName>
+              <DriverGroup>
+                <NumVar>8</NumVar>
+                <NumChoices>3</NumChoices>
+                <ChoiceVec>1, 5, 6, </ChoiceVec>
+              </DriverGroup>
+              <XSecCurve>
+                <ParmContainer>
+                  <ID>NYAMDJNOLC</ID>
+                  <Name>FileAirfoil</Name>
+                  <Cap>
+                    <LE_Cap_Length Value="1.000000000000000000e+00" ID="KRHNLZYUADI"/>
+                    <LE_Cap_Offset Value="0.000000000000000000e+00" ID="QKGKTGQJNDU"/>
+                    <LE_Cap_Strength Value="5.000000000000000000e-01" ID="RZNXBKSBRFR"/>
+                    <LE_Cap_Type Value="1.000000000000000000e+00" ID="QJJWIMBBYYP"/>
+                    <TE_Cap_Length Value="1.000000000000000000e+00" ID="JBNAZGCCKYH"/>
+                    <TE_Cap_Offset Value="0.000000000000000000e+00" ID="OWVBBSOHMZX"/>
+                    <TE_Cap_Strength Value="5.000000000000000000e-01" ID="FRJFQBCGTYS"/>
+                    <TE_Cap_Type Value="1.000000000000000000e+00" ID="DFLCADYHDRA"/>
+                  </Cap>
+                  <Chevron>
+                    <AllSym Value="1.000000000000000000e+00" ID="JNOERXMLOPP"/>
+                    <BottomAmplitude Value="1.000000000000000000e+00" ID="YNQUAMIMANV"/>
+                    <Bottom_Angle Value="0.000000000000000000e+00" ID="GGRCLDTPSXZ"/>
+                    <Bottom_Slew Value="0.000000000000000000e+00" ID="CCYATZIZIMX"/>
+                    <Chevron_Type Value="0.000000000000000000e+00" ID="FPVFRCMTYVA"/>
+                    <LeftAmplitude Value="1.000000000000000000e+00" ID="PYJZOFFMZMN"/>
+                    <Left_Angle Value="0.000000000000000000e+00" ID="KHGAVDTDUIR"/>
+                    <Left_Slew Value="0.000000000000000000e+00" ID="WDCGHGBETMT"/>
+                    <Number Value="8.000000000000000000e+00" ID="EGADDMWYVAW"/>
+                    <Off_Duty Value="0.000000000000000000e+00" ID="FCLGBKSDDLR"/>
+                    <On_Duty Value="0.000000000000000000e+00" ID="AAYEWRQWCTW"/>
+                    <Peak_Radius Value="0.000000000000000000e+00" ID="CPRJKJLUJRK"/>
+                    <RLSym Value="1.000000000000000000e+00" ID="DLPLRINGIRM"/>
+                    <RightAmplitude Value="1.000000000000000000e+00" ID="KZNQPAIBDAM"/>
+                    <Right_Angle Value="0.000000000000000000e+00" ID="JGHRVKRZNRM"/>
+                    <Right_Slew Value="0.000000000000000000e+00" ID="JOXUKCUBLHN"/>
+                    <TBSym Value="1.000000000000000000e+00" ID="KWPNSEIGBAU"/>
+                    <TopAmplitude Value="1.000000000000000000e+00" ID="VXNUQPDEOUT"/>
+                    <Top_Angle Value="0.000000000000000000e+00" ID="SDHWJESGQMX"/>
+                    <Top_Slew Value="0.000000000000000000e+00" ID="RTMXGEFOIWE"/>
+                    <Valley_Radius Value="0.000000000000000000e+00" ID="MNWNYTWVWQT"/>
+                    <W01_Center Value="2.500000000000000000e-01" ID="WBWMNBMDUKE"/>
+                    <W01_Center_Guide Value="5.000000000000000000e+00" ID="RLAPGRIRIXW"/>
+                    <W01_End Value="5.000000000000000000e-01" ID="UZXWOREQFSA"/>
+                    <W01_End_Guide Value="5.000000000000000000e+00" ID="IJVPHHZRQLL"/>
+                    <W01_Mode Value="0.000000000000000000e+00" ID="KERTAPKJXEZ"/>
+                    <W01_Start Value="0.000000000000000000e+00" ID="YIRUBWGHBGI"/>
+                    <W01_Start_Guide Value="5.000000000000000000e+00" ID="GTOLSUVBSTV"/>
+                    <W01_Width Value="5.000000000000000000e-01" ID="FVTFEVSGPDM"/>
+                  </Chevron>
+                  <Close>
+                    <LE_Close_AbsRel Value="0.000000000000000000e+00" ID="CTFJNOGCNAS"/>
+                    <LE_Close_Thick Value="0.000000000000000000e+00" ID="YHBROVBFBYR"/>
+                    <LE_Close_Thick_Chord Value="0.000000000000000000e+00" ID="VFCNRVXOYNZ"/>
+                    <LE_Close_Type Value="0.000000000000000000e+00" ID="TXPTWLNHTFL"/>
+                    <TE_Close_AbsRel Value="0.000000000000000000e+00" ID="WIABMQRUIMX"/>
+                    <TE_Close_Thick Value="0.000000000000000000e+00" ID="XVGEWFFHJMQ"/>
+                    <TE_Close_Thick_Chord Value="0.000000000000000000e+00" ID="HZGXLTEEKPP"/>
+                    <TE_Close_Type Value="0.000000000000000000e+00" ID="HQJDIZTENIS"/>
+                  </Close>
+                  <Flap>
+                    <TE_Flap_AbsRel Value="1.000000000000000000e+00" ID="BQMEQKSKHTN"/>
+                    <TE_Flap_DT Value="0.000000000000000000e+00" ID="ZQRJOVOTSWQ"/>
+                    <TE_Flap_Deflection Value="0.000000000000000000e+00" ID="SIARLLWAPRN"/>
+                    <TE_Flap_Flag Value="0.000000000000000000e+00" ID="YBKCLHFKADM"/>
+                    <TE_Flap_T Value="2.000000000000000111e-01" ID="SWREUHHDVHE"/>
+                    <TE_Flap_Type Value="0.000000000000000000e+00" ID="VZYBMYCJQPG"/>
+                    <TE_Flap_X Value="0.000000000000000000e+00" ID="XAFOPTOOOJW"/>
+                    <TE_Flap_X_Chord Value="2.000000000000000111e-01" ID="BZJYFXJEBDW"/>
+                    <TE_Flap_Y_Frc Value="5.000000000000000000e-01" ID="PETWYKXXENX"/>
+                  </Flap>
+                  <Trim>
+                    <LE_Trim_AbsRel Value="0.000000000000000000e+00" ID="EWGBXIMARPG"/>
+                    <LE_Trim_Thick Value="0.000000000000000000e+00" ID="NDZCEKDIIDN"/>
+                    <LE_Trim_Thick_Chord Value="0.000000000000000000e+00" ID="QLXFPWIFHXM"/>
+                    <LE_Trim_Type Value="0.000000000000000000e+00" ID="CBCXAZLDOTB"/>
+                    <LE_Trim_X Value="0.000000000000000000e+00" ID="HGRXZRJUIBI"/>
+                    <LE_Trim_X_Chord Value="0.000000000000000000e+00" ID="OQYYEWXWBJL"/>
+                    <TE_Trim_AbsRel Value="0.000000000000000000e+00" ID="ZCSQZOTIXVL"/>
+                    <TE_Trim_Thick Value="0.000000000000000000e+00" ID="NJMKDGQXHUA"/>
+                    <TE_Trim_Thick_Chord Value="0.000000000000000000e+00" ID="OZGTKUXLIIM"/>
+                    <TE_Trim_Type Value="0.000000000000000000e+00" ID="YVIHDQXVIGL"/>
+                    <TE_Trim_X Value="0.000000000000000000e+00" ID="BHXZJVEKOXU"/>
+                    <TE_Trim_X_Chord Value="0.000000000000000000e+00" ID="AZVHUYIKCMQ"/>
+                  </Trim>
+                  <XSecCurve>
+                    <Area Value="2.091695536689250519e-03" ID="PDJMXFRGCKI"/>
+                    <BaseThickChord Value="1.200118937103069883e-01" ID="OFZRUHFOVVZ"/>
+                    <Chord Value="1.600000000000000033e-01" ID="SRDQHREYSVW"/>
+                    <DeltaX Value="0.000000000000000000e+00" ID="ENYJAESPYVE"/>
+                    <DeltaY Value="0.000000000000000000e+00" ID="EMYDMGEWTYS"/>
+                    <FitDegree Value="7.000000000000000000e+00" ID="UEGUXNNPBOR"/>
+                    <HWRatio Value="1.200118937103069883e-01" ID="BRYAQHXMXIO"/>
+                    <Invert Value="0.000000000000000000e+00" ID="DGAAVATDHQU"/>
+                    <Scale Value="1.000000000000000000e+00" ID="CRHPLGNDOMU"/>
+                    <ShiftLE Value="0.000000000000000000e+00" ID="CVWQXBXNUQQ"/>
+                    <Theta Value="0.000000000000000000e+00" ID="KYMLDZUDWDQ"/>
+                    <ThickChord Value="1.200118937103069883e-01" ID="KBCPXFLKKDS"/>
+                  </XSecCurve>
+                  <XSecCurve_Background>
+                    <XSecFlipImageFlag Value="0.000000000000000000e+00" ID="NZDMXGYILLK"/>
+                    <XSecImageFlag Value="0.000000000000000000e+00" ID="BFLKTBDTLIY"/>
+                    <XSecImageH Value="1.000000000000000000e+00" ID="POZRGOIMQLR"/>
+                    <XSecImagePreserveAR Value="1.000000000000000000e+00" ID="VVOHSDMRJMD"/>
+                    <XSecImageW Value="1.000000000000000000e+00" ID="LEXXPXAWKMU"/>
+                    <XSecImageXOffset Value="0.000000000000000000e+00" ID="DKNVEDXCNCT"/>
+                    <XSecImageYOffset Value="0.000000000000000000e+00" ID="OTMRZFALPCQ"/>
+                    <XSecLockImageFlag Value="0.000000000000000000e+00" ID="YMERXLEQERN"/>
+                  </XSecCurve_Background>
+                </ParmContainer>
+                <XSecCurve>
+                  <Type>12</Type>
+                  <GroupName>XSecCurve</GroupName>
+                  <XSecCurveDriverGroup>
+                    <NumVar>4</NumVar>
+                    <NumChoices>2</NumChoices>
+                    <ChoiceVec>0, 2, </ChoiceVec>
+                  </XSecCurveDriverGroup>
+                </XSecCurve>
+                <FileAirfoil>
+                  <AirfoilName>AWB_isolated_2D</AirfoilName>
+                  <UpperPnts>0.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, 1.541333156637847424e-03, 6.876718252897262573e-03, 0.000000000000000000e+00, 6.155829876661300659e-03, 1.350336801260709763e-02, 0.000000000000000000e+00, 1.381503976881504059e-02, 1.985387876629829407e-02, 0.000000000000000000e+00, 2.447174116969108582e-02, 2.589331194758415222e-02, 0.000000000000000000e+00, 3.806023299694061279e-02, 3.157971799373626709e-02, 0.000000000000000000e+00, 5.449673905968666077e-02, 3.686653450131416321e-02, 0.000000000000000000e+00, 7.367991656064987183e-02, 4.170535132288932800e-02, 0.000000000000000000e+00, 9.549150615930557251e-02, 4.604882746934890747e-02, 0.000000000000000000e+00, 1.197970137000083923e-01, 4.985354840755462646e-02, 0.000000000000000000e+00, 1.464466154575347900e-01, 5.308264866471290588e-02, 0.000000000000000000e+00, 1.752759814262390137e-01, 5.570800602436065674e-02, 0.000000000000000000e+00, 2.061073780059814453e-01, 5.771185830235481262e-02, 0.000000000000000000e+00, 2.387507110834121704e-01, 5.908780544996261597e-02, 0.000000000000000000e+00, 2.730047404766082764e-01, 5.984112620353698730e-02, 0.000000000000000000e+00, 3.086582720279693604e-01, 5.998843163251876831e-02, 0.000000000000000000e+00, 3.454914987087249756e-01, 5.955676361918449402e-02, 0.000000000000000000e+00, 3.832773268222808838e-01, 5.858221277594566345e-02, 0.000000000000000000e+00, 4.217827618122100830e-01, 5.710823088884353638e-02, 0.000000000000000000e+00, 4.607704579830169678e-01, 5.518378689885139465e-02, 0.000000000000000000e+00, 5.000000000000000000e-01, 5.286150053143501282e-02, 0.000000000000000000e+00, 5.392295718193054199e-01, 5.019593983888626099e-02, 0.000000000000000000e+00, 5.782172083854675293e-01, 4.724214971065521240e-02, 0.000000000000000000e+00, 6.167227029800415039e-01, 4.405455291271209717e-02, 0.000000000000000000e+00, 6.545084714889526367e-01, 4.068618267774581909e-02, 0.000000000000000000e+00, 6.913416981697082520e-01, 3.718832135200500488e-02, 0.000000000000000000e+00, 7.269952297210693359e-01, 3.361042961478233337e-02, 0.000000000000000000e+00, 7.612493038177490234e-01, 3.000035136938095093e-02, 0.000000000000000000e+00, 7.938926219940185547e-01, 2.640465088188648224e-02, 0.000000000000000000e+00, 8.247240185737609863e-01, 2.286899648606777191e-02, 0.000000000000000000e+00, 8.535534143447875977e-01, 1.943847723305225372e-02, 0.000000000000000000e+00, 8.802030086517333984e-01, 1.615774445235729218e-02, 0.000000000000000000e+00, 9.045084714889526367e-01, 1.307094562798738480e-02, 0.000000000000000000e+00, 9.263200759887695312e-01, 1.022136770188808441e-02, 0.000000000000000000e+00, 9.455032348632812500e-01, 7.650821469724178314e-03, 0.000000000000000000e+00, 9.619397521018981934e-01, 5.398784298449754715e-03, 0.000000000000000000e+00, 9.755282402038574219e-01, 3.501362167298793793e-03, 0.000000000000000000e+00, 9.861849546432495117e-01, 1.990164164453744888e-03, 0.000000000000000000e+00, 9.938441514968872070e-01, 8.911863551475107670e-04, 0.000000000000000000e+00, 9.984586834907531738e-01, 2.238086308352649212e-04, 0.000000000000000000e+00, 1.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, </UpperPnts>
+                  <LowerPnts>0.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, 1.541333156637847424e-03, -6.876718252897262573e-03, 0.000000000000000000e+00, 6.155829876661300659e-03, -1.350336801260709763e-02, 0.000000000000000000e+00, 1.381503976881504059e-02, -1.985387876629829407e-02, 0.000000000000000000e+00, 2.447174116969108582e-02, -2.589331194758415222e-02, 0.000000000000000000e+00, 3.806023299694061279e-02, -3.157971799373626709e-02, 0.000000000000000000e+00, 5.449673905968666077e-02, -3.686653450131416321e-02, 0.000000000000000000e+00, 7.367991656064987183e-02, -4.170535132288932800e-02, 0.000000000000000000e+00, 9.549150615930557251e-02, -4.604882746934890747e-02, 0.000000000000000000e+00, 1.197970137000083923e-01, -4.985354840755462646e-02, 0.000000000000000000e+00, 1.464466154575347900e-01, -5.308264866471290588e-02, 0.000000000000000000e+00, 1.752759814262390137e-01, -5.570800602436065674e-02, 0.000000000000000000e+00, 2.061073780059814453e-01, -5.771185830235481262e-02, 0.000000000000000000e+00, 2.387507110834121704e-01, -5.908780544996261597e-02, 0.000000000000000000e+00, 2.730047404766082764e-01, -5.984112620353698730e-02, 0.000000000000000000e+00, 3.086582720279693604e-01, -5.998843163251876831e-02, 0.000000000000000000e+00, 3.454914987087249756e-01, -5.955676361918449402e-02, 0.000000000000000000e+00, 3.832773268222808838e-01, -5.858221277594566345e-02, 0.000000000000000000e+00, 4.217827618122100830e-01, -5.710823088884353638e-02, 0.000000000000000000e+00, 4.607704579830169678e-01, -5.518378689885139465e-02, 0.000000000000000000e+00, 5.000000000000000000e-01, -5.286150053143501282e-02, 0.000000000000000000e+00, 5.392295718193054199e-01, -5.019593983888626099e-02, 0.000000000000000000e+00, 5.782172083854675293e-01, -4.724214971065521240e-02, 0.000000000000000000e+00, 6.167227029800415039e-01, -4.405455291271209717e-02, 0.000000000000000000e+00, 6.545084714889526367e-01, -4.068618267774581909e-02, 0.000000000000000000e+00, 6.913416981697082520e-01, -3.718832135200500488e-02, 0.000000000000000000e+00, 7.269952297210693359e-01, -3.361042961478233337e-02, 0.000000000000000000e+00, 7.612493038177490234e-01, -3.000035136938095093e-02, 0.000000000000000000e+00, 7.938926219940185547e-01, -2.640465088188648224e-02, 0.000000000000000000e+00, 8.247240185737609863e-01, -2.286899648606777191e-02, 0.000000000000000000e+00, 8.535534143447875977e-01, -1.943847723305225372e-02, 0.000000000000000000e+00, 8.802030086517333984e-01, -1.615774445235729218e-02, 0.000000000000000000e+00, 9.045084714889526367e-01, -1.307094562798738480e-02, 0.000000000000000000e+00, 9.263200759887695312e-01, -1.022136770188808441e-02, 0.000000000000000000e+00, 9.455032348632812500e-01, -7.650821469724178314e-03, 0.000000000000000000e+00, 9.619397521018981934e-01, -5.398784298449754715e-03, 0.000000000000000000e+00, 9.755282402038574219e-01, -3.501362167298793793e-03, 0.000000000000000000e+00, 9.861849546432495117e-01, -1.990164164453744888e-03, 0.000000000000000000e+00, 9.938441514968872070e-01, -8.911863551475107670e-04, 0.000000000000000000e+00, 9.984586834907531738e-01, -2.238086308352649212e-04, 0.000000000000000000e+00, 1.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, </LowerPnts>
+                </FileAirfoil>
+              </XSecCurve>
+            </XSec>
+          </XSec>
+          <XSec>
+            <ParmContainer>
+              <ID>QXAZTZNIJJ</ID>
+              <Name>XSec</Name>
+              <XSec>
+                <Area Value="3.850000000000000644e-02" ID="ZVTCAAAFAOH"/>
+                <Aspect Value="1.964285714285714191e+00" ID="XTCTJNRLKTF"/>
+                <Avg_Chord Value="1.400000000000000133e-01" ID="UUTKLVUEWZH"/>
+                <Dihedral Value="0.000000000000000000e+00" ID="ZHGLLOCTCEE"/>
+                <InCluster Value="1.000000000000000000e+00" ID="DFCXMSEVGHU"/>
+                <InLEDihedral Value="-7.016709298534876753e-15" ID="GRPEDBPAWSG"/>
+                <InLEMode Value="0.000000000000000000e+00" ID="TDQGEGRHSOO"/>
+                <InLEStrength Value="1.000000000000000000e+00" ID="BIWEDNNRHWL"/>
+                <InLESweep Value="0.000000000000000000e+00" ID="MQGUUCNKNFS"/>
+                <InTEDihedral Value="7.016709298534876753e-15" ID="NBBYOYGZOAW"/>
+                <InTEMode Value="0.000000000000000000e+00" ID="CYTYIJQHGRV"/>
+                <InTEStrength Value="1.000000000000000000e+00" ID="XDTCBKUGGAR"/>
+                <InTESweep Value="-8.275892827075182367e+00" ID="ASAVTGAGQNV"/>
+                <OutCluster Value="1.000000000000000000e+00" ID="NOZDQRBBGPD"/>
+                <OutLEDihedral Value="-7.016709298534876753e-15" ID="IDSIFGQUTJH"/>
+                <OutLEMode Value="0.000000000000000000e+00" ID="CEHQCUJXXYQ"/>
+                <OutLEStrength Value="1.000000000000000000e+00" ID="YNGXLPXMPTP"/>
+                <OutLESweep Value="0.000000000000000000e+00" ID="SNMNXWRRNKC"/>
+                <OutTEDihedral Value="7.016709298534876753e-15" ID="MUFGDJBGNJA"/>
+                <OutTEMode Value="0.000000000000000000e+00" ID="OHYDUWKHCOF"/>
+                <OutTEStrength Value="1.000000000000000000e+00" ID="VIXAXJDHOUP"/>
+                <OutTESweep Value="-8.275892827075182367e+00" ID="BRFMSRTAREF"/>
+                <ProjectedSpan Value="2.750000000000000222e-01" ID="LOJGKBISJSM"/>
+                <Root_Chord Value="1.600000000000000033e-01" ID="ZHMRHGHZCVY"/>
+                <RotateMatchDideralFlag Value="0.000000000000000000e+00" ID="NDSXRIWAMCV"/>
+                <Sec_Sweep Value="-8.275892827075201907e+00" ID="HONFLZMXBFS"/>
+                <Sec_Sweep_Location Value="1.000000000000000000e+00" ID="YFDFNCYJWCA"/>
+                <SectTess_U Value="6.000000000000000000e+00" ID="NSFPOCRXJNM"/>
+                <Span Value="2.750000000000000222e-01" ID="NLJHVPAIDMC"/>
+                <Sweep Value="0.000000000000000000e+00" ID="RQVSIWBNVAG"/>
+                <Sweep_Location Value="0.000000000000000000e+00" ID="BUZPZQXBJHI"/>
+                <Taper Value="7.500000000000000000e-01" ID="DUZWOHQMOEE"/>
+                <Tip_Chord Value="1.199999999999999956e-01" ID="VQSRJNUNGTD"/>
+                <Twist Value="0.000000000000000000e+00" ID="RGWGEWHYQAV"/>
+                <TwistInXZPlaneFlag Value="1.000000000000000000e+00" ID="FRVNNSWEGGV"/>
+                <Twist_Location Value="2.500000000000000000e-01" ID="QPRGHKSIQBK"/>
+              </XSec>
+            </ParmContainer>
+            <XSec>
+              <Type>2</Type>
+              <GroupName>XSec</GroupName>
+              <DriverGroup>
+                <NumVar>8</NumVar>
+                <NumChoices>3</NumChoices>
+                <ChoiceVec>1, 5, 6, </ChoiceVec>
+              </DriverGroup>
+              <XSecCurve>
+                <ParmContainer>
+                  <ID>WFVXDXFYKT</ID>
+                  <Name>FileAirfoil</Name>
+                  <Cap>
+                    <LE_Cap_Length Value="1.000000000000000000e+00" ID="IVXUWFVZVZV"/>
+                    <LE_Cap_Offset Value="0.000000000000000000e+00" ID="OSMKWZBOPOC"/>
+                    <LE_Cap_Strength Value="5.000000000000000000e-01" ID="YMAEFJEASMN"/>
+                    <LE_Cap_Type Value="1.000000000000000000e+00" ID="CCOESFUILZO"/>
+                    <TE_Cap_Length Value="1.000000000000000000e+00" ID="CBOBXZKSLYR"/>
+                    <TE_Cap_Offset Value="0.000000000000000000e+00" ID="ZCCUGWPRCHL"/>
+                    <TE_Cap_Strength Value="5.000000000000000000e-01" ID="HDJIIKACGRY"/>
+                    <TE_Cap_Type Value="1.000000000000000000e+00" ID="MIMEVBIOURU"/>
+                  </Cap>
+                  <Chevron>
+                    <AllSym Value="1.000000000000000000e+00" ID="LJFTDJGVRWG"/>
+                    <BottomAmplitude Value="1.000000000000000000e+00" ID="TSPARYAPRKM"/>
+                    <Bottom_Angle Value="0.000000000000000000e+00" ID="GNOLYHPZSCZ"/>
+                    <Bottom_Slew Value="0.000000000000000000e+00" ID="SJGHIQSARQN"/>
+                    <Chevron_Type Value="0.000000000000000000e+00" ID="GSXDOVQROPD"/>
+                    <LeftAmplitude Value="1.000000000000000000e+00" ID="UXUJMSNEJWC"/>
+                    <Left_Angle Value="0.000000000000000000e+00" ID="AHOZDEPHHSR"/>
+                    <Left_Slew Value="0.000000000000000000e+00" ID="QCUUQDVHCLH"/>
+                    <Number Value="8.000000000000000000e+00" ID="ENPQIOXWHCB"/>
+                    <Off_Duty Value="0.000000000000000000e+00" ID="PGLAGCGBHVH"/>
+                    <On_Duty Value="0.000000000000000000e+00" ID="UVUCFBOSTIX"/>
+                    <Peak_Radius Value="0.000000000000000000e+00" ID="INDYNDBOJYR"/>
+                    <RLSym Value="1.000000000000000000e+00" ID="ACFUBAYPPUJ"/>
+                    <RightAmplitude Value="1.000000000000000000e+00" ID="TIVGGVELHQU"/>
+                    <Right_Angle Value="0.000000000000000000e+00" ID="ZWPIPFSTXCI"/>
+                    <Right_Slew Value="0.000000000000000000e+00" ID="NMQVJJTFAGB"/>
+                    <TBSym Value="1.000000000000000000e+00" ID="VAWQQRUALVH"/>
+                    <TopAmplitude Value="1.000000000000000000e+00" ID="XOFFSRDWTTA"/>
+                    <Top_Angle Value="0.000000000000000000e+00" ID="RTHAEENRVZI"/>
+                    <Top_Slew Value="0.000000000000000000e+00" ID="TOGXLDFDWNF"/>
+                    <Valley_Radius Value="0.000000000000000000e+00" ID="PSWSCVOBTXW"/>
+                    <W01_Center Value="2.500000000000000000e-01" ID="KNAORGAFMEB"/>
+                    <W01_Center_Guide Value="5.000000000000000000e+00" ID="AKVCKDXOXXB"/>
+                    <W01_End Value="5.000000000000000000e-01" ID="NUVRRXHEOAB"/>
+                    <W01_End_Guide Value="5.000000000000000000e+00" ID="CUNPGEAFIYX"/>
+                    <W01_Mode Value="0.000000000000000000e+00" ID="JRMDXSFUUWG"/>
+                    <W01_Start Value="0.000000000000000000e+00" ID="IXDCPWWGXBT"/>
+                    <W01_Start_Guide Value="5.000000000000000000e+00" ID="YNWFHYZLVRK"/>
+                    <W01_Width Value="5.000000000000000000e-01" ID="BYVLYYDIAXR"/>
+                  </Chevron>
+                  <Close>
+                    <LE_Close_AbsRel Value="0.000000000000000000e+00" ID="FSFHLLYMYPA"/>
+                    <LE_Close_Thick Value="0.000000000000000000e+00" ID="REVFQXFHNEL"/>
+                    <LE_Close_Thick_Chord Value="0.000000000000000000e+00" ID="PZOBLHVLGBF"/>
+                    <LE_Close_Type Value="0.000000000000000000e+00" ID="MKLUPNOLTWN"/>
+                    <TE_Close_AbsRel Value="0.000000000000000000e+00" ID="XJFAKBPEJNJ"/>
+                    <TE_Close_Thick Value="0.000000000000000000e+00" ID="OSHCAJLTBBG"/>
+                    <TE_Close_Thick_Chord Value="0.000000000000000000e+00" ID="VCGPOSGTFMD"/>
+                    <TE_Close_Type Value="0.000000000000000000e+00" ID="NAMSPPKRWUS"/>
+                  </Close>
+                  <Flap>
+                    <TE_Flap_AbsRel Value="1.000000000000000000e+00" ID="IEWRDICNJPM"/>
+                    <TE_Flap_DT Value="0.000000000000000000e+00" ID="WOFECPPWKDV"/>
+                    <TE_Flap_Deflection Value="0.000000000000000000e+00" ID="XRZCGIVCIWX"/>
+                    <TE_Flap_Flag Value="0.000000000000000000e+00" ID="DSZFXPNIVFF"/>
+                    <TE_Flap_T Value="2.000000000000000111e-01" ID="IEUFLRXMWXW"/>
+                    <TE_Flap_Type Value="0.000000000000000000e+00" ID="JVCCHFGFNMF"/>
+                    <TE_Flap_X Value="0.000000000000000000e+00" ID="GVEJDADQNLJ"/>
+                    <TE_Flap_X_Chord Value="2.000000000000000111e-01" ID="YDVEHGHAHLI"/>
+                    <TE_Flap_Y_Frc Value="5.000000000000000000e-01" ID="LOTMYHBUWDO"/>
+                  </Flap>
+                  <Trim>
+                    <LE_Trim_AbsRel Value="0.000000000000000000e+00" ID="KUVJQURHXFR"/>
+                    <LE_Trim_Thick Value="0.000000000000000000e+00" ID="ZVOTCCIFMBD"/>
+                    <LE_Trim_Thick_Chord Value="0.000000000000000000e+00" ID="RFFSJCVODLU"/>
+                    <LE_Trim_Type Value="0.000000000000000000e+00" ID="DQVHIYGRFOI"/>
+                    <LE_Trim_X Value="0.000000000000000000e+00" ID="GGJAPVWYPPW"/>
+                    <LE_Trim_X_Chord Value="0.000000000000000000e+00" ID="MQUOOVFHRLO"/>
+                    <TE_Trim_AbsRel Value="0.000000000000000000e+00" ID="AHNZQZJFQNG"/>
+                    <TE_Trim_Thick Value="0.000000000000000000e+00" ID="IMSUASZVBYA"/>
+                    <TE_Trim_Thick_Chord Value="0.000000000000000000e+00" ID="FZCUDGVCTEU"/>
+                    <TE_Trim_Type Value="0.000000000000000000e+00" ID="UXDGFLBRROY"/>
+                    <TE_Trim_X Value="0.000000000000000000e+00" ID="YHOQAKRFKXR"/>
+                    <TE_Trim_X_Chord Value="0.000000000000000000e+00" ID="JBMZIIPEWXC"/>
+                  </Trim>
+                  <XSecCurve>
+                    <Area Value="1.176578739387703796e-03" ID="EOTKGZOAQHU"/>
+                    <BaseThickChord Value="1.200118937103069883e-01" ID="ELLZEAEKDYZ"/>
+                    <Chord Value="1.199999999999999956e-01" ID="CUXSGZTJWIE"/>
+                    <DeltaX Value="0.000000000000000000e+00" ID="TBZBKGIICYZ"/>
+                    <DeltaY Value="0.000000000000000000e+00" ID="ZABZPQXQKBZ"/>
+                    <FitDegree Value="7.000000000000000000e+00" ID="NQJVKOONTYO"/>
+                    <HWRatio Value="1.200118937103069883e-01" ID="FZYRRIZKHBX"/>
+                    <Invert Value="0.000000000000000000e+00" ID="BTUGQNQJGDE"/>
+                    <Scale Value="1.000000000000000000e+00" ID="RFMFGURUKRA"/>
+                    <ShiftLE Value="0.000000000000000000e+00" ID="ATXAPYAYBIF"/>
+                    <Theta Value="0.000000000000000000e+00" ID="KAWQXOPRBAK"/>
+                    <ThickChord Value="1.200118937103069883e-01" ID="XTLDHUGNMON"/>
+                  </XSecCurve>
+                  <XSecCurve_Background>
+                    <XSecFlipImageFlag Value="0.000000000000000000e+00" ID="QTNEPWJRQJO"/>
+                    <XSecImageFlag Value="0.000000000000000000e+00" ID="YVYIPZOYDIO"/>
+                    <XSecImageH Value="1.000000000000000000e+00" ID="ULUMEGOJAIH"/>
+                    <XSecImagePreserveAR Value="1.000000000000000000e+00" ID="HQCGFZUBMFB"/>
+                    <XSecImageW Value="1.000000000000000000e+00" ID="JPWHIUJKWCY"/>
+                    <XSecImageXOffset Value="0.000000000000000000e+00" ID="YXCKZTHQIZX"/>
+                    <XSecImageYOffset Value="0.000000000000000000e+00" ID="AVTJVCISNHS"/>
+                    <XSecLockImageFlag Value="0.000000000000000000e+00" ID="HUGPDTHRHZG"/>
+                  </XSecCurve_Background>
+                </ParmContainer>
+                <XSecCurve>
+                  <Type>12</Type>
+                  <GroupName>XSecCurve</GroupName>
+                  <XSecCurveDriverGroup>
+                    <NumVar>4</NumVar>
+                    <NumChoices>2</NumChoices>
+                    <ChoiceVec>0, 2, </ChoiceVec>
+                  </XSecCurveDriverGroup>
+                </XSecCurve>
+                <FileAirfoil>
+                  <AirfoilName>AWB_isolated_2D</AirfoilName>
+                  <UpperPnts>0.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, 1.541333156637847424e-03, 6.876718252897262573e-03, 0.000000000000000000e+00, 6.155829876661300659e-03, 1.350336801260709763e-02, 0.000000000000000000e+00, 1.381503976881504059e-02, 1.985387876629829407e-02, 0.000000000000000000e+00, 2.447174116969108582e-02, 2.589331194758415222e-02, 0.000000000000000000e+00, 3.806023299694061279e-02, 3.157971799373626709e-02, 0.000000000000000000e+00, 5.449673905968666077e-02, 3.686653450131416321e-02, 0.000000000000000000e+00, 7.367991656064987183e-02, 4.170535132288932800e-02, 0.000000000000000000e+00, 9.549150615930557251e-02, 4.604882746934890747e-02, 0.000000000000000000e+00, 1.197970137000083923e-01, 4.985354840755462646e-02, 0.000000000000000000e+00, 1.464466154575347900e-01, 5.308264866471290588e-02, 0.000000000000000000e+00, 1.752759814262390137e-01, 5.570800602436065674e-02, 0.000000000000000000e+00, 2.061073780059814453e-01, 5.771185830235481262e-02, 0.000000000000000000e+00, 2.387507110834121704e-01, 5.908780544996261597e-02, 0.000000000000000000e+00, 2.730047404766082764e-01, 5.984112620353698730e-02, 0.000000000000000000e+00, 3.086582720279693604e-01, 5.998843163251876831e-02, 0.000000000000000000e+00, 3.454914987087249756e-01, 5.955676361918449402e-02, 0.000000000000000000e+00, 3.832773268222808838e-01, 5.858221277594566345e-02, 0.000000000000000000e+00, 4.217827618122100830e-01, 5.710823088884353638e-02, 0.000000000000000000e+00, 4.607704579830169678e-01, 5.518378689885139465e-02, 0.000000000000000000e+00, 5.000000000000000000e-01, 5.286150053143501282e-02, 0.000000000000000000e+00, 5.392295718193054199e-01, 5.019593983888626099e-02, 0.000000000000000000e+00, 5.782172083854675293e-01, 4.724214971065521240e-02, 0.000000000000000000e+00, 6.167227029800415039e-01, 4.405455291271209717e-02, 0.000000000000000000e+00, 6.545084714889526367e-01, 4.068618267774581909e-02, 0.000000000000000000e+00, 6.913416981697082520e-01, 3.718832135200500488e-02, 0.000000000000000000e+00, 7.269952297210693359e-01, 3.361042961478233337e-02, 0.000000000000000000e+00, 7.612493038177490234e-01, 3.000035136938095093e-02, 0.000000000000000000e+00, 7.938926219940185547e-01, 2.640465088188648224e-02, 0.000000000000000000e+00, 8.247240185737609863e-01, 2.286899648606777191e-02, 0.000000000000000000e+00, 8.535534143447875977e-01, 1.943847723305225372e-02, 0.000000000000000000e+00, 8.802030086517333984e-01, 1.615774445235729218e-02, 0.000000000000000000e+00, 9.045084714889526367e-01, 1.307094562798738480e-02, 0.000000000000000000e+00, 9.263200759887695312e-01, 1.022136770188808441e-02, 0.000000000000000000e+00, 9.455032348632812500e-01, 7.650821469724178314e-03, 0.000000000000000000e+00, 9.619397521018981934e-01, 5.398784298449754715e-03, 0.000000000000000000e+00, 9.755282402038574219e-01, 3.501362167298793793e-03, 0.000000000000000000e+00, 9.861849546432495117e-01, 1.990164164453744888e-03, 0.000000000000000000e+00, 9.938441514968872070e-01, 8.911863551475107670e-04, 0.000000000000000000e+00, 9.984586834907531738e-01, 2.238086308352649212e-04, 0.000000000000000000e+00, 1.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, </UpperPnts>
+                  <LowerPnts>0.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, 1.541333156637847424e-03, -6.876718252897262573e-03, 0.000000000000000000e+00, 6.155829876661300659e-03, -1.350336801260709763e-02, 0.000000000000000000e+00, 1.381503976881504059e-02, -1.985387876629829407e-02, 0.000000000000000000e+00, 2.447174116969108582e-02, -2.589331194758415222e-02, 0.000000000000000000e+00, 3.806023299694061279e-02, -3.157971799373626709e-02, 0.000000000000000000e+00, 5.449673905968666077e-02, -3.686653450131416321e-02, 0.000000000000000000e+00, 7.367991656064987183e-02, -4.170535132288932800e-02, 0.000000000000000000e+00, 9.549150615930557251e-02, -4.604882746934890747e-02, 0.000000000000000000e+00, 1.197970137000083923e-01, -4.985354840755462646e-02, 0.000000000000000000e+00, 1.464466154575347900e-01, -5.308264866471290588e-02, 0.000000000000000000e+00, 1.752759814262390137e-01, -5.570800602436065674e-02, 0.000000000000000000e+00, 2.061073780059814453e-01, -5.771185830235481262e-02, 0.000000000000000000e+00, 2.387507110834121704e-01, -5.908780544996261597e-02, 0.000000000000000000e+00, 2.730047404766082764e-01, -5.984112620353698730e-02, 0.000000000000000000e+00, 3.086582720279693604e-01, -5.998843163251876831e-02, 0.000000000000000000e+00, 3.454914987087249756e-01, -5.955676361918449402e-02, 0.000000000000000000e+00, 3.832773268222808838e-01, -5.858221277594566345e-02, 0.000000000000000000e+00, 4.217827618122100830e-01, -5.710823088884353638e-02, 0.000000000000000000e+00, 4.607704579830169678e-01, -5.518378689885139465e-02, 0.000000000000000000e+00, 5.000000000000000000e-01, -5.286150053143501282e-02, 0.000000000000000000e+00, 5.392295718193054199e-01, -5.019593983888626099e-02, 0.000000000000000000e+00, 5.782172083854675293e-01, -4.724214971065521240e-02, 0.000000000000000000e+00, 6.167227029800415039e-01, -4.405455291271209717e-02, 0.000000000000000000e+00, 6.545084714889526367e-01, -4.068618267774581909e-02, 0.000000000000000000e+00, 6.913416981697082520e-01, -3.718832135200500488e-02, 0.000000000000000000e+00, 7.269952297210693359e-01, -3.361042961478233337e-02, 0.000000000000000000e+00, 7.612493038177490234e-01, -3.000035136938095093e-02, 0.000000000000000000e+00, 7.938926219940185547e-01, -2.640465088188648224e-02, 0.000000000000000000e+00, 8.247240185737609863e-01, -2.286899648606777191e-02, 0.000000000000000000e+00, 8.535534143447875977e-01, -1.943847723305225372e-02, 0.000000000000000000e+00, 8.802030086517333984e-01, -1.615774445235729218e-02, 0.000000000000000000e+00, 9.045084714889526367e-01, -1.307094562798738480e-02, 0.000000000000000000e+00, 9.263200759887695312e-01, -1.022136770188808441e-02, 0.000000000000000000e+00, 9.455032348632812500e-01, -7.650821469724178314e-03, 0.000000000000000000e+00, 9.619397521018981934e-01, -5.398784298449754715e-03, 0.000000000000000000e+00, 9.755282402038574219e-01, -3.501362167298793793e-03, 0.000000000000000000e+00, 9.861849546432495117e-01, -1.990164164453744888e-03, 0.000000000000000000e+00, 9.938441514968872070e-01, -8.911863551475107670e-04, 0.000000000000000000e+00, 9.984586834907531738e-01, -2.238086308352649212e-04, 0.000000000000000000e+00, 1.000000000000000000e+00, 0.000000000000000000e+00, 0.000000000000000000e+00, </LowerPnts>
+                </FileAirfoil>
+              </XSecCurve>
+            </XSec>
+          </XSec>
+        </XSecSurf>
+      </WingGeom>
+    </Geom>
+  </Vehicle>
+  <Materials/>
+  <UserParmContainer>
+    <NumUserParms>16</NumUserParms>
+    <UserParm Value="0.000000000000000000e+00" ID="User_0" Name="User_0" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_1" Name="User_1" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_2" Name="User_2" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_3" Name="User_3" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_4" Name="User_4" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_5" Name="User_5" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_6" Name="User_6" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_7" Name="User_7" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_8" Name="User_8" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_9" Name="User_9" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_10" Name="User_10" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_11" Name="User_11" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_12" Name="User_12" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_13" Name="User_13" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_14" Name="User_14" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+    <UserParm Value="0.000000000000000000e+00" ID="User_15" Name="User_15" GroupName="User_Group" GroupDisplaySuffix="-1" Descript="Default Description" Type="0" UpperLimit="1.000000000000000000e+12" LowerLimit="-1.000000000000000000e+12"/>
+  </UserParmContainer>
+  <LinkMgr/>
+  <AdvLinkMgr/>
+  <VSPAEROSettings>
+    <ParmContainer>
+      <ID>LIKESYMGSI</ID>
+      <Name>VSPAEROSettings</Name>
+      <VSPAERO>
+        <AdjointGMRESConvergenceFactor Value="1.000000000000000000e+00" ID="FWEVBKMRCHY"/>
+        <AlphaEnd Value="1.000000000000000000e+01" ID="LQFSSGRMWSN"/>
+        <AlphaNpts Value="3.000000000000000000e+00" ID="NCSJLJNDHFK"/>
+        <AlphaStart Value="0.000000000000000000e+00" ID="BLUZLLYYJTP"/>
+        <AutoTimeNumRevs Value="5.000000000000000000e+00" ID="KCEKWXTKAPB"/>
+        <AutoTimeStepFlag Value="1.000000000000000000e+00" ID="GMPDNXJJMUC"/>
+        <BetaEnd Value="0.000000000000000000e+00" ID="NGJUQQRLWWE"/>
+        <BetaNpts Value="1.000000000000000000e+00" ID="WEIXWWBRYNH"/>
+        <BetaStart Value="0.000000000000000000e+00" ID="ATLUCXUHRFU"/>
+        <CGUseMode Value="0.000000000000000000e+00" ID="IVJLPIBJOPL"/>
+        <CLMax2D Value="1.000000000000000000e+00" ID="PRBYTXVJRKQ"/>
+        <CleanIntersections Value="0.000000000000000000e+00" ID="SJOGGMWDFFT"/>
+        <CleanIntersectionsLenRatio Value="1.000000000000000056e-01" ID="HTMYILCYUJX"/>
+        <Clo2D Value="0.000000000000000000e+00" ID="ZYKAVXHDBCU"/>
+        <CoreSizeFactor Value="1.000000000000000000e+00" ID="MECOWCAIYIM"/>
+        <CpSliceFlag Value="1.000000000000000000e+00" ID="QJSONPRLHWV"/>
+        <CpSlicePlotLinesFlag Value="1.000000000000000000e+00" ID="NKAFTTWVQEA"/>
+        <CpSliceYAxisFlipFlag Value="0.000000000000000000e+00" ID="EIAKRCTOJBR"/>
+        <CullFrac Value="2.999999999999999889e-02" ID="HXWGZOENBYG"/>
+        <CullFracFlag Value="0.000000000000000000e+00" ID="HETATQPBGDH"/>
+        <FarAway Value="5.000000000000000000e+00" ID="AFYPGTSFRDV"/>
+        <FarDist Value="-1.000000000000000000e+00" ID="JJLEJUPZJPS"/>
+        <FarDistToggle Value="0.000000000000000000e+00" ID="XARGHYWCICM"/>
+        <FindBodyWakesFlag Value="0.000000000000000000e+00" ID="DTXQMNDTJMP"/>
+        <FixedWakeFlag Value="0.000000000000000000e+00" ID="WNFOBLRAOSV"/>
+        <ForwardGMRESConvergenceFactor Value="1.000000000000000000e+00" ID="UROGHSVNVAN"/>
+        <FreezeMultiPoleAtIteration Value="1.000000000000000000e+04" ID="QYHNODNYBJJ"/>
+        <FreezeWakeRootVortices Value="0.000000000000000000e+00" ID="YWQVUUKTJNM"/>
+        <FromSteadyState Value="0.000000000000000000e+00" ID="RITNPACPNZY"/>
+        <GeomSet Value="-1.000000000000000000e+00" ID="KUDQNCNIHNO"/>
+        <GroundEffect Value="-1.000000000000000000e+00" ID="EGZAVVXXFZM"/>
+        <GroundEffectToggle Value="0.000000000000000000e+00" ID="NLPKPHFQGJE"/>
+        <HoverRamp Value="0.000000000000000000e+00" ID="QLUFVQQLXCS"/>
+        <HoverRampFlag Value="0.000000000000000000e+00" ID="LQOKUYPQJCP"/>
+        <ImplicitWake Value="0.000000000000000000e+00" ID="XITBOMOCCNA"/>
+        <ImplicitWakeStartIteration Value="0.000000000000000000e+00" ID="WOQMRHOTDJS"/>
+        <LoadDistSelectType Value="0.000000000000000000e+00" ID="TPIWROGCAHB"/>
+        <MACFlag Value="0.000000000000000000e+00" ID="SDLITOVPZUP"/>
+        <MachEnd Value="0.000000000000000000e+00" ID="IXAARMNPHFR"/>
+        <MachNpts Value="1.000000000000000000e+00" ID="CBIKHRWNJUR"/>
+        <MachStart Value="0.000000000000000000e+00" ID="DGVCWOXIUKV"/>
+        <Machref Value="2.999999999999999889e-01" ID="XHPHTGRSJHO"/>
+        <ManualVrefFlag Value="0.000000000000000000e+00" ID="USJTEBMINJB"/>
+        <MassDegenSet Value="-1.000000000000000000e+00" ID="VRPNHGETQOH"/>
+        <MassSet Value="1.000000000000000000e+00" ID="SOEQCNLXCKS"/>
+        <MassSliceDir Value="0.000000000000000000e+00" ID="VEWJYTIRDWT"/>
+        <MergeDegenTriRegions Value="0.000000000000000000e+00" ID="OPQSMYLOGBN"/>
+        <NCPU Value="4.000000000000000000e+00" ID="BYKCUUBVCTN"/>
+        <NRef Value="0.000000000000000000e+00" ID="GDYSZBRWPKD"/>
+        <NoiseCalcFlag Value="0.000000000000000000e+00" ID="OBIUXOKXMOU"/>
+        <NoiseCalcType Value="0.000000000000000000e+00" ID="HNSRKQPOMCD"/>
+        <NoiseUnits Value="0.000000000000000000e+00" ID="WRKYCMJHDGN"/>
+        <NonLinearConvergenceFactor Value="1.000000000000000000e+00" ID="CIBQHMLERYD"/>
+        <NumMassSlice Value="1.000000000000000000e+01" ID="TCMBHFLOXNY"/>
+        <NumTimeSteps Value="2.500000000000000000e+01" ID="KYWLJUZCYRB"/>
+        <QuadTreeBufferLevels Value="0.000000000000000000e+00" ID="ECGQFWKISHI"/>
+        <ReCref Value="1.000000000000000000e+07" ID="RFTKARGKDVU"/>
+        <ReCrefEnd Value="2.000000000000000000e+07" ID="FTNVPPRHAWW"/>
+        <ReCrefNpts Value="1.000000000000000000e+00" ID="RFYJCGLOLGM"/>
+        <RefFlag Value="0.000000000000000000e+00" ID="GXBKJEIDVUX"/>
+        <Rho Value="2.377000000000000206e-03" ID="IVQAUSRBNHO"/>
+        <RootWakeNodes Value="8.000000000000000000e+00" ID="KPKQIPYJHPX"/>
+        <SCurveFlag Value="0.000000000000000000e+00" ID="ZOESTQWKRUQ"/>
+        <Sref Value="1.000000000000000000e+02" ID="KBTOFGSJDPR"/>
+        <StallModel Value="0.000000000000000000e+00" ID="MXKLYXAOELR"/>
+        <StartAveragingTimeStep Value="1.000000000000000000e+00" ID="HWIUADMQNNO"/>
+        <Symmetry Value="0.000000000000000000e+00" ID="CLXOHLTPNFJ"/>
+        <ThinGeomSet Value="1.000000000000000000e+00" ID="LSOXGXTTGKY"/>
+        <TimeStepSize Value="1.000000000000000021e-03" ID="KKQTNZJDSLT"/>
+        <UniformPropRPMFlag Value="1.000000000000000000e+00" ID="SNIPIFTGZNO"/>
+        <UnsteadyGroupSelectType Value="0.000000000000000000e+00" ID="BKQXFBVAOPM"/>
+        <UnsteadyType Value="0.000000000000000000e+00" ID="NFNMJFIYLYM"/>
+        <UpdateMatrixPreconditioner Value="0.000000000000000000e+00" ID="WUKEXOXLFWT"/>
+        <UseMode Value="0.000000000000000000e+00" ID="ESCEFAJXGMV"/>
+        <UseWakeNodeMatrixPreconditioner Value="0.000000000000000000e+00" ID="RFSKWMCAOOM"/>
+        <Vinf Value="1.000000000000000000e+02" ID="NSDFFIGNJIS"/>
+        <Vref Value="1.000000000000000000e+02" ID="UPKIFIZKTIZ"/>
+        <WakeNumIter Value="5.000000000000000000e+00" ID="WVMKUGXJHDR"/>
+        <WakeRelax Value="1.000000000000000000e+00" ID="OAHZGNZEJUU"/>
+        <Write2DFEMFlag Value="0.000000000000000000e+00" ID="SXBXWWRYHIO"/>
+        <WriteTecplotFlag Value="0.000000000000000000e+00" ID="FNOPVLYYAGO"/>
+        <Xcg Value="0.000000000000000000e+00" ID="KFHPIKBFZDC"/>
+        <Ycg Value="0.000000000000000000e+00" ID="XPNUTSEHFEE"/>
+        <Zcg Value="0.000000000000000000e+00" ID="NMZULRAIXTV"/>
+        <bref Value="1.000000000000000000e+00" ID="GQJYPBSQXVB"/>
+        <cref Value="1.000000000000000000e+00" ID="HXGUBLNXAGW"/>
+        <m_ConvergenceXMax Value="1.000000000000000000e+00" ID="TONFGIJJSWS"/>
+        <m_ConvergenceXMaxIsManual Value="0.000000000000000000e+00" ID="CUZWSWCYGTG"/>
+        <m_ConvergenceXMin Value="-1.000000000000000000e+00" ID="JWHUFUGPJLQ"/>
+        <m_ConvergenceXMinIsManual Value="0.000000000000000000e+00" ID="DNMHMUBKAIN"/>
+        <m_ConvergenceYMax Value="1.000000000000000000e+00" ID="HJVHTPGVBKN"/>
+        <m_ConvergenceYMaxIsManual Value="0.000000000000000000e+00" ID="QAIPDWHGELU"/>
+        <m_ConvergenceYMin Value="-1.000000000000000000e+00" ID="COTSAIMZAEV"/>
+        <m_ConvergenceYMinIsManual Value="0.000000000000000000e+00" ID="NMBOOEVMWZC"/>
+        <m_CpSliceXMax Value="1.000000000000000000e+00" ID="YEXIDDGZTRR"/>
+        <m_CpSliceXMaxIsManual Value="0.000000000000000000e+00" ID="KYZARYHVCYP"/>
+        <m_CpSliceXMin Value="-1.000000000000000000e+00" ID="HKMOOLEHKNR"/>
+        <m_CpSliceXMinIsManual Value="0.000000000000000000e+00" ID="NIVKRXEONAJ"/>
+        <m_CpSliceYMax Value="1.000000000000000000e+00" ID="KMQIRGHAXUN"/>
+        <m_CpSliceYMaxIsManual Value="0.000000000000000000e+00" ID="VGJEVBRDBHX"/>
+        <m_CpSliceYMin Value="-1.000000000000000000e+00" ID="KHKRWORHYBK"/>
+        <m_CpSliceYMinIsManual Value="0.000000000000000000e+00" ID="VIUCDQKLJMF"/>
+        <m_FreezeWakeAtIteration Value="1.000000000000000000e+04" ID="DCSTRMYAUMT"/>
+        <m_LoadDistTimeIndex Value="-1.000000000000000000e+00" ID="QLNCBUGCHWQ"/>
+        <m_LoadDistXMax Value="1.000000000000000000e+00" ID="DVRXHAJKXVB"/>
+        <m_LoadDistXMaxIsManual Value="0.000000000000000000e+00" ID="APGHGFDOBGI"/>
+        <m_LoadDistXMin Value="-1.000000000000000000e+00" ID="UDWDEXLOOGN"/>
+        <m_LoadDistXMinIsManual Value="0.000000000000000000e+00" ID="CBYIRPXVTST"/>
+        <m_LoadDistYMax Value="1.000000000000000000e+00" ID="HLOOVERZMUS"/>
+        <m_LoadDistYMaxIsManual Value="0.000000000000000000e+00" ID="RJWDXMRERFQ"/>
+        <m_LoadDistYMin Value="-1.000000000000000000e+00" ID="XBVEUJHRVIY"/>
+        <m_LoadDistYMinIsManual Value="0.000000000000000000e+00" ID="XFGFADDUCYO"/>
+        <m_PropBladesMode Value="0.000000000000000000e+00" ID="PRYXAJLVVDM"/>
+        <m_SweepXMax Value="1.000000000000000000e+00" ID="DPAXZACLPXM"/>
+        <m_SweepXMaxIsManual Value="0.000000000000000000e+00" ID="FFXUMLAODGV"/>
+        <m_SweepXMin Value="-1.000000000000000000e+00" ID="ODAKXPKGAGQ"/>
+        <m_SweepXMinIsManual Value="0.000000000000000000e+00" ID="WAWXZGZAMML"/>
+        <m_SweepYMax Value="1.000000000000000000e+00" ID="JOLKPWGUGGJ"/>
+        <m_SweepYMaxIsManual Value="0.000000000000000000e+00" ID="TQLCOJTUVCL"/>
+        <m_SweepYMin Value="-1.000000000000000000e+00" ID="CHAUFJFSVPC"/>
+        <m_SweepYMinIsManual Value="0.000000000000000000e+00" ID="SMDSYWYQHSR"/>
+        <m_UnsteadyXMax Value="1.000000000000000000e+00" ID="HBLKMNFQBAW"/>
+        <m_UnsteadyXMaxIsManual Value="0.000000000000000000e+00" ID="ETDGFABXDSD"/>
+        <m_UnsteadyXMin Value="-1.000000000000000000e+00" ID="IPCSODIXJKT"/>
+        <m_UnsteadyXMinIsManual Value="0.000000000000000000e+00" ID="PGKUTNXTNOX"/>
+        <m_UnsteadyYMax Value="1.000000000000000000e+00" ID="STYIUWMKMCJ"/>
+        <m_UnsteadyYMaxIsManual Value="0.000000000000000000e+00" ID="QVVEEJLQABZ"/>
+        <m_UnsteadyYMin Value="-1.000000000000000000e+00" ID="PKNHKXWOPBS"/>
+        <m_UnsteadyYMinIsManual Value="0.000000000000000000e+00" ID="PVQNZQPKVHQ"/>
+      </VSPAERO>
+    </ParmContainer>
+    <RefGeomID/>
+    <ModeID/>
+    <CGModeID/>
+    <ControlSurfaceGroupCount>0</ControlSurfaceGroupCount>
+    <RotorDiskCount>0</RotorDiskCount>
+    <CpSliceCount>1</CpSliceCount>
+    <CpSlice>
+      <ParmContainer>
+        <ID>JLPNSYIHWV</ID>
+        <Name>Y = 0</Name>
+        <CpSlice>
+          <CutPosition Value="0.000000000000000000e+00" ID="SKHIYRWKQWQ"/>
+          <CutType Value="1.000000000000000000e+00" ID="XNCJGAULZJQ"/>
+          <DrawCutFlag Value="1.000000000000000000e+00" ID="RRUKTFQHHMT"/>
+        </CpSlice>
+      </ParmContainer>
+    </CpSlice>
+    <UnsteadyGroupCount>1</UnsteadyGroupCount>
+    <Unsteady_Group>
+      <NumberOfComponents>2</NumberOfComponents>
+      <Component>
+        <CompID>QUJLPUNSWF</CompID>
+        <SurfIndex>1</SurfIndex>
+      </Component>
+      <Component>
+        <CompID>QUJLPUNSWF</CompID>
+        <SurfIndex>2</SurfIndex>
+      </Component>
+      <ParmContainer>
+        <ID>DJTQTDYCIN</ID>
+        <Name>Fixed_Group</Name>
+        <UnsteadyGroup>
+          <Ax Value="0.000000000000000000e+00" ID="EDFBPYDGUZB"/>
+          <Ay Value="0.000000000000000000e+00" ID="WUATOCYPTYR"/>
+          <Az Value="0.000000000000000000e+00" ID="PGEABVGYDCP"/>
+          <GeomPropertyType Value="0.000000000000000000e+00" ID="EQGEQNUUMWG"/>
+          <Ixx Value="0.000000000000000000e+00" ID="QNBJZREPPUX"/>
+          <Ixy Value="0.000000000000000000e+00" ID="AENZXRRJVRT"/>
+          <Ixz Value="0.000000000000000000e+00" ID="DBJPYGKUFPK"/>
+          <Iyy Value="0.000000000000000000e+00" ID="PMHDBBQBZAI"/>
+          <Iyz Value="0.000000000000000000e+00" ID="QRWOXUXPJHO"/>
+          <Izz Value="0.000000000000000000e+00" ID="BVSFNYPXLDD"/>
+          <Mass Value="0.000000000000000000e+00" ID="BGJMYRENMSP"/>
+          <Ox Value="0.000000000000000000e+00" ID="NNVBNUJDVIQ"/>
+          <Oy Value="0.000000000000000000e+00" ID="MJHQDOJMEPD"/>
+          <Oz Value="0.000000000000000000e+00" ID="MIWQGXVHMSX"/>
+          <RPM Value="0.000000000000000000e+00" ID="QIHVRTHPRAV"/>
+          <RotorDia Value="0.000000000000000000e+00" ID="MTITKZMFSII"/>
+          <Rx Value="0.000000000000000000e+00" ID="GAVNQCUNBVA"/>
+          <Ry Value="0.000000000000000000e+00" ID="AMLXNIILMXA"/>
+          <Rz Value="0.000000000000000000e+00" ID="RPWONLUFHUY"/>
+          <Vx Value="0.000000000000000000e+00" ID="GIIIKAKULHR"/>
+          <Vy Value="0.000000000000000000e+00" ID="HGLDGDXGUXD"/>
+          <Vz Value="0.000000000000000000e+00" ID="ENDPHZIOCUA"/>
+        </UnsteadyGroup>
+      </ParmContainer>
+    </Unsteady_Group>
+  </VSPAEROSettings>
+  <VariablePresets/>
+  <Modes/>
+  <CFDMeshSettings>
+    <FarGeomID/>
+    <ModeID/>
+    <ParmContainer>
+      <ID>BICREMJPCB</ID>
+      <Name>CFDMeshSettings</Name>
+      <DrawMesh>
+        <ColorReasonFlag Value="0.000000000000000000e+00" ID="EPVKHFIEHWP"/>
+        <ColorTagsFlag Value="1.000000000000000000e+00" ID="DSJFLPLTRDO"/>
+        <DrawBadElementsFlag Value="1.000000000000000000e+00" ID="MHNHZSZWFRU"/>
+        <DrawBorderFlag Value="0.000000000000000000e+00" ID="GNXONZVHQDJ"/>
+        <DrawCurveFlag Value="1.000000000000000000e+00" ID="UMMEOQTYPQF"/>
+        <DrawFarField Value="1.000000000000000000e+00" ID="VBSMUKRFCNN"/>
+        <DrawFarFieldPreview Value="1.000000000000000000e+00" ID="ZHHAKTJWWMJ"/>
+        <DrawIsectFlag Value="0.000000000000000000e+00" ID="JBQRSHNBRVI"/>
+        <DrawJoinFlag Value="0.000000000000000000e+00" ID="YSXDVBEDFDF"/>
+        <DrawMeshFlag Value="1.000000000000000000e+00" ID="NGLUVRMVLNZ"/>
+        <DrawPntsFlag Value="1.000000000000000000e+00" ID="LIDLIQWUZOH"/>
+        <DrawSourceWake Value="1.000000000000000000e+00" ID="ZKHCSNACLCA"/>
+        <DrawSymmetryPlane Value="1.000000000000000000e+00" ID="OUGKLPJVXSJ"/>
+        <DrawWake Value="1.000000000000000000e+00" ID="CGCEATLBPYA"/>
+      </DrawMesh>
+      <ExportCFD>
+        <DAT_Export Value="1.000000000000000000e+00" ID="SKOSHIEOXZR"/>
+        <FACET_Export Value="1.000000000000000000e+00" ID="OKUYUNAXYMS"/>
+        <GMSH_Export Value="1.000000000000000000e+00" ID="GPTQVGZMZUO"/>
+        <KEY_Export Value="1.000000000000000000e+00" ID="NBNNUGPGPQF"/>
+        <OBJ_Export Value="1.000000000000000000e+00" ID="ABJUYXYMWUO"/>
+        <POGS_Export Value="0.000000000000000000e+00" ID="IASUIZUPPUC"/>
+        <POLY_Export Value="1.000000000000000000e+00" ID="DJXHBKHBHBN"/>
+        <STL_Export Value="1.000000000000000000e+00" ID="HTKRYGEQEHM"/>
+        <TKEY_Export Value="1.000000000000000000e+00" ID="BRDCDQAIVPC"/>
+        <TRI_Export Value="1.000000000000000000e+00" ID="KYKQNTEAMQN"/>
+        <VSPGEOM_Export Value="1.000000000000000000e+00" ID="ZPFUKIPDSYV"/>
+      </ExportCFD>
+      <FarField>
+        <FarAbsSize Value="0.000000000000000000e+00" ID="GIXBWZAQJXT"/>
+        <FarComp Value="0.000000000000000000e+00" ID="YMOUAWUEKLP"/>
+        <FarHeight Value="4.000000000000000000e+00" ID="DNZXEDTUFED"/>
+        <FarLength Value="4.000000000000000000e+00" ID="XVYIPGIDERD"/>
+        <FarManualLoc Value="0.000000000000000000e+00" ID="GFJIUOVZWIV"/>
+        <FarMesh Value="0.000000000000000000e+00" ID="UWKIMFCDORO"/>
+        <FarWidth Value="4.000000000000000000e+00" ID="EKXBWSOUHXF"/>
+        <FarXLocation Value="0.000000000000000000e+00" ID="YPZQHEGMGBS"/>
+        <FarXScale Value="4.000000000000000000e+00" ID="QAJZHJJXMWT"/>
+        <FarYLocation Value="0.000000000000000000e+00" ID="BKFGPMSNYZZ"/>
+        <FarYScale Value="4.000000000000000000e+00" ID="XVSUAXETFMW"/>
+        <FarZLocation Value="0.000000000000000000e+00" ID="FGRFYITEFRA"/>
+        <FarZScale Value="4.000000000000000000e+00" ID="YQISKLVQMEA"/>
+        <HalfMesh Value="0.000000000000000000e+00" ID="ICFZKLUNFXK"/>
+        <SymmetrySplitting Value="0.000000000000000000e+00" ID="WQUUYVJNENJ"/>
+      </FarField>
+      <Global>
+        <ConvertToQuadsFlag Value="0.000000000000000000e+00" ID="FNIUGTMCXGY"/>
+        <CubicSurfTolerance Value="9.999999999999999547e-07" ID="GFNPEKDMWRY"/>
+        <DegenSet Value="-1.000000000000000000e+00" ID="FKNBBCVKSZD"/>
+        <DemoteSurfsCubicFlag Value="0.000000000000000000e+00" ID="ZHEPXGNNBWJ"/>
+        <HighOrderElementFlag Value="0.000000000000000000e+00" ID="ULFYVWRPQQZ"/>
+        <IntersectSubSurfs Value="1.000000000000000000e+00" ID="UHUZHEYBLSG"/>
+        <POGSNRef Value="0.000000000000000000e+00" ID="BRHCOHILAQT"/>
+        <ParallelMeshFlag Value="1.000000000000000000e+00" ID="QQBTKYBDWTN"/>
+        <RelCurveTol Value="5.000000000000000104e-03" ID="UKDUFBZMTLD"/>
+        <Set Value="1.000000000000000000e+00" ID="HCMPLREGANB"/>
+        <SplitJoinSurfsFlag Value="0.000000000000000000e+00" ID="GZCSMHYMAGL"/>
+        <TopoInteriorFlag Value="1.000000000000000000e+00" ID="HCMANLMKAUZ"/>
+        <UseMode Value="0.000000000000000000e+00" ID="QIDKMQYNKKN"/>
+      </Global>
+    </ParmContainer>
+  </CFDMeshSettings>
+  <SurfaceIntersectSettings>
+    <ModeID/>
+    <ParmContainer>
+      <ID>YYOVRKEROL</ID>
+      <Name>SurfaceIntersectSettings</Name>
+      <DrawMesh>
+        <ColorReasonFlag Value="0.000000000000000000e+00" ID="BXXDKDXZBQL"/>
+        <ColorTagsFlag Value="1.000000000000000000e+00" ID="NGWMIMOKHGL"/>
+        <DrawBorderFlag Value="1.000000000000000000e+00" ID="IOFQEBMMAHQ"/>
+        <DrawCubicFlag Value="1.000000000000000000e+00" ID="MUWHQDQDXUL"/>
+        <DrawCurveFlag Value="1.000000000000000000e+00" ID="GLHKURZFXLX"/>
+        <DrawIsectFlag Value="1.000000000000000000e+00" ID="XBCQEKXLBAX"/>
+        <DrawJoinFlag Value="1.000000000000000000e+00" ID="QJFAYSZBFLI"/>
+        <DrawMeshFlag Value="1.000000000000000000e+00" ID="CPRFZISQYTI"/>
+        <DrawPntsFlag Value="1.000000000000000000e+00" ID="GSJERVVCAGS"/>
+        <DrawRawFlag Value="0.000000000000000000e+00" ID="ROKBXJPNCYA"/>
+        <DrawSourceWake Value="1.000000000000000000e+00" ID="MMLJUREASQH"/>
+      </DrawMesh>
+      <ExportIntersect>
+        <CADLabelDelim Value="0.000000000000000000e+00" ID="TZDGFDNNZBH"/>
+        <CADLabelID Value="1.000000000000000000e+00" ID="CHUSNSWPOIO"/>
+        <CADLabelName Value="1.000000000000000000e+00" ID="RVEIRNSPNXY"/>
+        <CADLabelSplitNo Value="1.000000000000000000e+00" ID="TKRRIVMKQVN"/>
+        <CADLabelSurfNo Value="1.000000000000000000e+00" ID="FBKQPLJAFHN"/>
+        <CADLenUnit Value="4.000000000000000000e+00" ID="FBDMJBKPYGR"/>
+        <IGES_Export Value="1.000000000000000000e+00" ID="TWOGUDQZGHK"/>
+        <STEPMergePoints Value="0.000000000000000000e+00" ID="CGGMKSQCDYB"/>
+        <STEPRepresentation Value="1.000000000000000000e+00" ID="QCBAGDSJMAF"/>
+        <STEPTol Value="9.999999999999999547e-07" ID="MAWSLNZQTDR"/>
+        <STEP_Export Value="1.000000000000000000e+00" ID="AAJRUQIQIBP"/>
+      </ExportIntersect>
+      <FarField>
+        <FarComp Value="0.000000000000000000e+00" ID="WXPIWSONLZR"/>
+        <FarMesh Value="0.000000000000000000e+00" ID="DKFNVJRETBC"/>
+        <HalfMesh Value="0.000000000000000000e+00" ID="CXYMZUNPGMA"/>
+        <SymmetrySplitting Value="0.000000000000000000e+00" ID="KSDJMUCSVAC"/>
+      </FarField>
+      <Global>
+        <ConvertToQuadsFlag Value="0.000000000000000000e+00" ID="WYMLBGHTCMW"/>
+        <CubicSurfTolerance Value="9.999999999999999547e-07" ID="ZUWSRVZGJRC"/>
+        <DegenSet Value="-1.000000000000000000e+00" ID="GWWCTWWPFRS"/>
+        <DemoteSurfsCubicFlag Value="0.000000000000000000e+00" ID="YQPQCRQWYBX"/>
+        <HighOrderElementFlag Value="0.000000000000000000e+00" ID="IVCNXRQRLSR"/>
+        <IntersectSubSurfs Value="1.000000000000000000e+00" ID="URGKPFLMRXF"/>
+        <ParallelMeshFlag Value="1.000000000000000000e+00" ID="LDEHBLTRLQT"/>
+        <Set Value="1.000000000000000000e+00" ID="AQTMEJNFUMJ"/>
+        <SplitJoinSurfsFlag Value="0.000000000000000000e+00" ID="IRTLFNYXVXU"/>
+        <UseMode Value="0.000000000000000000e+00" ID="JCTWADOXDPO"/>
+      </Global>
+    </ParmContainer>
+  </SurfaceIntersectSettings>
+  <CFDGridDensity>
+    <ParmContainer>
+      <ID>BBZSUQKBVT</ID>
+      <Name>CFDGridDensity</Name>
+      <CFDGridDensity>
+        <BaseAbsRel Value="0.000000000000000000e+00" ID="SKQJKSMJVMF"/>
+        <BaseLen Value="5.000000000000000000e-01" ID="ROGEQSOWDDO"/>
+        <BaseLenFrac Value="1.000000000000000021e-02" ID="VGABYMPZIXX"/>
+        <FarAbsRel Value="0.000000000000000000e+00" ID="ZSUMHDWCBNQ"/>
+        <FarFrac Value="2.000000000000000000e+00" ID="VNGZBMOOPNQ"/>
+        <FarMaxGapAbsRel Value="0.000000000000000000e+00" ID="VIKRSLPMWSO"/>
+        <FarMaxGapFrac Value="5.000000000000000278e-02" ID="GGFUWJGPANF"/>
+        <FarNCircSeg Value="1.600000000000000000e+01" ID="YGVQMEQCDPG"/>
+        <GrowRatio Value="1.300000000000000044e+00" ID="HSVKXYYSXYB"/>
+        <MaxFar Value="2.000000000000000000e+00" ID="ZTZKZIUZAGR"/>
+        <MaxFarGap Value="2.000000000000000042e-02" ID="KOBWOJZHBLY"/>
+        <MaxGap Value="5.000000000000000104e-03" ID="BTNPUDKNIIY"/>
+        <MaxGapAbsRel Value="0.000000000000000000e+00" ID="ZQROYFSFHWD"/>
+        <MaxGapFrac Value="5.000000000000000278e-02" ID="KLEFAZXTJBB"/>
+        <MinAbsRel Value="0.000000000000000000e+00" ID="DBIDNYQOTKK"/>
+        <MinFrac Value="5.000000000000000278e-02" ID="YWLVNYYHTZC"/>
+        <MinLen Value="2.500000000000000139e-02" ID="WBXGPQZEVAD"/>
+        <NCircSeg Value="1.600000000000000000e+01" ID="QCLFPSRWWOB"/>
+        <NWidthSeg Value="1.000000000000000000e+00" ID="OFANXMYDWWI"/>
+        <RigorLimit Value="0.000000000000000000e+00" ID="TLMCWKKXBXX"/>
+        <WidthLimit Value="1.000000000000000000e+00" ID="MXDXWGUUGZK"/>
+      </CFDGridDensity>
+    </ParmContainer>
+  </CFDGridDensity>
+  <StructureMgr>
+    <ParmContainer>
+      <ID>DARLDENKKW</ID>
+      <Name>Default</Name>
+      <Struct>
+        <CurrStructIndex Value="-1.000000000000000000e+00" ID="NWZNCEMGTAK"/>
+      </Struct>
+    </ParmContainer>
+  </StructureMgr>
+  <GeometryAnalysisMgr/>
+  <ClippingMgr>
+    <ParmContainer>
+      <ID>ZOGWTYBBLE</ID>
+      <Name>ClippingMgr</Name>
+      <Clipping>
+        <XGTClip Value="1.000000000000000000e+00" ID="WSGQQEUQLJM"/>
+        <XGTClipFlag Value="0.000000000000000000e+00" ID="YSTCSTVTBED"/>
+        <XLTClip Value="-1.000000000000000000e+00" ID="DDKNBARTYTA"/>
+        <XLTClipFlag Value="0.000000000000000000e+00" ID="IXWCEMJHKTE"/>
+        <YGTClip Value="1.000000000000000000e+00" ID="SAUKSYIRSFX"/>
+        <YGTClipFlag Value="0.000000000000000000e+00" ID="YSJUKDKVTRB"/>
+        <YLTClip Value="-1.000000000000000000e+00" ID="KVSBKNLMYGP"/>
+        <YLTClipFlag Value="0.000000000000000000e+00" ID="NSEFKNOSPKL"/>
+        <ZGTClip Value="1.000000000000000000e+00" ID="SVLRVRRMPHE"/>
+        <ZGTClipFlag Value="0.000000000000000000e+00" ID="GUONPMRBRGC"/>
+        <ZLTClip Value="-1.000000000000000000e+00" ID="SVBFYVHMEDZ"/>
+        <ZLTClipFlag Value="0.000000000000000000e+00" ID="FUONYJRZVQU"/>
+      </Clipping>
+    </ParmContainer>
+  </ClippingMgr>
+  <WaveDragMgr>
+    <ParmContainer>
+      <ID>ORKFAYLSPA</ID>
+      <Name>WaveDragSettings</Name>
+      <WaveDrag>
+        <AreaPlotType Value="0.000000000000000000e+00" ID="WITLFEJDYAM"/>
+        <MachNumber Value="1.500000000000000000e+00" ID="VNGOGARMPIE"/>
+        <NumRotSects Value="1.000000000000000000e+01" ID="WEBQLLOYGYD"/>
+        <NumSlices Value="2.000000000000000000e+01" ID="URNJYQMFJSO"/>
+        <PlaneFlag Value="0.000000000000000000e+00" ID="UGGOGHLGGUR"/>
+        <PointPlotFlag Value="1.000000000000000000e+00" ID="FDKHXWZWUIV"/>
+        <RefFlag Value="0.000000000000000000e+00" ID="RSWELJZOVMB"/>
+        <SelBodyIndex Value="0.000000000000000000e+00" ID="AJYROQPWHDD"/>
+        <SelSetIndex Value="1.000000000000000000e+00" ID="AWNGBWVLGHB"/>
+        <SlicingLoc Value="0.000000000000000000e+00" ID="GIEGDWDRIOP"/>
+        <Sref Value="1.000000000000000000e+02" ID="NCYMVLRYAIZ"/>
+        <SymmFlag Value="1.000000000000000000e+00" ID="ZQTGYYHXKHT"/>
+        <ThetaIndex Value="1.000000000000000000e+00" ID="AHVRMVDQIPU"/>
+        <UseMode Value="0.000000000000000000e+00" ID="ZPIXIMUYYLA"/>
+      </WaveDrag>
+    </ParmContainer>
+    <ReferenceGeomID/>
+    <ModeID/>
+    <FlowSS_List/>
+  </WaveDragMgr>
+  <ParasiteDragMgr>
+    <ParmContainer>
+      <ID>DBVZSTRZVE</ID>
+      <Name>ParasiteDragSettings</Name>
+      <ParasiteDrag>
+        <Alt Value="2.000000000000000000e+04" ID="YHGCOVEJFWA"/>
+        <AltLengthUnit Value="0.000000000000000000e+00" ID="TILGOEOPRBO"/>
+        <DeltaTemp Value="0.000000000000000000e+00" ID="JHBXEIKVHJM"/>
+        <Density Value="1.266412590332830759e-03" ID="XOYANWZEOZY"/>
+        <DynaVisc Value="3.323942381921151671e-07" ID="IFSXNDTOYZE"/>
+        <ExcresType Value="0.000000000000000000e+00" ID="KGQNIUIMWWO"/>
+        <ExcresVal Value="0.000000000000000000e+00" ID="TAAMIXYOKKJ"/>
+        <ExportSubCompFlag Value="0.000000000000000000e+00" ID="XNMMOOWQUBB"/>
+        <FreestreamType Value="0.000000000000000000e+00" ID="BVSKHZZMOYC"/>
+        <LamCfEqnType Value="0.000000000000000000e+00" ID="YFYOEOOAYUY"/>
+        <LengthUnit Value="4.000000000000000000e+00" ID="RPTSFZCTBSU"/>
+        <Mach Value="4.822255386125843812e-01" ID="DHHHGVYIRVG"/>
+        <Pres Value="9.724938058607042421e+02" ID="ZYBKLQNQLCY"/>
+        <PresUnit Value="0.000000000000000000e+00" ID="PMIEITIOBHH"/>
+        <Re_L Value="1.904985774153036764e+06" ID="VKSYTSBWOAW"/>
+        <RefFlag Value="0.000000000000000000e+00" ID="WTWMSLORDAL"/>
+        <Set Value="1.000000000000000000e+00" ID="ZKQWBDVXRMG"/>
+        <SortBy Value="0.000000000000000000e+00" ID="LOUKAENYELN"/>
+        <SpecificHeatRatio Value="1.399999999999999911e+00" ID="MPLVHWSZRFF"/>
+        <Sref Value="1.000000000000000000e+02" ID="CQULRREOWMM"/>
+        <Temp Value="-1.232320000000003724e+01" ID="FPPAAZCUCPX"/>
+        <TempUnit Value="2.000000000000000000e+00" ID="AOUWZGTXKHK"/>
+        <TurbCfEqnType Value="1.000000000000000000e+01" ID="CSVTPWPPDTW"/>
+        <UseModeMassFlag Value="0.000000000000000000e+00" ID="BZTWJMZURJB"/>
+        <Vinf Value="5.000000000000000000e+02" ID="VALXIVJHQPP"/>
+        <VinfUnitType Value="0.000000000000000000e+00" ID="DNBGDBYXQHD"/>
+      </ParasiteDrag>
+    </ParmContainer>
+    <ReferenceGeomID/>
+    <ModeID/>
+    <Excrescence>
+      <NumExcres>0</NumExcres>
+    </Excrescence>
+  </ParasiteDragMgr>
+  <AeroStructMgr>
+    <ParmContainer>
+      <ID>IWGVQDXNRL</ID>
+      <Name>AeroStructSettings</Name>
+      <AeroStructure>
+        <CurrStructAssyIndex Value="-1.000000000000000000e+00" ID="YPFBOTDWXIW"/>
+        <DynamicPressure Value="0.000000000000000000e+00" ID="NPELBLXWGSP"/>
+      </AeroStructure>
+    </ParmContainer>
+  </AeroStructMgr>
+  <Background3D>
+    <Num_of_Background3Ds>0</Num_of_Background3Ds>
+  </Background3D>
+  <ProjectionMgr>
+    <TargetSetIndex>1</TargetSetIndex>
+    <BoundarySetIndex>1</BoundarySetIndex>
+    <ModeID/>
+    <TargetGeomID/>
+    <BoundaryGeomID/>
+    <DirectionGeomID/>
+  </ProjectionMgr>
+  <VehicleModes>
+    <CompGeomModeID/>
+    <MassPropModeID/>
+    <DegenGeomModeID/>
+    <PlanarSlicesModeID/>
+    <ExportModeID/>
+  </VehicleModes>
+  <SetNames>
+    <Set>All</Set>
+    <Set>Shown</Set>
+    <Set>Not_Shown</Set>
+    <Set>Set_0</Set>
+    <Set>Set_1</Set>
+    <Set>Set_2</Set>
+    <Set>Set_3</Set>
+    <Set>Set_4</Set>
+    <Set>Set_5</Set>
+    <Set>Set_6</Set>
+    <Set>Set_7</Set>
+    <Set>Set_8</Set>
+    <Set>Set_9</Set>
+    <Set>Set_10</Set>
+    <Set>Set_11</Set>
+    <Set>Set_12</Set>
+    <Set>Set_13</Set>
+    <Set>Set_14</Set>
+    <Set>Set_15</Set>
+    <Set>Set_16</Set>
+    <Set>Set_17</Set>
+    <Set>Set_18</Set>
+    <Set>Set_19</Set>
+  </SetNames>
+  <SetAttrs/>
+</Vsp_Geometry>

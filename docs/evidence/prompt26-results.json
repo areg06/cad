@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "kind": "actual native solver reruns and independent raw text/report comparison; no physical validation",
+  "jobs": [
+    {
+      "name": "baseline",
+      "job_id": "4ebf5f51-9a05-47ef-8b86-8ce902e19d77",
+      "source": "979aa77453401783edb9ef9ae90270823bcaa211659feaed60d4ea0e1520d6f1",
+      "points": [
+        {
+          "alpha_deg": 0,
+          "CLtot": 0.0,
+          "CDi": 0.0,
+          "CDo": 0.01782061032,
+          "CMytot": 0.0,
+          "numerical_status": "not_run"
+        },
+        {
+          "alpha_deg": 2,
+          "CLtot": 0.166444742801,
+          "CDi": 0.001262336256,
+          "CDo": 0.017985015242,
+          "CMytot": 0.012547358949,
+          "numerical_status": "passed"
+        },
+        {
+          "alpha_deg": 4,
+          "CLtot": 0.332570323268,
+          "CDi": 0.00504428462,
+          "CDo": 0.018476406522,
+          "CMytot": 0.025035212006,
+          "numerical_status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "twisted",
+      "job_id": "bc7e670a-18a4-4ffb-891b-bcbc78934df6",
+      "source": "62d5efc03503d243ebd8de7576e216dea2c9732a941b2417e596bf87d5f6cd0a",
+      "points": [
+        {
+          "alpha_deg": 0,
+          "CLtot": -0.103560220369,
+          "CDi": 0.000811635821,
+          "CDo": 0.017971744729,
+          "CMytot": 0.028421220952,
+          "numerical_status": "passed"
+        },
+        {
+          "alpha_deg": 2,
+          "CLtot": 0.059339032358,
+          "CDi": 0.000378327231,
+          "CDo": 0.017932130529,
+          "CMytot": -0.002846196521,
+          "numerical_status": "passed"
+        },
+        {
+          "alpha_deg": 4,
+          "CLtot": 0.22224425035,
+          "CDi": 0.002340093209,
+          "CDo": 0.01820765185,
+          "CMytot": -0.035144488043,
+          "numerical_status": "passed"
+        }
+      ]
+    }
+  ],
+  "wing_raw_coefficients_checked": 42,
+  "xfoil_failed_points": 3,
+  "xfoil_converged_points_independently_checked": 4,
+  "report": "/Users/aregkhachatryan/Desktop/CAD/output/pdf/aerodynamic-comparison",
+  "current_geometry_basis": "unverified snapshot; no live CAD used in this script"
+}

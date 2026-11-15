@@ -1642,3 +1642,82 @@ CDo is documented empirical local turbulent-friction/lift-dependent correction;
 no XFOIL coupling or unknown aircraft parasite parts added. No aircraft/flight
 validation, new panel or physical print-fit acceptance. Existing22 open cases
 remain. Next eligible prompt:26.
+
+## Prompt 26 - Actual aerodynamic results browser and comparison reports
+
+Date:2026-11-15. Status:PASS for the digital results/comparison gate.
+Prerequisite25 committedf030dc9. Physical accuracy remains unestablished.
+
+Changed: bounded host-free accepted-study loader/view/conversion contracts,
+scientific plots and verified local PDF/JSON/CSV/raw bundles, modeless FreeCAD
+browser/menu command, native manual/API macro, independent solver/report script,
+eight portable tests, actual two-wing sweeps, workflow and evidence records.
+
+- PASS(actual solver data): fresh baseline and sweep10/dihedral5/tip-twist-3deg
+  wing cases both run0/2/4deg in the pinned3.56.0/7.2.2 worker, one at a time.
+  All42 coefficients match independently parsed native model.polar exactly.
+  At4deg CLtot0.332570323268 versus0.222244250350. Chosen34m/s/fluid properties,
+  Re(MAC)380173.987556/Mach0.1 and S0.176m2/MAC0.163333m are retained assumptions.
+  The3-point twisted history differs slightly from25's single4deg run; actual
+  outputs preserved separately. Baseline0deg limited check remains not_run.
+- PASS(recorded actual XFOIL): independent raw polar confirms absent0/1/2deg
+  converged rows and four actual3/4/5/6deg rows. Null coefficients, failure reasons
+  and plot gaps/explicit nonconverged markers survive, without fitted smoothing.
+- PASS(contracts/bounds): read only two selected studies; bounded immediate
+  discovery, metadata/data/inventory sizes, no linked raw files, exact captured
+  input/artifact/receipt hashes, finite mandatory coefficients/aligned arrays.
+  Failed/incomplete/altered studies have no accepted numeric view. Raw retained;
+  only plotted distributions are downsampled,240points/series with gap handling.
+- PASS(conventions/provenance):2D/3D overlays refuse. Native references default;
+  explicit wing area/MAC scaling requires common axes/moment origin, retains raw
+  and display values plus formula/factors. Other imports/origins require explicit
+  conversion implementations. CDi/CDiw are alternate induced reports; empirical
+  CDo is not renamed isolated profile/aircraft parasite drag. Missing components
+  say unavailable. No physical validation, flight limits or uncertainty invented.
+- PASS(actual native API): managed source edit1100→1200mm marks geometry STALE;
+  native Undo restores exact canonical revision/hash and CURRENT GEOMETRY. Qt
+  widget API checks prove pending typed names clear old values/disable export,
+  explicit Read loads both, index navigation stays synchronized and unknown names
+  refuse. Final run lifetime peak RSS820068352bytes; not a cap/system-pressure test.
+- PASS(Terra actual manual controls): fresh native full comparison, factor1
+  reference conversion, exact values, plots and two-study PDF/raw button export;
+  XFOIL failed points/gaps, worker failure, incomplete data, mixed-method refusal;
+  manual span Apply→STALE and Undo→CURRENT, close/reopen retains imported studies.
+  Final focused pass verifies pending selection clears old results/export is
+  disabled, Read and Previous/Next work, INCOMPLETE DATA stays in the header.
+  These manual observations are separate from scripted native/offscreen checks.
+- PASS(reports): raw/native text vs both scripted and native-button exported
+  values independently checked42/42. Missing-output/stale/raw-change fixtures
+  are explicitly injected, not solver passes. Existing output folder preserved,
+  changed raw source aborts staged export. Final9-page PDF Poppler-rendered and
+  visually reviewed; real conditions, separate drag, sampled plots, values and
+  original-byte hash provenance fit. Full raw A/B inputs/outputs remain in bundle.
+- PASS(checks/preservation):132core checks in developer3.13.0, embedded3.13.18
+  and isolated3.13.0 worker;3SDK checks.150Python files Ruff/format/3.10syntax,
+  new macro syntax and diff checks pass.110saved files/4746813bytes/hash inventory.
+  Original source pair unchanged, global preferences exact original SHA43a93944…
+  78e406/mode420 restored, actual Quit/exit0. Strict deep FreeCAD signature0 after
+  preserving only signature-reported added __pycache__/*.pyc in three144-file
+  archive batches across five launches; no signed original resources edited.
+
+Failure history: first native pass could not operate the noneditable selector
+through attempted AX/keyboard actions; replaced by editable names plus Read and
+Previous/Next. New pending-selection native tests exposed text-signal ordering
+and an unsynchronized typed-alias index; both corrected, offscreen mocked-source
+checks labelled separately, final actual native API and Terra guard/navigation
+pass. Earlier partial/failed runs remain qualified in evidence, not called passes.
+
+Evidence: prompt26-results, reports, native-ui, widget-contract, core-developer/
+embedded/worker, sdk, artifacts and host-preservation JSON;
+[workflow and limitations](results-comparison.md),
+[actual studies](../examples/results-comparison/README.md),
+docs/assets/prompt26-results-comparison.png. Local deliverable:
+output/pdf/aerodynamic-comparison/comparison.pdf with full companion bundle.
+
+Limits: read-only browser, not a solver launch form; only known adapters/native
+conventions and explicit same-origin wing reference scaling. A closed source is
+UNVERIFIED and an exported settings snapshot is not a live settings pass. Trusted
+local receipts/hashes provide integrity, not external authentication. Source/UI
+safe-profile requirement and22's existing open physical/accessibility/HTML cases
+remain. No experimental/aircraft validation, publication/upload/manufacturing.
+Next eligible prompt:27.

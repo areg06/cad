@@ -1,0 +1,156 @@
+"""Native stale/Undo check, then observe Terra's real browser controls separately."""
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import hashlib
+import json
+import os
+import time
+import traceback
+from dataclasses import replace
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+import FreeCAD as App
+
+root, work = Path(os.environ["AWB_SOURCE_ROOT"]), Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.analysis_results import load_study, source_status
+from aeroworkbench.adapters.freecad import panel, results_panel
+from aeroworkbench.adapters.freecad.host import diagnostics
+from aeroworkbench.adapters.freecad.printing import source_snapshot
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.adapters.process_metrics import own_process_memory
+from aeroworkbench.commands.editing import ApplyEdits, EditWing, Undo
+from aeroworkbench.commands.inspection import Dispatcher, GetProjectState
+from aeroworkbench.commands.persistence import OpenProject
+from aeroworkbench.domain.model import Project
+
+report = {"status": "CAPTURING", "kind": "native API stale/Undo checks plus separately observed UI actions",
+          "host": diagnostics(), "pid": os.getpid(), "observations": [], "commands": []}
+service = create_dispatcher()
+timer = QtCore.QTimer(Gui.getMainWindow())
+timer.setInterval(500)
+started = time.monotonic()
+last = None
+document = None
+original_execute = Dispatcher.execute
+
+
+def execute(request):
+    result = service.execute(request)
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def audit(self, request):
+    result = original_execute(self, request)
+    if type(request).__name__ not in ("GetProjectState", "InspectSelection"):
+        report["commands"].append({"request": type(request).__name__, "result": result.to_dict()})
+    return result
+
+
+def dump():
+    report["memory"] = own_process_memory()
+    (work / "observations.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
+def poll():
+    global last
+    try:
+        browser = results_panel._browser
+        if browser is None:
+            return
+        state = {"visible": browser.dialog.isVisible(), "a": browser.a.currentText(),
+                 "b": browser.b.currentText(), "normalization": browser.normalize.isChecked(),
+                 "tab": browser.tabs.currentIndex(), "status": browser.state.text(),
+                 "values": browser.values.toPlainText(), "details": browser.details.toPlainText(),
+                 "source": source_snapshot(document) if document and document.Name in App.listDocuments() else None,
+                 "export_enabled": browser.export.isEnabled(), "output": browser.output.text()}
+        key = json.dumps(state, sort_keys=True)
+        if key != last:
+            last = key
+            state["elapsed_s"] = time.monotonic() - started
+            report["observations"].append(state)
+            report["observations"] = report["observations"][-128:]
+            dump()
+    except Exception:
+        report["observer_error"] = traceback.format_exc()
+        dump()
+
+
+def begin():
+    global document
+    try:
+        Gui.activateWorkbench("AeroWorkbench")
+        execute(OpenProject(str(work / "source/release.FCStd")))
+        document = App.ActiveDocument
+        study = load_study(root / "examples/results-comparison/baseline")
+        current, unknown = results_panel.live_sources()
+        assert source_status(study, current, unknown).startswith("CURRENT GEOMETRY")
+        original = Project.from_json(document.AeroProject.ProjectJSON)
+        component = original.geometry.components[0]
+        changed = replace(component, parameters=replace(component.parameters, total_span_mm=1200))
+        execute(ApplyEdits((EditWing(changed),), expected_revision=original.geometry.id))
+        current, unknown = results_panel.live_sources()
+        stale = source_status(study, current, unknown)
+        assert stale.startswith("STALE"), stale
+        execute(Undo(expected_revision=execute(GetProjectState()).revision.id))
+        current, unknown = results_panel.live_sources()
+        restored = source_status(study, current, unknown)
+        assert restored.startswith("CURRENT GEOMETRY"), restored
+        assert Project.from_json(document.AeroProject.ProjectJSON).geometry == original.geometry
+        report["native_api"] = {"status": "PASS", "stale_after_real_CAD_edit": stale,
+                                "exact_revision_after_Undo": restored,
+                                "geometry_restored": True}
+        report["before_manual"] = source_snapshot(document)
+        # Scripted native widget API checks, separate from Terra's later actions.
+        controls = results_panel.ResultsBrowser(Gui.getMainWindow())
+        controls.root.setText(str(work / "cases"))
+        controls.load()
+        assert len(controls.studies) == 1 and controls.export.isEnabled()
+        controls.b.lineEdit().setText("02-twisted")
+        assert not controls.export.isEnabled() and not controls.views
+        assert "Read selected studies" in controls.state.text()
+        controls.select()
+        assert len(controls.studies) == 2 and controls.export.isEnabled()
+        controls.b.setCurrentIndex(0)
+        assert len(controls.studies) == 1 and controls.export.isEnabled()
+        controls.a.lineEdit().setText("unknown-study-INJECTED")
+        controls.select()
+        assert not controls.export.isEnabled() and not controls.views
+        controls.dialog.deleteLater()
+        report["native_widget_api"] = {
+            "status": "PASS", "typed_selection_clears_previous_view_and_disables_export": True,
+            "explicit_read_loads_both": True, "index_navigation_loads_correctly": True,
+            "unknown_name_has_no_export": True,
+            "qualification": "scripted native Qt API checks, not manual actions"}
+        wing = next(o for o in document.Objects if getattr(o, "StableId", None) == component.id)
+        Gui.Selection.addSelection(wing)
+        Gui.activeDocument().activeView().viewAxonometric()
+        Gui.activeDocument().activeView().fitAll()
+        panel._form.load()
+        Dispatcher.execute = audit
+        timer.start()
+        dump()
+        (work / "ready").write_text("Terra may open Aerodynamic results and comparison from the menu")
+    except Exception:
+        report["status"] = "FAIL"
+        report["error"] = traceback.format_exc()
+        dump()
+
+
+def quitting():
+    timer.stop()
+    report["quit_observed"] = True
+    report["source_disk_sha256"] = hashlib.sha256((work / "source/release.FCStd").read_bytes()).hexdigest()
+    dump()
+
+
+timer.timeout.connect(poll)
+QtCore.QCoreApplication.instance().aboutToQuit.connect(quitting)
+QtCore.QTimer.singleShot(800, begin)

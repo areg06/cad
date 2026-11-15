@@ -1,0 +1,470 @@
+{
+  "status": "PASS",
+  "kind": "Terra actual native UI observations, with separately labelled native/scripted/offscreen checks",
+  "full_manual_run": "manual-02",
+  "focused_final_run": "manual-05",
+  "native_api": {
+    "status": "PASS",
+    "stale_after_real_CAD_edit": "STALE - live geometry/revision differs from this result",
+    "exact_revision_after_Undo": "CURRENT GEOMETRY - exact live revision and geometry hash",
+    "geometry_restored": true
+  },
+  "native_widget_api": {
+    "status": "PASS",
+    "typed_selection_clears_previous_view_and_disables_export": true,
+    "explicit_read_loads_both": true,
+    "index_navigation_loads_correctly": true,
+    "unknown_name_has_no_export": true,
+    "qualification": "scripted native Qt API checks, not manual actions"
+  },
+  "observed_checks": {
+    "two_wings_exact_values": true,
+    "xfoil_failed_points_retained": true,
+    "mixed_methods_refuse_export": true,
+    "manual_CAD_edit_stale": true,
+    "current_after_undo": true,
+    "native_widget_guard": true,
+    "manual_pending_disables_export": true,
+    "incomplete_header": true
+  },
+  "manual_action_report": "Terra verified exact two-wing values, factor1 conversion, plots/export, XFOIL gap markers, failed and incomplete jobs, mixed method refusal, real span1200 STALE and Undo CURRENT; final typed-name guard/navigation/incomplete header verified.",
+  "manual_command_types": [
+    "ApplyEdits",
+    "Undo"
+  ],
+  "manual_observer_sha256": {
+    "manual-02": "928928f8ac7fbf21442518c819d5dccf8c32eb65c8340bab4be69548a7cc7355",
+    "manual-05": "7dd07b1b238cbf76cfb7a74a6ddcaa7b58bd71bff475c5a5f539b68ba167d3bf"
+  },
+  "qualified_failures": {
+    "manual-01": "partial pass only; noneditable selector inaccessible through attempted AX/keyboard; corrected with editable names/Read/Previous/Next",
+    "manual-03": "native test caught text-signal clearing a chosen item; fixed",
+    "manual-04": "native test caught typed alias retaining previous model index; fixed by synchronizing index with resolved name"
+  },
+  "physical_validation": "not_validated",
+  "state_observations": [
+    {
+      "a": "",
+      "b": "",
+      "normalization": false,
+      "tab": 0,
+      "status": "Load a study folder or its immediate parent. No solver is launched.",
+      "values": "",
+      "export_enabled": false,
+      "elapsed_s": 26.85147212492302
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "No study",
+      "normalization": false,
+      "tab": 0,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006",
+      "export_enabled": true,
+      "elapsed_s": 32.586960042011924
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "02-twisted",
+      "normalization": false,
+      "tab": 0,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006",
+      "export_enabled": true,
+      "elapsed_s": 35.87003204191569
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "02-twisted",
+      "normalization": false,
+      "tab": 0,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 87842e3e: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 02-twisted | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | passed | CLi=-0.103980240569, CLtot=-0.103560220369, CDi=0.000811635821, CDiw=0.000499358537, CDo=0.017971744729, CDtot=0.01878338055, CMytot=0.028421220952\nalpha=2 deg | passed | CLi=0.059547098332, CLtot=0.059339032358, CDi=0.000378327231, CDiw=0.000328020493, CDo=0.017932130529, CDtot=0.01831045776, CMytot=-0.002846196521\nalpha=4 deg | passed | CLi=0.223093221996, CLtot=0.22224425035, CDi=0.002340093209, CDiw=0.002101499651, CDo=0.01820765185, CDtot=0.020547745059, CMytot=-0.035144488043",
+      "export_enabled": true,
+      "elapsed_s": 36.41537054197397
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "02-twisted",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 87842e3e: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 02-twisted | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | passed | CLi=-0.103980240569, CLtot=-0.103560220369, CDi=0.000811635821, CDiw=0.000499358537, CDo=0.017971744729, CDtot=0.01878338055, CMytot=0.028421220952\nalpha=2 deg | passed | CLi=0.059547098332, CLtot=0.059339032358, CDi=0.000378327231, CDiw=0.000328020493, CDo=0.017932130529, CDtot=0.01831045776, CMytot=-0.002846196521\nalpha=4 deg | passed | CLi=0.223093221996, CLtot=0.22224425035, CDi=0.002340093209, CDiw=0.002101499651, CDo=0.01820765185, CDtot=0.020547745059, CMytot=-0.035144488043",
+      "export_enabled": true,
+      "elapsed_s": 39.84270774992183
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "02-twisted",
+      "normalization": true,
+      "tab": 2,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 87842e3e: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"dynamic_pressure\":\"each study retains its own explicit q; no flow equivalence inferred\",\"force_coefficient_factor\":1.0,\"formula\":\"C_force'=C_force*S/S_target; C_pitch'=C_pitch*S*MAC/(S_target*MAC_target)\",\"operation\":\"explicit common Sref/MAC scaling to first valid study\",\"pitch_coefficient_factor\":1.0,\"target_references\":{\"area_definition\":\"nominal projected span times mean root/tip chord before twist\",\"area_m2\":0.176,\"frame\":\"openvsp_aft_right_up\",\"mac_m\":0.1633333333333333,\"moment_reference_m\":[0.05,0,0],\"span_m\":1.1}}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 02-twisted | execution completed\nConversion: {\"dynamic_pressure\":\"each study retains its own explicit q; no flow equivalence inferred\",\"force_coefficient_factor\":1.0,\"formula\":\"C_force'=C_force*S/S_target; C_pitch'=C_pitch*S*MAC/(S_target*MAC_target)\",\"operation\":\"explicit common Sref/MAC scaling to first valid study\",\"pitch_coefficient_factor\":1.0,\"target_references\":{\"area_definition\":\"nominal projected span times mean root/tip chord before twist\",\"area_m2\":0.176,\"frame\":\"openvsp_aft_right_up\",\"mac_m\":0.1633333333333333,\"moment_reference_m\":[0.05,0,0],\"span_m\":1.1}}\nalpha=0 deg | passed | CLi=-0.103980240569, CLtot=-0.103560220369, CDi=0.000811635821, CDiw=0.000499358537, CDo=0.017971744729, CDtot=0.01878338055, CMytot=0.028421220952\nalpha=2 deg | passed | CLi=0.059547098332, CLtot=0.059339032358, CDi=0.000378327231, CDiw=0.000328020493, CDo=0.017932130529, CDtot=0.01831045776, CMytot=-0.002846196521\nalpha=4 deg | passed | CLi=0.223093221996, CLtot=0.22224425035, CDi=0.002340093209, CDiw=0.002101499651, CDo=0.01820765185, CDtot=0.020547745059, CMytot=-0.035144488043",
+      "export_enabled": true,
+      "elapsed_s": 42.34179174993187
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "02-twisted",
+      "normalization": true,
+      "tab": 1,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 87842e3e: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"dynamic_pressure\":\"each study retains its own explicit q; no flow equivalence inferred\",\"force_coefficient_factor\":1.0,\"formula\":\"C_force'=C_force*S/S_target; C_pitch'=C_pitch*S*MAC/(S_target*MAC_target)\",\"operation\":\"explicit common Sref/MAC scaling to first valid study\",\"pitch_coefficient_factor\":1.0,\"target_references\":{\"area_definition\":\"nominal projected span times mean root/tip chord before twist\",\"area_m2\":0.176,\"frame\":\"openvsp_aft_right_up\",\"mac_m\":0.1633333333333333,\"moment_reference_m\":[0.05,0,0],\"span_m\":1.1}}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 02-twisted | execution completed\nConversion: {\"dynamic_pressure\":\"each study retains its own explicit q; no flow equivalence inferred\",\"force_coefficient_factor\":1.0,\"formula\":\"C_force'=C_force*S/S_target; C_pitch'=C_pitch*S*MAC/(S_target*MAC_target)\",\"operation\":\"explicit common Sref/MAC scaling to first valid study\",\"pitch_coefficient_factor\":1.0,\"target_references\":{\"area_definition\":\"nominal projected span times mean root/tip chord before twist\",\"area_m2\":0.176,\"frame\":\"openvsp_aft_right_up\",\"mac_m\":0.1633333333333333,\"moment_reference_m\":[0.05,0,0],\"span_m\":1.1}}\nalpha=0 deg | passed | CLi=-0.103980240569, CLtot=-0.103560220369, CDi=0.000811635821, CDiw=0.000499358537, CDo=0.017971744729, CDtot=0.01878338055, CMytot=0.028421220952\nalpha=2 deg | passed | CLi=0.059547098332, CLtot=0.059339032358, CDi=0.000378327231, CDiw=0.000328020493, CDo=0.017932130529, CDtot=0.01831045776, CMytot=-0.002846196521\nalpha=4 deg | passed | CLi=0.223093221996, CLtot=0.22224425035, CDi=0.002340093209, CDiw=0.002101499651, CDo=0.01820765185, CDtot=0.020547745059, CMytot=-0.035144488043",
+      "export_enabled": true,
+      "elapsed_s": 44.841226333985105
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "02-twisted",
+      "normalization": true,
+      "tab": 1,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 87842e3e: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"dynamic_pressure\":\"each study retains its own explicit q; no flow equivalence inferred\",\"force_coefficient_factor\":1.0,\"formula\":\"C_force'=C_force*S/S_target; C_pitch'=C_pitch*S*MAC/(S_target*MAC_target)\",\"operation\":\"explicit common Sref/MAC scaling to first valid study\",\"pitch_coefficient_factor\":1.0,\"target_references\":{\"area_definition\":\"nominal projected span times mean root/tip chord before twist\",\"area_m2\":0.176,\"frame\":\"openvsp_aft_right_up\",\"mac_m\":0.1633333333333333,\"moment_reference_m\":[0.05,0,0],\"span_m\":1.1}}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 02-twisted | execution completed\nConversion: {\"dynamic_pressure\":\"each study retains its own explicit q; no flow equivalence inferred\",\"force_coefficient_factor\":1.0,\"formula\":\"C_force'=C_force*S/S_target; C_pitch'=C_pitch*S*MAC/(S_target*MAC_target)\",\"operation\":\"explicit common Sref/MAC scaling to first valid study\",\"pitch_coefficient_factor\":1.0,\"target_references\":{\"area_definition\":\"nominal projected span times mean root/tip chord before twist\",\"area_m2\":0.176,\"frame\":\"openvsp_aft_right_up\",\"mac_m\":0.1633333333333333,\"moment_reference_m\":[0.05,0,0],\"span_m\":1.1}}\nalpha=0 deg | passed | CLi=-0.103980240569, CLtot=-0.103560220369, CDi=0.000811635821, CDiw=0.000499358537, CDo=0.017971744729, CDtot=0.01878338055, CMytot=0.028421220952\nalpha=2 deg | passed | CLi=0.059547098332, CLtot=0.059339032358, CDi=0.000378327231, CDiw=0.000328020493, CDo=0.017932130529, CDtot=0.01831045776, CMytot=-0.002846196521\nalpha=4 deg | passed | CLi=0.223093221996, CLtot=0.22224425035, CDi=0.002340093209, CDiw=0.002101499651, CDo=0.01820765185, CDtot=0.020547745059, CMytot=-0.035144488043",
+      "export_enabled": true,
+      "elapsed_s": 51.84177808393724
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "02-twisted",
+      "normalization": true,
+      "tab": 1,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nExported PDF, full values and verified raw provenance: /Users/aregkhachatryan/Desktop/CAD/tmp/prompt26/manual-02/manual-report\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 87842e3e: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"dynamic_pressure\":\"each study retains its own explicit q; no flow equivalence inferred\",\"force_coefficient_factor\":1.0,\"formula\":\"C_force'=C_force*S/S_target; C_pitch'=C_pitch*S*MAC/(S_target*MAC_target)\",\"operation\":\"explicit common Sref/MAC scaling to first valid study\",\"pitch_coefficient_factor\":1.0,\"target_references\":{\"area_definition\":\"nominal projected span times mean root/tip chord before twist\",\"area_m2\":0.176,\"frame\":\"openvsp_aft_right_up\",\"mac_m\":0.1633333333333333,\"moment_reference_m\":[0.05,0,0],\"span_m\":1.1}}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 02-twisted | execution completed\nConversion: {\"dynamic_pressure\":\"each study retains its own explicit q; no flow equivalence inferred\",\"force_coefficient_factor\":1.0,\"formula\":\"C_force'=C_force*S/S_target; C_pitch'=C_pitch*S*MAC/(S_target*MAC_target)\",\"operation\":\"explicit common Sref/MAC scaling to first valid study\",\"pitch_coefficient_factor\":1.0,\"target_references\":{\"area_definition\":\"nominal projected span times mean root/tip chord before twist\",\"area_m2\":0.176,\"frame\":\"openvsp_aft_right_up\",\"mac_m\":0.1633333333333333,\"moment_reference_m\":[0.05,0,0],\"span_m\":1.1}}\nalpha=0 deg | passed | CLi=-0.103980240569, CLtot=-0.103560220369, CDi=0.000811635821, CDiw=0.000499358537, CDo=0.017971744729, CDtot=0.01878338055, CMytot=0.028421220952\nalpha=2 deg | passed | CLi=0.059547098332, CLtot=0.059339032358, CDi=0.000378327231, CDiw=0.000328020493, CDo=0.017932130529, CDtot=0.01831045776, CMytot=-0.002846196521\nalpha=4 deg | passed | CLi=0.223093221996, CLtot=0.22224425035, CDi=0.002340093209, CDiw=0.002101499651, CDo=0.01820765185, CDtot=0.020547745059, CMytot=-0.035144488043",
+      "export_enabled": true,
+      "elapsed_s": 53.81838641699869
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "02-twisted",
+      "normalization": false,
+      "tab": 1,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 87842e3e: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 02-twisted | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | passed | CLi=-0.103980240569, CLtot=-0.103560220369, CDi=0.000811635821, CDiw=0.000499358537, CDo=0.017971744729, CDtot=0.01878338055, CMytot=0.028421220952\nalpha=2 deg | passed | CLi=0.059547098332, CLtot=0.059339032358, CDi=0.000378327231, CDiw=0.000328020493, CDo=0.017932130529, CDtot=0.01831045776, CMytot=-0.002846196521\nalpha=4 deg | passed | CLi=0.223093221996, CLtot=0.22224425035, CDi=0.002340093209, CDiw=0.002101499651, CDo=0.01820765185, CDtot=0.020547745059, CMytot=-0.035144488043",
+      "export_enabled": true,
+      "elapsed_s": 64.04270308394916
+    },
+    {
+      "a": "03-xfoil-success",
+      "b": "02-twisted",
+      "normalization": false,
+      "tab": 1,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 87842e3e: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 02-twisted | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | passed | CLi=-0.103980240569, CLtot=-0.103560220369, CDi=0.000811635821, CDiw=0.000499358537, CDo=0.017971744729, CDtot=0.01878338055, CMytot=0.028421220952\nalpha=2 deg | passed | CLi=0.059547098332, CLtot=0.059339032358, CDi=0.000378327231, CDiw=0.000328020493, CDo=0.017932130529, CDtot=0.01831045776, CMytot=-0.002846196521\nalpha=4 deg | passed | CLi=0.223093221996, CLtot=0.22224425035, CDi=0.002340093209, CDiw=0.002101499651, CDo=0.01820765185, CDtot=0.020547745059, CMytot=-0.035144488043",
+      "export_enabled": true,
+      "elapsed_s": 64.85694062500261
+    },
+    {
+      "a": "03-xfoil-success",
+      "b": "04-xfoil-failed-points",
+      "normalization": false,
+      "tab": 1,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 87842e3e: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 02-twisted | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | passed | CLi=-0.103980240569, CLtot=-0.103560220369, CDi=0.000811635821, CDiw=0.000499358537, CDo=0.017971744729, CDtot=0.01878338055, CMytot=0.028421220952\nalpha=2 deg | passed | CLi=0.059547098332, CLtot=0.059339032358, CDi=0.000378327231, CDiw=0.000328020493, CDo=0.017932130529, CDtot=0.01831045776, CMytot=-0.002846196521\nalpha=4 deg | passed | CLi=0.223093221996, CLtot=0.22224425035, CDi=0.002340093209, CDiw=0.002101499651, CDo=0.01820765185, CDtot=0.020547745059, CMytot=-0.035144488043",
+      "export_enabled": true,
+      "elapsed_s": 65.34565679193474
+    },
+    {
+      "a": "03-xfoil-success",
+      "b": "04-xfoil-failed-points",
+      "normalization": false,
+      "tab": 1,
+      "status": "A: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical failed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA XFOIL, rev ed7682eb: V=unavailable; Re=500000; M=0; atmosphere/speed unavailable; chord=1 m; moment c/4\nB XFOIL, rev cfc9bac0: V=unavailable; Re=500000; M=0; atmosphere/speed unavailable; chord=1 m; moment c/4",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 03-xfoil-success | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | converged | cl=0.4715, cd=0.00693, cd_pressure=0.00112, cm_c4=-0.1011\nalpha=1 deg | converged | cl=0.5978, cd=0.00706, cd_pressure=0.00113, cm_c4=-0.1034\nalpha=2 deg | converged | cl=0.7014, cd=0.0076, cd_pressure=0.00118, cm_c4=-0.1016\nalpha=3 deg | converged | cl=0.8066, cd=0.0082, cd_pressure=0.00131, cm_c4=-0.1002\n\nB: 04-xfoil-failed-points | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=1 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=2 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=3 deg | converged | cl=0.8066, cd=0.0082, cd_pressure=0.00131, cm_c4=-0.1002\nalpha=4 deg | converged | cl=0.9119, cd=0.00883, cd_pressure=0.00149, cm_c4=-0.0989\nalpha=5 deg | converged | cl=1.0147, cd=0.00957, cd_pressure=0.00167, cm_c4=-0.0972\nalpha=6 deg | converged | cl=1.1152, cd=0.01036, cd_pressure=0.00186, cm_c4=-0.0952",
+      "export_enabled": true,
+      "elapsed_s": 66.02233979199082
+    },
+    {
+      "a": "03-xfoil-success",
+      "b": "04-xfoil-failed-points",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical failed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA XFOIL, rev ed7682eb: V=unavailable; Re=500000; M=0; atmosphere/speed unavailable; chord=1 m; moment c/4\nB XFOIL, rev cfc9bac0: V=unavailable; Re=500000; M=0; atmosphere/speed unavailable; chord=1 m; moment c/4",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 03-xfoil-success | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | converged | cl=0.4715, cd=0.00693, cd_pressure=0.00112, cm_c4=-0.1011\nalpha=1 deg | converged | cl=0.5978, cd=0.00706, cd_pressure=0.00113, cm_c4=-0.1034\nalpha=2 deg | converged | cl=0.7014, cd=0.0076, cd_pressure=0.00118, cm_c4=-0.1016\nalpha=3 deg | converged | cl=0.8066, cd=0.0082, cd_pressure=0.00131, cm_c4=-0.1002\n\nB: 04-xfoil-failed-points | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=1 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=2 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=3 deg | converged | cl=0.8066, cd=0.0082, cd_pressure=0.00131, cm_c4=-0.1002\nalpha=4 deg | converged | cl=0.9119, cd=0.00883, cd_pressure=0.00149, cm_c4=-0.0989\nalpha=5 deg | converged | cl=1.0147, cd=0.00957, cd_pressure=0.00167, cm_c4=-0.0972\nalpha=6 deg | converged | cl=1.1152, cd=0.01036, cd_pressure=0.00186, cm_c4=-0.0952",
+      "export_enabled": true,
+      "elapsed_s": 68.35345820896327
+    },
+    {
+      "a": "03-xfoil-success",
+      "b": "04-xfoil-failed-points",
+      "normalization": false,
+      "tab": 1,
+      "status": "A: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical failed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA XFOIL, rev ed7682eb: V=unavailable; Re=500000; M=0; atmosphere/speed unavailable; chord=1 m; moment c/4\nB XFOIL, rev cfc9bac0: V=unavailable; Re=500000; M=0; atmosphere/speed unavailable; chord=1 m; moment c/4",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 03-xfoil-success | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | converged | cl=0.4715, cd=0.00693, cd_pressure=0.00112, cm_c4=-0.1011\nalpha=1 deg | converged | cl=0.5978, cd=0.00706, cd_pressure=0.00113, cm_c4=-0.1034\nalpha=2 deg | converged | cl=0.7014, cd=0.0076, cd_pressure=0.00118, cm_c4=-0.1016\nalpha=3 deg | converged | cl=0.8066, cd=0.0082, cd_pressure=0.00131, cm_c4=-0.1002\n\nB: 04-xfoil-failed-points | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=1 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=2 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=3 deg | converged | cl=0.8066, cd=0.0082, cd_pressure=0.00131, cm_c4=-0.1002\nalpha=4 deg | converged | cl=0.9119, cd=0.00883, cd_pressure=0.00149, cm_c4=-0.0989\nalpha=5 deg | converged | cl=1.0147, cd=0.00957, cd_pressure=0.00167, cm_c4=-0.0972\nalpha=6 deg | converged | cl=1.1152, cd=0.01036, cd_pressure=0.00186, cm_c4=-0.0952",
+      "export_enabled": true,
+      "elapsed_s": 70.85602037492208
+    },
+    {
+      "a": "05-worker-failed-INJECTED-reference",
+      "b": "04-xfoil-failed-points",
+      "normalization": false,
+      "tab": 1,
+      "status": "A: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical failed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA XFOIL, rev ed7682eb: V=unavailable; Re=500000; M=0; atmosphere/speed unavailable; chord=1 m; moment c/4\nB XFOIL, rev cfc9bac0: V=unavailable; Re=500000; M=0; atmosphere/speed unavailable; chord=1 m; moment c/4",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 03-xfoil-success | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | converged | cl=0.4715, cd=0.00693, cd_pressure=0.00112, cm_c4=-0.1011\nalpha=1 deg | converged | cl=0.5978, cd=0.00706, cd_pressure=0.00113, cm_c4=-0.1034\nalpha=2 deg | converged | cl=0.7014, cd=0.0076, cd_pressure=0.00118, cm_c4=-0.1016\nalpha=3 deg | converged | cl=0.8066, cd=0.0082, cd_pressure=0.00131, cm_c4=-0.1002\n\nB: 04-xfoil-failed-points | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=1 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=2 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=3 deg | converged | cl=0.8066, cd=0.0082, cd_pressure=0.00131, cm_c4=-0.1002\nalpha=4 deg | converged | cl=0.9119, cd=0.00883, cd_pressure=0.00149, cm_c4=-0.0989\nalpha=5 deg | converged | cl=1.0147, cd=0.00957, cd_pressure=0.00167, cm_c4=-0.0972\nalpha=6 deg | converged | cl=1.1152, cd=0.01036, cd_pressure=0.00186, cm_c4=-0.0952",
+      "export_enabled": true,
+      "elapsed_s": 80.84184791694861
+    },
+    {
+      "a": "05-worker-failed-INJECTED-reference",
+      "b": "No study",
+      "normalization": false,
+      "tab": 1,
+      "status": "A: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical failed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA XFOIL, rev ed7682eb: V=unavailable; Re=500000; M=0; atmosphere/speed unavailable; chord=1 m; moment c/4\nB XFOIL, rev cfc9bac0: V=unavailable; Re=500000; M=0; atmosphere/speed unavailable; chord=1 m; moment c/4",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 03-xfoil-success | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | converged | cl=0.4715, cd=0.00693, cd_pressure=0.00112, cm_c4=-0.1011\nalpha=1 deg | converged | cl=0.5978, cd=0.00706, cd_pressure=0.00113, cm_c4=-0.1034\nalpha=2 deg | converged | cl=0.7014, cd=0.0076, cd_pressure=0.00118, cm_c4=-0.1016\nalpha=3 deg | converged | cl=0.8066, cd=0.0082, cd_pressure=0.00131, cm_c4=-0.1002\n\nB: 04-xfoil-failed-points | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=1 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=2 deg | nonconverged | cl=unavailable, cd=unavailable, cd_pressure=unavailable, cm_c4=unavailable\n  no_converged_polar_row\nalpha=3 deg | converged | cl=0.8066, cd=0.0082, cd_pressure=0.00131, cm_c4=-0.1002\nalpha=4 deg | converged | cl=0.9119, cd=0.00883, cd_pressure=0.00149, cm_c4=-0.0989\nalpha=5 deg | converged | cl=1.0147, cd=0.00957, cd_pressure=0.00167, cm_c4=-0.0972\nalpha=6 deg | converged | cl=1.1152, cd=0.01036, cd_pressure=0.00186, cm_c4=-0.0952",
+      "export_enabled": true,
+      "elapsed_s": 81.42978854198009
+    },
+    {
+      "a": "05-worker-failed-INJECTED-reference",
+      "b": "No study",
+      "normalization": false,
+      "tab": 1,
+      "status": "A: failed / numerical unavailable / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 05-worker-failed-INJECTED-reference | execution failed\nConversion: {\"operation\":\"none; native references retained\"}\nNo accepted numeric result is available.\nExecution reason: adapter_exit_1",
+      "export_enabled": true,
+      "elapsed_s": 81.88703591690864
+    },
+    {
+      "a": "05-worker-failed-INJECTED-reference",
+      "b": "No study",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: failed / numerical unavailable / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 05-worker-failed-INJECTED-reference | execution failed\nConversion: {\"operation\":\"none; native references retained\"}\nNo accepted numeric result is available.\nExecution reason: adapter_exit_1",
+      "export_enabled": true,
+      "elapsed_s": 84.42708749999292
+    },
+    {
+      "a": "06-incomplete-INJECTED",
+      "b": "No study",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: failed / numerical unavailable / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 05-worker-failed-INJECTED-reference | execution failed\nConversion: {\"operation\":\"none; native references retained\"}\nNo accepted numeric result is available.\nExecution reason: adapter_exit_1",
+      "export_enabled": true,
+      "elapsed_s": 88.34828437492251
+    },
+    {
+      "a": "06-incomplete-INJECTED",
+      "b": "No study",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: completed / numerical unavailable / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 06-incomplete-INJECTED | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nINCOMPLETE / UNVERIFIED: [Errno 2] No such file or directory: '/Users/aregkhachatryan/Desktop/CAD/tmp/prompt26/manual-02/cases/06-incomplete-INJECTED/result.json'\nNo accepted numeric result is available.",
+      "export_enabled": true,
+      "elapsed_s": 88.84133241698146
+    },
+    {
+      "a": "01-baseline",
+      "b": "No study",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: completed / numerical unavailable / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 06-incomplete-INJECTED | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nINCOMPLETE / UNVERIFIED: [Errno 2] No such file or directory: '/Users/aregkhachatryan/Desktop/CAD/tmp/prompt26/manual-02/cases/06-incomplete-INJECTED/result.json'\nNo accepted numeric result is available.",
+      "export_enabled": true,
+      "elapsed_s": 91.35669933399186
+    },
+    {
+      "a": "01-baseline",
+      "b": "03-xfoil-success",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: completed / numerical unavailable / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 06-incomplete-INJECTED | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nINCOMPLETE / UNVERIFIED: [Errno 2] No such file or directory: '/Users/aregkhachatryan/Desktop/CAD/tmp/prompt26/manual-02/cases/06-incomplete-INJECTED/result.json'\nNo accepted numeric result is available.",
+      "export_enabled": true,
+      "elapsed_s": 91.84134112496395
+    },
+    {
+      "a": "01-baseline",
+      "b": "03-xfoil-success",
+      "normalization": false,
+      "tab": 2,
+      "status": "Comparison unavailable: 2D airfoil and 3D wing coefficients cannot be overlaid",
+      "values": "",
+      "export_enabled": false,
+      "elapsed_s": 92.34552295901813
+    },
+    {
+      "a": "01-baseline",
+      "b": "03-xfoil-success",
+      "normalization": false,
+      "tab": 2,
+      "status": "Comparison unavailable: 2D airfoil and 3D wing coefficients cannot be overlaid",
+      "values": "",
+      "export_enabled": false,
+      "elapsed_s": 102.60055820900016
+    },
+    {
+      "a": "01-baseline",
+      "b": "03-xfoil-success",
+      "normalization": false,
+      "tab": 2,
+      "status": "Comparison unavailable: 2D airfoil and 3D wing coefficients cannot be overlaid",
+      "values": "",
+      "export_enabled": false,
+      "elapsed_s": 107.03518599993549
+    },
+    {
+      "a": "01-baseline",
+      "b": "03-xfoil-success",
+      "normalization": false,
+      "tab": 2,
+      "status": "Comparison unavailable: 2D airfoil and 3D wing coefficients cannot be overlaid",
+      "values": "",
+      "export_enabled": false,
+      "elapsed_s": 107.88000749994535
+    },
+    {
+      "a": "01-baseline",
+      "b": "03-xfoil-success",
+      "normalization": false,
+      "tab": 2,
+      "status": "Comparison unavailable: 2D airfoil and 3D wing coefficients cannot be overlaid",
+      "values": "",
+      "export_enabled": false,
+      "elapsed_s": 110.90111958398484
+    },
+    {
+      "a": "01-baseline",
+      "b": "No study",
+      "normalization": false,
+      "tab": 2,
+      "status": "Comparison unavailable: 2D airfoil and 3D wing coefficients cannot be overlaid",
+      "values": "",
+      "export_enabled": false,
+      "elapsed_s": 114.40803549997509
+    },
+    {
+      "a": "01-baseline",
+      "b": "No study",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: completed / numerical not_run / STALE - live geometry/revision differs from this result\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006",
+      "export_enabled": true,
+      "elapsed_s": 114.9499597089598
+    },
+    {
+      "a": "01-baseline",
+      "b": "No study",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: completed / numerical not_run / STALE - live geometry/revision differs from this result\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006",
+      "export_enabled": true,
+      "elapsed_s": 118.62182174995542
+    },
+    {
+      "a": "01-baseline",
+      "b": "No study",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: completed / numerical not_run / STALE - live geometry/revision differs from this result\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006",
+      "export_enabled": true,
+      "elapsed_s": 121.02168691693805
+    },
+    {
+      "a": "01-baseline",
+      "b": "No study",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006",
+      "export_enabled": true,
+      "elapsed_s": 125.34416012500878
+    },
+    {
+      "a": "01-baseline",
+      "b": "No study",
+      "normalization": false,
+      "tab": 2,
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006",
+      "export_enabled": true,
+      "elapsed_s": 135.31877662497573
+    }
+  ],
+  "final_guard_observations": [
+    {
+      "a": "",
+      "b": "",
+      "status": "Load a study folder or its immediate parent. No solver is launched.",
+      "values": "",
+      "export_enabled": false,
+      "elapsed_s": 25.799178708926775
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "No study",
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006",
+      "export_enabled": true,
+      "elapsed_s": 30.43638462491799
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "02-twisted",
+      "status": "Selection changed. Press Read selected studies.",
+      "values": "",
+      "export_enabled": false,
+      "elapsed_s": 31.21013449993916
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "02-twisted | VSPAERO | completed",
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 87842e3e: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 02-twisted | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | passed | CLi=-0.103980240569, CLtot=-0.103560220369, CDi=0.000811635821, CDiw=0.000499358537, CDo=0.017971744729, CDtot=0.01878338055, CMytot=0.028421220952\nalpha=2 deg | passed | CLi=0.059547098332, CLtot=0.059339032358, CDi=0.000378327231, CDiw=0.000328020493, CDo=0.017932130529, CDtot=0.01831045776, CMytot=-0.002846196521\nalpha=4 deg | passed | CLi=0.223093221996, CLtot=0.22224425035, CDi=0.002340093209, CDiw=0.002101499651, CDo=0.01820765185, CDtot=0.020547745059, CMytot=-0.035144488043",
+      "export_enabled": true,
+      "elapsed_s": 34.45750037499238
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "01-baseline | VSPAERO | completed",
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006",
+      "export_enabled": true,
+      "elapsed_s": 37.23217979201581
+    },
+    {
+      "a": "01-baseline | VSPAERO | completed",
+      "b": "02-twisted | VSPAERO | completed",
+      "status": "A: completed / numerical not_run / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nB: completed / numerical passed / UNVERIFIED - saved snapshot; source project is not open\nSAVED SETTINGS SNAPSHOT - no live case-settings context\nA VSPAERO, rev 47cacf34: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m\nB VSPAERO, rev 87842e3e: V=34 m/s; Re=380174; M=0.1; rho=1.225 kg/m3; S=0.176 m2; MAC=0.163333 m",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 01-baseline | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | not_run | CLi=0, CLtot=0, CDi=0, CDiw=0, CDo=0.01782061032, CDtot=0.01782061032, CMytot=0\nalpha=2 deg | passed | CLi=0.167072793372, CLtot=0.166444742801, CDi=0.001262336256, CDiw=0.000827553568, CDo=0.017985015242, CDtot=0.019247351497, CMytot=0.012547358949\nalpha=4 deg | passed | CLi=0.333862319472, CLtot=0.332570323268, CDi=0.00504428462, CDiw=0.003312207333, CDo=0.018476406522, CDtot=0.023520691141, CMytot=0.025035212006\n\nB: 02-twisted | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nalpha=0 deg | passed | CLi=-0.103980240569, CLtot=-0.103560220369, CDi=0.000811635821, CDiw=0.000499358537, CDo=0.017971744729, CDtot=0.01878338055, CMytot=0.028421220952\nalpha=2 deg | passed | CLi=0.059547098332, CLtot=0.059339032358, CDi=0.000378327231, CDiw=0.000328020493, CDo=0.017932130529, CDtot=0.01831045776, CMytot=-0.002846196521\nalpha=4 deg | passed | CLi=0.223093221996, CLtot=0.22224425035, CDi=0.002340093209, CDiw=0.002101499651, CDo=0.01820765185, CDtot=0.020547745059, CMytot=-0.035144488043",
+      "export_enabled": true,
+      "elapsed_s": 40.828447458916344
+    },
+    {
+      "a": "06-incomplete-INJECTED",
+      "b": "No study",
+      "status": "Selection changed. Press Read selected studies.",
+      "values": "",
+      "export_enabled": false,
+      "elapsed_s": 44.71749524993356
+    },
+    {
+      "a": "06-incomplete-INJECTED | VSPAERO | completed",
+      "b": "No study",
+      "status": "A: completed / numerical unavailable / INCOMPLETE DATA / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 06-incomplete-INJECTED | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nINCOMPLETE / UNVERIFIED: [Errno 2] No such file or directory: '/Users/aregkhachatryan/Desktop/CAD/tmp/prompt26/manual-05/cases/06-incomplete-INJECTED/result.json'\nNo accepted numeric result is available.",
+      "export_enabled": true,
+      "elapsed_s": 45.71248224994633
+    },
+    {
+      "a": "06-incomplete-INJECTED | VSPAERO | completed",
+      "b": "No study",
+      "status": "A: completed / numerical unavailable / INCOMPLETE DATA / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 06-incomplete-INJECTED | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nINCOMPLETE / UNVERIFIED: [Errno 2] No such file or directory: '/Users/aregkhachatryan/Desktop/CAD/tmp/prompt26/manual-05/cases/06-incomplete-INJECTED/result.json'\nNo accepted numeric result is available.",
+      "export_enabled": true,
+      "elapsed_s": 47.718940041959286
+    },
+    {
+      "a": "06-incomplete-INJECTED | VSPAERO | completed",
+      "b": "No study",
+      "status": "A: completed / numerical unavailable / INCOMPLETE DATA / CURRENT GEOMETRY - exact live revision and geometry hash\nSAVED SETTINGS SNAPSHOT - no live case-settings context",
+      "values": "Raw and displayed coefficients are dimensionless. Unavailable = null.\n\nA: 06-incomplete-INJECTED | execution completed\nConversion: {\"operation\":\"none; native references retained\"}\nINCOMPLETE / UNVERIFIED: [Errno 2] No such file or directory: '/Users/aregkhachatryan/Desktop/CAD/tmp/prompt26/manual-05/cases/06-incomplete-INJECTED/result.json'\nNo accepted numeric result is available.",
+      "export_enabled": true,
+      "elapsed_s": 58.80832620896399
+    }
+  ],
+  "final_quit_observed": true
+}

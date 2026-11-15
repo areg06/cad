@@ -26,6 +26,7 @@ COMMANDS = (
     "Aero_ExportPart",
     "Aero_PreparePrint",
     "Aero_RenderPreview",
+    "Aero_ShowResults",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -233,6 +234,7 @@ def register_commands():
     from .print_panel import show_print
     from .recipe_panel import edit_selected_recipe
     from .render_panel import show_render
+    from .results_panel import show_results
     from .terminal_panel import show_terminal
 
     definitions = (
@@ -360,6 +362,12 @@ def register_commands():
             "panel.svg",
             show_render,
             True,
+        ),
+        _Command(
+            "Aerodynamic results and comparison…",
+            "Browse verified XFOIL/VSPAERO studies and export their comparison",
+            "inspect.svg",
+            show_results,
         ),
     )
     existing = set(Gui.listCommands())

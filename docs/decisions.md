@@ -843,3 +843,41 @@ Actual124core tests in three runtimes,3SDK, native source preservation and all
 saved hashes pass. PNG visually reviewed; direct SVG render unrun. Preserve
 original preferences/vendor signatures; continue26's results interface only after
 this checkpoint. See [compatibility and evidence](openvsp-vspaero.md).
+
+## 2026-11-15 - Verified study snapshots and explicit comparison conventions
+
+Accept26 after actual two-wing0/2/4deg sweeps,42independent native-text coefficient
+comparisons, recorded XFOIL failed/converged rows, native CAD stale/Undo checks,
+Terra manual full matrix and final pending-selector/navigation checks. Preserve
+execution, limited numerical checks and unvalidated physical/engineering status
+as separate facts. Do not smooth failed points or turn preliminary data into limits.
+
+Use a read-only bounded accepted-job browser, with host-free loading/conversion/
+plot/export modules and host-only Qt adapter. Verify all captured input/artifact/
+receipt bytes, retain originals and downsample only visualization. Native3D and
+isolated2D coefficients cannot overlay. Keep alternate induced reports and
+empirical/isolated/unknown drag categories explicit. Optional common S/MAC scaling
+is an explicit view operation with preserved raw values and factors; mismatched
+origins/axes and external conventions require implemented explicit conversion.
+
+Only live native source validation can label a source CURRENT GEOMETRY; exact
+Undo may restore it. Closed/conflicting/unreadable sources remain UNVERIFIED.
+Last-declared live settings and saved settings snapshots have distinct labels.
+Editing a selector is a pending request: clear the old view/disable export until
+Read resolves and synchronizes its model index. Keep editable names and direct
+Previous/Next after actual AX/keyboard popup operation failed. Native signal-order
+and typed-alias regressions were caught and fixed before acceptance.
+
+Export new local staged bundles with PDF, full values/conversions/state JSON/CSV,
+verified original raw files and a hash inventory. No overwrite or invented
+uncertainty. Use installed Matplotlib3.11.2 Agg/PdfPages lazily, with Qt/PySide6.11.3
+GUI-thread timer/modeless lifecycle and actual installed API checks. Core imports
+still need no CAD, Qt, NumPy, solver or plotting dependency. Reference sources are
+linked in [the workflow note](results-comparison.md).
+
+132core checks in three runtimes/3SDK and150file lint/format/syntax gates pass.
+All9PDF pages render and fit; real source pair/prefs/vendor originals preserved.
+Startup-added bytecode is archived only when explicitly identified by strict
+signature diagnostics, with original-byte manifests; final strict seal passes.
+No physical accuracy/fit, external publication, uploads or manufacturing implied.
+Continue27 after committing this checkpoint.
