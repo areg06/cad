@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import platform
 import re
 import shutil
 from pathlib import Path
@@ -113,6 +114,13 @@ def process_results(spec, binary, mode, mesh, work, execution):
         "mesh": spec.to_dict()["mesh"],
         "fingerprint": spec.fingerprint,
         "solver": {"name": "SU2", "version": binary.version},
+        "worker_environment": {
+            "python": platform.python_version(),
+            "architecture": platform.machine(),
+            "system": platform.system(),
+            "release": platform.release(),
+            "worker_source_sha256": file_hash(Path(__file__).read_bytes()),
+        },
         "mode": mode,
         "native_solver_execution": execution,
         "resource_policy": resource_policy(),
