@@ -1937,3 +1937,29 @@ core-developer/embedded/worker, sdk, static and host-preservation JSON.
 [Scope, source facts and resumption](su2-reference.md).
 No publication, uploads, purchases, manufacturing or security bypass.
 Next eligible prompt:**29**; do not advance30 before the live gate.
+
+### Prompt29 continuation - native build started, live acceptance PENDING
+
+Date:2026-11-16. The previous resource block was confirmed through Terra's
+read-only native Activity Monitor observation20:58:22UTC: yellow/amber graph,
+physical8.00GB, used6.96GB, compressed2.82GB, swap5.56GB. System totals only;
+no unrelated process inventory or user-app termination.
+
+At21:04:33UTC the actual dispatch flag changed toNORMAL1, query-free47%, disk
+1686282240bytes. Runtime agent started the guarded CFD-only301step `-j1` build,
+the only heavy job. Build completion/help/native receipt and actual CFD remain
+PENDING; startup is not a compatibility or numerical pass. Native criteria and
+original proposal/erratum hashes remain unchanged.
+
+Root completed the acceptance runner's native cancel/deadline path before CFD:
+fresh job, observe live solver, correct terminal state, observed child/adapter/
+supervisor exit and no accepted result. A completed case/reused job cannot pass
+a stop check. Deadline policy is recorded in the workflow note before outputs.
+Three new checks with actual external SYNTHETIC workers pass, including too-fast
+completion and reused-job refusal. Full developer169PASS; focused3new checks
+PASS on embedded3.13.18 and isolatedworker3.13.0;169Python static checks PASS.
+Earlier full166/SDK3 evidence is retained and is not relabelled as new runs.
+
+Changed: scripts/check_su2.py, tests/test_su2_acceptance_runner.py and workflow
+records. Numerical reference/convergence/actual SU2 stop/plots still unrun.
+Next eligible prompt remains29.

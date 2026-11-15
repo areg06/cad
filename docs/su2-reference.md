@@ -1,10 +1,11 @@
 # Supplied-mesh SU2 reference (prompt29)
 
-Status on2026-11-16: **BLOCKED at native runtime/live benchmark acceptance**.
+Status on2026-11-16: **PENDING live benchmark; native build started**.
 Implementation and portable checks exist; no SU2 CFD result is available.
-macOS repeatedly reports system memory-pressure dispatch flag2(WARNING).
-Compilation and CFD require measured NORMAL1; no thresholds were relaxed.
-The user is closing unused applications. The next eligible prompt remains29.
+The earlier memory-pressure dispatch warning2 prevented compilation. A later
+normal1 sample allowed the build; no thresholds were relaxed.
+The user offered to close unused applications. A later normal-pressure build
+attempt is recorded below; the live gate is still pending. Next eligible prompt:29.
 
 ## Fixed case and source identity
 
@@ -71,6 +72,19 @@ and the complete200-node wall by original PointID, and retains raw config/logs/
 CSV/monitor/parsed values. JobManager cancellation/owner death uses the established
 owned-group cleanup. SU2-specific live cancellation is still PENDING.
 
+The acceptance runner now includes fresh cancellation/deadline jobs using the
+same1000iteration configuration after the scientific cases pass. It must observe
+a live solver child, reach the requested cancelled/timed_out terminal state,
+confirm child/adapter/supervisor exit and prove no accepted result exists.
+Completion before a child is observed cannot pass a stop check. Cancel has a30s
+job deadline; timeout uses the pre-CFD policy
+`max(.2,1.5*observed_startup_s+min(.5,.2*observed_long_solver_s))`.
+If the case finishes too quickly to confirm stop, report that failure honestly.
+No iteration cap/physics/benchmark tolerance changes are used for this check.
+Three new portable tests exercise this logic with explicitly SYNTHETIC workers,
+including rejection of a reused job and a quick completion without a child.
+These are not native SU2 cleanup observations.
+
 `adapters/simulation_process.py` samples Darwin pressure/owned-child RSS/physical
 footprint every50ms, refuses unavailable/unknown monitoring and stops at warning,
 critical,512MiB sampled child memory, deadline, bounded/rejected output or native
@@ -95,6 +109,16 @@ convergence claim. The separate1000iteration cap requires density log10RMS<=-10
 after iteration10 and the preregistered last100 adjacent CL/CD/CMz difference
 means `abs(delta)/max(abs(current),.1) < 1e-6`, at least101rows.
 Failures retain exact unmet criteria; no automatic tuning or baseline replacement.
+
+## Continuation on2026-11-16
+
+Terra observed Activity Monitor's memory-pressure graph yellow/amber at
+20:58:22UTC: physical8.00GB, used6.96GB, compressed2.82GB, swap5.56GB. The
+sanitized observation records system totals only. At21:04:33UTC the runtime
+agent then measured normal dispatch flag1, query-free47% and1686282240bytes
+disk free. The guarded CFD-only serial native build started. This clears that
+preflight snapshot's resource hold; no completed build or CFD pass follows from
+startup. The next section's live acceptance steps remain required.
 
 ## Remaining acceptance and resumption
 

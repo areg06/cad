@@ -39,6 +39,127 @@ from aeroworkbench.adapters.su2_data import (
 from aeroworkbench.workers.manager import JobManager
 
 
+def pid_exited(pid):
+    """Read only PIDs observed in this live owned job; never signal saved PIDs."""
+    query = subprocess.run(
+        ["ps", "-o", "stat=", "-p", str(pid)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    state = query.stdout.strip()
+    if query.returncode not in (0, 1) or (query.returncode == 0 and not state):
+        raise ValueError("Observed process state query unavailable")
+    return query.returncode == 1 or state.startswith("Z")
+
+
+def check_cleanup_job(
+    manager, spec, sources, action, observation, *, marker_name="solver-process.json"
+):
+    """Observe a fresh live child before testing cancel/deadline and cleanup.
+
+    The synthetic marker is accepted only for an explicitly synthetic portable
+    test. Native SU2 runs use the real worker marker and preserve raw partial
+    files without publishing an accepted aerodynamic result.
+    """
+    expected_marker = (
+        "synthetic-child.json"
+        if spec.data_class == "synthetic"
+        else "solver-process.json"
+    )
+    if action not in ("cancel", "timeout") or marker_name != expected_marker:
+        raise ValueError(
+            "Known lifecycle action and correctly classified marker required"
+        )
+    observation.update(
+        job_id=spec.id,
+        action=action,
+        data_class=spec.data_class,
+        status="not_confirmed",
+        child_observed=False,
+    )
+    identifier, created = manager.submit(spec, sources)
+    if identifier != spec.id or not created:
+        raise ValueError(
+            "Lifecycle acceptance requires a fresh independently owned job"
+        )
+    folder = manager.store.root / spec.id
+    marker = folder / "work" / marker_name
+    terminal = {"completed", "failed", "cancelled", "timed_out", "interrupted"}
+    try:
+        until = time.monotonic() + min(30, spec.timeout_s + 2)
+        while time.monotonic() < until:
+            if marker.is_file():
+                try:
+                    raw = marker.read_bytes()
+                    if len(raw) > 4096:
+                        raise ValueError("Child lifecycle marker exceeds its bound")
+                    child = json.loads(raw)["pid"]
+                    if type(child) is not int or child <= 0:
+                        raise ValueError("Positive observed child PID required")
+                    break
+                except json.JSONDecodeError:
+                    # The synthetic fixture writes directly; real worker is atomic.
+                    pass
+            if manager.store.get(spec.id)["state"] in terminal:
+                raise ValueError(
+                    "Native/fixture child not observed before terminal state"
+                )
+            time.sleep(0.005)
+        else:
+            raise TimeoutError("Owned child startup was not observed")
+        observation.update(child_observed=True, child_pid=child)
+        if pid_exited(child):
+            raise ValueError("Observed child had already exited; live stop unverified")
+        observation["child_observed_live"] = True
+        if action == "cancel" and not manager.cancel(spec.id):
+            raise ValueError(
+                "Cancellation lost the race to completion; stop unverified"
+            )
+        record = manager.wait(spec.id, timeout=spec.timeout_s + 5)
+        observation["terminal_state"] = record["state"]
+        expected = "cancelled" if action == "cancel" else "timed_out"
+        if record["state"] != expected:
+            raise ValueError("Expected owned job terminal state " + expected)
+        owners = record.get("owner") or {}
+        pids = {
+            "child": child,
+            **{
+                k: v
+                for k, v in owners.items()
+                if k in ("supervisor_pid", "adapter_pid")
+            },
+        }
+        until = time.monotonic() + 2
+        while True:
+            stopped = {k: pid_exited(v) for k, v in pids.items()}
+            if all(stopped.values()):
+                break
+            if time.monotonic() >= until:
+                raise ValueError("Owned process cleanup was not confirmed")
+            time.sleep(0.01)
+        if (
+            manager.store.result(spec.id) is not None
+            or (folder / "result.json").exists()
+        ):
+            raise ValueError(
+                "Interrupted lifecycle job unexpectedly published a result"
+            )
+        observation.update(
+            status="passed", processes_exited=stopped, accepted_result_absent=True
+        )
+    except BaseException as exc:
+        observation.update(status="not_confirmed", error=str(exc)[:1000])
+        raise
+    finally:
+        state = manager.store.get(spec.id)["state"]
+        if state not in terminal:
+            manager.cancel(spec.id)
+            state = manager.wait(spec.id, timeout=5)["state"]
+        observation["final_state"] = state
+    return observation
+
+
 def plot_case(directory):
     """Only actual retained histories/surface data; no interpolation of outputs."""
     import matplotlib
@@ -182,6 +303,7 @@ def main():
         "cases": [],
         "native_solver_runs": 0,
         "attempted_jobs": [],
+        "native_cleanup": [],
         "physical_validation": "not_validated",
         "engineering_validity": "not_established",
         "execution_source_sha256": {
@@ -269,6 +391,31 @@ def main():
                 raise ValueError(
                     "Long-run frozen convergence/stability criteria not met"
                 )
+            # The identical full case, interrupted deliberately. Deadline policy
+            # is frozen before the first CFD output; never extend its iteration cap.
+            started_at = manager.store.get(long["job_id"])["started_at"]
+            startup = max(
+                0, (folder / "work/solver-process.json").stat().st_mtime - started_at
+            )
+            timeout_deadline = max(
+                0.2, startup * 1.5 + min(0.5, long["execution"]["elapsed_s"] * 0.2)
+            )
+            report["native_cleanup_deadline_s"] = timeout_deadline
+            for action, limit in (("cancel", 30), ("timeout", timeout_deadline)):
+                spec, sources = capture_case(
+                    work / ("lifecycle-" + action + "-inputs"),
+                    binary,
+                    args.reference,
+                    "convergence",
+                    timeout_s=limit,
+                )
+                observation = {}
+                report["native_cleanup"].append(observation)
+                try:
+                    check_cleanup_job(manager, spec, sources, action, observation)
+                finally:
+                    if observation.get("child_observed"):
+                        report["native_solver_runs"] += 1
         args.examples.mkdir(parents=True, exist_ok=False)
         for name, source in folders:
             target = args.examples / name

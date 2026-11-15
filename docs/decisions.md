@@ -984,3 +984,19 @@ validation follows from166portable/3SDK passes. Next action is finish29's actual
 native build and reference runs once the resource prerequisite changes; see
 [remaining gate](su2-reference.md). Actual targets/uncertainty remain unavailable
 for physical validation; do not invent this missing evidence.
+
+## 2026-11-16 - Native cleanup acceptance before CFD
+
+Complete the runner's actual cancel/timeout checks before the first CFD output.
+Use fresh same-physics1000iteration jobs only after the scientific cases pass.
+Require an observed live child, requested terminal state, child/adapter/supervisor
+exit and absent accepted result. A quick completion cannot stand in for stop.
+Keep portable SYNTHETIC fixture checks separate from pending SU2 observations.
+Timeout policy is max(.2,1.5*measured_startup+min(.5,.2*measured_long_solver_s));
+do not change physics/iterations/benchmark tolerances to manufacture a stop.
+
+Terra's current yellow Activity Monitor observation independently confirmed the
+resource hold. A subsequent actual dispatchNORMAL1 at21:04:33UTC cleared that
+snapshot; start only the original guarded serial build. No later stage follows
+from startup alone. Complete runtime verification and the frozen numerical gate
+before advancing30, with one heavy job at a time.
