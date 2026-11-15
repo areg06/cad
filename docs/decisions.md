@@ -724,3 +724,44 @@ unverified HTML visual layout, physical printer/fit and later packaging/license
 work visible. The saved native data survives reopen; do not infer that all UI
 dirty-state behavior is resolved. Continue23's host-independent analysis-job work
 only after this checkpoint; no solver results are fabricated by the release audit.
+
+## 2026-11-15 - Immutable jobs, live ownership and separate validity
+
+Accept23 from actual external SYNTHETIC lifecycle tests, native managed edit/Undo
+and quit integration,107core tests in both Python runtimes and3SDK tests. Keep
+domain specifications/worker protocols host-free; capture canonical native-domain
+geometry on the GUI thread, explicitly mm/FRD/degrees. Require matching captured
+geometry/mesh hashes and retain solver/adapter versions, source units/frames,
+conditions, references, material sources and input inventories. Do not equate
+OCCT serialization bytes with canonical engineering identity.
+
+Use private durable schema1 job directories and one FIFO worker under shared soft
+admission. Inputs/results are integrity-checked snapshots. Exact duplicates reuse
+terminal records; uncertain running jobs become interrupted after restart, never
+automatic replay. Reject new work at bounded capacity instead of deleting
+scientific output. Trusted versioned adapter registration is required.
+
+Use an external Python POSIX session supervisor with stdin liveness lease and
+independent deadline. It kills its own live group after cancellation, completion
+or abrupt parent death; never target persisted PIDs. Supervisor cleanup SIGKILL
+is distinct from the actual adapter exit. Daemonized/new-session descendants,
+remote transport and OS resource/security sandboxing remain unsupported.
+
+Separate execution completion, adapter-reported numerical checks and physical
+validation. Zero exit alone is insufficient. Reject synthetic reclassification,
+forged supervisor completion and worker physical-pass claims; synthetic values,
+files and views retain mandatory labels. No physics was computed in23.
+
+Compute freshness against last declared project/case contexts, including geometry
+units/frames/settings/input/version changes; native open/edit/Undo/Redo declare
+source changes. Context I/O failure fails freshness closed without misreporting
+an already committed CAD edit. Consumers must recapture source/settings because
+this is not a file watcher. No solver UI or project analysis-reference mutation
+is introduced yet. Preserve partial raw outputs without accepting them.
+
+Fix cancellation between process exit and publication through a persisted request
+and publication lock; its scheduling hook and context-I/O test are labelled
+injections. Fix the embedded crash-test controller's missing source path; retain
+the initial harness failure separately. Host exits0, original preferences and
+vendor seal remain unchanged. Continue24's actual documented XFOIL case only
+after this acceptance. See [contract and limits](analysis-jobs.md).

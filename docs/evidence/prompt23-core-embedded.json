@@ -1,0 +1,447 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.18",
+  "architecture": "arm64",
+  "elapsed_s": 11.056734499987215,
+  "tests_run": 107,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_airfoil.AirfoilTests.test_0012_analytical_known_answers_and_trailing_edge",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil.AirfoilTests.test_cambered_four_digit_formula_and_generated_contour",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil.AirfoilTests.test_cosine_profile_symmetry_chord_order_winding_and_reproducibility",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil.AirfoilTests.test_import_preserves_source_and_only_changes_order_exact_duplicates",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil.AirfoilTests.test_malformed_formats_values_and_crossing_contours_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil.AirfoilTests.test_sampled_area_converges_to_independent_continuous_integral",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_child_isolation_disables_injected_servers_with_valid_transports",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_event_retention_bounds_and_redacts_named_credentials",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_generated_installed_schema_hashes_unchanged",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_new_cli_version_requires_revalidation_before_child_start",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_recorded_synthetic_frames_and_interrupted_completion",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_reject_malformed_nonfinite_duplicate_or_oversized_frame",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_child_exit_unblocks_pending_request",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_invalid_stream_unblocks_pending_request",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_timeout_no_automatic_replay_and_transport_remains_usable",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_unhandled_interactive_request_fails_closed",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_application_can_retain_configured_policy_without_invented_overrides",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_async_close_does_not_wait_for_a_pending_protocol_action",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_document_switch_or_stop_latches_until_new_scope",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_manual_revision_cannot_be_refreshed_into_existing_turn",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_one_time_approvals_preserve_installed_decisions",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_permissions_grant_only_requested_scope_and_cancel_unsupported_form",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cli_evidence.CLIEvidenceTests.test_native_frames_extract_from_actual_mcp_result_shapes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cli_evidence.CLIEvidenceTests.test_retained_error_text_redacts_common_credentials",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.ProjectSchemaTests.test_missing_incompatible_or_unknown_external_declarations_fail",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.ProjectSchemaTests.test_nested_nonfinite_and_malformed_values_fail",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.ProjectSchemaTests.test_ranges_ids_revision_and_duplicate_component_rejection",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.ProjectSchemaTests.test_serialization_preserves_ids_parameters_transforms_and_references",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.ProjectSchemaTests.test_view_changes_do_not_change_geometry_revision",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.UnitsAndFramesTests.test_composed_rotation_has_independent_known_answer",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.UnitsAndFramesTests.test_coordinate_and_component_transform_round_trips",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.UnitsAndFramesTests.test_frame_axes_and_handedness",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.UnitsAndFramesTests.test_invalid_units_and_nonfinite_numbers",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.UnitsAndFramesTests.test_known_unit_conversions_and_round_trips",
+      "status": "PASS"
+    },
+    {
+      "test": "test_editing_contracts.EditingContractTests.test_box_dimensions_are_finite_positive_and_bounded_mm",
+      "status": "PASS"
+    },
+    {
+      "test": "test_editing_contracts.EditingContractTests.test_edit_batch_requires_revision_and_typed_bounded_actions",
+      "status": "PASS"
+    },
+    {
+      "test": "test_editing_contracts.EditingContractTests.test_edit_never_accepts_unvalidated_parameters_or_host_names",
+      "status": "PASS"
+    },
+    {
+      "test": "test_editing_contracts.EditingContractTests.test_transaction_identity_and_cancelled_summary_are_request_scoped",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.ExportContractTests.test_publish_has_ready_metadata_and_atomic_exclusive_or_confirmed_replace",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.ExportContractTests.test_settings_filename_and_overwrite_identity_validate",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.MeshValidationTests.test_binary_ascii_and_3mf_tetrahedron_scale_and_outward_volume",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.MeshValidationTests.test_malformed_units_transforms_indices_and_nonfinite_coordinates_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.MeshValidationTests.test_open_nonmanifold_duplicate_degenerate_and_orientation_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.MeshValidationTests.test_step_context_unit_resolves_references_not_incidental_unit_entities",
+      "status": "PASS"
+    },
+    {
+      "test": "test_import_boundaries.ImportBoundaryTests.test_all_packages_import_when_host_modules_are_forbidden",
+      "status": "PASS"
+    },
+    {
+      "test": "test_inspection_contracts.InspectionContractTests.test_malformed_identity_revision_and_intent_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_inspection_contracts.InspectionContractTests.test_structured_errors_and_unexpected_exception_redaction",
+      "status": "PASS"
+    },
+    {
+      "test": "test_inspection_contracts.InspectionContractTests.test_unknown_request_does_not_reach_backend",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_abrupt_manager_death_cleans_lease_and_restart_never_replays_running_job",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_actual_queue_duplicate_results_and_three_separate_validation_levels",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_cancel_timeout_descendant_cleanup_and_unrelated_process_survives",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_cancellation_at_publication_boundary_prevents_accepted_result",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_context_io_failure_is_fail_closed_and_same_context_can_resynchronize",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_crashes_partial_zero_exit_invalid_physical_claim_and_log_flood",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_geometry_settings_stale_running_results_and_queued_jobs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_inputs_are_snapshotted_and_artifact_tampering_refuses",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_numerical_failure_is_completed_execution_and_never_physical_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_restart_preserves_queue_results_and_exclusive_owner",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_strict_portable_provenance_roundtrip_and_content_identity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_bounds_strict_json_method_and_duplicate_request_guards",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_client_failure_keeps_mutation_attempt_identity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_draining_can_supply_running_cancellation_without_partial_replay",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_known_old_discovery_only_replaced_after_owner_is_dead",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_pending_timeout_and_running_uncertainty_have_different_meanings",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_real_private_socket_reply_permissions_timeout_disconnect_and_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_unknown_endpoint_and_unowned_permissions_are_preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.PersistenceContractsTests.test_future_duplicate_nonfinite_or_unportable_manifests_reject",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.PersistenceContractsTests.test_manifest_roundtrip_preserves_parameters_identities_revision_and_reference",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.PersistenceContractsTests.test_semantic_quarter_chord_follows_parameters_and_never_reuses_face_index",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.SidecarIOTests.test_injected_replace_failure_keeps_head_and_valid_backup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.SidecarIOTests.test_invalid_previous_or_pre_replace_sync_failure_never_loses_head",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.SidecarIOTests.test_successful_atomic_update_preserves_last_good_manifest",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_measurement_sheet_escapes_profile_text_and_has_no_invented_actuals",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_owned_synthetic_child_output_bound_and_cancellation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_requested_finite_trailing_edge_uses_smallest_section_chord",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_slicer_measurements_parse_observed_spacing_and_refuse_false_scale",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_unknown_printer_stays_demonstration_and_build_checks_are_dimensional",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_unsupported_wing_invalid_splits_units_and_ranges_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_recipes.RecipeTests.test_fuselage_radial_and_normal_wall_are_distinct_on_taper",
+      "status": "PASS"
+    },
+    {
+      "test": "test_recipes.RecipeTests.test_plate_known_net_volume_and_clearance_rejections",
+      "status": "PASS"
+    },
+    {
+      "test": "test_recipes.RecipeTests.test_schema2_catalog_roundtrip_and_legacy_v1_preservation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_recipes.RecipeTests.test_unknown_fields_recipe_and_station_data_never_execute",
+      "status": "PASS"
+    },
+    {
+      "test": "test_rendering.RenderSceneTests.test_frame_axis_basis_and_camera_preserve_handedness",
+      "status": "PASS"
+    },
+    {
+      "test": "test_rendering.RenderSceneTests.test_glb_standard_chunks_decode_to_known_asymmetric_source_mm",
+      "status": "PASS"
+    },
+    {
+      "test": "test_rendering.RenderSceneTests.test_invalid_appearance_camera_ranges_and_inverted_mesh_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_rendering.RenderSceneTests.test_missing_blender_diagnostic_and_derived_retention_preserve_foreign_files",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.RecoveryFileTests.test_child_exit_before_atomic_head_replace_retains_valid_previous_file",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.RecoveryFileTests.test_failed_copy_does_not_publish_over_prior_record",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.RecoveryFileTests.test_generation_retention_hash_verification_fallback_and_foreign_preservation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.ResourceTests.test_estimate_busy_and_error_release_are_honest_soft_limits",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.ResourceTests.test_mesh_cache_lru_byte_limits_and_revision_release",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.ResourceTests.test_opt_in_log_bounds_sanitization_and_owned_handler_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.ResourceTests.test_own_process_metrics_label_scope_and_diagnostic_retention",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.ResourceTests.test_runtime_settings_validate_without_rewriting_input",
+      "status": "PASS"
+    },
+    {
+      "test": "test_terminal.TerminalBoundaryTests.test_close_signals_owned_session_and_preserves_unrelated_process",
+      "status": "PASS"
+    },
+    {
+      "test": "test_terminal.TerminalBoundaryTests.test_directory_spaces_resolved_without_shell_interpolation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_turn_context.TurnContextTests.test_atomic_turn_replacement_inactive_and_private_permissions",
+      "status": "PASS"
+    },
+    {
+      "test": "test_turn_context.TurnContextTests.test_untrusted_files_and_noncanonical_actors_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_ui_profile.UIProfileFilesTests.test_corrupt_backup_never_overwrites_current_preferences",
+      "status": "PASS"
+    },
+    {
+      "test": "test_ui_profile.UIProfileFilesTests.test_invalid_input_and_reused_state_preserve_existing_files",
+      "status": "PASS"
+    },
+    {
+      "test": "test_ui_profile.UIProfileFilesTests.test_restore_original_bytes_even_after_host_rewrites_test_profile",
+      "status": "PASS"
+    },
+    {
+      "test": "test_wing.WingStationTests.test_full_span_semispan_and_taper_stations",
+      "status": "PASS"
+    },
+    {
+      "test": "test_wing.WingStationTests.test_invalid_dimensions_and_unvalidated_commands_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_wing.WingStationTests.test_leading_edge_sweep_dihedral_and_quarter_chord_pitch",
+      "status": "PASS"
+    },
+    {
+      "test": "test_workbench_boundaries.WorkbenchBoundaryTests.test_install_remove_reinstall_only_owns_its_symlink",
+      "status": "PASS"
+    },
+    {
+      "test": "test_workbench_boundaries.WorkbenchBoundaryTests.test_installer_preserves_unowned_workbench",
+      "status": "PASS"
+    },
+    {
+      "test": "test_workbench_boundaries.WorkbenchBoundaryTests.test_worker_cannot_reach_host_operations",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

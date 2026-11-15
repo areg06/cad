@@ -88,7 +88,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 20 | Split parts and prepare a print trial | PASS |
 | 21 | Add realistic rendering | PASS |
 | 22 | Verify the CAD, Codex and print release | PASS |
-| 23 | Implement the analysis job system | PENDING |
+| 23 | Implement the analysis job system | PASS |
 | 24 | Integrate isolated airfoil analysis | PENDING |
 | 25 | Integrate OpenVSP and VSPAERO | PENDING |
 | 26 | Build comparison and results views | PENDING |
@@ -1415,3 +1415,65 @@ blocked by browser file-URL policy; default-layout Qt accessibility unverified
 geometry has unresolved view/dirty cause. Initial geometry/export/render limits,
 turn-start assistant context, soft budgets, distribution/licenses/clean-machine
 packaging remain visible. No aerodynamics or structures added. Next eligible:23.
+
+## Prompt 23 - Durable isolated analysis job foundation
+
+Date:2026-11-15. Status:PASS. Prerequisite22 accepted/committed41a4f13 and local
+v0.1.0-local tag before implementation. No real solver integration in this task.
+
+Changed: host-independent immutable provenance/spec/state/result contracts,
+private durable input/result store, single-worker scheduler, POSIX lease
+supervisor, strictly classified SYNTHETIC lifecycle adapter, native revision/quit
+integration, reproduction/check runners, tests and documented worker contract1.
+
+- PASS(actual external SYNTHETIC processes): FIFO and exact duplicate handling,
+  successful completion, actual adapter os._exit17, controlled partial exit,
+  zero exit without result, malformed result, false analysis/physical claims,
+  protocol flood/forged completion rejection. Failed output has no accepted result.
+  Numerical-failure fixture completes execution while retaining failed checks;
+  engineering validity remains not_established and physical status synthetic N/A.
+- PASS(actual ownership): running cancellation, timeout, spawned descendant exit,
+  unrelated process survives; actual controller os._exit7 closes its lease and
+  removes owned supervisor/adapter/grandchild. Restart preserves queued/completed
+  jobs and marks former running job interrupted, never replays it or kills a
+  persisted PID. Exclusive store ownership passes. Queued cancellation has no PID.
+- PASS(actual data/staleness): copied input survives original mutation, changed
+  accepted artifact refuses, geometry/revision/unit and case settings changes
+  mark results stale, exact restoration returns current, stale queued job never
+  launches. Explicit captured geometry/mesh hashes, units/frames, versions,
+  conditions, references and material-source requirements pass strict roundtrip.
+- PASS(labelled injection): targeted context-storage I/O failure makes freshness
+  stale and same-context retry resynchronizes. A deterministic scheduling hook
+  cancels after child exit/before result publication and prevents accepted output.
+  These injections accompany real workers; neither is a solver or physical test.
+- PASS(actual native GUI API integration): host32099 on adopted27.1/Python3.13.18/
+  Qt6.11.3 edits a managed wing1000→1200mm while an external synthetic job runs.
+  Completed result is stale; actual native Undo restores revision/hash/current;
+  settings change/revert works.20Qt timer heartbeats observed. Quitting with a
+  second running job cancels it, closes runtime jobs and exits host0; both owned
+  PIDs are independently absent. No new/manual analysis UI is claimed.
+- PASS(checks):107core tests on developer3.13.0 and embedded3.13.18, including
+  11job tests;3separate SDK tests. Ruff format/lint129Python files, Python3.10
+  syntax and new native macro syntax, diff checks. Existing host-free import
+  prohibition tests cover all new modules. No new runtime dependency.
+- PASS(preservation): actual strict deep FreeCAD seal0; no added-bytecode
+  relocation required in this run. Original preference SHA43a93944…78e406 and
+  mode420 unchanged; global profile not modified. Native host/owned workers exit.
+
+Failure history: initial embedded full-suite run failed because the separate
+abrupt-controller test did not inherit the test runner's source import path.
+Explicit child PYTHONPATH fixes that harness; final full suites pass. Initial
+failure JSON retained under ignored tmp/prompt23. Cancellation publication race
+found during review is fixed and covered by its labelled scheduling injection.
+
+Evidence: prompt23-core-developer, core-embedded, sdk, native-jobs, static and
+host-preservation JSON in docs/evidence. See [worker contract](analysis-jobs.md).
+
+Limits: only SYNTHETIC adapter registered; no aerodynamic/structural/physical
+validation or new analysis UI. Freshness is relative to last declared context,
+not a filesystem watcher; consumers must recapture source/settings. Local POSIX
+trusted adapters only, no security sandbox, daemonized/new-session descendants
+unsupported, no remote endpoint/upload.256MiB estimate/shared1536MiB admission
+is soft; one worker by default, bounded polled output/log/store, explicit archival
+when full. Native project schema/MCP surface unchanged. Existing22/physical-fit
+limitations remain. Next eligible prompt:24.

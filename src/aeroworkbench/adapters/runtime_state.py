@@ -45,6 +45,32 @@ class RuntimeSession:
         )
         self.log = BoundedLog(self.root / "logs", policy.log_bytes, policy.log_backups)
         self.last_checkpoints = OrderedDict()
+        self._jobs = None
+        self._jobs_quit_connected = False
+        self.analysis_context_error = None
+
+    def start_jobs(self, worker_python, geometry=None):
+        from aeroworkbench.workers.manager import JobManager
+
+        from .process_metrics import admission_bytes, own_process_memory
+
+        if self._jobs is None or self._jobs.store.closed:
+            self._jobs = JobManager(
+                self.root / "analysis-jobs",
+                worker_python=worker_python,
+                admission=self.admission,
+                current_bytes=lambda: admission_bytes(own_process_memory()),
+                autostart=False,
+            )
+        if geometry is not None:
+            self._jobs.note_geometry(geometry)
+        self._jobs.start()
+        return self._jobs
+
+    def close_jobs(self):
+        if self._jobs is not None:
+            self._jobs.close()
+            self._jobs = None
 
     def note_checkpoint(self, project_id, fingerprint, path):
         self.last_checkpoints[project_id] = (fingerprint, str(path))
@@ -92,6 +118,7 @@ class RuntimeSession:
         return path
 
     def close(self):
+        self.close_jobs()
         self.cache.clear()
         self.last_checkpoints.clear()
         self.log.close()

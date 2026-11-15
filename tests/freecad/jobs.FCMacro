@@ -1,0 +1,139 @@
+"""Actual GUI-thread revision changes and external SYNTHETIC lifecycle workers."""
+
+import sys
+
+sys.dont_write_bytecode=True
+
+import hashlib
+import json
+import os
+import time
+import traceback
+from dataclasses import replace
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+import FreeCAD as App
+
+root=Path(os.environ['AWB_SOURCE_ROOT']);work=Path(os.environ['AWB_WORK_DIR'])
+sys.path.insert(0,str(root/'src'))
+from aeroworkbench.adapters.freecad.host import create_project_document,diagnostics
+from aeroworkbench.adapters.freecad.runtime import FreeCADRuntime
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.adapters.runtime_state import RuntimeSession
+from aeroworkbench.commands.editing import ApplyEdits,CreateWing,EditWing,Undo
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.domain.jobs import InputFile,JobSpec,canonical
+from aeroworkbench.domain.model import Project
+from aeroworkbench.domain.validation import new_id
+from aeroworkbench.workers.contracts import SYNTHETIC
+
+runtime=RuntimeSession(work/'runtime');backend=FreeCADRuntime(runtime=runtime)
+service=create_dispatcher(runtime=runtime)
+report={'status':'FAIL','kind':'actual native CAD revision integration; worker data SYNTHETIC only',
+    'pid':os.getpid(),'host':diagnostics(),'gui_heartbeats':0}
+timer=QtCore.QTimer(Gui.getMainWindow());timer.setInterval(50)
+phase='starting';manager=None;long_job=None;ending=False;started=time.monotonic()
+
+
+def execute(request):
+    result=service.execute(request);assert result.status=='ok',result.to_dict();return result.data
+
+
+def spec_for(stamp,case,duration):
+    return JobSpec(new_id(),case,stamp,SYNTHETIC.id,SYNTHETIC.version,
+        SYNTHETIC.solver_name,SYNTHETIC.solver_version,'synthetic','aircraft_frd',
+        'SI_explicit_quantities',(),(),('not_applicable: SYNTHETIC lifecycle test only',),
+        (input_file,),json.dumps({'duration_s':duration}))
+
+
+def finish():
+    global ending
+    if ending:return
+    ending=True;timer.stop()
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+        QtCore.QCoreApplication.sendPostedEvents(None,QtCore.QEvent.DeferredDelete)
+    QtCore.QTimer.singleShot(0,Gui.getMainWindow().close)
+
+
+def capture_quit():
+    try:
+        if manager is not None and long_job is not None:
+            state=manager.store.get(long_job.id)
+            assert state['state']=='cancelled',state
+            report['quit_cancelled_job']=state
+            report['runtime_jobs_closed']=runtime._jobs is None
+            assert report['runtime_jobs_closed']
+        runtime.close()
+    except Exception:report['status']='FAIL';report['error']=traceback.format_exc()
+    (work/'result.json').write_text(json.dumps(report,indent=2)+'\n')
+
+
+def begin():
+    global document,component,stamp,manager,job,input_file,input_path,phase
+    try:
+        Gui.activateWorkbench('AeroWorkbench')
+        document=create_project_document('JobLifecycle23')
+        action=CreateWing();component=action.component
+        execute(ApplyEdits((action,),expected_revision=execute(GetProjectState()).revision.id))
+        project=Project.from_json(document.AeroProject.ProjectJSON)
+        stamp=backend._analysis_stamp(project)
+        raw=canonical(project.geometry.to_dict()).encode()
+        input_path=work/'geometry.json';input_path.write_bytes(raw)
+        input_file=InputFile('geometry.json',hashlib.sha256(raw).hexdigest(),len(raw),'geometry')
+        assert input_file.sha256==stamp.sha256
+        manager=backend.analysis_jobs(Path(os.environ['AWB_WORKER_PYTHON']))
+        # Runtime cleanup connects first, then this observer verifies it at Quit.
+        QtCore.QCoreApplication.instance().aboutToQuit.connect(capture_quit)
+        job=spec_for(stamp,new_id(),1)
+        manager.submit(job,{input_file.name:input_path})
+        phase='edit_while_running';timer.start()
+    except Exception:
+        report['error']=traceback.format_exc()
+        (work/'result.json').write_text(json.dumps(report,indent=2)+'\n');finish()
+
+
+def tick():
+    global phase,long_job
+    report['gui_heartbeats']+=1
+    try:
+        assert time.monotonic()-started<20,'Native lifecycle check timed out'
+        assert manager.fatal_error is None,manager.fatal_error
+        state=manager.store.get(job.id)
+        if phase=='edit_while_running' and state['state']=='running':
+            changed=replace(component,parameters=replace(component.parameters,total_span_mm=1200))
+            execute(ApplyEdits((EditWing(changed),),expected_revision=execute(GetProjectState()).revision.id))
+            assert runtime.analysis_context_error is None
+            assert state['owner'] is None or state['owner']['supervisor_pid']!=os.getpid()
+            phase='await_result'
+        elif phase=='await_result' and state['state']=='completed':
+            result=manager.store.result(job.id)
+            assert result['data_class']=='synthetic' and result['label'].startswith('SYNTHETIC')
+            assert result['freshness']['status']=='stale'
+            report['result_after_native_edit']=result
+            execute(Undo(expected_revision=execute(GetProjectState()).revision.id))
+            assert manager.store.result(job.id)['freshness']['status']=='current'
+            manager.note_settings(job.case_id,'b'*64)
+            assert manager.store.result(job.id)['freshness']['status']=='stale'
+            manager.note_settings(job.case_id,job.settings_digest)
+            assert manager.store.result(job.id)['freshness']['status']=='current'
+            assert execute(GetProjectState()).revision.id==stamp.revision_id
+            assert report['gui_heartbeats']>=3
+            report['native_undo_restores_freshness']=True;report['settings_invalidation']=True
+            long_job=spec_for(stamp,new_id(),10)
+            manager.submit(long_job,{input_file.name:input_path});phase='quit_with_running_job'
+        elif phase=='quit_with_running_job':
+            running=manager.store.get(long_job.id)
+            if running['state']=='running' and running['owner'] is not None and 'adapter_pid' in running['owner']:
+                report['owned_process_before_quit']=running['owner'];report['status']='PASS';finish()
+        elif state['state'] in ('failed','cancelled','timed_out','interrupted'):
+            raise AssertionError(state)
+    except Exception:
+        report['error']=traceback.format_exc();report['status']='FAIL';finish()
+
+
+timer.timeout.connect(tick)
+QtCore.QTimer.singleShot(500,begin)

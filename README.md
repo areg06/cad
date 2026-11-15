@@ -52,6 +52,9 @@ profile, and verifies labelled parts in the local slicer. Physical fit stays pen
 The [render adapter](docs/rendering.md) exports revision-bound glTF and runs an
 owned cancellable Blender CPU preview. See the [asymmetric example](examples/render/README.md)
 and [actual still](docs/assets/prompt21-render.png).
+The [analysis job system](docs/analysis-jobs.md) provides a persistent one-worker
+queue, owned cancellation, crash recovery and revision/settings staleness. Its
+initial adapter is explicitly SYNTHETIC lifecycle testing; no physics is computed.
 
 ## Develop the core
 
@@ -82,8 +85,8 @@ Never install a second Qt into FreeCAD.
 | `workers` | Background job contracts, with one heavy worker by default |
 
 The FreeCAD adapter contains the host integration. The Codex adapter speaks the
-supported app-server protocol; the terminal has its own shell/PTY state. Solver
-workers remain for later numbered tasks. Host-free resource admission and
+supported app-server protocol; the terminal has its own shell/PTY state. Actual
+solver integrations remain for later numbered tasks. Host-free resource admission and
 tessellation-cache policy live under workers.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

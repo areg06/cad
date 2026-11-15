@@ -1,1 +1,1 @@
-"""Host-free resource policy now; external worker job contracts arrive in 23."""
+"""Host-free job contracts, persistent queue and external leased worker processes."""

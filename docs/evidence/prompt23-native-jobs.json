@@ -1,0 +1,189 @@
+{
+  "status": "PASS",
+  "kind": "actual native CAD revision integration; worker data SYNTHETIC only",
+  "pid": 32099,
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": true
+  },
+  "gui_heartbeats": 20,
+  "result_after_native_edit": {
+    "artifacts": [
+      {
+        "bytes": 59,
+        "name": "synthetic-output.txt",
+        "sha256": "e0ead14c9a142ffa64c1b8f734f03e54cfc930ab32c35dead6246f0862abaf51"
+      }
+    ],
+    "data_class": "synthetic",
+    "engineering_validity": "not_established",
+    "execution": {
+      "adapter_exit_code": 0,
+      "elapsed_s": 1.5306618749164045,
+      "owned_group_cleaned": true,
+      "status": "completed",
+      "supervisor_exit_code": -9,
+      "supervisor_exit_reason": "owned_group_cleanup_after_adapter_exit"
+    },
+    "fingerprint": "aae39c20603e2dd68999ad6386b4f567dddde0dbcb4f5991b5b9fa43732c573c",
+    "job_id": "1ee2c6d0-d0ed-4f10-aa47-da475bbcb954",
+    "label": "SYNTHETIC \u2014 lifecycle only; not engineering analysis",
+    "numerical_checks": {
+      "authority": "adapter_report",
+      "checks": [
+        {
+          "name": "SYNTHETIC fixture self-check",
+          "status": "passed"
+        }
+      ],
+      "status": "passed"
+    },
+    "physical_validation": {
+      "evidence": [],
+      "status": "not_applicable_synthetic"
+    },
+    "provenance": {
+      "adapter_id": "synthetic.lifecycle",
+      "adapter_version": "1",
+      "case_id": "ee0c04da-66fa-4750-8328-e98805301856",
+      "data_class": "synthetic",
+      "estimated_memory_bytes": 268435456,
+      "frame": "aircraft_frd",
+      "geometry": {
+        "angle_unit": "deg",
+        "frame": "aircraft_frd",
+        "length_unit": "mm",
+        "project_id": "a0b8009e-a409-4b56-a86d-d5f2ae3213d5",
+        "representation": "canonical_project_geometry",
+        "revision_id": "5b842adc-87c8-4338-9e06-9e1ca13ac327",
+        "sha256": "e35afa345fc72a3a4d77e98f4cedf528b6499aacd2fb67f32a4946ff977967d2"
+      },
+      "id": "1ee2c6d0-d0ed-4f10-aa47-da475bbcb954",
+      "inputs": [
+        {
+          "bytes": 370,
+          "name": "geometry.json",
+          "role": "geometry",
+          "sha256": "e35afa345fc72a3a4d77e98f4cedf528b6499aacd2fb67f32a4946ff977967d2"
+        }
+      ],
+      "material_sources": [
+        "not_applicable: SYNTHETIC lifecycle test only"
+      ],
+      "mesh": null,
+      "operating_conditions": [],
+      "reference_quantities": [],
+      "schema_version": 1,
+      "settings": {
+        "duration_s": 1
+      },
+      "solver_name": "SYNTHETIC_NOT_A_SOLVER",
+      "solver_version": "1",
+      "timeout_s": 30,
+      "unit_convention": "SI_explicit_quantities"
+    },
+    "schema_version": 1,
+    "values": [
+      {
+        "data_class": "synthetic",
+        "name": "synthetic_counter",
+        "unit": "1",
+        "value": 1
+      }
+    ],
+    "freshness": {
+      "status": "stale",
+      "reasons": [
+        "geometry_changed"
+      ]
+    },
+    "display_label": "SYNTHETIC \u2014 lifecycle test only"
+  },
+  "native_undo_restores_freshness": true,
+  "settings_invalidation": true,
+  "owned_process_before_quit": {
+    "adapter_pid": 32107,
+    "supervisor_pid": 32106,
+    "transport": "local_posix_lease"
+  },
+  "quit_cancelled_job": {
+    "created_at": 1794748386.4485672,
+    "events": [
+      {
+        "fraction": 0.0,
+        "message": "SYNTHETIC lifecycle fixture started",
+        "time": 1794748386.606745
+      }
+    ],
+    "fingerprint": "24d71d9ba75d185887734dd493100d914dcf4b2f51ecb2cead7103f52ad440d5",
+    "finished_at": 1794748386.899063,
+    "kind": "AeroWorkbench analysis job",
+    "owner": {
+      "adapter_pid": 32107,
+      "supervisor_pid": 32106,
+      "transport": "local_posix_lease"
+    },
+    "progress": {
+      "fraction": 0.0,
+      "message": "SYNTHETIC lifecycle fixture started"
+    },
+    "reason": "cancelled",
+    "result_sha256": null,
+    "schema_version": 1,
+    "spec": {
+      "adapter_id": "synthetic.lifecycle",
+      "adapter_version": "1",
+      "case_id": "6a862a60-6afe-4f6f-8979-1fa325e5a6c5",
+      "data_class": "synthetic",
+      "estimated_memory_bytes": 268435456,
+      "frame": "aircraft_frd",
+      "geometry": {
+        "angle_unit": "deg",
+        "frame": "aircraft_frd",
+        "length_unit": "mm",
+        "project_id": "a0b8009e-a409-4b56-a86d-d5f2ae3213d5",
+        "representation": "canonical_project_geometry",
+        "revision_id": "5b842adc-87c8-4338-9e06-9e1ca13ac327",
+        "sha256": "e35afa345fc72a3a4d77e98f4cedf528b6499aacd2fb67f32a4946ff977967d2"
+      },
+      "id": "95cb7ff3-ea27-4b76-abd4-6dfb294d3064",
+      "inputs": [
+        {
+          "bytes": 370,
+          "name": "geometry.json",
+          "role": "geometry",
+          "sha256": "e35afa345fc72a3a4d77e98f4cedf528b6499aacd2fb67f32a4946ff977967d2"
+        }
+      ],
+      "material_sources": [
+        "not_applicable: SYNTHETIC lifecycle test only"
+      ],
+      "mesh": null,
+      "operating_conditions": [],
+      "reference_quantities": [],
+      "schema_version": 1,
+      "settings": {
+        "duration_s": 10
+      },
+      "solver_name": "SYNTHETIC_NOT_A_SOLVER",
+      "solver_version": "1",
+      "timeout_s": 30,
+      "unit_convention": "SI_explicit_quantities"
+    },
+    "started_at": 1794748386.449931,
+    "state": "cancelled",
+    "supervisor_exit_code": -9,
+    "updated_at": 1794748386.8995268,
+    "freshness": {
+      "status": "current",
+      "reasons": []
+    },
+    "display_label": "SYNTHETIC \u2014 lifecycle test only"
+  },
+  "runtime_jobs_closed": true,
+  "host_exit_code": 0,
+  "owned_worker_processes_exited": true
+}

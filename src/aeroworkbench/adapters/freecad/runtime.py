@@ -51,6 +51,57 @@ class FreeCADRuntime(FreeCADPersistence):
         runtime = self._runtime or peek_runtime()
         if runtime is not None:
             runtime.cache.select_revision(revision)
+            if runtime._jobs is not None:
+                try:
+                    doc = self._document()
+                    project = Project.from_json(doc.AeroProject.ProjectJSON)
+                    runtime._jobs.note_geometry(self._analysis_stamp(project))
+                    runtime.analysis_context_error = None
+                except Exception as exc:
+                    # Geometry is already committed. Do not misreport an edit as
+                    # rolled back because secondary result-index I/O failed.
+                    runtime.analysis_context_error = type(exc).__name__
+                    runtime._jobs.store.context_error = True
+
+    @staticmethod
+    def _analysis_stamp(project):
+        from aeroworkbench.domain.jobs import GeometryStamp, geometry_digest
+
+        return GeometryStamp(
+            project.id,
+            project.geometry.id,
+            geometry_digest(project.geometry),
+            "canonical_project_geometry",
+            "mm",
+            "aircraft_frd",
+            "deg",
+        )
+
+    def analysis_jobs(self, worker_python=None):
+        """GUI-side source capture. Returned worker manager holds no CAD objects."""
+        from PySide import QtCore
+
+        from aeroworkbench.commands.inspection import GetProjectState
+
+        ensure_main_thread()
+        _, project, _ = self._context(GetProjectState())
+        runtime = self.runtime()
+        manager = runtime.start_jobs(
+            worker_python or Path(sys.prefix) / "bin/python",
+            self._analysis_stamp(project),
+        )
+        if (
+            not runtime._jobs_quit_connected
+            and QtCore.QCoreApplication.instance() is not None
+        ):
+            QtCore.QCoreApplication.instance().aboutToQuit.connect(runtime.close_jobs)
+            runtime._jobs_quit_connected = True
+        return manager
+
+    def open_project(self, request):
+        result = super().open_project(request)
+        self._invalidate(result.geometry_revision_id)
+        return result
 
     def apply_edits(self, request):
         result = super().apply_edits(request)
