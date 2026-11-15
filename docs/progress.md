@@ -76,16 +76,16 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 08 | Build the first parameterized wing | PASS |
 | 09 | Connect manual parameter editing | PASS |
 | 10 | Make persistence and references durable | PASS |
-| 11 | Add recovery and memory instrumentation | PENDING |
-| 12 | Add mechanical parts and fuselage sections | PENDING |
-| 13 | Expose the command service through MCP | PENDING |
-| 14 | Prove direct Codex CLI operation | PENDING |
-| 15 | Implement the app-server adapter | PENDING |
-| 16 | Build the assistant panel | PENDING |
-| 17 | Embed a real terminal | PENDING |
-| 18 | Test agent edits and concurrency | PENDING |
-| 19 | Implement verified export | PENDING |
-| 20 | Split parts and prepare a print trial | PENDING |
+| 11 | Add recovery and memory instrumentation | PASS |
+| 12 | Add mechanical parts and fuselage sections | PASS |
+| 13 | Expose the command service through MCP | PASS |
+| 14 | Prove direct Codex CLI operation | PASS |
+| 15 | Implement the app-server adapter | PASS |
+| 16 | Build the assistant panel | PASS |
+| 17 | Embed a real terminal | PASS |
+| 18 | Test agent edits and concurrency | PASS |
+| 19 | Implement verified export | PASS |
+| 20 | Split parts and prepare a print trial | PASS |
 | 21 | Add realistic rendering | PENDING |
 | 22 | Verify the CAD, Codex and print release | PENDING |
 | 23 | Implement the analysis job system | PENDING |
@@ -1174,3 +1174,86 @@ enclosed cavity shells unsupported pending containment checks, self-intersection
 unverified. Mesh bounds tolerance is max(0.001 mm,2×linear deflection); approximation
 is distinct from precise master geometry. No physical print/fit, design upload,
 publication or manufacturing action. Next eligible prompt:20.
+
+## Prompt 20 - Derived wing sections and digital print trial
+
+Date:2026-11-15. Status:PASS for the digital gate. Prompt19 accepted/committed
+before implementation. Physical print and demonstrated fit remain PENDING.
+
+Changed: host-free profile/section/command contracts, native derived closed-solid
+splits/pins/sockets/coupons and finite-edge option, immutable new print-set
+directories/native assembly preview, labelled3MF, HTML/JSON measurement sheets,
+modeless native dialog/command19, isolated local slicer worker, core/native/manual
+checks, dependency/environment and print-preparation documentation. The summary
+tracker's11–19 rows now match their existing detailed PASS records.
+
+- PASS(actual native GUI API/files): final hostPID25851 exits0. Default baseline
+  left50–150mm section split into two closed solids with optional3mm pins,
+  3.3mm sockets/0.3mm diametral and0.2mm axial clearance, explicit1mm finite aft
+  cap, and separate male/female fit coupons. Native circle radii1.5/1.65mm are
+  observed. Print bounds188.196×23.036×54mm and180.354×22.076×50mm; coupons
+  10×5×14 and10×5×10mm. All four actual3MF object names match numbered file labels.
+- PASS(digital provenance/preservation): each derived part has parent project,
+  object/revision and proper determinant+1 print transform. Native assembly file
+  freshly reopens with exact manifest/parent identities, closed solids and matching
+  dimensions/volumes. Master BREP hashes, canonical metadata, objects, filename,
+  Modified flag and native Undo/Redo are unchanged. Preview refuses engineering
+  commands and identifies itself as derived. Right-side case also passes.
+- PASS(supported checks): default demo rectangular build fit, supported finite-edge
+  and pin features, CAD-Z material rays and24-point socket rings pass. Observed
+  minimum sampled material1.04546/1.00001mm. These are labelled approximate and
+  leave unsampled features/self-intersections unverified. Too-small20mm build
+  profile and unchanged sharp trailing edge return WARN, not readiness PASS.
+  A labelled simulated cancellation after native checkpoints leaves source and
+  output inventory unchanged; it does not demonstrate kernel preemption.
+- PASS(actual slicer): official PrusaSlicer2.9.7 universal app only installed in
+  user Applications;142446004-byte official DMG hash matches published asset and
+  strict deep signature passes. Installed help confirms the flags. Isolated
+  `--threads1 --info` imports all four actual3MF parts: one manifold part each,
+  positive volume and mm dimensions agree with independent mesh parsers within
+  0.002mm/1e-5 relative volume tolerance. User GUI/login/presets stay separate;
+  no slicing, G-code, design upload or printer command is issued.
+- MEASURED(modest fixture): first four-part preparation3363.15ms; independent
+  external slicer check271.53ms.3MF sizes11629/11142/4427/4389 bytes and
+  1104/1050/372/372 facets. Host RSS638255104→671776768, footprint593659416→780748624,
+  lifetime peak874463232 bytes are snapshots, not combined-child/OS memory caps.
+- PASS(actual native Qt regression): modeless dialog returns from the FreeCAD
+  command, survives deliberate selection clearing, remains visible/main enabled
+  after preview activation, and its actual Check in slicer button passes all four
+  imports asynchronously. Source preserved, worker completes, host exits0.
+- PASS(Terra actual controls): fresh fixed sessionPID25881 verifies editable demo
+  profile/banner, unchecked actual-printer provenance, pins/sockets,2pieces,
+  finite1mm edge and coupons; generated result displays PASS_DEMONSTRATION,
+  physicalPENDING, dimensions and build/feature/wall checks. Actual Check in
+  slicer reports four-part PASS. Colored assembly/coupons visible, partly obscured
+  by native Tasks overlay. Close All reaches No document; native Quit and owned
+  process exit/LaunchServices wait0 verified. User's Prusa session left open.
+- PASS(structural measurement artifacts): actual output HTML has root-to-tip
+  assembly order, all target rows and blank actual/notes cells; actual JSON values
+  all null and physicalPENDING. Synthetic escaping check also passes. Terra's
+  Measurement sheet button opens local HTML, but browser file-URL security policy
+  refuses visual inspection. Layout review is UNVERIFIED; no workaround attempted.
+- PASS(checks/preservation):92 core tests on developer3.13.0 and embedded3.13.18,
+  three external SDK protocol tests, Ruff lint/format110 Python files, new macro
+  syntax and diff checks. Exact original preference hash/mode restored/inactive.
+  Only245 signature-reported added .pyc caches preserved outside vendor bundle;
+  original resources unchanged and strict deep signature exits0 again.
+
+Earlier failures are retained separately: initial slicer parser rejected spaces
+around `=` despite valid imports; observed-format regression fixes it. Two owned
+manual setup/config mistakes were excluded. Auto-modal startup exposed no window,
+then preview activation obscured the modal/kept FreeCAD Processing. Modeless form
+and delayed ready fixture resolve the actual native regression and fresh manual
+checks. No earlier inaccessible run is labelled a manual pass.
+
+Evidence: docs/evidence/prompt20-print-trial.json, prompt20-slicer.json,
+prompt20-manual-controls.json and prompt20-host-preservation.json. Reproduce with
+scripts/check_printing.py using a fresh work directory. See
+[workflow, API sources and limits](print-preparation.md).
+
+Limits: initial flat/untransformed NACA0012 wing and FDM profile only; individual
+rectangular build fit excludes brim/supports/arrangement. Approximate supported
+checks do not establish all normal walls/features or physical strength/fit. Actual
+printer/material/process and physical coupon/section measurements remain user
+inputs; demonstration profile is explicit. No physical printing or manufacturing.
+Next eligible prompt:21; its digital render work does not depend on physical fit.

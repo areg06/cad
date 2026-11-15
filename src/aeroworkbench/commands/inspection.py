@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from .editing import MutationOutcome
     from .exporting import ExportOutcome
     from .persistence import PersistenceOutcome
+    from .printing import PrintPreparationOutcome
     from .runtime import CheckpointOutcome, DiagnosticOutcome
 
 LOG = logging.getLogger("aeroworkbench.commands")
@@ -186,6 +187,7 @@ class CommandResult:
         | MutationOutcome
         | ExportOutcome
         | PersistenceOutcome
+        | PrintPreparationOutcome
         | CheckpointOutcome
         | DiagnosticOutcome
         | None

@@ -87,6 +87,26 @@ def document_summary(doc):
         return {"project": "No document", "revision": "-", "status": "Create a sample"}
     metadata = doc.getObject("AeroProject")
     if metadata is None or not hasattr(metadata, "ProjectJSON"):
+        derived = doc.getObject("AeroPrintManifest")
+        if derived is not None and hasattr(derived, "ManifestJSON"):
+            from aeroworkbench.domain.manifest import decode_json
+
+            try:
+                record = decode_json(derived.ManifestJSON)
+                if record.get("schema_version") != 1:
+                    raise ValueError("Unsupported print preview record")
+                return {
+                    "project": doc.Label,
+                    "revision": "parent " + str(record["parent_revision_number"]),
+                    "status": "Derived print preview; physical fit PENDING. "
+                    "Activate the engineering project to edit.",
+                }
+            except (ValueError, KeyError, AttributeError):
+                return {
+                    "project": doc.Label,
+                    "revision": "invalid",
+                    "status": "Invalid or unsupported print preview provenance",
+                }
         return {
             "project": doc.Label,
             "revision": "unmanaged",

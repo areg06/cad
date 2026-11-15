@@ -131,3 +131,14 @@ Use traversal. Viewport selection, actual form history/guards and copied-file
 editing pass. The original preferences were restored exactly after quitting.
 This is a bounded test configuration, not a Qt fix or a replacement host; see
 the [profile procedure](acceptance/computer-use-profile.md).
+
+## Prompt20 slicer observation
+
+Installed official PrusaSlicer2.9.7 universal app (native arm64 available) in
+`~/Applications/PrusaSlicer-2.9.7.app`. Release DMG size/digest, strict deep
+signatures and actual installed CLI help were checked. Only the app was copied;
+no drivers or additional host Qt/Python installed. Actual local imports report
+correct mm dimensions and manifold parts; see
+[print preparation](print-preparation.md) and its evidence. Printer equipment,
+actual material/process and physical fit remain unresolved. The default profile
+is explicitly a configurable demonstration, independent of visible slicer presets.

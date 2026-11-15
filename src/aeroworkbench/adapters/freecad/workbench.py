@@ -24,6 +24,7 @@ COMMANDS = (
     "Aero_ShowAssistant",
     "Aero_ShowTerminal",
     "Aero_ExportPart",
+    "Aero_PreparePrint",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -228,6 +229,7 @@ def register_commands():
     from .assistant_panel import show_assistant
     from .export_panel import show_export
     from .panel import show_panel
+    from .print_panel import show_print
     from .recipe_panel import edit_selected_recipe
     from .terminal_panel import show_terminal
 
@@ -341,6 +343,13 @@ def register_commands():
             "Verify and export precise STEP or derived STL/3MF",
             "panel.svg",
             show_export,
+            True,
+        ),
+        _Command(
+            "Prepare wing print trial…",
+            "Split a derived section, check fit assumptions and export a labelled set",
+            "panel.svg",
+            show_print,
             True,
         ),
     )

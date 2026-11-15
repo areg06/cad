@@ -611,3 +611,42 @@ controls. Preserve145 added startup caches outside the sealed host and restore
 original preferences exactly. Continue20's derived print-preparation workflow;
 printer/material inputs and actual physical fit remain unresolved.
 See [verified export contracts and evidence](verified-export.md).
+
+## 2026-11-15 - Derived print assets and separate physical acceptance
+
+Accept20's digital gate using an explicit configurable demonstration profile while
+actual equipment/material/process and physical fit remain unresolved. A visible
+slicer preset/sign-in is not evidence of the user's printer. Support flat identity
+baseline NACA0012 wings/FDM initially; refuse unsupported geometry/process rather
+than approximate it silently. Fit clearance is diametral, axial separately.
+
+Derive short closed-solid segments, optional pins/blind sockets and fit coupons
+without changing the engineering master. Explicit finite trailing-edge trim acts
+only on the derived section. Preserve source revision/geometry/history/Modified
+state and publish a complete new UUID directory. Native preview is a separate
+provenance-bearing document, not an editable canonical engineering project.
+Proper print rotations have determinant+1, with mm scale retained.
+
+Keep readiness labels narrow: rectangular per-piece build fit, supported features,
+sampled CAD-Z material rays/socket rings and independent mesh topology. No complete
+normal-wall/self-intersection, support/layout or physical-strength guarantee.
+Measurement HTML/JSON contain targets and blank/null actuals; physical status stays
+PENDING for the user to complete after printing. No printer commands are authorized.
+
+Use official installed PrusaSlicer2.9.7 and verified installed help APIs for local
+one-thread --info imports, owned bounded cancellable processes and temporary data
+dirs. Preserve the user's separate signed-in GUI/presets. No slicing/G-code,
+design upload, driver install or second host Qt. First parser spacing failure is
+covered by its observed-output test; real imported dimensions/topology then pass.
+
+Native preview activation exposed a modal-command/wait/focus defect. Use a modeless
+bound form and restore its focus after generation; exact source/revision guards
+remain. Actual Qt regression and fresh Terra controls pass. Earlier modal and
+setup failures remain history. HTML button opens the sheet, but browser file-URL
+policy blocks visual review; retain that limitation instead of bypassing it.
+
+Accept20 from actual split solids/native reopen, unchanged master, independent
+labelled files and real slicer checks, alongside92 core/3SDK tests and manual
+controls. Physical fit is still PENDING. Original preferences restored exactly;
+245 added bytecode caches preserved outside vendor app and strict seal verifies.
+Continue21 rendering. See [print workflow/evidence](print-preparation.md).

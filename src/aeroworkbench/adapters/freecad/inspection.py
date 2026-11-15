@@ -60,6 +60,12 @@ class FreeCADInspection:
             raise CommandFailure(ErrorCode.BUSY, "A host transaction is in progress")
         metadata = doc.getObject("AeroProject")
         if metadata is None or "ProjectJSON" not in metadata.PropertiesList:
+            if doc.getObject("AeroPrintManifest") is not None:
+                raise CommandFailure(
+                    ErrorCode.INVALID_PROJECT,
+                    "Derived print preview: "
+                    "activate the engineering source project to edit",
+                )
             raise CommandFailure(ErrorCode.INVALID_PROJECT, "No project record")
         try:
             project = Project.from_json(metadata.ProjectJSON)

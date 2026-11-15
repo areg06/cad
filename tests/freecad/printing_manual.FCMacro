@@ -1,0 +1,86 @@
+"""Generated wing and observed UI results for Terra; never a physical print test."""
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import json
+import os
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad import print_panel
+from aeroworkbench.adapters.freecad.host import create_project_document
+from aeroworkbench.adapters.freecad.printing import source_snapshot
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.commands.editing import ApplyEdits, CreateWing
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import SaveProject
+
+service = create_dispatcher()
+timer = QtCore.QTimer(Gui.getMainWindow())
+timer.setInterval(500)
+
+
+def run():
+    global document, before
+    Gui.activateWorkbench("AeroWorkbench")
+    document = create_project_document("PrintTrial20Manual")
+    wing = CreateWing()
+    state = service.execute(GetProjectState()).data
+    result = service.execute(ApplyEdits((wing,), expected_revision=state.revision.id))
+    assert result.status == "ok", result.to_dict()
+    revision = result.data.revision.id
+    project_dir = work / "generated-project"
+    project_dir.mkdir()
+    saved = service.execute(SaveProject(str(project_dir / "source.FCStd"), revision))
+    assert saved.status == "ok", saved.to_dict()
+    before = source_snapshot(document)
+    Gui.Selection.addSelection(
+        next(
+            o
+            for o in document.Objects
+            if getattr(o, "StableId", None) == wing.object_id
+        )
+    )
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+    timer.start()
+    (work / "ready").write_text("Terra may open Prepare wing print trial from the menu")
+
+
+def capture():
+    window = Gui.getMainWindow()
+    (work / "window-diagnostics.json").write_text(
+        json.dumps(
+            {
+                "pid": os.getpid(),
+                "main_visible": window.isVisible(),
+                "main_minimized": window.isMinimized(),
+                "main_active": window.isActiveWindow(),
+                "documents": list(App.listDocuments()),
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    if print_panel.last_result is not None:
+        data = print_panel.last_result.to_dict()
+        data["kind"] = (
+            "observed UI command result; manual observations recorded separately"
+        )
+        if document.Name in App.listDocuments():
+            data["master_snapshot_unchanged"] = source_snapshot(document) == before
+        data["slicer_result"] = print_panel.last_slicer_result
+        (work / "ui-result.json").write_text(json.dumps(data, indent=2) + "\n")
+
+
+timer.timeout.connect(capture)
+QtCore.QTimer.singleShot(500, run)

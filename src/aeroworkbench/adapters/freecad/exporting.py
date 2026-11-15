@@ -97,7 +97,7 @@ def _step(candidate, path, unit, source_doc):
     return result
 
 
-def _mesh(candidate, path, request):
+def _mesh(candidate, path, request, *, label=None):
     import MeshPart
 
     settings = request.settings
@@ -116,7 +116,10 @@ def _mesh(candidate, path, request):
         if request.format == "3mf"
         else ("AST" if settings.stl_encoding == "ascii" else "STL")
     )
-    mesh.write(str(path), format)
+    if label is None:
+        mesh.write(str(path), format)
+    else:
+        mesh.write(str(path), format, label)
     if not 0 < path.stat().st_size <= MAX_BYTES:
         raise ValueError("Export exceeds the16MiB file limit")
     raw = path.read_bytes()

@@ -339,3 +339,43 @@ class FreeCADRuntime(FreeCADPersistence):
                     ErrorCode.PERSISTENCE_FAILED,
                     "Export did not complete; inspect destination before retrying",
                 ) from None
+
+    def prepare_print(self, request):
+        from aeroworkbench.domain.model import WingComponent
+        from aeroworkbench.domain.printing import validate_section
+
+        from .printing import prepare_print_set
+
+        with self._exclusive(request) as (doc, project):
+            component = next(
+                (c for c in project.geometry.components if c.id == request.object_id),
+                None,
+            )
+            if not isinstance(component, WingComponent):
+                raise CommandFailure(
+                    ErrorCode.UNSUPPORTED_OBJECT_TYPE, "Select a managed baseline wing"
+                )
+            try:
+                validate_section(component, request.section, request.profile)
+            except ValueError as exc:
+                raise CommandFailure(ErrorCode.INVALID_REQUEST, str(exc)) from None
+            try:
+                with self.runtime().admission.claim(
+                    admission_bytes(own_process_memory())
+                ):
+                    return prepare_print_set(self, doc, project, component, request)
+            except AdmissionRejected as exc:
+                raise CommandFailure(ErrorCode.MEMORY_ADMISSION, str(exc)) from None
+            except CommandFailure:
+                raise
+            except ValueError as exc:
+                raise CommandFailure(
+                    ErrorCode.GEOMETRY_INVALID,
+                    "Print preparation rejected: " + str(exc)[:1200],
+                ) from None
+            except (OSError, RuntimeError):
+                raise CommandFailure(
+                    ErrorCode.PERSISTENCE_FAILED,
+                    "Print preparation did not complete; "
+                    "inspect outputs before retrying",
+                ) from None

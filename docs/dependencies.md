@@ -40,3 +40,16 @@ packaging obstacle without changing vendor files. Existing QtWebEngine Python
 stubs also failed actual import because underlying host libraries are absent.
 The downloaded xterm6.0.0/addon-fit0.11.0 candidates stay under ignored spike data;
 no WebEngine runtime or JS terminal assets are added to the product.
+
+## Prompt20 local slicer
+
+PrusaSlicer2.9.7 official universal macOS app is installed independently at
+`~/Applications/PrusaSlicer-2.9.7.app`. The official142446004-byte DMG digest and
+both source/copied app deep/strict signatures were verified; only the app was
+copied, no drivers. GNU AGPL version3 upstream; see
+[pinned license](https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/LICENSE).
+It runs isolated local `--info` imports with one thread, without slicing or printer
+commands. No new Python/core/host dependencies. CLI version/help, hashes,
+assumptions and actual file checks are in [print preparation](print-preparation.md).
+An existing signed-in GUI session is separate from the temporary CLI data dir;
+no account data is read or retained. Redistribution is not authorized/audited.

@@ -1,0 +1,188 @@
+"""Real native print-set geometry, persistence and source preservation checks."""
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import hashlib
+import json
+import os
+import traceback
+from dataclasses import asdict, replace
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+sys.path.insert(0, str(root / "src"))
+from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+from aeroworkbench.adapters.freecad import print_panel
+from aeroworkbench.adapters.freecad.printing import source_snapshot
+from aeroworkbench.adapters.freecad.service import create_dispatcher
+from aeroworkbench.adapters.process_metrics import own_process_memory
+from aeroworkbench.adapters.runtime_state import RuntimeSession
+from aeroworkbench.commands.editing import ApplyEdits, CreateWing
+from aeroworkbench.commands.inspection import GetProjectState
+from aeroworkbench.commands.persistence import SaveProject
+from aeroworkbench.commands.printing import PreparePrint
+from aeroworkbench.domain.printing import PrinterProfile, PrintSection
+
+runtime = RuntimeSession(work / "runtime")
+service = create_dispatcher(runtime=runtime)
+report = {"status": "FAIL", "pid": os.getpid(), "host": diagnostics(), "sets": []}
+
+
+def execute(request):
+    result = service.execute(request)
+    assert result.status == "ok", result.to_dict()
+    return result.data
+
+
+def dialog_regression(doc, object_id):
+    """Real Qt automation; Terra's manual observations remain separate."""
+    App.setActiveDocument(doc.Name)
+    Gui.Selection.clearSelection()
+    Gui.Selection.addSelection(
+        next(o for o in doc.Objects if getattr(o, "StableId", None) == object_id)
+    )
+    print_panel.show_print()
+    dialog = print_panel._dialog
+    assert dialog.isVisible() and not dialog.isModal()
+    checks = {w.text(): w for w in dialog.findChildren(QtWidgets.QCheckBox)}
+    checks["Add alignment pins and sockets"].setChecked(True)
+    checks["Trim derived trailing edge to finite thickness"].setChecked(True)
+    buttons = {w.text(): w for w in dialog.findChildren(QtWidgets.QPushButton)}
+    Gui.Selection.clearSelection()  # The named object/revision remains the target.
+    buttons["Generate set"].click()
+    assert print_panel.last_result.status == "ok", print_panel.last_result.to_dict()
+    assert dialog.isVisible() and Gui.getMainWindow().isEnabled()
+    assert QtWidgets.QApplication.activeModalWidget() is None
+    status = dialog.findChild(QtWidgets.QPlainTextEdit, "AeroPrintStatus").toPlainText()
+    assert "PASS_DEMONSTRATION" in status and "physical fit: PENDING" in status
+    report["native_qt_dialog"] = print_panel.last_result.to_dict()
+    buttons["Check in slicer"].click()
+    loop = QtCore.QEventLoop()
+    waiter = QtCore.QTimer()
+    waiter.setInterval(50)
+    waiter.timeout.connect(
+        lambda: loop.quit() if print_panel.last_slicer_result is not None else None
+    )
+    waiter.start()
+    QtCore.QTimer.singleShot(10000, loop.quit)
+    loop.exec()
+    waiter.stop()
+    try:
+        actual = print_panel.last_slicer_result
+        assert actual is not None and "data" in actual, actual
+        assert actual["data"]["status"] == "PASS"
+        report["native_qt_slicer"] = actual
+    finally:
+        dialog.close()
+
+
+def run():
+    try:
+        Gui.activateWorkbench("AeroWorkbench")
+        doc = create_project_document("PrintMaster20")
+        wing = CreateWing()
+        execute(
+            ApplyEdits(
+                (wing,), expected_revision=execute(GetProjectState()).revision.id
+            )
+        )
+        revision = execute(GetProjectState()).revision.id
+        project_dir = work / "generated-project"
+        project_dir.mkdir()
+        execute(SaveProject(str(project_dir / "source.FCStd"), revision))
+        before = source_snapshot(doc)
+        report["memory_before"] = own_process_memory()
+        request = PreparePrint(
+            wing.object_id,
+            revision,
+            section=PrintSection(alignment=True, finite_trailing_edge_mm=1),
+        )
+        first = execute(request)
+        assert first.digital_status == "PASS_DEMONSTRATION", asdict(first)
+        assert first.physical_fit_status == "PENDING" and len(first.parts) == 4
+        assert all(p["parent_revision_id"] == revision for p in first.parts)
+        assert 1.5 in first.parts[0]["native_circle_radii_mm"]
+        assert 1.65 in first.parts[1]["native_circle_radii_mm"]
+        assert all(p["parent_to_print"]["determinant"] == 1 for p in first.parts)
+        assert all(p["mesh_verification"]["passed"] for p in first.parts)
+        assert source_snapshot(doc) == before
+        rejected = service.execute(GetProjectState())
+        assert rejected.error.code.value == "invalid_project", rejected.to_dict()
+        preview = App.ActiveDocument
+        assert preview.AeroPrintManifest and not preview.getObject("AeroProject")
+        assert len([o for o in preview.Objects if hasattr(o, "StableId")]) == 4
+        measurements = json.loads(
+            (Path(first.output_dir) / "measurements.json").read_text()
+        )
+        assert measurements["physical_status"] == "PENDING"
+        assert all(r["actual_mm"] is None for r in measurements["measurements"])
+        report["sets"].append(asdict(first))
+        App.setActiveDocument(doc.Name)
+        right = execute(
+            replace(
+                request,
+                section=PrintSection(
+                    side="right",
+                    pieces=1,
+                    finite_trailing_edge_mm=1,
+                    include_coupon=False,
+                ),
+            )
+        )
+        assert right.digital_status == "PASS_DEMONSTRATION"
+        assert right.parts[0]["parent_to_print"]["determinant"] == 1
+        assert source_snapshot(doc) == before
+        report["sets"].append(asdict(right))
+        App.setActiveDocument(doc.Name)
+        warning = execute(
+            replace(
+                request,
+                profile=PrinterProfile(build_volume_mm=(20, 20, 20)),
+                section=PrintSection(pieces=1, include_coupon=False),
+            )
+        )
+        assert warning.digital_status == "WARN"
+        assert not warning.parts[0]["build_volume_fit"]
+        assert not warning.parts[0]["checks"]["minimum_feature_pass"]
+        assert source_snapshot(doc) == before
+        report["sets"].append(asdict(warning))
+        App.setActiveDocument(doc.Name)
+        existing = sorted(Path(first.output_dir).parent.iterdir())
+        calls = []
+
+        def simulated_cancel():
+            calls.append(True)
+            return len(calls) >= 4
+
+        cancelled = create_dispatcher(
+            runtime=runtime, cancel_requested=simulated_cancel
+        ).execute(request)
+        assert cancelled.error.code.value == "cancelled", cancelled.to_dict()
+        assert source_snapshot(doc) == before
+        assert sorted(Path(first.output_dir).parent.iterdir()) == existing
+        report["simulated_cancellation"] = cancelled.to_dict()
+        dialog_regression(doc, wing.object_id)
+        assert source_snapshot(doc) == before
+        report["master_snapshot_unchanged"] = True
+        report["memory_after"] = own_process_memory()
+        report["status"] = "PASS"
+    except Exception:
+        report["error"] = traceback.format_exc()
+    finally:
+        for name in list(App.listDocuments()):
+            App.closeDocument(name)
+            QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
+        runtime.close()
+        (work / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+        QtCore.QTimer.singleShot(0, Gui.getMainWindow().close)
+
+
+QtCore.QTimer.singleShot(100, run)

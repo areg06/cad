@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AeroWorkbench print trial — measurement sheet</title>
+<style>
+body { font:15px/1.45 system-ui,sans-serif; color:#172536;
+       max-width:1000px; margin:32px auto; padding:0 20px; }
+h1 { font-size:25px; } h2 { font-size:19px; margin-top:26px; }
+.banner { background:#fff1c9; padding:14px; border-left:5px solid #a77515; }
+code { font-size:12px; overflow-wrap:anywhere; }
+table { border-collapse:collapse; width:100%; font-size:12px; }
+th,td { border:1px solid #9ba9b5; padding:8px; text-align:left; }
+th { background:#edf2f8; } .blank { min-width:90px; height:25px; }
+svg { max-width:100%; height:auto; } .muted { color:#536474; }
+@media print {
+  body { margin:0; font-size:11px; } thead { display:table-header-group; }
+  tr { break-inside:avoid; } .banner { background:white; }
+}
+</style>
+<h1>Print trial: assembly &amp; measurements</h1>
+<p class="banner">$banner</p>
+<p>Preparation <code>$preparation_id</code><br>
+Source geometry revision <code>$parent_revision_id</code><br>
+Profile: $profile_name; process $process; material $material.</p>
+<p>Digital result: <b>$digital_status</b>. Physical status: <b>PENDING</b>.
+The engineering master is unchanged. Parts are separate derived assets.
+Dimensions are mm.</p>
+<h2>Assembly order</h2>
+<svg viewBox="0 0 $svg_width 95" role="img" aria-label="Root to tip assembly order">
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3"
+                orient="auto"><path d="M0,0 L6,3 L0,6" fill="#a43"/></marker></defs>
+  $boxes
+</svg>
+<p class="muted">Root → tip; schematic only, not a scaled engineering drawing.</p>
+<ol>$ordered</ol>
+<p>Test the separate male/female coupons first. Label the physical pieces with
+their file numbers. Assemble wing pieces from the root outward, mating pins with
+the next sockets when enabled. Record tight/loose/sliding fit and any damage.
+A digital clearance is not a measured fit.</p>
+<h2>Physical record — complete after printing</h2>
+<p>Actual printer / build volume: __________________________________________<br>
+Material / nozzle / layer height / process: _________________________________<br>
+Date / instrument / operator: _____________________________________________<br>
+Fit observation and assembly notes: _______________________________________</p>
+<table>
+  <thead><tr><th>Part</th><th>Measurement</th><th>Target mm</th>
+    <th>Actual mm</th><th>Deviation / notes</th></tr></thead>
+  <tbody>$cells</tbody>
+</table>
+<p class="muted">Store actual observations in measurements.json.
+All actual values are initially null. This workflow performs no printing,
+printer commands or physical acceptance. Material-ray and socket-ring checks
+are sampled, not a complete normal-wall or minimum-feature proof.</p>
+</html>
