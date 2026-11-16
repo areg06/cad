@@ -370,14 +370,17 @@ def _validate_sleeve(obj, part, owner):
     if getattr(result, "AxisLink", None) and result.AxisLink[0] is not None:
         raise ValidationError("Sleeve axis must use the declared vector")
     expected_expressions = {
-        "Constraints.StartX": params.Name + ".InnerRadius",
-        "Constraints.Length": params.Name
+        ".Constraints.StartX": params.Name + ".InnerRadius",
+        ".Constraints.Length": params.Name
         + ".OuterRadius - "
         + params.Name
         + ".InnerRadius",
-        "Constraints.Width": params.Name + ".Length",
+        ".Constraints.Width": params.Name + ".Length",
     }
-    if dict(sketch.ExpressionEngine) != expected_expressions:
+    if (
+        len(sketch.ExpressionEngine) != 3
+        or dict(sketch.ExpressionEngine) != expected_expressions
+    ):
         error = ValidationError("Sleeve sketch expression bindings differ")
         error.native_observation = {
             "actual_expression_rows": list(sketch.ExpressionEngine),

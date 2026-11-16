@@ -1748,3 +1748,10 @@ observed1 and refuse unknown/critical/nonrecovering flags. Keep native time/memo
 and numerical limits; phase wait counts in phase elapsed. Never infer normality
 from a delay. Preserve original rawFAIL/no-launch records and classify subsequent
 resource blocks explicitly. No user confirmation substitutes for the actual flag.
+
+Actual native06 resolves the binding mismatch: the installed getter returns
+leading-dot local paths, while source setters use unprefixed paths. Expect those
+exact observed named targets and exact existing parameter expressions; require
+exactly three rows so duplicate/extra rows cannot be silently discarded. Do not
+add speculative indexed-path normalization. Preserve the failed observation and
+the independently verified source API facts. Geometry/tolerance gates are unchanged.

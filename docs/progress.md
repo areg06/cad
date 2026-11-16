@@ -102,7 +102,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 34 | Implement assemblies, mass and balance | PASS |
 | 35 | Map aerodynamic loads to structures | PASS |
 | 36 | Add bounded performance and stability studies | PASS |
-| 37 | Build engine display components | BLOCKED |
+| 37 | Build engine display components | FAIL |
 | 38 | Select and scope the engine physics | PENDING |
 | 39 | Add bounded parameter sweeps | PENDING |
 | 40 | Implement constrained design optimization | PENDING |
@@ -3273,3 +3273,14 @@ phase wait consumes phase elapsed/deadline. Warning/no-start classifiesBLOCKED.
 New SYNTHETIC tests prove2→2→1 precedes Popen and elapsed expiry at2 never launches.
 17focused portable tests PASS. Primary constraint API facts recorded, but do not
 change binding validation until the actual host representation is captured.
+
+Native06 reaches actual model creation at normal1 and **FAILS** the same strict
+binding comparison, now with exact observed data: native target keys are
+.Constraints.StartX/.Length/.Width, while the setter accepts the unprefixed
+spelling. Parameter expression values already match exactly. Angle is now
+observed float360degrees. Source48/prefs/seal0/fresh owned absence PASS; no
+accepted display from06. Retain actual expression-api-observation.json and fix
+only the expected leading-dot canonical target keys, additionally reject extra/
+duplicate rows by exact count. No expression-value relaxation, geometry/clearance
+target or native cap changes.17focused portable checks PASS; register49-source
+plan before07. Overall37 FAIL/fix in progress, next eligible37.
