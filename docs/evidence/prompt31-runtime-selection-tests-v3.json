@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 1.4631795830791816,
+  "tests_run": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_cfd_runner.CFDRunnerTests.test_actual_short_regression_pass_does_not_pass_steady_cli_summary",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_runner.CFDRunnerTests.test_exact_domain_control_audit_detects_one_moved_nearfield_node",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_runner.CFDRunnerTests.test_explicit_runtime_requires_all_pins_and_verifies_before_launch",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

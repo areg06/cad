@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from aeroworkbench.adapters.cfd_quality_report import load_cfd_study
+from aeroworkbench.adapters.cfd_quality_report import describe_cfd, load_cfd_study
 from aeroworkbench.adapters.job_store import read_json, write_json
 from aeroworkbench.adapters.simulation_process import memory_pressure_flag
 from aeroworkbench.adapters.su2 import Su2Binary
@@ -74,6 +74,19 @@ def source_hashes(family):
             if family == "euler2d"
             else BUMP_SOURCES
         )
+    }
+
+
+def case_assessments(study):
+    view = describe_cfd(study)
+    numerical = view["states"]["numerical"]
+    return {
+        "status": "PASS" if numerical == "PASS" else "FAIL",
+        "status_scope": "steady numerical checks only; independent states retained",
+        "numerical_status": numerical,
+        "quality_states": view["states"],
+        "receipt_checks_status": study.receipt["numerical_checks"]["status"],
+        "official_regression": view.get("official_regression"),
     }
 
 
@@ -183,11 +196,7 @@ def run_case(directory, family, *, mode=None, stride=None, extended=False, engin
                 if study.error or study.data is None:
                     raise ValueError(study.error or "Accepted CFD data missing")
                 data = study.data
-                status = study.receipt["numerical_checks"]["status"]
-                report.update(
-                    status="PASS" if status == "passed" else "FAIL",
-                    numerical_status=status,
-                )
+                report.update(case_assessments(study))
             else:
                 report["status"] = "FAIL"
     except BaseException as exc:

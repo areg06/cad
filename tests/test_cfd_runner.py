@@ -7,6 +7,7 @@ from argparse import Namespace
 from pathlib import Path
 from unittest.mock import patch
 
+from aeroworkbench.adapters.cfd_quality_report import load_cfd_study
 from aeroworkbench.adapters.su2_bump_data import derive_mesh
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,16 @@ SPEC.loader.exec_module(RUNNER)
 
 
 class CFDRunnerTests(unittest.TestCase):
+    def test_actual_short_regression_pass_does_not_pass_steady_cli_summary(self):
+        study = load_cfd_study(ROOT / "examples/su2-reference/release-regression")
+        self.assertEqual(study.error, "")
+        report = RUNNER.case_assessments(study)
+        self.assertEqual(report["official_regression"]["status"], "pass")
+        self.assertEqual(report["receipt_checks_status"], "passed")
+        self.assertEqual(report["numerical_status"], "FAIL")
+        self.assertEqual(report["status"], "FAIL")
+        self.assertFalse(report["quality_states"]["success_summary_allowed"])
+
     def test_explicit_runtime_requires_all_pins_and_verifies_before_launch(self):
         args = Namespace(
             binary=None, binary_sha256=None, receipt=None, receipt_sha256=None

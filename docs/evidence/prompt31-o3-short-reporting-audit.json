@@ -1,0 +1,58 @@
+{
+  "status": "RECORDED",
+  "source_job": "tmp/prompt31/o3-euler2d-regression-01/jobs/e38bf3b3-6f6e-4c05-9b97-86872e96685a",
+  "original_run_status": "PASS",
+  "original_run_status_scope": "legacy accepted receipt checks; regression pass, no steady convergence claim",
+  "current_independent_assessments": {
+    "status": "FAIL",
+    "status_scope": "steady numerical checks only; independent states retained",
+    "numerical_status": "FAIL",
+    "quality_states": {
+      "setup": "PASS",
+      "execution": "PASS",
+      "numerical": "FAIL",
+      "experimental": "UNAVAILABLE",
+      "overall": "FAIL",
+      "success_summary_allowed": false,
+      "physical_validation": "not_validated"
+    },
+    "receipt_checks_status": "passed",
+    "official_regression": {
+      "absolute_errors": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "absolute_tolerance": 1e-05,
+      "convergence_claim": false,
+      "expected": [
+        -4.031446,
+        -3.52453,
+        0.273056,
+        0.009703
+      ],
+      "failures": [],
+      "fields": [
+        "rms[Rho]",
+        "rms[RhoE]",
+        "CL",
+        "CD"
+      ],
+      "iteration": 20,
+      "iteration_count": 21,
+      "kind": "release_numerical_regression",
+      "observed": [
+        -4.031446,
+        -3.52453,
+        0.273056,
+        0.009703
+      ],
+      "physical_validation": "not_validated",
+      "status": "pass"
+    }
+  },
+  "historical_run_or_accepted_files_changed": false,
+  "fresh_owned_PID_or_group_rows": [],
+  "qualification": "read-only reporting correction, no extra solver run or criterion change"
+}
