@@ -2379,3 +2379,44 @@ Remaining limitations: M6regression causeunresolved, longdensityscreenFAIL,
 coarsechannelFAIL/refinementunavailable, nativeCFDpanelGUIobservationblocked.
 These remain visible and do not authorize validated CFD loads or aircraft
 qualification. **Next eligible:32 - Integrate structural analysis with a beam.**
+
+## Prompt 32 - Structural adapter and cantilever benchmark preparation
+
+Date: 2026-11-16. Status: PENDING. Prompt 31 accepted in dcdb375. The exact
+page 37 prerequisite is prompt 23, and this structural branch is independent
+of CFD prompts 28-31; the recorded CFD failures do not authorize validated loads.
+The real beam gate requires agreement with an independent Euler-Bernoulli
+benchmark and applied/support force and moment equilibrium.
+
+Inspected the current repository, working rules, progress, decisions, environment
+and job contracts. No structural implementation or benchmark exists yet. The
+page was extracted and visually reviewed. Runtime discovery found an arm64
+bundled ccx executable with static version strings 2.23; native version, source,
+dependencies and execution are not yet verified. No beam solver run has occurred.
+Primary-document/benchmark and runtime discovery are delegated within this
+prompt. The primary agent retains domain/adapter implementation; one heavy job
+at a time and explicit units/material sources/revisions remain required.
+
+Next action: verify installed CalculiX and element/input/output documentation;
+freeze the material, geometry, load/support/mesh family and analytical/equilibrium
+tolerances before any solve. Next eligible remains 32.
+
+### Prompt 31 native UI follow-up during structural preparation
+
+The user unlocked the Mac. Terra's actual Computer Use observation now passes:
+M6 and2D fixtures show setup/execution PASS, steady numerical FAIL, experimental
+agreement UNAVAILABLE and physical validation unestablished. The M6 comparison
+shows RECORDED/UNCONVERGED_DIAGNOSTIC. An invalid folder clears old numbers and
+shows incomplete/unverified status. No CAD document was created or changed.
+The earlier locked-session failure and original acceptance snapshot are retained.
+
+Terra quit the host and restored original preference hash/mode. Launch used
+LaunchServices with --env rather than the requested direct owned-process method;
+effective environment delivery and a fresh native PID were not captured.
+Screenshots were viewed but not saved, so this is recorded manual observation.
+Post-session strict seal failed on144 added bytecode caches only. Root freshly
+confirmed no native host, preserved all listed additions outside the app, and
+observed strict deep signature exit0 afterward. Source native/manifest and
+preferences remain unchanged. See evidence/prompt31-gui-02/{observation,closure}.json.
+This clears the actual panel-observation limitation; all CFD numerical failures
+remain. Prompt32 is still PENDING and no structural solve has run.

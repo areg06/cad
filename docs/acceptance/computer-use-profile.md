@@ -46,6 +46,13 @@ outside the app, and strict verification then passed. No sealed resource,
 signature or security setting was changed. See
 [preservation evidence](../evidence/prompt31-final-preservation.json).
 
+The later unlocked session used `open --env` rather than the requested direct
+owned-process launch. Delivery was not verified inside FreeCAD;144 added caches
+were generated again. Native UI observations passed, and only the listed cache
+additions were quarantined before strict verification passed again. Do not infer
+that `open --env` establishes cache suppression. Capture an owned PID and verify
+the effective setting on future launches; preserve the actual seal result.
+
 Close generated documents, discard their test changes and quit the host. Then:
 
 ```sh

@@ -1,0 +1,24 @@
+{
+  "type": "native_manual_computer_use",
+  "status": "PASS for observed panel checks",
+  "working_directory": "/Users/aregkhachatryan/Desktop/CAD",
+  "application": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app",
+  "fresh_host_pid": "not captured",
+  "launch": {"method": "PYTHONDONTWRITEBYTECODE=1 /usr/bin/open -n -W -a <app> --env PYTHONDONTWRITEBYTECODE=1", "reason": "Used LaunchServices open --env to support CUA binding, based on prior native test workflow; this was a departure from the requested direct owned-subprocess environment approach.", "environment_delivery_verified": false},
+  "profile": "tmp/prompt31/ui-profile-02",
+  "profile_scope": "Model/tree/property dock constructors disabled before startup; default-layout stability not established",
+  "initial_state": "Raised native screenshot and AX state showed no document and no Model/tree/property views.",
+  "steps": [
+    "Clicked Aero_ShowCFDQuality in the actual AeroWorkbench toolbar.",
+    "Entered examples/cfd-wing/attempts/m6-regression-02/jobs/9fe3cc8a-d333-44c8-965e-1c505856f96a and examples/cfd-wing/comparisons/short-11/pressure-comparison.json in the two fields; clicked Load CFD quality.",
+    "Native screenshot displayed setup PASS, execution PASS, steady numerical FAIL in red, experimental agreement UNAVAILABLE, and pressure comparison RECORDED / UNCONVERGED_DIAGNOSTIC. Physical validation was not established. Details included final log10 density RMS -4.820124841 against -12, official short regression FAIL, 226/226 covered taps, Cp RMSE 0.13902277617161 and MAE 0.10481712707573153. No overall green success was displayed.",
+    "Replaced job folder with examples/su2-reference/convergence, cleared optional comparison, and clicked Load. Screenshot displayed setup PASS, execution PASS, steady numerical FAIL, experimental agreement UNAVAILABLE; details state density and CL/CD/CMz stability criteria were not met, and official short regression passed without establishing convergence.",
+    "Entered nonexistent tmp/prompt31/nonexistent-case and clicked Load. Status showed INCOMPLETE / UNVERIFIED: Regular saved CFD job directory required; details said steady-flow quality unavailable and prior numerical values were cleared.",
+    "Clicked Close and issued native Cmd+Q. No CAD document or geometry was created or modified. No solver was launched."
+  ],
+  "screenshots": "Native app-window screenshots were viewed through CUA during the checks; no screenshot artifact was saved.",
+  "closure": "Native Quit issued; subsequent process lookup found no FreeCAD weekly host.",
+  "restoration": {"active": false, "original_sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406", "mode_octal": "0644", "original_mode_decimal": 420, "hash_verified": true},
+  "signature": "Post-session codesign --verify --deep --strict failed: a sealed resource is missing or invalid. Cause not determined in this observation.",
+  "limitations": "Actual manual UI observation is distinct from scripted tests and from scientific validation. Environment delivery was not inspected in the owned host. Fresh host PID was not recorded."
+}

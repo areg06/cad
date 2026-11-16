@@ -1,7 +1,8 @@
 # CFD quality checks and 3D comparison (prompt31)
 
 Status: **PASS for prompt31's evidence/tooling gate**. Numerical failures remain
-explicit; native-panel observation remains BLOCKED/UNRUN in the locked session.
+explicit. A later unlocked-session native panel observation also passes; the
+original locked-session attempt remains recorded as BLOCKED/UNRUN.
 Every reported flow result is `analysis`, with `physical_validation=not_validated`.
 See [acceptance evidence](evidence/prompt31-acceptance.json). Next eligible:32.
 
@@ -219,9 +220,17 @@ display. Optional pressure metrics are recomputed from accepted raw data and
 the frozen reference; matching hashes alone do not authenticate supplied metrics.
 A real retained failed case cannot show a green scientific summary, and privately
 altered CSV, symlinks and comparison metrics are rejected. These portable/view-
-model checks are distinct from native UI observation, currently blocked by the
-locked Mac session. The owned test host was closed and original preferences
-restored; no CAD document was modified.
+model checks are distinct from native UI observation. After the user unlocked
+the Mac, Terra observed the M6 and2D numerical failures separately from successful
+setup/execution, with experimental agreement unavailable. An invalid path cleared
+old values and showed incomplete/unverified status. No CAD document was changed.
+Original preferences were restored. The session generated144 added bytecode
+caches; only those additions were preserved outside the app, and the strict
+vendor signature passed afterward. LaunchServices environment delivery was not
+verified, and no native PID or persistent screenshots were captured; these
+limits remain explicit in the [follow-up observation](evidence/prompt31-gui-02/observation.json)
+and [closure audit](evidence/prompt31-gui-02/closure.json). The earlier acceptance
+record is a historical snapshot and has not been rewritten.
 
 No stall, all-aircraft, structural, flight or manufacturing validation follows
 from these benchmarks. Remote execution/design uploads have not been used.

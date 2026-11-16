@@ -1276,3 +1276,18 @@ retain that correction inside the final before/after evidence. Future status
 writes must be conditional on the observed exit code. Require the no-bytecode
 environment directly on owned native launches as well as bundled Python; a
 LaunchServices shell-variable assumption is insufficient evidence.
+
+## 2026-11-16 - Start the independent structural branch with a homogeneous beam
+
+Use prompt 32's explicit prerequisite 23 and original cantilever completion gate.
+Keep the structural domain, mesh/input generation and worker outside the CAD
+host; do not use failed CFD output as a beam load. Inspect the existing bundled
+arm64 CalculiX before installing or building anything. Version strings alone
+are not a verified native runtime. Research compatible documented elements and
+actual displacement/stress/reaction formats before choosing APIs or parsers.
+
+Register a small homogeneous material benchmark, analytical assumptions,
+systematic mesh levels, explicit load/support groups and tolerances before any
+solver data. Material values are verification inputs with units/source, not
+printed-part strength allowables. Final element/geometry/load/tolerance choices
+remain unresolved at this preparation checkpoint.
