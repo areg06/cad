@@ -185,7 +185,14 @@ class JobManager:
         else:
             raise ValueError("Unknown worker progress event")
 
-    def _workspace_bound(self, path):
+    def _workspace_bound(self, path, adapter_id=None):
+        # Only trusted registration can raise the default; spec/settings do not
+        # control this bound. The3D supplied mesh itself consumes almost8MiB.
+        limit = (
+            self.adapters[adapter_id].workspace_bytes
+            if adapter_id is not None
+            else 8 * 1024 * 1024
+        )
         total = 0
         count = 0
         for item in path.rglob("*"):
@@ -194,8 +201,8 @@ class JobManager:
                 raise ValueError("Unsupported worker output inventory")
             if item.is_file():
                 total += item.stat().st_size
-            if total > 8 * 1024 * 1024:
-                raise ValueError("Worker workspace exceeds8MiB")
+            if total > limit:
+                raise ValueError("Worker workspace exceeds trusted adapter byte bound")
 
     def _execute(self, spec):
         cancel = threading.Event()
@@ -274,7 +281,7 @@ class JobManager:
                     if time.monotonic() - started > spec.timeout_s:
                         reason = "timed_out"
                         break
-                    self._workspace_bound(path / "work")
+                    self._workspace_bound(path / "work", spec.adapter_id)
                     self.store.quota()
                     ready = selector.select(0.05)
                     if not ready and process.poll() is not None:
@@ -393,7 +400,7 @@ class JobManager:
                 spec.id, state="cancelled", reason="cancelled", finished_at=time.time()
             )
             return
-        self._workspace_bound(path / "work")
+        self._workspace_bound(path / "work", spec.adapter_id)
         data = validate_result(spec, read_json(path / "work/worker-result.json"))
         artifacts = path / "artifacts"
         artifacts.mkdir()

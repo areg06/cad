@@ -235,14 +235,16 @@ def inspect_import(raw_mesh, metadata, source, plan):
         policy["min_surface_triangle_quality"],
     )
     prisms = sum(cell.kind == 13 for cell in mesh.cells)
+    pyramids = sum(cell.kind == 14 for cell in mesh.cells)
     check(
         "registered_cell_shape_quality_policy",
-        prisms == 0,
+        prisms == 0 and pyramids == 0,
         {
             "prisms": prisms,
+            "pyramids": pyramids,
             "prism_scaled_jacobian": quality["min_prism_scaled_jacobian"],
         },
-        "tetrahedral policy only; prism shape-quality approval not registered",
+        "tetrahedral policy only; prism/pyramid shape-quality approval not registered",
     )
     spacing = independent["wall_spacing"]
     check(

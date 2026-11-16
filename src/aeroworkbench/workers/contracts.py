@@ -16,8 +16,12 @@ class Adapter:
     solver_version: str
     data_class: str
     module: str
+    workspace_bytes: int = 8 * 1024 * 1024
 
     def __post_init__(self):
+        integer(
+            self.workspace_bytes, "trusted adapter workspace bound", 1, 16 * 1024 * 1024
+        )
         for value in (self.id, self.version, self.solver_name, self.solver_version):
             text(value, "adapter version identity")
         if self.data_class not in ("synthetic", "analysis") or not re.fullmatch(

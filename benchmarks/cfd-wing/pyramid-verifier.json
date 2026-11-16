@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "primary-source shape-function/order review plus derived analytic verifier, no native mesh parsed",
+  "recorded_utc": "2026-11-16T02:16:33.857591+00:00",
+  "VTK": {
+    "version": "9.5.2",
+    "source_url": "https://raw.githubusercontent.com/Kitware/VTK/v9.5.2/Common/DataModel/vtkPyramid.cxx",
+    "sha256": "3fff1ad01def55a50f6e3f0b7b8d2fc601e4d28ff3bd752fdf60ee5124ecb960",
+    "relevant_lines": "InterpolationFunctions806-818; derivatives821-848; expectedapexsingularity850-854"
+  },
+  "SU2": {
+    "version": "8.6.0",
+    "commit": "7048fd35f56d4bf52e586429d6746a36a10255f8",
+    "files": {
+      "Common/include/geometry/primal_grid/CPyramid.hpp": "7dcf31e7ef92cc70ae0eb3dc5f79538b54ad3e3eb53cb808b5aaf6d14b3e3c26",
+      "Common/src/geometry/primal_grid/CPyramid.cpp": "741c8375ff55754ab252b8f8512b1217e488f29a46eb0de3456ff441c93ac858",
+      "Common/src/geometry/meshreader/CSU2ASCIIMeshReaderFVM.cpp": "68719d0beaef26f7e92fe777f8874613bf893605b164f5a408894cf34f64bbcb"
+    },
+    "ordering": "base0,1,2,3 andapex4; outwardbase0,3,2,1; fourtriangles cyclic-equivalent toCPyramidConnectivity.Faces"
+  },
+  "derivation": {
+    "mapping": "X(r,s,t)=(1-t)*B(r,s)+t*A, B bilinearbase;0<=r,s,t<=1",
+    "jacobian": "detJ=(1-t)^2*F(r,s), F=det(B_r,B_s,A-B) bilinear",
+    "positivity": "PositivefourcornerF impliesF>0 onunitrectangle, hencepositiveinteriorJacobian; expectedreferenceapexcollapse t=1",
+    "volume": "Integral detJ = averagefourcornerF/3 = sumfourcornerF/12",
+    "quality": "base-cornernormalizedJacobianfactors are sampledshape diagnostics, notaglobalminimum",
+    "limits": "Floatingarithmetic; no interval or globalcell-intersection certification"
+  },
+  "synthetic_checks": {
+    "right_pyramid": "volume1/3; referenceapexJacobianinfimum0",
+    "warped_base": "B=(r,s,.2rs),A=(.5,.5,1);F=1-.1r-.1s+.2rs;volume.95/3, boundaryfluxclosure",
+    "folded_counterexample": "B=(r,s,.8rs),A=(.5,.5,.3);F=.3-.4r-.4s+.8rs. Positiveintegral andfour2x2Gauss samples,butF(1,0)=F(0,1)=-.1 ->reject"
+  },
+  "NASA_grid_guidance": "https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html",
+  "four_level_screen": "Projectconservatism, notNASAmandate; threepoints do notindependentlyconfirmasymptoticbehavior"
+}

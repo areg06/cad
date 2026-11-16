@@ -22,3 +22,9 @@ benchmarks/meshing/source/surface.brep -whitespace
 examples/meshing/coarse-01/** -whitespace
 examples/meshing/fine-01/** -whitespace
 examples/meshing/netgen-01/** -whitespace
+# Exact published reference/config/data bytes; authored plans live outside reference.
+benchmarks/cfd-wing/source.cfg -whitespace
+benchmarks/cfd-wing/mesh_ONERAM6_inv_ffd.su2 -whitespace
+benchmarks/cfd-wing/reference/** -whitespace
+benchmarks/su2-bump-reference/inv_channel.cfg -whitespace
+benchmarks/su2-bump-reference/mesh_channel_256x128.su2 -whitespace

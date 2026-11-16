@@ -17,6 +17,20 @@ PRISM_FACES = (
     (9, (1, 2, 5, 4)),
     (9, (2, 0, 3, 5)),
 )
+PYRAMID_POINTS = (
+    (0.0, 0.0, 0.0),
+    (1.0, 0.0, 0.0),
+    (1.0, 1.0, 0.0),
+    (0.0, 1.0, 0.0),
+    (0.5, 0.5, 1.0),
+)
+PYRAMID_FACES = (
+    (9, (0, 3, 2, 1)),
+    (5, (0, 1, 4)),
+    (5, (1, 2, 4)),
+    (5, (2, 3, 4)),
+    (5, (3, 0, 4)),
+)
 
 
 def synthetic_mesh(points=TET_POINTS, cells=((10, (0, 1, 2, 3)),), markers=None):
@@ -46,7 +60,55 @@ def synthetic_prism(points=PRISM_POINTS, faces=PRISM_FACES):
     )
 
 
+def synthetic_pyramid(points=PYRAMID_POINTS):
+    return synthetic_mesh(
+        points,
+        ((14, tuple(range(5))),),
+        (("wall", PYRAMID_FACES[:1]), ("farfield", PYRAMID_FACES[1:])),
+    )
+
+
 class FluidMeshTests(unittest.TestCase):
+    def test_pyramid_exact_volume_collapsed_apex_and_warped_base_flux(self):
+        mesh = parse_fluid_mesh(synthetic_pyramid())
+        self.assertAlmostEqual(mesh.cells[0].volume, 1 / 3)
+        self.assertEqual(mesh.cells[0].min_jacobian, 0.0)
+        self.assertEqual(mesh.wall_spacing[0].normal_heights, (1.0,))
+        self.assertIn("apex", mesh.report()["jacobian_interpretation"])
+        warped = PYRAMID_POINTS[:2] + ((1.0, 1.0, 0.2),) + PYRAMID_POINTS[3:]
+        report = parse_fluid_mesh(synthetic_pyramid(warped)).report()
+        self.assertAlmostEqual(report["total_volume"], 0.95 / 3)
+        self.assertAlmostEqual(report["closure"]["boundary_volume"], 0.95 / 3)
+        self.assertGreater(report["quality"]["min_pyramid_base_scaled_jacobian"], 0)
+
+    def test_folded_pyramid_rejected_despite_positive_volume_and_gauss_samples(self):
+        # F=.3-.4r-.4s+.8rs; four2x2Gauss samples are positive, but
+        # corners(1,0)/(0,1) are negative. Mean F=.1 gives positive volume.
+        g = (0.5 - math.sqrt(1 / 12), 0.5 + math.sqrt(1 / 12))
+        for r in g:
+            for s in g:
+                self.assertGreater(0.3 - 0.4 * r - 0.4 * s + 0.8 * r * s, 0)
+        folded = PYRAMID_POINTS[:2] + (
+            (1.0, 1.0, 0.8),
+            PYRAMID_POINTS[3],
+            (0.5, 0.5, 0.3),
+        )
+        with self.assertRaisesRegex(ValueError, "nonpositive collapsed"):
+            parse_fluid_mesh(synthetic_pyramid(folded))
+
+    def test_explicit_uppercase_wall_marker_preserves_names_and_spacing(self):
+        raw = synthetic_mesh(
+            markers=(("WING", TET_FACES[:1]), ("FARFIELD", TET_FACES[1:]))
+        )
+        mesh = parse_fluid_mesh(
+            raw, expected_markers=("WING", "FARFIELD"), wall_marker="WING"
+        )
+        self.assertEqual(set(mesh.markers), {"WING", "FARFIELD"})
+        self.assertEqual(mesh.report()["wall_spacing"]["covered_faces"], 1)
+        self.assertEqual(mesh.report()["wall_spacing"]["wall_marker"], "WING")
+        with self.assertRaisesRegex(ValueError, "wall marker"):
+            parse_fluid_mesh(raw, expected_markers=("WING", "FARFIELD"))
+
     def test_synthetic_tetra_exact_volume_closure_normals_and_node_spacing(self):
         raw = synthetic_mesh()
         mesh = parse_fluid_mesh(raw.encode())

@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "kind": "prospective registration only; actual31nativeCFD/fullmeshverification UNRUN",
+  "recorded_utc": "2026-11-16T02:27:41.049129+00:00",
+  "entries": {
+    "benchmarks/cfd-wing/reference/proposal.json": {
+      "bytes": 17770,
+      "sha256": "0b7253d81c717dd1c26311c81e9f18e03752a8cf550ffbba1031e50ea5a9d3b8"
+    },
+    "benchmarks/cfd-wing/execution-plan.json": {
+      "bytes": 4421,
+      "sha256": "6d87377d48b5f6c0d59e8f6a349e80738db537634ba83dba86398d64b6ea8ef0"
+    },
+    "benchmarks/cfd-wing/pyramid-verifier.json": {
+      "bytes": 2258,
+      "sha256": "6d0eb48f0c7b4d0a4d80f619b2a2d7eea2dd9f7d2e46b45313b577fede670413"
+    },
+    "benchmarks/su2-bump-reference/proposal.json": {
+      "bytes": 10333,
+      "sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5"
+    }
+  },
+  "measured_reference_source_types": "104141tet/34201prism/1902pyramid,38810points; streaming metadata not a full positive-topology pass",
+  "shared_limits": "Input16MiB/artifact8MiB/JobStore quotas/bundle limits unchanged. Trusted Adapter.workspace_bytes supportsdefault8MiB up to16MiB; only3Dprofile selects16MiB toretainunchanged8.24MB meshworkcopy. Jobsettings cannotraisetheguard.",
+  "implemented_checks_observed": {
+    "quality_report_tests": 14,
+    "mesh_import_tests": 23,
+    "jobs_tests": 13,
+    "test_qualification": "synthetic math/resource tests and read-only actual retained2D failedfixture; no newCFDphysicsrun"
+  },
+  "required_before_heavy": [
+    "Review/test newprofiles andfinalsourcehashmanifest",
+    "One heavy child at a time, normalpressure1",
+    "Independent3D hybridparser child exitsbeforeSU2",
+    "11iter3D pilot with512MiB/120s beforeprospectivelyboundedlong run"
+  ],
+  "next_eligible_prompt": 31
+}

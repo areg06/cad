@@ -63,7 +63,7 @@ def _positive(nodes, points):
     return tuple(nodes)
 
 
-def hollow_box(*, prisms=False):
+def hollow_box(*, prisms=False, pyramids=False):
     """Structured bricks minus one inner brick, independently triangulated.
 
     Boundary faces come from brick neighbors, not the production reader's face
@@ -83,7 +83,33 @@ def hollow_box(*, prisms=False):
     for base in itertools.product(range(4), repeat=3):
         if base == void:
             continue
-        if prisms:
+        if pyramids:
+            center = len(points)
+            points.append(
+                tuple((axes[d][base[d]] + axes[d][base[d] + 1]) / 2 for d in range(3))
+            )
+            for d in range(3):
+                others = [axis for axis in range(3) if axis != d]
+                for end in (0, 1):
+                    corners = []
+                    for du, dv in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                        vertex = list(base)
+                        vertex[d] += end
+                        vertex[others[0]] += du
+                        vertex[others[1]] += dv
+                        corners.append(ids[tuple(vertex)])
+                    if (
+                        _det(
+                            points[corners[0]],
+                            points[corners[1]],
+                            points[corners[3]],
+                            points[center],
+                        )
+                        < 0
+                    ):
+                        corners.reverse()
+                    cells.append((14, (*corners, center)))
+        elif prisms:
             i, j, k = base
             for triangle in (
                 ((i, j), (i + 1, j), (i + 1, j + 1)),
@@ -117,7 +143,7 @@ def hollow_box(*, prisms=False):
                     vertex[others[1]] += dv
                     quad.append(ids[tuple(vertex)])
                 # Raw boundary winding may be opposite; the reader diagnoses it.
-                if prisms and d != 2:
+                if pyramids or (prisms and d != 2):
                     markers[region].append((9, tuple(quad)))
                 else:
                     markers[region].extend(
@@ -384,6 +410,19 @@ class FluidImportTests(unittest.TestCase):
         self.assertFalse(report["usable_for_bounded_euler_geometry"])
         self.assertIsNone(report["y_plus_target"])
         self.assertEqual(report["viscous_boundary_layer_validation"], "not_established")
+
+    def test_synthetic_pyramid_parser_support_does_not_expand_tet_import_approval(self):
+        raw = mesh_text(*hollow_box(pyramids=True))
+        report = self.inspect(raw=raw)
+        self.assertEqual(report["independent_mesh"]["cells_by_type"], {"14": 378})
+        self.assertEqual(
+            checks(report)["positive_connected_labeled_topology"]["status"], "PASS"
+        )
+        self.assertEqual(
+            checks(report)["registered_cell_shape_quality_policy"]["status"], "FAIL"
+        )
+        self.assertEqual(report["status"], "FAIL")
+        self.assertFalse(report["usable_for_bounded_euler_geometry"])
 
     def test_invalid_topology_is_rejected_before_any_approval_report(self):
         raw = self.raw.replace(b"10 0 25 30 31 0", b"10 0 25 30 30 0", 1)

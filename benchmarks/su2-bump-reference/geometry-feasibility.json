@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "provenance": "READ-ONLY purePython source-geometry arithmetic. No CFD, mesh generator, derived SU2 output or native engine. All prospective/coarsened statistics inspect source-node subsets only.",
+  "source_tensor_topology": "Exactlyeveryvolumequad (j*256+i,j*256+i+1,(j+1)*256+i+1,(j+1)*256+i), 0<=i<255,0<=j<127. Everypoint id explicitcontiguous0..32767.",
+  "circle": {
+    "intended_center_m": [
+      1.5,
+      -1.2
+    ],
+    "intended_radius_m": 1.3,
+    "nonzero_lower_wall_node_max_circle_equation_residual_m2": 4.218847493575595e-15,
+    "scope": "Allnonzerobumpnodes lieonthiscirclewithinroundoff; source straight-to-arcjunction occursbetween retainedsourcevertices, notexactx1or2node.",
+    "nonzero_lower_wall_node_count": 85
+  },
+  "exact_uniform_dyadic_coarsening_possible": false,
+  "reason": "255x127sourceintervals areodd. Forstrides2/4/8/16 endpoint-preservedterminalsourceindexgapsare1/3/7/15,respectively; these varyfromnominalstride. Allselectedsourcepointsetsarenested.",
+  "domain_extension_geometry_feasible": true,
+  "boundary_columns": {
+    "inlet_x0": true,
+    "outlet_x3": true,
+    "same_vertical_node_coordinates_max_difference_m": 0.0,
+    "inlet_y_step_min_m": 0.003000000000000003,
+    "inlet_y_step_max_m": 0.010786757971169125
+  },
+  "fixed_QoI": {
+    "native_field": "Pressure_Coefficient",
+    "source_point_id": 128,
+    "xy_m": [
+      1.50002435002941,
+      0.09999999977195184
+    ],
+    "why": "Apexnode retainedexactlyinallproposednestedsource-indexsubsets; expected nontrivial pressurevariation fromconstriction, actualnonzero valueUNRUN."
+  },
+  "all_source_coordinates_finite": true,
+  "exact_oriented_marker_edge_sets_cover_four_tensor_boundaries": true,
+  "raw_marker_order_note": "Eachorientededgecorrectandunique, butrawboundaryrows shuffledinplaces; doNOTinfercurveorderfromroworder. Buildedgegraphorusetensorindices.",
+  "inspected_levels_coarsest_first": [
+    {
+      "source_index_stride": 16,
+      "nx": 17,
+      "ny": 9,
+      "cells": 128,
+      "all_quads_strictly_convex_positive": true,
+      "minimum_corner_cross_product_m2": 0.0043522065744996535,
+      "minimum_cell_area_m2": 0.004591854532551688,
+      "fluid_area_m2": 2.935822064076393,
+      "bump_polygon_area_m2": 0.06417793592360693,
+      "effective_h_sqrt_area_over_cells_m": 0.15144672289487424,
+      "max_fine_wall_node_distance_to_coarse_polyline_m": 0.00702158292933192,
+      "source_apex_point128_generated_local_id": 8,
+      "last_source_index_gaps": {
+        "i": 15,
+        "j": 15
+      },
+      "last_beforelast_source_index_gaps": {
+        "i": 16,
+        "j": 16
+      },
+      "representative_h_sqrt_fixed_nominal_area_over_cells_m": 0.15309310892394862,
+      "included_in_selected_study": true
+    },
+    {
+      "source_index_stride": 8,
+      "nx": 33,
+      "ny": 17,
+      "cells": 512,
+      "all_quads_strictly_convex_positive": true,
+      "minimum_corner_cross_product_m2": 0.0007688890499101852,
+      "minimum_cell_area_m2": 0.0008027143765816367,
+      "fluid_area_m2": 2.933606692738365,
+      "bump_polygon_area_m2": 0.06639330726163349,
+      "effective_h_sqrt_area_over_cells_m": 0.07569478563120857,
+      "max_fine_wall_node_distance_to_coarse_polyline_m": 0.002472708672560733,
+      "source_apex_point128_generated_local_id": 16,
+      "last_source_index_gaps": {
+        "i": 7,
+        "j": 7
+      },
+      "last_beforelast_source_index_gaps": {
+        "i": 8,
+        "j": 8
+      },
+      "representative_h_sqrt_fixed_nominal_area_over_cells_m": 0.07654655446197431,
+      "included_in_selected_study": true
+    },
+    {
+      "source_index_stride": 4,
+      "nx": 65,
+      "ny": 33,
+      "cells": 2048,
+      "all_quads_strictly_convex_positive": true,
+      "minimum_corner_cross_product_m2": 0.00016438265457432183,
+      "minimum_cell_area_m2": 0.00017844559770005194,
+      "fluid_area_m2": 2.9330101758132394,
+      "bump_polygon_area_m2": 0.06698982418676733,
+      "effective_h_sqrt_area_over_cells_m": 0.03784354469270563,
+      "max_fine_wall_node_distance_to_coarse_polyline_m": 0.0008967780592339125,
+      "source_apex_point128_generated_local_id": 32,
+      "last_source_index_gaps": {
+        "i": 3,
+        "j": 3
+      },
+      "last_beforelast_source_index_gaps": {
+        "i": 4,
+        "j": 4
+      },
+      "representative_h_sqrt_fixed_nominal_area_over_cells_m": 0.038273277230987154,
+      "included_in_selected_study": true
+    },
+    {
+      "source_index_stride": 2,
+      "nx": 129,
+      "ny": 65,
+      "cells": 8192,
+      "all_quads_strictly_convex_positive": true,
+      "minimum_corner_cross_product_m2": 2.9665676373273366e-05,
+      "minimum_cell_area_m2": 3.4288639744915837e-05,
+      "fluid_area_m2": 2.9328544007975355,
+      "bump_polygon_area_m2": 0.0671455992024703,
+      "effective_h_sqrt_area_over_cells_m": 0.018921269862838368,
+      "max_fine_wall_node_distance_to_coarse_polyline_m": 0.0005866510836469531,
+      "source_apex_point128_generated_local_id": 64,
+      "last_source_index_gaps": {
+        "i": 1,
+        "j": 1
+      },
+      "last_beforelast_source_index_gaps": {
+        "i": 2,
+        "j": 2
+      },
+      "representative_h_sqrt_fixed_nominal_area_over_cells_m": 0.019136638615493577,
+      "included_in_selected_study": true
+    },
+    {
+      "source_index_stride": 1,
+      "nx": 256,
+      "ny": 128,
+      "cells": 32385,
+      "all_quads_strictly_convex_positive": true,
+      "minimum_corner_cross_product_m2": 7.066347649567816e-06,
+      "minimum_cell_area_m2": 8.033211397325164e-06,
+      "fluid_area_m2": 2.9328167276459327,
+      "bump_polygon_area_m2": 0.06718327235406768,
+      "effective_h_sqrt_area_over_cells_m": 0.009516352304050174,
+      "max_fine_wall_node_distance_to_coarse_polyline_m": 0.0,
+      "source_apex_point128_generated_local_id": 128,
+      "last_source_index_gaps": {
+        "i": 1,
+        "j": 1
+      },
+      "last_beforelast_source_index_gaps": {
+        "i": 1,
+        "j": 1
+      },
+      "representative_h_sqrt_fixed_nominal_area_over_cells_m": 0.009624732691800112,
+      "included_in_selected_study": false
+    }
+  ],
+  "selected_study_source_strides": [
+    16,
+    8,
+    4,
+    2
+  ],
+  "full_source_grid_role": "Original32385cells retainedforgeometry/provenanceonly; notoneof4selectedactualstudygrids.",
+  "h_proxy_caveat": "h=sqrt(fixednominalrectanglearea3m2/Ncells) givesr2forselected128/512/2048/8192cellsbydefinition. It isNOTproofpointwiser2norconstantfluidarea; actualgeometryareas/terminalstripdifferencesretained.",
+  "bump_area_analytic_m2": 0.06719699229259701
+}

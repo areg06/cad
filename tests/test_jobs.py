@@ -81,6 +81,34 @@ def alive(pid):
 
 
 class JobContractTests(unittest.TestCase):
+    def test_only_trusted_adapter_registration_can_raise_workspace_budget(self):
+        large = replace(
+            SYNTHETIC, id="synthetic.large_workspace", workspace_bytes=16 * 1024 * 1024
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            work = root / "work"
+            work.mkdir()
+            with (work / "synthetic-output.bin").open("wb") as stream:
+                stream.truncate(9 * 1024 * 1024)
+            manager = JobManager(
+                root / "jobs", adapters=(SYNTHETIC, large), autostart=False
+            )
+            try:
+                spec = synthetic_spec(workspace_bytes=16 * 1024 * 1024)
+                with self.assertRaisesRegex(ValueError, "workspace exceeds"):
+                    manager._workspace_bound(work, spec.adapter_id)
+                manager._workspace_bound(work, large.id)
+                with (work / "synthetic-output.bin").open("wb") as stream:
+                    stream.truncate(16 * 1024 * 1024 + 1)
+                with self.assertRaisesRegex(ValueError, "workspace exceeds"):
+                    manager._workspace_bound(work, large.id)
+            finally:
+                manager.close()
+        for value in (True, 0, 16 * 1024 * 1024 + 1):
+            with self.assertRaises(ValueError):
+                replace(SYNTHETIC, workspace_bytes=value)
+
     def test_configured_venv_runtime_is_retained_through_supervisor_and_adapter(self):
         with tempfile.TemporaryDirectory() as temp:
             prefix = Path(temp) / "isolated-python"

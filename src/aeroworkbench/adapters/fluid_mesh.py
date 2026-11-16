@@ -2,7 +2,8 @@
 
 Gmsh4.15.2 writes VTK types, zero-based explicit IDs, %.16g coordinates,
 and physical surface names as markers. This reader supports tetrahedra10 and
-linear six-node prisms13, with triangle5/quad9 boundaries. It does not certify
+linear six-node prisms13 and five-node pyramids14, with triangle5/quad9 boundaries.
+It does not certify
 CAD fidelity, global inter-cell intersections, viscous resolution or flow y+.
 Coordinates have no units in SU2: the caller must bind their unit/frame identity.
 """
@@ -21,11 +22,12 @@ MAX_CELLS = 150_000
 MAX_BOUNDARY_FACES = 60_000
 MAX_MARKERS = 3
 _FLOAT = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
-_CELL_NODES = {10: 4, 13: 6}
+_CELL_NODES = {10: 4, 13: 6, 14: 5}
 _FACE_NODES = {5: 3, 9: 4}
 _FACES = {
     10: ((0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)),
     13: ((0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)),
+    14: ((0, 3, 2, 1), (0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)),
 }
 _GAUSS = (0.5 - math.sqrt(1 / 12), 0.5 + math.sqrt(1 / 12))
 
@@ -140,6 +142,35 @@ def _cell_geometry(kind, nodes, points):
         )
         quality = 12 * (3 * volume) ** (2 / 3) / edge_squares
         return volume, jac, _finite(quality, "tetrahedron mean ratio")
+
+    if kind == 14:
+        # VTK5-node pyramid: X=(1-t)*B(r,s)+t*apex, B bilinear.
+        # detJ=(1-t)^2*F(r,s), with F bilinear: its four base-corner
+        # values bound F everywhere. The reference apex collapse is expected,
+        # not an inverted element. The closed-cube Jacobian infimum is zero.
+        # Volume = integral(F)/3 = sum(F at four corners)/12.
+        factors, scaled = [], []
+        for r, s, corner in (
+            (0.0, 0.0, 0),
+            (1.0, 0.0, 1),
+            (1.0, 1.0, 2),
+            (0.0, 1.0, 3),
+        ):
+            dr = _add(_scale(_sub(p[1], p[0]), 1 - s), _scale(_sub(p[2], p[3]), s))
+            ds = _add(_scale(_sub(p[3], p[0]), 1 - r), _scale(_sub(p[2], p[1]), r))
+            dt = _sub(p[4], p[corner])
+            factor = _det(dr, ds, dt)
+            if factor <= 0:
+                raise ValueError("Pyramid has a nonpositive collapsed-Jacobian factor")
+            scale = _finite(_norm(dr) * _norm(ds) * _norm(dt), "pyramid Jacobian scale")
+            if scale <= 0:
+                raise ValueError("Degenerate pyramid Jacobian directions")
+            factors.append(factor)
+            scaled.append(factor / scale)
+        volume = _sum(factors, "pyramid volume") / 12
+        if volume <= 0:
+            raise ValueError("Pyramid volume underflows numeric resolution")
+        return volume, 0.0, min(scaled)
 
     # For the linear wedge, detJ is affine over the reference triangle for any
     # t, and quadratic along t. The global minimum therefore lies on one of the
@@ -265,7 +296,7 @@ def _face_geometry(nodes, points, origin):
     return area, normal_area, _mean(p), _sum(fluxes, "quad flux"), quality, warp
 
 
-def _verify(points, cells, markers, checksum):
+def _verify(points, cells, markers, checksum, wall_marker):
     faces, used = {}, set()
     neighbors = [[] for _ in cells]
     for cell_id, cell in enumerate(cells):
@@ -303,7 +334,7 @@ def _verify(points, cells, markers, checksum):
     bounds = [[min(p[d] for p in points), max(p[d] for p in points)] for d in range(3)]
     origin = tuple(a + (b - a) / 2 for a, b in bounds)
     box_volume = _finite(math.prod(b - a for a, b in bounds), "bounding volume")
-    wall_nodes = {i for face in markers.get("wall", ()) for i in face.nodes}
+    wall_nodes = {i for face in markers.get(wall_marker, ()) for i in face.nodes}
     exported, marker_reports, boundary_fluxes, spacings = set(), {}, [], []
     tri_qualities, quad_qualities, quad_warps = [], [], []
     nonpositive_heights = 0
@@ -335,7 +366,7 @@ def _verify(points, cells, markers, checksum):
             else:
                 quad_qualities.append(quality)
                 quad_warps.append(warp)
-            if name == "wall":
+            if name == wall_marker:
                 inward = _scale(area_vector, -1 / _norm(area_vector))
                 offwall = tuple(i for i in cells[cell_id].nodes if i not in wall_nodes)
                 heights = tuple(_dot(_sub(points[i], center), inward) for i in offwall)
@@ -372,6 +403,7 @@ def _verify(points, cells, markers, checksum):
     heights = sorted(s.first_height for s in spacings if s.first_height is not None)
     tet_quality = [c.quality for c in cells if c.kind == 10]
     prism_quality = [c.quality for c in cells if c.kind == 13]
+    pyramid_quality = [c.quality for c in cells if c.kind == 14]
     report = {
         "schema_version": 1,
         "mesh_sha256": checksum,
@@ -388,10 +420,27 @@ def _verify(points, cells, markers, checksum):
         "min_cell_volume": min(c.volume for c in cells),
         "max_cell_volume": max(c.volume for c in cells),
         "min_cell_jacobian": min(c.min_jacobian for c in cells),
+        "jacobian_interpretation": (
+            "Pyramid reference-apex collapse has Jacobian infimum0; positive "
+            "bilinear collapsed factor is checked analytically at four base corners"
+            if pyramid_quality
+            else "positive reference-element Jacobian minima"
+        ),
         "markers": marker_reports,
         "quality": {
             "min_tet_mean_ratio": min(tet_quality) if tet_quality else None,
             "min_prism_scaled_jacobian": min(prism_quality) if prism_quality else None,
+            "min_pyramid_base_scaled_jacobian": min(pyramid_quality)
+            if pyramid_quality
+            else None,
+            "pyramid_positivity": (
+                "analytic four-corner positivity of bilinear F in detJ=(1-t)^2*F; "
+                "expected reference-apex collapse, floating arithmetic"
+            ),
+            "pyramid_quality": (
+                "sampled base-corner normalized Jacobian factors; "
+                "not global scaled-Jacobian minimum"
+            ),
             "min_boundary_triangle_quality": min(tri_qualities)
             if tri_qualities
             else None,
@@ -418,6 +467,7 @@ def _verify(points, cells, markers, checksum):
             "tolerance": tolerance,
         },
         "wall_spacing": {
+            "wall_marker": wall_marker,
             "faces": len(spacings),
             "covered_faces": len(heights),
             "missing_faces": len(spacings) - len(heights),
@@ -451,7 +501,7 @@ def _verify(points, cells, markers, checksum):
     return report, tuple(spacings)
 
 
-def parse_fluid_mesh(raw, expected_markers=("wall", "farfield")):
+def parse_fluid_mesh(raw, expected_markers=("wall", "farfield"), *, wall_marker="wall"):
     """Read bounded Gmsh-style SU2; reject incomplete or nonconforming topology.
 
     Marker names must exactly match the explicit expected set. Raw boundary
@@ -468,6 +518,8 @@ def parse_fluid_mesh(raw, expected_markers=("wall", "farfield")):
         or len(set(expected_markers)) != len(expected_markers)
     ):
         raise ValueError("One to three unique explicit marker names required")
+    if wall_marker not in expected_markers:
+        raise ValueError("Explicit wall marker must be in expected regions")
     if not isinstance(raw, (bytes, str)) or len(raw) > MAX_BYTES:
         raise ValueError("Fluid mesh exceeds16MiB bound or has unsupported type")
     try:
@@ -508,7 +560,7 @@ def parse_fluid_mesh(raw, expected_markers=("wall", "farfield")):
         kind = _integer(tokens[0], "Cell type")
         if kind not in _CELL_NODES or len(tokens) != _CELL_NODES[kind] + 2:
             raise ValueError(
-                "Only first-order tetra10/prism13 cells with IDs supported"
+                "Only first-order tetra10/prism13/pyramid14 cells with IDs supported"
             )
         nodes = tuple(_integer(t, "Cell node ID", MAX_POINTS - 1) for t in tokens[1:-1])
         if _integer(tokens[-1], "Cell ID") != i or len(set(nodes)) != len(nodes):
@@ -570,7 +622,7 @@ def parse_fluid_mesh(raw, expected_markers=("wall", "farfield")):
     if next(lines, None) is not None:
         raise ValueError("Unexpected data after fluid mesh markers")
     checksum = hashlib.sha256(encoded).hexdigest()
-    report, spacing = _verify(points, cells, markers, checksum)
+    report, spacing = _verify(points, cells, markers, checksum, wall_marker)
     return FluidMesh(
         tuple(points),
         tuple(cells),

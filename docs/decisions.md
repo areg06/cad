@@ -1109,3 +1109,37 @@ execution sources match their run hashes and exact byte copies; original
 baseline source hashes are retained but its three changed implementation files
 were not archived before editing. Source CAD/global preferences and strict host
 signature are preserved. Continue 31 with documented numerical/physical limits.
+
+## 2026-11-16 - Select31's exact release case before CFD
+
+Select the official SU2v8.6 TestCases Euler ONERA M6 grid/cfg as the documented
+3D case. Identify its hybrid140,244cells and38,810points explicitly. The larger
+tutorial grid is a different case identity, requires a different marker/config
+contract and exceeds existing input bounds. Never mix the two or label the
+release run as reproduction of that larger tutorial grid. Keep supplied Mach,
+alpha, Euler/JST and boundary conditions unchanged. Capture-only non-CGNS output
+and prospective bounded iteration/resource overrides must be frozen before any
+new solver output. NASA finite-Re data remains a qualified Euler comparison.
+
+Implement missing first-order pyramid topology/analytic positivity rather than
+mislabeling the source mesh or silently rejecting its cells. Preserve original
+parser/input caps and prompt30 tetrahedral-only import approval. Expected
+reference-apex Jacobian collapse is distinct from invalid inverted mapping.
+Run full independent mesh verification as a separate guarded child that exits
+before native CFD; do not retain its large Python face graph during the solve.
+
+Keep setup, execution, numerical and experimental-comparison states independent
+in reports/UI. Missing or failed quality cannot generate a green success summary.
+Require explicit prospective residual/coefficient thresholds and controlled
+domain/refinement metadata. Three fitted points alone cannot independently
+verify asymptotic behavior; condition any extrapolation on the conservative
+registered order/consistency screen and retain unsupported/stagnating cases.
+
+Use original signed NASA TEC pressure coefficients. Preserve linked negative-Cp
+EX tables and their sign finding; do not silently reinterpret them. Exclude the
+section6 span-station conflict from quantitative metrics before CFD, preserving
+both primary-source values. Automatic reference-area and rounded-tip geometry
+mapping still need final source review/actual confirmation. The standing
+sequential instruction authorizes the planned local runs after the prospective
+setup is frozen. A code-only pass establishes no runtime/physical result and
+does not authorize remote execution, uploads or purchases.

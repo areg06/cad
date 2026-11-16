@@ -2127,3 +2127,48 @@ Fine export is capped, not a successful refinement study. Candidate exact source
 bytes are archived; earlier baseline changed implementation bytes were not
 separately archived, with observed before/after hashes retained. No publication,
 upload, purchase, remote execution or physical manufacture. Next eligible: **31**.
+
+## Prompt31 - CFD quality tooling and documented3D case preparation
+
+Date:2026-11-16. Status:PENDING; no new CFD or full native mesh diagnostic has
+run. Prerequisite30 accepted7570566 with bounded labeled Euler mesh; fine study
+and physical/viscous limits remain visible.
+
+Selected BEFORE new CFD: exact SU2v8.6 TestCases Euler ONERA M6 case and its own
+supplied8,240,939B mesh/current cfg, not the distinct26,636,752B tutorial grid.
+Actual streamed source inspection corrected initial all-tetra shorthand:
+140,244TOTAL cells =104,141tet+34,201prism+1,902pyramid;38,810points, three
+markers WING/FARFIELD/SYMMETRY and periodic/FFD trailer. The supplied cfg remains
+Mach0.8395/alpha3.06deg/Euler/JST; no RANS/Reynolds-regime conversion. Larger
+tutorial mesh/7-marker cfg is distinct and unrun, exceeding existing per-input
+16MiB bound. No generic input/parser limits are being enlarged for this case.
+
+Reader gap: existing bounded verifier lacked pyramids. Implemented analytic
+five-node collapsed-pyramid positivity/volume, explicit WING wall-marker support
+and tests without changing original caps. Jacobian vanishes at the reference
+apex by construction; report this separately from analytic positive bilinear
+factor, not as a negative cell or falsely positive global minimum. Original
+prompt30 external-import approval remains tetrahedral-only; parsing hybrid
+elements alone grants no new shape/viscous-layer adequacy.
+
+Portable steady-history/coefficient-window, conservative refinement/asymptotic
+and domain-sensitivity tooling plus independent UI/report states implemented;
+11SYNTHETIC quality tests and22reader/import tests PASS. No runtime/physics pass
+is inferred. Richardson is refused for unconverged/uncontrolled/oscillatory/
+non-asymptotic levels; three points give a candidate order only, not independent
+evidence of an asymptotic range. Four consistent controlled levels are required
+for a conditional estimate under this implementation's registered screen.
+
+Primary NASA comparison data has two provenance traps: linked EX files use
+negative-Cp while TEC carries signedCp, and section6 sayseta0.96 inTEC versus
+0.95 in originalfigure/HTML. Plan signedTEC Cp and six unambiguous stations,
+retaining original raw data/conflict and excluding section6 quantitative metrics
+prospectively. Source-specific automatic reference area, geometry mapping,
+output capture and resource plan are still being finalized before native work.
+
+Changed so far: domain/cfd_quality.py, supported surface_coordinates identity,
+pyramid/marker parser support and original import policy guard, synthetic tests.
+Next action: freeze reviewed source/config/data/resource proposal, isolated mesh
+verification, unchanged official regression then bounded longer3D run; small
+systematic mesh/domain study feasibility is being inspected independently.
+Next eligible remains31.
