@@ -1,6 +1,7 @@
 """Serial official 3D Euler benchmark; isolated hybrid check precedes native CFD."""
 
 import argparse
+import json
 import math
 import platform
 import shutil
@@ -15,7 +16,9 @@ from aeroworkbench.adapters.su2 import file_hash
 from aeroworkbench.adapters.su2_data import parse_screen_regression
 from aeroworkbench.adapters.su2_wing import (
     MEMORY_STOP_BYTES,
+    MESH_ORDERING_ERRATUM_SHA256,
     MODES,
+    PRISM_ORDERING,
     WORK_BYTES,
     resource_policy,
     verify_case,
@@ -96,13 +99,16 @@ def mesh_check(job):
     spec = JobSpec.from_dict(read_json(job / "spec.json"))
     _, _, geometry = verify_case(spec, job / "inputs")
     section, source = mesh_sections((job / "inputs" / MESH_NAME).read_bytes())
-    mesh = parse_fluid_mesh(section, MARKERS, wall_marker="WING")
+    mesh = parse_fluid_mesh(
+        section, MARKERS, wall_marker="WING", prism_ordering=PRISM_ORDERING
+    )
     diagnostics = mesh.report()
     if (
         diagnostics["points"] != 38810
         or diagnostics["cells"] != 140244
         or diagnostics["cells_by_type"] != COUNTS
         or diagnostics["mesh_sha256"] != SECTION_SHA256
+        or diagnostics["prism_node_ordering"]["input_profile"] != PRISM_ORDERING
     ):
         raise ValueError("Independent hybrid mesh counts/identity mismatch")
     wing = mesh.markers["WING"]
@@ -121,6 +127,7 @@ def mesh_check(job):
             "fingerprint": spec.fingerprint,
             "status": "PASS",
             "source": source,
+            "mesh_ordering_erratum_sha256": MESH_ORDERING_ERRATUM_SHA256,
             "geometry_sha256": spec.geometry.sha256,
             "independent": diagnostics,
             "y_plus": {
@@ -142,6 +149,11 @@ def _mesh_report(spec, work, execution):
         or data.get("geometry_sha256") != spec.geometry.sha256
         or data.get("source", {}).get("raw_sha256") != MESH_SHA256
         or data.get("independent", {}).get("mesh_sha256") != SECTION_SHA256
+        or data.get("mesh_ordering_erratum_sha256") != MESH_ORDERING_ERRATUM_SHA256
+        or data.get("independent", {})
+        .get("prism_node_ordering", {})
+        .get("input_profile")
+        != PRISM_ORDERING
     ):
         raise ValueError("Successful independent mesh verification identity required")
     return data
@@ -414,7 +426,15 @@ def main():
                 "execution_sources_after": execution_sources(),
             },
         )
-        raise
+        # The host merges stderr into its JSON protocol stream. Keep the full
+        # traceback in the bounded artifact and emit a valid failure log event.
+        print(
+            json.dumps(
+                {"type": "log", "message": stage + " failed: " + str(exc)[:500]}
+            ),
+            flush=True,
+        )
+        raise SystemExit(1) from None
 
 
 if __name__ == "__main__":

@@ -6,6 +6,9 @@ linear six-node prisms13 and five-node pyramids14, with triangle5/quad9 boundari
 It does not certify
 CAD fidelity, global inter-cell intersections, viscous resolution or flow y+.
 Coordinates have no units in SU2: the caller must bind their unit/frame identity.
+Prism ordering is explicit: the legacy standard_wedge reference differs from
+SU2v8.6 native CPrism. The su2_native profile applies a fixed reference-coordinate
+permutation while preserving raw bytes, point positions and cell node sets.
 """
 
 import hashlib
@@ -296,7 +299,7 @@ def _face_geometry(nodes, points, origin):
     return area, normal_area, _mean(p), _sum(fluxes, "quad flux"), quality, warp
 
 
-def _verify(points, cells, markers, checksum, wall_marker):
+def _verify(points, cells, markers, checksum, wall_marker, prism_ordering):
     faces, used = {}, set()
     neighbors = [[] for _ in cells]
     for cell_id, cell in enumerate(cells):
@@ -412,6 +415,19 @@ def _verify(points, cells, markers, checksum, wall_marker):
         "points": len(points),
         "cells": len(cells),
         "cells_by_type": {str(k): v for k, v in Counter(c.kind for c in cells).items()},
+        "prism_node_ordering": {
+            "input_profile": prism_ordering,
+            "internal_reference": "standard_wedge",
+            "fixed_input_to_reference_permutation": (
+                [1, 0, 2, 4, 3, 5]
+                if prism_ordering == "su2_native"
+                else [0, 1, 2, 3, 4, 5]
+            ),
+            "basis": (
+                "explicit convention, never adaptive repair; "
+                "coordinates/node sets unchanged"
+            ),
+        },
         "boundary_faces": len(exterior),
         "interior_faces": len(faces) - len(exterior),
         "connected_fluid_components": 1,
@@ -501,12 +517,19 @@ def _verify(points, cells, markers, checksum, wall_marker):
     return report, tuple(spacings)
 
 
-def parse_fluid_mesh(raw, expected_markers=("wall", "farfield"), *, wall_marker="wall"):
+def parse_fluid_mesh(
+    raw,
+    expected_markers=("wall", "farfield"),
+    *,
+    wall_marker="wall",
+    prism_ordering="standard_wedge",
+):
     """Read bounded Gmsh-style SU2; reject incomplete or nonconforming topology.
 
     Marker names must exactly match the explicit expected set. Raw boundary
     winding can be reversed and is reported; cell orientation and interior
     winding must be positive/consistent. No units or solver model are inferred.
+    The prism profile is never chosen from observed Jacobian signs.
     """
     if (
         not isinstance(expected_markers, (tuple, list))
@@ -520,6 +543,8 @@ def parse_fluid_mesh(raw, expected_markers=("wall", "farfield"), *, wall_marker=
         raise ValueError("One to three unique explicit marker names required")
     if wall_marker not in expected_markers:
         raise ValueError("Explicit wall marker must be in expected regions")
+    if prism_ordering not in ("standard_wedge", "su2_native"):
+        raise ValueError("Explicit supported prism ordering profile required")
     if not isinstance(raw, (bytes, str)) or len(raw) > MAX_BYTES:
         raise ValueError("Fluid mesh exceeds16MiB bound or has unsupported type")
     try:
@@ -589,6 +614,11 @@ def parse_fluid_mesh(raw, expected_markers=("wall", "farfield"), *, wall_marker=
     for kind, nodes in raw_cells:
         if max(nodes) >= len(points):
             raise ValueError("Cell node ID outside point range")
+        if kind == 13 and prism_ordering == "su2_native":
+            # SU2v8.6 CPrism's face/order convention is opposite the standard
+            # wedge reference map. This fixed involution changes neither node
+            # sets nor coordinates; a folded cell still fails the same test.
+            nodes = tuple(nodes[i] for i in (1, 0, 2, 4, 3, 5))
         volume, minimum, quality = _cell_geometry(kind, nodes, points)
         cells.append(FluidCell(kind, nodes, volume, minimum, quality))
     if _integer(header("NMARK"), "Marker count", MAX_MARKERS) != len(expected_markers):
@@ -622,7 +652,9 @@ def parse_fluid_mesh(raw, expected_markers=("wall", "farfield"), *, wall_marker=
     if next(lines, None) is not None:
         raise ValueError("Unexpected data after fluid mesh markers")
     checksum = hashlib.sha256(encoded).hexdigest()
-    report, spacing = _verify(points, cells, markers, checksum, wall_marker)
+    report, spacing = _verify(
+        points, cells, markers, checksum, wall_marker, prism_ordering
+    )
     return FluidMesh(
         tuple(points),
         tuple(cells),

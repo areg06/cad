@@ -1143,3 +1143,21 @@ mapping still need final source review/actual confirmation. The standing
 sequential instruction authorizes the planned local runs after the prospective
 setup is frozen. A code-only pass establishes no runtime/physical result and
 does not authorize remote execution, uploads or purchases.
+
+## 2026-11-16 - Correct31's explicit native-prism reference convention
+
+Preserve failed first parser attempt and its exact source bytes. It found a
+reference-order mismatch before any CFD, not a resource stop or established
+folded cell. Installed SU2 CPrism connectivity/orientation plus the full bounded
+34,201-cell sign scan prove native-correct raw ordering is opposite the verifier's
+standard wedge reference. Apply fixed(1,0,2,4,3,5) only when the explicit
+su2_native profile is selected. Keep legacy standard_wedge default and reject
+wrong profiles/mixed or zero Jacobians; never adaptively flip cells to hide a
+fold. Preserve point coordinates, cell node sets, WING faces and complete raw
+native input/trailer. Full topology must still pass before SU2 starts.
+
+Pin a separate source-format erratum and increment the M6 adapter contract to2
+for its required input/profile. Original scientific/resource plans, regression
+targets, steady policy and raw mesh remain unchanged. Fix the independent parent
+worker's traceback-on-JSON-channel error with structured retained diagnostic,
+valid log event and exit1; preserve the original protocol failure evidence too.

@@ -147,3 +147,12 @@ not observed. Positive first-order prisms can be parsed/diagnosed, but no prism
 shape floor or viscous-layer policy is registered; their presence prevents
 approval. No global cell-intersection search, arbitrary-aircraft robustness,
 flow convergence, grid independence or flight/physical validation is claimed.
+
+Prompt31 subsequently verified that native SU2 CPrism ordering differs from the
+legacy standard-wedge reference used in synthetic prism tests. The reader now
+requires the explicit `su2_native` profile for that source convention, applying a
+fixed reference-coordinate permutation without changing raw mesh bytes, point
+positions or cell node sets. The default remains `standard_wedge`; no adaptive
+inversion repair occurs. This does not broaden prompt30's tetrahedral-only
+external-import approval. See the separately pinned
+[source-format erratum](../benchmarks/cfd-wing/mesh-ordering-erratum.json).

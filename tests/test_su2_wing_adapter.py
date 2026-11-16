@@ -1,10 +1,13 @@
 """Portable capture/result tests with SYNTHETIC solver identity and invented data."""
 
+import contextlib
+import io
 import json
 import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from unittest.mock import patch
 
 from test_su2_adapter import synthetic_binary
 from test_su2_wing_data import (
@@ -18,6 +21,7 @@ from aeroworkbench.adapters.job_store import write_json
 from aeroworkbench.adapters.su2_data import parse_config
 from aeroworkbench.adapters.su2_wing import (
     CAPTURE_OVERRIDES,
+    MESH_ORDERING_ERRATUM_SHA256,
     WORK_BYTES,
     adapter_for,
     capture_case,
@@ -37,9 +41,37 @@ from aeroworkbench.workers.su2_wing import (
     execution_sources,
     process_results,
 )
+from aeroworkbench.workers.su2_wing import main as worker_main
 
 
 class WingAdapterTests(unittest.TestCase):
+    def test_failed_stage_preserves_traceback_without_breaking_host_json(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            binary = synthetic_binary(root)
+            spec, _ = capture_case(
+                root / "inputs", binary, REFERENCE, "release_regression"
+            )
+            (root / "work").mkdir()
+            write_json(root / "spec.json", spec.to_dict())
+            output = io.StringIO()
+            with (
+                patch("sys.argv", ["su2_wing", "--job", str(root)]),
+                patch(
+                    "aeroworkbench.workers.su2_wing.verify_case",
+                    side_effect=ValueError("SYNTHETIC stage rejection"),
+                ),
+                contextlib.redirect_stdout(output),
+                self.assertRaises(SystemExit) as stopped,
+            ):
+                worker_main()
+            self.assertEqual(stopped.exception.code, 1)
+            event = json.loads(output.getvalue())
+            self.assertEqual(event["type"], "log")
+            error = json.loads((root / "work/worker-error.json").read_text())
+            self.assertIn("SYNTHETIC stage rejection", error["traceback"])
+            self.assertEqual(error["stage"], "validate_inputs")
+
     def test_exact_capture_geometry_and_resource_binding(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -50,6 +82,15 @@ class WingAdapterTests(unittest.TestCase):
             _, mode, geometry = verify_case(spec, root / "capture")
             self.assertEqual(mode, "release_regression")
             self.assertEqual(spec.geometry.representation, "surface_coordinates")
+            self.assertEqual(spec.adapter_version, "2")
+            self.assertEqual(
+                json.loads(spec.settings_json)["mesh_ordering_erratum_sha256"],
+                MESH_ORDERING_ERRATUM_SHA256,
+            )
+            self.assertEqual(
+                {i.name: i.role for i in spec.inputs}["mesh-ordering-erratum.json"],
+                "reference",
+            )
             self.assertEqual(spec.timeout_s, 260)
             self.assertEqual(adapter_for(binary).workspace_bytes, WORK_BYTES)
             self.assertEqual(spec.mesh.sha256, MESH_SHA256)
@@ -60,6 +101,12 @@ class WingAdapterTests(unittest.TestCase):
             self.assertEqual(long.timeout_s, 740)
             with self.assertRaisesRegex(ValueError, "conventions"):
                 verify_case(replace(spec, timeout_s=120), root / "capture")
+            settings = json.loads(spec.settings_json)
+            settings["prism_ordering"] = "standard_wedge"
+            with self.assertRaisesRegex(ValueError, "conventions"):
+                verify_case(
+                    replace(spec, settings_json=json.dumps(settings)), root / "capture"
+                )
             sources["execution-plan.json"].write_bytes(b"{}")
             with self.assertRaisesRegex(ValueError, "input changed"):
                 verify_case(spec, root / "capture")
@@ -112,7 +159,11 @@ class WingAdapterTests(unittest.TestCase):
                     "status": "PASS",
                     "geometry_sha256": spec.geometry.sha256,
                     "source": {"raw_sha256": MESH_SHA256},
-                    "independent": {"mesh_sha256": SECTION_SHA256},
+                    "mesh_ordering_erratum_sha256": MESH_ORDERING_ERRATUM_SHA256,
+                    "independent": {
+                        "mesh_sha256": SECTION_SHA256,
+                        "prism_node_ordering": {"input_profile": "su2_native"},
+                    },
                     "test_only": "SYNTHETIC; no full mesh graph validation executed",
                 },
             )

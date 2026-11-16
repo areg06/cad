@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "kind": "source-format correction preflight, no native CFD observed",
+  "SU2_profile_tests": {
+    "tests_run": 41,
+    "status": "PASS",
+    "qualification": "source/portable/SYNTHETIC; no new solver"
+  },
+  "fluid_reader_import_tests": {
+    "tests_run": 24,
+    "status": "PASS"
+  },
+  "critical_five_Ruff_and_format": "PASS",
+  "explicit_prism_profile": "su2_native fixedreferenceconversion, defaultstandard_wedgeunchanged",
+  "execution_source_hashes": {
+    "adapters/su2_wing.py": "83dcb22b3fe6caca81d0a686120982c3e07fd1c76cbfd67bd82ff96012fec732",
+    "adapters/su2_wing_data.py": "1f9b385ba83d332099105051ca6672340ff3c2bead1ff809cd5e85d6230d476c",
+    "workers/su2_wing.py": "4c3898d3c204a202332d0789eddddd89680d6121f59b4fe8a09909309772f785",
+    "adapters/fluid_mesh.py": "911e3a15cc65242e5c4f0b51d2ef0ba9674498ee9f6c0585a571a43197bbafae",
+    "domain/cfd_quality.py": "7ff2d3ead51e599da8e29a92b9b15df205a8ddb70dae396f1e45e25201dccb9c",
+    "adapters/su2.py": "ce9df285b78261c0a497a7fc83d39ae99e433fd13caa3f4e4d917644488a85f3",
+    "adapters/su2_data.py": "e2b907f6d664e3edf496215292aa2dc3d4c7fe29db8e607650b11e35709d157b",
+    "adapters/simulation_process.py": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b",
+    "workers/su2.py": "c3b5c0082b3bd701019d2d1b4cf739617f6393f104f3c5e7acb6a78bd1b4fbc1"
+  },
+  "first_failed_attempt": "docs/evidence/prompt31-first-pilot.json",
+  "source_erratum_sha256": "7bfb9ec98cdafd4c58f0367e6df4d4cf17052f26aaab25f5dfc24640fc588dce",
+  "adapter_contract": "2",
+  "native_CFD_runs": 0,
+  "scientific_thresholds_changed": false
+}

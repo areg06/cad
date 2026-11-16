@@ -32,6 +32,10 @@ PROPOSAL_SHA256 = "0b7253d81c717dd1c26311c81e9f18e03752a8cf550ffbba1031e50ea5a9d
 EXECUTION_PLAN_SHA256 = (
     "6d87377d48b5f6c0d59e8f6a349e80738db537634ba83dba86398d64b6ea8ef0"
 )
+MESH_ORDERING_ERRATUM_SHA256 = (
+    "7bfb9ec98cdafd4c58f0367e6df4d4cf17052f26aaab25f5dfc24640fc588dce"
+)
+PRISM_ORDERING = "su2_native"
 MODES = {"release_regression": (11, 120, 260), "convergence": (2000, 600, 740)}
 MEMORY_STOP_BYTES = 512 * 1024 * 1024
 WORK_BYTES = 16 * 1024 * 1024
@@ -61,7 +65,7 @@ def adapter_for(binary):
         raise ValueError("Pinned native serial SU2 identity required")
     return Adapter(
         "su2.supplied_euler3d",
-        "1",
+        "2",
         "SU2",
         binary.version,
         "analysis",
@@ -148,9 +152,11 @@ def capture_case(directory, binary, reference_dir, mode, *, timeout_s=None):
     mesh = (reference / MESH_NAME).read_bytes()
     proposal = (reference / "reference/proposal.json").read_bytes()
     plan = (reference / "execution-plan.json").read_bytes()
+    erratum = (reference / "mesh-ordering-erratum.json").read_bytes()
     if (
         file_hash(proposal) != PROPOSAL_SHA256
         or file_hash(plan) != EXECUTION_PLAN_SHA256
+        or file_hash(erratum) != MESH_ORDERING_ERRATUM_SHA256
     ):
         raise ValueError("Frozen 3D reference/execution plan changed")
     geometry = canonical(extract_wall_geometry(mesh)).encode()
@@ -161,6 +167,7 @@ def capture_case(directory, binary, reference_dir, mode, *, timeout_s=None):
         "run.cfg": (run_configuration(source, mode), "configuration"),
         "proposal.json": (proposal, "reference"),
         "execution-plan.json": (plan, "reference"),
+        "mesh-ordering-erratum.json": (erratum, "reference"),
         "build-receipt.json": (Path(binary.receipt_path).read_bytes(), "reference"),
     }
     operating, references = quantities()
@@ -196,6 +203,8 @@ def capture_case(directory, binary, reference_dir, mode, *, timeout_s=None):
                 "mode": mode,
                 "proposal_sha256": PROPOSAL_SHA256,
                 "execution_plan_sha256": EXECUTION_PLAN_SHA256,
+                "mesh_ordering_erratum_sha256": MESH_ORDERING_ERRATUM_SHA256,
+                "prism_ordering": PRISM_ORDERING,
                 "resource_policy": resource_policy(mode),
                 "scales": reference_scales(),
             }
@@ -221,6 +230,8 @@ def verify_case(spec, directory):
             "mode",
             "proposal_sha256",
             "execution_plan_sha256",
+            "mesh_ordering_erratum_sha256",
+            "prism_ordering",
             "resource_policy",
             "scales",
         ),
@@ -235,6 +246,8 @@ def verify_case(spec, directory):
         mode not in MODES
         or settings["proposal_sha256"] != PROPOSAL_SHA256
         or settings["execution_plan_sha256"] != EXECUTION_PLAN_SHA256
+        or settings["mesh_ordering_erratum_sha256"] != MESH_ORDERING_ERRATUM_SHA256
+        or settings["prism_ordering"] != PRISM_ORDERING
         or settings["resource_policy"] != resource_policy(mode)
         or settings["scales"] != reference_scales()
         or (spec.operating_conditions, spec.reference_quantities) != quantities()
@@ -256,6 +269,7 @@ def verify_case(spec, directory):
         "run.cfg": "configuration",
         "proposal.json": "reference",
         "execution-plan.json": "reference",
+        "mesh-ordering-erratum.json": "reference",
         "build-receipt.json": "reference",
     }
     if {i.name: i.role for i in spec.inputs} != expected:
@@ -269,6 +283,7 @@ def verify_case(spec, directory):
     if (
         file_hash(raw["proposal.json"]) != PROPOSAL_SHA256
         or file_hash(raw["execution-plan.json"]) != EXECUTION_PLAN_SHA256
+        or file_hash(raw["mesh-ordering-erratum.json"]) != MESH_ORDERING_ERRATUM_SHA256
         or file_hash(raw["build-receipt.json"]) != binary.receipt_sha256
         or raw["run.cfg"] != run_configuration(raw["source.cfg"], mode)
     ):

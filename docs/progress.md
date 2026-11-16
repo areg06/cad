@@ -2190,3 +2190,22 @@ mode restored. User unlock question is pending; CLI work continues. The read-onl
 panel's actual GUI acceptance remains UNRUN. Native CFD/full mesh stage is still
 UNRUN at this preflight checkpoint; next action is the serial512MiB monitored
 hybrid verifier then exact11iteration pilot. No task31 completion declared.
+
+First actual31 attempt e56b5ca0…d7f6 FAIL before native CFD: independent verifier
+rejected the first prism104141 at2.768s/172,507,136B sampledRSS, normal pressure1.
+No native SU2 run/history/surface/accepted result. Secondary traceback protocol
+error retained separately; worker now records error and exits with valid protocol.
+All owned processes exited and all9 execution-source hashes matched. Evidence
+remains in tmp/prompt31/m6-regression-01, including exact source/runner copies.
+
+Diagnosis confirms a source convention gap, not a folded-cell finding: pinned
+SU2v8.6 CPrism faces/orientation tests use the opposite reference convention to
+the standard wedge map. Bounded10.176s scan of ALL34,201 raw prisms finds all
+negative standard-reference Jacobians, all positive after fixed(1,0,2,4,3,5)
+reference conversion, zero mixed/zero; native tests would leave all raw cells.
+No coordinates/cell node sets/native input bytes change. Full topology is still
+UNRUN. Source-format erratum7bfb9ec9…588dce freezes the explicit reader profile/
+adaptercontractv2 before any CFD, keeping original targets/tolerances/caps.
+Legacy reader default remains standard_wedge; no adaptive inversion repair.
+24SYNTHETIC reader/import tests PASS, including wrong-profile rejection. Native
+retry remains gated on completed source review/tests and committed erratum.

@@ -161,6 +161,25 @@ class FluidMeshTests(unittest.TestCase):
         self.assertGreater(mesh.report()["quality"]["max_quad_warp_distance"], 0.0)
         self.assertIn("approximate", mesh.report()["quality"]["quad_area"])
 
+    def test_explicit_native_prism_ordering_is_fixed_not_adaptive_repair(self):
+        # Same physical prism, nativeSU2 reference convention. Boundary node
+        # names/coordinates are unchanged; only the volume-cell list differs.
+        native = synthetic_prism().replace("13 0 1 2 3 4 5 0", "13 1 0 2 4 3 5 0")
+        with self.assertRaisesRegex(ValueError, "nonpositive"):
+            parse_fluid_mesh(native)
+        mesh = parse_fluid_mesh(native, prism_ordering="su2_native")
+        self.assertEqual(mesh.cells[0].nodes, tuple(range(6)))
+        self.assertAlmostEqual(mesh.cells[0].volume, 0.5)
+        self.assertAlmostEqual(mesh.cells[0].min_jacobian, 1.0)
+        self.assertEqual(mesh.sha256, hashlib.sha256(native.encode()).hexdigest())
+        self.assertEqual(
+            mesh.report()["prism_node_ordering"]["input_profile"], "su2_native"
+        )
+        with self.assertRaisesRegex(ValueError, "nonpositive"):
+            parse_fluid_mesh(synthetic_prism(), prism_ordering="su2_native")
+        with self.assertRaisesRegex(ValueError, "ordering profile"):
+            parse_fluid_mesh(native, prism_ordering="automatic_flip")
+
     def test_synthetic_hybrid_prism_tet_face_incidence_is_conforming(self):
         points = PRISM_POINTS + ((0.0, 0.0, 2.0),)
         cells = ((13, tuple(range(6))), (10, (3, 4, 5, 6)))
