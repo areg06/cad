@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from aeroworkbench.adapters.calculix_beam import (
     LEVELS,
     MEMORY_BYTES,
+    MESH_FAMILY_SHA256,
     NEGATIVE_SHA256,
     PROPOSAL_SHA256,
     RUNTIME_SHA256,
@@ -30,6 +31,7 @@ from aeroworkbench.adapters.calculix_beam import (
     protocol,
     quantities,
     resource_policy,
+    supported_sampling,
 )
 from aeroworkbench.adapters.calculix_beam_data import assess_output, parse_dat
 from aeroworkbench.adapters.calculix_beam_input import generate_deck, verify_deck
@@ -80,6 +82,11 @@ def prospective_plan():
         "positive_proposal_sha256": PROPOSAL_SHA256,
         "negative_proposal_sha256": NEGATIVE_SHA256,
         "runtime_receipt_sha256": RUNTIME_SHA256,
+        "adapter_contract_version": "2",
+        "mesh_family_sha256": MESH_FAMILY_SHA256,
+        "effective_divisions_xyz": {
+            name: list(divisions) for name, divisions in LEVELS.items()
+        },
         "source_files": list(SOURCE_FILES),
         "implementation_sha256": implementation_hashes(),
         "runner_sha256": _runner_hash(),
@@ -220,6 +227,41 @@ def _native(execution, marker, log, *, completed):
         raise ValueError("Completed structural execution exceeded registered resources")
 
 
+def saved_profile(spec, settings, proposal, inputs):
+    """Separate immutable legacy scalar records from the supported v2 family."""
+    if spec.adapter_version == "1":
+        levels = {
+            entry["name"]: tuple(entry["divisions_xyz"])
+            for entry in proposal["mesh_levels"]
+        }
+        return levels, {
+            "adapter_version": "1",
+            "mesh_family_sha256": None,
+            "acceptance_eligible": False,
+            "status": "UNAVAILABLE",
+            "qualification": "UNSAFE_LEGACY_COARSE_ZERO_STRAIN_MODE"
+            if settings["level"] == "coarse"
+            else "LEGACY_PROFILE_NOT_ELIGIBLE_FOR_ACCEPTANCE",
+        }
+    if spec.adapter_version != "2":
+        raise ValueError("UNAVAILABLE: unsupported saved structural adapter version")
+    family = Path(inputs) / "mesh-family-erratum.json"
+    if (
+        MESH_FAMILY_SHA256 == "0" * 64
+        or settings.get("mesh_family_sha256") != MESH_FAMILY_SHA256
+        or family.is_symlink()
+        or file_digest(family, 256 * 1024)[1] != MESH_FAMILY_SHA256
+    ):
+        raise ValueError("Pinned corrected mesh-family erratum required")
+    return LEVELS, {
+        "adapter_version": "2",
+        "mesh_family_sha256": MESH_FAMILY_SHA256,
+        "acceptance_eligible": True,
+        "status": "PASS_SUPPORTED_PROFILE",
+        "qualification": "Corrected registered family only; no general rank claim",
+    }
+
+
 def load_accepted(job):
     """Recheck saved bytes and reparse DAT, independent of current source hashes.
 
@@ -231,7 +273,7 @@ def load_accepted(job):
     settings = json.loads(spec.settings_json)
     if (
         spec.adapter_id != "calculix.cantilever3d"
-        or spec.adapter_version != "1"
+        or spec.adapter_version not in {"1", "2"}
         or spec.data_class != "analysis"
         or settings["mode"] != "normal"
         or settings["level"] not in LEVELS
@@ -256,6 +298,7 @@ def load_accepted(job):
     data = _json(artifacts / MAIN)
     proposal, beam, material, force = protocol((inputs / "proposal.json").read_bytes())
     level = settings["level"]
+    levels, profile = saved_profile(spec, settings, proposal, inputs)
     mesh = mesh_from_dict(_json(inputs / "mesh.json"), beam)
     geometry = _json(inputs / "geometry.json")
     operating, references = quantities(beam, material, force)
@@ -273,8 +316,16 @@ def load_accepted(job):
         raise ValueError(
             "Saved structural geometry/material/quantities contract differs"
         )
-    if mesh.bytes() != generate_mesh(beam, LEVELS[level]).bytes():
+    if mesh.bytes() != generate_mesh(beam, levels[level]).bytes():
         raise ValueError("Saved structural mesh differs from registered level")
+    if spec.adapter_version == "2" and (
+        data.get("mesh_family_sha256") != MESH_FAMILY_SHA256
+        or data.get("input_verification", {}).get("sampling_profile")
+        != supported_sampling(mesh)
+    ):
+        raise ValueError(
+            "Corrected structural sampling profile and analysis pin required"
+        )
     if (inputs / "beam.inp").read_bytes() != (artifacts / "beam.inp").read_bytes():
         raise ValueError("Executed native deck differs from captured deck")
     verify_deck((inputs / "beam.inp").read_bytes(), beam, material, mesh, force)
@@ -347,6 +398,8 @@ def load_accepted(job):
         "material_sha256": _hash((inputs / "material.json").read_bytes()),
         "proposal_sha256": PROPOSAL_SHA256,
         "runtime_receipt_sha256": RUNTIME_SHA256,
+        "adapter_version": profile["adapter_version"],
+        "mesh_family_sha256": profile["mesh_family_sha256"],
         "implementation_sha256": settings["implementation_sha256"],
         "resource_policy": settings["resource_policy"],
         **{
@@ -362,9 +415,19 @@ def load_accepted(job):
             )
         },
     }
+    qualified = assessment
+    if not profile["acceptance_eligible"]:
+        qualified = {
+            **assessment,
+            "status": "UNAVAILABLE",
+            "original_scalar_status": assessment["status"],
+            "qualification": profile["qualification"],
+        }
     return {
         "data": data,
-        "assessment": assessment,
+        "assessment": qualified,
+        "acceptance_eligible": profile["acceptance_eligible"],
+        "profile": profile,
         "controls": controls,
         "native_execution": execution,
     }
@@ -424,11 +487,14 @@ def diagnostic_assessment(job):
     if (
         mode not in {"underconstrained", "missing_material"}
         or spec.adapter_id != "calculix.beam_diagnostic"
+        or spec.adapter_version != "2"
     ):
         raise ValueError("Registered intentional negative profile required")
     inputs, work = Path(job) / "inputs", Path(job) / "work"
     _, beam, material, force = protocol((inputs / "proposal.json").read_bytes())
     mesh = mesh_from_dict(_json(inputs / "mesh.json"), beam)
+    saved_profile(spec, settings, _json(inputs / "proposal.json"), inputs)
+    supported_sampling(mesh)
     normal = generate_deck(beam, material, mesh, force)
     verify_deck(normal, beam, material, mesh, force)
     if (
@@ -523,6 +589,8 @@ def normal_case_outcome(job):
     observed = load_accepted(job)
     summary.update(
         status=observed["assessment"]["status"],
+        acceptance_eligible=observed["acceptance_eligible"],
+        profile=observed["profile"],
         native_execution=observed["native_execution"],
         assessment=observed["assessment"],
     )
@@ -727,7 +795,11 @@ def expansion_allowed(report):
 
 
 def assess_study(cases, negatives):
-    complete = len(cases) == 3 and all(c.get("data") is not None for c in cases)
+    complete = (
+        len(cases) == 3
+        and [c.get("level") for c in cases] == list(LEVELS)
+        and all(c.get("data") is not None for c in cases)
+    )
     common, change = False, None
     fine = None
     if complete:
@@ -741,6 +813,13 @@ def assess_study(cases, negatives):
     positive = (
         complete
         and common
+        and MESH_FAMILY_SHA256 != "0" * 64
+        and all(
+            c["data"].get("acceptance_eligible") is True
+            and c["data"]["controls"].get("adapter_version") == "2"
+            and c["data"]["controls"].get("mesh_family_sha256") == MESH_FAMILY_SHA256
+            for c in cases
+        )
         and all(c["execution"]["status"] == "PASS" for c in cases)
         and change is not None
         and change <= 0.005

@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from test_calculix_beam_data import synthetic_dat
@@ -203,17 +204,35 @@ class StructuralRunnerTests(unittest.TestCase):
         }
         cases = [
             {
+                "level": level,
                 "execution": passing_case(),
-                "data": {"controls": {"same": True}, "assessment": assessment},
+                "data": {
+                    "controls": {
+                        "same": True,
+                        "adapter_version": "2",
+                        "mesh_family_sha256": "f" * 64,
+                    },
+                    "acceptance_eligible": True,
+                    "assessment": assessment,
+                },
             }
-            for _ in range(3)
+            for level in RUNNER.LEVELS
         ]
         negatives = [
             {"mode": mode, "status": "PASS"}
             for mode in ("underconstrained", "missing_material")
         ]
-        self.assertEqual(RUNNER.assess_study(cases, negatives)["status"], "PASS")
-        for mutation in ("failed", "unrun", "changed_controls", "missing_negative"):
+        with patch.object(RUNNER, "MESH_FAMILY_SHA256", "f" * 64):
+            self.assertEqual(RUNNER.assess_study(cases, negatives)["status"], "PASS")
+        for mutation in (
+            "failed",
+            "unrun",
+            "changed_controls",
+            "missing_negative",
+            "legacy_coarse_scalar_pass",
+            "wrong_family_pin",
+            "duplicate_level",
+        ):
             changed, neg = copy.deepcopy(cases), copy.deepcopy(negatives)
             if mutation == "failed":
                 changed[0]["execution"]["status"] = "FAIL"
@@ -221,10 +240,51 @@ class StructuralRunnerTests(unittest.TestCase):
                 changed.pop()
             elif mutation == "changed_controls":
                 changed[1]["data"]["controls"] = {"different": True}
+            elif mutation == "legacy_coarse_scalar_pass":
+                changed[0]["data"]["acceptance_eligible"] = False
+                changed[0]["data"]["controls"]["adapter_version"] = "1"
+            elif mutation == "wrong_family_pin":
+                changed[0]["data"]["controls"]["mesh_family_sha256"] = "0" * 64
+            elif mutation == "duplicate_level":
+                changed[0]["level"] = "medium"
             else:
                 neg.pop()
-            with self.subTest(mutation=mutation):
+            with (
+                self.subTest(mutation=mutation),
+                patch.object(RUNNER, "MESH_FAMILY_SHA256", "f" * 64),
+            ):
                 self.assertEqual(RUNNER.assess_study(changed, neg)["status"], "FAIL")
+
+    def test_v2_family_requires_pinned_erratum_and_v1_uses_frozen_original_levels(self):
+        proposal = read_json(ROOT / "benchmarks/structural-beam/proposal.json")
+        inputs = self.root / "profile-inputs"
+        inputs.mkdir()
+        raw = b"SYNTHETIC family pin fixture; no numerical data\n"
+        (inputs / "mesh-family-erratum.json").write_bytes(raw)
+        checksum = RUNNER._hash(raw)
+        settings = {"level": "coarse", "mesh_family_sha256": checksum}
+        with patch.object(RUNNER, "MESH_FAMILY_SHA256", checksum):
+            levels, profile = RUNNER.saved_profile(
+                SimpleNamespace(adapter_version="2"), settings, proposal, inputs
+            )
+            self.assertEqual(levels["coarse"], (20, 2, 2))
+            self.assertEqual(levels["medium"], (30, 3, 3))
+            self.assertTrue(profile["acceptance_eligible"])
+            with self.assertRaisesRegex(ValueError, "mesh-family erratum"):
+                RUNNER.saved_profile(
+                    SimpleNamespace(adapter_version="2"),
+                    {**settings, "mesh_family_sha256": "0" * 64},
+                    proposal,
+                    inputs,
+                )
+        original, legacy = RUNNER.saved_profile(
+            SimpleNamespace(adapter_version="1"), {"level": "coarse"}, proposal, inputs
+        )
+        self.assertEqual(original["coarse"], (10, 1, 1))
+        self.assertEqual(original["medium"], (20, 2, 2))
+        self.assertEqual(legacy["status"], "UNAVAILABLE")
+        self.assertFalse(legacy["acceptance_eligible"])
+        self.assertIn("UNSAFE", legacy["qualification"])
 
     def test_preflight_warning_cannot_call_capture_or_manager(self):
         with (

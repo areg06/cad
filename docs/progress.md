@@ -2480,3 +2480,29 @@ displacements are oscillatory; their field accuracy/stability is not established
 by an averaged tip quantity. This is being checked against the documented
 reduced-integration caveat; no cause, full-field validity or tolerance change
 is inferred. Medium/fine/native negative cases remain UNRUN. Nexteligible32.
+
+Prompt32 original family completed all three levels and two native negatives.
+Fine tip−.0001248193708 m gives EB error.1445%; medium/fine change.1450%; fine
+force/moment normalized residuals9.8e−6/2.0e−8 and interior stress error1.23e−5
+pass the original limits. Largest native95,223,808 B/.318 s, normal1. Both actual
+negative jobs fail without accepted results: unconstrained native exits0 but
+the worker refuses publication; missing material is detected in native error
+output and stopped. Old limited study summary saysPASS and is not rewritten.
+
+Additional source/algebraic audit demonstrates a non-rigid sampling-null mode
+in the original10×1×1 square C3D20R grid. It preserves the clamp and has zero
+sampled strain/tip work, while matching raw oscillations to about1.5e−8 m.
+Therefore the original coarse nodal field is INVALID, regardless of its mean
+tip/IP stress agreement. Whole-family final qualification is FAIL; the immutable
+old scalar checks are retained separately, not promoted to model validity.
+
+Corrective erratum a90b9ad6…16fdfc is registered before new-family data. Contract2
+requires the captured correction, rejects unsupported one-layer sampling, and
+uses80/270/640 elements (20×2×2,30×3×3,40×4×4), with621/1720/3665 nodes.
+Negative fixtures also use the new coarse80 base; transformations/caps remain
+unchanged. Geometry/material/load, element formulation, analytical and numerical
+limits remain unchanged. Historical v1 records are read-only with acceptance
+UNAVAILABLE, coarse explicitlyUNSAFE. Source audit and original records remain
+preserved. Fresh plan ef4b3f5d…dc1a8a pins the corrected source and runner before
+execution. Corrected-family actual cases remainUNRUN at this checkpoint.
+Next eligible remains32.

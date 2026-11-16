@@ -19,11 +19,14 @@ from aeroworkbench.adapters.calculix_beam import (
     RUNTIME_SHA256,
     adapter_for,
     capture_case,
+    supported_sampling,
     verify_case,
 )
+from aeroworkbench.adapters.calculix_beam_mesh import generate_mesh
 from aeroworkbench.adapters.calculix_runtime import CalculixBinary
 from aeroworkbench.adapters.job_store import read_json, write_json
 from aeroworkbench.domain.jobs import canonical
+from aeroworkbench.domain.structures import RectangularBeam
 from aeroworkbench.workers.calculix_beam import main as worker_main
 from aeroworkbench.workers.calculix_beam import process_results
 from aeroworkbench.workers.contracts import validate_result
@@ -87,7 +90,7 @@ class BeamAdapterTests(unittest.TestCase):
         self.assertEqual(spec.frame, "structural_xyz")
         self.assertEqual(spec.geometry.representation, "primitive_solid")
         self.assertEqual(spec.geometry.length_unit, "m")
-        self.assertEqual(len(spec.inputs), 6)
+        self.assertEqual(len(spec.inputs), 7)
         settings = json.loads(spec.settings_json)
         self.assertEqual(settings["proposal_sha256"], PROPOSAL_SHA256)
         self.assertEqual(settings["resource_policy"]["native_timeout_s"], 120)
@@ -167,8 +170,19 @@ class BeamAdapterTests(unittest.TestCase):
             result["physical_validation"], {"status": "not_validated", "evidence": []}
         )
         report = read_json(args[-2] / "calculix-beam-results.json")
-        self.assertEqual(report["native_table_coverage"]["stresses"], 80)
+        self.assertEqual(report["native_table_coverage"]["stresses"], 640)
         self.assertEqual(report["strength_allowable"], "NOT_DEFINED")
+
+    def test_normal_admission_refuses_the_demonstrated_sampling_null_mesh(self):
+        beam = RectangularBeam(1, 0.02, 0.02)
+        with self.assertRaisesRegex(ValueError, "zero-energy"):
+            supported_sampling(generate_mesh(beam, (10, 1, 1)))
+        with self.assertRaisesRegex(ValueError, "registered"):
+            supported_sampling(generate_mesh(beam, (10, 2, 2)))
+        self.assertEqual(
+            supported_sampling(generate_mesh(beam, (20, 2, 2)))["status"],
+            "PASS_SUPPORTED_PROFILE",
+        )
 
     def test_nonzero_false_or_fractional_exit_cannot_publish_success(self):
         args = list(self.fixture())

@@ -1335,3 +1335,22 @@ coarse area average is not a full-field stability certificate: large oscillatory
 raw nodal displacements are retained for diagnosis despite small interior stress
 error. Investigate the documented reduced-integration limitation without assigning
 an unproven cause or silently changing the mesh family or acceptance limits.
+
+## 2026-11-16 - Reject32's demonstrated coarse sampling-null mode
+
+The complete original scalar study passes its registered metrics, but the
+coarse nodal field contains a source-supported non-rigid sampling-null mode.
+Do not accept an unqualified beam solution from those averages. Preserve every
+old result and its original PASS while adding a separate failed discretization
+qualification. Source/algebraic audit identifies a null mode of the sampled
+bilinear form; it does not measure a stiffness condition number or prove how
+SPOOLES chose its amplitudes.
+
+Before further solves, register contract2/erratum a90b9ad6…16fdfc. Restrict normal
+admission to the corrected80/270/640-element tensor family with at least two
+elements in each direction. This is a bounded supported-profile restriction,
+not a general stiffness-rank certificate. Keep physical conditions, C3D20R,
+resources and all selected tolerances unchanged. Diagnostic base changes to80
+elements under the same explicit correction. v1 inspection remains available,
+but no legacy scalar PASS can satisfy corrected acceptance. The270-element
+case is new; prior80/640 results informed the correction and are disclosed.

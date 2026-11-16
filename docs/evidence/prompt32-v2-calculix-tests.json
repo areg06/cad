@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.9407045830739662,
+  "tests_run": 42,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_capture_binds_geometry_revision_material_units_and_trusted_budgets",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_dedicated_invalid_profile_never_publishes_even_if_native_returns_zero",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_nonzero_false_or_fractional_exit_cannot_publish_success",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_normal_admission_refuses_the_demonstrated_sampling_null_mesh",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_rehashed_missing_material_or_altered_geometry_is_not_silently_defaulted",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_synthetic_complete_outputs_remain_qualified_and_physical_unvalidated",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_weakened_policy_or_changed_implementation_is_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_actual_failed_first_parser_fixture_replays_without_promoting_job",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_all_documented_tables_and_consecutive_negative_fields_parse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_balanced_force_without_moment_and_wrong_displacement_cannot_be_green",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_fixed_physical_probes_are_interpolated_without_extrapolation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_missing_duplicate_or_nonfinite_output_cannot_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_observed_single_step_prologue_is_strict_not_ignored_text",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_swapped_gauss_coordinates_are_rejected_before_stress_mapping",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_changed_source_coordinates_or_connectivity_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_duplicate_records_unsupported_keywords_and_bad_bytes_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_equal_force_resultant_cannot_hide_changed_torsional_moment",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_field_overflow_and_alternative_element_wrapping_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_forged_fixed_or_tip_group_preserving_count_is_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_material_support_load_and_output_tampering_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_missing_material_mesh_or_incomplete_supports_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_native_twenty_column_width_and_truncated_exponents_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_nondecimal_source_geometry_retains_declared_input_rounding_bound",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_parsed_consistent_forces_have_both_signs_and_correct_moment",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_registered_levels_wrap_actual_connectivity_and_groups",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_verifier_accepts_equivalent_field_spelling_without_generating",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_mesh.BeamMeshTests.test_face_weights_match_independent_quadrature_of_quadratic_basis",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_mesh.BeamMeshTests.test_gauss3_and4_are_not_corner3_and4",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_mesh.BeamMeshTests.test_malformed_or_boolean_identifiers_and_units_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_mesh.BeamMeshTests.test_moved_midnode_wrong_order_or_wrong_boundary_cannot_pass_counts",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_mesh.BeamMeshTests.test_three_registered_geometries_share_shape_and_verified_groups",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_absolute_paths_and_valid_pins_required",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_alias_escape_with_matching_bytes_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_dependency_hash_change_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_executable_permission_and_symlink_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_identity_is_read_only_without_whole_app_admission",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_malformed_receipt_raises_value_error",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_missing_dependency_and_edge_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_receipt_pin_and_file_hash_change_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_recorded_image_escape_refused_even_if_repinned",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_semantic_probe_source_backend_thread_changes_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_wrong_architecture_and_truncated_fat_refused",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

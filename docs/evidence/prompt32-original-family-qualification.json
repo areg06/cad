@@ -1,0 +1,63 @@
+{
+  "status": "FAIL_ORIGINAL_FAMILY_QUALIFICATION",
+  "kind": "read-only additional validity finding; original accepted files remain byte-untouched",
+  "original_study_status": "PASS",
+  "reason": "Coarse10x1x1 C3D20R has an explicit non-rigid zero-sampled-strain family. Passing original tip/IP/equilibrium screens is insufficient for its nodal displacement field.",
+  "cases": [
+    {
+      "level": "coarse",
+      "job_id": "b644eb20-5706-4378-a6f3-8ea4d60f6457",
+      "original_registered_checks": "PASS",
+      "tip_m": -0.00012345360666666668,
+      "tip_EB_relative_error": 0.012371146666666397,
+      "force_L2": 2.0001116033130597e-05,
+      "moment_L2": 2.0022450759067585e-07,
+      "native_s": 0.017403249978087842,
+      "native_lifetime_peak_bytes": 8830976,
+      "qualified_discretization_status": "FAIL: known reduced-integration sampling-null mode; nodal field unusable"
+    },
+    {
+      "level": "medium",
+      "job_id": "f1b15146-9aa7-4f7e-9919-cea0e08d62a3",
+      "original_registered_checks": "PASS",
+      "tip_m": -0.00012463834999999998,
+      "tip_EB_relative_error": 0.0028931999999999747,
+      "force_L2": 1.0001091931963684e-05,
+      "moment_L2": 7.600197165611733e-08,
+      "native_s": 0.03984120802488178,
+      "native_lifetime_peak_bytes": 16547840,
+      "qualified_discretization_status": "Original metrics recorded; v1 family superseded before final acceptance"
+    },
+    {
+      "level": "fine",
+      "job_id": "acc11af5-22cb-4eb1-bc10-e16a873d3780",
+      "original_registered_checks": "PASS",
+      "tip_m": -0.00012481937083333333,
+      "tip_EB_relative_error": 0.0014450333333331478,
+      "force_L2": 9.800000053410782e-06,
+      "moment_L2": 2.0000006706028966e-08,
+      "native_s": 0.31824375002179295,
+      "native_lifetime_peak_bytes": 95223808,
+      "qualified_discretization_status": "Original metrics recorded; v1 family superseded before final acceptance"
+    }
+  ],
+  "original_negative_assertions": [
+    {
+      "mode": "underconstrained",
+      "job_state": "failed",
+      "assertion_status": "PASS",
+      "actual_native_outcome": "worker_publication_refusal_after_native_exit0",
+      "accepted_result_absent": true
+    },
+    {
+      "mode": "missing_material",
+      "job_state": "failed",
+      "assertion_status": "PASS",
+      "actual_native_outcome": "native_error_output_detected_and_stopped",
+      "accepted_result_absent": true
+    }
+  ],
+  "source_and_cleanup_checks_all_PASS": true,
+  "physical_validation": "not_validated",
+  "next_action": "Preregister supported mesh-family correction with no material/load/tolerance change; no new physical solves before source/plan commit."
+}

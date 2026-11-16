@@ -29,7 +29,10 @@ from .job_store import file_digest
 PROPOSAL_SHA256 = "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
 NEGATIVE_SHA256 = "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7"
 RUNTIME_SHA256 = "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
-LEVELS = {"coarse": (10, 1, 1), "medium": (20, 2, 2), "fine": (40, 4, 4)}
+MESH_FAMILY_SHA256 = (
+    "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
+)
+LEVELS = {"coarse": (20, 2, 2), "medium": (30, 3, 3), "fine": (40, 4, 4)}
 MODES = {"normal", "underconstrained", "missing_material"}
 MEMORY_BYTES = 512 * 1024 * 1024
 WORK_BYTES = 16 * 1024 * 1024
@@ -77,7 +80,7 @@ def adapter_for(binary, *, diagnostic=False):
         )
     return Adapter(
         "calculix.beam_diagnostic" if diagnostic else "calculix.cantilever3d",
-        "1",
+        "2",
         "CalculiX",
         binary.version,
         "analysis",
@@ -159,6 +162,23 @@ def _geometry(beam, component_id):
     }
 
 
+def supported_sampling(mesh):
+    """Exclude the demonstrated one-layer sampling-null mechanism.
+
+    This necessary restriction applies to this bounded tensor family; it is not
+    a general FE stiffness-rank certificate. Geometry checks remain separate.
+    """
+    if min(mesh.divisions) < 2:
+        raise ValueError("Unsupported C3D20R sampling: one-layer zero-energy risk")
+    if mesh.divisions not in LEVELS.values():
+        raise ValueError("Only the corrected registered tensor family is supported")
+    return {
+        "status": "PASS_SUPPORTED_PROFILE",
+        "minimum_divisions_xyz": 2,
+        "scope": "registered affine family only; no general stiffness-rank claim",
+    }
+
+
 def capture_case(
     directory,
     binary,
@@ -188,6 +208,7 @@ def capture_case(
     ):
         raise ValueError("Selected observed CalculiX runtime identity required")
     mesh = generate_mesh(beam, LEVELS[level])
+    supported_sampling(mesh)
     normal = generate_deck(beam, material, mesh, force)
     verify_deck(normal, beam, material, mesh, force)
     component_id = component_id or new_id()
@@ -198,8 +219,14 @@ def capture_case(
         "mesh.json": (mesh.bytes(), "mesh"),
         "beam.inp": (diagnostic_deck(normal, mode), "configuration"),
         "proposal.json": (raw, "reference"),
+        "mesh-family-erratum.json": (
+            _read(Path(reference_dir) / "mesh-family-erratum.json", 256 * 1024),
+            "reference",
+        ),
         "runtime-receipt.json": (_read(binary.receipt_path, 256 * 1024), "reference"),
     }
+    if _hash(data["mesh-family-erratum.json"][0]) != MESH_FAMILY_SHA256:
+        raise ValueError("Selected mesh-family correction changed")
     if mode != "normal":
         negative = _read(
             Path(reference_dir).parent / "structural-beam-negative/proposal.json",
@@ -244,6 +271,7 @@ def capture_case(
                 "level": level,
                 "mode": mode,
                 "proposal_sha256": PROPOSAL_SHA256,
+                "mesh_family_sha256": MESH_FAMILY_SHA256,
                 "negative_plan_sha256": NEGATIVE_SHA256 if mode != "normal" else None,
                 "resource_policy": policy,
                 "implementation_sha256": implementation_hashes(),
@@ -271,6 +299,7 @@ def verify_case(spec, directory):
             "level",
             "mode",
             "proposal_sha256",
+            "mesh_family_sha256",
             "negative_plan_sha256",
             "resource_policy",
             "implementation_sha256",
@@ -295,6 +324,7 @@ def verify_case(spec, directory):
         "mesh.json": "mesh",
         "beam.inp": "configuration",
         "proposal.json": "reference",
+        "mesh-family-erratum.json": "reference",
         "runtime-receipt.json": "reference",
     }
     if mode != "normal":
@@ -321,12 +351,16 @@ def verify_case(spec, directory):
     geometry_data = json.loads(raw["geometry.json"])
     expected_geometry = _json(_geometry(beam, geometry_data.get("component_id")))
     mesh = mesh_from_dict(json.loads(raw["mesh.json"]), beam)
+    sampling = supported_sampling(mesh)
     expected_mesh = generate_mesh(beam, LEVELS[level])
     normal = generate_deck(beam, material, mesh, force)
     input_report = verify_deck(normal, beam, material, mesh, force)
+    input_report["sampling_profile"] = sampling
     operating, references = quantities(beam, material, force)
     if (
         settings["proposal_sha256"] != PROPOSAL_SHA256
+        or settings["mesh_family_sha256"] != MESH_FAMILY_SHA256
+        or _hash(raw["mesh-family-erratum.json"]) != MESH_FAMILY_SHA256
         or settings["negative_plan_sha256"]
         != (NEGATIVE_SHA256 if mode != "normal" else None)
         or settings["resource_policy"] != policy

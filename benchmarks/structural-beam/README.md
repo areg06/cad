@@ -83,3 +83,14 @@ PDFs, manual HTML and source archives remain in ignored research storage.
 Only factual notes, hashes, short GPL version 2 source excerpts and the source
 license are copied here. `inventory.json` hashes all benchmark files except
 itself; the existing playbook extraction is preserved.
+
+## Effective contract2 correction
+
+The original protocol and prior scalar results are preserved. The original
+10x1x1 C3D20R coarse mesh admits a demonstrated sampling-null mode, so its
+nodal displacement field is unsafe despite passed average/IP checks.
+`mesh-family-erratum.json` supersedes the mesh family only:80/270/640 elements
+(20x2x2,30x3x3,40x4x4), with unchanged physics, formulation and tolerances.
+Both diagnostic fixtures use the corrected coarse80 base. The correction was
+registered before new-family execution and explicitly discloses prior80/640 data.
+Legacy v1 results cannot satisfy contract2 acceptance.

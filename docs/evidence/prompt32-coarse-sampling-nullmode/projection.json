@@ -1,0 +1,2366 @@
+{
+  "schema_version": 1,
+  "classification": "Read-only scalar projection of actual native coarse U; no matrix, solver or repaired result",
+  "native_source_sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298",
+  "mesh_source_sha256": "5642c7e2b18a65929ee4a4aa143b6b6e291e4a876252c08b4c86c1579293d415",
+  "mode": "Hy=A(X)*eta*(3*zeta^2-1)/2; Hz=-A(X)*zeta*(3*eta^2-1)/2; Hx=0",
+  "amplitude_method": "At each X station, A=mean(eta*Uy) over its four section corners; eta=Y/.01,zeta=Z/.01.",
+  "baseline_method": "Subtract the unweighted station mean Uz for the diagnostic residual only; this is not a replacement for the registered area-average tip quantity.",
+  "station_amplitudes_m": {
+    "0": 0.0,
+    "1": -3.6647515e-06,
+    "2": -7.3295034999999994e-06,
+    "3": -7.0744275e-06,
+    "4": -6.8193515e-06,
+    "5": -3.3471115e-05,
+    "6": -6.0122875000000005e-05,
+    "7": -1.0900395e-05,
+    "8": 3.8322089999999996e-05,
+    "9": -3.9396275e-05,
+    "10": -0.0001171146,
+    "11": 0.00013538500000000002,
+    "12": 0.0003878846,
+    "13": 2.0683930000000002e-05,
+    "14": -0.0003465168,
+    "15": 0.000369857525,
+    "16": 0.0010862315000000002,
+    "17": 0.0008426992,
+    "18": 0.0005991665999999999,
+    "19": 0.000379861175,
+    "20": 0.00016055570000000002
+  },
+  "station_unweighted_Uz_means_m": {
+    "0": 0.0,
+    "1": -4.070395e-07,
+    "2": -1.6579453750000002e-06,
+    "3": -3.770185e-06,
+    "4": -6.690849675e-06,
+    "5": -1.0357624999999999e-05,
+    "6": -1.472373625e-05,
+    "7": -1.9747719000000003e-05,
+    "8": -2.5381601625e-05,
+    "9": -3.1577962000000004e-05,
+    "10": -3.828945625e-05,
+    "11": -4.5470000000000003e-05,
+    "12": -5.307229999999999e-05,
+    "13": -6.104973e-05,
+    "14": -6.935511249999999e-05,
+    "15": -7.79419e-05,
+    "16": -8.676301250000001e-05,
+    "17": -9.577160000000002e-05,
+    "18": -0.0001049208,
+    "19": -0.00011416380000000003,
+    "20": -0.00012345364
+  },
+  "max_abs_residual_Uy_m": 1.5008500000000197e-08,
+  "max_abs_residual_Uz_after_station_mean_m": 6.569375000000259e-09,
+  "max_abs_midpoint_amplitude_minus_linear_end_average_m": 1.749999998970457e-10,
+  "A_at_clamp_m": 0.0,
+  "node_records": [
+    {
+      "node_id": 1,
+      "original_coordinates_m": [
+        0.0,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "station_half_index": 0,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 22,
+      "original_coordinates_m": [
+        0.0,
+        0.0,
+        -0.01
+      ],
+      "native_U_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "station_half_index": 0,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 33,
+      "original_coordinates_m": [
+        0.0,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "station_half_index": 0,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 54,
+      "original_coordinates_m": [
+        0.0,
+        -0.01,
+        0.0
+      ],
+      "native_U_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "station_half_index": 0,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 65,
+      "original_coordinates_m": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "native_U_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "station_half_index": 0,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 76,
+      "original_coordinates_m": [
+        0.0,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "station_half_index": 0,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 97,
+      "original_coordinates_m": [
+        0.0,
+        0.0,
+        0.01
+      ],
+      "native_U_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "station_half_index": 0,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 108,
+      "original_coordinates_m": [
+        0.0,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "station_half_index": 0,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 2,
+      "original_coordinates_m": [
+        0.05,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.638e-07,
+        3.649743e-06,
+        -4.071791e-06
+      ],
+      "station_half_index": 1,
+      "mode_Uy_m": 3.6647515e-06,
+      "mode_Uz_m": -3.6647515e-06,
+      "residual_Uy_m": -1.5008499999999773e-08,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 34,
+      "original_coordinates_m": [
+        0.05,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.638e-07,
+        -3.649743e-06,
+        -4.071791e-06
+      ],
+      "station_half_index": 1,
+      "mode_Uy_m": -3.6647515e-06,
+      "mode_Uz_m": -3.6647515e-06,
+      "residual_Uy_m": 1.5008499999999773e-08,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 77,
+      "original_coordinates_m": [
+        0.05,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.638e-07,
+        3.67976e-06,
+        3.257712e-06
+      ],
+      "station_half_index": 1,
+      "mode_Uy_m": 3.6647515e-06,
+      "mode_Uz_m": 3.6647515e-06,
+      "residual_Uy_m": 1.5008500000000197e-08,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 109,
+      "original_coordinates_m": [
+        0.05,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.638e-07,
+        -3.67976e-06,
+        3.257712e-06
+      ],
+      "station_half_index": 1,
+      "mode_Uy_m": -3.6647515e-06,
+      "mode_Uz_m": 3.6647515e-06,
+      "residual_Uy_m": -1.5008500000000197e-08,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 3,
+      "original_coordinates_m": [
+        0.1,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -3.375113e-07,
+        7.326893e-06,
+        -8.987449e-06
+      ],
+      "station_half_index": 2,
+      "mode_Uy_m": 7.3295034999999994e-06,
+      "mode_Uz_m": -7.3295034999999994e-06,
+      "residual_Uy_m": -2.6104999999993205e-09,
+      "residual_Uz_after_station_mean_m": -1.2500000119459054e-13
+    },
+    {
+      "node_id": 23,
+      "original_coordinates_m": [
+        0.1,
+        0.0,
+        -0.01
+      ],
+      "native_U_m": [
+        -3.375641e-07,
+        -2.62504e-14,
+        2.000237e-06
+      ],
+      "station_half_index": 2,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": 3.6647517499999997e-06,
+      "residual_Uy_m": -2.62504e-14,
+      "residual_Uz_after_station_mean_m": -6.569374999999624e-09
+    },
+    {
+      "node_id": 35,
+      "original_coordinates_m": [
+        0.1,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -3.375113e-07,
+        -7.326893e-06,
+        -8.987449e-06
+      ],
+      "station_half_index": 2,
+      "mode_Uy_m": -7.3295034999999994e-06,
+      "mode_Uz_m": -7.3295034999999994e-06,
+      "residual_Uy_m": 2.6104999999993205e-09,
+      "residual_Uz_after_station_mean_m": -1.2500000119459054e-13
+    },
+    {
+      "node_id": 55,
+      "original_coordinates_m": [
+        0.1,
+        -0.01,
+        0.0
+      ],
+      "native_U_m": [
+        -5.327517e-15,
+        -3.664752e-06,
+        -1.651376e-06
+      ],
+      "station_half_index": 2,
+      "mode_Uy_m": -3.6647517499999997e-06,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": -2.500000002715987e-13,
+      "residual_Uz_after_station_mean_m": 6.569375000000259e-09
+    },
+    {
+      "node_id": 66,
+      "original_coordinates_m": [
+        0.1,
+        0.01,
+        0.0
+      ],
+      "native_U_m": [
+        5.33233e-15,
+        3.664752e-06,
+        -1.651376e-06
+      ],
+      "station_half_index": 2,
+      "mode_Uy_m": 3.6647517499999997e-06,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": 2.500000002715987e-13,
+      "residual_Uz_after_station_mean_m": 6.569375000000259e-09
+    },
+    {
+      "node_id": 78,
+      "original_coordinates_m": [
+        0.1,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        3.375113e-07,
+        7.332114e-06,
+        5.671558e-06
+      ],
+      "station_half_index": 2,
+      "mode_Uy_m": 7.3295034999999994e-06,
+      "mode_Uz_m": 7.3295034999999994e-06,
+      "residual_Uy_m": 2.6105000000001675e-09,
+      "residual_Uz_after_station_mean_m": -1.2499999950052465e-13
+    },
+    {
+      "node_id": 98,
+      "original_coordinates_m": [
+        0.1,
+        0.0,
+        0.01
+      ],
+      "native_U_m": [
+        3.375641e-07,
+        -2.608333e-14,
+        -5.329266e-06
+      ],
+      "station_half_index": 2,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": -3.6647517499999997e-06,
+      "residual_Uy_m": -2.608333e-14,
+      "residual_Uz_after_station_mean_m": -6.568875000000351e-09
+    },
+    {
+      "node_id": 110,
+      "original_coordinates_m": [
+        0.1,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        3.375113e-07,
+        -7.332114e-06,
+        5.671558e-06
+      ],
+      "station_half_index": 2,
+      "mode_Uy_m": -7.3295034999999994e-06,
+      "mode_Uz_m": 7.3295034999999994e-06,
+      "residual_Uy_m": -2.6105000000001675e-09,
+      "residual_Uz_after_station_mean_m": -1.2499999950052465e-13
+    },
+    {
+      "node_id": 4,
+      "original_coordinates_m": [
+        0.15,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -5.047953e-07,
+        7.061676e-06,
+        -1.084461e-05
+      ],
+      "station_half_index": 3,
+      "mode_Uy_m": 7.0744275e-06,
+      "mode_Uz_m": -7.0744275e-06,
+      "residual_Uy_m": -1.275149999999994e-08,
+      "residual_Uz_after_station_mean_m": 2.5000000001748884e-12
+    },
+    {
+      "node_id": 36,
+      "original_coordinates_m": [
+        0.15,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -5.047953e-07,
+        -7.061676e-06,
+        -1.084461e-05
+      ],
+      "station_half_index": 3,
+      "mode_Uy_m": -7.0744275e-06,
+      "mode_Uz_m": -7.0744275e-06,
+      "residual_Uy_m": 1.275149999999994e-08,
+      "residual_Uz_after_station_mean_m": 2.5000000001748884e-12
+    },
+    {
+      "node_id": 79,
+      "original_coordinates_m": [
+        0.15,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        5.047953e-07,
+        7.087179e-06,
+        3.30424e-06
+      ],
+      "station_half_index": 3,
+      "mode_Uy_m": 7.0744275e-06,
+      "mode_Uz_m": 7.0744275e-06,
+      "residual_Uy_m": 1.275149999999994e-08,
+      "residual_Uz_after_station_mean_m": -2.5000000001748884e-12
+    },
+    {
+      "node_id": 111,
+      "original_coordinates_m": [
+        0.15,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        5.047953e-07,
+        -7.087179e-06,
+        3.30424e-06
+      ],
+      "station_half_index": 3,
+      "mode_Uy_m": -7.0744275e-06,
+      "mode_Uz_m": 7.0744275e-06,
+      "residual_Uy_m": -1.275149999999994e-08,
+      "residual_Uz_after_station_mean_m": -2.5000000001748884e-12
+    },
+    {
+      "node_id": 5,
+      "original_coordinates_m": [
+        0.2,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -6.608747e-07,
+        6.815751e-06,
+        -1.35102e-05
+      ],
+      "station_half_index": 4,
+      "mode_Uy_m": 6.8193515e-06,
+      "mode_Uz_m": -6.8193515e-06,
+      "residual_Uy_m": -3.6004999999999666e-09,
+      "residual_Uz_after_station_mean_m": 1.175000000556536e-12
+    },
+    {
+      "node_id": 24,
+      "original_coordinates_m": [
+        0.2,
+        0.0,
+        -0.01
+      ],
+      "native_U_m": [
+        -6.609351e-07,
+        -1.054079e-13,
+        -3.285271e-06
+      ],
+      "station_half_index": 4,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": 3.40967575e-06,
+      "residual_Uy_m": -1.054079e-13,
+      "residual_Uz_after_station_mean_m": -4.097074999999756e-09
+    },
+    {
+      "node_id": 37,
+      "original_coordinates_m": [
+        0.2,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -6.608747e-07,
+        -6.815751e-06,
+        -1.35102e-05
+      ],
+      "station_half_index": 4,
+      "mode_Uy_m": -6.8193515e-06,
+      "mode_Uz_m": -6.8193515e-06,
+      "residual_Uy_m": 3.6004999999999666e-09,
+      "residual_Uz_after_station_mean_m": 1.175000000556536e-12
+    },
+    {
+      "node_id": 56,
+      "original_coordinates_m": [
+        0.2,
+        -0.01,
+        0.0
+      ],
+      "native_U_m": [
+        -1.032391e-14,
+        -3.409676e-06,
+        -6.686754e-06
+      ],
+      "station_half_index": 4,
+      "mode_Uy_m": -3.40967575e-06,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": -2.4999999984808225e-13,
+      "residual_Uz_after_station_mean_m": 4.095675000000183e-09
+    },
+    {
+      "node_id": 67,
+      "original_coordinates_m": [
+        0.2,
+        0.01,
+        0.0
+      ],
+      "native_U_m": [
+        1.03335e-14,
+        3.409676e-06,
+        -6.686754e-06
+      ],
+      "station_half_index": 4,
+      "mode_Uy_m": 3.40967575e-06,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": 2.4999999984808225e-13,
+      "residual_Uz_after_station_mean_m": 4.095675000000183e-09
+    },
+    {
+      "node_id": 80,
+      "original_coordinates_m": [
+        0.2,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        6.608747e-07,
+        6.822952e-06,
+        1.285008e-07
+      ],
+      "station_half_index": 4,
+      "mode_Uy_m": 6.8193515e-06,
+      "mode_Uz_m": 6.8193515e-06,
+      "residual_Uy_m": 3.6004999999999666e-09,
+      "residual_Uz_after_station_mean_m": -1.0249999998006537e-12
+    },
+    {
+      "node_id": 99,
+      "original_coordinates_m": [
+        0.2,
+        0.0,
+        0.01
+      ],
+      "native_U_m": [
+        6.609351e-07,
+        -1.050733e-13,
+        -1.010462e-05
+      ],
+      "station_half_index": 4,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": -3.40967575e-06,
+      "residual_Uy_m": -1.050733e-13,
+      "residual_Uz_after_station_mean_m": -4.094574999999158e-09
+    },
+    {
+      "node_id": 112,
+      "original_coordinates_m": [
+        0.2,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        6.608747e-07,
+        -6.822952e-06,
+        1.285008e-07
+      ],
+      "station_half_index": 4,
+      "mode_Uy_m": -6.8193515e-06,
+      "mode_Uz_m": 6.8193515e-06,
+      "residual_Uy_m": -3.6004999999999666e-09,
+      "residual_Uz_after_station_mean_m": -1.0249999998006537e-12
+    },
+    {
+      "node_id": 6,
+      "original_coordinates_m": [
+        0.25,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -8.040167e-07,
+        3.346047e-05,
+        -4.382874e-05
+      ],
+      "station_half_index": 5,
+      "mode_Uy_m": 3.3471115e-05,
+      "mode_Uz_m": -3.3471115e-05,
+      "residual_Uy_m": -1.0644999999999286e-08,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 38,
+      "original_coordinates_m": [
+        0.25,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -8.040167e-07,
+        -3.346047e-05,
+        -4.382874e-05
+      ],
+      "station_half_index": 5,
+      "mode_Uy_m": -3.3471115e-05,
+      "mode_Uz_m": -3.3471115e-05,
+      "residual_Uy_m": 1.0644999999999286e-08,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 81,
+      "original_coordinates_m": [
+        0.25,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        8.040167e-07,
+        3.348176e-05,
+        2.311349e-05
+      ],
+      "station_half_index": 5,
+      "mode_Uy_m": 3.3471115e-05,
+      "mode_Uz_m": 3.3471115e-05,
+      "residual_Uy_m": 1.0644999999999286e-08,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 113,
+      "original_coordinates_m": [
+        0.25,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        8.040167e-07,
+        -3.348176e-05,
+        2.311349e-05
+      ],
+      "station_half_index": 5,
+      "mode_Uy_m": -3.3471115e-05,
+      "mode_Uz_m": 3.3471115e-05,
+      "residual_Uy_m": -1.0644999999999286e-08,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 7,
+      "original_coordinates_m": [
+        0.3,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -9.406136e-07,
+        6.011878e-05,
+        -7.484661e-05
+      ],
+      "station_half_index": 6,
+      "mode_Uy_m": 6.0122875000000005e-05,
+      "mode_Uz_m": -6.0122875000000005e-05,
+      "residual_Uy_m": -4.095000000001864e-09,
+      "residual_Uz_after_station_mean_m": 1.2500000085577737e-12
+    },
+    {
+      "node_id": 25,
+      "original_coordinates_m": [
+        0.3,
+        0.0,
+        -0.01
+      ],
+      "native_U_m": [
+        -9.406666e-07,
+        -2.302664e-13,
+        1.533365e-05
+      ],
+      "station_half_index": 6,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": 3.0061437500000002e-05,
+      "residual_Uy_m": -2.302664e-13,
+      "residual_Uz_after_station_mean_m": -4.051250000003886e-09
+    },
+    {
+      "node_id": 39,
+      "original_coordinates_m": [
+        0.3,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -9.406136e-07,
+        -6.011878e-05,
+        -7.484661e-05
+      ],
+      "station_half_index": 6,
+      "mode_Uy_m": -6.0122875000000005e-05,
+      "mode_Uz_m": -6.0122875000000005e-05,
+      "residual_Uy_m": 4.095000000001864e-09,
+      "residual_Uz_after_station_mean_m": 1.2500000085577737e-12
+    },
+    {
+      "node_id": 57,
+      "original_coordinates_m": [
+        0.3,
+        -0.01,
+        0.0
+      ],
+      "native_U_m": [
+        -1.451939e-14,
+        -3.006144e-05,
+        -1.471969e-05
+      ],
+      "station_half_index": 6,
+      "mode_Uy_m": -3.0061437500000002e-05,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": -2.4999999967867566e-12,
+      "residual_Uz_after_station_mean_m": 4.046250000000148e-09
+    },
+    {
+      "node_id": 68,
+      "original_coordinates_m": [
+        0.3,
+        0.01,
+        0.0
+      ],
+      "native_U_m": [
+        1.453361e-14,
+        3.006144e-05,
+        -1.471969e-05
+      ],
+      "station_half_index": 6,
+      "mode_Uy_m": 3.0061437500000002e-05,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": 2.4999999967867566e-12,
+      "residual_Uz_after_station_mean_m": 4.046250000000148e-09
+    },
+    {
+      "node_id": 82,
+      "original_coordinates_m": [
+        0.3,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        9.406136e-07,
+        6.012697e-05,
+        4.539914e-05
+      ],
+      "station_half_index": 6,
+      "mode_Uy_m": 6.0122875000000005e-05,
+      "mode_Uz_m": 6.0122875000000005e-05,
+      "residual_Uy_m": 4.094999999995088e-09,
+      "residual_Uz_after_station_mean_m": 1.2499999950052465e-12
+    },
+    {
+      "node_id": 100,
+      "original_coordinates_m": [
+        0.3,
+        0.0,
+        0.01
+      ],
+      "native_U_m": [
+        9.406666e-07,
+        -2.297628e-13,
+        -4.478922e-05
+      ],
+      "station_half_index": 6,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": -3.0061437500000002e-05,
+      "residual_Uy_m": -2.297628e-13,
+      "residual_Uz_after_station_mean_m": -4.046250000000148e-09
+    },
+    {
+      "node_id": 114,
+      "original_coordinates_m": [
+        0.3,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        9.406136e-07,
+        -6.012697e-05,
+        4.539914e-05
+      ],
+      "station_half_index": 6,
+      "mode_Uy_m": -6.0122875000000005e-05,
+      "mode_Uz_m": 6.0122875000000005e-05,
+      "residual_Uy_m": -4.094999999995088e-09,
+      "residual_Uz_after_station_mean_m": 1.2499999950052465e-12
+    },
+    {
+      "node_id": 8,
+      "original_coordinates_m": [
+        0.35,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.066841e-06,
+        1.089151e-05,
+        -3.064811e-05
+      ],
+      "station_half_index": 7,
+      "mode_Uy_m": 1.0900395e-05,
+      "mode_Uz_m": -1.0900395e-05,
+      "residual_Uy_m": -8.884999999999831e-09,
+      "residual_Uz_after_station_mean_m": 3.999999999263382e-12
+    },
+    {
+      "node_id": 40,
+      "original_coordinates_m": [
+        0.35,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.066841e-06,
+        -1.089151e-05,
+        -3.064811e-05
+      ],
+      "station_half_index": 7,
+      "mode_Uy_m": -1.0900395e-05,
+      "mode_Uz_m": -1.0900395e-05,
+      "residual_Uy_m": 8.884999999999831e-09,
+      "residual_Uz_after_station_mean_m": 3.999999999263382e-12
+    },
+    {
+      "node_id": 83,
+      "original_coordinates_m": [
+        0.35,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.066841e-06,
+        1.090928e-05,
+        -8.847328e-06
+      ],
+      "station_half_index": 7,
+      "mode_Uy_m": 1.0900395e-05,
+      "mode_Uz_m": 1.0900395e-05,
+      "residual_Uy_m": 8.884999999999831e-09,
+      "residual_Uz_after_station_mean_m": -3.999999997569316e-12
+    },
+    {
+      "node_id": 115,
+      "original_coordinates_m": [
+        0.35,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.066841e-06,
+        -1.090928e-05,
+        -8.847328e-06
+      ],
+      "station_half_index": 7,
+      "mode_Uy_m": -1.0900395e-05,
+      "mode_Uz_m": 1.0900395e-05,
+      "residual_Uy_m": -8.884999999999831e-09,
+      "residual_Uz_after_station_mean_m": -3.999999997569316e-12
+    },
+    {
+      "node_id": 9,
+      "original_coordinates_m": [
+        0.4,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.184571e-06,
+        -3.832615e-05,
+        1.294049e-05
+      ],
+      "station_half_index": 8,
+      "mode_Uy_m": -3.8322089999999996e-05,
+      "mode_Uz_m": 3.8322089999999996e-05,
+      "residual_Uy_m": -4.060000000006192e-09,
+      "residual_Uz_after_station_mean_m": 1.6250000070593476e-12
+    },
+    {
+      "node_id": 26,
+      "original_coordinates_m": [
+        0.4,
+        0.0,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.184628e-06,
+        -3.938453e-13,
+        -4.454599e-05
+      ],
+      "station_half_index": 8,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": -1.9161044999999998e-05,
+      "residual_Uy_m": -3.938453e-13,
+      "residual_Uz_after_station_mean_m": -3.3433750000033246e-09
+    },
+    {
+      "node_id": 41,
+      "original_coordinates_m": [
+        0.4,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.184571e-06,
+        3.832615e-05,
+        1.294049e-05
+      ],
+      "station_half_index": 8,
+      "mode_Uy_m": 3.8322089999999996e-05,
+      "mode_Uz_m": 3.8322089999999996e-05,
+      "residual_Uy_m": 4.060000000006192e-09,
+      "residual_Uz_after_station_mean_m": 1.6250000070593476e-12
+    },
+    {
+      "node_id": 58,
+      "original_coordinates_m": [
+        0.4,
+        -0.01,
+        0.0
+      ],
+      "native_U_m": [
+        -1.80431e-14,
+        1.916104e-05,
+        -2.537826e-05
+      ],
+      "station_half_index": 8,
+      "mode_Uy_m": 1.9161044999999998e-05,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": -4.999999996961645e-12,
+      "residual_Uz_after_station_mean_m": 3.341625000000153e-09
+    },
+    {
+      "node_id": 69,
+      "original_coordinates_m": [
+        0.4,
+        0.01,
+        0.0
+      ],
+      "native_U_m": [
+        1.806184e-14,
+        -1.916105e-05,
+        -2.537826e-05
+      ],
+      "station_half_index": 8,
+      "mode_Uy_m": -1.9161044999999998e-05,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": -5.000000000349777e-12,
+      "residual_Uz_after_station_mean_m": 3.341625000000153e-09
+    },
+    {
+      "node_id": 84,
+      "original_coordinates_m": [
+        0.4,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.184571e-06,
+        -3.831803e-05,
+        -6.370369e-05
+      ],
+      "station_half_index": 8,
+      "mode_Uy_m": -3.8322089999999996e-05,
+      "mode_Uz_m": -3.8322089999999996e-05,
+      "residual_Uy_m": 4.059999999999416e-09,
+      "residual_Uz_after_station_mean_m": 1.6249999935068205e-12
+    },
+    {
+      "node_id": 101,
+      "original_coordinates_m": [
+        0.4,
+        0.0,
+        0.01
+      ],
+      "native_U_m": [
+        1.184628e-06,
+        -3.931707e-13,
+        -6.223903e-06
+      ],
+      "station_half_index": 8,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": 1.9161044999999998e-05,
+      "residual_Uy_m": -3.931707e-13,
+      "residual_Uz_after_station_mean_m": -3.3463749999981134e-09
+    },
+    {
+      "node_id": 116,
+      "original_coordinates_m": [
+        0.4,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.184571e-06,
+        3.831803e-05,
+        -6.370369e-05
+      ],
+      "station_half_index": 8,
+      "mode_Uy_m": 3.8322089999999996e-05,
+      "mode_Uz_m": -3.8322089999999996e-05,
+      "residual_Uy_m": -4.059999999999416e-09,
+      "residual_Uz_after_station_mean_m": 1.6249999935068205e-12
+    },
+    {
+      "node_id": 10,
+      "original_coordinates_m": [
+        0.45,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.291835e-06,
+        3.938897e-05,
+        -7.097424e-05
+      ],
+      "station_half_index": 9,
+      "mode_Uy_m": 3.9396275e-05,
+      "mode_Uz_m": -3.9396275e-05,
+      "residual_Uy_m": -7.304999999996028e-09,
+      "residual_Uz_after_station_mean_m": -3.0000000015651188e-12
+    },
+    {
+      "node_id": 42,
+      "original_coordinates_m": [
+        0.45,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.291835e-06,
+        -3.938897e-05,
+        -7.097424e-05
+      ],
+      "station_half_index": 9,
+      "mode_Uy_m": -3.9396275e-05,
+      "mode_Uz_m": -3.9396275e-05,
+      "residual_Uy_m": 7.304999999996028e-09,
+      "residual_Uz_after_station_mean_m": -3.0000000015651188e-12
+    },
+    {
+      "node_id": 85,
+      "original_coordinates_m": [
+        0.45,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.291835e-06,
+        3.940358e-05,
+        7.818316e-06
+      ],
+      "station_half_index": 9,
+      "mode_Uy_m": 3.9396275e-05,
+      "mode_Uz_m": 3.9396275e-05,
+      "residual_Uy_m": 7.305000000002804e-09,
+      "residual_Uz_after_station_mean_m": 3.0000000015651188e-12
+    },
+    {
+      "node_id": 117,
+      "original_coordinates_m": [
+        0.45,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.291835e-06,
+        -3.940358e-05,
+        7.818316e-06
+      ],
+      "station_half_index": 9,
+      "mode_Uy_m": -3.9396275e-05,
+      "mode_Uz_m": 3.9396275e-05,
+      "residual_Uy_m": -7.305000000002804e-09,
+      "residual_Uz_after_station_mean_m": 3.0000000015651188e-12
+    },
+    {
+      "node_id": 11,
+      "original_coordinates_m": [
+        0.5,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.390626e-06,
+        0.0001171109,
+        -0.0001554041
+      ],
+      "station_half_index": 10,
+      "mode_Uy_m": 0.0001171146,
+      "mode_Uz_m": -0.0001171146,
+      "residual_Uy_m": -3.7000000000013368e-09,
+      "residual_Uz_after_station_mean_m": -4.375000000136648e-11
+    },
+    {
+      "node_id": 27,
+      "original_coordinates_m": [
+        0.5,
+        0.0,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.390681e-06,
+        -5.891963e-13,
+        2.026505e-05
+      ],
+      "station_half_index": 10,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": 5.85573e-05,
+      "residual_Uy_m": -5.891963e-13,
+      "residual_Uz_after_station_mean_m": -2.7937500000040083e-09
+    },
+    {
+      "node_id": 43,
+      "original_coordinates_m": [
+        0.5,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.390626e-06,
+        -0.0001171109,
+        -0.0001554041
+      ],
+      "station_half_index": 10,
+      "mode_Uy_m": -0.0001171146,
+      "mode_Uz_m": -0.0001171146,
+      "residual_Uy_m": 3.7000000000013368e-09,
+      "residual_Uz_after_station_mean_m": -4.375000000136648e-11
+    },
+    {
+      "node_id": 59,
+      "original_coordinates_m": [
+        0.5,
+        -0.01,
+        0.0
+      ],
+      "native_U_m": [
+        -2.087003e-14,
+        -5.855732e-05,
+        -3.828664e-05
+      ],
+      "station_half_index": 10,
+      "mode_Uy_m": -5.85573e-05,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": -1.9999999994622843e-11,
+      "residual_Uz_after_station_mean_m": 2.816249999995418e-09
+    },
+    {
+      "node_id": 70,
+      "original_coordinates_m": [
+        0.5,
+        0.01,
+        0.0
+      ],
+      "native_U_m": [
+        2.089298e-14,
+        5.855732e-05,
+        -3.828664e-05
+      ],
+      "station_half_index": 10,
+      "mode_Uy_m": 5.85573e-05,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": 1.9999999994622843e-11,
+      "residual_Uz_after_station_mean_m": 2.816249999995418e-09
+    },
+    {
+      "node_id": 86,
+      "original_coordinates_m": [
+        0.5,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.390626e-06,
+        0.0001171183,
+        7.882519e-05
+      ],
+      "station_half_index": 10,
+      "mode_Uy_m": 0.0001171146,
+      "mode_Uz_m": 0.0001171146,
+      "residual_Uy_m": 3.7000000000013368e-09,
+      "residual_Uz_after_station_mean_m": 4.6249999991376974e-11
+    },
+    {
+      "node_id": 102,
+      "original_coordinates_m": [
+        0.5,
+        0.0,
+        0.01
+      ],
+      "native_U_m": [
+        1.390681e-06,
+        -5.883485e-13,
+        -9.68496e-05
+      ],
+      "station_half_index": 10,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": -5.85573e-05,
+      "residual_Uy_m": -5.883485e-13,
+      "residual_Uz_after_station_mean_m": -2.8437499999939535e-09
+    },
+    {
+      "node_id": 118,
+      "original_coordinates_m": [
+        0.5,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.390626e-06,
+        -0.0001171183,
+        7.882519e-05
+      ],
+      "station_half_index": 10,
+      "mode_Uy_m": -0.0001171146,
+      "mode_Uz_m": 0.0001171146,
+      "residual_Uy_m": -3.7000000000013368e-09,
+      "residual_Uz_after_station_mean_m": 4.6249999991376974e-11
+    },
+    {
+      "node_id": 12,
+      "original_coordinates_m": [
+        0.55,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.479395e-06,
+        -0.0001353909,
+        8.9915e-05
+      ],
+      "station_half_index": 11,
+      "mode_Uy_m": -0.00013538500000000002,
+      "mode_Uz_m": 0.00013538500000000002,
+      "residual_Uy_m": -5.899999999979056e-09,
+      "residual_Uz_after_station_mean_m": -2.710505431213761e-20
+    },
+    {
+      "node_id": 44,
+      "original_coordinates_m": [
+        0.55,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.479395e-06,
+        0.0001353909,
+        8.9915e-05
+      ],
+      "station_half_index": 11,
+      "mode_Uy_m": 0.00013538500000000002,
+      "mode_Uz_m": 0.00013538500000000002,
+      "residual_Uy_m": 5.899999999979056e-09,
+      "residual_Uz_after_station_mean_m": -2.710505431213761e-20
+    },
+    {
+      "node_id": 87,
+      "original_coordinates_m": [
+        0.55,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.479395e-06,
+        -0.0001353791,
+        -0.000180855
+      ],
+      "station_half_index": 11,
+      "mode_Uy_m": -0.00013538500000000002,
+      "mode_Uz_m": -0.00013538500000000002,
+      "residual_Uy_m": 5.900000000006161e-09,
+      "residual_Uz_after_station_mean_m": 2.710505431213761e-20
+    },
+    {
+      "node_id": 119,
+      "original_coordinates_m": [
+        0.55,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.479395e-06,
+        0.0001353791,
+        -0.000180855
+      ],
+      "station_half_index": 11,
+      "mode_Uy_m": 0.00013538500000000002,
+      "mode_Uz_m": -0.00013538500000000002,
+      "residual_Uy_m": -5.900000000006161e-09,
+      "residual_Uz_after_station_mean_m": 2.710505431213761e-20
+    },
+    {
+      "node_id": 13,
+      "original_coordinates_m": [
+        0.6,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.559327e-06,
+        -0.0003878877,
+        0.0003348123
+      ],
+      "station_half_index": 12,
+      "mode_Uy_m": -0.0003878846,
+      "mode_Uz_m": 0.0003878846,
+      "residual_Uy_m": -3.099999999972916e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 28,
+      "original_coordinates_m": [
+        0.6,
+        0.0,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.559384e-06,
+        -8.094063e-13,
+        -0.0002470169
+      ],
+      "station_half_index": 12,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": -0.0001939423,
+      "residual_Uy_m": -8.094063e-13,
+      "residual_Uz_after_station_mean_m": -2.300000000025372e-09
+    },
+    {
+      "node_id": 45,
+      "original_coordinates_m": [
+        0.6,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.559327e-06,
+        0.0003878877,
+        0.0003348123
+      ],
+      "station_half_index": 12,
+      "mode_Uy_m": 0.0003878846,
+      "mode_Uz_m": 0.0003878846,
+      "residual_Uy_m": 3.099999999972916e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 60,
+      "original_coordinates_m": [
+        0.6,
+        -0.01,
+        0.0
+      ],
+      "native_U_m": [
+        -2.300614e-14,
+        0.0001939423,
+        -5.307005e-05
+      ],
+      "station_half_index": 12,
+      "mode_Uy_m": 0.0001939423,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 2.249999999987993e-09
+    },
+    {
+      "node_id": 71,
+      "original_coordinates_m": [
+        0.6,
+        0.01,
+        0.0
+      ],
+      "native_U_m": [
+        2.303278e-14,
+        -0.0001939423,
+        -5.307005e-05
+      ],
+      "station_half_index": 12,
+      "mode_Uy_m": -0.0001939423,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 2.249999999987993e-09
+    },
+    {
+      "node_id": 88,
+      "original_coordinates_m": [
+        0.6,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.559327e-06,
+        -0.0003878815,
+        -0.0004409569
+      ],
+      "station_half_index": 12,
+      "mode_Uy_m": -0.0003878846,
+      "mode_Uz_m": -0.0003878846,
+      "residual_Uy_m": 3.100000000027126e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 103,
+      "original_coordinates_m": [
+        0.6,
+        0.0,
+        0.01
+      ],
+      "native_U_m": [
+        1.559384e-06,
+        -8.083929e-13,
+        0.0001408678
+      ],
+      "station_half_index": 12,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": 0.0001939423,
+      "residual_Uy_m": -8.083929e-13,
+      "residual_Uz_after_station_mean_m": -2.1999999999912714e-09
+    },
+    {
+      "node_id": 120,
+      "original_coordinates_m": [
+        0.6,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.559327e-06,
+        0.0003878815,
+        -0.0004409569
+      ],
+      "station_half_index": 12,
+      "mode_Uy_m": 0.0003878846,
+      "mode_Uz_m": -0.0003878846,
+      "residual_Uy_m": -3.100000000027126e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 14,
+      "original_coordinates_m": [
+        0.65,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.629421e-06,
+        -2.068846e-05,
+        -4.03658e-05
+      ],
+      "station_half_index": 13,
+      "mode_Uy_m": -2.0683930000000002e-05,
+      "mode_Uz_m": 2.0683930000000002e-05,
+      "residual_Uy_m": -4.529999999998413e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 46,
+      "original_coordinates_m": [
+        0.65,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.629421e-06,
+        2.068846e-05,
+        -4.03658e-05
+      ],
+      "station_half_index": 13,
+      "mode_Uy_m": 2.0683930000000002e-05,
+      "mode_Uz_m": 2.0683930000000002e-05,
+      "residual_Uy_m": 4.529999999998413e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 89,
+      "original_coordinates_m": [
+        0.65,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.629421e-06,
+        -2.06794e-05,
+        -8.173366e-05
+      ],
+      "station_half_index": 13,
+      "mode_Uy_m": -2.0683930000000002e-05,
+      "mode_Uz_m": -2.0683930000000002e-05,
+      "residual_Uy_m": 4.5300000000018015e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 121,
+      "original_coordinates_m": [
+        0.65,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.629421e-06,
+        2.06794e-05,
+        -8.173366e-05
+      ],
+      "station_half_index": 13,
+      "mode_Uy_m": 2.0683930000000002e-05,
+      "mode_Uz_m": -2.0683930000000002e-05,
+      "residual_Uy_m": -4.5300000000018015e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 15,
+      "original_coordinates_m": [
+        0.7,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.690518e-06,
+        0.0003465145,
+        -0.0004158719
+      ],
+      "station_half_index": 14,
+      "mode_Uy_m": 0.0003465168,
+      "mode_Uz_m": -0.0003465168,
+      "residual_Uy_m": -2.300000000025372e-09,
+      "residual_Uz_after_station_mean_m": 1.2500000004262574e-11
+    },
+    {
+      "node_id": 29,
+      "original_coordinates_m": [
+        0.7,
+        0.0,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.690572e-06,
+        -1.047221e-12,
+        0.0001039016
+      ],
+      "station_half_index": 14,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": 0.0001732584,
+      "residual_Uy_m": -1.047221e-12,
+      "residual_Uz_after_station_mean_m": -1.6875000000333464e-09
+    },
+    {
+      "node_id": 47,
+      "original_coordinates_m": [
+        0.7,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.690518e-06,
+        -0.0003465145,
+        -0.0004158719
+      ],
+      "station_half_index": 14,
+      "mode_Uy_m": -0.0003465168,
+      "mode_Uz_m": -0.0003465168,
+      "residual_Uy_m": 2.300000000025372e-09,
+      "residual_Uz_after_station_mean_m": 1.2500000004262574e-11
+    },
+    {
+      "node_id": 61,
+      "original_coordinates_m": [
+        0.7,
+        -0.01,
+        0.0
+      ],
+      "native_U_m": [
+        -2.434559e-14,
+        -0.0001732584,
+        -6.935345e-05
+      ],
+      "station_half_index": 14,
+      "mode_Uy_m": -0.0001732584,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 1.6624999999841636e-09
+    },
+    {
+      "node_id": 72,
+      "original_coordinates_m": [
+        0.7,
+        0.01,
+        0.0
+      ],
+      "native_U_m": [
+        2.437604e-14,
+        0.0001732584,
+        -6.935345e-05
+      ],
+      "station_half_index": 14,
+      "mode_Uy_m": 0.0001732584,
+      "mode_Uz_m": 0.0,
+      "residual_Uy_m": 0.0,
+      "residual_Uz_after_station_mean_m": 1.6624999999841636e-09
+    },
+    {
+      "node_id": 90,
+      "original_coordinates_m": [
+        0.7,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.690518e-06,
+        0.0003465191,
+        0.0002771617
+      ],
+      "station_half_index": 14,
+      "mode_Uy_m": 0.0003465168,
+      "mode_Uz_m": 0.0003465168,
+      "residual_Uy_m": 2.299999999971162e-09,
+      "residual_Uz_after_station_mean_m": 1.2500000004262574e-11
+    },
+    {
+      "node_id": 104,
+      "original_coordinates_m": [
+        0.7,
+        0.0,
+        0.01
+      ],
+      "native_U_m": [
+        1.690572e-06,
+        -1.046008e-12,
+        -0.0002426152
+      ],
+      "station_half_index": 14,
+      "mode_Uy_m": -0.0,
+      "mode_Uz_m": -0.0001732584,
+      "residual_Uy_m": -1.046008e-12,
+      "residual_Uz_after_station_mean_m": -1.6875000000062413e-09
+    },
+    {
+      "node_id": 122,
+      "original_coordinates_m": [
+        0.7,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.690518e-06,
+        -0.0003465191,
+        0.0002771617
+      ],
+      "station_half_index": 14,
+      "mode_Uy_m": -0.0003465168,
+      "mode_Uz_m": 0.0003465168,
+      "residual_Uy_m": -2.299999999971162e-09,
+      "residual_Uz_after_station_mean_m": 1.2500000004262574e-11
+    },
+    {
+      "node_id": 16,
+      "original_coordinates_m": [
+        0.75,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.741943e-06,
+        -0.0003698608,
+        0.0002919156
+      ],
+      "station_half_index": 15,
+      "mode_Uy_m": -0.000369857525,
+      "mode_Uz_m": 0.000369857525,
+      "residual_Uy_m": -3.275000000032592e-09,
+      "residual_Uz_after_station_mean_m": -2.5000000008525147e-11
+    },
+    {
+      "node_id": 48,
+      "original_coordinates_m": [
+        0.75,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.741943e-06,
+        0.0003698608,
+        0.0002919156
+      ],
+      "station_half_index": 15,
+      "mode_Uy_m": 0.000369857525,
+      "mode_Uz_m": 0.000369857525,
+      "residual_Uy_m": 3.275000000032592e-09,
+      "residual_Uz_after_station_mean_m": -2.5000000008525147e-11
+    },
+    {
+      "node_id": 91,
+      "original_coordinates_m": [
+        0.75,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.741943e-06,
+        -0.0003698543,
+        -0.0004477994
+      ],
+      "station_half_index": 15,
+      "mode_Uy_m": -0.000369857525,
+      "mode_Uz_m": -0.000369857525,
+      "residual_Uy_m": 3.2249999999613317e-09,
+      "residual_Uz_after_station_mean_m": 2.5000000008525147e-11
+    },
+    {
+      "node_id": 123,
+      "original_coordinates_m": [
+        0.75,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.741943e-06,
+        0.0003698542,
+        -0.0004477994
+      ],
+      "station_half_index": 15,
+      "mode_Uy_m": 0.000369857525,
+      "mode_Uz_m": -0.000369857525,
+      "residual_Uy_m": -3.3249999999954323e-09,
+      "residual_Uz_after_station_mean_m": 2.5000000008525147e-11
+    },
+    {
+      "node_id": 17,
+      "original_coordinates_m": [
+        0.8,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.784222e-06,
+        -0.001086233,
+        0.0009994689
+      ],
+      "station_half_index": 16,
+      "mode_Uy_m": -0.0010862315000000002,
+      "mode_Uz_m": 0.0010862315000000002,
+      "residual_Uy_m": -1.4999999998609875e-09,
+      "residual_Uz_after_station_mean_m": 4.124999998696144e-10
+    },
+    {
+      "node_id": 30,
+      "original_coordinates_m": [
+        0.8,
+        0.0,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.784287e-06,
+        -1.29412e-12,
+        -0.00062988
+      ],
+      "station_half_index": 16,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": -0.0005431157500000001,
+      "residual_Uy_m": -1.29412e-12,
+      "residual_Uz_after_station_mean_m": -1.2374999998256836e-09
+    },
+    {
+      "node_id": 49,
+      "original_coordinates_m": [
+        0.8,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.784222e-06,
+        0.001086233,
+        0.0009994689
+      ],
+      "station_half_index": 16,
+      "mode_Uy_m": 0.0010862315000000002,
+      "mode_Uz_m": 0.0010862315000000002,
+      "residual_Uy_m": 1.4999999998609875e-09,
+      "residual_Uz_after_station_mean_m": 4.124999998696144e-10
+    },
+    {
+      "node_id": 62,
+      "original_coordinates_m": [
+        0.8,
+        -0.01,
+        0.0
+      ],
+      "native_U_m": [
+        -2.484265e-14,
+        0.0005431159,
+        -8.676185e-05
+      ],
+      "station_half_index": 16,
+      "mode_Uy_m": 0.0005431157500000001,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": 1.4999999994273067e-10,
+      "residual_Uz_after_station_mean_m": 1.1625000000169486e-09
+    },
+    {
+      "node_id": 73,
+      "original_coordinates_m": [
+        0.8,
+        0.01,
+        0.0
+      ],
+      "native_U_m": [
+        2.487562e-14,
+        -0.0005431159,
+        -8.676185e-05
+      ],
+      "station_half_index": 16,
+      "mode_Uy_m": -0.0005431157500000001,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": -1.4999999994273067e-10,
+      "residual_Uz_after_station_mean_m": 1.1625000000169486e-09
+    },
+    {
+      "node_id": 92,
+      "original_coordinates_m": [
+        0.8,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.784222e-06,
+        -0.00108623,
+        -0.001172995
+      ],
+      "station_half_index": 16,
+      "mode_Uy_m": -0.0010862315000000002,
+      "mode_Uz_m": -0.0010862315000000002,
+      "residual_Uy_m": 1.500000000077828e-09,
+      "residual_Uz_after_station_mean_m": -4.874999997867696e-10
+    },
+    {
+      "node_id": 105,
+      "original_coordinates_m": [
+        0.8,
+        0.0,
+        0.01
+      ],
+      "native_U_m": [
+        1.784287e-06,
+        -1.292736e-12,
+        0.0004563518
+      ],
+      "station_half_index": 16,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": 0.0005431157500000001,
+      "residual_Uy_m": -1.292736e-12,
+      "residual_Uz_after_station_mean_m": -9.375000000486425e-10
+    },
+    {
+      "node_id": 124,
+      "original_coordinates_m": [
+        0.8,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.784222e-06,
+        0.00108623,
+        -0.001172995
+      ],
+      "station_half_index": 16,
+      "mode_Uy_m": 0.0010862315000000002,
+      "mode_Uz_m": -0.0010862315000000002,
+      "residual_Uy_m": -1.500000000077828e-09,
+      "residual_Uz_after_station_mean_m": -4.874999997867696e-10
+    },
+    {
+      "node_id": 18,
+      "original_coordinates_m": [
+        0.85,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.81697e-06,
+        -0.0008427013,
+        0.0007469276
+      ],
+      "station_half_index": 17,
+      "mode_Uy_m": -0.0008426992,
+      "mode_Uz_m": 0.0008426992,
+      "residual_Uy_m": -2.099999999957171e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 50,
+      "original_coordinates_m": [
+        0.85,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.81697e-06,
+        0.0008427013,
+        0.0007469276
+      ],
+      "station_half_index": 17,
+      "mode_Uy_m": 0.0008426992,
+      "mode_Uz_m": 0.0008426992,
+      "residual_Uy_m": 2.099999999957171e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 93,
+      "original_coordinates_m": [
+        0.85,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.81697e-06,
+        -0.0008426971,
+        -0.0009384708
+      ],
+      "station_half_index": 17,
+      "mode_Uy_m": -0.0008426992,
+      "mode_Uz_m": -0.0008426992,
+      "residual_Uy_m": 2.099999999957171e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 125,
+      "original_coordinates_m": [
+        0.85,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.81697e-06,
+        0.0008426971,
+        -0.0009384708
+      ],
+      "station_half_index": 17,
+      "mode_Uy_m": 0.0008426992,
+      "mode_Uz_m": -0.0008426992,
+      "residual_Uy_m": -2.099999999957171e-09,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 19,
+      "original_coordinates_m": [
+        0.9,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.840462e-06,
+        -0.000599167,
+        0.0004942458
+      ],
+      "station_half_index": 18,
+      "mode_Uy_m": -0.0005991665999999999,
+      "mode_Uz_m": 0.0005991665999999999,
+      "residual_Uy_m": -4.0000000002798214e-10,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 31,
+      "original_coordinates_m": [
+        0.9,
+        0.0,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.840485e-06,
+        -1.543027e-12,
+        -0.0004045047
+      ],
+      "station_half_index": 18,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": -0.00029958329999999996,
+      "residual_Uy_m": -1.543027e-12,
+      "residual_Uz_after_station_mean_m": -6.000000000419732e-10
+    },
+    {
+      "node_id": 51,
+      "original_coordinates_m": [
+        0.9,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.840462e-06,
+        0.000599167,
+        0.0004942458
+      ],
+      "station_half_index": 18,
+      "mode_Uy_m": 0.0005991665999999999,
+      "mode_Uz_m": 0.0005991665999999999,
+      "residual_Uy_m": 4.0000000002798214e-10,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 63,
+      "original_coordinates_m": [
+        0.9,
+        -0.01,
+        0.0
+      ],
+      "native_U_m": [
+        -2.486163e-14,
+        0.0002995833,
+        -0.0001049202
+      ],
+      "station_half_index": 18,
+      "mode_Uy_m": 0.00029958329999999996,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": 5.421010862427522e-20,
+      "residual_Uz_after_station_mean_m": 5.999999999877631e-10
+    },
+    {
+      "node_id": 74,
+      "original_coordinates_m": [
+        0.9,
+        0.01,
+        0.0
+      ],
+      "native_U_m": [
+        2.489715e-14,
+        -0.0002995833,
+        -0.0001049202
+      ],
+      "station_half_index": 18,
+      "mode_Uy_m": -0.00029958329999999996,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": -5.421010862427522e-20,
+      "residual_Uz_after_station_mean_m": 5.999999999877631e-10
+    },
+    {
+      "node_id": 94,
+      "original_coordinates_m": [
+        0.9,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.840462e-06,
+        -0.0005991662,
+        -0.0007040874
+      ],
+      "station_half_index": 18,
+      "mode_Uy_m": -0.0005991665999999999,
+      "mode_Uz_m": -0.0005991665999999999,
+      "residual_Uy_m": 3.999999999195619e-10,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 106,
+      "original_coordinates_m": [
+        0.9,
+        0.0,
+        0.01
+      ],
+      "native_U_m": [
+        1.840485e-06,
+        -1.541511e-12,
+        0.0001946619
+      ],
+      "station_half_index": 18,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": 0.00029958329999999996,
+      "residual_Uy_m": -1.541511e-12,
+      "residual_Uz_after_station_mean_m": -5.999999999877631e-10
+    },
+    {
+      "node_id": 126,
+      "original_coordinates_m": [
+        0.9,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.840462e-06,
+        0.0005991662,
+        -0.0007040874
+      ],
+      "station_half_index": 18,
+      "mode_Uy_m": 0.0005991665999999999,
+      "mode_Uz_m": -0.0005991665999999999,
+      "residual_Uy_m": -3.999999999195619e-10,
+      "residual_Uz_after_station_mean_m": 0.0
+    },
+    {
+      "node_id": 20,
+      "original_coordinates_m": [
+        0.95,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.854453e-06,
+        -0.0003798621,
+        0.0002656974
+      ],
+      "station_half_index": 19,
+      "mode_Uy_m": -0.000379861175,
+      "mode_Uz_m": 0.000379861175,
+      "residual_Uy_m": -9.249999999901698e-10,
+      "residual_Uz_after_station_mean_m": 2.5000000008525147e-11
+    },
+    {
+      "node_id": 52,
+      "original_coordinates_m": [
+        0.95,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.854453e-06,
+        0.0003798621,
+        0.0002656974
+      ],
+      "station_half_index": 19,
+      "mode_Uy_m": 0.000379861175,
+      "mode_Uz_m": 0.000379861175,
+      "residual_Uy_m": 9.249999999901698e-10,
+      "residual_Uz_after_station_mean_m": 2.5000000008525147e-11
+    },
+    {
+      "node_id": 95,
+      "original_coordinates_m": [
+        0.95,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.854453e-06,
+        -0.0003798603,
+        -0.000494025
+      ],
+      "station_half_index": 19,
+      "mode_Uy_m": -0.000379861175,
+      "mode_Uz_m": -0.000379861175,
+      "residual_Uy_m": 8.750000000273296e-10,
+      "residual_Uz_after_station_mean_m": -2.5000000008525147e-11
+    },
+    {
+      "node_id": 127,
+      "original_coordinates_m": [
+        0.95,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.854453e-06,
+        0.0003798602,
+        -0.000494025
+      ],
+      "station_half_index": 19,
+      "mode_Uy_m": 0.000379861175,
+      "mode_Uz_m": -0.000379861175,
+      "residual_Uy_m": -9.7500000000722e-10,
+      "residual_Uz_after_station_mean_m": -2.5000000008525147e-11
+    },
+    {
+      "node_id": 21,
+      "original_coordinates_m": [
+        1.0,
+        -0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.859089e-06,
+        -0.000160555,
+        3.710208e-05
+      ],
+      "station_half_index": 20,
+      "mode_Uy_m": -0.00016055570000000002,
+      "mode_Uz_m": 0.00016055570000000002,
+      "residual_Uy_m": 7.000000000218637e-10,
+      "residual_Uz_after_station_mean_m": 1.9999999974294053e-11
+    },
+    {
+      "node_id": 32,
+      "original_coordinates_m": [
+        1.0,
+        0.0,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.859267e-06,
+        -1.791639e-12,
+        -0.0002037315
+      ],
+      "station_half_index": 20,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": -8.027785000000001e-05,
+      "residual_Uy_m": -1.791639e-12,
+      "residual_Uz_after_station_mean_m": -9.999999987147026e-12
+    },
+    {
+      "node_id": 53,
+      "original_coordinates_m": [
+        1.0,
+        0.01,
+        -0.01
+      ],
+      "native_U_m": [
+        -1.859088e-06,
+        0.000160555,
+        3.710208e-05
+      ],
+      "station_half_index": 20,
+      "mode_Uy_m": 0.00016055570000000002,
+      "mode_Uz_m": 0.00016055570000000002,
+      "residual_Uy_m": -7.000000000218637e-10,
+      "residual_Uz_after_station_mean_m": 1.9999999974294053e-11
+    },
+    {
+      "node_id": 64,
+      "original_coordinates_m": [
+        1.0,
+        -0.01,
+        0.0
+      ],
+      "native_U_m": [
+        -2.48378e-14,
+        8.027786e-05,
+        -0.0001234536
+      ],
+      "station_half_index": 20,
+      "mode_Uy_m": 8.027785000000001e-05,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": 9.999999987147026e-12,
+      "residual_Uz_after_station_mean_m": 4.0000000002798214e-11
+    },
+    {
+      "node_id": 75,
+      "original_coordinates_m": [
+        1.0,
+        0.01,
+        0.0
+      ],
+      "native_U_m": [
+        2.487254e-14,
+        -8.027787e-05,
+        -0.0001234536
+      ],
+      "station_half_index": 20,
+      "mode_Uy_m": -8.027785000000001e-05,
+      "mode_Uz_m": -0.0,
+      "residual_Uy_m": -1.999999998784658e-11,
+      "residual_Uz_after_station_mean_m": 4.0000000002798214e-11
+    },
+    {
+      "node_id": 96,
+      "original_coordinates_m": [
+        1.0,
+        -0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.859088e-06,
+        -0.0001605564,
+        -0.0002840094
+      ],
+      "station_half_index": 20,
+      "mode_Uy_m": -0.00016055570000000002,
+      "mode_Uz_m": -0.00016055570000000002,
+      "residual_Uy_m": -6.999999999947586e-10,
+      "residual_Uz_after_station_mean_m": -6.000000000419732e-11
+    },
+    {
+      "node_id": 107,
+      "original_coordinates_m": [
+        1.0,
+        0.0,
+        0.01
+      ],
+      "native_U_m": [
+        1.859267e-06,
+        -1.790139e-12,
+        -4.317578e-05
+      ],
+      "station_half_index": 20,
+      "mode_Uy_m": 0.0,
+      "mode_Uz_m": 8.027785000000001e-05,
+      "residual_Uy_m": -1.790139e-12,
+      "residual_Uz_after_station_mean_m": 9.999999987147026e-12
+    },
+    {
+      "node_id": 128,
+      "original_coordinates_m": [
+        1.0,
+        0.01,
+        0.01
+      ],
+      "native_U_m": [
+        1.859089e-06,
+        0.0001605564,
+        -0.0002840094
+      ],
+      "station_half_index": 20,
+      "mode_Uy_m": 0.00016055570000000002,
+      "mode_Uz_m": -0.00016055570000000002,
+      "residual_Uy_m": 6.999999999947586e-10,
+      "residual_Uz_after_station_mean_m": -6.000000000419732e-11
+    }
+  ],
+  "qualification": "The projection diagnoses the discarded sampled-strain component. Residuals are not certified physical fields and must not be published as corrected solver output."
+}

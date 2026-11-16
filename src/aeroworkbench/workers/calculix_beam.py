@@ -92,6 +92,7 @@ def process_results(
         "solver": {"name": "CalculiX", "version": binary.version},
         "level": settings["level"],
         "source_policy_sha256": settings["proposal_sha256"],
+        "mesh_family_sha256": settings["mesh_family_sha256"],
         "native_execution": execution,
         "input_verification": input_report,
         "material": material.to_dict(),
