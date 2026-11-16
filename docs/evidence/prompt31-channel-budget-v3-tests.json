@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 14.766298958100379,
+  "tests_run": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_capture_has_distinct_adapter_and_immutable_physics_policy",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_exit_zero_full_budget_unconverged_fixture_never_green",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_exit_zero_incomplete_or_extra_observation_history_is_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_failure_preserves_traceback_without_breaking_worker_protocol",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_incomplete_screen_with_complete_history_is_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_injected_complete_outputs_produce_compact_contract_not_physical_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_missing_rehashed_or_weakened_runtime_budget_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_screen_history_disagreement_and_nonfinite_outputs_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_surface_uses_SI_pressure_signed_Cp_and_exact_native_node_coverage",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_v1_missing_or_rehashed_observation_erratum_cannot_be_accepted",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_work_byte_guard_rejects_oversized_outputs_without_engine",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_worker_native_deadline_is240_while_overall_deadline_is260",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_configuration_retains_total_inlet_and_only_registered_deltas",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_domain_extension_preserves_every_nearfield_cell_and_node",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_independent_quad_reader_rejects_folded_nonfinite_and_bad_coverage",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_official_source_and_registered_nested_geometry",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_source_substitution_and_nonregistered_mesh_choices_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_v2_only_solver_delta_from_frozen_v1_is_observation_start",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_v3_external_budget_change_preserves_actual_v2_run_cfg_bytes",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

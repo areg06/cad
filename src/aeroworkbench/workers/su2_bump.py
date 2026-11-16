@@ -14,7 +14,9 @@ from aeroworkbench.adapters.su2 import file_hash
 from aeroworkbench.adapters.su2_bump import (
     ITERATIONS,
     MEMORY_STOP_BYTES,
+    NATIVE_TIMEOUT_S,
     OBSERVATION_ERRATUM_SHA256,
+    RUNTIME_ERRATUM_SHA256,
     WORK_LIMIT_BYTES,
     adapter_for,
     implementation_hashes,
@@ -138,6 +140,7 @@ def process_results(spec, binary, mesh, controls, work, execution):
         "solver": {"name": "SU2", "version": binary.version},
         "controls": controls,
         "resource_policy": resource_policy(),
+        "runtime_budget_erratum_sha256": RUNTIME_ERRATUM_SHA256,
         "observation_budget": {
             **observation_policy(),
             "erratum_sha256": OBSERVATION_ERRATUM_SHA256,
@@ -215,10 +218,10 @@ def process_results(spec, binary, mesh, controls, work, execution):
                 "target supplied."
             ),
             "observation_window": (
-                "Contract2 preregisters CONV_STARTITER2000/ITER2000 for all "
-                "five cases; v1 start100 is superseded by a separate "
-                "observation-budget erratum. Original source start10 is "
-                "archived unchanged. Physical/update equations and "
+                "Contract2 preregisters CONV_STARTITER2000/ITER2000; "
+                "contract3 changes only external time budgets to240s native/"
+                "260s overall. Original source start10 and all earlier "
+                "protocols are preserved. Physical/update equations and "
                 "postprocessed density/force criteria are unchanged."
             ),
         },
@@ -302,7 +305,7 @@ def main():
         execution = run_monitored(
             [binary.path, "run.cfg", "-t", "1"],
             work,
-            spec.timeout_s,
+            NATIVE_TIMEOUT_S,
             MEMORY_STOP_BYTES,
             output_check=OutputGuard(work),
         )

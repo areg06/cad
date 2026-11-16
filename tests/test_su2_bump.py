@@ -24,12 +24,17 @@ from aeroworkbench.adapters.su2 import (
     file_hash,
 )
 from aeroworkbench.adapters.su2_bump import (
+    MEMORY_STOP_BYTES,
+    NATIVE_TIMEOUT_S,
     OBSERVATION_ERRATUM_SHA256,
     OVERRIDES,
     PROPOSAL_SHA256,
+    RUNTIME_ERRATUM_SHA256,
+    TIMEOUT_S,
     WORK_LIMIT_BYTES,
     adapter_for,
     capture_case,
+    resource_policy,
     run_configuration,
     verify_case,
 )
@@ -54,6 +59,7 @@ from aeroworkbench.workers.su2_bump import (
 from aeroworkbench.workers.su2_bump import main as worker_main
 
 REFERENCE = Path(__file__).resolve().parents[1] / "benchmarks/su2-bump-reference"
+FIXTURE = Path(__file__).resolve().parent / "fixtures/su2-bump"
 SYNTHETIC_SQUARE = b"""NDIME=2
 NELEM=1
 9 0 1 3 2 0
@@ -333,6 +339,24 @@ class BumpSourceTests(unittest.TestCase):
             OBSERVATION_ERRATUM_SHA256,
         )
 
+    def test_v3_external_budget_change_preserves_actual_v2_run_cfg_bytes(self):
+        original = (REFERENCE / "inv_channel.cfg").read_bytes()
+        before = (FIXTURE / "contract2-run.cfg").read_bytes()
+        metadata = read_json(FIXTURE / "provenance.json")
+        self.assertEqual(metadata["source_adapter_contract"], "2")
+        self.assertEqual(file_hash(before), metadata["source_file_sha256"])
+        self.assertEqual(run_configuration(original), before)
+        policy = resource_policy()
+        self.assertEqual((TIMEOUT_S, NATIVE_TIMEOUT_S), (260, 240))
+        self.assertEqual((policy["timeout_s"], policy["native_timeout_s"]), (260, 240))
+        self.assertEqual(policy["memory_stop_bytes"], 512 * 1024 * 1024)
+        self.assertEqual(policy["workfile_limit_bytes"], 8 * 1024 * 1024)
+        self.assertEqual((policy["serial_cpus"], policy["pressure_required"]), (1, 1))
+        self.assertEqual(
+            file_hash((REFERENCE / "runtime-budget-erratum.json").read_bytes()),
+            RUNTIME_ERRATUM_SHA256,
+        )
+
 
 class BumpCaptureOutputTests(unittest.TestCase):
     def setUp(self):
@@ -347,8 +371,8 @@ class BumpCaptureOutputTests(unittest.TestCase):
 
     def test_capture_has_distinct_adapter_and_immutable_physics_policy(self):
         self.assertEqual(adapter_for(self.binary).id, "su2.supplied_bump2d")
-        self.assertEqual(adapter_for(self.binary).version, "2")
-        self.assertEqual(self.spec.adapter_version, "2")
+        self.assertEqual(adapter_for(self.binary).version, "3")
+        self.assertEqual(self.spec.adapter_version, "3")
         self.assertEqual(self.binary.adapter.id, "su2.supplied_euler2d")
         changed = json.loads(self.spec.settings_json)
         changed["steady_policy"]["coefficient_limits"][0][1] = 0.1
@@ -365,7 +389,7 @@ class BumpCaptureOutputTests(unittest.TestCase):
                 self.root / "inputs",
             )
         with self.assertRaisesRegex(ValueError, "controls"):
-            verify_case(replace(self.spec, timeout_s=121), self.root / "inputs")
+            verify_case(replace(self.spec, timeout_s=120), self.root / "inputs")
         source = self.sources["run.cfg"]
         source.write_bytes(
             source.read_bytes().replace(b"CFL_NUMBER= 50.0", b"CFL_NUMBER= 5.0")
@@ -405,8 +429,14 @@ class BumpCaptureOutputTests(unittest.TestCase):
             settings["observation_budget_erratum_sha256"], OBSERVATION_ERRATUM_SHA256
         )
         self.assertEqual(settings["observation_policy"]["required_history_rows"], 2000)
-        with self.assertRaisesRegex(ValueError, "version"):
-            verify_case(replace(self.spec, adapter_version="1"), self.root / "inputs")
+        for version in ("1", "2"):
+            with (
+                self.subTest(version=version),
+                self.assertRaisesRegex(ValueError, "version"),
+            ):
+                verify_case(
+                    replace(self.spec, adapter_version=version), self.root / "inputs"
+                )
         without = replace(
             self.spec,
             inputs=tuple(item for item in self.spec.inputs if item.name != name),
@@ -437,6 +467,73 @@ class BumpCaptureOutputTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "identity differs"):
             verify_case(forged, self.root / "inputs")
+
+    def test_missing_rehashed_or_weakened_runtime_budget_is_rejected(self):
+        name = "runtime-budget-erratum.json"
+        settings = json.loads(self.spec.settings_json)
+        self.assertEqual(self.spec.timeout_s, 260)
+        self.assertEqual(
+            settings["runtime_budget_erratum_sha256"], RUNTIME_ERRATUM_SHA256
+        )
+        self.assertEqual(settings["resource_policy"]["native_timeout_s"], 240)
+        without = replace(
+            self.spec,
+            inputs=tuple(item for item in self.spec.inputs if item.name != name),
+        )
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            verify_case(without, self.root / "inputs")
+        for key, value in (("native_timeout_s", 260), ("timeout_s", 280)):
+            changed = json.loads(self.spec.settings_json)
+            changed["resource_policy"][key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "controls"):
+                verify_case(
+                    replace(self.spec, settings_json=canonical(changed)),
+                    self.root / "inputs",
+                )
+        path = self.sources[name]
+        path.write_bytes(path.read_bytes() + b"\n")
+        with self.assertRaisesRegex(ValueError, "input changed"):
+            verify_case(self.spec, self.root / "inputs")
+        forged = replace(
+            self.spec,
+            inputs=tuple(
+                replace(
+                    item, bytes=path.stat().st_size, sha256=file_hash(path.read_bytes())
+                )
+                if item.name == name
+                else item
+                for item in self.spec.inputs
+            ),
+        )
+        with self.assertRaisesRegex(ValueError, "identity differs"):
+            verify_case(forged, self.root / "inputs")
+
+    def test_worker_native_deadline_is240_while_overall_deadline_is260(self):
+        work = self.root / "work"
+        execution = synthetic_outputs(work, self.sources, self.mesh)
+        write_json(self.root / "spec.json", self.spec.to_dict())
+        output = io.StringIO()
+        with (
+            patch("sys.argv", ["su2_bump", "--job", str(self.root)]),
+            patch(
+                "aeroworkbench.workers.su2_bump.run_monitored", return_value=execution
+            ) as native,
+            contextlib.redirect_stdout(output),
+        ):
+            worker_main()
+        native.assert_called_once()
+        self.assertEqual(native.call_args.args[2], 240)
+        self.assertNotEqual(native.call_args.args[2], self.spec.timeout_s)
+        self.assertEqual(native.call_args.args[3], MEMORY_STOP_BYTES)
+        self.assertEqual(self.spec.timeout_s, 260)
+        result = read_json(work / "su2-bump-results.json")
+        self.assertEqual(
+            result["runtime_budget_erratum_sha256"], RUNTIME_ERRATUM_SHA256
+        )
+        self.assertIn("SYNTHETIC", result["native_solver_execution"]["test_only"])
+        self.assertEqual(
+            len([json.loads(line) for line in output.getvalue().splitlines()]), 3
+        )
 
     def test_surface_uses_SI_pressure_signed_Cp_and_exact_native_node_coverage(self):
         rows = synthetic_surface(self.mesh)

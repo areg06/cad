@@ -1,0 +1,39 @@
+{
+  "status": "FAIL",
+  "kind": "actual firstchannelstudy, preservedtime-budgetlimit",
+  "completed_cases": [
+    [
+      "stride-16",
+      "completed",
+      "FAIL"
+    ],
+    [
+      "stride-8",
+      "completed",
+      "FAIL"
+    ],
+    [
+      "stride-4",
+      "completed",
+      "PASS"
+    ],
+    [
+      "stride-2",
+      "timed_out",
+      null
+    ]
+  ],
+  "fine": {
+    "job_id": "36564d8f-56ba-43fe-923e-75eb3a2fa056",
+    "state": "timed_out",
+    "last_complete_history_index": 1627,
+    "required_rows": 2000,
+    "parent_budget_s": 120,
+    "accepted_result_present": false,
+    "peak_native_memory": "UNAVAILABLE: hostdeadlinekilledworkerbeforefinalmonitorreceipt; no inventedpeak",
+    "fresh_native_pid_query": "ownedsolvermarker62712 absentafterterminalstate"
+  },
+  "extended_domain": "UNRUN; pipeline stopped after executionfailure",
+  "original_criteria_unchanged": true,
+  "physical_validation": "not_validated"
+}

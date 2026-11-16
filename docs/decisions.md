@@ -1193,3 +1193,16 @@ homothetic mesh family. Freeze its extrapolation/order/difference and domain
 thresholds before Bump outputs. Audit nearfield coordinates/connectivity under
 the known26-column index translation for the domain variant. Never extrapolate
 unconverged/unresolved/oscillatory or inconsistent-order data into an accuracy claim.
+
+## 2026-11-16 - Preserve31's channel timeout and extend only measured time budgets
+
+The first8192-cell channel solve cannot finish its fixed2000-row observation
+within the originally registered120s parent deadline. Preserve all189 files and
+the timeout, including unavailable final monitor/peak/surface and unrun domain
+case. Preserve both completed coarse numerical failures without tuning them.
+Register a separate runtime-budget erratum and adaptercontract3 before any new
+solve:240s native deadline plus20s parent margin, same original binary, source
+configuration, iteration budget, numerical criteria and memory/work/pressure
+controls. The forecast is based on measured runtime and cell counts; it gives no
+guarantee of execution or convergence. Keep run.cfg byte-identical to v2 and
+start a fresh common-code cohort rather than combining partial/revised runs.

@@ -2254,3 +2254,21 @@ retains numericalFAIL and refuses a privately tamperedCp metric. GUI observation
 stillBLOCKED by locked session, original host preferences restored. Native Bump
 runs remainUNRUN at this checkpoint. Next action: commit/reviewed serial4level
 and domain study, final checks and precise acceptance review. Nexteligible31.
+
+Prompt31 channel runtime checkpoint: first actual cohort retained in
+tmp/prompt31/bump-study-01. The128/512/2048-cell cases completed2000 rows in
+1.002/3.600/32.363s; numericalFAIL/FAIL/PASS respectively. The8192-cell case
+hit the120s overall deadline after1628 complete rows. Its accepted result,
+final monitor/peak memory and final surface are UNAVAILABLE. Extended domain
+remainsUNRUN. The native child was freshly observed absent after terminal state.
+Neither the two numerical failures nor the partial fine history is promoted.
+
+Separate runtime-budget erratum ce69f720…da7b14 preserves all189 original files
+and registers contract3 BEFORE a new cohort: native240s, overall260s, same
+512MiB/work8MiB/normal-pressure1/oneCPU/2000 iterations and numerical criteria.
+Measured fine/domain forecasts147.42/207.31s are estimates, not run evidence.
+The generated solver configuration remains byte-identical to actual v2
+c8283992…bef994. Original failed/timed-out cohort, v2 source copies and criteria
+remain unchanged.19 focused v3 portable/SYNTHETIC checks PASS before commit;
+the fresh cohort and domain result are stillUNRUN at this checkpoint.
+Overall task31 remainsPENDING; nexteligible31.

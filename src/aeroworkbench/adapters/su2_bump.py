@@ -33,10 +33,14 @@ PROPOSAL_SHA256 = "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a
 OBSERVATION_ERRATUM_SHA256 = (
     "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c"
 )
+RUNTIME_ERRATUM_SHA256 = (
+    "ce69f720e604b9dc37b575e370fc125ae240b71f1291054277f51fdb2bda7b14"
+)
 ITERATIONS = 2000
 MEMORY_STOP_BYTES = 512 * 1024 * 1024
 WORK_LIMIT_BYTES = 8 * 1024 * 1024
-TIMEOUT_S = 120
+NATIVE_TIMEOUT_S = 240
+TIMEOUT_S = 260  # Overall parent deadline, distinct from the native monitor.
 MATERIAL = (
     "SU2 8.6.0 STANDARD_AIR SI defaults gamma1.4, R287.058J/(kg*K); "
     "Euler/slip, no viscosity, turbulence or selected Reynolds number",
@@ -64,7 +68,7 @@ def adapter_for(binary):
         raise ValueError("Pinned serial SU2 identity required")
     return Adapter(
         "su2.supplied_bump2d",
-        "2",
+        "3",
         "SU2",
         binary.version,
         "analysis",
@@ -78,6 +82,7 @@ def resource_policy():
         "pressure_required": 1,
         "memory_stop_bytes": MEMORY_STOP_BYTES,
         "timeout_s": TIMEOUT_S,
+        "native_timeout_s": NATIVE_TIMEOUT_S,
         "maximum_iterations": ITERATIONS,
         "workfile_limit_bytes": WORK_LIMIT_BYTES,
         "workfile_observation": "each native output line and after exit",
@@ -193,10 +198,13 @@ def capture_case(
     original_mesh = _read(reference / "mesh_channel_256x128.su2")
     proposal = _read(reference / "proposal.json", 256 * 1024)
     erratum = _read(reference / "observation-budget-erratum.json", 256 * 1024)
+    budget = _read(reference / "runtime-budget-erratum.json", 256 * 1024)
     if file_hash(proposal) != PROPOSAL_SHA256:
         raise ValueError("Frozen channel proposal changed")
     if file_hash(erratum) != OBSERVATION_ERRATUM_SHA256:
         raise ValueError("Frozen channel observation-budget erratum changed")
+    if file_hash(budget) != RUNTIME_ERRATUM_SHA256:
+        raise ValueError("Frozen channel runtime-budget erratum changed")
     mesh_raw, controls = derive_mesh(
         original_mesh, stride, domain_extension=domain_extension
     )
@@ -209,6 +217,7 @@ def capture_case(
         "run.cfg": (run_configuration(source), "configuration"),
         "proposal.json": (proposal, "reference"),
         "observation-budget-erratum.json": (erratum, "reference"),
+        "runtime-budget-erratum.json": (budget, "reference"),
         "build-receipt.json": (_read(binary.receipt_path, 256 * 1024), "reference"),
     }
     operating, references = quantities()
@@ -244,6 +253,7 @@ def capture_case(
                 "controls": controls,
                 "proposal_sha256": PROPOSAL_SHA256,
                 "observation_budget_erratum_sha256": OBSERVATION_ERRATUM_SHA256,
+                "runtime_budget_erratum_sha256": RUNTIME_ERRATUM_SHA256,
                 "observation_policy": observation_policy(),
                 "resource_policy": resource_policy(),
                 "scales": reference_scales(),
@@ -273,6 +283,7 @@ def verify_case(spec, directory):
             "controls",
             "proposal_sha256",
             "observation_budget_erratum_sha256",
+            "runtime_budget_erratum_sha256",
             "observation_policy",
             "resource_policy",
             "scales",
@@ -288,6 +299,7 @@ def verify_case(spec, directory):
     if (
         settings["proposal_sha256"] != PROPOSAL_SHA256
         or settings["observation_budget_erratum_sha256"] != OBSERVATION_ERRATUM_SHA256
+        or settings["runtime_budget_erratum_sha256"] != RUNTIME_ERRATUM_SHA256
         or settings["observation_policy"] != observation_policy()
         or settings["resource_policy"] != resource_policy()
         or settings["scales"] != reference_scales()
@@ -309,6 +321,7 @@ def verify_case(spec, directory):
         "run.cfg": "configuration",
         "proposal.json": "reference",
         "observation-budget-erratum.json": "reference",
+        "runtime-budget-erratum.json": "reference",
         "build-receipt.json": "reference",
     }
     if {item.name: item.role for item in spec.inputs} != inventory:
@@ -335,6 +348,7 @@ def verify_case(spec, directory):
         or file_hash(raw["proposal.json"]) != PROPOSAL_SHA256
         or file_hash(raw["observation-budget-erratum.json"])
         != OBSERVATION_ERRATUM_SHA256
+        or file_hash(raw["runtime-budget-erratum.json"]) != RUNTIME_ERRATUM_SHA256
         or file_hash(raw["source_mesh.su2"]) != SOURCE_MESH_SHA256
         or file_hash(raw["source.cfg"]) != SOURCE_CONFIG_SHA256
         or file_hash(raw["build-receipt.json"]) != binary.receipt_sha256
