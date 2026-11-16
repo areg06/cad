@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "PRIMARY_SOURCE_RESEARCH; NO_NATIVE_ASSEMBLY_EXECUTION",
+  "sources": {
+    "rigid_body_notes": {
+      "name": "mit-rigid-body-chapter.pdf",
+      "url": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/6fe39e8d5ce4ce746ca256dfea665eda_MIT8_09F14_Chapter_2.pdf",
+      "bytes": 533754,
+      "sha256": "513553e7d03d244e3851614e1c1d42f016103bcf14adb4dd3753b422884ab180"
+    },
+    "SI_prefixes": {
+      "name": "nist-si-prefixes.html",
+      "url": "https://www.nist.gov/pml/owm/metric-si-prefixes",
+      "bytes": 126302,
+      "sha256": "1e1cedcc7608edf6da44f0d5ddc178bed698a224cd1828e85f4eecb34b93012d"
+    }
+  },
+  "formula_locations": {
+    "CG": "MIT8.09 Ch2 Eq2.2; PDFpage2/printed30",
+    "parallel_axis": "Eq2.49; PDFpage12/printed40",
+    "rotation": "Eq2.54\u201355; PDFpage13/printed41"
+  },
+  "project_convention": {
+    "coordinate_map": "x_world_m = R*x_local_m + t_m; R orthonormal and det(R)=+1",
+    "component_CG": "c_world = R*c_local + t",
+    "mass": "M=sum(m_i); C=sum(m_i*c_world_i)/M",
+    "rotated_central_tensor": "I_world_Ci = R_i * I_local_Ci * transpose(R_i)",
+    "assembly_central_tensor": "I_C = sum(I_world_Ci + m_i*((dot(d_i,d_i))*Identity - outer(d_i,d_i))); d_i=c_world_i-C",
+    "other_reference_point": "I_Q=I_C+M*((dot(C-Q,C-Q))*Identity-outer(C-Q,C-Q))",
+    "off_diagonal_sign": "Conventional inertia tensor offdiagonal is -integral(x*y dm), not the positive raw product integral.",
+    "frame_change": "For aircraft_FRD to CAD_FLU S=diag(1,-1,-1), x_CAD=S*x_FRD and I_CAD=S*I_FRD*S^T. S has determinant+1."
+  },
+  "exact_unit_conversions": {
+    "CAD_mm_to_m": 0.001,
+    "CAD_mm3_to_m3": 1e-09,
+    "kg_mm2_to_kg_m2": 1e-06,
+    "unit_density_volume_inertia_mm5_to_m5": 1e-15,
+    "uniform_density_mass": "rho_kg_m3*Volume_mm3*1e-9",
+    "uniform_density_native_inertia": "rho_kg_m3*I_geometric_mm5*1e-15",
+    "explicit_uniform_mass_native_inertia": "mass_kg*(I_geometric_mm5/Volume_mm3)*1e-6"
+  },
+  "qualifications": [
+    "Central component tensors must be about each component CG before the parallel-axis addition.",
+    "Use one frame/unit system before summing; never apply placement twice.",
+    "Point-mass zero central inertia is a supported mathematical fixture, not a finite physical solid.",
+    "Missing mass/material produces an incomplete result, not a hidden zero. Geometric instances each contribute physical instance mass; unused prototype definitions do not.",
+    "No new native CAD, GUI, solver, plot or pressure query was performed in this research."
+  ],
+  "third_party_retention": "Full university PDF/HTML remain in ignored research; no repository redistribution claim."
+}

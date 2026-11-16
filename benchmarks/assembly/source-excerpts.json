@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "scope": "Minimal source proofs, ignored research only; no code added to application",
+  "release_tag_target": "e140bd89c38a1822d5584348355489cb5515e33a",
+  "license": "Original source headers identify LGPL-2.1-or-later; see upstream COPYING.LIB and per-file notices.",
+  "files": [
+    {
+      "path": "src/Base/MatrixPyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Base/MatrixPyImp.cpp",
+      "bytes": 30461,
+      "sha256": "998b7d073d659eb2f232d91659735a6c146ecc64bee844a95011e19e94a21500",
+      "excerpts": [
+        {
+          "first_line": 63,
+          "last_line": 92,
+          "text": "// constructor method\nint MatrixPy::PyInit(PyObject* args, PyObject* /*kwd*/)\n{\n    // NOLINTBEGIN\n    double a11 = 1.0, a12 = 0.0, a13 = 0.0, a14 = 0.0;\n    double a21 = 0.0, a22 = 1.0, a23 = 0.0, a24 = 0.0;\n    double a31 = 0.0, a32 = 0.0, a33 = 1.0, a34 = 0.0;\n    double a41 = 0.0, a42 = 0.0, a43 = 0.0, a44 = 1.0;\n    // NOLINTEND\n\n    // clang-format off\n    if (PyArg_ParseTuple(args,\n                         \"|dddddddddddddddd\",\n                         &a11, &a12, &a13, &a14,\n                         &a21, &a22, &a23, &a24,\n                         &a31, &a32, &a33, &a34,\n                         &a41, &a42, &a43, &a44)) {\n        MatrixPy::PointerType ptr = getMatrixPtr();\n        (*ptr) = Matrix4D(a11, a12, a13, a14,\n                          a21, a22, a23, a24,\n                          a31, a32, a33, a34,\n                          a41, a42, a43, a44);\n        return 0;\n    }\n\n    PyErr_Clear();\n    PyObject* o {};\n    if (PyArg_ParseTuple(args, \"O!\", &(MatrixPy::Type), &o)) {\n        MatrixPy::PointerType ptr = getMatrixPtr();\n        (*ptr) = static_cast<MatrixPy*>(o)->value();\n"
+        }
+      ]
+    },
+    {
+      "path": "src/Base/RotationPyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Base/RotationPyImp.cpp",
+      "bytes": 25091,
+      "sha256": "26657fccf6ed0429b435991641a28a46184690992d5b6b2a3fe512d0ff0bcd70",
+      "excerpts": [
+        {
+          "first_line": 105,
+          "last_line": 116,
+          "text": "    PyErr_Clear();\n    if (PyArg_ParseTuple(args, \"O!\", &(MatrixPy::Type), &o)) {\n        try {\n            getRotationPtr()->setValue(static_cast<MatrixPy*>(o)->value());\n            return 0;\n        }\n        catch (const Exception& e) {\n            PyErr_SetString(e.getPyExceptionType(), e.what());\n            return -1;\n        }\n    }\n\n"
+        }
+      ]
+    },
+    {
+      "path": "src/Base/PlacementPyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Base/PlacementPyImp.cpp",
+      "bytes": 18194,
+      "sha256": "81c877fbc961bc219cfaf2d9ba1094b2f13e358b60d6b746bf67b54aa69829d8",
+      "excerpts": [
+        {
+          "first_line": 109,
+          "last_line": 122,
+          "text": "    if (PyArg_ParseTuple(args,\n                         \"O!O!\",\n                         &(VectorPy::Type), &o,\n                         &(RotationPy::Type), &d)) {\n        Vector3d* pos = static_cast<VectorPy*>(o)->getVectorPtr();\n        getPlacementPtr()->setPosition(*pos);\n        Rotation* rot = static_cast<RotationPy*>(d)->getRotationPtr();\n        getPlacementPtr()->setRotation(*rot);\n        return 0;\n    }\n\n    PyErr_Clear();\n    PyObject* c {};\n    if (PyArg_ParseTuple(args,\n"
+        }
+      ]
+    },
+    {
+      "path": "src/App/Link.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/Link.cpp",
+      "bytes": 100476,
+      "sha256": "96e28553ea56045b9ad1872373f0339a7ee3cdb9247370e900b5ab7bb508fda8",
+      "excerpts": [
+        {
+          "first_line": 1395,
+          "last_line": 1421,
+          "text": "Base::Vector3d LinkBaseExtension::getScaleVector() const\n{\n    if (getScaleVectorProperty()) {\n        return getScaleVectorValue();\n    }\n    double s = getScaleValue();\n    return Base::Vector3d(s, s, s);\n}\n\nBase::Matrix4D LinkBaseExtension::getTransform(bool transform) const\n{\n    Base::Matrix4D mat;\n    if (transform) {\n        if (getLinkPlacementProperty()) {\n            mat = getLinkPlacementValue().toMatrix();\n        }\n        else if (getPlacementProperty()) {\n            mat = getPlacementValue().toMatrix();\n        }\n    }\n    if (getScaleProperty() || getScaleVectorProperty()) {\n        Base::Matrix4D s;\n        s.scale(getScaleVector());\n        mat *= s;\n    }\n    return mat;\n}\n"
+        },
+        {
+          "first_line": 1697,
+          "last_line": 1747,
+          "text": "DocumentObject* LinkBaseExtension::getTrueLinkedObject(bool recurse,\n                                                       Base::Matrix4D* mat,\n                                                       int depth,\n                                                       bool noElement) const\n{\n    if (noElement) {\n        auto element = freecad_cast<const LinkElement*>(getContainer());\n        if (element && !element->canDelete()) {\n            return nullptr;\n        }\n    }\n\n    auto ret = getLink(depth);\n    if (!ret) {\n        return nullptr;\n    }\n    bool transform = linkTransform();\n    const char* subname = getSubName();\n    if (subname || (mat && transform)) {\n        ret = ret->getSubObject(subname, nullptr, mat, transform, depth + 1);\n        transform = false;\n    }\n    if (ret && recurse) {\n        ret = ret->getLinkedObject(recurse, mat, transform, depth + 1);\n    }\n    if (ret && !ret->isAttachedToDocument()) {\n        return nullptr;\n    }\n    return ret;\n}\n\nbool LinkBaseExtension::extensionGetLinkedObject(DocumentObject*& ret,\n                                                 bool recurse,\n                                                 Base::Matrix4D* mat,\n                                                 bool transform,\n                                                 int depth) const\n{\n    if (mat) {\n        *mat *= getTransform(transform);\n    }\n    ret = nullptr;\n    if (!_getElementCountValue()) {\n        ret = getTrueLinkedObject(recurse, mat, depth);\n    }\n    if (!ret) {\n        ret = const_cast<DocumentObject*>(getContainer());\n    }\n    // always return true to indicate we've handled getLinkObject() call\n    return true;\n}\n\n"
+        },
+        {
+          "first_line": 1878,
+          "last_line": 1890,
+          "text": "    if (prop == getLinkPlacementProperty() || prop == getPlacementProperty()) {\n        auto src = getLinkPlacementProperty();\n        auto dst = getPlacementProperty();\n        if (src != prop) {\n            std::swap(src, dst);\n        }\n        if (src && dst) {\n            dst->setStatus(Property::User3, true);\n            dst->setValue(src->getValue());\n            dst->setStatus(Property::User3, false);\n        }\n    }\n    else if (prop == getScaleProperty()) {\n"
+        }
+      ]
+    },
+    {
+      "path": "src/Gui/ViewProviderLink.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Gui/ViewProviderLink.cpp",
+      "bytes": 130429,
+      "sha256": "ba9104c93d62c171f688d795c7c7e6995d609d00b9fb002098c42495c3b5091c",
+      "excerpts": [
+        {
+          "first_line": 434,
+          "last_line": 449,
+          "text": "        SoSeparator* root;\n        if (!isLinked() || !(root = pcLinked->getRoot())) {\n            return nullptr;\n        }\n\n        if (sensor.getAttachedNode() != root) {\n            sensor.detach();\n            sensor.attach(root);\n        }\n\n        auto& pcSnapshot = pcSnapshots[type];\n        auto& pcModeSwitch = pcSwitches[type];\n        if (pcSnapshot) {\n            if (!update) {\n                return pcSnapshot;\n            }\n"
+        },
+        {
+          "first_line": 476,
+          "last_line": 527,
+          "text": "        for (int i = 0, count = root->getNumChildren(); i < count; ++i) {\n            SoNode* node = root->getChild(i);\n\n            // Exclude the linked object's pick style from the snapshot,\n            // so that the Link's own pick style is the only one in effect.\n            if (node->isOfType(SoPickStyle::getClassTypeId())) {\n                continue;\n            }\n\n            if (node == pcLinked->getTransformNode()) {\n                if (type != LinkView::SnapshotTransform) {\n                    pcSnapshot->addChild(node);\n                }\n                else {\n                    auto transform = pcLinked->getTransformNode();\n                    const auto& scale = transform->scaleFactor.getValue();\n                    if (scale[0] != 1.0 || scale[1] != 1.0 || scale[2] != 1.0) {\n                        auto trans = new SoTransform;\n                        pcSnapshot->addChild(trans);\n                        trans->scaleFactor.setValue(scale);\n                        trans->scaleOrientation = transform->scaleOrientation;\n                        if (transformSensor.getAttachedNode() != transform) {\n                            transformSensor.detach();\n                            transformSensor.attach(transform);\n                        }\n                    }\n                }\n                continue;\n            }\n            else if (node != pcLinked->getModeSwitch()) {\n                pcSnapshot->addChild(node);\n                continue;\n            }\n\n            pcLinkedSwitch = static_cast<SoSwitch*>(node);\n            if (switchSensor.getAttachedNode() != pcLinkedSwitch) {\n                switchSensor.detach();\n                switchSensor.attach(pcLinkedSwitch);\n                pcUpdateSwitch = nullptr;\n            }\n\n            pcSnapshot->addChild(pcModeSwitch);\n            for (int i = 0, count = pcLinkedSwitch->getNumChildren(); i < count; ++i) {\n                auto child = pcLinkedSwitch->getChild(i);\n                if (pcChildGroup && child == childRoot) {\n                    pcModeSwitch->addChild(pcChildGroup);\n                }\n                else {\n                    pcModeSwitch->addChild(child);\n                }\n            }\n        }\n"
+        }
+      ]
+    },
+    {
+      "path": "src/Mod/Part/App/TopoShapeSolidPyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/App/TopoShapeSolidPyImp.cpp",
+      "bytes": 11065,
+      "sha256": "01d1a6a249d8ad29af54503ac0022e740c8c579b0919488170c5823fec288503",
+      "excerpts": [
+        {
+          "first_line": 104,
+          "last_line": 131,
+          "text": "Py::Float TopoShapeSolidPy::getMass() const\n{\n    GProp_GProps props;\n    BRepGProp::VolumeProperties(getTopoShapePtr()->getShape(), props);\n    double c = props.Mass();\n    return Py::Float(c);\n}\n\nPy::Object TopoShapeSolidPy::getCenterOfMass() const\n{\n    GProp_GProps props;\n    BRepGProp::VolumeProperties(getTopoShapePtr()->getShape(), props);\n    gp_Pnt c = props.CentreOfMass();\n    return Py::Vector(Base::Vector3d(c.X(), c.Y(), c.Z()));\n}\n\nPy::Object TopoShapeSolidPy::getMatrixOfInertia() const\n{\n    GProp_GProps props;\n    BRepGProp::VolumeProperties(getTopoShapePtr()->getShape(), props);\n    gp_Mat m = props.MatrixOfInertia();\n    Base::Matrix4D mat;\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++) {\n            mat[i][j] = m(i + 1, j + 1);\n        }\n    }\n    return Py::Matrix(mat);\n"
+        }
+      ]
+    },
+    {
+      "path": "src/Mod/Part/App/TopoShapePyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/App/TopoShapePyImp.cpp",
+      "bytes": 93021,
+      "sha256": "96b73a572481507b2ba326bcb6ec51fbac1fbe1cbbec546a863e1484427f6287",
+      "excerpts": [
+        {
+          "first_line": 2397,
+          "last_line": 2425,
+          "text": "PyObject* TopoShapePy::distToShape(PyObject* args) const\n{\n    PyObject* ps2;\n    gp_Pnt P1, P2;\n    BRepExtrema_SupportType supportType1, supportType2;\n    TopoDS_Shape suppS1, suppS2;\n    Standard_Real minDist = -1, t1, t2, u1, v1, u2, v2;\n    Standard_Real tol = Precision::Confusion();\n\n    if (!PyArg_ParseTuple(args, \"O!|d\", &(TopoShapePy::Type), &ps2, &tol)) {\n        return nullptr;\n    }\n\n    const TopoDS_Shape& s1 = getTopoShapePtr()->getShape();\n    TopoShape* ts1 = getTopoShapePtr();\n    const TopoDS_Shape& s2 = static_cast<Part::TopoShapePy*>(ps2)->getTopoShapePtr()->getShape();\n    TopoShape* ts2 = static_cast<Part::TopoShapePy*>(ps2)->getTopoShapePtr();\n\n    if (s2.IsNull()) {\n        PyErr_SetString(PyExc_TypeError, \"distToShape: Shape parameter is invalid\");\n        return nullptr;\n    }\n    BRepExtrema_DistShapeShape extss;\n    extss.SetDeflection(tol);\n    extss.SetMultiThread(true);\n    extss.LoadS1(s1);\n    extss.LoadS2(s2);\n    try {\n        extss.Perform();\n"
+        }
+      ]
+    },
+    {
+      "path": "src/Mod/Assembly/CommandInsertLink.py",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Assembly/CommandInsertLink.py",
+      "bytes": 29202,
+      "sha256": "fe79b6d276385b840f2aa49fd63f32c6faa98151f0d8483b2824ad6d4e821066",
+      "excerpts": [
+        {
+          "first_line": 407,
+          "last_line": 421,
+          "text": "        if selectedPart.isDerivedFrom(\"Assembly::AssemblyObject\"):\n            objType = \"Assembly::AssemblyLink\"\n        else:\n            objType = \"App::Link\"\n\n        addedObject = self.assembly.newObject(objType, selectedPart.Label)\n\n        # set placement of the added object to the center of the screen.\n        view = Gui.activeView()\n        x, y = view.getSize()\n        screenCenter = view.getPointOnFocalPlane(x // 2, y // 2)\n        screenCorner = view.getPointOnFocalPlane(x, y)\n\n        addedObject.LinkedObject = selectedPart\n        addedObject.Label = selectedPart.Label  # non-ASCII characters fails with newObject. #12164\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_SUPPORTED; NEW_NATIVE_LINK_WORKFLOW_UNRUN",
+  "installed_app": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app",
+  "bundle_metadata": {
+    "CFBundleName": "FreeCAD_weekly-2026.11.11",
+    "CFBundleVersion": "27.1.0d46",
+    "CFBundleShortVersionString": "27.1.0d46",
+    "CFBundleIdentifier": "org.freecad.FreeCAD"
+  },
+  "earlier_observed_runtime": "docs/evidence/prompt45-candidate-compatibility.json and docs/environment.md: FreeCAD27.1.0dev build20261110, Python3.13.18, Qt6.11.3 arm64; not relaunched for this research",
+  "official_release_tag": "weekly-2026.11.11",
+  "official_tag_target": "e140bd89c38a1822d5584348355489cb5515e33a",
+  "source_receipts": "freecad-source-receipts.json",
+  "installed_CommandInsertLink_matches_tag_bytes": true,
+  "local_files": {
+    "Info.plist": {
+      "path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Info.plist",
+      "bytes": 2366,
+      "sha256": "c38a6a37191481e16eb783da870b193112770613fd71b118878bfb37e415ec96"
+    },
+    "Assembly/CommandInsertLink.py": {
+      "path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/Mod/Assembly/CommandInsertLink.py",
+      "bytes": 29202,
+      "sha256": "fe79b6d276385b840f2aa49fd63f32c6faa98151f0d8483b2824ad6d4e821066"
+    },
+    "Test/TestViewProviderLink.py": {
+      "path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/Mod/Test/TestViewProviderLink.py",
+      "bytes": 18791,
+      "sha256": "ed51eb614e0e0d6aabe0cff5e4fe4b349b38e5e5c4ff71838c24a947cc920289"
+    },
+    "FreeCAD-stubs/Base.pyi": {
+      "path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/lib/python3.13/site-packages/FreeCAD-stubs/Base.pyi",
+      "bytes": 79604,
+      "sha256": "4ad03270ec588c50ef04f94d37642f2f2bbc8c1db8bc04d198904de387871766"
+    },
+    "FreeCAD-stubs/__init__.pyi": {
+      "path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/lib/python3.13/site-packages/FreeCAD-stubs/__init__.pyi",
+      "bytes": 86401,
+      "sha256": "054c14a236639cd0157d62d2103f8156965cd4bc65a297beba8ba5fad683843b"
+    },
+    "Part-stubs/__init__.pyi": {
+      "path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/lib/python3.13/site-packages/Part-stubs/__init__.pyi",
+      "bytes": 297123,
+      "sha256": "20f9f6d3d30b251d0572dd703ae5820a0b855e6becd5ce15086039684a110e66"
+    }
+  },
+  "constructor_proofs": [
+    {
+      "file": "src/Base/MatrixPyImp.cpp",
+      "lines": [
+        63,
+        92
+      ],
+      "fact": "App.Matrix() creates identity;16 optional numbers are parsed in row order a11,a12,\u2026a44."
+    },
+    {
+      "file": "src/Base/RotationPyImp.cpp",
+      "lines": [
+        105,
+        116
+      ],
+      "fact": "App.Rotation(App.Matrix) passes matrix to Rotation.setValue."
+    },
+    {
+      "file": "src/Base/PlacementPyImp.cpp",
+      "lines": [
+        109,
+        122
+      ],
+      "fact": "App.Placement(App.Vector,App.Rotation) explicitly sets position and rotation."
+    }
+  ],
+  "safe_rigid_recipe": [
+    "m=App.Matrix()",
+    "Set m.A11\u2026m.A33 from row/column coefficients of Rcad; retain homogeneous identity row/column.",
+    "rotation=App.Rotation(m)",
+    "placement=App.Placement(App.Vector(*translation_CAD_mm),rotation)",
+    "link=doc.addObject(\"App::Link\", name)",
+    "link.LinkedObject=prototype",
+    "link.LinkTransform=False; link.Scale=1",
+    "link.Placement=placement"
+  ],
+  "Link_semantics": {
+    "LinkedObject_assignment": "Bundled CommandInsertLink.py407\u2013421; bundled TestViewProviderLink.py301\u2013313.",
+    "Placement_LinkPlacement": "Link.cpp1878\u20131890 synchronizes the two property values. Do not multiply both as independent transforms.",
+    "LinkTransform_false": "Link.cpp1697\u20131747 passes linkTransform() to the target getSubObject/getLinkedObject transform argument; False excludes target own placement. Link own placement is accumulated by extensionGetLinkedObject.",
+    "display_property": "Link.cpp2184\u20132194 hides Placement when LinkTransformTrue and hides LinkPlacement when False.",
+    "scaling": "Link.cpp1395\u20131421 applies Scale/ScaleVector separately; bounded rigid assembly should require1/no reflected/nonuniform scaling.",
+    "reference_geometry": "Local prototypes have identity placement; source geometry is convertedFRD->CAD with S once. Then Rcad=S*Rfrd*S,tcad=S*tfrd gives S*(Rfrd*x_local+tfrd)."
+  },
+  "mass_properties": {
+    "source": "TopoShapeSolidPyImp.cpp104\u2013131 calls BRepGProp.VolumeProperties then GProp.Mass/CentreOfMass/MatrixOfInertia with no density supplied.",
+    "units": "GProp.Mass is geometric volume for VolumeProperties at density1, not physical kg. Matrix is central geometric volume inertia in length^5.",
+    "basis": "OCCT8.0.1 GProp docs; installed library names include libTKMath.8.0.1.dylib. No new OCC API execution claimed.",
+    "native_verification_pending": "Verify actual property names/type dispatch, unit conversion and offdiagonal signs using a rotated asymmetric primitive before claiming native mass-property agreement."
+  },
+  "clearance": {
+    "api": "shape.distToShape(other_shape) -> (distance_mm,vector_pairs,infos); shape.common(other_shape) gives intersection shape for overlap-volume check.",
+    "source": "TopoShapePyImp.cpp2397\u20132425 + installed Part-stubs1677ff.",
+    "parallelism": "distToShape calls BRepExtrema_DistShapeShape.SetMultiThread(true); one calling process is not a proven single-thread kernel query.",
+    "bounded_policy": "Explicit selected pairs only, <=32 prospective pairs; distinguish distance0 touching/overlap with positive common volume; report tolerance and failed/unsupported geometry, no all-aircraft blind scan."
+  }
+}

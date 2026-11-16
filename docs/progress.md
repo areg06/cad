@@ -2664,3 +2664,43 @@ allowable, higher-mode analytical verification, general stiffness-rank certifica
 GCI or engine-life/thermal-stress/fatigue/creep/flutter claim. Optional preview
 rendering remains PENDING. Next eligible prompt: **34** — assemblies, mass and
 balance. Continue independent implementation; no new heavy job at pressure2.
+
+
+## Prompt34 - Implement assemblies, mass and balance
+
+Status: **PENDING** native/API save/reopen, visual and memory evidence. Read
+progress/decisions/scope/contracts and exact playbook page39 after33 PASS
+804ac8a. Optional33 PNG previews remain separately PENDING; no renderer ran.
+
+Implemented independent AircraftAssembly1 beside preserved legacy Project2: typed
+editable primitive definitions, separate physical instances/rigid transforms,
+shared/independent identities, sourced single-mode mass/density with explicit
+instance precedence, missing-input visibility, SI CG and central/origin inertia.
+Point/cube two-mass and rotated corner-box fixtures PASS with independent answers.
+A proposed CAD-frame demo was physically converted to FRD with corner-origin
+shifts/tensor conjugation; original proposal retained. Demo7definitions/10instances
+has known subtotal1.55kg and an unresolved sensor; full properties unavailable.
+
+Added assembly requests on the shared serialized dispatcher, native App::Link
+adapter/panel, transactional updates, matched native/JSON storage, explicit pair
+clearance, lazy prototype mesh cache and source/host-pinned bounded console harness.
+Prototype coordinates are numeric localFRD; linkS*R/S*t converts once, without
+reusing an existing baked wing. Installed-version Link/matrix/placement and
+central geometric inertia source proofs are retained.
+
+All16 focused portable tests PASS: independent mass/CG/inertia/frames, shared
+vs independent edits, missing/source/unit checks, strict JSON identity roundtrip,
+byte-pair storage (SYNTHETIC native bytes only), and no-CAD thread/pressure refusal.
+These are not a live native assembly pass. Native console/macro and Terra visual
+checks remain UNRUN. Native plan must be registered/committed before execution;
+actual normal1 is required. No physical/flight-ready or larger-capacity claim.
+See docs/assemblies.md and benchmarks/assembly/selection.json. Next eligible34.
+
+
+34 preregistration checks: focused18 portable/SYNTHETIC checks PASS; full382-test
+developer suite PASS in42.061s, with no native CAD process. Final syntax covers
+all current Python/37macros at Python3.10 grammar; Ruff lint/format pass. A native
+common-density compound fixture additionally checks M5kg/CG(.4,1.2,0)m and
+ICG diagonal(4.8+1/120,1.2+1/30,6+1/30),Ixy2.4kgm² against independent
+kernel integration. Actual native plan/source registration precedes the next
+preflight. Native/API and Terra GUI checks remain UNRUN at this checkpoint.

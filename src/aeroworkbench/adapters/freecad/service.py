@@ -1,5 +1,16 @@
 """Compose the one command path used by the GUI and future transports."""
 
+from aeroworkbench.commands.assembly import (
+    CheckAssemblyClearance,
+    CreateAircraftDemo,
+    CreateAssembly,
+    GetAssemblyState,
+    MakeInstanceIndependent,
+    OpenAssembly,
+    SaveAssembly,
+    TessellateAssemblyPart,
+    UpdateAssembly,
+)
 from aeroworkbench.commands.editing import ApplyEdits, Redo, Undo
 from aeroworkbench.commands.exporting import ExportPart
 from aeroworkbench.commands.inspection import Dispatcher
@@ -12,6 +23,7 @@ from aeroworkbench.commands.runtime import (
     RunDiagnostics,
 )
 
+from .assembly import FreeCADAssembly
 from .execution import native_command
 from .runtime import FreeCADRuntime
 
@@ -34,4 +46,21 @@ def create_dispatcher(document_source=None, selection_source=None, **dependencie
     dispatcher.register(ExportPart, "export_part", backend.export_part)
     dispatcher.register(PreparePrint, "prepare_print", backend.prepare_print)
     dispatcher.register(PrepareRender, "prepare_render", backend.prepare_render)
+    assembly = FreeCADAssembly(backend._document)
+    for request, name, handler in (
+        (CreateAircraftDemo, "create_aircraft_demo", assembly.create_demo),
+        (CreateAssembly, "create_assembly", assembly.create),
+        (GetAssemblyState, "get_assembly_state", assembly.get_state),
+        (UpdateAssembly, "update_assembly", assembly.update),
+        (
+            MakeInstanceIndependent,
+            "make_instance_independent",
+            assembly.make_independent,
+        ),
+        (SaveAssembly, "save_assembly", assembly.save),
+        (OpenAssembly, "open_assembly", assembly.open),
+        (CheckAssemblyClearance, "check_assembly_clearance", assembly.clearance),
+        (TessellateAssemblyPart, "tessellate_assembly_part", assembly.tessellate),
+    ):
+        dispatcher.register(request, name, handler)
     return dispatcher

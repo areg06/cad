@@ -14,6 +14,7 @@ from aeroworkbench.domain.recipes import RecipeComponent
 from aeroworkbench.domain.validation import integer, stable_id
 
 if TYPE_CHECKING:
+    from .assembly import AssemblyOutcome
     from .editing import MutationOutcome
     from .exporting import ExportOutcome
     from .persistence import PersistenceOutcome
@@ -185,6 +186,7 @@ class CommandResult:
     status: str
     data: (
         InspectionData
+        | AssemblyOutcome
         | MutationOutcome
         | ExportOutcome
         | PersistenceOutcome

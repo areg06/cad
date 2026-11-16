@@ -28,6 +28,7 @@ COMMANDS = (
     "Aero_RenderPreview",
     "Aero_ShowResults",
     "Aero_ShowCFDQuality",
+    "Aero_ShowAssembly",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -229,6 +230,7 @@ def register_commands():
     ensure_main_thread()
     import FreeCADGui as Gui
 
+    from .assembly_panel import show_assembly
     from .assistant_panel import show_assistant
     from .cfd_panel import show_cfd_quality
     from .export_panel import show_export
@@ -376,6 +378,12 @@ def register_commands():
             "Review saved CFD setup, execution, steady quality and comparison limits",
             "inspect.svg",
             show_cfd_quality,
+        ),
+        _Command(
+            "Aircraft assembly, mass and balance…",
+            "Inspect illustrative rigid assemblies, mass sources, CG and inertia",
+            "wing.svg",
+            show_assembly,
         ),
     )
     existing = set(Gui.listCommands())

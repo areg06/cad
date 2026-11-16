@@ -1448,3 +1448,32 @@ preflight proof. Treat those optional previews separately from numbered-task
 acceptance; do not manufacture a new sequential blocker or loosen the normal1
 heavy-worker guard. Continue34's independent implementation with no heavy
 process while pressure is warning.
+
+
+## 2026-11-16 - Implement34 beside preserved legacy schemas
+
+Use AircraftAssembly1 native/record documents without modifying legacy Project2
+or silently importing baked wings. Start with editable box/X-cylinder submodels,
+rigid App::Links and independent stable definition/instance UUIDs. Making
+independent changes the definition reference while preserving instance identity.
+Typed assembly requests share the existing serialized dispatcher; mutations stay
+on the GUI/main thread in native transactions. Legacy wing/MCP tools keep scope.
+
+Use aircraftFRD/mm model coordinates and SI mass/tensors. Native prototype BREP
+contains numeric localFRD points at identity placement; linkS*R/S*t applies the
+aircraft-to-CAD rotation once. Do not combine this with first bakingS into geometry
+or reapply an existing wing transform. Preserve the CAD demo proposal and explicit
+physical FRD conversion with corner-origin shifts and Ixz sign change.
+
+One input is missing, sourced explicitkg or sourced densitykg/m3; explicit instance
+override wins. Uniform solid distribution is an assumption, not measurement.
+Missing inputs make full M/CG/I unavailable. Refuse unregistered native solids
+rather than display an apparently complete total excluding them. Unit-mass kernel
+geometry validation is separate from physical mass and never fills missing data.
+
+Keep requested-prototype tessellation lazy,8entries/8MiB, shared across instances
+and mass/pose changes; viewport still triangulates. Bound clearance to explicit
+pairs, noting internal kernel threads. Register independent fixtures/tolerances
+and normal1/one-process/120s/1GiB sampled stops/512MiB reserve before native data.
+Measure the10-instance demo, verify fresh-process save/reopen, and use Terra for
+actual visual controls. No flight-ready or hypothetical large-capacity claim.

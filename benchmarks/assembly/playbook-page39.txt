@@ -1,0 +1,34 @@
+ PHASE 8 / AIRCRAFT
+
+
+ 34 / Implement assemblies, mass and balance
+ Prerequisite: 33
+
+
+ COPY INTO CODEX
+ Implement prompt 34. Add an aircraft assembly model with named wing, tail, fuselage, propulsion and
+ payload components. Store component transforms and distinguish geometric instances from
+ independent parts. Preserve identities and editable submodels on save/reopen.
+
+ Implement mass from sourced density or explicit component mass, never both without a clear override
+ rule. Calculate center of gravity and inertia using documented coordinate transforms and the
+ parallel-axis theorem. Include a known two-mass fixture with an independent expected answer and test
+ rotated/transformed components.
+
+ Support visual assembly inspection and geometric clearance checks for the supported shapes. Create a
+ simple demonstration aircraft with clearly labeled illustrative dimensions and masses; do not imply a
+ flight-ready design. Show missing material/mass inputs instead of defaulting them to zero invisibly.
+ Verify save/load, mass updates and CG changes. Keep large assembly tessellation lazy and measure
+ the demonstration project's memory use on my machine.
+
+
+
+  COMPLETION GATE
+  Assembly transforms, mass, center of gravity and inertia pass independent fixture checks.
+ Record PASS / BLOCKED / FAIL with evidence in docs/progress.md before choosing the next eligible prompt.
+
+
+
+
+AEROWORKBENCH / CODEX PROMPT PLAYBOOK / M2 - 8 GB                                                           39
+
