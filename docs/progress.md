@@ -2272,3 +2272,12 @@ c8283992…bef994. Original failed/timed-out cohort, v2 source copies and criter
 remain unchanged.19 focused v3 portable/SYNTHETIC checks PASS before commit;
 the fresh cohort and domain result are stillUNRUN at this checkpoint.
 Overall task31 remainsPENDING; nexteligible31.
+
+Prompt31 independent runtime audit/preparation: original O2 differs from the
+pinned Meson release defaultO3; causal link to3D regression isUNRESOLVED.
+Prospective comparison plan f042d0bd…f26f7 freezes a separate minimal serial
+O3 build, original source/toolchain/profile controls and unchanged short
+regression targets. Six portable/SYNTHETIC preparation checks and static checks
+PASS; no new configure/compiler/native run yet. One-heavy-worker rule keeps
+this build gated until the channel cohort and all descendants exit. Original
+O2 evidence/runtime remain unchanged. Overall task31PENDING; nexteligible31.

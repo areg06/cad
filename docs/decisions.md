@@ -1206,3 +1206,25 @@ configuration, iteration budget, numerical criteria and memory/work/pressure
 controls. The forecast is based on measured runtime and cell counts; it gives no
 guarantee of execution or convergence. Keep run.cfg byte-identical to v2 and
 start a fresh common-code cohort rather than combining partial/revised runs.
+
+## 2026-11-16 - Compare one isolated upstream release-optimization build
+
+Read-only source/build audit establishes a profile difference: the original
+minimal serial SU2 build explicitly used O2; pinned Meson1.8.2 maps SU2's
+upstream release default to O3. This is not an established cause of the3D
+regression mismatch. Register one isolated O3-default build comparison, retaining
+all source, toolchain, optional-feature and numerical controls. Preserve the
+original O2 runtime/receipt and every historical failure; do not switch defaults.
+See the [SU2 build guide](https://su2code.github.io/docs_v7/Build-SU2-Linux-MacOS/)
+and [Meson buildtype mapping](https://mesonbuild.com/Builtin-options.html#details-for-buildtype).
+
+Wait for all channel children to exit before using the sole heavy-worker slot.
+Keep the original1536MiB sampled full descendant-tree build stop, normal
+pressure1, j1 and a shared900s configure/compile deadline. Require1GiB additional
+disk budget plus512MiB reserve; prove fresh owned-child monitoring before
+compile. Audit all2626 release files and complete source/original-prefix
+inventories, exact build-option/compiler-command differences, arm64, SDK15.2,
+dependencies, signature, help and cleanup before accepting a separate receipt.
+The prepared tooling starts no CFD. Only the unchanged2D21-row and3D11-row
+regressions are planned after runtime review; any longer run requires a separate
+capacity/result review. No compiler-flag search or tolerance change is planned.
