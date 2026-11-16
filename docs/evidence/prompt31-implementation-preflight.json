@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "kind": "implementation/preflight checks only; new31CFD/fullmeshdiagnostic stillUNRUN",
+  "registered_commit": "aa5974c",
+  "core": [
+    {
+      "environment": "developer",
+      "python": "3.13.0",
+      "tests_run": 253,
+      "status": "PASS",
+      "evidence": "docs/evidence/prompt31-preflight-core-developer.json"
+    },
+    {
+      "environment": "embedded",
+      "python": "3.13.18",
+      "tests_run": 253,
+      "status": "PASS",
+      "evidence": "docs/evidence/prompt31-preflight-core-embedded.json"
+    },
+    {
+      "environment": "worker",
+      "python": "3.13.0",
+      "tests_run": 253,
+      "status": "PASS",
+      "evidence": "docs/evidence/prompt31-preflight-core-worker.json"
+    }
+  ],
+  "focused_after_preflight": {
+    "Bump_exit_type_guard": "11SYNTHETIC/source testsPASS; tightenedexit0 toactualint0, rejectsbool/float/None/nonzero"
+  },
+  "static": {
+    "Ruff": "PASS",
+    "format": "199PythonfilesPASS"
+  },
+  "UI": {
+    "status": "BLOCKED",
+    "evidence": "docs/evidence/prompt31-gui-blocked-01.json",
+    "prefs_restored": true,
+    "owned_FreeCAD_test_process_exited": true
+  },
+  "pressure_comparison_plan_sha256": "7dddc9615e8f4d2346e6bcae37b81dc08d54ed4838db086b57054ef1445478a5"
+}

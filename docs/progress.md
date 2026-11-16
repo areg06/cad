@@ -2172,3 +2172,21 @@ Next action: freeze reviewed source/config/data/resource proposal, isolated mesh
 verification, unchanged official regression then bounded longer3D run; small
 systematic mesh/domain study feasibility is being inspected independently.
 Next eligible remains31.
+
+Prompt31 preflight continuation: source/reference and both execution/study plans
+were committedaa5974c before any new CFD/full hybrid diagnostic. M6proposal
+0b7253d8…9d3b8/execution6d87377d…a8ef0, Bump2e32daee…5a9a5. Pressure-mapping
+controls7dddc961…478a5 are separately frozen from geometry-only observations,
+before pressure outputs. Pyramid/marker checks now23reader/import tests; new
+isolated M6/Bump profiles and CFD viewer implemented.253core tests PASS in all
+three runtimes;199Python Ruff/format PASS. Bump execution-type guard tightened
+and its11focused tests rerun PASS. These are portable/source/SYNTHETIC checks,
+not newly run CFD evidence.
+
+Native UI check BLOCKED: CUA repeatedly cgWindowNotFound; independent OS flags
+confirm Mac session locked. No CAD document created or changed. Owned test host
+terminated after fresh process-identity observation, original preferences hash/
+mode restored. User unlock question is pending; CLI work continues. The read-only
+panel's actual GUI acceptance remains UNRUN. Native CFD/full mesh stage is still
+UNRUN at this preflight checkpoint; next action is the serial512MiB monitored
+hybrid verifier then exact11iteration pilot. No task31 completion declared.

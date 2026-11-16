@@ -27,6 +27,7 @@ COMMANDS = (
     "Aero_PreparePrint",
     "Aero_RenderPreview",
     "Aero_ShowResults",
+    "Aero_ShowCFDQuality",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -229,6 +230,7 @@ def register_commands():
     import FreeCADGui as Gui
 
     from .assistant_panel import show_assistant
+    from .cfd_panel import show_cfd_quality
     from .export_panel import show_export
     from .panel import show_panel
     from .print_panel import show_print
@@ -368,6 +370,12 @@ def register_commands():
             "Browse verified XFOIL/VSPAERO studies and export their comparison",
             "inspect.svg",
             show_results,
+        ),
+        _Command(
+            "CFD quality and reference evidence…",
+            "Review saved CFD setup, execution, steady quality and comparison limits",
+            "inspect.svg",
+            show_cfd_quality,
         ),
     )
     existing = set(Gui.listCommands())

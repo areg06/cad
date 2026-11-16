@@ -1,0 +1,25 @@
+{
+  "status": "BLOCKED",
+  "kind": "native Computer Use check unavailable in locked Mac session; no GUI pass",
+  "session_lock_observation": {
+    "CGSSessionScreenIsLocked": true,
+    "IOConsoleLocked": true
+  },
+  "CUA_error": "cgWindowNotFound on repeated binding attempts",
+  "manual_UI_checks": "UNRUN",
+  "owned_test_process_cleanup": {
+    "pid": 57473,
+    "SIGTERM_sent_after_fresh_args_starttime_and_group_check": true,
+    "final_ps_exit": 1,
+    "final_ps_output": "",
+    "exited_or_zombie": true,
+    "note": "macOS comm field truncated initial identityprobe; secondprobe usedfullargs. Exittransientinvalidatedstrictidentityloop; freshstat confirmedexit beforefinalrecord."
+  },
+  "preferences": {
+    "restored_sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+    "mode": 420,
+    "state_active": false
+  },
+  "CAD_documents_created_or_mutated": false,
+  "independent_work": "CLI implementation/solver preparation continues; no CFD had run at this UI attempt"
+}
