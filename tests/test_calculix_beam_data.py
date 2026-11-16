@@ -1,13 +1,16 @@
-"""SYNTHETIC documented DAT fields and analytical signals; never a native solve."""
+"""Retained native DAT plus SYNTHETIC fields; tests never execute a solver."""
 
+import hashlib
+import json
 import unittest
+from pathlib import Path
 
 from aeroworkbench.adapters.calculix_beam_data import (
     assess_output,
     fixed_stress_probe,
     parse_dat,
 )
-from aeroworkbench.adapters.calculix_beam_mesh import generate_mesh
+from aeroworkbench.adapters.calculix_beam_mesh import generate_mesh, mesh_from_dict
 from aeroworkbench.domain.structures import (
     IsotropicMaterial,
     RectangularBeam,
@@ -83,6 +86,40 @@ class BeamDataTests(unittest.TestCase):
         self.assertLess(report["equilibrium"]["moment_normalized_L2"], 1e-5)
         self.assertEqual(report["stress"]["native_region_samples"], 16)
         self.assertEqual(report["physical_validation"], "not_validated")
+
+    def test_observed_single_step_prologue_is_strict_not_ignored_text(self):
+        prologue = b"\n S T E P       1\n\n INCREMENT     1\n\n"
+        parsed = parse_dat(prologue + self.raw, self.mesh)
+        self.assertEqual(len(parsed.stresses), 80)
+        for bad in (
+            prologue.replace(b"P       1", b"P       2"),
+            b"INCREMENT 1\n",
+            b"S T E P 1\n",
+            prologue + prologue,
+        ):
+            with self.subTest(prologue=bad), self.assertRaises(ValueError):
+                parse_dat(bad + self.raw, self.mesh)
+
+    def test_actual_failed_first_parser_fixture_replays_without_promoting_job(self):
+        root = Path(__file__).parent / "fixtures/calculix-beam-native"
+        provenance = json.loads((root / "provenance.json").read_text())
+        for name, item in provenance["files"].items():
+            self.assertEqual(
+                hashlib.sha256((root / name).read_bytes()).hexdigest(), item["sha256"]
+            )
+        mesh = mesh_from_dict(
+            json.loads((root / "first-coarse-mesh.json").read_text()), self.beam
+        )
+        data = parse_dat((root / "first-coarse.dat").read_bytes(), mesh)
+        report = assess_output(self.beam, self.material, mesh, data, -1)
+        self.assertEqual(len(data.stresses), 80)
+        self.assertAlmostEqual(
+            report["tip_area_average_displacement_z_m"],
+            -0.00012345360666666668,
+            delta=1e-15,
+        )
+        self.assertEqual(provenance["original_job_state"], "failed")
+        self.assertFalse(provenance["accepted_result_present"])
 
     def test_fixed_physical_probes_are_interpolated_without_extrapolation(self):
         for divisions in ((10, 1, 1), (20, 2, 2), (40, 4, 4)):

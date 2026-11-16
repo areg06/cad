@@ -498,6 +498,37 @@ def _freeze(directory, hashes):
     shutil.copyfile(__file__, destination / "runner.py.txt")
 
 
+def normal_case_outcome(job):
+    """Keep a failed worker's cause before considering accepted-result loading."""
+    job = Path(job)
+    record = _json(job / "record.json")
+    summary = {
+        "status": "FAIL",
+        "state": record["state"],
+        "terminal_reason": record.get("reason"),
+    }
+    if record["state"] != "completed":
+        error_path = job / "work/worker-error.json"
+        if error_path.exists():
+            try:
+                error = _json(error_path)
+                summary["worker_error"] = {
+                    key: str(error.get(key, ""))[:2000]
+                    for key in ("error_type", "error")
+                }
+                summary.update(summary["worker_error"])
+            except (OSError, TypeError, ValueError) as error:
+                summary["worker_error_summary_unavailable"] = str(error)[:2000]
+        return summary, None
+    observed = load_accepted(job)
+    summary.update(
+        status=observed["assessment"]["status"],
+        native_execution=observed["native_execution"],
+        assessment=observed["assessment"],
+    )
+    return summary, observed
+
+
 def run_case(
     directory,
     level,
@@ -609,12 +640,8 @@ def run_case(
             record = _json(job / "record.json")
             report.update(state=record["state"], terminal_reason=record.get("reason"))
             if mode == "normal":
-                observed = load_accepted(job)
-                report.update(
-                    status=observed["assessment"]["status"],
-                    native_execution=observed["native_execution"],
-                    assessment=observed["assessment"],
-                )
+                summary, observed = normal_case_outcome(job)
+                report.update(summary)
             else:
                 report["diagnostic_assertion"] = diagnostic_assessment(job)
                 report["status"] = report["diagnostic_assertion"]["status"]

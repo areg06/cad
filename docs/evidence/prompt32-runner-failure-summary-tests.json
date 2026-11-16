@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.1538974998984486,
+  "tests_run": 9,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_expansion_gate_is_strict_and_missing_metrics_never_admit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_failed_or_unrun_positive_cannot_green_study",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_failed_worker_cause_retained_without_loading_missing_accepted_result",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_fresh_cleanup_queries_only_and_never_signals_persisted_pids",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_preflight_warning_cannot_call_capture_or_manager",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_prospective_plan_requires_explicit_hash_and_unchanged_gates",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_rehashed_cached_green_assessment_cannot_override_raw_dat",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_synthetic_raw_artifact_tamper_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_synthetic_saved_dat_reparsed_without_current_execution_source_guard",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

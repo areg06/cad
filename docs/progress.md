@@ -2456,3 +2456,27 @@ runner bytes, checks accepted raw data independently and records fresh process
 absence. Expansion requires numerical PASS, previous native memory below75%
 of the stop, elapsed below90 s and normal pressure1. First coarse pilot, full
 study and actual negative fixtures are still UNRUN. Next eligible remains32.
+
+Prompt32 first native pilot (27e383fd…6ce95), registered a4001bd/plan1fcc698b…63e723:
+actual ccx exits0 in.01956 s,8,929,280 B child-lifetime peak, normal pressure1;
+all owned PIDs/groups freshly absent and source hashes unchanged. Worker FAILS
+before accepted publication because real DAT starts with STEP1/INCREMENT1
+metadata, not a requested field header. No accepted result exists. The parent
+then reports a missing result file; that secondary error is retained separately.
+
+Preserve the entire first attempt. Parser now accepts only the optional ordered
+single STEP1/INCREMENT1 prologue, still requiring all four complete tables at
+time1 and rejecting unknown/duplicate/wrong-step data. Seven format/parser
+checks PASS, including exact retained native DAT/mesh bytes. Runner now reports
+the actual failed job/worker cause before checking for an accepted result;
+nine qualified runner tests PASS. Physics, input deck and all original numerical
+criteria remain unchanged. New source/runner plan b05f83ca…262412 is registered
+before a fresh retry. Original plan/job are not rewritten or promoted.
+
+Read-only provisional inspection (not acceptance) gives coarse area-average
+tip−.0001234536067 m, EB diagnostic error1.237%, force/moment normalized L2
+2.0001e−5/2.0022e−7 and native region Sxx RMS about7.13e−8. Coarse raw nodal
+displacements are oscillatory; their field accuracy/stability is not established
+by an averaged tip quantity. This is being checked against the documented
+reduced-integration caveat; no cause, full-field validity or tolerance change
+is inferred. Medium/fine/native negative cases remain UNRUN. Nexteligible32.

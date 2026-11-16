@@ -1,0 +1,37 @@
+{
+  "kind": "ACTUAL native CalculiX2.23 output from failed first parser attempt; not an accepted result",
+  "source_job": "tmp/prompt32/coarse-01/jobs/27e383fd-d7a8-475a-9c87-4fbc7ba6ce95",
+  "original_job_state": "failed",
+  "original_worker_error": "DAT data before a known requested header",
+  "native_monitor": {
+    "elapsed_s": 0.019556708983145654,
+    "exit_code": 0,
+    "group": "inherits worker supervisor group",
+    "log_bytes": 2219,
+    "max_sampled_footprint_bytes": 5243432,
+    "max_sampled_rss_bytes": 8732672,
+    "memory_hard_cap": false,
+    "memory_stop_threshold_bytes": 536870912,
+    "peak_basis": "process-wide child maximum; one solver child per production worker",
+    "pid": 69942,
+    "pressure_flags_seen": [
+      1
+    ],
+    "pressure_monitor": "Darwin sysctl dispatch flag",
+    "process_child_lifetime_max_rss_bytes": 8929280,
+    "status": "executed_not_yet_numerically_validated"
+  },
+  "accepted_result_present": false,
+  "files": {
+    "first-coarse.dat": {
+      "bytes": 20080,
+      "sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298"
+    },
+    "first-coarse-mesh.json": {
+      "bytes": 3664,
+      "sha256": "5642c7e2b18a65929ee4a4aa143b6b6e291e4a876252c08b4c86c1579293d415"
+    }
+  },
+  "observed_format": "Optional ordered single STEP1/INCREMENT1 prologue before the four final-time tables",
+  "scientific_qualification": "Coarse errors are diagnostic only. Raw nodal displacement oscillations are retained; no field stability or physical validation claim."
+}

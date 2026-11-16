@@ -239,6 +239,36 @@ class StructuralRunnerTests(unittest.TestCase):
         capture.assert_not_called()
         manager.assert_not_called()
 
+    def test_failed_worker_cause_retained_without_loading_missing_accepted_result(self):
+        job = self.root / "failed-native-parser"
+        (job / "work").mkdir(parents=True)
+        write_json(
+            job / "work/worker-error.json",
+            {
+                "error_type": "ValueError",
+                "error": "DAT data before a known requested header",
+            },
+        )
+        for state in ("failed", "timed_out", "cancelled", "interrupted"):
+            write_json(
+                job / "record.json", {"state": state, "reason": "adapter_exit_1"}
+            )
+            with (
+                self.subTest(state=state),
+                patch.object(RUNNER, "load_accepted") as accepted,
+            ):
+                summary, data = RUNNER.normal_case_outcome(job)
+            accepted.assert_not_called()
+            self.assertIsNone(data)
+            self.assertEqual(summary["status"], "FAIL")
+            self.assertEqual(summary["state"], state)
+            self.assertEqual(summary["terminal_reason"], "adapter_exit_1")
+            self.assertEqual(summary["error_type"], "ValueError")
+            self.assertEqual(
+                summary["error"], "DAT data before a known requested header"
+            )
+            self.assertFalse((job / "result.json").exists())
+
     def test_fresh_cleanup_queries_only_and_never_signals_persisted_pids(self):
         job = self.root / "cleanup"
         job.mkdir()

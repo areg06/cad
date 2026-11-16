@@ -1319,3 +1319,19 @@ normal physical exit0. Keep native512 MiB/120 s and parent140 s, diagnostic30/50
 workspace16 MiB. Review the coarse pilot and then medium under a predeclared
 75% memory/90 s/normal-pressure expansion screen. No native run occurred when
 these choices, source hashes and execution plan were registered.
+
+## 2026-11-16 - Preserve32's first native parser failure and retry unchanged physics
+
+The first coarse solve runs successfully but the worker rejects the observed
+STEP1/INCREMENT1 DAT prologue before publication. Add only a strict optional
+single-step prologue parser, test exact native raw bytes and reject unknown,
+duplicate or wrong-step headers. Preserve the failed job/source/plan and never
+promote its output into an accepted result. Fix the separate runner error that
+looked for result.json after a failed job, retaining the actual worker cause.
+Register the changed source/runner hashes in a fresh plan before retry.
+
+Keep all selected geometry/material/load/mesh/quality criteria unchanged. The
+coarse area average is not a full-field stability certificate: large oscillatory
+raw nodal displacements are retained for diagnosis despite small interior stress
+error. Investigate the documented reduced-integration limitation without assigning
+an unproven cause or silently changing the mesh family or acceptance limits.

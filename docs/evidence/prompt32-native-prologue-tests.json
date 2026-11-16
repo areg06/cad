@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.2015537500847131,
+  "tests_run": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_actual_failed_first_parser_fixture_replays_without_promoting_job",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_all_documented_tables_and_consecutive_negative_fields_parse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_balanced_force_without_moment_and_wrong_displacement_cannot_be_green",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_fixed_physical_probes_are_interpolated_without_extrapolation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_missing_duplicate_or_nonfinite_output_cannot_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_observed_single_step_prologue_is_strict_not_ignored_text",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_swapped_gauss_coordinates_are_rejected_before_stress_mapping",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

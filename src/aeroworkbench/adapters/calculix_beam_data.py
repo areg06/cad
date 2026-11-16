@@ -66,11 +66,17 @@ def parse_dat(raw, mesh):
         text = raw.decode("ascii")
     except UnicodeDecodeError as exc:
         raise ValueError("Native DAT must be ASCII") from exc
-    tables, current = {}, None
+    tables, current, prologue = {}, None, []
     for line in text.splitlines():
         if not line.strip():
             continue
         compact = "".join(line.lower().split())
+        if compact in ("step1", "increment1") and not tables:
+            expected = "step1" if not prologue else "increment1"
+            if len(prologue) >= 2 or compact != expected:
+                raise ValueError("Duplicate or unexpected DAT step/increment header")
+            prologue.append(compact)
+            continue
         matched = False
         for name, (prefix, _, _) in HEADERS.items():
             if compact.startswith(prefix):
@@ -97,6 +103,8 @@ def parse_dat(raw, mesh):
         tables[current][key] = tuple(_real(t) for t in values[nids:])
     if set(tables) != set(HEADERS):
         raise ValueError("Missing displacement/reaction/stress/coordinate table")
+    if prologue and prologue != ["step1", "increment1"]:
+        raise ValueError("Incomplete native DAT step/increment header")
     ips = {
         (element, point)
         for element in range(1, len(mesh.elements) + 1)
