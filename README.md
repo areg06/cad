@@ -113,6 +113,7 @@ scaled visual mode shapes and independent conductivity properties.
 The [assembly model](docs/assemblies.md) adds editable primitive definitions,
 physical instances and sourced mass/CG/inertia, with passing independent native
 fixtures and matched [saved examples](examples/aircraft-assembly/README.md).
-Prompt34's final GUI verification remains blocked by the locked Mac session.
+Prompt34's final GUI verification is pending a registered-app retry;
+the first host is closed and its preference/vendor baseline restored.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

@@ -269,8 +269,18 @@ before later startup imports. Effective initial flag/marker/site/env were observ
 in native console phases and the owned GUI startup. No bundle/global-site edit
 was made; no guarantee is inferred for pre-site imports. The native console
 attempts preserve exact preferences and strict deep vendor signature exit0.
-GUI closure/signature/preferences remain pending while the desktop is locked.
+The first GUI closure later exposed244 added bytecode caches and changed global
+preferences after CUA bound an additional default Start window. Full failure
+evidence is retained. Only listed added caches were preserved outside the bundle;
+exact original preferences and strict deep vendor seal are restored/verified.
 
 All382 portable tests pass in developer3.13.0, embedded3.13.18 and worker3.13.0;
 static checks cover236Python sources/37macros. Actual GUI assembly controls and
 demo viewport memory are unrun, distinct from empty-host startup observations.
+
+The raw owned GUI process registered with macOS without a bundle identifier and
+was absent from CUA inventory. It has exited normally, with fresh absence and
+owned command-session exit0. A LaunchServices-based isolated GUI02 plan is
+prepared, not executed. Its actual registration/startup/binding remain unverified;
+memory pressure2 prevents launch even after the desktop unlocked and the user
+closed unused apps. No dependency/version change or larger memory claim follows.

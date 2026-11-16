@@ -1,12 +1,21 @@
 {
-  "GUI": "BLOCKED locked desktop; startup hook PASS; visual/demo memory UNRUN; post-quit checks PENDING",
-  "acceptance_sha256": "62d5bb36378c14d2998fbc2666b3a8183704a61ea76ea738aa5b99182984d6c0",
+  "GUI": "PENDING registered retry; latest actual pressure1; first host closed and baseline restored after retained closure failure",
+  "acceptance_sha256": "533bbf028e101d6da6f8fd3be43d217e3a7247cb25e7c0115aeddf790e7824e3",
   "archive": "examples/aircraft-assembly",
+  "archive_kind": "Historical blocked GUI checkpoint unchanged; latest continuation evidence is separately retained in docs/evidence/prompt34-gui-01 and -02",
   "current_execution_source_unchanged": true,
   "inventory": {
     "bytes": 29275,
     "mode": 420,
     "sha256": "af02a4dc5738b0dfacf6938708a5ae5a85ab7784b8a849135605ad52b32f5c8c"
+  },
+  "later_GUI_continuation": {
+    "current_memory_pressure_level": 1,
+    "current_native_execution_source_unchanged": true,
+    "observed_at_utc": "2026-11-16T16:28:02.024614+00:00",
+    "preceding_artifact_receipt": "docs/evidence/prompt34-gui-01/preceding-artifact-receipt.json",
+    "recovery": "docs/evidence/prompt34-gui-01/baseline-recovery.json",
+    "registered_plan_sha256": "e4253102016bb3d48d04d0c14bc4ec1702c7d8e6c21a8729369900482a1e28d2"
   },
   "new_native_actions": 0,
   "new_process_queries": 0,
@@ -39,7 +48,7 @@
   "schema_version": 1,
   "signals_sent": 0,
   "status": "PASS_RETENTION_AND_RECORDED_EVIDENCE_REPLAY",
-  "task34_status": "BLOCKED",
+  "task34_status": "PENDING",
   "total_bytes": 1293826,
   "total_files": 145
 }

@@ -67,6 +67,24 @@ check the strict vendor seal after safe closure; that final GUI check remains
 pending while prompt34's Mac session is locked. See
 [current GUI evidence](../evidence/prompt34-gui-01/initial-observation.json).
 
+The unlocked34 continuation found that the direct raw host had no bundle ID and
+no CUA inventory surface. `getApp` instead bound a default Start window with
+unsafe item views. Do not call a possibly launching binder unless inventory and
+actual process identity establish the intended surface. The second-window Quit
+was issued before independent ownership verification; that failure is recorded,
+with disabled Save/no save prompt observed and full document inventory unknown.
+The original owned host later exited normally through a freshly revalidated
+NSRunningApplication normal termination request, without forced signals.
+
+After closing all matching hosts, closure checks found244 added bytecode files
+and changed preferences. The exact listed additions were preserved outside the
+bundle and the verified original preferences restored; strict seal and exact
+preference hash/mode now PASS. The initial failure remains in
+[recovery evidence](../evidence/prompt34-gui-01/baseline-recovery.json).
+The next registered-app plan uses documented installed `open` arguments and the
+scoped startup hook, but remains unexecuted at pressure2. Require observed correct
+bundle registration, effective hook and safe profile before CUA model work.
+
 Close generated documents, discard their test changes and quit the host. Then:
 
 ```sh

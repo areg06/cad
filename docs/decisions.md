@@ -1527,3 +1527,35 @@ force-kill a persisted PID, or infer unknown document state. The macro opened
 no document; no complete document inventory was queried. Empty-host baseline
 memory does not satisfy GUI demo memory. Final preferences/vendor integrity
 remain pending until safe closure of the actual owned session.
+
+
+## 2026-11-16 - Recover34's first GUI attempt and prepare a registered launch
+
+Desktop unlock resolves the old external lock blocker; actual warning pressure2
+still blocks opening the assembly or a new GUI workload, including after the
+user reports closing unused apps. Preserve the original numerical PASS results.
+The raw owned process has no bundleID/CUA surface. CUA instead bound a second
+default Start window; Quit occurred before independent ownership verification.
+Record the mistake and observed disabled Save/no prompt, without asserting a
+complete document inventory or successful assembly UI check. Avoid further
+possibly launching getApp calls on an absent surface.
+
+The owned host subsequently exits normally after fresh identity validation.
+Retain its closure FAIL observations: changed global preferences and244 added
+bytecode caches. Preserve changed private prefs in ignored storage, restore only
+from the byte/mode-verified original native03 backup after all hosts are closed,
+and move only individually codesign-listed regular added caches outside the
+bundle. Final exact preferences and strict seal PASS after this repair; never
+rewrite the initial FAIL as a clean first closure.
+
+Prepare a fresh isolated LaunchServices launch using installed documented open
+flags and scoped hook. Treat actual registration and effective startup as unrun.
+open-W ownership is the launcher, not a GUI Popen process group; no persisted-PID
+kills. Require normal1, zero hosts, exact prefs and seal0 before launching; then
+verify actualPID/bundle/config/macro/startup marker and CUA surface before binding.
+Prompt34 stays BLOCKED, nexteligible34. No pressure threshold is loosened.
+
+The subsequent final preparation snapshot observes normal1; the warning blocker
+has cleared. Proceed with registered GUI02 only after another actual normal1
+launch preflight. Mark current34 PENDING during that retry, preserving earlier
+BLOCKED/failure/recovery observations. No observed future startup is assumed.

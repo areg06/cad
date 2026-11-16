@@ -2668,7 +2668,7 @@ balance. Continue independent implementation; no new heavy job at pressure2.
 
 ## Prompt34 - Implement assemblies, mass and balance
 
-Status: **BLOCKED** on the locked macOS session for final GUI verification;
+Status: **PENDING** the registered GUI retry after latest pressure returns1;
 native/API save/reopen and console memory checks PASS. Initial registration: read
 progress/decisions/scope/contracts and exact playbook page39 after33 PASS
 804ac8a. Optional33 PNG previews remain separately PENDING; no renderer ran.
@@ -2825,3 +2825,50 @@ passes for source/docs/evidence excluding six retained raw native `.log` files;
 the unfiltered check flags their original trailing blank line at EOF. Those
 logs remain byte-identical to execution evidence and are deliberately not
 normalized. This is an archive-format observation, not a native/test failure.
+
+
+34 unlocked continuation: fresh16:17:19UTC observation shows desktop unlocked,
+but actual memory pressure2; it remains2 after the user closes unused apps.
+No assembly open/create/edit/tessellation or new planned GUI workload ran.
+CUA instead bound an extra default Start window with unsafe item views, then
+Terra issued Quit before independent ownership validation. Save was disabled,
+no save prompt appeared, and full document inventory was not queried. Preserve
+this ownership-check failure and do not call it an assembly UI observation.
+
+The actual owned raw host78558 has no bundleID and no CUA inventory surface.
+After fresh identity validation, NSRunningApplication normal termination
+returns true; process absent, owned command-session exit0, no matching weekly
+host remains. Strict closure initially FAILS on244 added bytecode files and
+global preferences change to3cf73674…983. Full named failure output is retained.
+
+Recovery PASS: every codesign-listed addition is a regular __pycache__/*.pyc;
+all244files/5,113,951B preserved byte/mode exact in ignored quarantine outside
+the bundle. No sealed resource/signature/security setting changed. Changed
+private prefs retained ignored; original native03 backup verified against
+recorded43a93944…e406/mode420, restored atomically after all hosts closed. Exact
+preferences now match and strict deep vendor seal exit0. See
+evidence/prompt34-gui-01/baseline-recovery.json. The initial FAIL remains intact.
+
+Prepared but UNRUN: registered LaunchServices GUI02 command, exact hook, isolated
+minimal profile, startup-only macro and verified native03 working pair. Plan
+SHA256 e4253102016bb3d48d04d0c14bc4ec1702c7d8e6c21a8729369900482a1e28d2
+at evidence/prompt34-gui-02/launch-plan.json. Installed open-h verifies arguments;
+help exit1 is documentation output, not a launch/test result. Actual registered
+startup/hook/CUA binding remain unverified. No host launch until fresh normal1,
+zero matching processes, original preferences and vendor seal0. No model opened
+by the new plan. Existing382-test three-environment and native03 results remain
+valid with unchanged product source; no numerical suites rerun.
+
+Current **BLOCKED** reason is memory pressure2, replacing the resolved desktop
+lock. First-host closure/preservation is complete after recorded repair. Visual
+assembly controls, panel SaveAs/reopen and actual demo GUI memory remain UNRUN.
+Changed files this continuation: GUI observations/recovery manifest/named seal
+failure and pass, prospective registered launch/macro, guide/environment/profile/
+README/decisions/progress/current acceptance records. Next eligible **34**.
+
+34 final preparation snapshot now observes normal1. The previously blocking
+warning2 has cleared. Register/commit GUI02's prepared plan, then require fresh
+normal1/zero-host/preferences/seal preflight immediately before actual launch.
+Current task state returns **PENDING** while the registered GUI retry proceeds;
+no assembly GUI pass is claimed. Macro Python3.10 syntax-only parse PASS and
+all24 native execution source hashes still match native03. Next eligible34.

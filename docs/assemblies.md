@@ -1,10 +1,11 @@
 # Aircraft assemblies, mass and balance (prompt34)
 
-Status: **BLOCKED on manual GUI verification while macOS is locked**.
+Status: **PENDING the registered GUI retry; latest pressure is normal1**.
 Prerequisite33 PASS is committed804ac8a. Native independent fixtures, native
 save/reopen and console demo memory checks pass. All382 portable tests pass in
 three environments. The visual controls, GUI demo memory and post-quit
-preservation checks remain pending; next eligible prompt is34.
+verification remains pending. The first owned host has closed normally, with
+preferences/vendor integrity restored and verified; next eligible prompt is34.
 
 ## Model, identities and frames
 
@@ -114,3 +115,41 @@ native03 baseline pair is copied under `tmp/prompt34/gui-01`; edit only that
 working copy. Never signal a host solely from its recorded PID or discard
 unknown user documents. The original native attempts and matched model files
 are retained in the [example archive](../examples/aircraft-assembly/README.md).
+
+## Unlocked continuation and recovery
+
+The desktop subsequently unlocked, but fresh pressure measurements remain2,
+including after the user closed unused apps. No assembly workload was started.
+The raw owned host is a regular macOS application with no bundle identifier;
+CUA inventory exposes no corresponding application/window. CUA `getApp` bound a
+second default Start window with Model/property views instead of the isolated
+profile. Terra issued Quit before independently establishing that binding's
+ownership. Save was disabled and no save prompt appeared; complete document
+inventory was not queried. This is an ownership-check failure, not assembly GUI
+acceptance. Do not repeat an auto-launching binding call on an absent surface.
+
+The original owned host then exited normally on a revalidated
+NSRunningApplication terminate request; its command session returned0 and fresh
+queries found no matching host. Strict closure initially failed on244 added
+bytecode caches and the global preferences hash changed. Both observations are
+preserved. Only the individually listed regular `__pycache__/*.pyc` additions
+were retained outside the bundle; no sealed resource/signature/security setting
+was edited. Exact verified original preferences were restored after preserving
+the changed private configuration in an ignored directory. Strict deep seal now
+passes and preference hash/mode match the original. See
+[recovery evidence](evidence/prompt34-gui-01/baseline-recovery.json).
+
+A fresh [registered GUI launch plan](evidence/prompt34-gui-02/launch-plan.json)
+and verified working pair are prepared, **not launched**. Installed `open -h`
+documents `-W/-n/--env/-a/--args`; the new plan supplies the scoped hook and
+isolated profile through LaunchServices. Actual bundle registration, effective
+startup flag and CUA binding must be verified before opening any model. `open -W`
+owns the launcher lifetime, not the LaunchServices GUI child/process group.
+Normal pressure1 and zero matching hosts are required before launch. Visual
+controls, panel SaveAs/reopen and demo GUI memory remain unrun; no repeat of the
+already passing numerical suites is needed unless source changes.
+
+The final preparation check subsequently observes normal pressure1. The next
+registered attempt is eligible after its fresh launch preflight; it remains
+unrun at this checkpoint. A prior warning measurement or this normal snapshot
+must not substitute for the actual prelaunch check.
