@@ -2917,3 +2917,19 @@ Python3.10 scoped source/macro syntax and Ruff lint/format PASS before execution
 native04 and GUI03 remainUNRUN at registration. Native03 remains historicalPASS,
 not a source-current pass for this newly corrected adapter. Preserve full382
 prior matrices separately; final current-source regression is pending.
+
+34 native04 current-source replay **PASS** undere2967b6/registered432641af…708fd7:
+bootstrap85295/.863s, create85298/1.682s, reopen85301/.544s, allownedclosed,
+28sourcefence unchanged, preferences exact and strict seal0. Original numerical
+fixtures/clearances/mass/CG/inertia/save/reopen/cache PASS; added headless visible
+baseline and hidden-instance display persistence/mass inclusion PASS. Console
+has no GUI view providers, so this is not the visual fix acceptance. See
+evidence/prompt34-native04-summary.json. Current full regression stillpending.
+
+Registered GUI03 uses verified native04 working copies; prospective planSHA
+53cfd1e7e25698087b9ed30594f83a87c5e9639d8a16087fa6911410f786bfae
+adds actual headless-visible display, newGUIprototype rendering and savedGUI
+hidden-instance preservation to the prior publicpanel/memory/closure checks.
+Initial GUI02visualFAIL remains the current observed visual result until this
+fresh attempt runs. Require fresh normal1/zerohost/preferences/seal beforelaunch.
+Next eligible34.

@@ -1,0 +1,20 @@
+import sys
+initial_no_bytecode = sys.dont_write_bytecode
+sys.dont_write_bytecode = True
+import os, json, site
+from pathlib import Path
+import FreeCAD as App
+record = {
+    "kind": "GUI startup only; no assembly opened or modified",
+    "pid": os.getpid(), "initial_dont_write_bytecode": initial_no_bytecode,
+    "effective_dont_write_bytecode": sys.dont_write_bytecode,
+    "marker": getattr(sys, "_awb_bytecode_hook", None),
+    "user_site": site.USER_SITE,
+    "env_no_bytecode": os.environ.get("PYTHONDONTWRITEBYTECODE"),
+    "GUI_up": bool(App.GuiUp),
+    "startup_document_count": len(App.listDocuments()),
+}
+work = Path(os.environ["AWB_WORK_DIR"])
+(work / "bootstrap.json").write_text(json.dumps(record, indent=2) + "\n")
+if not (initial_no_bytecode and record["marker"] == "assembly_launch_v1" and App.GuiUp):
+    raise RuntimeError("Unverified GUI startup; do not open assembly")
