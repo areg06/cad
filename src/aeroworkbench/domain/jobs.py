@@ -16,6 +16,7 @@ FRAMES = {frame.value for frame in Frame} | {
     "openvsp_aft_right_up",
     "cfd_aft_right_up",
     "channel_xy_downstream_up",
+    "structural_xyz",
 }
 UNITS = {
     "1",
@@ -23,6 +24,7 @@ UNITS = {
     "mm",
     "m^2",
     "m^3",
+    "m^4",
     "kg",
     "s",
     "K",
@@ -101,6 +103,7 @@ class GeometryStamp:
             "brep",
             "airfoil_coordinates",
             "surface_coordinates",
+            "primitive_solid",
             "synthetic_fixture",
         ):
             raise ValueError("Explicit supported geometry representation required")

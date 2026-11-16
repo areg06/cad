@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "state": "SELECTED_BY_PRIMARY_BEFORE_BEAM_DATA",
+  "recorded_utc": "2026-11-16T04:50:06.932126+00:00",
+  "proposal_sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4",
+  "proposal_bytes": 21071,
+  "geometry_only_audit": {
+    "bytes": 5168,
+    "sha256": "7ed6245b6f37a5060a8748f0234b3172a9b87413a316720b71cb734d3265460d"
+  },
+  "selected_by": "Primary agent /root explicitly selected this exact proposal hash before native beam data.",
+  "selection_evidence": "Parent task instruction approving scientific proposal 7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4 and authorizing frozen benchmark copy.",
+  "repository_HEAD_at_record_creation": "dcdb3758dd32640a71be134080f50f0c597ddc08",
+  "commit_before_run": "Primary records the resulting registration commit in actual case provenance before any beam solve. This pre-commit selection record does not claim to contain its own future commit hash.",
+  "preserved_proposal_status": "The proposal historical status PROPOSED_FOR_PRIMARY_REVIEW_BEFORE_BEAM_SOLVE is preserved byte-for-byte. Selection is established here; it does not mean that the selected protocol is awaiting further scientific selection.",
+  "native_structural_runs_at_selection": 0,
+  "negative_native_cases": "UNRUN",
+  "numerical_acceptance": "UNRUN",
+  "physical_validation": "NOT_VALIDATED",
+  "runtime_metadata_receipt": {
+    "path": "tmp/prompt32/runtime/runtime-receipt.json",
+    "bytes": 21760,
+    "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f",
+    "scope": "Verified version/backend/dependency metadata only; no structural solve or capacity result."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+  "source_archive_sha256": "9c88385c10fb04f5dc6c4e98027a51bebdd8aee3920e05190d6c1dd08357d6e7",
+  "copyright": "CalculiX source, Copyright (C) 1998-2025 Guido Dhondt; GNU GPL version 2.",
+  "license": "../ccx-source-license.txt",
+  "scope": "Exact short source excerpts; line numbers refer to the pinned official 2.23 source archive. These are not executable production code.",
+  "files": [
+    {
+      "source_file": "shape20h.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/shape20h.f",
+      "bytes": 6584,
+      "sha256": "d7a81103709ce8d6c3ec7bbfb2d750e41d613092f50485173c050462033e2c02",
+      "segments": [
+        {
+          "first_line": 19,
+          "last_line": 29,
+          "text": "      subroutine shape20h(xi,et,ze,xl,xsj,shp,iflag)\n!\n!     shape functions and derivatives for a 20-node quadratic\n!     isoparametric brick element. -1<=xi,et,ze<=1\n!\n!     iflag=1: calculate only the value of the shape functions\n!     iflag=2: calculate the value of the shape functions and\n!              the Jacobian determinant\n!     iflag=3: calculate the value of the shape functions, the\n!              value of their derivatives w.r.t. the global\n!              coordinates and the Jacobian determinant\n"
+        },
+        {
+          "first_line": 48,
+          "last_line": 88,
+          "text": "      omr=1.d0-ze\n      opg=1.d0+xi\n      oph=1.d0+et\n      opr=1.d0+ze\n      tpgphpr=opg+oph+ze\n      tmgphpr=omg+oph+ze\n      tmgmhpr=omg+omh+ze\n      tpgmhpr=opg+omh+ze\n      tpgphmr=opg+oph-ze\n      tmgphmr=omg+oph-ze\n      tmgmhmr=omg+omh-ze\n      tpgmhmr=opg+omh-ze\n      omgopg=omg*opg/4.d0\n      omhoph=omh*oph/4.d0\n      omropr=omr*opr/4.d0\n      omgmopg=(omg-opg)/4.d0\n      omhmoph=(omh-oph)/4.d0\n      omrmopr=(omr-opr)/4.d0\n!\n!     shape functions\n!\n      shp(4, 1)=-omg*omh*omr*tpgphpr/8.d0\n      shp(4, 2)=-opg*omh*omr*tmgphpr/8.d0\n      shp(4, 3)=-opg*oph*omr*tmgmhpr/8.d0\n      shp(4, 4)=-omg*oph*omr*tpgmhpr/8.d0\n      shp(4, 5)=-omg*omh*opr*tpgphmr/8.d0\n      shp(4, 6)=-opg*omh*opr*tmgphmr/8.d0\n      shp(4, 7)=-opg*oph*opr*tmgmhmr/8.d0\n      shp(4, 8)=-omg*oph*opr*tpgmhmr/8.d0\n      shp(4, 9)=omgopg*omh*omr\n      shp(4,10)=omhoph*opg*omr\n      shp(4,11)=omgopg*oph*omr\n      shp(4,12)=omhoph*omg*omr\n      shp(4,13)=omgopg*omh*opr\n      shp(4,14)=omhoph*opg*opr\n      shp(4,15)=omgopg*oph*opr\n      shp(4,16)=omhoph*omg*opr\n      shp(4,17)=omropr*omg*omh\n      shp(4,18)=omropr*opg*omh\n      shp(4,19)=omropr*opg*oph\n      shp(4,20)=omropr*omg*oph\n"
+        }
+      ]
+    },
+    {
+      "source_file": "shape8q.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/shape8q.f",
+      "bytes": 7358,
+      "sha256": "626d16d09d2d83a92a05e951d5d2c4f783f48946d44547a8e404bb891f6f3676",
+      "segments": [
+        {
+          "first_line": 19,
+          "last_line": 23,
+          "text": "      subroutine shape8q(xi,et,xl,xsj,xs,shp,iflag)\n!\n!     shape functions and derivatives for a 8-node quadratic\n!     isoparametric quadrilateral element. -1<=xi,et<=1 \n!\n"
+        },
+        {
+          "first_line": 49,
+          "last_line": 70,
+          "text": "!\n      xip=1.d0+xi\n      xim=1.d0-xi\n      xim2=xip*xim\n!\n      etp=1.d0+et\n      etm=1.d0-et\n      etm2=etp*etm\n!\n      xipet=xi+et\n      ximet=xi-et\n!\n!     shape functions\n!\n      shp(4,1)=xim*etm*(-xipet-1.d0)/4.d0\n      shp(4,2)=xip*etm*(ximet-1.d0)/4.d0\n      shp(4,3)=xip*etp*(xipet-1.d0)/4.d0\n      shp(4,4)=xim*etp*(-ximet-1.d0)/4.d0\n      shp(4,5)=xim2*etm/2.d0\n      shp(4,6)=xip*etm2/2.d0\n      shp(4,7)=xim2*etp/2.d0\n      shp(4,8)=xim*etm2/2.d0\n"
+        }
+      ]
+    },
+    {
+      "source_file": "gauss.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/gauss.f",
+      "bytes": 19209,
+      "sha256": "aed2d48b6a63e30894e747a531f6edc32e3cd921338e370902dfb62d8e304df2",
+      "segments": [
+        {
+          "first_line": 13,
+          "last_line": 15,
+          "text": "!     gauss3d1: hex, 1-point integration (1 integration point)\n!     gauss3d2: hex, 2-point integration (8 integration points)\n!     gauss3d3: hex, 3-point integration (27 integration points)\n"
+        },
+        {
+          "first_line": 95,
+          "last_line": 108,
+          "text": "!     the order of the Gauss points in gauss3d2 is important\n!     and should not be changed (used to accelerate the code\n!     for CAX8R axisymmetric elements in e_c3d_th.f)\n!\n      gauss3d2=reshape((/\n     &  -0.577350269189626d0,-0.577350269189626d0,-0.577350269189626d0,\n     &  0.577350269189626d0,-0.577350269189626d0,-0.577350269189626d0,\n     &  -0.577350269189626d0,0.577350269189626d0,-0.577350269189626d0,\n     &  0.577350269189626d0,0.577350269189626d0,-0.577350269189626d0,\n     &  -0.577350269189626d0,-0.577350269189626d0,0.577350269189626d0,\n     &  0.577350269189626d0,-0.577350269189626d0,0.577350269189626d0,\n     &  -0.577350269189626d0,0.577350269189626d0,0.577350269189626d0,\n     &  0.577350269189626d0,0.577350269189626d0,0.577350269189626d0/),\n     &  (/3,8/))\n"
+        }
+      ]
+    },
+    {
+      "source_file": "printout.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/printout.f",
+      "bytes": 25182,
+      "sha256": "ae2b60b4e086846e2833a1d723c37645c0ff6701d2e28dc7e3163d0a4d136f32",
+      "segments": [
+        {
+          "first_line": 117,
+          "last_line": 125,
+          "text": "            write(5,*)\n            if(mi(2).eq.3) then\n              write(5,100) noset(1:ipos-2),ttime+time\n            else\n              write(5,133) noset(1:ipos-2),ttime+time\n            endif\n 100        format(' displacements (vx,vy,vz) for set ',A,\n     &           ' and time ',e14.7)\n 133        format(' displacements (v(i),i=1..ndof) for set ',A,\n"
+        },
+        {
+          "first_line": 135,
+          "last_line": 140,
+          "text": "     &           (prlab(ii)(1:5).eq.'RF  T')) then\n            write(5,*)\n            write(5,102) noset(1:ipos-2),ttime+time\n 102        format(' forces (fx,fy,fz) for set ',A,\n     &           ' and time ',e14.7)\n            write(5,*)\n"
+        },
+        {
+          "first_line": 245,
+          "last_line": 250,
+          "text": "            if(prlab(ii)(1:4).eq.'S   ') then\n              write(5,*)\n              write(5,106) elset(1:ipos-2),ttime+time\n 106          format(    ' stresses (elem, integ.pnt.,sxx,syy,szz,sxy,sx\n     &z,syz) for set ',A,' and time ',e14.7)\n              write(5,*)\n"
+        },
+        {
+          "first_line": 288,
+          "last_line": 294,
+          "text": "            elseif(prlab(ii)(1:4).eq.'COOR') then\n              write(5,*)\n              write(5,139) elset(1:ipos-2),ttime+time\n 139          format(    ' global coordinates (elem, integ.pnt.,x,y,z) f\n     &or set ',A,' and time ',e14.7)\n              write(5,*)\n            elseif(prlab(ii)(1:4).eq.'DUCT') then\n"
+        }
+      ]
+    },
+    {
+      "source_file": "printoutnode.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/printoutnode.f",
+      "bytes": 4894,
+      "sha256": "ed77454fbf771c38ebbb32f0785013dae3585eca50e5cc7b28c646dec0ce4b94",
+      "segments": [
+        {
+          "first_line": 36,
+          "last_line": 42,
+          "text": "      if(prlab(ii)(1:4).eq.'U   ') then\n        if((ntrans.eq.0).or.(prlab(ii)(6:6).eq.'G')) then\n            write(5,'(i10,1p,6(1x,e13.6))') node,\n     &           (v(j,node),j=1,mi(2))\n         elseif(inotr(1,node).eq.0) then\n            write(5,'(i10,1p,6(1x,e13.6))') node,\n     &           (v(j,node),j=1,mi(2))\n"
+        },
+        {
+          "first_line": 94,
+          "last_line": 113,
+          "text": "      elseif(prlab(ii)(1:4).eq.'RF  ') then\n         do j=1,3\n            rftot(j)=rftot(j)+fn(j,node)\n         enddo\n         if(prlab(ii)(5:5).ne.'O') then\n            if((ntrans.eq.0).or.(prlab(ii)(6:6).eq.'G')) then\n               write(5,'(i10,1p,3(1x,e13.6))') node,\n     &              (fn(j,node),j=1,3)         \n            elseif(inotr(1,node).eq.0) then\n               write(5,'(i10,1p,3(1x,e13.6))') node,\n     &              (fn(j,node),j=1,3) \n            else\n               call transformatrix(trab(1,inotr(1,node)),co(1,node),a)\n               write(5,'(i10,1p,3(1x,e13.6),1x,a1)') node,\n     &            fn(1,node)*a(1,1)+fn(2,node)*a(2,1)+fn(3,node)*a(3,1),\n     &            fn(1,node)*a(1,2)+fn(2,node)*a(2,2)+fn(3,node)*a(3,2),\n     &            fn(1,node)*a(1,3)+fn(2,node)*a(2,3)+fn(3,node)*a(3,3),\n     &            local\n            endif\n         endif\n"
+        }
+      ]
+    },
+    {
+      "source_file": "printoutint.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/printoutint.f",
+      "bytes": 20900,
+      "sha256": "b027741cab1b418d4bacfeb94c6f7d198462c80b7ab1d69082cb2f01544bbd0c",
+      "segments": [
+        {
+          "first_line": 184,
+          "last_line": 201,
+          "text": "c      if((lakon(nelel)(4:5).eq.'8R').or.\nc     &   (lakon(nelel)(1:1).eq.'F')) then\n      if(lakon(nelel)(4:5).eq.'8R') then\n         mint3d=1\n      elseif(lakon(nelel)(4:7).eq.'20RB') then\n         if((lakon(nelel)(8:8).eq.'R').or.\n     &      (lakon(nelel)(8:8).eq.'C')) then\n            mint3d=50\n         else\n            call beamintscheme(lakon(nelel),mint3d,ielprop(nelel),prop,\n     &           null,xi,et,ze,weight)\n         endif\n      elseif((lakon(nelel)(4:4).eq.'8').or.\n     &       (lakon(nelel)(4:6).eq.'20R')) then\n         if(lakon(nelel)(7:8).eq.'LC') then\n            mint3d=8*nlayer\n         else\n            mint3d=8\n"
+        },
+        {
+          "first_line": 224,
+          "last_line": 247,
+          "text": "!     output in the local system (if needed)\n!\n      if((iorien.ne.0).or.(prlab(ii)(1:4).eq.'COOR')) then\n         if(lakon(nelel)(4:4).eq.'2') then\n            nope=20\n         elseif(lakon(nelel)(4:4).eq.'8') then\n            nope=8\n         elseif(lakon(nelel)(4:5).eq.'10') then\n            nope=10\n         elseif(lakon(nelel)(4:4).eq.'4') then\n            nope=4\n         elseif(lakon(nelel)(4:5).eq.'15') then\n            nope=15\n         elseif(lakon(nelel)(4:4).eq.'6') then\n            nope=6\n         endif\n!\n         do j=1,nope\n            konl=konf(indexe+j)\n            do k=1,3\n               xl(k,j)=co(k,konl)\n            enddo\n         enddo\n!\n"
+        },
+        {
+          "first_line": 266,
+          "last_line": 272,
+          "text": "            elseif((lakon(nelel)(4:4).eq.'8').or.\n     &             (lakon(nelel)(4:6).eq.'20R'))\n     &              then\n               if(lakon(nelel)(7:8).ne.'LC') then\n                  xi=gauss3d2(1,j)\n                  et=gauss3d2(2,j)\n                  ze=gauss3d2(3,j)\n"
+        },
+        {
+          "first_line": 348,
+          "last_line": 374,
+          "text": "            elseif(lakon(nelel)(1:4).eq.'F3D6') then\n               xi=gauss3d14(1,j)\n               et=gauss3d14(2,j)\n               ze=gauss3d14(3,j)\n               weight=weight3d14(j)\n            endif\n!\n            if(nope.eq.20) then\n               call shape20h(xi,et,ze,xl,xsj,shp,iflag)\n            elseif(nope.eq.8) then\n               call shape8h(xi,et,ze,xl,xsj,shp,iflag)\n            elseif(nope.eq.10) then\n               call shape10tet(xi,et,ze,xl,xsj,shp,iflag)\n            elseif(nope.eq.4) then\n               call shape4tet(xi,et,ze,xl,xsj,shp,iflag)\n            elseif(nope.eq.15) then\n               call shape15w(xi,et,ze,xl,xsj,shp,iflag)\n            else\n               call shape6w(xi,et,ze,xl,xsj,shp,iflag)\n            endif\n!\n            do k=1,3\n               coords(k,j)=0.d0\n               do l=1,nope\n                  coords(k,j)=coords(k,j)+xl(k,l)*shp(4,l)\n               enddo\n            enddo\n"
+        },
+        {
+          "first_line": 398,
+          "last_line": 404,
+          "text": "!\n            if(iorien.eq.0) then\nc               write(*,'(i10,1x,i3,1p,6(1x,e13.6))') nelem,j,\nc     &              (stx(k,j,nelel),k=1,6)\n               write(5,'(i10,1x,i3,1p,6(1x,e13.6))') nelem,j,\n     &              (stx(k,j,nelel),k=1,6)\n            else\n"
+        },
+        {
+          "first_line": 629,
+          "last_line": 635,
+          "text": "      elseif(prlab(ii)(1:4).eq.'COOR') then\n         do j=1,mint3d\n            write(5,'(i10,1x,i3,1p,3(1x,e13.6))') nelem,j,\n     &           (coords(k,j),k=1,3)\n         enddo\n      endif\n!\n"
+        }
+      ]
+    }
+  ]
+}

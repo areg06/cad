@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "classification": "geometry-only arithmetic from prospective source mesh; no native structural output",
+  "proposal_sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4",
+  "levels": [
+    {
+      "name": "coarse",
+      "native_GP_grid_shape": [
+        20,
+        2,
+        2
+      ],
+      "native_IP_region_count": 16,
+      "fixed_probe_geometry": [
+        {
+          "target_m": [
+            0.5,
+            0,
+            0.005
+          ],
+          "brackets": [
+            {
+              "lower_m": 0.4788675134594813,
+              "upper_m": 0.5211324865405187,
+              "fraction": 0.5
+            },
+            {
+              "lower_m": -0.00577350269189626,
+              "upper_m": 0.005773502691896261,
+              "fraction": 0.49999999999999994
+            },
+            {
+              "lower_m": -0.00577350269189626,
+              "upper_m": 0.005773502691896261,
+              "fraction": 0.9330127018922191
+            }
+          ],
+          "all_weights_nonnegative": true,
+          "extrapolation": false
+        },
+        {
+          "target_m": [
+            0.5,
+            0,
+            -0.005
+          ],
+          "brackets": [
+            {
+              "lower_m": 0.4788675134594813,
+              "upper_m": 0.5211324865405187,
+              "fraction": 0.5
+            },
+            {
+              "lower_m": -0.00577350269189626,
+              "upper_m": 0.005773502691896261,
+              "fraction": 0.49999999999999994
+            },
+            {
+              "lower_m": -0.00577350269189626,
+              "upper_m": 0.005773502691896261,
+              "fraction": 0.06698729810778081
+            }
+          ],
+          "all_weights_nonnegative": true,
+          "extrapolation": false
+        }
+      ]
+    },
+    {
+      "name": "medium",
+      "native_GP_grid_shape": [
+        40,
+        4,
+        4
+      ],
+      "native_IP_region_count": 64,
+      "fixed_probe_geometry": [
+        {
+          "target_m": [
+            0.5,
+            0,
+            0.005
+          ],
+          "brackets": [
+            {
+              "lower_m": 0.48943375672974065,
+              "upper_m": 0.5105662432702593,
+              "fraction": 0.5
+            },
+            {
+              "lower_m": -0.00211324865405187,
+              "upper_m": 0.00211324865405187,
+              "fraction": 0.5
+            },
+            {
+              "lower_m": 0.00211324865405187,
+              "upper_m": 0.00788675134594813,
+              "fraction": 0.5
+            }
+          ],
+          "all_weights_nonnegative": true,
+          "extrapolation": false
+        },
+        {
+          "target_m": [
+            0.5,
+            0,
+            -0.005
+          ],
+          "brackets": [
+            {
+              "lower_m": 0.48943375672974065,
+              "upper_m": 0.5105662432702593,
+              "fraction": 0.5
+            },
+            {
+              "lower_m": -0.00211324865405187,
+              "upper_m": 0.00211324865405187,
+              "fraction": 0.5
+            },
+            {
+              "lower_m": -0.00788675134594813,
+              "upper_m": -0.00211324865405187,
+              "fraction": 0.5
+            }
+          ],
+          "all_weights_nonnegative": true,
+          "extrapolation": false
+        }
+      ]
+    },
+    {
+      "name": "fine",
+      "native_GP_grid_shape": [
+        80,
+        8,
+        8
+      ],
+      "native_IP_region_count": 512,
+      "fixed_probe_geometry": [
+        {
+          "target_m": [
+            0.5,
+            0,
+            0.005
+          ],
+          "brackets": [
+            {
+              "lower_m": 0.49471687836487027,
+              "upper_m": 0.5052831216351297,
+              "fraction": 0.5000000000000027
+            },
+            {
+              "lower_m": -0.001056624327025935,
+              "upper_m": 0.001056624327025935,
+              "fraction": 0.5
+            },
+            {
+              "lower_m": 0.003943375672974066,
+              "upper_m": 0.006056624327025936,
+              "fraction": 0.4999999999999996
+            }
+          ],
+          "all_weights_nonnegative": true,
+          "extrapolation": false
+        },
+        {
+          "target_m": [
+            0.5,
+            0,
+            -0.005
+          ],
+          "brackets": [
+            {
+              "lower_m": 0.49471687836487027,
+              "upper_m": 0.5052831216351297,
+              "fraction": 0.5000000000000027
+            },
+            {
+              "lower_m": -0.001056624327025935,
+              "upper_m": 0.001056624327025935,
+              "fraction": 0.5
+            },
+            {
+              "lower_m": -0.006056624327025935,
+              "upper_m": -0.003943375672974065,
+              "fraction": 0.5
+            }
+          ],
+          "all_weights_nonnegative": true,
+          "extrapolation": false
+        }
+      ]
+    }
+  ],
+  "native_structural_runs": 0,
+  "analytic_stress_sign_check": "With downward force, v3 isnegative, curvature v3_second=\u2212P(L\u2212x)/(EI), axialstrain=\u2212z*v3_second, so Sxx ispositiveatpositiveZ."
+}

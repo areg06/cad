@@ -2420,3 +2420,39 @@ observed strict deep signature exit0 afterward. Source native/manifest and
 preferences remain unchanged. See evidence/prompt31-gui-02/{observation,closure}.json.
 This clears the actual panel-observation limitation; all CFD numerical failures
 remain. Prompt32 is still PENDING and no structural solve has run.
+
+### Prompt 32 pre-execution registration
+
+Selected protocol7e242942…6984a4 fixes a1×.02×.02 m homogeneous beam,
+E200 GPa/ν.3/density7850 kg/m³ as mathematical verification inputs, Fz−1 N,
+full root clamp and consistent quadratic tip traction. C3D20R meshes have
+10/80/640 elements and128/621/3665 nodes. Independent EB predicts−.000125 m
+tip displacement and support Fz+1 N/My−1 N·m. Fine EB error≤1%, medium/fine
+change≤.5%, interior stress region/probe errors≤5%, and normalized force/moment
+residuals≤1e−4 were selected before native data. All criteria remain unchanged.
+
+The source-backed native ccx2.23 arm64 metadata probe succeeds with expected
+exit201, no job files and fresh cleanup; this is not a beam solve. Pinned runtime
+receipt90e4c553…26729f binds seven numerical images/dependency aliases and
+SPOOLES evidence. Source build flags are not invented. The current vendor seal
+has separately passed after the unlocked GUI recovery.
+
+Implemented host-free beam/material/analytical/rank checks; bounded affine
+serendipity mesh/group verification; source-compatible input writing plus an
+independent parser; strict native DAT U/RF/S/COORD parsing and equilibrium/stress
+screens; immutable capture/provenance, isolated worker and dedicated invalid-
+setup diagnostic adapter. Structural frame/primitive and m⁴ quantities extend
+the job contracts without changing the CAD frame model.52 focused portable or
+SYNTHETIC checks and the separate no-host import check PASS. These are not FE
+solutions. Native input F20.0 token-width limits are handled before execution;
+decoded input rounding stays within the original1e−12 geometry/load bounds.
+
+The separate negative plan afd742c5…1e3f7 removes only the coarse clamp or
+material definitions. Diagnostic assertion success can never publish an accepted
+beam result, including native exit0. Native budgets are512 MiB/120 s, parent140 s;
+diagnostic30/50 s. Trusted workspace16 MiB is limited to these adapters. The
+public runner requires the pinned execution plan1fcc698b…63e723, freezes source/
+runner bytes, checks accepted raw data independently and records fresh process
+absence. Expansion requires numerical PASS, previous native memory below75%
+of the stop, elapsed below90 s and normal pressure1. First coarse pilot, full
+study and actual negative fixtures are still UNRUN. Next eligible remains32.

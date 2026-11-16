@@ -1291,3 +1291,31 @@ systematic mesh levels, explicit load/support groups and tolerances before any
 solver data. Material values are verification inputs with units/source, not
 printed-part strength allowables. Final element/geometry/load/tolerance choices
 remain unresolved at this preparation checkpoint.
+
+## 2026-11-16 - Register32's beam, numerical criteria and diagnostic profiles
+
+Approve protocol7e242942…6984a4 and preserve its exact bytes before any FE data:
+SI1×.02×.02 m solid, E200 GPa/ν.3/ρ7850 chosen homogeneous material, downward1 N,
+full translation clamp, three C3D20R meshes10/80/640 elements. Use the consistent
+quadratic end-face traction and its work-conjugate tip area average. Require
+force and moment equilibrium, fine EB displacement error≤1%, medium/fine
+change≤.5% and interior/fixed-probe stress error≤5%. No allowable strength or
+physical validation follows. Preserve local clamp/load stress peaks as mesh
+diagnostics; never substitute their maximum for converged physical stress.
+
+Use actual U/RF/S/COORD tables from documented2.23; COORD is original geometry.
+Cross-check Gauss locations before stress mapping and preserve the distinct
+Gauss/corner order. Input real tokens are limited by F20.0; serialize within that
+width and verify decoded rounding, rather than truncate a generic17-digit form.
+Native C3D20R continuation is15+5 node IDs; NSET has at most16 entries per line.
+The separate negative plan allows only coarse boundary/material block removal,
+with dedicated diagnostic registration and unconditional publication refusal.
+An expected-failure assertion is not a passing structural solution.
+
+The verified bundled native executable avoids a new install/build. Apply all
+serial thread controls directly in the isolated worker and retain runtime image
+hashes, source-backed API evidence and version-probe exit201 separately from
+normal physical exit0. Keep native512 MiB/120 s and parent140 s, diagnostic30/50 s,
+workspace16 MiB. Review the coarse pilot and then medium under a predeclared
+75% memory/90 s/normal-pressure expansion screen. No native run occurred when
+these choices, source hashes and execution plan were registered.

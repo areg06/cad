@@ -1,0 +1,14 @@
+{
+  "status": "PASS_RUNTIME_IDENTITY_ONLY",
+  "runtime_receipt_sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f",
+  "version_probe_sha256": "1f771ddce854a0f6bea74e8f68f2d893ce4072c0b98d97cba96132455360c5e7",
+  "whole_app_admission_after_GUI_recovery": {
+    "evidence": "docs/evidence/prompt31-gui-02/closure.json",
+    "sha256": "80155258894378a8c5478378a38529f95fa63d2468a3a63cebca604779f5cde9",
+    "strict_deep_exit_code": 0
+  },
+  "native_structural_solve": "UNRUN",
+  "actual_structural_resource_capacity": "UNMEASURED",
+  "physical_validation": "not_validated",
+  "qualification": "Earlier raw runtime receipt contains historical seal observations; current recovery proof is separate. No source-build attestation."
+}

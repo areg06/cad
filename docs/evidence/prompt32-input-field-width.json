@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "classification": "Primary-source numeric token-width proof before first beam run",
+  "version": "2.23",
+  "source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+  "source_archive_sha256": "9c88385c10fb04f5dc6c4e98027a51bebdd8aee3920e05190d6c1dd08357d6e7",
+  "source_terms": "GNU GPL version2; source excerpts are covered by the retained ccx-source-license.txt",
+  "finding": "Node coordinates, concentrated loads, isotropic elastic constants and density read only the first20 token characters using Fortran F20.0. Longer Python-valid scientific strings can have a truncated exponent and change native value.",
+  "implementation": "Emit14 significant decimal digits in scientific notation, at most20 characters; use13 significant digits only when needed for a3-digit exponent. Strictly reject overwidth real tokens and malformed exponents.",
+  "numeric_admission": "Source coordinates retain the registered absolute1e-12m comparison. Material/load token comparisons allow relative5.1e-13 for serialization rounding; full applied force/moment resultants retain the original absolute1e-12 limits. This is numeric input representation, not a scientific acceptance relaxation.",
+  "misleading_overwidth_example": {
+    "token": "7.850000000000000E+03",
+    "python_value": 7850.0,
+    "native_first20_characters": "7.850000000000000E+0",
+    "value_of_truncated_prefix": 7.85,
+    "admission": "REJECT"
+  },
+  "source_files": [
+    {
+      "source_file": "cloads.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/cloads.f",
+      "bytes": 15669,
+      "sha256": "a63ca5b5c5feacb9da6100c03084042a95487437a09f25451e208ac33c99dcbb",
+      "line_proofs": [
+        {
+          "first_line": 263,
+          "last_line": 273,
+          "text": "          forcval=omega0\n        elseif(textpart(3)(1:1).eq.' ') then\n          forcval=0.d0\n        else\n          read(textpart(3)(1:20),'(f20.0)',iostat=istat) forcval\n          if(istat.gt.0) then\n            call inputerror(inpc,ipoinpc,iline,\n     &           \"*CLOAD%\",ier)\n            return\n          endif\n          if(iaxial.eq.180) forcval=forcval/iaxial\n"
+        }
+      ]
+    },
+    {
+      "source_file": "densitys.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/densitys.f",
+      "bytes": 2821,
+      "sha256": "4ddefb95ea5259c4ea7fef1282145dac91373e70e2572561d0a34d4c400df7ed",
+      "line_proofs": [
+        {
+          "first_line": 71,
+          "last_line": 77,
+          "text": "            return\n         endif\n         read(textpart(1)(1:20),'(f20.0)',iostat=istat) \n     &            rhcon(1,ntmat,nmat)\n         if(istat.gt.0) then\n            call inputerror(inpc,ipoinpc,iline,\n     &           \"*DENSITY%\",ier)\n"
+        },
+        {
+          "first_line": 78,
+          "last_line": 84,
+          "text": "            return\n         endif\n         read(textpart(2)(1:20),'(f20.0)',iostat=istat) \n     &            rhcon(0,ntmat,nmat)\n         if(istat.gt.0) then\n            call inputerror(inpc,ipoinpc,iline,\n     &           \"*DENSITY%\",ier)\n"
+        }
+      ]
+    },
+    {
+      "source_file": "elastics.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/elastics.f",
+      "bytes": 11359,
+      "sha256": "715a0b9b50ef54d1025d637d5a59fc398a823bb4ab344fc9761a25d8f3111f87",
+      "line_proofs": [
+        {
+          "first_line": 100,
+          "last_line": 110,
+          "text": "     &              \"*ELASTIC%\",ier)\n               return\n            endif\n            do i=1,2\n               read(textpart(i)(1:20),'(f20.0)',iostat=istat)\n     &                 elcon(i,ntmat,nmat)\n               if(istat.gt.0) then\n                  call inputerror(inpc,ipoinpc,iline,\n     &                 \"*ELASTIC%\",ier)\n                  return\n               endif\n"
+        }
+      ]
+    },
+    {
+      "source_file": "nodes.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/nodes.f",
+      "bytes": 5636,
+      "sha256": "1ac1780555b4f77c11bbfa6b018ee7decc6c6c210b7d48bcc8122e2a2e43e312",
+      "line_proofs": [
+        {
+          "first_line": 131,
+          "last_line": 165,
+          "text": "        read(textpart(1)(1:10),'(i10)',iostat=istat) i\n        if(istat.gt.0) then\n          call inputerror(inpc,ipoinpc,iline,\n     &         \"*NODE%\",ier)\n          return\n        endif\n        if(n.eq.1) then\n          co(1,i)=0.d0\n        else\n          read(textpart(2)(1:20),'(f20.0)',iostat=istat) co(1,i)\n          if(istat.gt.0) then\n            call inputerror(inpc,ipoinpc,iline,\n     &           \"*NODE%\",ier)\n            return\n          endif\n        endif\n        if(n.le.2) then\n          co(2,i)=0.d0\n        else\n          read(textpart(3)(1:20),'(f20.0)',iostat=istat) co(2,i)\n          if(istat.gt.0) then\n            call inputerror(inpc,ipoinpc,iline,\n     &           \"*NODE%\",ier)\n            return\n          endif\n        endif\n        if(n.le.3) then\n          co(3,i)=0.d0\n        else\n          read(textpart(4)(1:20),'(f20.0)',iostat=istat) co(3,i)\n          if(istat.gt.0) then\n            call inputerror(inpc,ipoinpc,iline,\n     &           \"*NODE%\",ier)\n            return\n          endif\n"
+        }
+      ]
+    }
+  ],
+  "observed_input_only_checks": [
+    {
+      "divisions": [
+        10,
+        1,
+        1
+      ],
+      "deck_bytes": 10078,
+      "input_rounding": {
+        "format": "Scientific 14 significant digits within 20 columns; 13 for long exponents",
+        "maximum_real_token_characters": 20,
+        "maximum_coordinate_abs_error_m": 0.0,
+        "coordinate_comparison_abs_tolerance_m": 1e-12,
+        "maximum_material_relative_error": 0.0,
+        "material_load_relative_tolerance": 5.1e-13,
+        "maximum_nodal_load_abs_error_N": 3.3306690738754696e-15,
+        "force_resultant_abs_error_N": 1.199040866595169e-14,
+        "moment_resultant_abs_error_N_m": 1.199040866595169e-14,
+        "resultant_abs_tolerance": 1e-12
+      },
+      "applied_force_N": [
+        0.0,
+        0.0,
+        -0.999999999999988
+      ],
+      "applied_moment_N_m": [
+        0.0,
+        0.999999999999988,
+        0.0
+      ],
+      "classification": "Geometry/input arithmetic only; no structural solution"
+    },
+    {
+      "divisions": [
+        20,
+        2,
+        2
+      ],
+      "deck_bytes": 50239,
+      "input_rounding": {
+        "format": "Scientific 14 significant digits within 20 columns; 13 for long exponents",
+        "maximum_real_token_characters": 20,
+        "maximum_coordinate_abs_error_m": 0.0,
+        "coordinate_comparison_abs_tolerance_m": 1e-12,
+        "maximum_material_relative_error": 0.0,
+        "material_load_relative_tolerance": 5.1e-13,
+        "maximum_nodal_load_abs_error_N": 3.3306690738754696e-15,
+        "force_resultant_abs_error_N": 1.0880185641326534e-14,
+        "moment_resultant_abs_error_N_m": 1.0880185641326534e-14,
+        "resultant_abs_tolerance": 1e-12
+      },
+      "applied_force_N": [
+        0.0,
+        0.0,
+        -1.0000000000000109
+      ],
+      "applied_moment_N_m": [
+        0.0,
+        1.0000000000000109,
+        0.0
+      ],
+      "classification": "Geometry/input arithmetic only; no structural solution"
+    },
+    {
+      "divisions": [
+        40,
+        4,
+        4
+      ],
+      "deck_bytes": 324423,
+      "input_rounding": {
+        "format": "Scientific 14 significant digits within 20 columns; 13 for long exponents",
+        "maximum_real_token_characters": 20,
+        "maximum_coordinate_abs_error_m": 0.0,
+        "coordinate_comparison_abs_tolerance_m": 1e-12,
+        "maximum_material_relative_error": 0.0,
+        "material_load_relative_tolerance": 5.1e-13,
+        "maximum_nodal_load_abs_error_N": 3.3306690738754696e-16,
+        "force_resultant_abs_error_N": 1.7763568394002505e-15,
+        "moment_resultant_abs_error_N_m": 1.7763568394002505e-15,
+        "resultant_abs_tolerance": 1e-12
+      },
+      "applied_force_N": [
+        0.0,
+        0.0,
+        -1.0000000000000018
+      ],
+      "applied_moment_N_m": [
+        0.0,
+        1.0000000000000018,
+        0.0
+      ],
+      "classification": "Geometry/input arithmetic only; no structural solution"
+    }
+  ],
+  "proposal_sha256_unchanged": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4",
+  "no_native_engines_run": true
+}
