@@ -362,3 +362,16 @@ one unlisted ASCII bytecode addition, of unknown origin; exact-byte quarantine
 outside the bundle and removal of only that addition restores strict seal0 with
 the vendor manifest unchanged. Original preferences/release pair and final50
 sources remain exact. This does not establish cache suppression or physical fit.
+
+
+## Prompt38 independent requirements observations
+
+The family-neutral selection/report boundary uses only the standard library.
+Eight focused checks pass in developer3.13.0, standalone bundled3.13.18 and
+worker3.13.0; one all-package import-boundary check and3-file Python3.10/Ruff
+checks pass. All standalone Python processes use-B/PYTHONDONTWRITEBYTECODE=1.
+No installation, runtime change, CAD GUI, solver job or engine analysis occurs.
+Original preferences/release/saved pairs and prompt37 source50 remain exact;
+strict deep vendor seal exits0. Family/use/method are still missing, so no engine
+resource/capacity or numerical/physical-validity result follows. See
+[requirements](engine-analysis-requirements.md).

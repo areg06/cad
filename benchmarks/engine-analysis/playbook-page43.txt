@@ -1,0 +1,37 @@
+ PHASE 9 / ENGINE BRANCH
+
+
+ 38 / Select and scope the engine physics
+ Prerequisite: 37; my engine family and intended use are required for dependent physics.
+
+
+ COPY INTO CODEX
+ Implement prompt 38 as an engine-analysis requirements gate. Read the current project facts. If I have
+ not selected electric propulsion, piston engine or gas turbine, ask that focused question and record the
+ advanced engine-physics branch as blocked. Continue only independent documentation and
+ adapter-interface work while waiting.
+
+ Once selected, identify primary references, required operating conditions, component data/maps,
+ material-temperature data, boundary conditions and available validation evidence. Propose one narrow
+ first analysis with a documented reference case and resource budget. Separate system-level
+ performance, component flow, thermal loading, structural life and rotor dynamics into distinct future
+ tasks.
+
+ Implement the selected module's typed input/output contract and validation, but do not fabricate missing
+ experimental maps or claim operational limits. Produce an ordered branch-specific backlog with
+ acceptance evidence for each item. Before live model implementation, state precisely which inputs or
+ expert judgments remain required. Do not label placeholders as functioning engine simulation or silently
+ choose an engine family for me.
+
+
+
+  COMPLETION GATE
+  The engine family, first validated analysis and data prerequisites are explicit; unknowns block only
+  that branch.
+ Record PASS / BLOCKED / FAIL with evidence in docs/progress.md before choosing the next eligible prompt.
+
+
+
+
+AEROWORKBENCH / CODEX PROMPT PLAYBOOK / M2 - 8 GB                                                           43
+

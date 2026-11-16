@@ -1,0 +1,27 @@
+{
+  "engine_family": null,
+  "facts": [
+    "Existing aerodynamic adapters cover bounded isolated-section/wing/supplied Euler reference cases",
+    "Existing structural adapters cover bounded beam/modal/thermal/wing-transfer reference cases",
+    "Static display stores no operating data; performance calculator consumes supplied power/efficiency curves",
+    "Execution/provenance/resource contracts are reusable but do not establish engine physics validation",
+    "Current quantity unit allowlist lacks electrical, mass-flow and explicit angular-speed units; extend only for selected method with validation"
+  ],
+  "files_sha256": {
+    "src/aeroworkbench/adapters/calculix_references.py": "b59ee9563e9add576b9037b6d667ee8caee7ad3f926b2797f7c41c22010fd34b",
+    "src/aeroworkbench/domain/engine_display.py": "02783f2e9f4f455557bc330ca6a5cefec51855d7d4175bce945ff8f586dd2c7d",
+    "src/aeroworkbench/domain/jobs.py": "3d8d8da0388e6dec8ae6210d79d4317dc76ca321c971ee394dad90e559070005",
+    "src/aeroworkbench/domain/performance.py": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1",
+    "src/aeroworkbench/workers/contracts.py": "a1123ef5031a7215e3179af8578824d96cc9b4f1ee09b5fa86aa7e8869870dca",
+    "src/aeroworkbench/workers/manager.py": "f313cd624b98f733c543803daa365edae3ce49c5f620052211d74a685d215a44",
+    "src/aeroworkbench/workers/openvsp.py": "fbc8922d3a126d3fafe4f0f3ae5c90d8b3cd40fb764a743094a34bd2c82e5222",
+    "src/aeroworkbench/workers/resources.py": "cfd86cb04630cc87379252c741cb9aebe13f07400b65538ec19ecc8e54aba41d",
+    "src/aeroworkbench/workers/su2.py": "c3b5c0082b3bd701019d2d1b4cf739617f6393f104f3c5e7acb6a78bd1b4fbc1",
+    "src/aeroworkbench/workers/xfoil.py": "81cfc7ba9de4c963d55e0ea008c4e288372a30f9258deb1660cab891af87d50c"
+  },
+  "intended_use": null,
+  "kind": "Read-only accepted-adapter capability audit; no runtime/version change or engine-physics run",
+  "playbook_page43_sha256": "e39b21c84d1264d3e14074edd5f7009cde194f40f85ad9a3bca4a5e1684c83fc",
+  "qualification": "Accepted adapter limitation; no claim about every possible upstream solver capability",
+  "status": "NO_ACCEPTED_ENGINE_PHYSICS_ADAPTER"
+}

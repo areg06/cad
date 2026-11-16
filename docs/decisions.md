@@ -1779,3 +1779,27 @@ acceptance establishes no operating RPM, ratings, material allowables, fatigue
 life, physical fit or manufacturing validity. Prompt38 must obtain the user's
 family/intended use; only independent requirements/interface work may proceed
 while that dependent branch is blocked. No family is selected implicitly.
+
+
+## 2026-11-17 - Keep38 blocked on the actual engine choice
+
+Prompt38/page43 explicitly requires asking for the missing family and intended
+use. Ask those focused questions once and preserve the unresolved selection while
+waiting. This does not reopen authorization for the sequential work. Do not infer
+a gas turbine from the display, choose a family from installed solvers or treat
+the question UI's default option as an answer.
+
+Implement only the independent strict selection/report boundary and requirements
+documentation. Both nullable choices and their provenance are explicit; even a
+complete selection remains blocked pending a narrow method/reference/data gate.
+No engine adapter is registered and no numerical prediction can be produced by
+this interface. Existing accepted aero/structural adapters and supplied-power
+arithmetic are not accepted engine simulation. Review units and actual dependencies
+only for the selected method, without promoting upstream source capabilities.
+
+The family-specific analysis, sources, typed numerical contract, validation case,
+resource budget and backlog are unresolved inputs, not decisions made here.
+Eight focused checks pass in all3runtimes, the import-boundary check and3-file
+static checks pass, and original preferences/release/source preservation plus
+strict seal0 pass. These independent checks do not complete prompt38's selection
+gate. Keep38 BLOCKED and39 pending until required inputs arrive.

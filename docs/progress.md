@@ -103,7 +103,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 35 | Map aerodynamic loads to structures | PASS |
 | 36 | Add bounded performance and stability studies | PASS |
 | 37 | Build engine display components | PASS |
-| 38 | Select and scope the engine physics | PENDING |
+| 38 | Select and scope the engine physics | BLOCKED |
 | 39 | Add bounded parameter sweeps | PENDING |
 | 40 | Implement constrained design optimization | PENDING |
 | 41 | Package for macOS and document upgrades | PENDING |
@@ -3378,3 +3378,46 @@ All earlier attempts/metadata remain exact in place/history;42private configs an
 verifies every final inventory size/mode/hash, no links/config/cache payloads,
 and all12 acceptance evidence hashes. Packaging adds no tests/native actions.
 Current receipt: evidence/prompt37-artifacts-current.json. Next eligible38.
+
+## Prompt 38 - Engine-analysis requirements gate
+
+Date:2026-11-17 local. Status: **BLOCKED on required user inputs**; independent
+requirements/interface work PASS. Prerequisite37 PASS, acceptance commit4c78883.
+Read current progress/decisions/scope/environment and the actual PDF page43.
+Engine family and intended use remain absent. The focused questions were asked;
+no answer, preselected UI option or elapsed time constitutes a selection. This
+is a missing-data gate, not a repeated permission request.
+
+Changed files: domain/engine_requirements.py supplies immutable typed family/use/
+selection-provenance and report contracts; scripts/check_engine_requirements.py
+inspects strict bounded JSON without host/solver launches or file writes.
+benchmarks/engine-analysis retains all-null actual selection, exact playbook text
+and file-hashed accepted-capability audit. docs/engine-analysis-requirements.md
+records the blocker, future adapter boundary and separate discipline/data gates;
+README/environment/decisions and evidence records document the limited work.
+
+Observed checks:
+
+- 8focused portable tests PASS in developer3.13.0, embedded3.13.18 and worker3.13.0,
+  zero errors/failures/skips. Actual child processes here are bounded requirements
+  CLI probes, not physics workers; partial/evidenced choices never imply a model.
+- 1all-package import-boundary check PASS with host/GUI/scientific modules forbidden.
+- 3newPython files pass Python3.10 grammar and Ruff lint/format. Existing prompt37's
+  full447-test matrix is historical; it is not a new full-suite run for38.
+- Actual public CLI returns expected exit2 and a BLOCKED report with both choices
+  missing, first_analysis/null and numerical_prediction/null. Malformed, duplicate,
+  nonfinite, oversized and invalid-encoding input is refused in focused checks.
+- Read-only preservation PASS: original preferences/release/saved pairs exact,
+  prompt37 source50 exact, strict vendor seal0. No CAD/solver/UI job or install38.
+
+See evidence/prompt38-independent-checks.json, selection-{developer,embedded,worker},
+import-boundaries, selection-report and independent-preservation JSONs. Independent
+read-only review finds no false readiness or silent selection. No engine numerical
+result, operational limit, selected-module simulation or physical validation exists.
+Family-specific primary references, first validated analysis, numerical contracts,
+data/expert prerequisites, resource budget and ordered backlog depend on the actual
+answer and remain unselected. No component map/material/operating value is invented.
+
+Next eligible prompt remains38. Continue its dependent scoping after the user
+provides electric propulsion/piston/gas turbine and intended use. Do not advance39
+or implement engine physics while this required selection gate remains incomplete.

@@ -1,0 +1,120 @@
+{
+  "blocker": "Required user engine family and intended use pending; no default selection",
+  "first_analysis": null,
+  "focused_runner_qualification": "check_core.py retains generic job_test_qualifications boilerplate in raw reports; those separate lifecycle/job cases were not run by these focused selection/import patterns. Here actual child processes are only the bounded read-only requirements CLI and import probe, not engine simulations.",
+  "import_boundary": {
+    "architecture": "arm64",
+    "elapsed_s": 0.2455904589733109,
+    "errors": 0,
+    "failures": 0,
+    "job_test_qualifications": [
+      "SYNTHETIC external workers test process lifecycle, not physics",
+      "Context write failure is injected with unittest.mock.patch",
+      "Publication cancellation injects a deterministic scheduling boundary",
+      "Controller death and adapter crash use actual os._exit"
+    ],
+    "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+    "python": "3.13.0",
+    "skipped": 0,
+    "status": "PASS",
+    "tests": [
+      {
+        "status": "PASS",
+        "test": "test_import_boundaries.ImportBoundaryTests.test_all_packages_import_when_host_modules_are_forbidden"
+      }
+    ],
+    "tests_run": 1
+  },
+  "independent_work_status": "PASS",
+  "kind": "Requirements/interface tests and actual read-only CLI only; no engine solver/CAD/UI/physical integration",
+  "matrix": [
+    {
+      "elapsed_s": 0.2536253751022741,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "developer",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 8
+    },
+    {
+      "elapsed_s": 0.3156075830338523,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.18",
+      "runtime": "embedded",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 8
+    },
+    {
+      "elapsed_s": 0.24758012499660254,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "worker",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 8
+    }
+  ],
+  "numerical_prediction": null,
+  "physical_validation": "not_validated",
+  "prompt": 38,
+  "public_CLI": {
+    "command": [
+      "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+      "-B",
+      "scripts/check_engine_requirements.py",
+      "--selection",
+      "benchmarks/engine-analysis/selection.json"
+    ],
+    "exit_code": 2,
+    "expected_code_meaning": "Valid requirements report; advanced engine physics BLOCKED",
+    "report": "docs/evidence/prompt38-selection-report.json"
+  },
+  "recorded_at_utc": "2026-11-16T21:15:18.175107+00:00",
+  "selected_module_contract": "DEFERRED until explicit family/use; independent selection contract only",
+  "source_sha256": {
+    "scripts/check_engine_requirements.py": "3270d53241c93d81e02f769f9c72cc58c00d9e00a6801ccc5f41ea21dd5da96d",
+    "src/aeroworkbench/domain/engine_requirements.py": "f630bbf125405e7c31ba6f6b5d40a41ddbfb573d16fcc6e2a919e8df95598ce1",
+    "tests/test_engine_requirements.py": "ed313a0b1b72184d2b76de02cc77487e22be1b8ef5e21b867b28ba5e52d90175"
+  },
+  "static": {
+    "checks": [
+      {
+        "command": [
+          "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+          "-B",
+          "-m",
+          "ruff",
+          "check",
+          "src/aeroworkbench/domain/engine_requirements.py",
+          "scripts/check_engine_requirements.py",
+          "tests/test_engine_requirements.py"
+        ],
+        "exit_code": 0,
+        "output": "All checks passed!\n"
+      },
+      {
+        "command": [
+          "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+          "-B",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "src/aeroworkbench/domain/engine_requirements.py",
+          "scripts/check_engine_requirements.py",
+          "tests/test_engine_requirements.py"
+        ],
+        "exit_code": 0,
+        "output": "3 files already formatted\n"
+      }
+    ],
+    "grammar": "Python3.10",
+    "python_files": 3
+  },
+  "status": "BLOCKED"
+}

@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.24758012499660254,
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_engine_requirements.EngineRequirementsTests.test_actual_cli_refuses_duplicate_nonfinite_large_and_invalid_encoding",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_requirements.EngineRequirementsTests.test_actual_cli_returns_blocked_code_and_no_prediction",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_requirements.EngineRequirementsTests.test_all_three_choices_remain_blocked_pending_actual_analysis_scope",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_requirements.EngineRequirementsTests.test_choices_require_evidence_and_direct_constructor_validates",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_requirements.EngineRequirementsTests.test_no_family_is_inferred_from_static_display",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_requirements.EngineRequirementsTests.test_no_unsupported_family_schema_extra_fields_or_blank_choice",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_requirements.EngineRequirementsTests.test_partial_user_answers_only_clear_their_own_missing_requirement",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_requirements.EngineRequirementsTests.test_roundtrip_immutable_and_returned_dict_cannot_change_choice",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}
