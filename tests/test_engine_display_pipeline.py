@@ -15,6 +15,74 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DisplayHarnessTests(unittest.TestCase):
+    def test_observed_warning_to_normal_precedes_launch_SYNTHETIC(self):
+        r = self.wrapper.harness()
+        flags = iter((2, 2, 1))
+        seen = []
+
+        def pressure():
+            value = next(flags)
+            seen.append(value)
+            return value
+
+        def popen(*args, **kwargs):
+            self.assertEqual(seen, [2, 2, 1])
+            return SimpleNamespace(
+                pid=123456789, returncode=0, poll=lambda: 0, wait=lambda timeout: 0
+            )
+
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            out = work / "result.json"
+            out.write_text(json.dumps({"status": "PASS", "pid": 123456789}))
+            with (
+                patch.object(
+                    r,
+                    "profile_module",
+                    return_value=SimpleNamespace(profile_bytes=lambda x: x),
+                ),
+                patch.object(r, "memory_pressure_flag", side_effect=pressure),
+                patch.object(r.time, "sleep") as sleep,
+                patch.object(r.time, "monotonic", return_value=0),
+                patch.object(r.subprocess, "Popen", side_effect=popen),
+                patch.object(r.os, "getpgid", return_value=123456789),
+                patch.object(
+                    r,
+                    "absence_queries",
+                    return_value=[{"exit_code": 1, "stdout": "", "stderr": ""}],
+                ),
+            ):
+                result = r.run_phase(work / "not-a-host", "bootstrap", work, out)
+            self.assertEqual(result["status"], "PASS")
+            self.assertEqual(
+                [s["pressure"] for s in result["pressure_admission_samples"]], [2, 2, 1]
+            )
+            self.assertEqual(sleep.call_count, 2)
+
+    def test_elapsed_deadline_at_warning_never_launches_SYNTHETIC(self):
+        r = self.wrapper.harness()
+        ticks = iter(range(0, 300, 30))
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            with (
+                patch.object(
+                    r,
+                    "profile_module",
+                    return_value=SimpleNamespace(profile_bytes=lambda x: x),
+                ),
+                patch.object(r, "memory_pressure_flag", return_value=2),
+                patch.object(r.time, "monotonic", side_effect=lambda: next(ticks)),
+                patch.object(r.subprocess, "Popen") as popen,
+            ):
+                result = r.run_phase(
+                    work / "not-a-host", "bootstrap", work, work / "missing-result.json"
+                )
+            popen.assert_not_called()
+            self.assertEqual(result["status"], "BLOCKED")
+            self.assertNotIn("pid", result)
+            self.assertEqual(result["samples"], [])
+            self.assertEqual(result["pressure_admission_samples"][-1]["pressure"], 2)
+
     @classmethod
     def setUpClass(cls):
         spec = importlib.util.spec_from_file_location(

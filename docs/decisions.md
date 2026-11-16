@@ -1741,3 +1741,10 @@ Revolution.Angle returns float, so compare its degree value directly rather than
 assuming Length-style Quantity.Value. Keep all preregistered geometry/clearance
 targets and limits. Observe the successful type/value explicitly on the retry;
 do not claim the failed display was accepted or manufacture an unobserved value.
+
+For observed preflight1→phase2 fluctuations, permit only bounded idle deferral:
+up to30s at driver/phase admission, read actual flags throughout, launch only on
+observed1 and refuse unknown/critical/nonrecovering flags. Keep native time/memory
+and numerical limits; phase wait counts in phase elapsed. Never infer normality
+from a delay. Preserve original rawFAIL/no-launch records and classify subsequent
+resource blocks explicitly. No user confirmation substitutes for the actual flag.

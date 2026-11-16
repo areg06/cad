@@ -73,6 +73,10 @@ MACRO = "tests/freecad/assembly.FCMacro"
 CASE_KIND = "prospective live native console assembly verification"
 
 
+class ResourceAdmissionBlocked(ValueError):
+    pass
+
+
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -178,6 +182,24 @@ def absence_queries(pid):
     return queries
 
 
+def wait_for_normal_pressure(monitor, started):
+    """Idle only; elapsed time never authorizes launch at a non-normal flag."""
+    limit = POLICY.get("prelaunch_wait_s", 0)
+    while True:
+        pressure = memory_pressure_flag()
+        elapsed = time.monotonic() - started
+        monitor.setdefault("pressure_admission_samples", []).append(
+            {"elapsed_s": elapsed, "pressure": pressure}
+        )
+        if pressure == 1:
+            return
+        if pressure != 2 or elapsed >= limit:
+            raise ResourceAdmissionBlocked(
+                "Warning/unknown pressure; native phase not launched"
+            )
+        time.sleep(0.5)
+
+
 def run_phase(host, phase, work, output, on_started=None):
     cfg = work / (phase + ".user.cfg")
     cfg.write_bytes(
@@ -222,8 +244,7 @@ def run_phase(host, phase, work, output, on_started=None):
     started = time.monotonic()
     with log_path.open("wb") as log:
         try:
-            if memory_pressure_flag() != 1:
-                raise ValueError("Warning pressure; native phase not launched")
+            wait_for_normal_pressure(monitor, started)
             process = subprocess.Popen(
                 args,
                 stdin=subprocess.DEVNULL,
@@ -259,7 +280,9 @@ def run_phase(host, phase, work, output, on_started=None):
                 }
                 monitor["samples"].append(sample)
                 if pressure != 1:
-                    raise ValueError("Native stopped on memory-pressure warning")
+                    raise ResourceAdmissionBlocked(
+                        "Native stopped on memory-pressure warning"
+                    )
                 if max(memory.values()) > POLICY["sampled_memory_stop_bytes"]:
                     raise ValueError("Native sampled memory stop")
                 if sample["elapsed_s"] > POLICY["native_timeout_s"]:
@@ -280,7 +303,13 @@ def run_phase(host, phase, work, output, on_started=None):
                 raise ValueError("Native assembly phase did not complete its checks")
             monitor["status"] = "PASS"
         except BaseException as exc:
-            monitor.update(status="FAIL", error_type=type(exc).__name__, error=str(exc))
+            monitor.update(
+                status="BLOCKED"
+                if isinstance(exc, ResourceAdmissionBlocked)
+                else "FAIL",
+                error_type=type(exc).__name__,
+                error=str(exc),
+            )
         finally:
             if process is not None and process.poll() is None:
                 # Signal only the still-owned live session leader/group. A
@@ -345,6 +374,14 @@ def run(args):
             pressure_before=memory_pressure_flag(),
             disk_free_before=shutil.disk_usage(work).free,
         )
+        if report["pressure_before"] != 1 and POLICY.get("prelaunch_wait_s", 0):
+            report["preflight_pressure_initial"] = report["pressure_before"]
+            report["status"] = "BLOCKED"
+            wait_for_normal_pressure(report, time.monotonic())
+            report["pressure_before"] = report["pressure_admission_samples"][-1][
+                "pressure"
+            ]
+            report["status"] = "FAIL"  # Still incomplete; later gates determine result.
         if (
             report["pressure_before"] != 1
             or report["disk_free_before"] < POLICY["disk_reserve_bytes"]
@@ -389,6 +426,7 @@ def run(args):
                 if not any(monitor is r for r in report["runs"]):
                     report["runs"].append(monitor)
                 if monitor["status"] != "PASS":
+                    report["status"] = monitor["status"]
                     raise ValueError(
                         "Native phase failed; preserve report and fix in scope"
                     )

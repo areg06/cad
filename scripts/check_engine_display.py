@@ -24,6 +24,8 @@ EXTRA_SOURCES = (
     "benchmarks/engine-display/api-integration-review.json",
     "benchmarks/engine-display/source-receipts.json",
     "benchmarks/engine-display/angle-api-observation.json",
+    "benchmarks/engine-display/resource-admission-deferral.json",
+    "benchmarks/engine-display/constraint-api.json",
 )
 
 
@@ -36,7 +38,11 @@ def harness():
     module.SOURCES = tuple(dict.fromkeys((*module.SOURCES, *EXTRA_SOURCES)))
     module.MACRO = "tests/freecad/engine_display.FCMacro"
     module.CASE_KIND = "prospective non-operating static display native verification"
-    module.POLICY = {**module.POLICY, "sampled_memory_stop_bytes": 512 * 1024 * 1024}
+    module.POLICY = {
+        **module.POLICY,
+        "sampled_memory_stop_bytes": 512 * 1024 * 1024,
+        "prelaunch_wait_s": 30,
+    }
     return module
 
 

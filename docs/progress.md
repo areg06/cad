@@ -3262,3 +3262,14 @@ actual/expected binding observation to the validation exception, still masked by
 production dispatch, to inspect host canonical syntax before changing validation.
 No geometry/tolerance/policy changes; register another diagnostic plan before
 launch.37 remains unaccepted; former resource block is resolved at this observation.
+
+37 diagnostic05 again has **no host launch**: actual1→2 between driver and phase
+admission, exact source/prefs preserved. The binding form remains unobserved.
+Keep this raw record; avoid another immediate resource retry. Add a bounded idle
+admission deferral (driver and phase, maximum30s each) that repeatedly reads the
+actual flag and can start only at1; elapsed time never authorizes work at2.
+Native512MiB/120s/serial/disk limits and all numerical targets stay unchanged;
+phase wait consumes phase elapsed/deadline. Warning/no-start classifiesBLOCKED.
+New SYNTHETIC tests prove2→2→1 precedes Popen and elapsed expiry at2 never launches.
+17focused portable tests PASS. Primary constraint API facts recorded, but do not
+change binding validation until the actual host representation is captured.
