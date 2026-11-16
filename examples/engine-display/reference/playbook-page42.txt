@@ -1,0 +1,33 @@
+ PHASE 9 / ENGINE BRANCH
+
+
+ 37 / Build engine display components
+ Prerequisite: 36
+
+
+ COPY INTO CODEX
+ Implement prompt 37. Add parametric engine-component display models using the existing mechanical
+ CAD tools: a hollow casing, a shaft-like solid and a patterned non-operating rotor display assembly. Use
+ explicitly illustrative dimensions and label the sample as a display prototype.
+
+ Make dimensions, counts and placements editable with the common command service. Validate
+ clearances, solids, mass-input completeness and assembly transforms. Add exploded-view or
+ section-view inspection using host capabilities where practical. Export a small static display component
+ through the verified print workflow.
+
+ Do not invent operating RPM, temperature limits, pressure ratings, material allowables or fatigue life. Do
+ not treat a printable rotor shape as operational hardware. Reuse feature recipes rather than building a
+ second geometry engine. Test parameter changes, save/reopen, patterned-component identities and
+ mesh export. Record the actual selected engine family as unresolved if I have not provided it.
+
+
+
+  COMPLETION GATE
+  Editable display components and a static print export work without operational-performance claims.
+ Record PASS / BLOCKED / FAIL with evidence in docs/progress.md before choosing the next eligible prompt.
+
+
+
+
+AEROWORKBENCH / CODEX PROMPT PLAYBOOK / M2 - 8 GB                                                           42
+

@@ -75,6 +75,7 @@ try:
                 report.setdefault("command_failures", []).append({
                     "command": name, "error_type": type(exc).__name__,
                     "error": str(exc), "traceback": traceback.format_exc(),
+                    "native_observation": getattr(exc,"native_observation",None),
                 })
                 raise
         return observed

@@ -102,7 +102,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 34 | Implement assemblies, mass and balance | PASS |
 | 35 | Map aerodynamic loads to structures | PASS |
 | 36 | Add bounded performance and stability studies | PASS |
-| 37 | Build engine display components | PENDING |
+| 37 | Build engine display components | BLOCKED |
 | 38 | Select and scope the engine physics | PENDING |
 | 39 | Add bounded parameter sweeps | PENDING |
 | 40 | Implement constrained design optimization | PENDING |
@@ -3233,3 +3233,32 @@ _validate_sleeve: installed Part::Revolution.Angle is float, not a Quantity with
 the next fixture and retain factual angle-api-observation.json. No geometry,
 numeric tolerance or resource limit changes. Register03 before another native
 attempt. Overall37 acceptance remains PENDING.
+
+37 native03 **BLOCKED by resource admission**, raw harness FAIL retained. No
+FreeCAD process launched: pressure was1 at driver preflight, then2 immediately
+before bootstrap. Empty samples/no PID/no signals in bootstrap-monitor.json;
+source46-file fence remains exact. The angle correction is not yet exercised by
+native03. Keep the registered512MiB/normal1 policy; continue independent records/
+portable checks and use a fresh directory under the same unchanged plan only
+when actual pressure returns1. No GUI launch is authorized by this resource stop.
+
+37 initial failure-history archive PASS (preservation only):177files/1,520,331B,
+self-excluding inventorySHA256
+739996547f94fd729c79643852c3659ad07e4ebd1cdd4d594e00ab3093dc7b5a.
+Native01/02failures, native03no-launch resource stop,45/45/46 frozen execution
+files,3plans and exact startup hooks retained.12configuration files excluded;
+only their size/hash/mode metadata retained, no private contents. Packaging adds
+no native/test/replay/process activity. See evidence/prompt37-artifacts-initial.json.
+Current task37 status **BLOCKED** on actual normal-pressure admission and later
+native/UI verification; implementation is distinct from acceptance. The user was
+asked to free remaining unused apps/windows while independent checks continue.
+
+After the user freed memory again, actual pressure returns1 and the full current
+444-test matrix passes in developer/embedded/worker. Native04 (same registered03
+source/policy) passes startup and legacyZ, then fails a sketch-expression binding
+comparison after the corrected direct angle check. Owned processes/groups absent,
+source46 exact, prefs exact, strict seal0. Preserve04. Add fixture-only structured
+actual/expected binding observation to the validation exception, still masked by
+production dispatch, to inspect host canonical syntax before changing validation.
+No geometry/tolerance/policy changes; register another diagnostic plan before
+launch.37 remains unaccepted; former resource block is resolved at this observation.

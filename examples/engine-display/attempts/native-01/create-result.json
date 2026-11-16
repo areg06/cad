@@ -1,0 +1,33 @@
+{
+  "actual_user_site": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/native-01/create-python-userbase/lib/python3.13/site-packages",
+  "checks": [
+    "Legacy default-Z sleeve creation/edit via common command path remains valid"
+  ],
+  "engine_family": null,
+  "error": "{'command': 'create_engine_display', 'status': 'error', 'data': None, 'error': {'code': <ErrorCode.HOST_ERROR: 'host_error'>, 'message': 'Host operation failed'}, 'transaction_id': None, 'summary': 'host_error'}",
+  "error_type": "AssertionError",
+  "final_document_count": 0,
+  "host": {
+    "architecture": "arm64",
+    "freecad": "27.1.0",
+    "gui_up": false,
+    "python": "3.13.18",
+    "qt": "6.11.3"
+  },
+  "initial_dont_write_bytecode": true,
+  "kind": "actual native console/API static display",
+  "launch_userbase": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/native-01/create-python-userbase",
+  "memory_start": {
+    "lifetime_peak_rss_bytes": 93896704,
+    "physical_footprint_bytes": 42451664,
+    "rss_bytes": 93929472,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "phase": "create",
+  "physical_validation": "not_validated",
+  "pid": 93893,
+  "scoped_hook_marker": "assembly_launch_v1",
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_display.FCMacro\", line 150, in <module>\n    data = execute(CreateEngineDisplay())\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_display.FCMacro\", line 71, in execute\n    assert result.status == \"ok\", result.to_dict()\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'command': 'create_engine_display', 'status': 'error', 'data': None, 'error': {'code': <ErrorCode.HOST_ERROR: 'host_error'>, 'message': 'Host operation failed'}, 'transaction_id': None, 'summary': 'host_error'}\n"
+}

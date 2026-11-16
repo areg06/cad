@@ -1,0 +1,227 @@
+"""I/O-only archive of retained failed/resource-stopped display attempts."""
+
+import hashlib
+import json
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/engine-display"
+RECEIPT = ROOT / "docs/evidence/prompt37-artifacts-initial.json"
+PLAN03 = "73e60deb5a6985487b0e32bc9834038553d0eff2b9dd7ec88032c438c8549b6f"
+TREES = [(ROOT / f"tmp/prompt37/native-{n:02d}", Path(f"attempts/native-{n:02d}")) for n in (1, 2, 3)]
+TREES += [(ROOT / "benchmarks/engine-display", Path("reference"))]
+TREES += [(ROOT / f"benchmarks/engine-display-execution-{n:02d}", Path(f"plans/execution-{n:02d}")) for n in (1, 2, 3)]
+RESOURCE = ROOT / "docs/evidence/prompt37-native03-resource-stop.json"
+
+
+def info(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Regular nonlinked archive source required: " + str(path))
+    raw = path.read_bytes()
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "mode": format(stat.S_IMODE(path.stat().st_mode), "04o")}
+
+
+def exclusion(path):
+    parts = path.parts
+    if path.suffix.lower() == ".cfg" or "private-global-preferences" in path.name:
+        return "All configuration/private preference contents excluded; digest/mode metadata only"
+    if path.name == "owner.lock" or path.suffix == ".lock":
+        return "Ownership/transient lock excluded; no process query or signaling"
+    if any(p.endswith("-runtime") for p in parts):
+        return "Generated RuntimeSession content/logs excluded"
+    if path.suffix.lower() in (".pyc", ".pyo", ".pdf", ".pem", ".key") or any(p in ("__pycache__", ".cache", "matplotlib-cache") for p in parts):
+        return "Cache, credential or full third-party document excluded"
+    if any(p.endswith("-python-userbase") for p in parts) and path.suffix != ".pth":
+        return "Generated scoped userbase content excluded except exact90B hook source"
+    return None
+
+
+def sources():
+    inventory = {}
+    for base, target in TREES:
+        if base.is_symlink() or not base.is_dir():
+            raise ValueError("Expected regular source tree missing")
+        for p in sorted(base.rglob("*")):
+            if p.is_symlink():
+                raise ValueError("Linked source refused")
+            if p.is_dir():
+                continue
+            row = {**info(p), "destination": (target / p.relative_to(base)).as_posix(), "exclusion": exclusion(p)}
+            if p.suffix == ".pth" and row["exclusion"] is None:
+                raw = p.read_bytes()
+                if len(raw) != 90 or b"sys.dont_write_bytecode = True" not in raw or b"assembly_launch_v1" not in raw:
+                    raise ValueError("Only exact known90B scoped hook source allowed")
+            inventory[p.relative_to(ROOT).as_posix()] = row
+    inventory[RESOURCE.relative_to(ROOT).as_posix()] = {**info(RESOURCE), "destination": "evidence/prompt37-native03-resource-stop.json", "exclusion": None}
+    if len(inventory) > 2048 or sum(r["bytes"] for r in inventory.values()) > 64 * 1024 * 1024:
+        raise ValueError("Initial source bound exceeded")
+    return inventory
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x") as stream:
+        json.dump(data, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+
+
+def main():
+    if OUT.exists() or RECEIPT.exists():
+        raise ValueError("Fresh initial archive paths required")
+    before = sources()
+    observations = []
+    current_before = {}
+    for n in (1, 2, 3):
+        base = ROOT / f"tmp/prompt37/native-{n:02d}"
+        run = json.loads((base / "run.json").read_text())
+        plan_path = ROOT / f"benchmarks/engine-display-execution-{n:02d}/execution-plan.json"
+        plan = json.loads(plan_path.read_text())
+        if run["status"] != "FAIL" or not run["source_unchanged"] or run["source_before"] != run["source_after"] or plan["source_sha256"] != run["source_before"]:
+            raise ValueError("Historical raw failure/source/plan identity differs")
+        for name, digest in run["source_before"].items():
+            if info(base / "execution-source" / (name + ".txt"))["sha256"] != digest:
+                raise ValueError("Frozen executed source differs from retained run")
+        if run["preferences_before"] != run["preferences_after"] or run["vendor_signature_before"]["exit_code"] != 0:
+            raise ValueError("Recorded initial preservation differs")
+        if n in (1, 2):
+            if not run["native_launched"] or run["vendor_signature_after"]["exit_code"] != 0 or len(run["runs"]) != 2:
+                raise ValueError("Expected failed live attempt identity differs")
+            if not all(r["owned_process_and_group_absent"] for r in run["runs"]):
+                raise ValueError("Recorded owned cleanup is not complete")
+        else:
+            if run["native_launched"] or info(plan_path)["sha256"] != PLAN03:
+                raise ValueError("Expected no-launch resource stop/plan differs")
+            monitor = json.loads((base / "bootstrap-monitor.json").read_text())
+            if "pid" in monitor or monitor["samples"] or monitor["signals"]:
+                raise ValueError("Resource-stop attempt unexpectedly launched a host")
+            current_before = {name: info(ROOT / name) for name in run["source_before"]}
+            if any(current_before[name]["sha256"] != digest for name, digest in run["source_before"].items()):
+                raise ValueError("Current registered46-file source fence differs")
+        observations.append({
+            "attempt": f"native-{n:02d}", "raw_driver_status": run["status"],
+            "interpretation": "BLOCKED_RESOURCE_NO_HOST_LAUNCH" if n == 3 else "FAIL_NATIVE_CREATE_NOT_ACCEPTED",
+            "native_launched": run["native_launched"],
+            "source_files": len(run["source_before"]), "source_unchanged_recorded": True,
+            "plan": {"source": str(plan_path.relative_to(ROOT)), **info(plan_path)},
+            "preferences_exact_recorded": True,
+            "vendor_seal_before_exit": run["vendor_signature_before"]["exit_code"],
+            "vendor_seal_after_exit": run.get("vendor_signature_after", {}).get("exit_code"),
+            "phase_statuses": [{k: r.get(k) for k in ("phase", "status", "pid", "exit_code", "error", "owned_process_and_group_absent")} for r in run["runs"]],
+            "accepted_display": False,
+            "angle_correction_exercised": False,
+        })
+    resource = json.loads(RESOURCE.read_text())
+    if resource["status"] != "BLOCKED" or resource["native_launched"] or resource["raw_driver_status"] != "FAIL":
+        raise ValueError("Resource classification changed")
+    OUT.mkdir(parents=True, exist_ok=False)
+    copies, excluded = [], []
+    for name, row in before.items():
+        if row["exclusion"]:
+            excluded.append({"source": name, **row})
+            continue
+        source, target = ROOT / name, OUT / row["destination"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        expected = {k: row[k] for k in ("bytes", "sha256", "mode")}
+        if info(source) != expected or info(target) != expected:
+            raise ValueError("Byte/mode copy mismatch")
+        copies.append({"source": name, **row})
+    after = sources()
+    current_after = {name: info(ROOT / name) for name in current_before}
+    if before != after or current_before != current_after:
+        raise ValueError("Historical or registered source changed during copy")
+    write(OUT / "provenance/initial-copy-proof.json", {
+        "schema_version": 1, "status": "PASS_ARCHIVE_COPY_ONLY",
+        "gate_status": "PENDING; native display/UI not accepted",
+        "source_inventory_before": before, "source_inventory_after": after,
+        "source_baseline_preserved_exact_bytes_modes": True,
+        "registered46sources_before": current_before, "registered46sources_after": current_after,
+        "copies": copies, "excluded_metadata_only": excluded,
+        "attempt_observations": observations,
+        "hook_sources_copied": sum(row["source"].endswith(".pth") for row in copies),
+        "privacy": "No .cfg/private preference contents, generated RuntimeSession logs, caches, owner locks, credentials or full thirdparty documents copied; excluded files retain only name/size/hash/mode metadata",
+        "packaging_tests": 0, "packaging_replays": 0, "packaging_calculations": 0,
+        "packaging_native_actions": 0, "packaging_apps": 0,
+        "packaging_process_queries": 0, "packaging_process_signals": 0,
+    })
+    shutil.copy2(__file__, OUT / "provenance/initial-packaging.py.txt")
+    (OUT / "README.md").write_text("""# Static engine display — PENDING acceptance
+
+This initial archive retains **failure and resource-stop history**. It is not an
+accepted display example, GUI verification or physical/operational validation.
+The engine family remains UNRESOLVED; dimensions describe a static illustrative
+prototype with no RPM, thermal/pressure ratings, fatigue or material allowables.
+
+- [native01](attempts/native-01/run.json): bootstrap PASS, native create FAIL.
+  The production dispatcher retains its sanitized host error. No display was
+  accepted and no reopen phase ran.
+- [native02](attempts/native-02/run.json): diagnostic bootstrap PASS/create FAIL.
+  Its exact handler trace identifies an API error: Revolution.Angle is float,
+  while the old validator accessed `.Value`. The raw trace and executed source
+  are preserved. The corrected implementation is a later, separate registration.
+- [native03](attempts/native-03/run.json): raw harness FAIL, classified separately
+  as [BLOCKED by resources](evidence/prompt37-native03-resource-stop.json).
+  Driver preflight observed pressure1, but bootstrap admission observed2 and
+  launched no host: no PID, samples or signals. The angle fix was not exercised.
+
+Both earlier attempts retain fresh owned PID/group absence, exact original
+preferences and vendor signature0 observations. Four native host phases ran
+across native01/02; native03 ran none. These are recorded historical facts;
+packaging does not requery or signal any process. No create/reopen acceptance
+is inferred from process exit0, cached geometry or a bootstrap pass.
+
+`attempts/` retains exact raw run/result/monitor JSON, native phase logs, every
+frozen executed source (45/45/46 files) and only the known90B scoped `.pth` hooks.
+Historical `.py.txt` copies are the original executed bytes. `plans/` preserves
+the three corresponding prospective registrations; `reference/` contains small
+selection/source/API/angle observations. Source46 and plan03 SHA256
+73e60deb5a6985487b0e32bc9834038553d0eff2b9dd7ec88032c438c8549b6f
+remain unchanged during this I/O-only operation.
+
+All `.cfg` files, private preference contents, generated runtime logs/caches,
+owner locks and unrelated userbase content are excluded. Their permitted
+size/hash/mode metadata is retained in the [copy proof](provenance/initial-copy-proof.json).
+No private configuration contents or full third-party documents are published.
+`inventory.json` lists every other archive file and excludes itself. Initial
+receipt: [prompt37-artifacts-initial.json](../../docs/evidence/prompt37-artifacts-initial.json).
+
+This packaging adds zero tests, replays, calculations, native/app launches or
+process queries/signals. Final accepted native/GUI examples, guide and acceptance
+evidence may be added later without rewriting these historical raw attempts.
+""")
+    entries = {p.relative_to(OUT).as_posix(): info(p) for p in sorted(OUT.rglob("*")) if p.is_file()}
+    write(OUT / "inventory.json", {"schema_version": 1, "self_excluded": "inventory.json", "files": entries, "listed_files": len(entries), "listed_bytes": sum(r["bytes"] for r in entries.values())})
+    inv = info(OUT / "inventory.json")
+    count, total = len(entries) + 1, sum(r["bytes"] for r in entries.values()) + inv["bytes"]
+    if count > 2048 or total > 64 * 1024 * 1024:
+        raise ValueError("Final archive exceeds bounds")
+    for name, expected in entries.items():
+        if info(OUT / name) != expected:
+            raise ValueError("Inventory verification failed")
+    if sources() != before or {name: info(ROOT / name) for name in current_before} != current_before:
+        raise ValueError("Source changed before initial receipt")
+    write(RECEIPT, {
+        "schema_version": 1, "status": "PASS_ARCHIVE_COPY_ONLY", "gate_status": "PENDING",
+        "archive": "examples/engine-display",
+        "archive_files_including_inventory": count, "archive_bytes_including_inventory": total,
+        "inventory": {"path": "examples/engine-display/inventory.json", **inv},
+        "copied_source_files": len(copies), "excluded_metadata_only_files": len(excluded),
+        "hook_sources_copied": sum(row["source"].endswith(".pth") for row in copies),
+        "source_bytes_modes_before_after_and_copy_checks": "PASS",
+        "registered46source_fence_unchanged": True,
+        "attempts": observations,
+        "accepted_display_examples": 0,
+        "physical_validation": "not_validated", "engine_family": None,
+        "copy_proof": info(OUT / "provenance/initial-copy-proof.json"),
+        "privacy_exclusions": excluded,
+        "packaging_tests": 0, "packaging_replays": 0, "packaging_calculations": 0,
+        "packaging_native_actions": 0, "packaging_apps": 0,
+        "packaging_process_queries": 0, "packaging_process_signals": 0,
+    })
+    print(json.dumps({"status": "PASS_ARCHIVE_COPY_ONLY", "gate_status": "PENDING", "files": count, "bytes": total, "inventory_sha256": inv["sha256"], "copied_source_files": len(copies), "excluded_files": len(excluded), "hook_sources": sum(r["source"].endswith(".pth") for r in copies), "receipt_sha256": info(RECEIPT)["sha256"], "new_native_actions": 0, "tests": 0}))
+
+
+if __name__ == "__main__":
+    main()

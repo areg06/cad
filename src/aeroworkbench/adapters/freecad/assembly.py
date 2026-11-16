@@ -378,7 +378,14 @@ def _validate_sleeve(obj, part, owner):
         "Constraints.Width": params.Name + ".Length",
     }
     if dict(sketch.ExpressionEngine) != expected_expressions:
-        raise ValidationError("Sleeve sketch expression bindings differ")
+        error = ValidationError("Sleeve sketch expression bindings differ")
+        error.native_observation = {
+            "actual_expression_rows": list(sketch.ExpressionEngine),
+            "expected_named_bindings": expected_expressions,
+            "angle_python_type": type(result.Angle).__name__,
+            "angle_deg": result.Angle,
+        }
+        raise error
     if len(sketch.Geometry) != 4 or sketch.Placement.Base.Length > 1e-9:
         raise ValidationError("Sleeve profile must be the declared rectangle")
     points = [(inner, 0), (outer, 0), (outer, length), (inner, length)]

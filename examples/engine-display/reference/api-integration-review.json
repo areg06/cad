@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_SUPPORTED_NEW_X_SLEEVE_AND_EXPORT_UNRUN",
+  "review_scope": "Read-only source/API/integration review. No FreeCAD import, native app/job, process query, solver or test execution.",
+  "date_utc": "2026-11-16T19:35:21.037804+00:00",
+  "installed_static_version": {
+    "path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Info.plist",
+    "sha256": "c38a6a37191481e16eb783da870b193112770613fd71b118878bfb37e415ec96",
+    "CFBundleVersion": "27.1.0d46",
+    "CFBundleShortVersionString": "27.1.0d46",
+    "pinned_weekly_source_commit": "e140bd89c38a1822d5584348355489cb5515e33a",
+    "prior_observed_runtime": "FreeCAD27.1.0dev build20261110; no new runtime observation made here."
+  },
+  "revolution": {
+    "source_receipts": "source-receipts.json",
+    "proofs": [
+      {
+        "file": "src/Mod/Part/App/FeatureRevolution.h",
+        "lines": [
+          43,
+          50
+        ],
+        "fact": "Source is a link; Base and Axis are vectors; Angle is constrained float; Solid is bool."
+      },
+      {
+        "file": "src/Mod/Part/App/FeatureRevolution.cpp",
+        "lines": [
+          46,
+          84
+        ],
+        "fact": "Axis defaults to Z but is a generic direction vector. Angle360 and Solid=True are supported properties."
+      },
+      {
+        "file": "src/Mod/Part/App/FeatureRevolution.cpp",
+        "lines": [
+          94,
+          101
+        ],
+        "fact": "Changes to Source, Base, Axis, Angle, Solid and related properties trigger execute."
+      },
+      {
+        "file": "src/Mod/Part/App/FeatureRevolution.cpp",
+        "lines": [
+          180,
+          225
+        ],
+        "fact": "With no AxisLink, reads Base and Axis, constructs gp_Dir/gp_Ax1, converts Angle degrees to radians, resolves transformed source sketch and revolves using Solid."
+      },
+      {
+        "file": "src/Mod/Part/App/FeatureRevolution.cpp",
+        "lines": [
+          238,
+          242
+        ],
+        "fact": "New revolutions default to Part::FaceMakerUnified."
+      }
+    ],
+    "X_option": {
+      "native_parameters": {
+        "Axis": [
+          1,
+          0,
+          0
+        ],
+        "Base": [
+          0,
+          0,
+          0
+        ],
+        "Angle": 360,
+        "Solid": true,
+        "AxisLink": "unset"
+      },
+      "profile_coordinates": "Existing helper uses sketch u=radial coordinate from r to R, v=axial coordinate from0 to L.",
+      "existing_default_Z": "Existing Rx90 maps(u,v,0) to(u,0,v), producing axial Z. Leave default/helper legacy behavior unchanged.",
+      "required_X_profile_mapping": "Map(u,v,0) to(v,u,0) using a proper rotation, e.g 180degrees about normalized(1,1,0). Then profile lies in XY and v gives X length. Changing Axis alone is insufficient.",
+      "rotation_matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "expected_bounds_mm": [
+        [
+          "0",
+          "-R",
+          "-R"
+        ],
+        [
+          "L",
+          "R",
+          "R"
+        ]
+      ],
+      "expected_center_mm": [
+        "L/2",
+        0,
+        0
+      ],
+      "native_scope": "Requires actual later native recompute/solid/graph/save/reopen verification; this source review does not claim PASS."
+    }
+  },
+  "analytic_sleeve": {
+    "kind": "sleeve",
+    "dimension_order_mm": [
+      "L",
+      "R",
+      "r"
+    ],
+    "axis": "part-local numeric FRD +X from0 to L; YZ centered0",
+    "constraints": "finite L>0, 0<r<R; align ranges with existing SleeveRecipe and its >=0.1mm radial wall, or explicitly translate/reject incompatibilities.",
+    "SI_formulae": {
+      "volume_m3": "pi*L*(R^2-r^2), all lengths converted mm->m before evaluation",
+      "CG_m": [
+        "L/2",
+        0,
+        0
+      ],
+      "Ixx_central_kg_m2": "m*(R^2+r^2)/2",
+      "Iyy_central_kg_m2": "m*(L^2+3*(R^2+r^2))/12",
+      "Izz_central_kg_m2": "m*(L^2+3*(R^2+r^2))/12",
+      "offdiagonals": 0
+    },
+    "derivation": "Independent difference of coaxial full/removed uniform cylinders at common centroid; moments normalize by remaining mass. Outer-cylinder AABB is also the sleeve AABB for any rigid pose.",
+    "mass_scope": "Uniform mathematical distribution when a mass/density is explicitly supplied. Missing mass stays missing; no real alloy, allowable or operational claim."
+  },
+  "current_host_integration": {
+    "reviewed_paths": [
+      "src/aeroworkbench/adapters/freecad/assembly.py",
+      "src/aeroworkbench/adapters/freecad/recipes.py",
+      "src/aeroworkbench/adapters/freecad/exporting.py",
+      "src/aeroworkbench/adapters/export_files.py",
+      "src/aeroworkbench/domain/assembly.py"
+    ],
+    "actual_current_frame": "Current assembly prototypes are unbaked numeric part-localFRD shapes. Link uses Rcad=S*Rfrd and tcad=S*tfrd, S=diag(1,-1,-1). Do not apply S again or substitute older baked-S/SRS proposal.",
+    "graph_lifecycle": "Build parameter/sketch/revolution objects under serialized GUI-thread _sync/transaction. Keep Proxy.execute limited to propagating Result.Shape; no document-object creation/rebuilding during recompute. Attach explicit Result/OwnedFeatures links for dependency ordering and restoration.",
+    "owned_graph_guard": "Current validate_native excludes any Shape/AssemblyOwnerId object beyond Definitions and Instances. Register exact owned parameter/sketch/revolution inventory per sleeve, and validate identity/ownership/source/expressions/axis/angle/solid plus child errors; do not weaken to arbitrary unregistered geometry.",
+    "update_delete": "Update existing parameter properties for same-kind sleeve. Handle graph removal on removed/changed definition in dependency-safe order inside transaction, without deleting other definitions or changing physical instance IDs. Preserve legacy Z recipe validator.",
+    "visibility": "Hide parameter/sketch/revolution implementation geometry and prototypes, expose physical links. Preserve existing headless-open/no-GuiDocument restore rule and explicit user-hidden GUI views.",
+    "patterns": "Use one blade definition and explicit distinct instanceIDs referencing it; count/placement updates through common UpdateAssembly. Tessellation cache can reuse the definition. No moving simulation or independent per-blade shape engine.",
+    "exploded_inspection": "Use an explicitly derived inspection-only document/copy and bind source assembly revision; do not mutate or save exploded positions back as physical placement or use exploded mass/clearance as original assembly analysis."
+  },
+  "export_reuse": {
+    "primary_API": {
+      "file": "src/Mod/MeshPart/App/AppMeshPartPy.cpp",
+      "lines": [
+        456,
+        504
+      ],
+      "fact": "meshFromShape accepts Shape/LinearDeflection/AngularDeflection/Relative and selects standard mesher for that signature."
+    },
+    "mesher_fact": {
+      "file": "src/Mod/MeshPart/App/Mesher.cpp",
+      "lines": [
+        227,
+        238
+      ],
+      "fact": "Standard mesher clears shape triangulation then invokes OCC BRepMesh with deflection/relative/angular controls; mesh an independent copy to protect master."
+    },
+    "existing_workflow": "Reuse _mesh(candidate,path,request,label=...) plus staging_file/check_target/publish_export; _mesh enforces16MiB/100kfacets, closed/manifold/oriented/connectivity and native-bound comparison.",
+    "integration_boundary": "export_verified() itself expects legacy Project/managed StableId and cannot directly consume AircraftAssembly. Use small assembly adapter entrypoint carrying exact assembly revision/definition/instance/source geometry/settings and immutable output/verification metadata, while reusing existing mesher/publication helpers.",
+    "candidate": "One copied X sleeve casing is sufficient for small static display-component export. Explicit candidate.Shape.copy(True,False) avoids tessellating master; local prototype coordinates/units must be declared. Avoid exporting touching/disconnected whole rotor as implied usable hardware.",
+    "claim_limits": "Existing _mesh reports self_intersection_checked=False; manufacturing_validated remains false. Static print/export verification is not operational, manufacturing-process or material approval."
+  },
+  "engine_scope": {
+    "family": "UNRESOLVED",
+    "sample": "Illustrative static display prototype only",
+    "not_provided": [
+      "RPM",
+      "temperature limits",
+      "pressure ratings",
+      "material allowables",
+      "fatigue life"
+    ],
+    "prohibition": "Do not infer operating engine hardware properties or treat static printable rotor display as operational."
+  }
+}

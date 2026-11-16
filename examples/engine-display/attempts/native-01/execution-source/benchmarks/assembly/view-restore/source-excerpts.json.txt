@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "license": "FreeCAD LGPL2.1-or-later; original headers retained in ignored source files",
+  "files": [
+    {
+      "path": "tmp/prompt34/view-research/src/App/DocumentObject.cpp",
+      "bytes": 65298,
+      "sha256": "c5952938af681e47b40241a9792d3deb2a747aae5f93014afcc73815da62b217",
+      "snippets": [
+        {
+          "first_line": 67,
+          "last_line": 83,
+          "text": "DocumentObject::DocumentObject()\n    : ExpressionEngine()\n{\n    // define Label of type 'Output' to avoid being marked as touched after relabeling\n    ADD_PROPERTY_TYPE(Label, (\"Unnamed\"), \"Base\", Prop_Output, \"User name of the object (UTF8)\");\n    ADD_PROPERTY_TYPE(Label2, (\"\"), \"Base\", Prop_Hidden, \"User description of the object (UTF8)\");\n    Label2.setStatus(App::Property::Output, true);\n    ADD_PROPERTY_TYPE(ExpressionEngine, (), \"Base\", Prop_Hidden, \"Property expressions\");\n\n    ADD_PROPERTY(Visibility, (true));\n\n    // default set Visibility status to hidden and output (no touch) for\n    // compatibitily reason. We use setStatus instead of PropertyType to\n    // allow user to change its status later\n    Visibility.setStatus(Property::Output, true);\n    Visibility.setStatus(Property::Hidden, true);\n    Visibility.setStatus(Property::NoModify, true);\n"
+        }
+      ]
+    },
+    {
+      "path": "tmp/prompt34/view-research/src/Gui/Document.cpp",
+      "bytes": 111690,
+      "sha256": "46cbafb45f21a82bea479eb7ccbcf0d90de1bf8d73881b1477ac7b62803dd6e5",
+      "snippets": [
+        {
+          "first_line": 1950,
+          "last_line": 1963,
+          "text": "void Document::Restore(Base::XMLReader& reader)\n{\n    d->_restoredGuiDocument = false;\n    reader.addFile(\"GuiDocument.xml\", this);\n\n    // hide all elements to avoid to update the 3d view when loading data files\n    // RestoreDocFile then restores the visibility status again\n    std::map<const App::DocumentObject*, ViewProviderDocumentObject*>::iterator it;\n    for (const auto& vp : d->_ViewProviderMap) {\n        vp.second->startRestoring();\n        vp.second->setStatus(Gui::isRestoring, true);\n    }\n}\n\n"
+        },
+        {
+          "first_line": 2068,
+          "last_line": 2077,
+          "text": "void Document::slotFinishRestoreObject(const App::DocumentObject& obj)\n{\n    auto vpd = freecad_cast<ViewProviderDocumentObject*>(getViewProvider(&obj));\n    if (vpd) {\n        vpd->setStatus(Gui::isRestoring, false);\n        vpd->finishRestoring();\n        if (!vpd->canAddToSceneGraph()) {\n            toggleInSceneGraph(vpd);\n        }\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": "tmp/prompt34/view-research/src/Gui/ViewProviderDocumentObject.cpp",
+      "bytes": 30568,
+      "sha256": "3eff7831e828f4ccb97027b21f22264864cbf79978aac054fbc592c8643ab3b8",
+      "snippets": [
+        {
+          "first_line": 135,
+          "last_line": 158,
+          "text": "void ViewProviderDocumentObject::startRestoring()\n{\n    // Prevent hide() from overwriting the App object's already-restored Visibility.\n    Base::ObjectStatusLocker<App::Property::Status, App::Property> guard(\n        App::Property::User1,\n        &Visibility\n    );\n    hide();\n    auto vector = getExtensionsDerivedFromType<Gui::ViewProviderExtension>();\n    for (Gui::ViewProviderExtension* ext : vector) {\n        ext->extensionStartRestoring();\n    }\n}\n\nvoid ViewProviderDocumentObject::finishRestoring()\n{\n    // Sync VP visibility from App object in case no GuiDocument.xml was present.\n    if (auto* obj = getObject(); obj && Visibility.getValue() != obj->Visibility.getValue()) {\n        Base::ObjectStatusLocker<App::Property::Status, App::Property> guard(\n            App::Property::User1,\n            &Visibility\n        );\n        Visibility.setValue(obj->Visibility.getValue());\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": "tmp/prompt34/research/freecad-source/src/Gui/ViewProviderLink.cpp",
+      "bytes": 130429,
+      "sha256": "ba9104c93d62c171f688d795c7c7e6995d609d00b9fb002098c42495c3b5091c",
+      "snippets": [
+        {
+          "first_line": 2554,
+          "last_line": 2587,
+          "text": "void ViewProviderLink::finishRestoring()\n{\n    FC_TRACE(\"finish restoring\");\n    auto ext = getLinkExtension();\n    if (!ext) {\n        return;\n    }\n    linkView->setDrawStyle(DrawStyle.getValue(), LineWidth.getValue(), PointSize.getValue());\n    updateDataPrivate(ext, ext->getLinkedObjectProperty());\n    if (ext->getLinkPlacementProperty()) {\n        updateDataPrivate(ext, ext->getLinkPlacementProperty());\n    }\n    else {\n        updateDataPrivate(ext, ext->getPlacementProperty());\n    }\n    updateDataPrivate(ext, ext->_getElementCountProperty());\n    if (ext->getPlacementListProperty()) {\n        updateDataPrivate(ext, ext->getPlacementListProperty());\n    }\n    else {\n        updateDataPrivate(ext, ext->getScaleListProperty());\n    }\n    updateDataPrivate(ext, ext->_getElementListProperty());\n    applyMaterial();\n    applyColors();\n    updateWindingOrder(linkView, ext);\n\n    // TODO: notify the tree. This is ugly, any other way?\n    getDocument()->signalChangedObject(*this, ext->_LinkTouched);\n\n    if (childVp) {\n        childVp->finishRestoring();\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "path": "tmp/prompt34/view-research/src/Gui/ViewProviderFeaturePython.h",
+      "bytes": 27636,
+      "sha256": "09010e07d88119da67efa2c9e467844d6d72aff06943cf72236913855c9d67d9",
+      "snippets": [
+        {
+          "first_line": 357,
+          "last_line": 363,
+          "text": "    void attach(App::DocumentObject* obj) override\n    {\n        // delay loading of the actual attach() method because the Python\n        // view provider class is not attached yet\n        ViewProviderT::pcObject = obj;\n    }\n    void updateData(const App::Property* prop) override\n"
+        },
+        {
+          "first_line": 607,
+          "last_line": 625,
+          "text": "    void onChanged(const App::Property* prop) override\n    {\n        if (prop == &Proxy) {\n            imp->init(Proxy.getValue().ptr());\n            if (ViewProviderT::pcObject && !Proxy.getValue().is(Py::_None())) {\n                if (!_attached) {\n                    _attached = true;\n                    imp->attach(ViewProviderT::pcObject);\n                    ViewProviderT::attach(ViewProviderT::pcObject);\n                    // needed to load the right display mode after they're known now\n                    ViewProviderT::DisplayMode.touch();\n                    ViewProviderT::setOverrideMode(viewerMode);\n                }\n                if (!this->testStatus(Gui::isRestoring) && !canAddToSceneGraph()) {\n                    this->getDocument()->toggleInSceneGraph(this);\n                }\n                ViewProviderT::updateView();\n            }\n        }\n"
+        }
+      ]
+    },
+    {
+      "path": "tmp/prompt34/view-research/src/Gui/ViewProviderFeaturePython.cpp",
+      "bytes": 45514,
+      "sha256": "578bb2d5c359a0ce5b57e3a9561b8e56d1419f5cc922c6474cee7f215c5a9e0f",
+      "snippets": [
+        {
+          "first_line": 777,
+          "last_line": 792,
+          "text": "{}\n\nvoid ViewProviderFeaturePythonImp::finishRestoring()\n{\n    Base::PyGILStateLocker lock;\n    try {\n        Py::Object vp = Proxy.getValue();\n        if (vp.isNone()) {\n            object->show();\n            Proxy.setValue(Py::Long(1));\n        }\n        else {\n            _FC_PY_CALL_CHECK(finishRestoring, return);\n            Base::pyCall(py_finishRestoring.ptr());\n        }\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": "tmp/prompt34/view-research/src/Mod/TemplatePyMod/FeaturePython.py",
+      "bytes": 25514,
+      "sha256": "78a0d38aee39fddef2f90c0bd8803d9ecc1378663e255786c655c9a748648762",
+      "snippets": [
+        {
+          "first_line": 142,
+          "last_line": 149,
+          "text": "def makeLine():\n    doc=FreeCAD.newDocument()\n    a=FreeCAD.ActiveDocument.addObject(\"Part::FeaturePython\",\"Line\")\n    Line(a)\n    #ViewProviderLine(a.ViewObject)\n    a.ViewObject.Proxy=0 # just set it to something different from None\n    doc.recompute()\n\n"
+        }
+      ]
+    },
+    {
+      "path": "tmp/prompt34/view-research/src/Mod/Test/TestViewProviderLink.py",
+      "bytes": 18791,
+      "sha256": "ed51eb614e0e0d6aabe0cff5e4fe4b349b38e5e5c4ff71838c24a947cc920289",
+      "snippets": [
+        {
+          "first_line": 337,
+          "last_line": 364,
+          "text": "\n    def test_face_override_renders_in_view(self):\n        box = self.doc.addObject(\"Part::Box\", \"Box\")\n        link = self.doc.addObject(\"App::Link\", \"Link\")\n        link.LinkedObject = box\n\n        self.doc.recompute()\n        self.FreeCADGui.updateGui()\n\n        _make_material(box.ViewObject, (0.1, 0.85, 0.15, 1.0))\n        box.ViewObject.Visibility = False\n\n        view = self.gui_doc.ActiveView\n        self.assertIsNotNone(view, \"expected the GUI document to expose an active 3D view\")\n\n        width = 512\n        height = 512\n        out_dir = Path(tempfile.gettempdir()) / \"FreeCADTesting\" / \"ViewProviderLink\"\n        base_path = out_dir / \"base.png\"\n        override_path = out_dir / \"override.png\"\n        cleared_path = out_dir / \"cleared.png\"\n\n        _save_active_view_png(view, base_path, width, height)\n        br, bg, bb = _mean_rgb(base_path, width // 2, height // 2)\n        self.assertGreater(bg, br + 80, f\"unexpected base face color: {(br, bg, bb)}\")\n        self.assertGreater(bg, bb + 80, f\"unexpected base face color: {(br, bg, bb)}\")\n\n        link.ViewObject.setElementColors({\"Face\": (0.25, 0.38, 1.0, 1.0)})\n"
+        }
+      ]
+    },
+    {
+      "path": "tmp/prompt34/research/freecad-source/src/App/Link.h",
+      "bytes": 54914,
+      "sha256": "ab9d44d97de93cd19dd8e9728f836be6b4adbde2faa629caf70d05776b6217d1",
+      "snippets": [
+        {
+          "first_line": 1002,
+          "last_line": 1005,
+          "text": "    const char* getViewProviderName() const override\n    {\n        return \"Gui::ViewProviderLink\";\n    }\n"
+        }
+      ]
+    }
+  ]
+}
