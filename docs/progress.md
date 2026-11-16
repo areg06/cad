@@ -3215,3 +3215,13 @@ Prospective selection fixes initial and edited volume/CG formulas, seven canonic
 native clearance pairs/tolerances, count/pose/stale/save/reopen/negative graph/
 3MF checks and512MiB/120s/normal1 resource guards before any native output.
 Register source fence/plan and commit before launch. Next eligible37.
+
+37 native01 **FAIL** retained under tmp/prompt37/native-01. Registered45sources
+in5f33e8d remain exact. Bootstrap PASS, create phase passes legacyZ recipe/edit
+then create_engine_display returns the production-sanitized host_error. No new
+display accepted and no reopen phase. Both owned processes/groups freshly absent,
+pressure normal1, sampledRSS≤113,115,136B, prefs exact and vendor seal0 before/
+after. Preserve native01; fixture-only transparent handler observation now records
+the underlying exception without repeating a command inside an attempt. No
+geometry target/tolerance/resource policy changes. Register02 before diagnostic
+retry; overall37 remains PENDING acceptance.

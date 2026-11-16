@@ -65,6 +65,21 @@ try:
     report["memory_start"] = own_process_memory()
     runtime = RuntimeSession(work / (phase + "-runtime"))
     service = create_dispatcher(runtime=runtime)
+    # Authorized disposable fixture only: production dispatch intentionally hides
+    # arbitrary exception strings; retain the exact cause without retrying a command.
+    def observe_handler(name, handler):
+        def observed(request):
+            try:
+                return handler(request)
+            except BaseException as exc:
+                report.setdefault("command_failures", []).append({
+                    "command": name, "error_type": type(exc).__name__,
+                    "error": str(exc), "traceback": traceback.format_exc(),
+                })
+                raise
+        return observed
+    service._handlers = {kind:(name,observe_handler(name,handler))
+        for kind,(name,handler) in service._handlers.items()}
 
     def execute(request):
         result = service.execute(request)
