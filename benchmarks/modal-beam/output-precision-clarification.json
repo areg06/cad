@@ -1,0 +1,12 @@
+{
+  "status": "FACTUAL_CLARIFICATION_NO_CRITERIA_CHANGE",
+  "original_file": "modal-facts.json",
+  "original_wording": "i7,4(2x,e14.7); eight significant digits",
+  "correction": "Unscaled Fortran E14.7 uses a leading0 before the decimal; its seven fractional digits are seven significant digits for nonzero values. The leading0 is not significant.",
+  "actual_native_examples": [
+    "0.8173528E+01 = 8.173528 Hz",
+    "0.2637417E+04 = 2637.417 s^-2"
+  ],
+  "scope": "Clarifies source-format prose only. Original fact record, selected2e-6 crosscheck and all physics/limits/results are unchanged.",
+  "source_proof": "source-excerpts.json writeev.f, independently confirmed by retained native DAT."
+}

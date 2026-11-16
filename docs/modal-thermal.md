@@ -1,8 +1,9 @@
 # Modal and steady-thermal verification (prompt33)
 
-Status: **PENDING actual native execution and acceptance**. Prerequisite32 PASS
-is recorded at acc5229. These are separate host-independent CalculiX2.23
-features; no modal or thermal result has been observed at this registration.
+Status: **PASS — both independently defined native reference gates**.
+Prerequisite32 PASS is recorded at acc5229. These are separate host-independent
+CalculiX2.23 features. The protocols and criteria below were registered before
+any modal/thermal output; actual observations are recorded separately below.
 
 ## Modal beam
 
@@ -95,3 +96,73 @@ establish native physics. Exact native fixtures and observed results will be
 added after execution. No thermal stress, hot-engine life, fatigue, creep,
 flutter, physical validation, strength allowable or physical vibration amplitude
 is established by these benchmarks.
+
+## Actual native observations
+
+| Modal elements | First frequency (Hz) | EB relative error | Native time (s) |
+| --- | ---: | ---: | ---: |
+|80 |8.173528 |.241862% |.0888 |
+|270 |8.164947 |.136623% |.2659 |
+|640 |8.162667 |.108660% |.6868 |
+
+All six requested modes are positive, real, ordered and complete on every grid;
+clamped translations are zero at output precision and the first mode passes the
+weak-axis direction screen. Fine frequency error.108660%≤1% and medium/fine
+change.027932%≤.5%. This verifies the bounded benchmark within its assumptions;
+only the first frequency has an analytical error gate. No independent consistent
+mass-matrix norm or accuracy claim for higher modes is inferred.
+
+| Thermal elements | Interior gradient (K/m) | Mean native qx (W/m²) | Cold/hot external heat (W) | Native time (s) |
+| --- | ---: | ---: | ---: | ---: |
+|4 |1000 |−10000 |−1/+1 |.0211 |
+|32 |1000 |−10000 |−1/+1 |.0212 |
+|256 |1000 |−10000 |−1/+1 |.0308 |
+
+All nodal temperatures match the analytical linear field at the native printed
+precision. Shared-node changes are0K at that precision, not a claim of exact
+internal solver arithmetic. Actual thermal convergence is recorded in STA/CVG
+and the solver log at all three levels. All flux components, end reactions,
+interior reactions, heat balance and volume-flux/boundary checks pass.
+
+Largest native child-lifetime peak is108,888,064B for modal and10,076,160B for
+thermal. All runs remained serial with normal pressure1, unchanged frozen source/
+runner hashes and fresh owned PID/group absence. These are case observations,
+not a whole-application memory limit or larger-model capacity estimate.
+
+The first modal pilot completes natively, but its original parent study FAILS
+because the runner comparison omitted the accepted receipt's authority field.
+That complete attempt remains unchanged. The corrected runner is separately
+registered before the fresh three-case modal cohort and thermal cohort. Exact
+saved native modal/thermal cases are read-only regression fixtures; tests launch
+no solver when replaying them. Rehashed cached green reports cannot override
+independently reparsed raw fields. Physics and all selected limits are unchanged.
+
+One source-facts prose error is explicitly clarified: unscaled Fortran E14.7
+prints seven significant digits (for example0.8173528E+01), since its leading0
+is not significant. The original facts record and prior inventory remain
+retained with [the clarification](../benchmarks/modal-beam/output-precision-clarification.json).
+The preregistered2e−6 unit-consistency screen was unchanged.
+
+Primary references: [official2.23 manual](https://www.dhondt.de/ccx_2.23.pdf),
+[official2.23 source](https://www.dhondt.de/ccx_2.23.src.tar.bz2),
+[TU Graz cantilever vibration equation](https://lampz.tugraz.at/~hadley/memm/mechanics/cbeam.php).
+Exact source hashes, short licensed excerpts, formula provenance and selected
+protocols are retained in the separate benchmark bundles.
+
+## Acceptance and presentation status
+
+The [acceptance record](evidence/prompt33-acceptance.json) binds the actual
+studies, focused native regression fixtures,364-test three-environment matrix,
+final static checks and preservation observations. The
+[archive](../examples/modal-thermal/README.md) retains all7 native attempts,
+sources, plans, raw fields, qualified normalized mode exports and exact-byte
+replay evidence. The first parent FAIL is preserved alongside its completed
+native pilot; it is not relabeled a full-study pass.
+
+The normalized CSVs are explicitly visualization only, with no physical
+amplitude. Optional PNG previews remain **PENDING**: warning pressure2 refused
+the renderer before any child or Matplotlib import. No manual PNG review is
+claimed. The two independent numerical completion gates are satisfied without
+those additional previews. Their exact prepared postprocessing source and
+preflight observations are retained. The pressure threshold remains unchanged.
+Next eligible prompt:34 — assemblies, mass and balance.

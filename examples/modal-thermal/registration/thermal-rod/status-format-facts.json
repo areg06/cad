@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "scope": "Source-only convergence/status format proof; no solver/plot/runtime executed",
+  "source_archive_sha256": "9c88385c10fb04f5dc6c4e98027a51bebdd8aee3920e05190d6c1dd08357d6e7",
+  "STA": {
+    "headers": [
+      "SUMMARY OF JOB INFORMATION",
+      "STEP INC ATT ITRS TOT TIME STEP TIME INC TIME"
+    ],
+    "numeric_columns": [
+      "step:int",
+      "increment:int",
+      "attempt:int=icutb+1",
+      "iterations:int",
+      "total_time:real=ttime+time",
+      "step_time:real=time",
+      "increment_time:real=dtime"
+    ],
+    "format": "(1x,i5,1x,i10,2(1x,i5),3(1x,e13.6))",
+    "meaning": "writesta called only inside iconvergence==1 && idivergence==0 branch in checkconvergence.c328-330",
+    "unconverged_rows": "writestadiv appends literal U to ATT integer, e.g.1U; times are previous converged times (ttime+time-dtime,time-dtime), never accept as a completed row",
+    "planned_direct_case_check": "Exactly one completed numeric row, step1/inc1, positive attempt/iteration integers, total/step/increment times1.0 within fixed output-rounding tolerance. Reject U rows/unknown rows, not merely header existence."
+  },
+  "CVG": {
+    "header_warning": "Source literally prints C0NVERGENCE with digit0",
+    "integer_columns": [
+      "step",
+      "increment",
+      "attempt=icutb+1",
+      "iteration",
+      "contact_elements_added=ne-ne0"
+    ],
+    "real_columns": [
+      "residual_force_percent",
+      "correction_displacement_percent",
+      "residual_flux_percent",
+      "correction_temperature_percent"
+    ],
+    "format": "(2x,i4,2x,i4,2x,i4,2x,i4,2x,i7,4(1x,e11.4))",
+    "pure_thermal_columns": "ithermal1=2 forces residual_force=0 and correction_displacement=0; contact count0 for this no-contact fixed mesh",
+    "thermal_percent_definitions": [
+      "100*ram2/qam2",
+      "100*cam2/uam2"
+    ],
+    "zero_denominator_sentinels": "If corresponding denominator abs<1e-30, writer uses1e-30 when numerator also tiny, else1e30. Both are finite legitimate diagnostic tokens; do not reject them as nonfinite or invent a universal percent threshold.",
+    "recommended_check": "Retain all iteration rows, require9 numeric finite fields with correct IDs and no-contact/mechanical zeros. Last step/inc/attempt/iteration can be matched to completed STA row: nonlingeo.c3437 writes CVG immediately before checkconvergence.c. Native STA completion plus independent NT/RFL/HFL checks is the acceptance authority; CVG percent size alone is not a new gate."
+  },
+  "stdout": "Require source-supported standalone convergence completion, not blindly literal thermal convergence (the latter is uncoupled branch only). Keep solver.log and final STA together.",
+  "physics_note": "For centered Y/Z\u00b1.005 versus prior proposed0...01, T(x), qx and1W analytical heat balance are unchanged by translation.",
+  "new_thermal_native_data_seen": false,
+  "excerpts_file_sha256": "3b99680165f1dfc99097860cfe770548be9d19a5bfe21c9cded1fa1339ebd747"
+}

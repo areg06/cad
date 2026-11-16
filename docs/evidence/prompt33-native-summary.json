@@ -1,0 +1,619 @@
+{
+  "status": "NATIVE_REFERENCE_GATES_PASS_FINAL_ACCEPTANCE_PENDING",
+  "modal": {
+    "study": {
+      "cases": [
+        {
+          "job_id": "c7df708f-8027-4891-8e02-22e8d7f3fe3c",
+          "level": "coarse",
+          "status": "PASS"
+        },
+        {
+          "job_id": "b54a880c-dfd9-46aa-8fd3-9e550f4e9c89",
+          "level": "medium",
+          "status": "PASS"
+        },
+        {
+          "job_id": "0f33a56f-802f-4b91-843c-3db09555ca41",
+          "level": "fine",
+          "status": "PASS"
+        }
+      ],
+      "common_controls_verified": true,
+      "feature": "modal",
+      "physical_validation": "not_validated",
+      "refinement": {
+        "limit": 0.005,
+        "medium_fine_frequency_relative_change": 0.0002793204720955724
+      },
+      "status": "PASS"
+    },
+    "cases": [
+      {
+        "level": "coarse",
+        "job_id": "c7df708f-8027-4891-8e02-22e8d7f3fe3c",
+        "assessment": {
+          "analytical": {
+            "angular_frequency_rad_s": 51.23188068352302,
+            "assumptions": "homogeneous slender Euler-Bernoulli cantilever; small linear vibration; no shear/rotary inertia, attached mass or prestress",
+            "beta1": 1.875104068711961,
+            "eigenvalue_s_minus2": 2624.7055983707396,
+            "frequency_Hz": 8.153807054676879
+          },
+          "checks": [
+            {
+              "name": "six_complete_modes",
+              "status": "PASS"
+            },
+            {
+              "name": "frequency_units_and_eigenvalue_consistent",
+              "status": "PASS"
+            },
+            {
+              "name": "no_rigid_or_unstable_modes_discarded",
+              "status": "PASS"
+            },
+            {
+              "name": "real_eigenfrequencies",
+              "status": "PASS"
+            },
+            {
+              "name": "ascending_eigenvalues",
+              "status": "PASS"
+            },
+            {
+              "name": "nonzero_mode_vectors",
+              "status": "PASS"
+            },
+            {
+              "name": "normalized_clamp_zero",
+              "status": "PASS"
+            },
+            {
+              "name": "first_mode_is_weak_axis_bending",
+              "status": "PASS"
+            },
+            {
+              "name": "fine_first_frequency_EB_error",
+              "status": "PASS"
+            }
+          ],
+          "first_frequency_Hz": 8.173528,
+          "first_frequency_relative_error": 0.002418618099604043,
+          "first_mode_z_fraction": 0.9999999992324334,
+          "frequencies_Hz": [
+            8.173528,
+            16.32789,
+            51.19982,
+            102.1387,
+            143.266,
+            280.5031
+          ],
+          "max_normalized_clamp_motion": 0.0,
+          "mode_classifications": [
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC"
+          ],
+          "rigid_mode_cutoff_Hz": 0.0008153807054676879,
+          "rigid_modes_policy": "Report every requested mode; refuse acceptance if any is near-zero or negative. No lower-frequency filter.",
+          "status": "PASS",
+          "visualization": {
+            "display_normalization": "divide each mode by max nodal vector norm; arbitrary visual scale only",
+            "native_normalization": "mass-normalized generalized eigenvectors",
+            "physical_vibration_amplitude": "NOT_DEFINED"
+          }
+        },
+        "native_execution": {
+          "elapsed_s": 0.08877587504684925,
+          "exit_code": 0,
+          "group": "inherits worker supervisor group",
+          "log_bytes": 2791,
+          "max_sampled_footprint_bytes": 10764840,
+          "max_sampled_rss_bytes": 18415616,
+          "memory_hard_cap": false,
+          "memory_stop_threshold_bytes": 536870912,
+          "peak_basis": "process-wide child maximum; one solver child per production worker",
+          "pid": 73948,
+          "pressure_flags_seen": [
+            1
+          ],
+          "pressure_monitor": "Darwin sysctl dispatch flag",
+          "process_child_lifetime_max_rss_bytes": 19054592,
+          "status": "executed_not_yet_numerically_validated"
+        },
+        "source_and_runner_unchanged": true,
+        "cleanup": "PASS"
+      },
+      {
+        "level": "medium",
+        "job_id": "b54a880c-dfd9-46aa-8fd3-9e550f4e9c89",
+        "assessment": {
+          "analytical": {
+            "angular_frequency_rad_s": 51.23188068352302,
+            "assumptions": "homogeneous slender Euler-Bernoulli cantilever; small linear vibration; no shear/rotary inertia, attached mass or prestress",
+            "beta1": 1.875104068711961,
+            "eigenvalue_s_minus2": 2624.7055983707396,
+            "frequency_Hz": 8.153807054676879
+          },
+          "checks": [
+            {
+              "name": "six_complete_modes",
+              "status": "PASS"
+            },
+            {
+              "name": "frequency_units_and_eigenvalue_consistent",
+              "status": "PASS"
+            },
+            {
+              "name": "no_rigid_or_unstable_modes_discarded",
+              "status": "PASS"
+            },
+            {
+              "name": "real_eigenfrequencies",
+              "status": "PASS"
+            },
+            {
+              "name": "ascending_eigenvalues",
+              "status": "PASS"
+            },
+            {
+              "name": "nonzero_mode_vectors",
+              "status": "PASS"
+            },
+            {
+              "name": "normalized_clamp_zero",
+              "status": "PASS"
+            },
+            {
+              "name": "first_mode_is_weak_axis_bending",
+              "status": "PASS"
+            },
+            {
+              "name": "fine_first_frequency_EB_error",
+              "status": "PASS"
+            }
+          ],
+          "first_frequency_Hz": 8.164947,
+          "first_frequency_relative_error": 0.0013662262607417783,
+          "first_mode_z_fraction": 0.9999999993937976,
+          "frequencies_Hz": [
+            8.164947,
+            16.31788,
+            51.14523,
+            102.0736,
+            143.1051,
+            280.1428
+          ],
+          "max_normalized_clamp_motion": 0.0,
+          "mode_classifications": [
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC"
+          ],
+          "rigid_mode_cutoff_Hz": 0.0008153807054676879,
+          "rigid_modes_policy": "Report every requested mode; refuse acceptance if any is near-zero or negative. No lower-frequency filter.",
+          "status": "PASS",
+          "visualization": {
+            "display_normalization": "divide each mode by max nodal vector norm; arbitrary visual scale only",
+            "native_normalization": "mass-normalized generalized eigenvectors",
+            "physical_vibration_amplitude": "NOT_DEFINED"
+          }
+        },
+        "native_execution": {
+          "elapsed_s": 0.2658919169334695,
+          "exit_code": 0,
+          "group": "inherits worker supervisor group",
+          "log_bytes": 2792,
+          "max_sampled_footprint_bytes": 26067496,
+          "max_sampled_rss_bytes": 44974080,
+          "memory_hard_cap": false,
+          "memory_stop_threshold_bytes": 536870912,
+          "peak_basis": "process-wide child maximum; one solver child per production worker",
+          "pid": 73956,
+          "pressure_flags_seen": [
+            1
+          ],
+          "pressure_monitor": "Darwin sysctl dispatch flag",
+          "process_child_lifetime_max_rss_bytes": 45236224,
+          "status": "executed_not_yet_numerically_validated"
+        },
+        "source_and_runner_unchanged": true,
+        "cleanup": "PASS"
+      },
+      {
+        "level": "fine",
+        "job_id": "0f33a56f-802f-4b91-843c-3db09555ca41",
+        "assessment": {
+          "analytical": {
+            "angular_frequency_rad_s": 51.23188068352302,
+            "assumptions": "homogeneous slender Euler-Bernoulli cantilever; small linear vibration; no shear/rotary inertia, attached mass or prestress",
+            "beta1": 1.875104068711961,
+            "eigenvalue_s_minus2": 2624.7055983707396,
+            "frequency_Hz": 8.153807054676879
+          },
+          "checks": [
+            {
+              "name": "six_complete_modes",
+              "status": "PASS"
+            },
+            {
+              "name": "frequency_units_and_eigenvalue_consistent",
+              "status": "PASS"
+            },
+            {
+              "name": "no_rigid_or_unstable_modes_discarded",
+              "status": "PASS"
+            },
+            {
+              "name": "real_eigenfrequencies",
+              "status": "PASS"
+            },
+            {
+              "name": "ascending_eigenvalues",
+              "status": "PASS"
+            },
+            {
+              "name": "nonzero_mode_vectors",
+              "status": "PASS"
+            },
+            {
+              "name": "normalized_clamp_zero",
+              "status": "PASS"
+            },
+            {
+              "name": "first_mode_is_weak_axis_bending",
+              "status": "PASS"
+            },
+            {
+              "name": "fine_first_frequency_EB_error",
+              "status": "PASS"
+            }
+          ],
+          "first_frequency_Hz": 8.162667,
+          "first_frequency_relative_error": 0.0010866022783848274,
+          "first_mode_z_fraction": 0.9999999994708078,
+          "frequencies_Hz": [
+            8.162667,
+            16.3151,
+            51.13081,
+            102.0555,
+            143.0634,
+            280.0535
+          ],
+          "max_normalized_clamp_motion": 0.0,
+          "mode_classifications": [
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC",
+            "POSITIVE_ELASTIC"
+          ],
+          "rigid_mode_cutoff_Hz": 0.0008153807054676879,
+          "rigid_modes_policy": "Report every requested mode; refuse acceptance if any is near-zero or negative. No lower-frequency filter.",
+          "status": "PASS",
+          "visualization": {
+            "display_normalization": "divide each mode by max nodal vector norm; arbitrary visual scale only",
+            "native_normalization": "mass-normalized generalized eigenvectors",
+            "physical_vibration_amplitude": "NOT_DEFINED"
+          }
+        },
+        "native_execution": {
+          "elapsed_s": 0.6867567499866709,
+          "exit_code": 0,
+          "group": "inherits worker supervisor group",
+          "log_bytes": 2793,
+          "max_sampled_footprint_bytes": 61899352,
+          "max_sampled_rss_bytes": 108888064,
+          "memory_hard_cap": false,
+          "memory_stop_threshold_bytes": 536870912,
+          "peak_basis": "process-wide child maximum; one solver child per production worker",
+          "pid": 73964,
+          "pressure_flags_seen": [
+            1
+          ],
+          "pressure_monitor": "Darwin sysctl dispatch flag",
+          "process_child_lifetime_max_rss_bytes": 108888064,
+          "status": "executed_not_yet_numerically_validated"
+        },
+        "source_and_runner_unchanged": true,
+        "cleanup": "PASS"
+      }
+    ]
+  },
+  "thermal": {
+    "study": {
+      "cases": [
+        {
+          "job_id": "10ea8836-463b-4e34-bf4b-4736be4b6201",
+          "level": "coarse",
+          "status": "PASS"
+        },
+        {
+          "job_id": "76e458bf-bfd1-4770-988d-5a4a247a1f87",
+          "level": "medium",
+          "status": "PASS"
+        },
+        {
+          "job_id": "fa930d39-7f65-4755-8250-b6705214a7dd",
+          "level": "fine",
+          "status": "PASS"
+        }
+      ],
+      "common_controls_verified": true,
+      "feature": "thermal",
+      "physical_validation": "not_validated",
+      "refinement": {
+        "limit_K": 0.001,
+        "qualification": "Linear patch test; no asymptotic order/GCI",
+        "shared_node_max_temperature_changes_K": [
+          0.0,
+          0.0
+        ]
+      },
+      "status": "PASS"
+    },
+    "cases": [
+      {
+        "level": "coarse",
+        "job_id": "10ea8836-463b-4e34-bf4b-4736be4b6201",
+        "assessment": {
+          "analytical": {
+            "assumptions": "constant isotropic conductivity; steady state; insulated lateral faces; prescribed uniform end temperatures; no sources",
+            "gradient_K_m": 1000.0,
+            "heat_flux_x_W_m2": -10000.0,
+            "left_external_heat_W": -1.0,
+            "left_temperature_K": 300,
+            "right_external_heat_W": 1.0,
+            "right_temperature_K": 400
+          },
+          "checks": [
+            {
+              "name": "temperature_linear_field",
+              "status": "PASS"
+            },
+            {
+              "name": "interior_temperature_gradient",
+              "status": "PASS"
+            },
+            {
+              "name": "all_native_heat_flux_components",
+              "status": "PASS"
+            },
+            {
+              "name": "cold_heat_removal",
+              "status": "PASS"
+            },
+            {
+              "name": "hot_heat_supply",
+              "status": "PASS"
+            },
+            {
+              "name": "boundary_heat_balance",
+              "status": "PASS"
+            },
+            {
+              "name": "volume_flux_matches_boundary_heat",
+              "status": "PASS"
+            },
+            {
+              "name": "no_internal_heat_sources",
+              "status": "PASS"
+            },
+            {
+              "name": "prescribed_temperatures",
+              "status": "PASS"
+            }
+          ],
+          "cold_external_heat_W": -1.0,
+          "flux_normalized_max_error": 9.325873e-15,
+          "heat_balance_normalized": 0.0,
+          "hot_external_heat_W": 1.0,
+          "interior_gradient_K_m": 999.9999999999997,
+          "interior_reaction_normalized_max": 7.073578e-15,
+          "mean_native_flux_x_W_m2": -10000.0,
+          "status": "PASS",
+          "temperature_normalized_max_error": 0.0
+        },
+        "native_execution": {
+          "elapsed_s": 0.021098415949381888,
+          "exit_code": 0,
+          "group": "inherits worker supervisor group",
+          "log_bytes": 3435,
+          "max_sampled_footprint_bytes": 4178448,
+          "max_sampled_rss_bytes": 7421952,
+          "memory_hard_cap": false,
+          "memory_stop_threshold_bytes": 536870912,
+          "peak_basis": "process-wide child maximum; one solver child per production worker",
+          "pid": 73983,
+          "pressure_flags_seen": [
+            1
+          ],
+          "pressure_monitor": "Darwin sysctl dispatch flag",
+          "process_child_lifetime_max_rss_bytes": 7962624,
+          "status": "executed_not_yet_numerically_validated"
+        },
+        "source_and_runner_unchanged": true,
+        "cleanup": "PASS"
+      },
+      {
+        "level": "medium",
+        "job_id": "76e458bf-bfd1-4770-988d-5a4a247a1f87",
+        "assessment": {
+          "analytical": {
+            "assumptions": "constant isotropic conductivity; steady state; insulated lateral faces; prescribed uniform end temperatures; no sources",
+            "gradient_K_m": 1000.0,
+            "heat_flux_x_W_m2": -10000.0,
+            "left_external_heat_W": -1.0,
+            "left_temperature_K": 300,
+            "right_external_heat_W": 1.0,
+            "right_temperature_K": 400
+          },
+          "checks": [
+            {
+              "name": "temperature_linear_field",
+              "status": "PASS"
+            },
+            {
+              "name": "interior_temperature_gradient",
+              "status": "PASS"
+            },
+            {
+              "name": "all_native_heat_flux_components",
+              "status": "PASS"
+            },
+            {
+              "name": "cold_heat_removal",
+              "status": "PASS"
+            },
+            {
+              "name": "hot_heat_supply",
+              "status": "PASS"
+            },
+            {
+              "name": "boundary_heat_balance",
+              "status": "PASS"
+            },
+            {
+              "name": "volume_flux_matches_boundary_heat",
+              "status": "PASS"
+            },
+            {
+              "name": "no_internal_heat_sources",
+              "status": "PASS"
+            },
+            {
+              "name": "prescribed_temperatures",
+              "status": "PASS"
+            }
+          ],
+          "cold_external_heat_W": -1.0,
+          "flux_normalized_max_error": 2.0887589999999998e-14,
+          "heat_balance_normalized": 0.0,
+          "hot_external_heat_W": 1.0,
+          "interior_gradient_K_m": 1000.0,
+          "interior_reaction_normalized_max": 7.706141e-15,
+          "mean_native_flux_x_W_m2": -10000.0,
+          "status": "PASS",
+          "temperature_normalized_max_error": 0.0
+        },
+        "native_execution": {
+          "elapsed_s": 0.021238625049591064,
+          "exit_code": 0,
+          "group": "inherits worker supervisor group",
+          "log_bytes": 3437,
+          "max_sampled_footprint_bytes": 3981816,
+          "max_sampled_rss_bytes": 6897664,
+          "memory_hard_cap": false,
+          "memory_stop_threshold_bytes": 536870912,
+          "peak_basis": "process-wide child maximum; one solver child per production worker",
+          "pid": 73991,
+          "pressure_flags_seen": [
+            1
+          ],
+          "pressure_monitor": "Darwin sysctl dispatch flag",
+          "process_child_lifetime_max_rss_bytes": 8323072,
+          "status": "executed_not_yet_numerically_validated"
+        },
+        "source_and_runner_unchanged": true,
+        "cleanup": "PASS"
+      },
+      {
+        "level": "fine",
+        "job_id": "fa930d39-7f65-4755-8250-b6705214a7dd",
+        "assessment": {
+          "analytical": {
+            "assumptions": "constant isotropic conductivity; steady state; insulated lateral faces; prescribed uniform end temperatures; no sources",
+            "gradient_K_m": 1000.0,
+            "heat_flux_x_W_m2": -10000.0,
+            "left_external_heat_W": -1.0,
+            "left_temperature_K": 300,
+            "right_external_heat_W": 1.0,
+            "right_temperature_K": 400
+          },
+          "checks": [
+            {
+              "name": "temperature_linear_field",
+              "status": "PASS"
+            },
+            {
+              "name": "interior_temperature_gradient",
+              "status": "PASS"
+            },
+            {
+              "name": "all_native_heat_flux_components",
+              "status": "PASS"
+            },
+            {
+              "name": "cold_heat_removal",
+              "status": "PASS"
+            },
+            {
+              "name": "hot_heat_supply",
+              "status": "PASS"
+            },
+            {
+              "name": "boundary_heat_balance",
+              "status": "PASS"
+            },
+            {
+              "name": "volume_flux_matches_boundary_heat",
+              "status": "PASS"
+            },
+            {
+              "name": "no_internal_heat_sources",
+              "status": "PASS"
+            },
+            {
+              "name": "prescribed_temperatures",
+              "status": "PASS"
+            }
+          ],
+          "cold_external_heat_W": -1.0,
+          "flux_normalized_max_error": 4.7705840000000004e-14,
+          "heat_balance_normalized": 0.0,
+          "hot_external_heat_W": 1.0,
+          "interior_gradient_K_m": 999.9999999999998,
+          "interior_reaction_normalized_max": 6.231577e-15,
+          "mean_native_flux_x_W_m2": -10000.0,
+          "status": "PASS",
+          "temperature_normalized_max_error": 0.0
+        },
+        "native_execution": {
+          "elapsed_s": 0.030773749924264848,
+          "exit_code": 0,
+          "group": "inherits worker supervisor group",
+          "log_bytes": 3443,
+          "max_sampled_footprint_bytes": 6193752,
+          "max_sampled_rss_bytes": 10076160,
+          "memory_hard_cap": false,
+          "memory_stop_threshold_bytes": 536870912,
+          "peak_basis": "process-wide child maximum; one solver child per production worker",
+          "pid": 73999,
+          "pressure_flags_seen": [
+            1
+          ],
+          "pressure_monitor": "Darwin sysctl dispatch flag",
+          "process_child_lifetime_max_rss_bytes": 10076160,
+          "status": "executed_not_yet_numerically_validated"
+        },
+        "source_and_runner_unchanged": true,
+        "cleanup": "PASS"
+      }
+    ]
+  },
+  "first_attempt": {
+    "directory": "tmp/prompt33/modal-study-01",
+    "original_study_status": "FAIL",
+    "reason": "Parent receipt comparison omitted authority field; native job completed and numerical fields passed; source/cleanup unchanged. Original study/plan remain retained."
+  },
+  "total_actual_native_runs": 7,
+  "physical_validation": "not_validated"
+}

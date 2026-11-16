@@ -1,0 +1,378 @@
+{
+  "archive": "examples/modal-thermal",
+  "bytes_excluding_inventory": 12184221,
+  "copy_file_count": 424,
+  "copy_proof": {
+    "bytes": 147350,
+    "mode": 420,
+    "sha256": "373640ccacf4170880c88823195d9e8bc57a30b46c49b71b047c72161406a6c1"
+  },
+  "excluded_released_owner_lock_count": 7,
+  "file_count_excluding_inventory": 427,
+  "inventory": {
+    "bytes": 94284,
+    "mode": 420,
+    "sha256": "59c13890db539bf2d49babe0b6443388b04310a6bdec5dad9deb0265001ec6b9"
+  },
+  "modal_study_status": "PASS",
+  "native_attempts_retained": 7,
+  "new_native_runs": 0,
+  "original_parent_failure_preserved": true,
+  "physical_validation": "not_validated",
+  "plots": "Not added; root owns separate plotting/inventory refresh preserving this initial manifest",
+  "readme": {
+    "bytes": 6598,
+    "mode": 420,
+    "sha256": "d579df40651ea65a4a43e75d677b2450c010814c7fa5cd2a076f98f7a475fef4"
+  },
+  "replays": [
+    {
+      "current_independent_raw_replay_status": "PASS",
+      "feature": "modal",
+      "first_frequency_Hz": 8.173528,
+      "first_frequency_relative_error": 0.002418618099604043,
+      "job_id": "71b60e14-8951-46c4-84aa-c6c91191f57a",
+      "level": "coarse",
+      "native_elapsed_s": 0.08964312507305294,
+      "native_peak_bytes": 19202048,
+      "native_pressure_flags": [
+        1
+      ],
+      "original_fresh_cleanup": "PASS",
+      "original_sources_unchanged": true,
+      "physical_amplitude": "NOT_DEFINED",
+      "raw_DAT": {
+        "bytes": 201124,
+        "sha256": "0b4734e7a8035f15dc43e06da1f229bc8c7e360614a563ee693997979656cfa5"
+      },
+      "saved_job_state": "completed",
+      "saved_parent_status": "FAIL",
+      "six_frequencies_Hz": [
+        8.173528,
+        16.32789,
+        51.19982,
+        102.1387,
+        143.266,
+        280.5031
+      ],
+      "study": "modal-study-01-parent-failed"
+    },
+    {
+      "current_independent_raw_replay_status": "PASS",
+      "feature": "modal",
+      "first_frequency_Hz": 8.173528,
+      "first_frequency_relative_error": 0.002418618099604043,
+      "job_id": "c7df708f-8027-4891-8e02-22e8d7f3fe3c",
+      "level": "coarse",
+      "native_elapsed_s": 0.08877587504684925,
+      "native_peak_bytes": 19054592,
+      "native_pressure_flags": [
+        1
+      ],
+      "original_fresh_cleanup": "PASS",
+      "original_sources_unchanged": true,
+      "physical_amplitude": "NOT_DEFINED",
+      "raw_DAT": {
+        "bytes": 201124,
+        "sha256": "0b4734e7a8035f15dc43e06da1f229bc8c7e360614a563ee693997979656cfa5"
+      },
+      "saved_job_state": "completed",
+      "saved_parent_status": "PASS",
+      "six_frequencies_Hz": [
+        8.173528,
+        16.32789,
+        51.19982,
+        102.1387,
+        143.266,
+        280.5031
+      ],
+      "study": "modal-study-02"
+    },
+    {
+      "current_independent_raw_replay_status": "PASS",
+      "feature": "modal",
+      "first_frequency_Hz": 8.162667,
+      "first_frequency_relative_error": 0.0010866022783848274,
+      "job_id": "0f33a56f-802f-4b91-843c-3db09555ca41",
+      "level": "fine",
+      "native_elapsed_s": 0.6867567499866709,
+      "native_peak_bytes": 108888064,
+      "native_pressure_flags": [
+        1
+      ],
+      "original_fresh_cleanup": "PASS",
+      "original_sources_unchanged": true,
+      "physical_amplitude": "NOT_DEFINED",
+      "raw_DAT": {
+        "bytes": 1169116,
+        "sha256": "bb46b9a1f8b22971c88e49cc2f4b024ed26a917019f077526c6d532f5b3eba4e"
+      },
+      "saved_job_state": "completed",
+      "saved_parent_status": "PASS",
+      "six_frequencies_Hz": [
+        8.162667,
+        16.3151,
+        51.13081,
+        102.0555,
+        143.0634,
+        280.0535
+      ],
+      "study": "modal-study-02"
+    },
+    {
+      "current_independent_raw_replay_status": "PASS",
+      "feature": "modal",
+      "first_frequency_Hz": 8.164947,
+      "first_frequency_relative_error": 0.0013662262607417783,
+      "job_id": "b54a880c-dfd9-46aa-8fd3-9e550f4e9c89",
+      "level": "medium",
+      "native_elapsed_s": 0.2658919169334695,
+      "native_peak_bytes": 45236224,
+      "native_pressure_flags": [
+        1
+      ],
+      "original_fresh_cleanup": "PASS",
+      "original_sources_unchanged": true,
+      "physical_amplitude": "NOT_DEFINED",
+      "raw_DAT": {
+        "bytes": 550606,
+        "sha256": "965201e3bd2612f56aee6d97ed384b3da7c71d5607467d25acf8e3c1a152da08"
+      },
+      "saved_job_state": "completed",
+      "saved_parent_status": "PASS",
+      "six_frequencies_Hz": [
+        8.164947,
+        16.31788,
+        51.14523,
+        102.0736,
+        143.1051,
+        280.1428
+      ],
+      "study": "modal-study-02"
+    },
+    {
+      "cold_external_heat_W": -1.0,
+      "current_independent_raw_replay_status": "PASS",
+      "feature": "thermal",
+      "hot_external_heat_W": 1.0,
+      "interior_gradient_K_m": 999.9999999999997,
+      "job_id": "10ea8836-463b-4e34-bf4b-4736be4b6201",
+      "level": "coarse",
+      "mean_flux_x_W_m2": -10000.0,
+      "native_convergence": {
+        "iterations": [
+          {
+            "percent_diagnostics": [
+              0.0,
+              0.0,
+              0.0,
+              100.0
+            ],
+            "step_inc_attempt_iteration_contact": [
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "percent_diagnostics": [
+              0.0,
+              0.0,
+              0.0,
+              1.578e-13
+            ],
+            "step_inc_attempt_iteration_contact": [
+              1,
+              1,
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "percent_diagnostics_scope": "Retained, not a universal accuracy criterion; finite denominator sentinels are permitted",
+        "status": "PASS",
+        "step_increment_attempt_iterations": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "times": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "native_elapsed_s": 0.021098415949381888,
+      "native_peak_bytes": 7962624,
+      "native_pressure_flags": [
+        1
+      ],
+      "original_fresh_cleanup": "PASS",
+      "original_sources_unchanged": true,
+      "raw_DAT": {
+        "bytes": 5011,
+        "sha256": "f58e84e387e22b593d4f8ab822f2c5b9d1f33b516a43d6b1ebdd83100ddec7ec"
+      },
+      "saved_job_state": "completed",
+      "saved_parent_status": "PASS",
+      "study": "thermal-study-01"
+    },
+    {
+      "cold_external_heat_W": -1.0,
+      "current_independent_raw_replay_status": "PASS",
+      "feature": "thermal",
+      "hot_external_heat_W": 1.0,
+      "interior_gradient_K_m": 999.9999999999998,
+      "job_id": "fa930d39-7f65-4755-8250-b6705214a7dd",
+      "level": "fine",
+      "mean_flux_x_W_m2": -10000.0,
+      "native_convergence": {
+        "iterations": [
+          {
+            "percent_diagnostics": [
+              0.0,
+              0.0,
+              0.0,
+              100.0
+            ],
+            "step_inc_attempt_iteration_contact": [
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "percent_diagnostics": [
+              0.0,
+              0.0,
+              0.0,
+              2.349e-13
+            ],
+            "step_inc_attempt_iteration_contact": [
+              1,
+              1,
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "percent_diagnostics_scope": "Retained, not a universal accuracy criterion; finite denominator sentinels are permitted",
+        "status": "PASS",
+        "step_increment_attempt_iterations": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "times": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "native_elapsed_s": 0.030773749924264848,
+      "native_peak_bytes": 10076160,
+      "native_pressure_flags": [
+        1
+      ],
+      "original_fresh_cleanup": "PASS",
+      "original_sources_unchanged": true,
+      "raw_DAT": {
+        "bytes": 255085,
+        "sha256": "148132791364eb54dff016d56317960e65036a442b2aa6da645bcac4b9882fc7"
+      },
+      "saved_job_state": "completed",
+      "saved_parent_status": "PASS",
+      "study": "thermal-study-01"
+    },
+    {
+      "cold_external_heat_W": -1.0,
+      "current_independent_raw_replay_status": "PASS",
+      "feature": "thermal",
+      "hot_external_heat_W": 1.0,
+      "interior_gradient_K_m": 1000.0,
+      "job_id": "76e458bf-bfd1-4770-988d-5a4a247a1f87",
+      "level": "medium",
+      "mean_flux_x_W_m2": -10000.0,
+      "native_convergence": {
+        "iterations": [
+          {
+            "percent_diagnostics": [
+              0.0,
+              0.0,
+              0.0,
+              100.0
+            ],
+            "step_inc_attempt_iteration_contact": [
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "percent_diagnostics": [
+              0.0,
+              0.0,
+              0.0,
+              1.394e-13
+            ],
+            "step_inc_attempt_iteration_contact": [
+              1,
+              1,
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "percent_diagnostics_scope": "Retained, not a universal accuracy criterion; finite denominator sentinels are permitted",
+        "status": "PASS",
+        "step_increment_attempt_iterations": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "times": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "native_elapsed_s": 0.021238625049591064,
+      "native_peak_bytes": 8323072,
+      "native_pressure_flags": [
+        1
+      ],
+      "original_fresh_cleanup": "PASS",
+      "original_sources_unchanged": true,
+      "raw_DAT": {
+        "bytes": 33597,
+        "sha256": "e1714e80b9ff36fc81768300483195a0e49f1ecd39fa3a46cf2d230acb225e2e"
+      },
+      "saved_job_state": "completed",
+      "saved_parent_status": "PASS",
+      "study": "thermal-study-01"
+    }
+  ],
+  "schema_version": 1,
+  "source_before_after_and_copy_hashes": "PASS",
+  "status": "PASS_RETENTION_AND_INDEPENDENT_RAW_REPLAY",
+  "thermal_study_status": "PASS",
+  "total_bytes": 12278505,
+  "total_files": 428,
+  "verification": {
+    "bytes": 11415,
+    "mode": 420,
+    "sha256": "c355254b86c13dfac21ca950fcb23a81a989a7204a82c22bc918638cf76a0f4e"
+  }
+}

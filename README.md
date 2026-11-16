@@ -107,5 +107,8 @@ cantilever with native CalculiX; its [retained cases](examples/structural-beam/R
 include the corrected passing mesh family and original failures. General aircraft
 structural analysis remains for later numbered tasks. Resource admission and
 tessellation-cache policy live under workers.
+Separate [modal and steady-thermal references](docs/modal-thermal.md) add native
+frequency/mode-vector and temperature/heat-balance verification, with explicitly
+scaled visual mode shapes and independent conductivity properties.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

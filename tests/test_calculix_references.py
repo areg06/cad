@@ -439,12 +439,8 @@ class RunnerTests(unittest.TestCase):
             capture.assert_not_called()
             manager.assert_not_called()
 
-    def test_actual_native_modal_receipt_replays_without_launch_or_file_changes(self):
-        root = ROOT / "tests/fixtures/calculix-modal-native"
-        proof = json.loads((root / "provenance.json").read_text())
-        case = root / "native-case"
-
-        def inventory():
+    def test_actual_native_fixtures_replay_without_launch_or_file_changes(self):
+        def inventory(case):
             return {
                 str(p.relative_to(case)): {
                     "bytes": p.stat().st_size,
@@ -454,20 +450,66 @@ class RunnerTests(unittest.TestCase):
                 if p.is_file()
             }
 
-        before = inventory()
-        self.assertEqual(before, proof["files"])
-        with patch.object(
-            CalculixBinary,
-            "verify_file",
-            side_effect=AssertionError(
-                "Read-only fixture must not inspect installed binaries"
-            ),
+        for feature in ("modal", "thermal"):
+            root = ROOT / ("tests/fixtures/calculix-" + feature + "-native")
+            proof = json.loads((root / "provenance.json").read_text())
+            case = root / "native-case"
+            before = inventory(case)
+            self.assertEqual(before, proof["files"])
+            with patch.object(
+                CalculixBinary,
+                "verify_file",
+                side_effect=AssertionError(
+                    "Read-only fixture must not inspect installed binaries"
+                ),
+            ):
+                observed = self.runner.load_accepted(case)
+            self.assertEqual(observed["assessment"]["status"], "PASS")
+            if feature == "modal":
+                self.assertEqual(observed["assessment"]["first_frequency_Hz"], 8.173528)
+                self.assertEqual(len(observed["parsed"].vectors), 6)
+            else:
+                self.assertEqual(
+                    observed["assessment"]["mean_native_flux_x_W_m2"], -10000
+                )
+                self.assertEqual(
+                    observed["data"]["native_convergence"]["status"], "PASS"
+                )
+            self.assertEqual(before, inventory(case))
+
+    def test_rehashed_cached_green_report_cannot_override_real_fields(self):
+        for feature, metric in (
+            ("modal", "first_frequency_Hz"),
+            ("thermal", "mean_native_flux_x_W_m2"),
         ):
-            observed = self.runner.load_accepted(case)
-        self.assertEqual(observed["assessment"]["status"], "PASS")
-        self.assertEqual(observed["assessment"]["first_frequency_Hz"], 8.173528)
-        self.assertEqual(len(observed["parsed"].vectors), 6)
-        self.assertEqual(before, inventory())
+            with tempfile.TemporaryDirectory() as temp:
+                case = Path(temp) / "case"
+                shutil.copytree(
+                    ROOT
+                    / ("tests/fixtures/calculix-" + feature + "-native/native-case"),
+                    case,
+                )
+                report_path = case / "artifacts/calculix-reference-results.json"
+                report = json.loads(report_path.read_text())
+                report["assessment"][metric] *= 2
+                report_path.write_text(json.dumps(report))
+                receipt_path = case / "result.json"
+                receipt = json.loads(receipt_path.read_text())
+                for item in receipt["artifacts"]:
+                    if item["name"] == report_path.name:
+                        item.update(
+                            bytes=report_path.stat().st_size,
+                            sha256=hashlib.sha256(report_path.read_bytes()).hexdigest(),
+                        )
+                receipt_path.write_text(json.dumps(receipt))
+                record_path = case / "record.json"
+                record = json.loads(record_path.read_text())
+                record["result_sha256"] = hashlib.sha256(
+                    receipt_path.read_bytes()
+                ).hexdigest()
+                record_path.write_text(json.dumps(record))
+                with self.assertRaisesRegex(ValueError, "independent raw replay"):
+                    self.runner.load_accepted(case)
 
 
 if __name__ == "__main__":

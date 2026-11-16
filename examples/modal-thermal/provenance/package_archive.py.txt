@@ -1,0 +1,292 @@
+"""Fresh bounded retention and raw replay only; no native/test/plot execution."""
+
+import hashlib
+import importlib.util
+import json
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/modal-thermal"
+MAX_BYTES = 64 * 1024 * 1024
+MAX_FILES = 1024
+
+
+def meta(path):
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_size > 8 * 1024 * 1024:
+        raise ValueError("Regular bounded archive source required")
+    return {"bytes": info.st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "mode": stat.S_IMODE(info.st_mode)}
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n")
+
+
+copies, excluded = [], []
+
+
+def add(source, target):
+    source = ROOT / source
+    copies.append((source, Path(target), meta(source)))
+
+
+def tree(source, target):
+    source = ROOT / source
+    for path in sorted(source.rglob("*")):
+        if path.is_symlink():
+            raise ValueError("Linked source refused")
+        if path.is_dir():
+            continue
+        if path.name == "owner.lock":
+            excluded.append(str(path.relative_to(ROOT)))
+            continue
+        add(path.relative_to(ROOT), Path(target) / path.relative_to(source))
+
+
+for source, target in (
+    ("tmp/prompt33/modal-study-01", "studies/modal-study-01-parent-failed"),
+    ("tmp/prompt33/modal-study-02", "studies/modal-study-02"),
+    ("tmp/prompt33/thermal-study-01", "studies/thermal-study-01"),
+    ("benchmarks/modal-beam", "registration/modal-beam"),
+    ("benchmarks/thermal-rod", "registration/thermal-rod"),
+    ("benchmarks/structural-references-execution", "registration/execution-01"),
+    ("benchmarks/structural-references-execution-02", "registration/execution-02"),
+    ("docs/evidence/prompt32-calculix-runtime", "runtime-proof"),
+):
+    tree(source, target)
+add("docs/evidence/prompt33-receipt-fix.json", "qualification/receipt-fix-regression.json")
+add("tmp/prompt33/package_archive.py", "provenance/package_archive.py.txt")
+if OUT.exists() or len(copies) > MAX_FILES or sum(m["bytes"] for _, _, m in copies) > MAX_BYTES:
+    raise ValueError("Fresh archive within64MiB/1024 files required")
+if len({str(t) for _, t, _ in copies}) != len(copies):
+    raise ValueError("Duplicate archive destination")
+OUT.mkdir(parents=True)
+for source, target, before in copies:
+    if meta(source) != before:
+        raise ValueError("Source changed before copy")
+    destination = OUT / target
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, destination)
+    if meta(destination) != before:
+        raise ValueError("Copy differs from source bytes or mode")
+
+spec = importlib.util.spec_from_file_location("references_runner", ROOT / "scripts/check_structural_references.py")
+runner = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(runner)
+replay = []
+for base in ("modal-study-01-parent-failed", "modal-study-02", "thermal-study-01"):
+    for spec_path in sorted((OUT / "studies" / base).glob("*/jobs/*/spec.json")):
+        job = spec_path.parent
+        value = runner.load_accepted(job)
+        data, assessment = value["data"], value["assessment"]
+        if assessment["status"] != "PASS":
+            raise ValueError("Copied native field failed independent replay")
+        run_path = job.parents[1] / "run.json"
+        original_run = json.loads(run_path.read_text())
+        native = value["native_execution"]
+        entry = {
+            "study": base, "feature": data["feature"], "level": data["level"],
+            "job_id": job.name, "saved_parent_status": original_run["status"],
+            "saved_job_state": json.loads((job / "record.json").read_text())["state"],
+            "current_independent_raw_replay_status": assessment["status"],
+            "raw_DAT": data["raw_DAT"], "native_elapsed_s": native["elapsed_s"],
+            "native_peak_bytes": max(native[k] for k in ("max_sampled_rss_bytes", "max_sampled_footprint_bytes", "process_child_lifetime_max_rss_bytes")),
+            "native_pressure_flags": native["pressure_flags_seen"],
+            "original_sources_unchanged": original_run["sources_unchanged"],
+            "original_fresh_cleanup": original_run["cleanup"]["status"],
+        }
+        if data["feature"] == "modal":
+            entry.update(first_frequency_Hz=assessment["first_frequency_Hz"],
+                         first_frequency_relative_error=assessment["first_frequency_relative_error"],
+                         six_frequencies_Hz=assessment["frequencies_Hz"],
+                         physical_amplitude="NOT_DEFINED")
+        else:
+            entry.update(interior_gradient_K_m=assessment["interior_gradient_K_m"],
+                         mean_flux_x_W_m2=assessment["mean_native_flux_x_W_m2"],
+                         cold_external_heat_W=assessment["cold_external_heat_W"],
+                         hot_external_heat_W=assessment["hot_external_heat_W"],
+                         native_convergence=data["native_convergence"])
+        replay.append(entry)
+if len(replay) != 7:
+    raise ValueError("Expected all seven actual native attempts")
+first = next(x for x in replay if x["study"] == "modal-study-01-parent-failed")
+if first["saved_parent_status"] != "FAIL" or first["saved_job_state"] != "completed":
+    raise ValueError("Original parent failure or accepted worker result was lost")
+studies = {name: json.loads((OUT / "studies" / name / "study.json").read_text()) for name in
+           ("modal-study-01-parent-failed", "modal-study-02", "thermal-study-01")}
+if studies["modal-study-01-parent-failed"]["status"] != "FAIL" or any(
+    studies[name]["status"] != "PASS" for name in ("modal-study-02", "thermal-study-01")):
+    raise ValueError("Study scientific/parent states changed")
+verification = {
+    "schema_version": 1, "status": "PASS_RETENTION_AND_INDEPENDENT_RAW_REPLAY",
+    "native_attempts_retained": 7, "new_native_runs": 0,
+    "cases": replay, "original_study_states": studies,
+    "original_parent_failure": "First modal accepted worker PASS; parent FAIL because receipt comparison omitted authority=adapter_report. All original files unchanged.",
+    "physical_validation": "not_validated",
+}
+save(OUT / "verification.json", verification)
+for source, _, before in copies:
+    if meta(source) != before:
+        raise ValueError("Source changed during copying/replay")
+copy_proof = {
+    "schema_version": 1, "status": "PASS", "source_before_after_unchanged": True,
+    "all_copies_match_source_bytes_and_modes": True,
+    "copied_files": [{"source": str(s.relative_to(ROOT)), "destination": str(t), **m} for s, t, m in copies],
+    "copy_file_count": len(copies), "copy_bytes": sum(m["bytes"] for _, _, m in copies),
+    "excluded_released_owner_locks": excluded,
+    "scope": "Only regular files copied; full third-party papers/native images excluded. No engine, test, GUI or Matplotlib launch.",
+}
+save(OUT / "copy-proof.json", copy_proof)
+
+modal = sorted((x for x in replay if x["study"] == "modal-study-02"), key=lambda x: ("coarse", "medium", "fine").index(x["level"]))
+thermal = sorted((x for x in replay if x["study"] == "thermal-study-01"), key=lambda x: ("coarse", "medium", "fine").index(x["level"]))
+modal_rows = "\n".join(f"| {x['level']} | {x['first_frequency_Hz']:.6f} | {x['first_frequency_relative_error']*100:.6f}% |" for x in modal)
+thermal_rows = "\n".join(f"| {x['level']} | {x['interior_gradient_K_m']:.12g} | {x['mean_flux_x_W_m2']:.12g} | {x['cold_external_heat_W']:.12g} | {x['hot_external_heat_W']:.12g} |" for x in thermal)
+readme = f"""# Modal and steady thermal verification archive
+
+**Modal reference: PASS. Steady thermal reference: PASS.** These are separately
+checked mathematical benchmarks, with no physical validation or material
+allowable established. The first modal study's parent FAIL is preserved alongside
+its completed, accepted native worker result; it is not rewritten as a full study.
+
+## Modal reference
+
+The final three-level [modal study](studies/modal-study-02/study.json) compares
+the first weak-axis natural frequency with the Euler–Bernoulli cantilever value
+**8.153807054677 Hz**. The registered beam is 1×0.02×0.01 m, E=200 GPa,
+Poisson ratio=0.3 and density=7850 kg/m³, with a full translation clamp, no
+load or prestress. C3D20R meshes contain 80, 270 and 640 elements.
+
+| Level | First frequency (Hz) | Relative analytical error |
+|---|---:|---:|
+{modal_rows}
+
+Fine error is **0.108660%**, below the 1% limit. Medium/fine relative change is
+**0.0002793204721 (0.0279320%)**, below 0.5%. All six requested modes at each
+level are retained, positive, real, ordered and complete; normalized clamp motion
+is zero and first-mode Z participation exceeds 0.99. Near-zero or negative modes
+are refused rather than removed by a lower-frequency filter. Independent physical
+mass-normalization verification is not claimed.
+
+Mode vectors and `mode1-visualization.csv` are retained. Display normalization
+divides by a maximum nodal norm solely for visualization. **No physical vibration
+amplitude is defined**, and an exaggerated mode shape is not an actual displacement
+prediction. The analytical model omits shear, rotary inertia, attached mass and
+prestress. This benchmark establishes no flutter or fatigue capability.
+
+## Steady thermal reference
+
+The independently checked [thermal study](studies/thermal-study-01/study.json)
+uses a 0.1×0.01×0.01 m rod, conductivity 10 W/(m·K), 300 K at x=0 and 400 K at
+x=0.1 m, insulated sides and no heat sources. Full-integration C3D8 meshes contain
+4, 32 and 256 elements. Conductivity is an independent thermal property, with
+explicit units/provenance; structural stiffness and appearance cannot supply it.
+No unsourced temperature dependence, density or heat-capacity input is invented
+for this steady case.
+
+| Level | Interior gradient (K/m) | Mean qx (W/m²) | Cold external heat (W) | Hot external heat (W) |
+|---|---:|---:|---:|---:|
+{thermal_rows}
+
+Printed nodal temperatures match the linear analytical field. Both shared-node
+refinement changes are **0 K at retained print precision**. Flux/reaction signs,
+all integration-point fields, prescribed temperatures, interior residuals and
+global heat balance pass their separate fixed criteria. Positive RFL is heat
+supplied to the body: hot +1 W, cold −1 W. All three native STA/CVG records show
+completed step1/increment1, procedural times1 and two iterations. Solver residual
+percentages are retained as diagnostics, not substituted for the independent
+equation/field checks. This representable linear field is a patch test; there is
+no inferred asymptotic order, Richardson extrapolation or GCI.
+
+## Original failure and retention
+
+[modal-study-01-parent-failed](studies/modal-study-01-parent-failed/study.json)
+contains the first pilot only. Its native solver exited0 and the worker published
+a valid accepted result; the parent then FAILed because its strict comparison
+omitted the accepted receipt's `authority=adapter_report`. Its original run/study
+FAIL, raw output, accepted receipt and frozen code remain unchanged. The
+[read-only replay](verification.json) verifies that exact accepted job after the
+comparison fix. The [focused correction evidence](qualification/receipt-fix-regression.json)
+is retained separately. A fresh execution plan preceded the full modal and
+thermal cohorts; numerical conditions and criteria were not tuned.
+
+All **seven actual native attempts** are retained, including the failed parent
+pilot. Every case includes capture/inputs/spec/work, native raw DAT and auxiliary
+files, logs/progress/monitors/process markers, accepted artifacts/receipts,
+run reports and exact frozen execution-source/runner/shared-harness copies.
+Historical Python copies keep `.py.txt` suffixes so formatters do not edit them.
+Only seven released `owner.lock` files are excluded.
+
+The largest retained native modal child used **108,888,064 B** (108.89 MB decimal)
+and 0.686757 s; the thermal maximum was **10,076,160 B** and 0.030774 s. All native
+pressure observations were normal1, and source guards/fresh owned PID/group
+absence passed. Limits remain 512 MiB sampled child memory, 120 s native/140 s
+parent and 8 MiB work. Sampled memory is not a hard OS cap; no larger-model
+capacity is inferred. No new solver, test, plot or GUI process ran during packaging.
+
+## Provenance and independent inspection
+
+[Registration](registration/) contains both selected protocols and both execution
+plans. [Runtime proof](runtime-proof/runtime-receipt.json) retains the pinned native
+CalculiX 2.23 arm64 identity, numerical library closure, version-only probe and
+separate whole-app admission. Executables/libraries are not duplicated here.
+Full third-party manuals, analytical papers/pages and source archives remain in
+ignored research storage; factual source receipts/excerpts and GPL license text
+are retained with each protocol.
+
+`scripts/check_structural_references.py load_accepted(job)` is the read-only
+Python function used for archive replay. It verifies every captured input and
+accepted artifact hash, reparses raw DAT and recomputes the corresponding feature
+assessment without launching or inspecting the installed solver. The public
+runner's `inspect` command can be used according to its `--help`; native actions
+require their explicit pinned plan and are separate from replay.
+
+[verification.json](verification.json) records all seven independent replays and
+their original parent states. [copy-proof.json](copy-proof.json) proves original
+source bytes/modes did not change before/after copying and replay.
+[inventory.json](inventory.json) hashes every retained file except itself.
+Plots will be added separately after the test matrix; no in-progress plot folder
+was read or changed in this initial snapshot.
+
+No hot-engine life, thermal stress, creep, fatigue, flutter, printed-part strength
+allowable, general rank certificate or physical validation follows from these
+two bounded homogeneous benchmarks.
+"""
+(OUT / "README.md").write_text(readme)
+files = {str(p.relative_to(OUT)): meta(p) for p in sorted(OUT.rglob("*")) if p.is_file()}
+if len(files) > MAX_FILES or sum(m["bytes"] for m in files.values()) > MAX_BYTES:
+    raise ValueError("Final archive exceeds64MiB/1024 files")
+inventory = {"schema_version": 1, "kind": "modal/thermal archive before separate plots",
+             "self_excluded": "inventory.json", "files": files,
+             "file_count": len(files), "bytes": sum(m["bytes"] for m in files.values()),
+             "physical_validation": "not_validated"}
+save(OUT / "inventory.json", inventory)
+for name, expected in files.items():
+    if meta(OUT / name) != expected:
+        raise ValueError("Final inventory failed")
+for source, _, before in copies:
+    if meta(source) != before:
+        raise ValueError("Source changed after archive completion")
+evidence = {
+    "schema_version": 1, "status": "PASS_RETENTION_AND_INDEPENDENT_RAW_REPLAY",
+    "archive": str(OUT.relative_to(ROOT)), "new_native_runs": 0,
+    "native_attempts_retained": 7, "copy_file_count": len(copies),
+    "excluded_released_owner_lock_count": len(excluded),
+    "source_before_after_and_copy_hashes": "PASS",
+    "inventory": meta(OUT / "inventory.json"),
+    "file_count_excluding_inventory": len(files), "bytes_excluding_inventory": inventory["bytes"],
+    "total_files": len(files) + 1,
+    "total_bytes": inventory["bytes"] + (OUT / "inventory.json").stat().st_size,
+    "readme": meta(OUT / "README.md"), "verification": meta(OUT / "verification.json"),
+    "copy_proof": meta(OUT / "copy-proof.json"),
+    "replays": replay, "original_parent_failure_preserved": True,
+    "modal_study_status": "PASS", "thermal_study_status": "PASS",
+    "physical_validation": "not_validated",
+    "plots": "Not added; root owns separate plotting/inventory refresh preserving this initial manifest",
+}
+save(ROOT / "docs/evidence/prompt33-artifacts.json", evidence)
+print(json.dumps({k: evidence[k] for k in ("status", "total_files", "total_bytes", "inventory", "copy_file_count", "excluded_released_owner_lock_count")}, indent=2))

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "scope": "Exact selected GPL-2.0 CalculiX2.23 source excerpts supporting modal inputs and DAT fields; no solver executed",
+  "source_archive_sha256": "9c88385c10fb04f5dc6c4e98027a51bebdd8aee3920e05190d6c1dd08357d6e7",
+  "license": "GNU General Public License version2; original copyright notices retained in full original files under ignored research source/; license copy benchmarks/structural-beam/ccx-source-license.txt",
+  "files": [
+    {
+      "name": "writeev.f",
+      "source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+      "archive_member": "./CalculiX/ccx_2.23/src/writeev.f",
+      "whole_file_bytes": 2238,
+      "whole_file_sha256": "e5979a07a0a33d1af3a48446fc304cceba28059016f5f48f8839974661e76b2f",
+      "snippets": [
+        {
+          "first_line": 35,
+          "last_line": 67,
+          "text": "!\n      write(5,*)\n      write(5,*) '    E I G E N V A L U E   O U T P U T'\n      write(5,*)\n      write(5,*) 'MODE NO    EIGENVALUE                       FREQUENCY          \n     &  '\n      write(5,*) '                                    REAL PART          \n     &   IMAGINARY PART'\n      write(5,*) '                          (RAD/TIME)      (CYCLES/TIME\n     &     (RAD/TIME)'\n      write(5,*)\n!\n      do j=1,nx\n!\n!        user-defined minimum frequency\n!\n         if(xmin.gt.-0.5d0) then\n            if(xmin*xmin.gt.x(j)) cycle\n         endif\n!\n!        user-defined maximum frequency\n!\n         if(xmax.gt.-0.5d0) then\n            if(xmax*xmax.lt.x(j)) exit\n         endif\n!\n         if(x(j).lt.0.d0) then\n            write(5,'(i7,4(2x,e14.7))') j,x(j),xnull,\n     &         xnull,dsqrt(-x(j))\n         else\n            write(5,'(i7,4(2x,e14.7))') j,x(j),dsqrt(x(j)),\n     &     dsqrt(x(j))/(2.d0*pi),xnull\n         endif\n"
+        }
+      ]
+    },
+    {
+      "name": "writehe.f",
+      "source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+      "archive_member": "./CalculiX/ccx_2.23/src/writehe.f",
+      "whole_file_bytes": 1086,
+      "whole_file_sha256": "e26e0403ef0badb45997adcd65610db4ffcf165d92abf8971df57929f1bf4ce3",
+      "snippets": [
+        {
+          "first_line": 19,
+          "last_line": 31,
+          "text": "      subroutine writehe(j)\n!\n!     writes a header for each eigenfrequency in the .dat file\n!\n      implicit none\n!\n      integer j\n!\n      write(5,*)\n      write(5,100) j+1 \n 100  format\n     &  ('                    E I G E N V A L U E    N U M B E R ',i5)\n      write(5,*)\n"
+        }
+      ]
+    },
+    {
+      "name": "frequencys.f",
+      "source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+      "archive_member": "./CalculiX/ccx_2.23/src/frequencys.f",
+      "whole_file_bytes": 8547,
+      "whole_file_sha256": "6fdc8f2f6e9cf84d354fedb034e5ebbc5cf983402815fd98b91fc49d7c0df8c8",
+      "snippets": [
+        {
+          "first_line": 42,
+          "last_line": 50,
+          "text": "      cycmpcactive=.true.\n!     \n      pi=4.d0*datan(1.d0)\n      mei(4)=0\n!     \n!     defaults for fmin and fmax\n!     \n      fmin=-1.d0\n      fmax=-1.d0\n"
+        },
+        {
+          "first_line": 179,
+          "last_line": 195,
+          "text": "        read(textpart(1)(1:10),'(i10)',iostat=istat) nev\n        if(istat.gt.0) then\n          call inputerror(inpc,ipoinpc,iline,\n     &         \"*FREQUENCY%\",ier)\n          return\n        endif\n        if(nev.le.0) then\n          write(*,*) '*ERROR reading *FREQUENCY: less than 1 eigenvalu\n     &e requested'\n          ier=1\n          return\n        endif\n        tol=1.d-2\n        ncv=4*nev\n        ncv=ncv+nev\n        mxiter=1000\n        if(textpart(2)(1:1).ne.' ') then\n"
+        }
+      ]
+    },
+    {
+      "name": "arpack.c",
+      "source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+      "archive_member": "./CalculiX/ccx_2.23/src/arpack.c",
+      "whole_file_bytes": 41636,
+      "whole_file_sha256": "b0640e93347badb257c4c9e6b952043a5b51a39893abbee54605d115656f3c3e",
+      "snippets": [
+        {
+          "first_line": 880,
+          "last_line": 901,
+          "text": "    /* check the normalization of the eigenmodes */\n    \n    for(j=0;j<nev;j++){\n      kref=j*neq[1];\n      if(nasym==1){\n\tFORTRAN(opas,(&neq[1],&z[kref],temp_array,\n\t\t      adb,aub,jq,irow,nzs));\n      }else{\n\topmain(&neq[1],&z[kref],temp_array,\n\t\t    adb,aub,jq,irow);\n      }\n      sum=0;\n      for(k=0;k<neq[1];k++){sum+=z[kref+k]*temp_array[k];}\n      printf(\"U^T*M*U=%f for eigenmode %\" ITGFORMAT \"\\n\",sum,j+1);\n      \n      if(fabs(sum-1.)>1.e-5){\n\tprintf(\"sum=%e\\n\",sum);\n\tprintf(\"normalizing the eigenmode \\n\");\n\tfor(k=0;k<neq[1];k++){z[kref+k]/=sqrt(sum);}\n      }\n    }\n    \n"
+        },
+        {
+          "first_line": 1094,
+          "last_line": 1106,
+          "text": "      \n      /* check whether the frequency belongs to the requested\n\t interval */\n      \n      if(fmin>-0.5){\n\tif(fmin*fmin>d[j]) continue;\n      }\n      if(fmax>-0.5){\n\tif(fmax*fmax<d[j]) continue;\n      }\n    }\n\n    if(*nprint>0) FORTRAN(writehe,(&j));\n"
+        }
+      ]
+    },
+    {
+      "name": "calinput.f",
+      "source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+      "archive_member": "./CalculiX/ccx_2.23/src/calinput.f",
+      "whole_file_bytes": 76856,
+      "whole_file_sha256": "4a6a4c43d6919857be539a532673780a6b528aee538dd4ec78269e07fb5bf32d",
+      "snippets": [
+        {
+          "first_line": 1847,
+          "last_line": 1852,
+          "text": "     &     (nmethod.eq.6).or.(nmethod.eq.7).or.(nmethod.eq.12).or.\n     &     (nmethod.eq.14).or.(nmethod.eq.16)).or.(nprint.gt.0)) then\n        write(5,*)\n        write(5,100) istep\n 100    format('                        S T E P ',i7)\n        write(5,*)\n"
+        }
+      ]
+    },
+    {
+      "name": "resultsprint.f",
+      "source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+      "archive_member": "./CalculiX/ccx_2.23/src/resultsprint.f",
+      "whole_file_bytes": 17487,
+      "whole_file_sha256": "623792be43fcd68270eac18ab87e79acd0acdcc0f66e9fc87012438be6dc91cd",
+      "snippets": [
+        {
+          "first_line": 104,
+          "last_line": 114,
+          "text": "!     printing the increment number in the .dat file; only if\n!     data output was requested AND the procedure is static/visco or\n!     dynamic\n!\n      if((nprint.gt.0).and.((abs(nmethod).eq.1).or.(nmethod.eq.4))) then\n        write(5,*)\n        write(5,100) iinc\n 100    format(32x,'INCREMENT',1x,i5)\n        write(5,*)\n      endif\n!\n"
+        }
+      ]
+    },
+    {
+      "name": "printout.f",
+      "source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+      "archive_member": "./CalculiX/ccx_2.23/src/printout.f",
+      "whole_file_bytes": 25182,
+      "whole_file_sha256": "ae2b60b4e086846e2833a1d723c37645c0ff6701d2e28dc7e3163d0a4d136f32",
+      "snippets": [
+        {
+          "first_line": 113,
+          "last_line": 124,
+          "text": "!     \n!     printing the header\n!     \n          if(prlab(ii)(1:4).eq.'U   ') then\n            write(5,*)\n            if(mi(2).eq.3) then\n              write(5,100) noset(1:ipos-2),ttime+time\n            else\n              write(5,133) noset(1:ipos-2),ttime+time\n            endif\n 100        format(' displacements (vx,vy,vz) for set ',A,\n     &           ' and time ',e14.7)\n"
+        }
+      ]
+    }
+  ]
+}

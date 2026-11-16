@@ -234,3 +234,20 @@ All346 portable tests pass in development Python3.13.0, embedded Python3.13.18
 and isolated-worker Python3.13.0. Synthetic job tests are distinct from the
 actual CalculiX cases. Final read-only preservation checks confirm unchanged
 source project/preferences and strict deep FreeCAD signature exit0.
+
+
+## Prompt33 modal/thermal observations
+
+The same pinned native CalculiX2.23 arm64/SPOOLES/ARPACK runtime executes both
+features; no new solver install/build is needed. Modal80/270/640-element cases
+take.0888/.2659/.6868s, peaking at108,888,064B child-lifetime native RSS. Thermal
+4/32/256-element cases take.0211/.0212/.0308s, peaking at10,076,160B. Pressure
+remains normal1, with direct serial thread controls and fresh process cleanup.
+These limited observed cases do not establish aggregate application memory or
+capacity for larger models. The native monitor is sampled, not an OS hard cap.
+See [the separate reference gates](modal-thermal.md) and exact native evidence.
+
+All364 portable tests pass in development3.13.0, embedded3.13.18 and isolated
+worker3.13.0 after both features are implemented. Native saved-field regression
+replay is distinct from synthetic job-process fixtures. Static checks cover227
+Python sources and36 macros. No dependency version or host preference changed.

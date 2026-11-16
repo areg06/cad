@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-16T09:09:26.205336+00:00",
+  "scope": "Primary-source modal research before native frequency solves; no implementation edits",
+  "CalculiX_version": "2.23",
+  "native_modal_runs": 0,
+  "source_archive": {
+    "url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+    "sha256": "9c88385c10fb04f5dc6c4e98027a51bebdd8aee3920e05190d6c1dd08357d6e7",
+    "terms": "GNU GPL version2; cached source excerpts only for local research"
+  },
+  "manual_archive": {
+    "url": "https://www.dhondt.de/ccx_2.23.htm.tar.bz2",
+    "sha256": "ed14b31b51972d5492209a42fcd52a062e36cbc7843bcd358617cb3aee0da736",
+    "topics": {
+      "node175.html": "Frequency analysis",
+      "node290.html": "*FREQUENCY",
+      "node326.html": "*NODE PRINT",
+      "node324.html": "*NODE FILE"
+    }
+  },
+  "input_contract": {
+    "same_model": "Homogeneous isotropic linear-elastic density-defined affine C3D20R beam and complete homogeneous clamp; corrected80/270/640 family.",
+    "unloaded": "No CLOAD, DLOAD, preload/static step, initial stress, PERTURBATION, contact or mass scaling.",
+    "step": "*STEP,NLGEOM=NO",
+    "procedure": "*FREQUENCY,SOLVER=SPOOLES",
+    "procedure_data": "6 (one field only; omit frequency filters)",
+    "nodal_output": [
+      "*NODE PRINT,NSET=NALL,GLOBAL=YES",
+      "U"
+    ],
+    "end": "*END STEP",
+    "storage": "Omit STORAGE parameter; default mei(4)=0/no .eig. Source only explicitly handles STORAGE=YES, so STORAGE=NO can trigger an unrecognized-parameter warning.",
+    "negative_eigenvalues": "Omitted filters preserve fmin/fmax=-1 sentinel. An explicit lower bound0 would filter negative eigenvalues; do not use it to hide invalid/rigid modes."
+  },
+  "eigenproblem": {
+    "kind": "K phi=lambda M phi, non-lumped consistent mass; ARPACK shift-invert with SPOOLES factorization",
+    "native_solver_settings": "frequencys.f190-195: tol1e-2,ncv=5*nev,mxiter1000. For6 modes ncv30; arpack bounds it to equation count. No supported input TOL keyword is asserted.",
+    "normalization": "All modes mass-normalized, generalized mass1. arpack.c880-900 prints U^T*M*U before optional renormalization if abs(sum-1)>1e-5. DAT vectors are not physical vibration displacements.",
+    "normalization_check_qualification": "Printed pre-renormalization scalar is not an independent recomputation of mass normalization from DAT vectors; no matrix is exported here.",
+    "native_shape_units": "With SI structural M in kg, translational mass-normalized eigenvector components have normalization-dependent kg^(-1/2) scaling. Display rescaling/sign choice are visualization, never amplitude.",
+    "rigid_modes": "A fully clamped positive-stiffness benchmark expects none. Preserve all requested IDs; classify nonpositive/near-zero/imaginary values explicitly rather than dropping or renumbering them."
+  },
+  "DAT_sequence": [
+    {
+      "block": "STEP",
+      "source": "calinput.f1847-1852",
+      "records": "One spaced S T E P +i7(1); no INCREMENT for nmethod2 (resultsprint.f108)."
+    },
+    {
+      "block": "EIGENVALUE OUTPUT",
+      "source": "writeev.f35-67",
+      "headers": [
+        "MODE NO    EIGENVALUE                       FREQUENCY",
+        "                                    REAL PART             IMAGINARY PART",
+        "                          (RAD/TIME)      (CYCLES/TIME     (RAD/TIME)"
+      ],
+      "note": "Three nonblank column headers. Source units header omits the closing parenthesis after CYCLES/TIME.",
+      "rows": 6,
+      "columns": [
+        "mode_id",
+        "lambda_omega_squared_s_minus2",
+        "omega_real_rad_per_s",
+        "frequency_real_Hz",
+        "omega_imaginary_rad_per_s"
+      ],
+      "format": "i7,4(2x,e14.7); eight significant digits"
+    },
+    {
+      "block": "PARTICIPATION FACTORS",
+      "source": "effectivemodalmass.f123-133",
+      "header": "MODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION",
+      "rows": 6,
+      "columns": "modeID +6 native values",
+      "format": "i7,6(2x,e14.7)"
+    },
+    {
+      "block": "EFFECTIVE MODAL MASS",
+      "source": "effectivemodalmass.f138-146",
+      "rows": "6 numbered rows followed by TOTAL+6 reals",
+      "format": "i7,6(2x,e14.7); TOTAL uses a7"
+    },
+    {
+      "block": "TOTAL EFFECTIVE MASS",
+      "source": "effectivemodalmass.f150-155",
+      "rows": "XYZ-component/rotation header without MODE NO., then one6-real row"
+    },
+    {
+      "block": "FRACTION OF TOTALS",
+      "source": "effectivemodalmass.f168-175",
+      "rows": "same unnumbered component/rotation header, then one6-real row"
+    },
+    {
+      "block": "EIGENVALUE NUMBER",
+      "source": "writehe.f19-31; arpack.c1106",
+      "repeat": "IDs1 through6, in order",
+      "delimiter": "E I G E N V A L U E    N U M B E R i5(modeID)",
+      "then": "displacements (vx,vy,vz) for set NALL and time E14.7; each source nodeID exactlyonce followed by3 U components E13.6",
+      "time": "arpack.c123 initializes time1; printout.f119 prints ttime+time, not frequency. First single step therefore reports1.",
+      "node_output_switch": "*NODE PRINT,NSET=NALL,GLOBAL=YES / U. nprint>0 activates DAT mode delimiters. *NODE FILE is not needed for DAT vectors."
+    }
+  ],
+  "FRD_optional": {
+    "not_required_for_primary_parser": true,
+    "source": "frd.c845-861, frdheader.c43-91, frdvector.c47-50",
+    "trigger": "*NODE FILE U controls DISP fields; not DAT U.",
+    "mode_identifier": "1PMODE stores internalmode+1;1PGM stores1;1PGK stores(2*pi*frequency)^2. 100CL includesMODAL and its time field carries cycles/time.",
+    "fields": "-4 DISP4 1; -5 D1/D2/D3/ALL; ASCII nodal row prefix-1,nodeID width10,threeE12.5 values; -3 terminates. ALL is a derived magnitude indicator, not an extra physical component row.",
+    "precision": "frdvector casts components to float then writes E12.5; DAT U E13.6 preserves more decimal precision.",
+    "frequency_difference": "arpack.c1172 computes FRDfrequency=sqrt(lambda)/6.283185308, while writeev.f uses2*pi from atan; retain format precision when cross-checking."
+  },
+  "analytical_reference": {
+    "url": "https://lampz.tugraz.at/~hadley/memm/mechanics/cbeam.php",
+    "sha256": "26c27053e36187fa052ee8aa47830b4fe97c2ad9a4a613a0eba86f78c8162c6d",
+    "bytes": 8388,
+    "retention": "HTML in ignored research only; no broader reuse license inferred",
+    "frequency_equation": "cos(beta)*cosh(beta)+1=0; first root found independently by scalar Newton iteration",
+    "beta1": 1.8751040687119611,
+    "root_residual": 2.220446049250313e-16,
+    "formula": "omega1=beta1^2*sqrt(E*Iy/(rho*A*L^4)); f1=omega1/(2*pi)",
+    "L_m": 1.0,
+    "width_m": 0.02,
+    "height_m": 0.01,
+    "E_Pa": 200000000000.0,
+    "nu": 0.3,
+    "rho_kg_m3": 7850,
+    "A_m2": 0.0002,
+    "Iy_m4": 1.666666666666667e-09,
+    "Iz_m4": 6.666666666666668e-09,
+    "mass_kg": 1.57,
+    "first_Z_omega_rad_s": 51.23188068352304,
+    "first_Z_frequency_Hz": 8.153807054676882,
+    "first_Z_lambda_s_minus2": 2624.705598370741,
+    "first_Y_frequency_Hz": 16.307614109353764,
+    "assumptions": "Straight slender prismatic beam, homogeneous isotropic linear elasticity, small free vibration, rigid full clamp, no shear/rotary inertia/end-layer correction, no damping/preload/attached mass."
+  },
+  "source_receipts": "source-receipts.json"
+}

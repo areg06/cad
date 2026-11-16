@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "prompt": 33,
+  "status": "PASS",
+  "completion_gate": "Modal and thermal reference problems pass their own independently defined checks.",
+  "prerequisite": {
+    "prompt": 32,
+    "status": "PASS",
+    "commit": "acc5229"
+  },
+  "runtime": "Pinned native arm64 CalculiX2.23; no new install/build; separate modal and thermal worker identities",
+  "protocols": {
+    "modal": "52ebe7f6ed3d2580a42bf13d7d5c24875261f3dc9caf69595fef37dbaeccba2c",
+    "thermal": "bd3ea83adca11bc9246030bd6d6d7e77115560b6af7e8a26bbfa4749f5bbc762"
+  },
+  "final_execution_plan_sha256": "35547982805f2523af0e943de504d9fdff1736e6c39ad04c06952c964d9e0777",
+  "native_attempts": 7,
+  "modal": {
+    "status": "PASS",
+    "first_frequencies_Hz": [
+      8.173528,
+      8.164947,
+      8.162667
+    ],
+    "analytical_first_Hz": 8.153807054676879,
+    "fine_relative_error": 0.0010866022783848274,
+    "refinement": {
+      "limit": 0.005,
+      "medium_fine_frequency_relative_change": 0.0002793204720955724
+    },
+    "rigid_modes": "All6 signed requested modes retained; near-zero/negative classifications fail; full support preflight required",
+    "shape_display": "Native mass-normalized vectors retained, CSV max-normalized for visualization only; physical vibration amplitude NOT_DEFINED"
+  },
+  "thermal": {
+    "status": "PASS",
+    "interior_gradients_K_m": [
+      999.9999999999997,
+      1000.0,
+      999.9999999999998
+    ],
+    "native_flux_x_W_m2": [
+      -10000.0,
+      -10000.0,
+      -10000.0
+    ],
+    "cold_hot_external_heat_W": [
+      [
+        -1.0,
+        1.0
+      ],
+      [
+        -1.0,
+        1.0
+      ],
+      [
+        -1.0,
+        1.0
+      ]
+    ],
+    "refinement": {
+      "limit_K": 0.001,
+      "qualification": "Linear patch test; no asymptotic order/GCI",
+      "shared_node_max_temperature_changes_K": [
+        0.0,
+        0.0
+      ]
+    },
+    "convergence": "Actual completedSTA, finite matchingCVG and convergence log verified at every level; independent NT/RFL/HFL/COORD checks PASS",
+    "property_separation": "Independent constant conductivity with units/source; no stiffness/appearance substitution or unsupplied temperature curve"
+  },
+  "portable_matrix": [
+    {
+      "environment": "developer",
+      "status": "PASS",
+      "python": "3.13.0",
+      "elapsed_s": 41.882941582938656,
+      "tests_run": 364,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "environment": "embedded",
+      "status": "PASS",
+      "python": "3.13.18",
+      "elapsed_s": 40.896025666967034,
+      "tests_run": 364,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "environment": "worker",
+      "status": "PASS",
+      "python": "3.13.0",
+      "elapsed_s": 40.835861375089735,
+      "tests_run": 364,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "static": {
+    "status": "PASS",
+    "python_files": 227,
+    "native_macros": 36,
+    "syntax": "Python3.10"
+  },
+  "native_regression_fixtures": "Exact accepted modal/thermal saved inputs/outputs/receipts reparse without native execution or installed binary inspection; cached-green tamper refused",
+  "first_attempt": "Original modal parent study FAIL retained; native worker completed and numerical fields passed. Receipt-authority comparison fixed/registered before fresh cohort, no physics/limits changed.",
+  "archive": {
+    "bytes_excluding_inventory": 12873410,
+    "file_count_excluding_inventory": 454,
+    "inventory": {
+      "bytes": 100017,
+      "mode": 420,
+      "sha256": "5a0558f91d17627e9f7f67a511f5044a3180b6e2726b83881a0f208e4737b347"
+    },
+    "optional_PNG_previews": "PENDING pressure2; no child started or manual review claimed",
+    "pre_presentation_inventory": {
+      "bytes": 95268,
+      "mode": 420,
+      "sha256": "1c0eeb4899b834764a4c7a4bbb39e4bcf981cca06c04fc8fb2a64230efb4dc22"
+    },
+    "previous_raw_case_and_source_bytes_unchanged": true,
+    "readme": {
+      "bytes": 8110,
+      "mode": 420,
+      "sha256": "25392b8366c49b74ded85dbac032b3a22739187f0bda7c7b9ba3db8fa4bdb024"
+    },
+    "source_copies_and_replay": {
+      "bytes": 93923,
+      "mode": 420,
+      "sha256": "e8a30cdd7bf68812dc70e8d4ddfe0286828d08cdfc8940ff525a75301137a551"
+    },
+    "status": "PASS",
+    "total_bytes": 12973427,
+    "total_files": 455
+  },
+  "optional_presentation": {
+    "mode_shape_export": {
+      "status": "PASS",
+      "kind": "actual native vectors normalized by max nodal norm for visualization only",
+      "artifacts": "mode1-visualization.csv retained per modal job",
+      "physical_vibration_amplitude": "NOT_DEFINED",
+      "units": "dimensionless normalized components, original positions in m"
+    },
+    "PNG_previews": {
+      "status": "PENDING",
+      "kind": "optional presentation postprocessing, outside numbered completion gate",
+      "reason": "Darwin pressure2 warning; preflight refused before any render child/Matplotlib import",
+      "manual_visual_review": "UNRUN"
+    },
+    "native_completion_gate": {
+      "modal": "PASS",
+      "thermal": "PASS"
+    },
+    "policy": "Normal1 still required for heavy processes. No threshold changed; no solver rerun or native result altered.",
+    "physical_validation": "not_validated"
+  },
+  "gate_scope": "PNG previews are extra presentation, not either benchmark completion check; left PENDING on pressure2 without claiming a render/review pass. Native pressure guards unchanged.",
+  "preservation": "Native release project/manifest and global preferences hashes/modes unchanged; strict deep vendor signature exit0",
+  "evidence": [
+    {
+      "path": "docs/evidence/prompt33-native-summary.json",
+      "bytes": 21070,
+      "sha256": "6beba1d9b37960d71a37134e73cf49ae571d809e6a2bf54d3bc847828a37be74"
+    },
+    {
+      "path": "docs/evidence/prompt33-artifacts.json",
+      "bytes": 12530,
+      "sha256": "f5e11f957846e4825d9a47e22aa5fc9685aff517db32a24d9689749f876dfdb5"
+    },
+    {
+      "path": "docs/evidence/prompt33-display.json",
+      "bytes": 856,
+      "sha256": "69765bf5e3d8e61d34bfbe9c26481cc77c9f22bd56151f9ab2959d6e842e107e"
+    },
+    {
+      "path": "docs/evidence/prompt33-final-static.json",
+      "bytes": 653,
+      "sha256": "2e535f6bb1e7ca2f11635d820b38da49a56274c60e097c7556341a312d796584"
+    },
+    {
+      "path": "docs/evidence/prompt33-preservation.json",
+      "bytes": 1805,
+      "sha256": "69576c264d6cbd08978a1e5159544a353361df6fbce01ace15569293c60698f1"
+    },
+    {
+      "path": "docs/evidence/prompt33-focused-final.json",
+      "bytes": 3028,
+      "sha256": "fb271c09bca7b73954383a41bf17c9a587471e49d6e34a2224c9366bbd1de9e9"
+    },
+    {
+      "path": "docs/evidence/prompt33-final-core-developer.json",
+      "bytes": 56445,
+      "sha256": "5c9c083b9bc3d34a984f96b182475a9d69d196bbe18b259f02a44891d9f89a41"
+    },
+    {
+      "path": "docs/evidence/prompt33-final-core-embedded.json",
+      "bytes": 56446,
+      "sha256": "26534ba241ca58bd7957876d0666b317ac219f56958b414d394adf85df728af2"
+    },
+    {
+      "path": "docs/evidence/prompt33-final-core-worker.json",
+      "bytes": 56445,
+      "sha256": "33e8416c5f8fccbf16904df03ae71335515442b28103fc2eab858dcb199eda57"
+    }
+  ],
+  "limitations": [
+    "Mathematical modal and steady thermal verification only; no physical testing.",
+    "Only first modal frequency has an analytical accuracy gate; no independent consistent-mass norm.",
+    "No physical vibration amplitude, flutter, fatigue, creep, thermal stress, engine life or strength allowable.",
+    "Linear thermal patch test at printed precision; no asymptotic/GCI/universal mesh-independence claim.",
+    "Optional PNG previews remain PENDING due macOS warning pressure2; no renderer started."
+  ],
+  "next_eligible_prompt": 34
+}

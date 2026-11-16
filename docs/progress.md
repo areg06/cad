@@ -98,7 +98,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 30 | Implement the geometry-to-mesh workflow | PASS |
 | 31 | Add CFD quality checks and a 3D benchmark | PASS |
 | 32 | Integrate structural analysis with a beam | PASS |
-| 33 | Add modal and thermal benchmark cases | PENDING |
+| 33 | Add modal and thermal benchmark cases | PASS |
 | 34 | Implement assemblies, mass and balance | PENDING |
 | 35 | Map aerodynamic loads to structures | PENDING |
 | 36 | Add bounded performance and stability studies | PENDING |
@@ -2600,3 +2600,67 @@ inspection or native execution. A new prospective source/runner plan is
 registered before a fresh complete modal cohort and the thermal cohort.
 Physics, materials, grids, numerical criteria and resources remain unchanged.
 Next eligible remains33.
+
+
+Prompt33 fresh native modal study02 and thermal study01 both PASS their
+independent numerical gates under ad913fc/plan35547982…9e0777. Modal first
+frequencies8.173528/8.164947/8.162667Hz (80/270/640 elements) approach
+8.153807054677Hz EB; fine error.1086602%≤1%, medium/fine change.0279320%≤.5%.
+All six modes are positive/real/complete with zero printed clamp motion.
+Thermal4/32/256-element fields match the analytical linear T at printed precision,
+gradient1000K/m, qx−10000W/m², cold/hot heat−1/+1W and zero printed shared-node
+change; actual convergedSTA/CVG and independent heat checks pass on all levels.
+
+Largest native child-lifetime peaks108,888,064B modal/10,076,160B thermal;
+normal pressure1, serial environment, source/runner unchanged and fresh owned
+PID/group absence on every case. All7 attempts are retained, including the
+first parent comparison failure. Exact native saved fixtures replay without
+launching a solver; rehashed cached green reports cannot override raw fields.
+
+Final364-test matrix PASS in developer3.13.0(41.883s), embedded3.13.18(40.896s)
+and isolated-worker3.13.0(40.836s), no errors/skips. Static checks PASS227 Python
+files/36 macros, Python3.10 grammar and Ruff lint/format. Source native/manifest/
+preferences hashes and modes unchanged, strict deep FreeCAD signature exit0.
+A source-facts precision prose error (E14.7 leading0 counted as significant) is
+explicitly clarified, preserving original facts/inventory and unchanged selected
+2e−6 numerical limits. Two plot previews remain pending; their first preflight
+refused pressure2 before starting any child. No benchmark work is rerun for
+that display wait. Task33 acceptance remainsPENDING until final review/record.
+
+
+### Prompt33 final numbered-task acceptance
+
+Status: **PASS** — the exact playbook completion gate is satisfied independently
+by both actual reference studies. See evidence/prompt33-acceptance.json.
+Earlier PENDING/FAIL checkpoints remain historical; no failed run is rewritten.
+
+Checks: native modal frequency/vector gates PASS, native thermal field/gradient/
+heat/convergence gates PASS, source/process ownership PASS, focused15 feature
+checks and3 analytical checks PASS, full364 tests PASS in each of three Python
+environments, final227-source/36-macro syntax/lint/format PASS, source/preferences
+and strict deep vendor seal PASS. Test-process fixtures are SYNTHETIC; saved
+real-field replay is read-only; actual CalculiX executions are recorded separately.
+No physical check was performed or claimed.
+
+Presentation: actual normalized mode1 CSVs carry VISUALIZATION ONLY / no physical
+amplitude labels. Optional PNG previews are PENDING because observed pressure2
+refused the renderer before any child/import. No manual PNG review is claimed.
+That optional presentation step is distinct from the independently defined modal
+and thermal completion checks; it does not hold the numbered sequence. All
+prepared source/replay/preflight evidence is retained, and normal1 remains
+required for heavy execution. Do not substitute a query-free percentage for
+normal pressure or loosen the threshold.
+
+Changed files: independent modal/thermal references and conductivity type, explicit
+K/m andW/m² job units; separately verified input/data/adapter and isolated worker;
+plan-pinned public runner; focused portable and exact-native fixtures; two selected
+protocols/two execution plans/source proofs; guide/README/environment/progress/
+decisions/evidence; examples/modal-thermal archive(455 files/12,973,427B) with
+all7 native attempts and complete source/hash proof. No critical execution source
+changed after the final native cohort; final additions are tests/fixtures/docs.
+
+Limitations: bounded homogeneous benchmarks only, no physical amplitude, printed
+allowable, higher-mode analytical verification, general stiffness-rank certificate,
+GCI or engine-life/thermal-stress/fatigue/creep/flutter claim. Optional preview
+rendering remains PENDING. Next eligible prompt: **34** — assemblies, mass and
+balance. Continue independent implementation; no new heavy job at pressure2.

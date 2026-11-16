@@ -1,0 +1,21 @@
+{
+  "mode_shape_export": {
+    "status": "PASS",
+    "kind": "actual native vectors normalized by max nodal norm for visualization only",
+    "artifacts": "mode1-visualization.csv retained per modal job",
+    "physical_vibration_amplitude": "NOT_DEFINED",
+    "units": "dimensionless normalized components, original positions in m"
+  },
+  "PNG_previews": {
+    "status": "PENDING",
+    "kind": "optional presentation postprocessing, outside numbered completion gate",
+    "reason": "Darwin pressure2 warning; preflight refused before any render child/Matplotlib import",
+    "manual_visual_review": "UNRUN"
+  },
+  "native_completion_gate": {
+    "modal": "PASS",
+    "thermal": "PASS"
+  },
+  "policy": "Normal1 still required for heavy processes. No threshold changed; no solver rerun or native result altered.",
+  "physical_validation": "not_validated"
+}

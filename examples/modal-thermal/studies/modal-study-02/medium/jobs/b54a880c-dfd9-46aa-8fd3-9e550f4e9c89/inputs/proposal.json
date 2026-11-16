@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "state": "REGISTERED_BEFORE_ANY_NATIVE_MODAL_OR_THERMAL_OUTPUT",
+  "runtime_receipt": "docs/evidence/prompt32-calculix-runtime/runtime-receipt.json",
+  "runtime_receipt_sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f",
+  "unit_convention": "SI_explicit_quantities",
+  "frame": "structural_xyz",
+  "resources": {
+    "native_timeout_s": 120,
+    "parent_timeout_s": 140,
+    "sampled_memory_stop_bytes": 536870912,
+    "workfile_limit_bytes": 8388608,
+    "normal_pressure": 1,
+    "serial": true
+  },
+  "physical_validation": "not_validated",
+  "limitations": [
+    "No physical validation, strength allowable or general aircraft/engine capability.",
+    "No hot-engine life, thermal stress, fatigue, creep or flutter.",
+    "Three registered grids only; no extrapolation/GCI/universal mesh independence."
+  ],
+  "feature": "modal",
+  "geometry": {
+    "length_m": 1,
+    "width_m": 0.02,
+    "height_m": 0.01,
+    "section_center_yz_m": [
+      0,
+      0
+    ]
+  },
+  "material": {
+    "name": "verification_isotropic",
+    "E_Pa": 200000000000.0,
+    "poisson_ratio": 0.3,
+    "density_kg_m3": 7850,
+    "source": "Explicit homogeneous mathematical modal verification inputs in SI, no measured alloy or printed-material claim"
+  },
+  "mesh_levels": {
+    "coarse": [
+      20,
+      2,
+      2
+    ],
+    "medium": [
+      30,
+      3,
+      3
+    ],
+    "fine": [
+      40,
+      4,
+      4
+    ]
+  },
+  "element": "C3D20R",
+  "formulation": "quadratic20-node,8Gauss points; corrected minimum-two-cell profile inherited from32, not a general rank certificate",
+  "supports": "All translations of all X0 nodes fixed; rigid-body rank6 independently required",
+  "loads": "NONE; no preload/perturbation/attached mass/damping",
+  "procedure": "*FREQUENCY,SOLVER=SPOOLES; count-only6, no lower-frequency filter or STORAGE parameter",
+  "native_internal_controls": "Source2.23 ARPACK tolerance1e-2,ncv5*nev,mxiter1000; not the benchmark error tolerance",
+  "output": "DAT eigenvalue/omega/Hz/imaginaryomega6rows, all native participation/effective mass blocks, six complete NALL XYZ U tables, step1/proceduraltime1",
+  "analytical": {
+    "formula": "cos(beta)*cosh(beta)+1=0; omega1=beta1^2/L^2*sqrt(E*Iy/(rho*A)); Hz=omega/(2*pi)",
+    "beta1": 1.875104068711961,
+    "first_frequency_Hz": 8.153807054676882,
+    "source": "analytical-proof.json",
+    "assumptions": "Uniform slender small-linear-vibration cantilever, no shear/rotary inertia/clamp-layer corrections"
+  },
+  "checks": {
+    "fine_first_frequency_relative_EB_error_max": 0.01,
+    "medium_fine_frequency_relative_change_max": 0.005,
+    "lambda_omega_Hz_rounding_relative_max": 2e-06,
+    "near_zero_Hz_cutoff": "1e-4 times analytical fundamental; reject acceptance, retain all modes",
+    "normalized_clamp_motion_max": 1e-10,
+    "first_mode_z_fraction_min": 0.99,
+    "all_modes": "6complete,finite,positive,ordered,imaginaryomega0,nonzero vectors; negative and nearzero modes explicitly classified and fail benchmark"
+  },
+  "display": "Native generalized eigenvectors are mass normalized. Divide each by max nodal vector norm only for tagged visualization. No physical vibration amplitude is defined."
+}

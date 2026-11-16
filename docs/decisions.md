@@ -1417,3 +1417,34 @@ retain the original failed study and add exact native read-only fixture replay
 to focused regression tests. Do not rewrite its status or treat a single pilot
 as the full modal gate. Register the new runner plan before a fresh full cohort;
 all original modal/thermal physics, limits and resource policy remain unchanged.
+
+
+## 2026-11-16 - Keep33's successful references separate from physical claims
+
+Both actual reference studies pass their unchanged selected gates. Retain
+modal first-frequency error.1086602% and medium/fine change.0279320%, plus
+all six signed native eigenpairs/vectors; qualify normalized shape display
+without amplitude or independent consistent-mass-norm claims. Thermal printed
+linear temperatures,1000K/m gradient and−1/+1W heat reactions pass with actual
+STA/CVG completion. Zero printed patch-test differences do not establish exact
+internal arithmetic, asymptotic order or universal mesh independence.
+
+Preserve the initial parent comparison failure and all7 native jobs, raw output,
+source snapshots, both plans and exact read-only regression fixtures. Clarify
+the original E14.7 significant-digit prose separately, without rewriting old
+facts or numerical criteria. Full364-test matrix passes in all three runtimes.
+When plot preflight observes pressure2, refuse before launching and wait for
+normal1; do not reinterpret warning as normal or rerun completed solver cases.
+
+
+## 2026-11-16 - Close33's defined gates and retain optional preview status
+
+Accept33 from the two separately registered actual numerical references, their
+independent raw replay, explicit mode visualization normalization, regression
+fixtures and364-test three-environment matrix. Both exact playbook completion
+checks PASS. The additional PNG previews remain PENDING at warning pressure2,
+with no child/import/manual review claimed. Preserve prepared sources and
+preflight proof. Treat those optional previews separately from numbered-task
+acceptance; do not manufacture a new sequential blocker or loosen the normal1
+heavy-worker guard. Continue34's independent implementation with no heavy
+process while pressure is warning.

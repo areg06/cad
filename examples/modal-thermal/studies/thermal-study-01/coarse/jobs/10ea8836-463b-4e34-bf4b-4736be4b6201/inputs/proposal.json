@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "state": "REGISTERED_BEFORE_ANY_NATIVE_MODAL_OR_THERMAL_OUTPUT",
+  "runtime_receipt": "docs/evidence/prompt32-calculix-runtime/runtime-receipt.json",
+  "runtime_receipt_sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f",
+  "unit_convention": "SI_explicit_quantities",
+  "frame": "structural_xyz",
+  "resources": {
+    "native_timeout_s": 120,
+    "parent_timeout_s": 140,
+    "sampled_memory_stop_bytes": 536870912,
+    "workfile_limit_bytes": 8388608,
+    "normal_pressure": 1,
+    "serial": true
+  },
+  "physical_validation": "not_validated",
+  "limitations": [
+    "No physical validation, strength allowable or general aircraft/engine capability.",
+    "No hot-engine life, thermal stress, fatigue, creep or flutter.",
+    "Three registered grids only; no extrapolation/GCI/universal mesh independence."
+  ],
+  "feature": "thermal",
+  "geometry": {
+    "length_m": 0.1,
+    "width_m": 0.01,
+    "height_m": 0.01,
+    "section_center_yz_m": [
+      0,
+      0
+    ]
+  },
+  "material": {
+    "name": "thermal_verification_constant",
+    "conductivity_W_m_K": 10,
+    "source": "Explicit constant isotropic mathematical conductivity in W/(m*K); no measured material or temperature-dependent data"
+  },
+  "cold_K": 300,
+  "hot_K": 400,
+  "mesh_levels": {
+    "coarse": [
+      4,
+      1,
+      1
+    ],
+    "medium": [
+      8,
+      2,
+      2
+    ],
+    "fine": [
+      16,
+      4,
+      4
+    ]
+  },
+  "element": "C3D8 full2x2x2Gauss integration",
+  "boundary": "X0=300K,X.1=400K,inputDOF11; remaining faces natural insulated, no applied heat source",
+  "initial_condition": "All nodes300K starting guess only",
+  "procedure": "*HEAT TRANSFER,STEADY STATE,SOLVER=SPOOLES,DIRECT;1,1 procedural step",
+  "property_separation": "Only independent conductivity; no structural stiffness, appearance, density/cp or temperature curve substituted",
+  "output": "DAT NT/RFL allnodes,HFL/COORD all8GP/cell; finaltime1 plus convergedSTA and finite iterationCVG",
+  "analytical": {
+    "temperature_K": "300+1000*x_m",
+    "gradient_K_m": 1000,
+    "heat_flux_x_W_m2": -10000,
+    "cold_external_heat_W": -1,
+    "hot_external_heat_W": 1,
+    "derivation": "Steady d/dx(k*A*dT/dx)=0 with prescribed end T and insulated sides; Fourier q=-k gradT; external nodal heat opposes outward flux"
+  },
+  "checks": {
+    "all_levels_temperature_normalized_by100K_max": 1e-05,
+    "end_temperature_absolute_K_max": 1e-06,
+    "interior_least_squares_gradient_relative_max": 1e-05,
+    "native_IP_flux_vector_relative_max": 1e-05,
+    "each_boundary_heat_W_error_max": 1e-05,
+    "boundary_heat_balance_W_max": 1e-05,
+    "interior_nodal_reaction_W_max": 1e-05,
+    "volume_flux_area_vs_boundary_heat_W_max": 1e-05,
+    "between_mesh_shared_node_temperature_K_max": 0.001,
+    "native_completion": "Exactly one completedSTA1/1/time1 withoutU; CVG complete finite rows and matchingfinaliteration; standalone convergence log. CVG percentages retained without invented universal cutoff."
+  },
+  "convergence_scope": "Affine linear field exactly representable by C3D8: report actual patch-test/iteration and between-grid errors, no inferred asymptotic order."
+}

@@ -1,0 +1,80 @@
+{
+  "kind": "Actual native CalculiX2.23 steady-thermal coarse fixture; tests only replay saved bytes",
+  "source": "tmp/prompt33/thermal-study-01/coarse/jobs/10ea8836-463b-4e34-bf4b-4736be4b6201",
+  "job_id": "10ea8836-463b-4e34-bf4b-4736be4b6201",
+  "qualification": "Coarse scalar full-integration linear patch test; full study acceptance is separately recorded",
+  "files": {
+    "artifacts/calculix-reference-results.json": {
+      "bytes": 4095,
+      "sha256": "f8da51583b95bc3ed4ab9ef9d893d240482c269e0c28a19591dd6668809a0c4a"
+    },
+    "artifacts/case.cvg": {
+      "bytes": 438,
+      "sha256": "45a84510beaf996f17bc1790bbd46b5fc2c497d876c429eef224eff85fc3fde1"
+    },
+    "artifacts/case.dat": {
+      "bytes": 5011,
+      "sha256": "f58e84e387e22b593d4f8ab822f2c5b9d1f33b516a43d6b1ebdd83100ddec7ec"
+    },
+    "artifacts/case.inp": {
+      "bytes": 1998,
+      "sha256": "dd14e81ea9b40b8ebe7f7b87d24ab20883e75bf76601a4d383e08096d82aa843"
+    },
+    "artifacts/case.sta": {
+      "bytes": 170,
+      "sha256": "4ab47f724c0ad1289736843a05bbee326354a6ab8018c080fa63c9ab003deb6a"
+    },
+    "artifacts/input-verification.json": {
+      "bytes": 317,
+      "sha256": "cc88f0f70b1c6a26c13fb86e223202e2ab50b156c659060c99fb0647938cd057"
+    },
+    "artifacts/simulation-monitor.json": {
+      "bytes": 509,
+      "sha256": "09466ec174c186548cd3439b15638bdccffe00aab9648c7b11b0bee6b3ddc2ef"
+    },
+    "artifacts/solver-process.json": {
+      "bytes": 46,
+      "sha256": "afd814d21f635f1fcefdfd5c5c41a36ee26b1ea5b240d7bbb68ef9819482855a"
+    },
+    "artifacts/solver.log": {
+      "bytes": 3435,
+      "sha256": "927297dd285e2a0eea3bb0d565273ad1957156a163041392c8b9f1bc0efe9620"
+    },
+    "inputs/case.inp": {
+      "bytes": 1998,
+      "sha256": "dd14e81ea9b40b8ebe7f7b87d24ab20883e75bf76601a4d383e08096d82aa843"
+    },
+    "inputs/geometry.json": {
+      "bytes": 318,
+      "sha256": "dca03412efa3143154b14ed6f5cf2544df0ba0c69cc9c44b703a99ff79642f67"
+    },
+    "inputs/material.json": {
+      "bytes": 254,
+      "sha256": "9d91794a410aabe3be05df5da82ebce4ac4de3020e4a6cf147f84af2ce41baea"
+    },
+    "inputs/mesh.json": {
+      "bytes": 730,
+      "sha256": "9a63eb9ba6f01403529cc853b75c4276e3b7bf499f275e4a0c2528546d7fb2b2"
+    },
+    "inputs/proposal.json": {
+      "bytes": 3190,
+      "sha256": "bd3ea83adca11bc9246030bd6d6d7e77115560b6af7e8a26bbfa4749f5bbc762"
+    },
+    "inputs/runtime-receipt.json": {
+      "bytes": 21760,
+      "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+    },
+    "record.json": {
+      "bytes": 5807,
+      "sha256": "4db6711328118939089fb29a3c34140fe38dbaea705dcec55649d98e0a1cea97"
+    },
+    "result.json": {
+      "bytes": 7336,
+      "sha256": "236c6aea838d0fcc2a294146341dbfd9c923b31f4558fa3ccb0e088af09d8cf1"
+    },
+    "spec.json": {
+      "bytes": 4802,
+      "sha256": "4aec9d330297311f21916478467d65ae26eff6d738594f54e17994574674ff76"
+    }
+  }
+}

@@ -1,0 +1,174 @@
+"""Read-only postprocess of accepted modal/thermal cohorts; no native engines."""
+# ruff: noqa: E402 -- ignored one-off source bootstrap
+import argparse
+import hashlib
+import json
+import math
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / 'src')]
+from scripts.check_structural_references import load_accepted
+from aeroworkbench.adapters.calculix_references import SOURCE_FILES
+
+
+def identity(path):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 16 * 1024**2:
+        raise ValueError('Bounded regular source file required')
+    raw = path.read_bytes()
+    return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def inventory(directory):
+    paths = sorted(directory.rglob('*'))
+    if len(paths) > 2048 or any(p.is_symlink() for p in paths):
+        raise ValueError('Bounded source cohort without links required')
+    result = {str(p.relative_to(directory)): identity(p) for p in paths if p.is_file()}
+    if sum(p['bytes'] for p in result.values()) > 128 * 1024**2:
+        raise ValueError('Source cohort byte bound exceeded')
+    return result
+
+
+def read(path):
+    identity(path)
+    return json.loads(path.read_bytes())
+
+
+def prepare(path, feature):
+    study = read(path / 'study.json')
+    if study['feature'] != feature or [c['level'] for c in study['cases']] != ['coarse', 'medium', 'fine']:
+        raise ValueError('Complete separately registered cohort required')
+    models = []
+    for c in study['cases']:
+        if Path(c['job_id']).name != c['job_id']:
+            raise ValueError('Local saved job ID required')
+        directory = path / c['level']
+        run = read(directory / 'run.json')
+        job = directory / 'jobs' / c['job_id']
+        observed = load_accepted(job)
+        if run['job_id'] != c['job_id'] or observed['assessment'] != run['assessment']:
+            raise ValueError('Accepted raw replay disagrees with saved cohort')
+        if run['status'] != c['status'] or c['status'] != 'PASS' or not run['sources_unchanged'] or run['cleanup']['status'] != 'PASS':
+            raise ValueError('Completed source/cleanup/numerical checks required')
+        models.append({'observed': observed, 'level': c['level'], 'job': str(job),
+                       'DAT': identity(job / 'artifacts/case.dat')})
+    if not all(m['observed']['controls'] == models[0]['observed']['controls'] for m in models):
+        raise ValueError('Shared cohort controls differ')
+    if feature == 'modal':
+        fm, ff = [m['observed']['assessment']['first_frequency_Hz'] for m in models[1:]]
+        refinement = {'medium_fine_frequency_relative_change': abs(ff-fm)/abs(ff), 'limit': .005}
+    else:
+        points = [{tuple(round(v, 12) for v in p): m['observed']['parsed'].temperatures[n]
+                   for n, p in enumerate(m['observed']['mesh'].nodes, 1)} for m in models]
+        if any(not set(a) <= set(b) for a, b in zip(points, points[1:])):
+            raise ValueError('Nested thermal node coordinates required')
+        refinement = {'shared_node_max_temperature_changes_K': [max(abs(t-b[p]) for p, t in a.items()) for a, b in zip(points, points[1:])],
+                      'limit_K': .001, 'qualification': 'Linear patch test; no asymptotic order/GCI'}
+    if study['refinement'] != refinement or study['status'] != 'PASS' or study['common_controls_verified'] is not True:
+        raise ValueError('Independent study replay disagrees with saved refinement')
+    return models, study
+
+
+def shape_envelope(model):
+    observed = model['observed']
+    mesh, mode = observed['mesh'], observed['parsed'].vectors[0]
+    if set(mode) != set(range(1, len(mesh.nodes)+1)):
+        raise ValueError('Complete actual nodal mode required')
+    scale = max(math.sqrt(sum(v*v for v in xyz)) for xyz in mode.values())
+    tip = sum(mode[n][2] for n in mesh.tip)
+    if not math.isfinite(scale) or scale <= 0 or tip == 0:
+        raise ValueError('Finite nonzero mode visualization required')
+    sign = 1 if tip > 0 else -1
+    groups = {}
+    for n, p in enumerate(mesh.nodes, 1):
+        groups.setdefault(p[0], []).append(sign*mode[n][2]/scale)
+    return [[x, min(v), max(v), sum(v)/len(v)] for x, v in sorted(groups.items())], scale, sign
+
+
+def render(modal, thermal, studies, output):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), layout='constrained')
+    fig.suptitle('Modal cantilever | numerical PASS | physical validation not established')
+    ref = modal[-1]['observed']['assessment']['analytical']
+    fref, beta = ref['frequency_Hz'], ref['beta1']
+    axes[0].axhspan(fref*.99, fref*1.01, color='#659c64', alpha=.15, label='Fine EB criterion ±1%')
+    axes[0].axhline(fref, color='black', linestyle='--', label='Euler–Bernoulli reference')
+    counts = [len(m['observed']['mesh'].elements) for m in modal]
+    frequencies = [m['observed']['assessment']['first_frequency_Hz'] for m in modal]
+    axes[0].plot(counts, frequencies, 'o-', label='Native first Z-bending frequency')
+    for n, f in zip(counts, frequencies):
+        axes[0].annotate(f'{f:.6f}', (n, f), xytext=(3, 7), textcoords='offset points', fontsize=8)
+    axes[0].set(xlabel='C3D20R solid element count', ylabel='First frequency, Hz')
+    env, _, _ = shape_envelope(modal[-1])
+    length = max(p[0] for p in modal[-1]['observed']['mesh'].nodes)
+    axes[1].fill_between([r[0] for r in env], [r[1] for r in env], [r[2] for r in env], alpha=.4, label='Native fine nodal section range')
+    axes[1].plot([r[0] for r in env], [r[3] for r in env], label='Native fine nodal section mean')
+    c = (math.cosh(beta)+math.cos(beta))/(math.sinh(beta)+math.sin(beta))
+    def phi(x):
+        return math.cosh(beta*x)-math.cos(beta*x)-c*(math.sinh(beta*x)-math.sin(beta*x))
+    x = [i/200 for i in range(201)]
+    axes[1].plot([v*length for v in x], [phi(v)/phi(1) for v in x], 'k--', label='EB shape / tip value')
+    axes[1].set(xlabel='Original X, m', ylabel='Normalized mode component U3 (arbitrary)')
+    for ax in axes:
+        ax.grid(alpha=.2); ax.legend(fontsize=8)
+    change = studies[0]['refinement']['medium_fine_frequency_relative_change']
+    fig.supxlabel(f'Medium/fine frequency change {change:.6%} ≤0.5%. Shape: sign selected; max-vector normalization only. No physical amplitude.', fontsize=9)
+    fig.savefig(output / 'modal-reference.png', dpi=150); plt.close(fig)
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), layout='constrained')
+    fig.suptitle('Steady conduction | numerical PASS | linear patch test; physical validation not established')
+    for m in thermal:
+        o = m['observed']; mesh, native = o['mesh'], o['parsed']
+        axes[0].scatter([p[0] for p in mesh.nodes], [native.temperatures[n] for n in range(1, len(mesh.nodes)+1)], s=10, alpha=.65, label=f"Native {m['level']}: {len(mesh.elements)} cells")
+    a = thermal[-1]['observed']['assessment']; ref = a['analytical']
+    length = max(p[0] for p in thermal[-1]['observed']['mesh'].nodes)
+    axes[0].plot([0, length], [ref['left_temperature_K'], ref['right_temperature_K']], 'k--', label='Independent linear reference')
+    axes[0].set(xlabel='Original X, m', ylabel='Actual nodal temperature, K')
+    cold = [m['observed']['assessment']['cold_external_heat_W'] for m in thermal]
+    hot = [m['observed']['assessment']['hot_external_heat_W'] for m in thermal]
+    axes[1].bar([i-.17 for i in range(3)], cold, .32, label='Native cold-end removal')
+    axes[1].bar([i+.17 for i in range(3)], hot, .32, label='Native hot-end supply')
+    axes[1].plot(range(3), [a+b for a, b in zip(cold, hot)], 'ko', label='Native end sum')
+    for value in (ref['left_external_heat_W'], ref['right_external_heat_W']):
+        axes[1].axhline(value, color='black', linestyle='--', linewidth=.8)
+    axes[1].set(xticks=range(3), xticklabels=[m['level'] for m in thermal], ylabel='External heat into rod, W', ylim=(-1.3, 1.3))
+    for ax in axes:
+        ax.grid(alpha=.2); ax.legend(fontsize=8)
+    fig.supxlabel(f"Native fine mean qx {a['mean_native_flux_x_W_m2']:.6g} W/m²; end heat −1/+1 W. Shared-node change 0 K. No asymptotic-order or thermal-stress claim.", fontsize=9)
+    fig.savefig(output / 'thermal-reference.png', dpi=150); plt.close(fig)
+    return matplotlib.__version__
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--modal', type=Path, required=True)
+    parser.add_argument('--thermal', type=Path, required=True)
+    parser.add_argument('--output-dir', type=Path, required=True)
+    parser.add_argument('--verify-only', action='store_true')
+    args = parser.parse_args()
+    paths = [args.modal.resolve(), args.thermal.resolve()]; output = args.output_dir.resolve()
+    if output.exists() or any(output == p or output.is_relative_to(p) or p.is_relative_to(output) for p in paths):
+        raise ValueError('Fresh separate output directory required')
+    before = [inventory(p) for p in paths]
+    sources = {'plot-source.py.txt': Path(__file__), 'accepted-loader.py.txt': ROOT/'scripts/check_structural_references.py', 'shared-beam-loader.py.txt': ROOT/'scripts/check_structural_beam.py'}
+    sources.update({name+'.txt': ROOT/'src/aeroworkbench'/name for name in SOURCE_FILES})
+    source_ids = {n: identity(p) for n, p in sources.items()}
+    modal, ms = prepare(paths[0], 'modal'); thermal, ts = prepare(paths[1], 'thermal')
+    output.mkdir(parents=True)
+    for name, source in sources.items():
+        target = output/'postprocessing-source'/name; target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(source, target)
+    version = 'NOT_IMPORTED_VERIFY_ONLY' if args.verify_only else render(modal, thermal, [ms, ts], output)
+    if before != [inventory(p) for p in paths] or source_ids != {n: identity(p) for n, p in sources.items()}:
+        raise ValueError('Read-only source or implementation changed during postprocessing')
+    cases = [{'level': m['level'], 'job': m['job'], 'fingerprint': m['observed']['data']['fingerprint'], 'raw_DAT': m['DAT'], 'assessment': m['observed']['assessment'], 'complete_native_vector_blocks': len(m['observed']['parsed'].vectors) if feature == 'modal' else None, 'source_node_count': len(m['observed']['mesh'].nodes), 'source_element_count': len(m['observed']['mesh'].elements)} for feature, models in [('modal', modal), ('thermal', thermal)] for m in models]
+    env, scale, sign = shape_envelope(modal[-1])
+    report = {'schema_version': 1, 'activity': 'Read-only public accepted-loader replay and visualization; no native engine', 'python': sys.version, 'matplotlib': version, 'matplotlib_imported': 'matplotlib' in sys.modules, 'source_cohorts': [str(p) for p in paths], 'before_after_source_inventories_equal': True, 'source_inventories': before, 'postprocessing_sources': source_ids, 'studies': [ms, ts], 'cases': cases, 'mode_shape_visualization': {'mode': 1, 'level': 'fine', 'raw_max_vector_norm': scale, 'display_sign': sign, 'rule': 'native components divided by native maximum nodal vector norm; sign chosen by tip mean', 'envelope': env, 'physical_amplitude': 'NOT_DEFINED'}, 'physical_validation': 'not_validated', 'artifacts': {p.name: identity(p) for p in output.glob('*.png')}}
+    (output/'verification.json').write_text(json.dumps(report, indent=2)+'\n')
+    print(json.dumps({'status': 'PASS', 'verify_only': args.verify_only, 'matplotlib_imported': 'matplotlib' in sys.modules, 'output': str(output), 'source_hashes_unchanged': True}))
+
+
+if __name__ == '__main__':
+    main()
