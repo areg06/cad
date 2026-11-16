@@ -1,0 +1,11 @@
+{
+  "status": "FAIL_LAYOUT",
+  "kind": "actual rendered PNG manual visual inspection; native numeric results remainPASS",
+  "case_key": "pressure_right",
+  "original_render_record": "tmp/prompt35/plots-01/pressure_right/plot-record.json",
+  "png_sha256": "5b7b1af0efba84db3540176406c2744933bdf1405d9d0a8d6def7e0e83001f73",
+  "observed_problem": "Pressure-reference text overlaps right subplot title near header",
+  "correction": "Move pressure text up and lower subplot top boundary; no load/mapping/native-source/criteria change",
+  "retained_original": true,
+  "next_render_directory": "tmp/prompt35/plots-02/pressure_right"
+}

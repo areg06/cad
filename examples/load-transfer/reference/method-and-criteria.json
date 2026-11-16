@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "PROSPECTIVE_PRIMARY_SELECTED_CONTROLS_BEFORE_ANY_PROMPT35_NATIVE_OUTPUT",
+  "native_outputs_seen": 0,
+  "method_primary": {
+    "name": "common-refinement-curved.pdf",
+    "url": "https://geubelle.aerospace.illinois.edu/files/2016/03/49_JCP_2006_NonMatchingCurved.pdf",
+    "bytes": 1290491,
+    "sha256": "c53da149cece762bf92e09f40debfd188c06d54476a26aa7b268d28a0c28e55d",
+    "format": "PDF_verified_magic"
+  },
+  "paper_locations": "Jaiman,Jiao,Geubelle,Loth JCP218(2006)372\u2013397 DOI10.1016/j.jcp.2006.02.016; Eqs8 and12,pages375\u2013376/PDFpages4\u20135 define direct nodal load evaluation and integration over common-refinement subelements.",
+  "bounded_method": "Consistent nodal load functional on a common planar interface: f_a=sum_over_overlap_rectangles integral(N_a*t dA). Sectionalline:f_a=sum_over_split_intervals integral(N_a(r(y))*q(y)dy). No receiver traction/mass-matrix solve is necessary for this one-way prescribedload.",
+  "Q4_definition": "For affine receiver rectangle [x0,x1]\u00d7[y0,y1], u=(x\u2212x0)/(x1\u2212x0),v=(y\u2212y0)/(y1\u2212y0); N=[(1\u2212u)(1\u2212v),u(1\u2212v),uv,(1\u2212u)v]. These are the C3D8 face-restricted shape functions, in matching corner order.",
+  "conservation_proof": {
+    "partition_unity": "sum_a N_a=1 implies sum_a f_a=integral(t).",
+    "linear_reproduction": "sum_a r_a*N_a=r implies sum_a r_a\u00d7f_a=integral(r\u00d7t).",
+    "quadrature": "Split every source discontinuity/cell edge against receiver edges first. On each affine rectangular overlap,2\u00d72Gauss points \u00b11/sqrt3 with unitweights integrate the selected constant pressure*Q4 exactly apart from floatingroundoff.2point lineGauss integrates linearq*linearN exactly.",
+    "source_for_quadrature": "https://dlmf.nist.gov/3.5#v; cached nist-gauss-quadrature.html SHA8e1b95aec9d60f830d7dd0f2fd7c3b816414971d383f0e23800af7df1a5d2623",
+    "scope": "No curved/distortedface, smoothing/RBF/nearestneighbor, arbitrary meshes or nonpolynomial exactness claim."
+  },
+  "selected_native_cases": {
+    "pressure_right": 80,
+    "sectional_right": 80,
+    "sectional_mirrorfull": 160
+  },
+  "selected_tolerances": {
+    "mapping_component_and_L2_normalized_limit": 1e-10,
+    "native_reaction_component_and_L2_normalized_limit": 0.0001,
+    "normalization_force": "max(norm(F_source),1N)",
+    "normalization_moment": "max(norm(M_source),1Nm)",
+    "input_geometry_m_tolerance": 1e-12,
+    "source": "Primary-selected project criteria, not CCX solver internal tolerances. No tuning from prompt35 native data."
+  },
+  "separate_error_stages": [
+    "Analytic source F/M vs mapped nodal F/M",
+    "Mapped nodal F/M vs actual decoded serialized CLOAD F/M",
+    "Corrected native supportreaction plus decoded CLOAD totals, in common solverframe and fixed origin"
+  ],
+  "pressure_convention": {
+    "traction": "-gauge_pressure*outward_normal",
+    "reference": "p_g=p_absolute\u2212p_reference; supplied101225\u2212101325=\u2212100Pa. This is netpressure relative to a balanced reference, not unbalanced atmospheric pressure on one face.",
+    "wrong_normals": "Enforce declared upper\u2212FRDZ outward normal; mirrorphysicalnormal with polarS, correct reflected facewinding if crossproducts used."
+  },
+  "sectional_edge_rule": "Atxline.05 exactly on a receiverchordedge (e.g.4chordcells), assign deterministic unique owner/halfopen cell rule. Never double-integrate sharedline then repair by rescaling.",
+  "stale_geometry_and_support": "Bind exact sourcecase/protocol/hash, geometryrevision+canonicalgeometryhash, receivernode/faceconnectivityhash, frame/units and momentorigin. Reject mismatch/outsidecoverage/inverted normals/duplicate or missingreceiverfaces; bbox proximity alone is not proof.",
+  "unsupported": "Independent sectional freecouples rejected; C3D8 has only translationalDOFs in this profile, no CLOAD4\u20136. No composites/contact/deformationfeedback/aeroelasticity/flutter. Actual CFD input explicitly unsupported here.",
+  "resources_candidate": "Use installed pinned2.23/runtime source from32;1ownednative atatime, normal1,512MiB/120snative/140sparent prospective caps unless primary pins stricter. No local35capacity measured yet.",
+  "retention": "Full thirdparty PDF/HTML remainignored; publish only minimal factual source receipts/mathproof with terms preserved if primary selects."
+}

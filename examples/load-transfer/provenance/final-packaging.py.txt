@@ -1,0 +1,274 @@
+"""I/O-only prompt35 archive closure; zero tests/native/process queries."""
+
+import hashlib
+import json
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/load-transfer"
+CURRENT = ROOT / "docs/evidence/prompt35-artifacts-current.json"
+INITIAL = ROOT / "docs/evidence/prompt35-artifacts.json"
+
+
+def info(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Regular nonlinked file required: " + str(path))
+    raw = path.read_bytes()
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "mode": format(stat.S_IMODE(path.stat().st_mode), "04o")}
+
+
+def write(path, data, *, replace=False):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w" if replace else "x") as stream:
+        json.dump(data, stream, sort_keys=True, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
+def main():
+    if CURRENT.exists():
+        raise ValueError("Current closure receipt must be fresh")
+    staged = {p.relative_to(OUT).as_posix(): info(p) for p in sorted(OUT.rglob("*")) if p.is_file()}
+    if len(staged) != 261 or sum(i["bytes"] for i in staged.values()) != 4944378:
+        raise ValueError("Plot staging baseline changed")
+    initial_inventory = json.loads((OUT / "history/pre-final/inventory.json").read_text())
+    initial_entries = dict(initial_inventory["files"])
+    initial_entries["inventory.json"] = info(OUT / "history/pre-final/inventory.json")
+    if len(initial_entries) != 234:
+        raise ValueError("Initial234-file baseline required")
+    for name, expected in initial_entries.items():
+        retained = OUT / ("history/pre-final/" + name if name in ("README.md", "inventory.json") else name)
+        if info(retained) != expected:
+            raise ValueError("Original archive byte/mode mismatch")
+    initial_receipt_info = info(INITIAL)
+    if info(OUT / "history/pre-final/prompt35-artifacts.json") != initial_receipt_info:
+        raise ValueError("Original receipt was not preserved")
+    run = json.loads((OUT / "native-01/pressure_right/run.json").read_text())
+    critical_before = {str(Path("src/aeroworkbench") / name): info(ROOT / "src/aeroworkbench" / name) for name in run["execution_sources_before"]}
+    critical_before.update({name: info(ROOT / name) for name in ("scripts/check_load_transfer.py", "scripts/check_structural_beam.py")})
+    if any(critical_before[str(Path("src/aeroworkbench") / name)]["sha256"] != digest for name, digest in run["execution_sources_before"].items()):
+        raise ValueError("Current17-file native source fence differs")
+    if critical_before["scripts/check_load_transfer.py"]["sha256"] != run["runner_before"]["runner"] or critical_before["scripts/check_structural_beam.py"]["sha256"] != run["runner_before"]["shared_beam_harness"]:
+        raise ValueError("Current runner source fence differs")
+    evidence_sources = sorted((ROOT / "docs/evidence").glob("prompt35-*.json"))
+    evidence_sources = [p for p in evidence_sources if p != CURRENT]
+    required = {"prompt35-acceptance.json", "prompt35-final-core-developer.json", "prompt35-final-core-embedded.json", "prompt35-final-core-worker.json", "prompt35-final-static.json", "prompt35-final-preservation.json", "prompt35-native-summary.json"}
+    if not required <= {p.name for p in evidence_sources}:
+        raise ValueError("Final evidence not ready")
+    acceptance = json.loads((ROOT / "docs/evidence/prompt35-acceptance.json").read_text())
+    matrices = {}
+    for environment in ("developer", "embedded", "worker"):
+        raw = json.loads((ROOT / f"docs/evidence/prompt35-final-core-{environment}.json").read_text())
+        if raw["status"] != "PASS" or raw["tests_run"] != 412 or raw["failures"] != 0 or raw["errors"] != 0:
+            raise ValueError("Final412-test matrix evidence differs")
+        matrices[environment] = {k: raw[k] for k in ("status", "tests_run", "failures", "errors")}
+    if acceptance["status"] != "PASS":
+        raise ValueError("Final acceptance is notPASS")
+    preservation = json.loads((ROOT / "docs/evidence/prompt35-final-preservation.json").read_text())
+    if preservation["status"] != "PASS" or preservation["strict_deep_vendor_seal_exit_code"] != 0 or preservation["current_native_source_files_unchanged"] != 17:
+        raise ValueError("Final source/vendor preservation evidence differs")
+    transfers = [(p, OUT / "evidence" / p.name) for p in evidence_sources]
+    transfers.append((ROOT / "docs/load-transfer.md", OUT / "guide/load-transfer.md.txt"))
+    for source in sorted((OUT / "plots/attempts").rglob("*")):
+        if source.is_symlink():
+            raise ValueError("Linked figure artifact refused")
+        if source.is_file():
+            transfers.append((source, OUT / "figures" / source.relative_to(OUT / "plots/attempts")))
+    sources_before = {str(s.relative_to(ROOT)): info(s) for s, _ in transfers}
+    copied = []
+    for source, target in transfers:
+        if target.exists():
+            raise ValueError("Unexpected existing final target")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        expected = sources_before[str(source.relative_to(ROOT))]
+        if info(target) != expected or info(source) != expected:
+            raise ValueError("Final evidence/figure copy mismatch")
+        copied.append({"source": str(source.relative_to(ROOT)), "destination": str(target.relative_to(OUT)), **expected})
+    sources_after = {name: info(ROOT / name) for name in sources_before}
+    if sources_after != sources_before:
+        raise ValueError("Final evidence/guide source changed")
+    for case, number in (("pressure_right", "02"), ("sectional_right", "02"), ("sectional_mirror_full", "03")):
+        image = OUT / f"figures/plots-{number}" / case / "load-transfer.png"
+        record = json.loads(image.with_name("plot-record.json").read_text())
+        if record["png"] != {k: info(image)[k] for k in ("bytes", "sha256")}:
+            raise ValueError("Final guide figure link/hash differs")
+    critical_after = {name: info(ROOT / name) for name in critical_before}
+    if critical_after != critical_before or info(INITIAL) != initial_receipt_info:
+        raise ValueError("Current source/original receipt changed")
+    write(OUT / "provenance/final-copy-proof.json", {
+        "schema_version": 1,
+        "status": "PASS",
+        "previous_staged_inventory_before": staged,
+        "initial_archive_files": 234,
+        "initial_preservation": "All initial234 exactbytes/modes; README/inventory retained under history/pre-final, other232 in place. Original initialreceipt unchanged and copied to history.",
+        "prior_staged_preservation": "All261 stagefiles exactbytes/modes except topREADME/inventory replaced only after historical copies verified",
+        "source_before": sources_before,
+        "source_after": sources_after,
+        "copied_files": copied,
+        "critical_sources_before": critical_before,
+        "critical_sources_after": critical_after,
+        "packaging_new_native_actions": 0,
+        "packaging_tests": 0,
+        "packaging_renders": 0,
+        "packaging_process_queries": 0,
+        "packaging_process_signals": 0,
+        "fontcache_private_config_credentials_thirdparty_pdf_copied": False,
+    })
+    shutil.copy2(__file__, OUT / "provenance/final-packaging.py.txt")
+    write(OUT / "completion.json", {
+        "schema_version": 1,
+        "status": "PASS",
+        "scope": "Registered analytic-to-wing one-way static mapping and native equilibrium mathematical verification",
+        "physical_validation": "not_validated",
+        "actual_native_attempts": 3,
+        "actual_native_failures": 0,
+        "native_source_files_unchanged": 17,
+        "test_matrix_evidence": matrices,
+        "acceptance": {"path": "evidence/prompt35-acceptance.json", **info(OUT / "evidence/prompt35-acceptance.json")},
+        "guide_snapshot": {"path": "guide/load-transfer.md.txt", **info(OUT / "guide/load-transfer.md.txt")},
+        "final_figures": {case: f"figures/plots-{number}/{case}/load-transfer.png" for case, number in (("pressure_right", "02"), ("sectional_right", "02"), ("sectional_mirror_full", "03"))},
+        "failed_layouts_retained": ["figures/plots-01/pressure_right", "figures/plots-02/sectional_mirror_full"],
+        "final_visual_review": "plots/reviews/prompt35-final-visual-review.json",
+        "original_metadata": "history/pre-final",
+        "packaging_new_native_actions": 0,
+        "packaging_tests": 0,
+        "packaging_renders": 0,
+        "packaging_process_queries": 0,
+        "packaging_process_signals": 0,
+    })
+    readme = """# One-way analytic load transfer — PASS
+
+The registered analytic-to-wing mapping, serialized loads and corrected native
+support reactions pass for all three cases. Physical validation is **not
+established**. This is prescribed analytic loading on an illustrative rectangular
+solid wing, with one-way static coupling and no actual CFD association.
+
+See [acceptance](evidence/prompt35-acceptance.json), [completion](completion.json)
+and the [exact guide snapshot](guide/load-transfer.md.txt). The current project
+guide is [docs/load-transfer.md](../../docs/load-transfer.md).
+
+Final source/transferred-load figures, reviewed by the primary agent:
+
+- [Pressure, 80 C3D8](figures/plots-02/pressure_right/load-transfer.png)
+- [Asymmetric section, 80 C3D8](figures/plots-02/sectional_right/load-transfer.png)
+- [Mirrored full wing, 160 C3D8](figures/plots-03/sectional_mirror_full/load-transfer.png)
+
+[Final visual review](plots/reviews/prompt35-final-visual-review.json) binds these
+images to exact plot records. All five render iterations and three exact producer
+snapshots remain under `plots/attempts/`, with byte-identical `figures/plots-*`
+paths for the guide. Original pressure-header and mirrored-tick layout failures
+remain visible in [review01](plots/reviews/prompt35-plots-01-review.json) and
+[review02](plots/reviews/prompt35-plots-02-review.json); their native numerical
+results were unchanged. Plot producer01 matches registration78f63eb; producer02
+is preserved separately; producer03 matches the final current plot source.
+
+`native-01/` preserves every first-pass live attempt: capture, inputs, raw DAT,
+accepted receipt/artifacts, complete work files/logs, contexts, recorded cleanup,
+and17 frozen implementation files plus exact runner/shared harness per case.
+There were three native CalculiX2.23 solves and zero native reruns/failures.
+Historical `.py.txt` files retain exact executed bytes and are not current modules.
+
+`reference/` and `execution-plan/` retain source facts, independent analytic
+answers, declared criteria and prospective registration. Protocol SHA256 is
+566b90d3a86e7ab90f9fc3ed2855ed079e3530cb1a184533ce0b8fdf4244df44;
+plan SHA256 is47c2ec5066e36c25b4761e3f7ef61cc75359da987b39ce0800172743f5b48a01.
+Registration78f63eb preceded native data. Source/case/revision/geometry, SI units,
+FRD/solver rotation, pressure normal/reference and moment origin are explicit.
+
+Mapping/serialization component and L2 limits are1e-10. Corrected native
+reaction limits are1e-4 with separate1N/1N*m floors. CalculiX RF includes CLOAD
+at constrained nodes: physical support=printed RF minus the load decoded from
+the actual deck. Root loads are retained; raw RF and the subtraction are separate.
+Native force/moment normalized L2 errors are respectively1.51e-6/3.14e-7,
+5.35e-7/1.39e-7 and1.21e-7/9.27e-7. Each case meets its declared checks.
+
+All native processes exited0, observed pressure flags were[1], and the original
+runner recorded fresh owned PID/group absence. The largest worker child-lifetime
+peak was10,207,232B and longest native run.0773s, within the registered512MiB/120s
+policy. Sampled resource guards are not OS hard caps or aircraft-capacity claims.
+The pressure pilot passed the75%-memory/<90s gate before expansion.
+
+Final portable/read-only regression evidence records412 tests PASS in each of
+developer, embedded and isolated-worker Python. SYNTHETIC process fixtures and
+saved actual native-data regressions are distinguished from the three live solves.
+Static checks cover247Python files/37macros. Final preservation records17native
+source hashes unchanged, exact release/preferences and strict deep vendor seal0.
+
+`provenance/` contains independent source/copied raw replay, byte/mode copy proofs,
+producer/record bindings and exact packaging scripts. The original234-file
+snapshot is preserved: README/inventory/initialreceipt are in `history/pre-final/`,
+all other original files remain in place. Original receipt
+`docs/evidence/prompt35-artifacts.json` is unchanged. The current archive receipt
+is [prompt35-artifacts-current.json](../../docs/evidence/prompt35-artifacts-current.json).
+`inventory.json` lists all other current files and excludes itself.
+
+Only three released ownership locks and generated font caches were omitted;
+no private configuration, credentials, unrelated data or third-party papers were
+copied. Final packaging runs zero tests, solvers, apps, renderers or process
+queries/signals. Earlier checks are retained evidence, not new packaging runs.
+
+This archive establishes neither physical validation nor displacement/stress
+accuracy, strength allowables, convergence/GCI, contact, composites, plasticity,
+deformation feedback, flutter or flight validity. Fully integrated C3D8 can be
+too stiff in bending. The profile is bounded static equilibrium verification.
+"""
+    (OUT / "README.md").write_text(readme)
+    for name, expected in staged.items():
+        retained = OUT / ("history/pre-final/" + name if name in ("README.md", "inventory.json") else name)
+        if info(retained) != expected:
+            raise ValueError("Previously staged bytes/mode changed")
+    inventory = {p.relative_to(OUT).as_posix(): info(p) for p in sorted(OUT.rglob("*")) if p.is_file() and p != OUT / "inventory.json"}
+    write(OUT / "inventory.json", {"schema_version": 1, "self_excluded": "inventory.json", "files": inventory, "listed_files": len(inventory), "listed_bytes": sum(e["bytes"] for e in inventory.values())}, replace=True)
+    inventory_info = info(OUT / "inventory.json")
+    count = len(inventory) + 1
+    total = sum(e["bytes"] for e in inventory.values()) + inventory_info["bytes"]
+    if count > 2048 or total > 64 * 1024 * 1024:
+        raise ValueError("Archive exceeds final64MiB/2048file bounds")
+    if sources_after != {name: info(ROOT / name) for name in sources_after} or critical_before != {name: info(ROOT / name) for name in critical_before}:
+        raise ValueError("Source changed during archive closure")
+    for name, expected in inventory.items():
+        if info(OUT / name) != expected:
+            raise ValueError("Final inventory byte/mode verification failed")
+    if info(INITIAL) != initial_receipt_info:
+        raise ValueError("Original receipt changed")
+    write(CURRENT, {
+        "schema_version": 1,
+        "status": "PASS",
+        "kind": "Final prompt35 archive closure; I/O-only packaging",
+        "archive": "examples/load-transfer",
+        "archive_files_including_inventory": count,
+        "archive_bytes_including_inventory": total,
+        "inventory": {"path": "examples/load-transfer/inventory.json", **inventory_info},
+        "inventory_verified_every_entry_bytes_modes": True,
+        "original234files_preserved_bytes_modes": True,
+        "previous261staged_files_preserved_bytes_modes": True,
+        "original_readme_inventory_receipt": "examples/load-transfer/history/pre-final",
+        "original_receipt_unchanged": {"path": str(INITIAL.relative_to(ROOT)), **initial_receipt_info},
+        "current_native_source17_and_runner2_unchanged": True,
+        "actual_native_attempts": 3,
+        "actual_native_failures": 0,
+        "plot_iterations_retained": 5,
+        "exact_plot_producers": 3,
+        "failed_layout_reviews_retained": 2,
+        "final_visual_review_cases_PASS": 3,
+        "test_matrix_evidence": matrices,
+        "guide_snapshot": info(OUT / "guide/load-transfer.md.txt"),
+        "completion": info(OUT / "completion.json"),
+        "final_copy_proof": info(OUT / "provenance/final-copy-proof.json"),
+        "plot_copy_proof": info(OUT / "provenance/plot-archive-copy-proof.json"),
+        "physical_validation": "not_validated",
+        "scope": "Registered one-way static analytic-to-wing mapping and corrected-support equilibrium; no displacement/stress accuracy, actualCFD, strength, aeroelastic or flight claim",
+        "privacy": "No private configs/credential/cache/thirdpartyPDF bytes copied; initial3releasedownerlocks and5fontcachefiles omitted with provenance",
+        "packaging_new_native_actions": 0,
+        "packaging_tests": 0,
+        "packaging_renders": 0,
+        "packaging_process_queries": 0,
+        "packaging_process_signals": 0,
+    })
+    print(json.dumps({"status": "PASS", "files": count, "bytes": total, "inventory_sha256": inventory_info["sha256"], "receipt": str(CURRENT.relative_to(ROOT)), "receipt_sha256": info(CURRENT)["sha256"], "original234preserved": True, "staged261preserved": True, "new_native_actions": 0, "tests": 0}))
+
+
+if __name__ == "__main__":
+    main()

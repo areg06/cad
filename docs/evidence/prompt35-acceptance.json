@@ -1,0 +1,313 @@
+{
+  "actual_native": {
+    "attempts": 3,
+    "cases": [
+      {
+        "applied_CLOAD_FIXED_FRD": {
+          "force_N": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "moment_N_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "case_key": "pressure_right",
+        "job_id": "c8db4283-04ed-4891-926d-0a1ff451d0f3",
+        "mapping_force_L2": 1.2002411077028718e-16,
+        "mapping_moment_L2": 0.0,
+        "native_force_L2": 1.506173893210478e-06,
+        "native_moment_L2": 3.138313666015077e-07,
+        "native_peak_RSS_bytes": 9109504,
+        "native_pid": 88532,
+        "native_time_s": 0.07726700010243803,
+        "physical_support_FRD": {
+          "force_N": [
+            -2.5163620000000007e-12,
+            1.7962000019236405e-06,
+            7.399989
+          ],
+          "moment_N_m": [
+            3.7000004000000004,
+            -0.7399989000001441,
+            1.7961999965946106e-07
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "raw_RF_FRD": {
+          "force_N": [
+            -2.5163620000000007e-12,
+            1.7962000019236405e-06,
+            7.399989
+          ],
+          "moment_N_m": [
+            3.7000004000000004,
+            -0.7399989000001441,
+            1.7961999965946106e-07
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "applied_CLOAD_FIXED_FRD": {
+          "force_N": [
+            -0.053333333333333,
+            0.0,
+            -0.11
+          ],
+          "moment_N_m": [
+            0.0,
+            0.006566666666666661,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "case_key": "sectional_right",
+        "job_id": "760cb8fd-8a5d-4e40-bbb5-dd9cdb2dc2e7",
+        "mapping_force_L2": 0.0,
+        "mapping_moment_L2": 0.0,
+        "native_force_L2": 5.345745463884287e-07,
+        "native_moment_L2": 1.3881223428647296e-07,
+        "native_peak_RSS_bytes": 9158656,
+        "native_pid": 88554,
+        "native_time_s": 0.01925895898602903,
+        "physical_support_FRD": {
+          "force_N": [
+            1.9999999333333331,
+            2.8779999963275855e-06,
+            4.999999999999999
+          ],
+          "moment_N_m": [
+            2.99999982,
+            -0.29000032266666675,
+            -1.1666664122
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "raw_RF_FRD": {
+          "force_N": [
+            1.9466666000000001,
+            2.8779999963275855e-06,
+            4.89
+          ],
+          "moment_N_m": [
+            2.99999982,
+            -0.28343365600000014,
+            -1.1666664122
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "applied_CLOAD_FIXED_FRD": {
+          "force_N": [
+            -0.10666666666667,
+            0.0,
+            -0.22
+          ],
+          "moment_N_m": [
+            0.0,
+            0.013133333333333401,
+            0.0
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "case_key": "sectional_mirror_full",
+        "job_id": "8c29fdff-89da-46a2-900e-7193fa35cd20",
+        "mapping_force_L2": 0.0,
+        "mapping_moment_L2": 6.973502068242161e-17,
+        "native_force_L2": 1.2086058027138136e-07,
+        "native_moment_L2": 9.266666674151691e-07,
+        "native_peak_RSS_bytes": 10207232,
+        "native_pid": 88563,
+        "native_time_s": 0.02243358304258436,
+        "physical_support_FRD": {
+          "force_N": [
+            3.99999916666667,
+            2.8392721000000536e-12,
+            9.999998999999995
+          ],
+          "moment_N_m": [
+            3.91713832e-11,
+            -0.5799990733333338,
+            -1.1811799289999994e-11
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "raw_RF_FRD": {
+          "force_N": [
+            3.8933325,
+            2.8392721000000536e-12,
+            9.779998999999997
+          ],
+          "moment_N_m": [
+            3.91713832e-11,
+            -0.5668657400000003,
+            -1.1811799289999994e-11
+          ],
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "critical_sources_unchanged": 17,
+    "failed_attempts": 0,
+    "pilot_before_expansion": true,
+    "pressure_flags_seen": [
+      1
+    ],
+    "recorded_fresh_owned_process_group_absence": "PASS",
+    "runner_and_shared_harness_unchanged": true
+  },
+  "archive": "examples/load-transfer; final inventory tracked separately in prompt35-artifacts-current.json",
+  "evidence_sha256": {
+    "docs/evidence/prompt35-final-core-developer.json": "c609923f32fb394f6b4235fb98134bfcc1035da02ed5e9263d710807d55d81a4",
+    "docs/evidence/prompt35-final-core-embedded.json": "d3d89af29207494e7b9da3e50ca4dbe7b6bb199af2b6672882add54a2996b0c0",
+    "docs/evidence/prompt35-final-core-worker.json": "fa27f7a577a5e99cd015bb2f76ab0c6c9d46017b84acecfd381bf0689a1cead3",
+    "docs/evidence/prompt35-final-preservation.json": "ca6e3830d50317e2c28877db6abc6e8409a2eed3f1a4fc41258e7ab5024589ee",
+    "docs/evidence/prompt35-final-static.json": "f5ab227cc0ce7470e112f3878de6fe9d88f00e566942f70840dd5faa7471fc8b",
+    "docs/evidence/prompt35-final-visual-review.json": "d93da5109aa338c5ee7a452d0b8a583e8724648a5c4046b6f97a5f6ca169709a",
+    "docs/evidence/prompt35-native-summary.json": "4cb6b2d6d22f84f7a05aa0d1ab28ea9dd656e8b14c5f3816f54a76ef5dd126b3"
+  },
+  "execution_commit": "78f63eb",
+  "gate": "Mapped force/moment conservation and matching native corrected structural reactions; source/transferred-load figures reviewed",
+  "implementation": "independent domain and command/worker contracts; no FreeCAD/Qt imports in core",
+  "limitations": [
+    "Affine prismatic mathematical C3D8 wing and prescribed analytic pressure/section forces only",
+    "One-way static equilibrium; no imported CAD/actual CFD or aeroelastic feedback",
+    "Full-integration bending stiffness limitation; no stress/deflection accuracy/convergence/strength/flight/flutter claim",
+    "No contact/composites/free nodal couples"
+  ],
+  "manual_artifact_review": {
+    "cases": [
+      {
+        "case": "pressure_right",
+        "image": "tmp/prompt35/plots-02/pressure_right/load-transfer.png",
+        "image_matches_record": true,
+        "image_sha256": "b424fe569f63ce37ee8e007019ed025f8df208f71c259fe3b0d93818b40218fe",
+        "manual_visual_status": "PASS",
+        "observation": "Legible, no observed overlapping/clipped labels; FRD axes and negative Z arrows consistent; separate relative scales stated; source/revision/origin and one-way illustrative physical limitations shown.",
+        "record": "tmp/prompt35/plots-02/pressure_right/plot-record.json",
+        "record_sha256": "f65e2373098ebc4798cf2b7435b92e402ad5002daae88a9d71c07f52dd8515c0"
+      },
+      {
+        "case": "sectional_right",
+        "image": "tmp/prompt35/plots-02/sectional_right/load-transfer.png",
+        "image_matches_record": true,
+        "image_sha256": "d1ee7a8eada4cb42387747eaaf1745818b92b6c6d9412b4ba8f24bb78baaae5e",
+        "manual_visual_status": "PASS",
+        "observation": "Legible, no observed overlapping/clipped labels; FRD axes and negative Z arrows consistent; separate relative scales stated; source/revision/origin and one-way illustrative physical limitations shown.",
+        "record": "tmp/prompt35/plots-02/sectional_right/plot-record.json",
+        "record_sha256": "a6d7e1815772f8f0063442edb5d7272add633caf53a8889e1e8e48cce82d5490"
+      },
+      {
+        "case": "sectional_mirror_full",
+        "image": "tmp/prompt35/plots-03/sectional_mirror_full/load-transfer.png",
+        "image_matches_record": true,
+        "image_sha256": "076dd6bb4970f461157d64054e5ed88a3322328c9a016a7e9653471da8cd0785",
+        "manual_visual_status": "PASS",
+        "observation": "Legible, no observed overlapping/clipped labels; FRD axes and negative Z arrows consistent; separate relative scales stated; source/revision/origin and one-way illustrative physical limitations shown.",
+        "record": "tmp/prompt35/plots-03/sectional_mirror_full/plot-record.json",
+        "record_sha256": "c625cffc99966f1915b23c853e5cc41b10e551922128081720445e1e9a915a44"
+      }
+    ],
+    "failed_layout_iterations_retained": true,
+    "kind": "independent manual review of existing PNG artifacts, not native UI",
+    "presentation_only_source_changes_after_native": true,
+    "status": "PASS"
+  },
+  "native_GUI": "not used in prompt35",
+  "next_eligible_prompt": 36,
+  "physical_validation": "not_validated",
+  "plan_sha256": "47c2ec5066e36c25b4761e3f7ef61cc75359da987b39ce0800172743f5b48a01",
+  "portable_matrix": [
+    {
+      "elapsed_s": 42.00110966595821,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 412
+    },
+    {
+      "elapsed_s": 40.60756395792123,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.18",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 412
+    },
+    {
+      "elapsed_s": 41.84274225006811,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 412
+    }
+  ],
+  "portable_qualification": "SYNTHETIC process/mocked runtime tests distinct from read-only actual native-data regression replay and three actual native solves",
+  "prerequisite": {
+    "commit": "28691ca",
+    "prompt": 34,
+    "status": "PASS"
+  },
+  "preservation": "PASS exact byte/mode release/preferences and strict deep vendor seal exit0",
+  "prompt": 35,
+  "protocol_sha256": "566b90d3a86e7ab90f9fc3ed2855ed079e3530cb1a184533ce0b8fdf4244df44",
+  "recorded_at_utc": "2026-11-16T19:05:00.758541+00:00",
+  "static": {
+    "grammar": "Python3.10",
+    "macros": 37,
+    "python_files": 247,
+    "ruff_format": "PASS",
+    "ruff_lint": "PASS",
+    "status": "PASS"
+  },
+  "status": "PASS"
+}

@@ -99,8 +99,8 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 31 | Add CFD quality checks and a 3D benchmark | PASS |
 | 32 | Integrate structural analysis with a beam | PASS |
 | 33 | Add modal and thermal benchmark cases | PASS |
-| 34 | Implement assemblies, mass and balance | PENDING |
-| 35 | Map aerodynamic loads to structures | PENDING |
+| 34 | Implement assemblies, mass and balance | PASS |
+| 35 | Map aerodynamic loads to structures | PASS |
 | 36 | Add bounded performance and stability studies | PENDING |
 | 37 | Build engine display components | PENDING |
 | 38 | Select and scope the engine physics | PENDING |
@@ -3051,3 +3051,47 @@ Prospective native planSHA
 pins17implementation files, runner/shared harness,6reference JSON records and
 unchanged resource controls. Commit registration before pressure_right pilot;
 review actual PASS/resources/cleanup before expansion. Next eligible35.
+
+35 acceptance: **PASS**. Three actual first-pass native CalculiX2.23 cases run
+under committed78f63eb/plan47c2ec5066e36c25b4761e3f7ef61cc75359da987b39ce0800172743f5b48a01.
+Pressure pilot passes before asymmetric right/full mirrored expansion. All exit0,
+normal1, source17+runner/shared harness exact, fresh owned PID/group absence.
+No35native failure or repeated solve. Mapping normalized force/moment L2 maxima
+1.20e−16/6.97e−17 meet1e−10; native corrected-support maxima1.51e−6/9.27e−7
+meet1e−4, with all component and serialized-input gates separately PASS.
+Physical support is rawRF minus actual fixed-node CLOAD; retained sectional
+rootforces are(−4/75,0,−.11)N and twice that for the full wing.
+
+Native observed time.07727/.01926/.02243s; child-lifetime peakRSS9,109,504/
+9,158,656/10,207,232B. These modest reference runs do not establish capacity.
+Three final source/transferred-load PNGs pass direct and independent manual
+artifact review. Header/tick-overlap layout failures and all exact producer
+snapshots remain retained. Presentation-only fixes do not alter numerical
+execution sources or criteria. No native GUI host or actual CFD is used in35.
+
+Current full regression **412tests PASS in each** developer3.13.0(42.001s),
+embedded3.13.18(40.608s), worker3.13.0(41.843s), zero failures/errors/skips.
+Portable/SYNTHETIC lifecycle checks and saved-native raw replay are labelled
+separately from actual solves. Scoped247Python/37macros Python3.10 syntax,
+Ruff lint/format PASS. Release pair/preferences byte/mode exact; strict deep
+vendor signature exit0. See evidence/prompt35-acceptance.json.
+
+Changed files: independent source/receiver/mapping model and units; C3D8 mesh,
+deck verifier, DAT parser, reaction assessment; immutable capture/worker/runner,
+load plotter and focused portable/raw-data regression tests; registered method,
+source/hand derivations, guide/environment/decisions/evidence and retained cases.
+Limits: prescribed analytic loads on affine prismatic mathematical geometry,
+one-way static equilibrium only. No stress/deflection accuracy, imported CAD or
+CFD, contact/composites/free couples, aeroelasticity/flutter or physical/flight
+validation. Final archive closure follows; next eligible prompt **36**.
+
+35 archive closure PASS:294files/7,078,553B, self-excluding inventorySHA256
+f83116b23f31e033171f6a754545d958e33e6efe7479a087a93fcb3f6065e159.
+All234 initial files retain exact bytes/modes, with original topREADME/inventory
+and receipt under history/pre-final. All five figure iterations, exact producer
+snapshots, failed/final manual reviews, current guide and16evidence JSON records
+are retained. Final figure URLs resolve. Current receipt is
+evidence/prompt35-artifacts-current.json; initial receipt remains unchanged.
+Packaging launches no tests/apps/native/render/process queries or signals.
+Corrected tracker34's stale PENDING to match its prior committed acceptance.
+Task35 PASS complete; next eligible **36**.

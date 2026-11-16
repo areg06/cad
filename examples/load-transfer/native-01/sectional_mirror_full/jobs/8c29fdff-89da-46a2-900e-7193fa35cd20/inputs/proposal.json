@@ -1,0 +1,185 @@
+{
+  "cases": {
+    "pressure_right": {
+      "divisions": [
+        10,
+        4,
+        2
+      ],
+      "expected_force_FRD_N": [
+        0,
+        0,
+        -7.4
+      ],
+      "expected_moment_FRD_N_m": [
+        -3.7,
+        0.74,
+        0
+      ],
+      "side": "right",
+      "source": "pressure",
+      "symmetry": "none"
+    },
+    "sectional_mirror_full": {
+      "divisions": [
+        20,
+        4,
+        2
+      ],
+      "expected_force_FRD_N": [
+        -4,
+        0,
+        -10
+      ],
+      "expected_moment_FRD_N_m": [
+        0,
+        0.58,
+        0
+      ],
+      "side": "full",
+      "source": "section",
+      "symmetry": "mirror_y"
+    },
+    "sectional_right": {
+      "divisions": [
+        10,
+        4,
+        2
+      ],
+      "expected_force_FRD_N": [
+        -2,
+        0,
+        -5
+      ],
+      "expected_moment_FRD_N_m": [
+        -3,
+        0.29,
+        1.1666666666666667
+      ],
+      "side": "right",
+      "source": "section",
+      "symmetry": "none"
+    }
+  },
+  "criteria": {
+    "DAT_printing": "native I10/3E13.6;7 significant digits, not exact arithmetic",
+    "coordinate_input_absolute_m": 1e-12,
+    "force_scale": "max(source force L2,1N)",
+    "input_real_relative": 1e-12,
+    "linear_external_load_work": "positive for these selected nonzero cases",
+    "mapping_normalized_component_and_L2": 1e-10,
+    "maximum_clamp_displacement_m": 1e-12,
+    "maximum_displacement_over_semispan": 0.001,
+    "moment_scale": "max(source moment L2,1Nm)",
+    "native_reaction_normalized_component_and_L2": 0.0001,
+    "serialization_normalized_component_and_L2": 1e-10
+  },
+  "geometry": {
+    "chord_m": 0.2,
+    "frame": "aircraft_frd",
+    "length_unit": "m",
+    "moment_origin_m": [
+      0,
+      0,
+      0
+    ],
+    "semispan_m": 1.0,
+    "thickness_m": 0.04
+  },
+  "material": {
+    "E_Pa": 200000000000.0,
+    "density_kg_m3": 7850,
+    "name": "Mathematical isotropic reference",
+    "poisson_ratio": 0.3,
+    "source": "Chosen mathematical verification values; no measured alloy, print property or strength allowable"
+  },
+  "method": {
+    "edge_rule": "One half-open chord cell owns an edge line; outer right edge included",
+    "integration": "Exact overlap partition,2x2Gauss for constant pressure; source/receiver interval intersections,2pointGauss for linear sectional force",
+    "receiver": "Affine rectangular planar Q4 top faces tied to actual C3D8 nodes",
+    "source_totals": "Independent exact patch area/centroid and linear-section zeroth/first moments; no posthoc fitting",
+    "symmetry": "Explicit Yreflection; forces/normals polar S, moments axial det(S)*S; known top normal preserved"
+  },
+  "physical_validation": "not_validated",
+  "pilot": "pressure_right first; review PASS,normal1,nativeRSS<75%512MiB,time<90s,source unchanged andfresh cleanup before remainingcases",
+  "prerequisite": {
+    "commit": "28691ca",
+    "prompt": 34,
+    "status": "PASS"
+  },
+  "pressure": {
+    "mode": "absolute",
+    "normal_FRD": [
+      0,
+      0,
+      -1
+    ],
+    "pressure_Pa": 101225,
+    "reference_Pa": 101325,
+    "source": "Prescribed constant analytic top-pressure patch, not CFD",
+    "x_cuts_m": [
+      0.05,
+      0.092,
+      0.15
+    ],
+    "y_cuts_m": [
+      0.13,
+      0.31,
+      0.87
+    ]
+  },
+  "reaction_rule": "RFprinted=reaction+CLOAD+DLOAD. NoDLOAD; physical support=RFprinted_FIXED-decodedactualCLOAD_FIXED. Keep all transferred loads including clamped nodes. Report raw/root/physical support separately.",
+  "resource_policy": {
+    "native_timeout_s": 120,
+    "normal_pressure": 1,
+    "parent_timeout_s": 140,
+    "sampled_memory_stop_bytes": 536870912,
+    "serial": true,
+    "workfile_limit_bytes": 8388608
+  },
+  "runtime": {
+    "name": "CalculiX",
+    "receipt_sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f",
+    "same_pinned_native_as_prompt32": true,
+    "version": "2.23"
+  },
+  "schema_version": 1,
+  "scope": "One-way analytic loads to homogeneous prismatic wing reference; not arbitrary CAD/CFD mapping, aeroelasticity or flutter",
+  "section": {
+    "application_x_m": 0.05,
+    "q_formula_N_m": "(-(1+2*y),0,-(2+6*y)); applicationFRD=(.05,y,-.02)m",
+    "source": "Prescribed analytic asymmetric sectional force, not CFD or free couple",
+    "stations_m": [
+      0,
+      0.17,
+      0.58,
+      1.0
+    ]
+  },
+  "solver_rotation_FRD_to_XYZ": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1
+    ]
+  ],
+  "state": "SELECTED_BEFORE_ANY_NATIVE_PROMPT35_OUTPUT",
+  "unsupported": [
+    "actual CFD pressure import",
+    "curved/twisted/distorted or nonmatching physical geometry",
+    "independent free couples and solid rotational CLOAD DOFs",
+    "contact/composites/plasticity",
+    "deformation feedback/aeroelasticity/flutter",
+    "deflection/stress accuracy or physical/flight qualification"
+  ]
+}

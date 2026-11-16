@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts",
+        "freecad"
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts",
+        "freecad"
+      ],
+      "exit_code": 0,
+      "output": "247 files already formatted\n"
+    }
+  ],
+  "kind": "scoped Python3.10 syntax/Ruff checks; no native process",
+  "macros": 37,
+  "python_files": 247,
+  "scope": [
+    "src",
+    "tests",
+    "scripts",
+    "freecad"
+  ],
+  "status": "PASS"
+}

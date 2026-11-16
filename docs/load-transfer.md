@@ -1,8 +1,9 @@
 # One-way aerodynamic-to-structural load transfer (prompt35)
 
-Status: **PENDING native reaction and visual acceptance**. Prerequisite34 PASS
-is committed28691ca. The core/serialized-input/SYNTHETIC reaction tests pass;
-no native35 structural result or load figure has run at this registration.
+Status: **PASS** for the registered analytic-to-wing equilibrium profile.
+All three native cases, source/transferred-load figures and the 412-test matrix
+in three Python environments pass. Physical validation is not established.
+The registration below preceded every native solve; its criteria are unchanged.
 
 ## Supported initial representation
 
@@ -142,4 +143,36 @@ and transferred nodal forces[N] are labelled separately; arrows use declared
 relative scales and no fictitious deformation. Figures require actual visual
 inspection after rendering. Plotting does not run a structural solver.
 
-Native and figure acceptance remain UNRUN at this registration checkpoint.
+## Observed acceptance
+
+The prospective plan was committed in `78f63eb` before the first native solve.
+All three first-pass CalculiX2.23 cases exited0 with pressure normal1, unchanged
+execution sources and recorded fresh owned-process/group absence. The pressure
+pilot passed its resource gate before expansion. No native rerun was required.
+
+| Case | Mapping F / M normalized L2 | Native support F / M normalized L2 | Native time / child peak RSS |
+| --- | --- | --- | --- |
+| pressure_right | 1.20e−16 / 0 | 1.51e−6 / 3.14e−7 | .0773s / 9,109,504B |
+| sectional_right | 0 / 0 | 5.35e−7 / 1.39e−7 | .0193s / 9,158,656B |
+| sectional_mirror_full | 0 / 6.97e−17 | 1.21e−7 / 9.27e−7 | .0224s / 10,207,232B |
+
+These are separate mapping and corrected-support errors against the registered
+limits, not deflection/stress accuracy. Sectional root-applied forces are
+(−4/75,0,−.11)N and twice that for the mirrored wing; subtracting those actual
+decoded loads from printed RF is necessary for physical support equilibrium.
+
+The final [pressure](../examples/load-transfer/figures/plots-02/pressure_right/load-transfer.png),
+[sectional](../examples/load-transfer/figures/plots-02/sectional_right/load-transfer.png)
+and [mirrored](../examples/load-transfer/figures/plots-03/sectional_mirror_full/load-transfer.png)
+figures pass direct visual inspection and independent artifact review. Earlier
+header/tick overlap failures and their exact producers remain in the archive.
+Only figure layout changed after the native solves; the numerical source fence
+remains exact. No GUI host was launched for this task.
+
+The final 412 tests pass in developer3.13.0, embedded3.13.18 and worker3.13.0.
+Portable/SYNTHETIC process fixtures and read-only actual native-data regressions
+are distinct from the three live solves. Python3.10 grammar and Ruff checks
+cover247Python files/37macros. Release project and preferences remain byte/mode
+exact; strict deep vendor signature verification exits0. See
+[acceptance](evidence/prompt35-acceptance.json) and the
+[retained archive](../examples/load-transfer/README.md) for raw evidence.

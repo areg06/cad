@@ -295,3 +295,22 @@ strict deep seal0 pass after preserving the one added ASCII cache outside bundle
 its creating process is unknown. All384 current-source portable tests pass in
 each of the three runtimes. Native04 source fence covers28files, with no runtime
 or dependency version change. See final34 acceptance for historical failures.
+
+
+## Prompt35 load-transfer observations
+
+The unchanged pinned native arm64 CalculiX2.23 runtime runs three mathematical
+C3D8 wing cases serially in.07727/.01926/.02243s, child-lifetime peak nativeRSS
+9,109,504/9,158,656/10,207,232B. Pressure stays normal1 with recorded owned
+process/group absence. These are modest solver-process observations, not whole
+application memory, OS hard caps or larger-model capacity. No install/build or
+GUI launch was needed. Scope and reaction semantics are in [load transfer](load-transfer.md).
+
+The existing bundled Python3.13.18 supplies Matplotlib3.11.2/NumPy2.5.3; installed
+source metadata/API hashes and actual Agg figure records are retained. Lazy
+plotting uses the same heavy lease, normal1 admission and512MiB sampled guard.
+Final figures receive manual artifact review; failed layout attempts remain.
+Portable412-test suites pass in developer3.13.0, embedded3.13.18 and worker3.13.0;
+static checks cover247Python/37macros. Standalone bundled Python uses-B plus
+PYTHONDONTWRITEBYTECODE=1. Original preferences/release pair remain byte/mode
+exact and strict deep vendor seal exits0. No physical-validation claim follows.

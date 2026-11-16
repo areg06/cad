@@ -1,0 +1,28 @@
+{
+  "status": "PARTIAL_VISUAL_PASS_FULL_LAYOUT_FAIL",
+  "cases": [
+    {
+      "case": "pressure_right",
+      "png_sha256": "b424fe569f63ce37ee8e007019ed025f8df208f71c259fe3b0d93818b40218fe",
+      "manual_visual": "PASS",
+      "observation": "Source/mapped arrowdirections, units, labels and actual totals clear",
+      "source_and_native_results": "PASS_unchanged"
+    },
+    {
+      "case": "sectional_right",
+      "png_sha256": "d1ee7a8eada4cb42387747eaaf1745818b92b6c6d9412b4ba8f24bb78baaae5e",
+      "manual_visual": "PASS",
+      "observation": "Source/mapped arrowdirections, units, labels and actual totals clear",
+      "source_and_native_results": "PASS_unchanged"
+    },
+    {
+      "case": "sectional_mirror_full",
+      "png_sha256": "efec3d4b60b989e4be5326aa69b9531609e09f52fb48dcd8a56e9d4dd3db705e",
+      "manual_visual": "FAIL_LAYOUT",
+      "observation": "Full-span aspect compresses ticks; Ylabel and X/Yticks overlap",
+      "source_and_native_results": "PASS_unchanged"
+    }
+  ],
+  "retained_originals": true,
+  "correction": "Sparse full-span tick marks and increase full-span label spacing only; numerical source unchanged"
+}

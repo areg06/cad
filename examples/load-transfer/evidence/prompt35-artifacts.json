@@ -1,0 +1,493 @@
+{
+  "archive": "examples/load-transfer",
+  "archive_bytes_including_inventory": 2163470,
+  "archive_files_including_inventory": 234,
+  "cases": [
+    {
+      "applied_CLOAD_on_FIXED_FRD": {
+        "force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "moment_N_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "case_key": "pressure_right",
+      "fingerprint": "5f7ed90813c8a62528aa9fba8adc7f5c2e80baf73a6ef10bf75bc25bdc473b01",
+      "frozen_runner_files_per_case": 2,
+      "job_id": "c8db4283-04ed-4891-926d-0a1ff451d0f3",
+      "mapping_force_normalized_L2": 1.2002411077028718e-16,
+      "mapping_moment_normalized_L2": 0.0,
+      "mapping_status": "PASS",
+      "native_equilibrium_status": "PASS",
+      "native_execution": {
+        "elapsed_s": 0.07726700010243803,
+        "exit_code": 0,
+        "group": "inherits worker supervisor group",
+        "log_bytes": 2219,
+        "max_sampled_footprint_bytes": 5128696,
+        "max_sampled_rss_bytes": 8552448,
+        "memory_hard_cap": false,
+        "memory_stop_threshold_bytes": 536870912,
+        "peak_basis": "process-wide child maximum; one solver child per production worker",
+        "pid": 88532,
+        "pressure_flags_seen": [
+          1
+        ],
+        "pressure_monitor": "Darwin sysctl dispatch flag",
+        "process_child_lifetime_max_rss_bytes": 9109504,
+        "status": "executed_not_yet_numerically_validated"
+      },
+      "native_force_normalized_L2": 1.506173893210478e-06,
+      "native_moment_normalized_L2": 3.138313666015077e-07,
+      "native_pid_historical_only": 88532,
+      "physical_support_reaction_FRD": {
+        "force_N": [
+          -2.5163620000000007e-12,
+          1.7962000019236405e-06,
+          7.399989
+        ],
+        "moment_N_m": [
+          3.7000004000000004,
+          -0.7399989000001441,
+          1.7961999965946106e-07
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "physical_validation": "not_validated",
+      "raw_printed_RF_FRD": {
+        "force_N": [
+          -2.5163620000000007e-12,
+          1.7962000019236405e-06,
+          7.399989
+        ],
+        "moment_N_m": [
+          3.7000004000000004,
+          -0.7399989000001441,
+          1.7961999965946106e-07
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "recorded_cleanup_queries": [
+        {
+          "exit_code": 1,
+          "id": 88530,
+          "kind": "pid",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "exit_code": 1,
+          "id": 88531,
+          "kind": "pid",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "exit_code": 1,
+          "id": 88532,
+          "kind": "pid",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "exit_code": 1,
+          "id": 88530,
+          "kind": "group",
+          "stderr": "",
+          "stdout": ""
+        }
+      ],
+      "recorded_cleanup_status": "PASS",
+      "serialization_status": "PASS",
+      "source_files_per_case": 17,
+      "source_force_FRD_N": [
+        0.0,
+        0.0,
+        -7.4
+      ],
+      "source_moment_FRD_N_m": [
+        -3.6999999999999997,
+        0.74,
+        0.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "applied_CLOAD_on_FIXED_FRD": {
+        "force_N": [
+          -0.053333333333333,
+          0.0,
+          -0.11
+        ],
+        "moment_N_m": [
+          0.0,
+          0.006566666666666661,
+          0.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "case_key": "sectional_right",
+      "fingerprint": "bf874d34b7dcf9331cdb7340a5e33d2571dbe6453ef9f1212506685582d87087",
+      "frozen_runner_files_per_case": 2,
+      "job_id": "760cb8fd-8a5d-4e40-bbb5-dd9cdb2dc2e7",
+      "mapping_force_normalized_L2": 0.0,
+      "mapping_moment_normalized_L2": 0.0,
+      "mapping_status": "PASS",
+      "native_equilibrium_status": "PASS",
+      "native_execution": {
+        "elapsed_s": 0.01925895898602903,
+        "exit_code": 0,
+        "group": "inherits worker supervisor group",
+        "log_bytes": 2219,
+        "max_sampled_footprint_bytes": 5227024,
+        "max_sampled_rss_bytes": 8568832,
+        "memory_hard_cap": false,
+        "memory_stop_threshold_bytes": 536870912,
+        "peak_basis": "process-wide child maximum; one solver child per production worker",
+        "pid": 88554,
+        "pressure_flags_seen": [
+          1
+        ],
+        "pressure_monitor": "Darwin sysctl dispatch flag",
+        "process_child_lifetime_max_rss_bytes": 9158656,
+        "status": "executed_not_yet_numerically_validated"
+      },
+      "native_force_normalized_L2": 5.345745463884287e-07,
+      "native_moment_normalized_L2": 1.3881223428647296e-07,
+      "native_pid_historical_only": 88554,
+      "physical_support_reaction_FRD": {
+        "force_N": [
+          1.9999999333333331,
+          2.8779999963275855e-06,
+          4.999999999999999
+        ],
+        "moment_N_m": [
+          2.99999982,
+          -0.29000032266666675,
+          -1.1666664122
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "physical_validation": "not_validated",
+      "raw_printed_RF_FRD": {
+        "force_N": [
+          1.9466666000000001,
+          2.8779999963275855e-06,
+          4.89
+        ],
+        "moment_N_m": [
+          2.99999982,
+          -0.28343365600000014,
+          -1.1666664122
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "recorded_cleanup_queries": [
+        {
+          "exit_code": 1,
+          "id": 88552,
+          "kind": "pid",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "exit_code": 1,
+          "id": 88553,
+          "kind": "pid",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "exit_code": 1,
+          "id": 88554,
+          "kind": "pid",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "exit_code": 1,
+          "id": 88552,
+          "kind": "group",
+          "stderr": "",
+          "stdout": ""
+        }
+      ],
+      "recorded_cleanup_status": "PASS",
+      "serialization_status": "PASS",
+      "source_files_per_case": 17,
+      "source_force_FRD_N": [
+        -2.0,
+        0.0,
+        -5.0
+      ],
+      "source_moment_FRD_N_m": [
+        -3.0,
+        0.29000000000000004,
+        1.1666666666666667
+      ],
+      "status": "PASS"
+    },
+    {
+      "applied_CLOAD_on_FIXED_FRD": {
+        "force_N": [
+          -0.10666666666667,
+          0.0,
+          -0.22
+        ],
+        "moment_N_m": [
+          0.0,
+          0.013133333333333401,
+          0.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "case_key": "sectional_mirror_full",
+      "fingerprint": "58de9e879d6c5ab4cdcfdb13228cb899b589fe0550797b61b86df03b7f7b7b48",
+      "frozen_runner_files_per_case": 2,
+      "job_id": "8c29fdff-89da-46a2-900e-7193fa35cd20",
+      "mapping_force_normalized_L2": 0.0,
+      "mapping_moment_normalized_L2": 6.973502068242161e-17,
+      "mapping_status": "PASS",
+      "native_equilibrium_status": "PASS",
+      "native_execution": {
+        "elapsed_s": 0.02243358304258436,
+        "exit_code": 0,
+        "group": "inherits worker supervisor group",
+        "log_bytes": 2219,
+        "max_sampled_footprint_bytes": 5456400,
+        "max_sampled_rss_bytes": 8634368,
+        "memory_hard_cap": false,
+        "memory_stop_threshold_bytes": 536870912,
+        "peak_basis": "process-wide child maximum; one solver child per production worker",
+        "pid": 88563,
+        "pressure_flags_seen": [
+          1
+        ],
+        "pressure_monitor": "Darwin sysctl dispatch flag",
+        "process_child_lifetime_max_rss_bytes": 10207232,
+        "status": "executed_not_yet_numerically_validated"
+      },
+      "native_force_normalized_L2": 1.2086058027138136e-07,
+      "native_moment_normalized_L2": 9.266666674151691e-07,
+      "native_pid_historical_only": 88563,
+      "physical_support_reaction_FRD": {
+        "force_N": [
+          3.99999916666667,
+          2.8392721000000536e-12,
+          9.999998999999995
+        ],
+        "moment_N_m": [
+          3.91713832e-11,
+          -0.5799990733333338,
+          -1.1811799289999994e-11
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "physical_validation": "not_validated",
+      "raw_printed_RF_FRD": {
+        "force_N": [
+          3.8933325,
+          2.8392721000000536e-12,
+          9.779998999999997
+        ],
+        "moment_N_m": [
+          3.91713832e-11,
+          -0.5668657400000003,
+          -1.1811799289999994e-11
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "recorded_cleanup_queries": [
+        {
+          "exit_code": 1,
+          "id": 88561,
+          "kind": "pid",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "exit_code": 1,
+          "id": 88562,
+          "kind": "pid",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "exit_code": 1,
+          "id": 88563,
+          "kind": "pid",
+          "stderr": "",
+          "stdout": ""
+        },
+        {
+          "exit_code": 1,
+          "id": 88561,
+          "kind": "group",
+          "stderr": "",
+          "stdout": ""
+        }
+      ],
+      "recorded_cleanup_status": "PASS",
+      "serialization_status": "PASS",
+      "source_files_per_case": 17,
+      "source_force_FRD_N": [
+        -4.0,
+        0.0,
+        -10.0
+      ],
+      "source_moment_FRD_N_m": [
+        0.0,
+        0.5800000000000001,
+        0.0
+      ],
+      "status": "PASS"
+    }
+  ],
+  "common_cohort": {
+    "plan": "47c2ec5066e36c25b4761e3f7ef61cc75359da987b39ce0800172743f5b48a01",
+    "policy": {
+      "native_timeout_s": 120,
+      "normal_pressure": 1,
+      "parent_timeout_s": 140,
+      "sampled_memory_stop_bytes": 536870912,
+      "serial": true,
+      "workfile_limit_bytes": 8388608
+    },
+    "protocol": "566b90d3a86e7ab90f9fc3ed2855ed079e3530cb1a184533ce0b8fdf4244df44",
+    "runners": {
+      "runner": "350f2e69768e89fd1f94be52c678629fb6ce0b4cfa4e04fa27b91a2b9f4dcc4f",
+      "shared_beam_harness": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+    },
+    "runtime": "2.23;arm64;serial;sha256=0daa4c4ec806877bae2114a8524ecf4f915634308c8fcaef054513d0b8964516",
+    "sources": {
+      "adapters/calculix_beam_data.py": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853",
+      "adapters/calculix_beam_input.py": "b6c7a1b8357e4763b70e1481c0fce44498a790b2b336551c1980e1b2074da4d2",
+      "adapters/calculix_load_transfer.py": "8e03581b5395de8afd0072a5491428a61bafa8531a18c840f3268709a100d6a6",
+      "adapters/calculix_runtime.py": "67177cc51bfaa2127c6d9509ac665dcc350dd01cf39d77327cc9be8cfa4396ca",
+      "adapters/calculix_wing_data.py": "578c9e01b5b5209a73b0b8797fd8530a1e6b69edc8dba81a2a6178f0ccbf5340",
+      "adapters/calculix_wing_input.py": "05f6e1810e6d3c003fef95247689576373a61ee7c78451afe0fbed12edff2acc",
+      "adapters/job_store.py": "4a1ab914078a7a98d12863f85dbf75581cc581b96d8d62be8926f32d1cc19957",
+      "adapters/simulation_process.py": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b",
+      "domain/jobs.py": "3d8d8da0388e6dec8ae6210d79d4317dc76ca321c971ee394dad90e559070005",
+      "domain/load_transfer.py": "f01a0fdd8560dc41678c8c6f706fa74ad08397731b53199ce73fe729bd43ecff",
+      "domain/structures.py": "14653f3c250c122c758980093cbe24c2d3d98e3b243a40b71d56cbb676a8ca57",
+      "domain/validation.py": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8",
+      "workers/contracts.py": "a1123ef5031a7215e3179af8578824d96cc9b4f1ee09b5fa86aa7e8869870dca",
+      "workers/host.py": "f553e90f63353b541e71bc8e16cb1063c729b6285e8e543672db3ae07df7f14b",
+      "workers/load_transfer.py": "fe31e9e9bd38457ba80eb1d63a51b2aa03a65747d8dc874a8c502a5683204e9e",
+      "workers/manager.py": "f313cd624b98f733c543803daa365edae3ce49c5f620052211d74a685d215a44",
+      "workers/resources.py": "cfd86cb04630cc87379252c741cb9aebe13f07400b65538ec19ecc8e54aba41d"
+    }
+  },
+  "copied_source_bytes": 1900502,
+  "copied_source_files": 229,
+  "critical_sources_preserved_bytes_modes": true,
+  "excluded_files": [
+    {
+      "bytes": 0,
+      "destination": "native-01/pressure_right/jobs/owner.lock",
+      "exclusion": "Released JobStore ownership lock; historical identifiers are not signaled",
+      "mode": "0600",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "tmp/prompt35/native-01/pressure_right/jobs/owner.lock"
+    },
+    {
+      "bytes": 0,
+      "destination": "native-01/sectional_mirror_full/jobs/owner.lock",
+      "exclusion": "Released JobStore ownership lock; historical identifiers are not signaled",
+      "mode": "0600",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "tmp/prompt35/native-01/sectional_mirror_full/jobs/owner.lock"
+    },
+    {
+      "bytes": 0,
+      "destination": "native-01/sectional_right/jobs/owner.lock",
+      "exclusion": "Released JobStore ownership lock; historical identifiers are not signaled",
+      "mode": "0600",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "tmp/prompt35/native-01/sectional_right/jobs/owner.lock"
+    }
+  ],
+  "execution_plan_sha256": "47c2ec5066e36c25b4761e3f7ef61cc75359da987b39ce0800172743f5b48a01",
+  "frozen_runner_files_per_case": 2,
+  "inventory": {
+    "bytes": 51018,
+    "mode": "0644",
+    "path": "examples/load-transfer/inventory.json",
+    "sha256": "6d80437db8b39f1282036921a1c729694ca1c6e66b7f45eb2b55f0b40fb736be"
+  },
+  "kind": "Initial native archive; figures/finalmatrix/guide to be integrated separately",
+  "numerical_checks": "PASS on all three actual native cases; source and archived raw replay agree",
+  "packaging_new_native_actions": 0,
+  "packaging_process_queries": 0,
+  "packaging_process_signals": 0,
+  "packaging_tests": 0,
+  "physical_validation": "not_validated",
+  "privacy": "Only released owner.lock files omitted; no private config/cache/credential candidates observed in the selected source trees. No third-party papers or in-progress figures/current guide included.",
+  "proofs": {
+    "copy-proof.json": {
+      "bytes": 177773,
+      "mode": "0644",
+      "sha256": "414de270e1e4172dbd88a7ff442740ffd00f8f435f7793121ef0400d1c5dd7db"
+    },
+    "packaging-script.py.txt": {
+      "bytes": 17345,
+      "mode": "0644",
+      "sha256": "c7abc4cab95f4c0606bae5ea86c11150e6f5bd93c69eda41d870aef7a6426d74"
+    },
+    "replay-proof.json": {
+      "bytes": 13610,
+      "mode": "0644",
+      "sha256": "e997990d8e07ad4573749ba3ce42e891a42abde1b7b0089163f3947e932136d7"
+    }
+  },
+  "protocol_sha256": "566b90d3a86e7ab90f9fc3ed2855ed079e3530cb1a184533ce0b8fdf4244df44",
+  "recorded_failed_native_attempts": 0,
+  "recorded_native_attempts": 3,
+  "schema_version": 1,
+  "source_baseline_preserved_bytes_modes": true,
+  "source_files_per_case": 17,
+  "status": "PASS"
+}

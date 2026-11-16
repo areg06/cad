@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-16T18:06:12.137652+00:00",
+  "kind": "independent manual review of existing PNG artifacts, not native UI",
+  "cases": [
+    {
+      "case": "pressure_right",
+      "image": "tmp/prompt35/plots-02/pressure_right/load-transfer.png",
+      "image_sha256": "b424fe569f63ce37ee8e007019ed025f8df208f71c259fe3b0d93818b40218fe",
+      "record": "tmp/prompt35/plots-02/pressure_right/plot-record.json",
+      "record_sha256": "f65e2373098ebc4798cf2b7435b92e402ad5002daae88a9d71c07f52dd8515c0",
+      "image_matches_record": true,
+      "manual_visual_status": "PASS",
+      "observation": "Legible, no observed overlapping/clipped labels; FRD axes and negative Z arrows consistent; separate relative scales stated; source/revision/origin and one-way illustrative physical limitations shown."
+    },
+    {
+      "case": "sectional_right",
+      "image": "tmp/prompt35/plots-02/sectional_right/load-transfer.png",
+      "image_sha256": "d1ee7a8eada4cb42387747eaaf1745818b92b6c6d9412b4ba8f24bb78baaae5e",
+      "record": "tmp/prompt35/plots-02/sectional_right/plot-record.json",
+      "record_sha256": "a6d7e1815772f8f0063442edb5d7272add633caf53a8889e1e8e48cce82d5490",
+      "image_matches_record": true,
+      "manual_visual_status": "PASS",
+      "observation": "Legible, no observed overlapping/clipped labels; FRD axes and negative Z arrows consistent; separate relative scales stated; source/revision/origin and one-way illustrative physical limitations shown."
+    },
+    {
+      "case": "sectional_mirror_full",
+      "image": "tmp/prompt35/plots-03/sectional_mirror_full/load-transfer.png",
+      "image_sha256": "076dd6bb4970f461157d64054e5ed88a3322328c9a016a7e9653471da8cd0785",
+      "record": "tmp/prompt35/plots-03/sectional_mirror_full/plot-record.json",
+      "record_sha256": "c625cffc99966f1915b23c853e5cc41b10e551922128081720445e1e9a915a44",
+      "image_matches_record": true,
+      "manual_visual_status": "PASS",
+      "observation": "Legible, no observed overlapping/clipped labels; FRD axes and negative Z arrows consistent; separate relative scales stated; source/revision/origin and one-way illustrative physical limitations shown."
+    }
+  ],
+  "units": "pressure source cell resultant N; sectional source N/m; receiver nodal forces N",
+  "expected_force_moment_labels": "pressure (0,0,-7.4)/(-3.7,0.74,0); section (-2,0,-5)/(-3,0.29,1.16667); mirror (-4,0,-10)/(0,0.58,0)",
+  "new_renders": 0,
+  "new_jobs": 0
+}

@@ -1,0 +1,201 @@
+{
+  "cases": [
+    {
+      "applied_CLOAD_FIXED_FRD": {
+        "force_N": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "moment_N_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "case_key": "pressure_right",
+      "job_id": "c8db4283-04ed-4891-926d-0a1ff451d0f3",
+      "mapping_force_L2": 1.2002411077028718e-16,
+      "mapping_moment_L2": 0.0,
+      "native_force_L2": 1.506173893210478e-06,
+      "native_moment_L2": 3.138313666015077e-07,
+      "native_peak_RSS_bytes": 9109504,
+      "native_pid": 88532,
+      "native_time_s": 0.07726700010243803,
+      "physical_support_FRD": {
+        "force_N": [
+          -2.5163620000000007e-12,
+          1.7962000019236405e-06,
+          7.399989
+        ],
+        "moment_N_m": [
+          3.7000004000000004,
+          -0.7399989000001441,
+          1.7961999965946106e-07
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "raw_RF_FRD": {
+        "force_N": [
+          -2.5163620000000007e-12,
+          1.7962000019236405e-06,
+          7.399989
+        ],
+        "moment_N_m": [
+          3.7000004000000004,
+          -0.7399989000001441,
+          1.7961999965946106e-07
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "applied_CLOAD_FIXED_FRD": {
+        "force_N": [
+          -0.053333333333333,
+          0.0,
+          -0.11
+        ],
+        "moment_N_m": [
+          0.0,
+          0.006566666666666661,
+          0.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "case_key": "sectional_right",
+      "job_id": "760cb8fd-8a5d-4e40-bbb5-dd9cdb2dc2e7",
+      "mapping_force_L2": 0.0,
+      "mapping_moment_L2": 0.0,
+      "native_force_L2": 5.345745463884287e-07,
+      "native_moment_L2": 1.3881223428647296e-07,
+      "native_peak_RSS_bytes": 9158656,
+      "native_pid": 88554,
+      "native_time_s": 0.01925895898602903,
+      "physical_support_FRD": {
+        "force_N": [
+          1.9999999333333331,
+          2.8779999963275855e-06,
+          4.999999999999999
+        ],
+        "moment_N_m": [
+          2.99999982,
+          -0.29000032266666675,
+          -1.1666664122
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "raw_RF_FRD": {
+        "force_N": [
+          1.9466666000000001,
+          2.8779999963275855e-06,
+          4.89
+        ],
+        "moment_N_m": [
+          2.99999982,
+          -0.28343365600000014,
+          -1.1666664122
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "applied_CLOAD_FIXED_FRD": {
+        "force_N": [
+          -0.10666666666667,
+          0.0,
+          -0.22
+        ],
+        "moment_N_m": [
+          0.0,
+          0.013133333333333401,
+          0.0
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "case_key": "sectional_mirror_full",
+      "job_id": "8c29fdff-89da-46a2-900e-7193fa35cd20",
+      "mapping_force_L2": 0.0,
+      "mapping_moment_L2": 6.973502068242161e-17,
+      "native_force_L2": 1.2086058027138136e-07,
+      "native_moment_L2": 9.266666674151691e-07,
+      "native_peak_RSS_bytes": 10207232,
+      "native_pid": 88563,
+      "native_time_s": 0.02243358304258436,
+      "physical_support_FRD": {
+        "force_N": [
+          3.99999916666667,
+          2.8392721000000536e-12,
+          9.999998999999995
+        ],
+        "moment_N_m": [
+          3.91713832e-11,
+          -0.5799990733333338,
+          -1.1811799289999994e-11
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "raw_RF_FRD": {
+        "force_N": [
+          3.8933325,
+          2.8392721000000536e-12,
+          9.779998999999997
+        ],
+        "moment_N_m": [
+          3.91713832e-11,
+          -0.5668657400000003,
+          -1.1811799289999994e-11
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "status": "PASS"
+    }
+  ],
+  "coupling": "one_way_static",
+  "errors_separate": true,
+  "execution_commit": "78f63eb",
+  "new_native_solves_from_this_summary": 0,
+  "physical_validation": "not_validated",
+  "plan_sha256": "47c2ec5066e36c25b4761e3f7ef61cc75359da987b39ce0800172743f5b48a01",
+  "protocol_sha256": "566b90d3a86e7ab90f9fc3ed2855ed079e3530cb1a184533ce0b8fdf4244df44",
+  "status": "PASS_ACTUAL_NATIVE_NUMERICAL_FINAL_MATRIX_PENDING"
+}

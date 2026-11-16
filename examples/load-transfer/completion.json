@@ -1,0 +1,57 @@
+{
+  "acceptance": {
+    "bytes": 10424,
+    "mode": "0644",
+    "path": "evidence/prompt35-acceptance.json",
+    "sha256": "74a7eab431425b948acdbcea299f302101f396ade82450e08fb494a60b28ee47"
+  },
+  "actual_native_attempts": 3,
+  "actual_native_failures": 0,
+  "failed_layouts_retained": [
+    "figures/plots-01/pressure_right",
+    "figures/plots-02/sectional_mirror_full"
+  ],
+  "final_figures": {
+    "pressure_right": "figures/plots-02/pressure_right/load-transfer.png",
+    "sectional_mirror_full": "figures/plots-03/sectional_mirror_full/load-transfer.png",
+    "sectional_right": "figures/plots-02/sectional_right/load-transfer.png"
+  },
+  "final_visual_review": "plots/reviews/prompt35-final-visual-review.json",
+  "guide_snapshot": {
+    "bytes": 10761,
+    "mode": "0644",
+    "path": "guide/load-transfer.md.txt",
+    "sha256": "e5a0711c7596af1a0bf9248610d0bfbe7a0e116c4d95569445679ffd477a243a"
+  },
+  "native_source_files_unchanged": 17,
+  "original_metadata": "history/pre-final",
+  "packaging_new_native_actions": 0,
+  "packaging_process_queries": 0,
+  "packaging_process_signals": 0,
+  "packaging_renders": 0,
+  "packaging_tests": 0,
+  "physical_validation": "not_validated",
+  "schema_version": 1,
+  "scope": "Registered analytic-to-wing one-way static mapping and native equilibrium mathematical verification",
+  "status": "PASS",
+  "test_matrix_evidence": {
+    "developer": {
+      "errors": 0,
+      "failures": 0,
+      "status": "PASS",
+      "tests_run": 412
+    },
+    "embedded": {
+      "errors": 0,
+      "failures": 0,
+      "status": "PASS",
+      "tests_run": 412
+    },
+    "worker": {
+      "errors": 0,
+      "failures": 0,
+      "status": "PASS",
+      "tests_run": 412
+    }
+  }
+}

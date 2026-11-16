@@ -1,0 +1,180 @@
+"""Prompt35 I/O-only plot archive stage; no native, render or test execution."""
+
+import hashlib
+import json
+import shutil
+import stat
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/load-transfer"
+INITIAL_SHA = "6d80437db8b39f1282036921a1c729694ca1c6e66b7f45eb2b55f0b40fb736be"
+INITIAL_RECEIPT = ROOT / "docs/evidence/prompt35-artifacts.json"
+
+
+def info(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Regular nonlinked file required: " + str(path))
+    data = path.read_bytes()
+    return {
+        "bytes": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "mode": format(stat.S_IMODE(path.stat().st_mode), "04o"),
+    }
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x") as stream:
+        json.dump(data, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+
+
+def main():
+    inventory = OUT / "inventory.json"
+    if info(inventory)["sha256"] != INITIAL_SHA:
+        raise ValueError("Initial archive inventory differs")
+    original = json.loads(inventory.read_text())
+    original_entries = dict(original["files"])
+    original_entries["inventory.json"] = info(inventory)
+    actual_names = {
+        p.relative_to(OUT).as_posix()
+        for p in OUT.rglob("*")
+        if p.is_file()
+    }
+    if actual_names != set(original_entries) or len(actual_names) != 234:
+        raise ValueError("Initial archive file inventory differs")
+    for name, expected in original_entries.items():
+        if info(OUT / name) != expected:
+            raise ValueError("Initial archive bytes/mode changed: " + name)
+    receipt_info = info(INITIAL_RECEIPT)
+    receipt = json.loads(INITIAL_RECEIPT.read_text())
+    if (
+        receipt["archive_files_including_inventory"] != 234
+        or receipt["archive_bytes_including_inventory"] != 2163470
+        or receipt["inventory"]["sha256"] != INITIAL_SHA
+        or sum(i["bytes"] for i in original_entries.values()) != 2163470
+    ):
+        raise ValueError("Initial receipt/archive bounds differ")
+    transfers = [
+        (OUT / "README.md", OUT / "history/pre-final/README.md"),
+        (inventory, OUT / "history/pre-final/inventory.json"),
+        (INITIAL_RECEIPT, OUT / "history/pre-final/prompt35-artifacts.json"),
+    ]
+    exclusions = []
+    records = []
+    producers = {}
+    for number in (1, 2, 3):
+        base = ROOT / f"tmp/prompt35/plots-{number:02d}"
+        producer = base / "plot_load_transfer.py.txt"
+        producers[str(number)] = {"source": str(producer.relative_to(ROOT)), **info(producer)}
+        for source in sorted(base.rglob("*")):
+            if source.is_symlink():
+                raise ValueError("Linked plot source refused")
+            if source.is_dir():
+                continue
+            if "matplotlib-cache" in source.parts:
+                exclusions.append({"source": str(source.relative_to(ROOT)), "reason": "generated Matplotlib font cache; no scientific data", **info(source)})
+                continue
+            if source.name not in ("plot_load_transfer.py.txt", "plot-record.json", "load-transfer.png"):
+                raise ValueError("Unexpected plot artifact: " + str(source))
+            target = OUT / "plots/attempts" / base.name / source.relative_to(base)
+            transfers.append((source, target))
+            if source.name == "plot-record.json":
+                record = json.loads(source.read_text())
+                image = source.with_name("load-transfer.png")
+                if (
+                    record["plot_source_sha256"] != producers[str(number)]["sha256"]
+                    or record["png"] != {k: info(image)[k] for k in ("bytes", "sha256")}
+                    or record["physical_validation"] != "not_validated"
+                ):
+                    raise ValueError("Plot source/record/image binding differs")
+                records.append({"source": str(source.relative_to(ROOT)), **info(source), "image": str(image.relative_to(ROOT)), "producer_sha256": record["plot_source_sha256"], "case_key": record["case_key"]})
+    if len(records) != 5:
+        raise ValueError("Exactly five historical plot records required")
+    committed = subprocess.run(
+        ["git", "show", "78f63eb:scripts/plot_load_transfer.py"],
+        cwd=ROOT, check=True, capture_output=True,
+    ).stdout
+    if hashlib.sha256(committed).hexdigest() != producers["1"]["sha256"]:
+        raise ValueError("Original plot producer differs from registration78f63eb")
+    current_producer = info(ROOT / "scripts/plot_load_transfer.py")
+    if current_producer["sha256"] != producers["3"]["sha256"]:
+        raise ValueError("Final producer snapshot differs from current source")
+    for name in ("prompt35-plots-01-review.json", "prompt35-plots-02-review.json", "prompt35-final-visual-review.json"):
+        transfers.append((ROOT / "docs/evidence" / name, OUT / "plots/reviews" / name))
+    review = json.loads((ROOT / "docs/evidence/prompt35-final-visual-review.json").read_text())
+    chosen = {}
+    for row in review["cases"]:
+        image = ROOT / row["image"]
+        record = ROOT / row["record"]
+        if (
+            row["manual_visual_status"] != "PASS"
+            or info(image)["sha256"] != row["image_sha256"]
+            or info(record)["sha256"] != row["record_sha256"]
+        ):
+            raise ValueError("Final visual review binding differs")
+        if (row["case"] == "sectional_mirror_full") != ("plots-03" in image.parts):
+            raise ValueError("Final selected image iteration differs")
+        if row["case"] != "sectional_mirror_full" and "plots-02" not in image.parts:
+            raise ValueError("Final right-wing image must be iteration02")
+        transfers += [(image, OUT / "plots/final" / row["case"] / image.name), (record, OUT / "plots/final" / row["case"] / record.name)]
+        chosen[row["case"]] = {"image": str(image.relative_to(ROOT)), "image_sha256": info(image)["sha256"], "record": str(record.relative_to(ROOT)), "record_sha256": info(record)["sha256"], "status": "Manual visual PASS recorded by primary agent; no new inspection performed by packager"}
+    if len(chosen) != 3:
+        raise ValueError("Three chosen final case figures required")
+    before = {str(s.relative_to(ROOT)): info(s) for s, _ in transfers}
+    copies = []
+    for source, target in transfers:
+        if target.exists():
+            raise ValueError("Retain existing archive target: " + str(target))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        expected = before[str(source.relative_to(ROOT))]
+        if info(source) != expected or info(target) != expected:
+            raise ValueError("Byte/mode transfer mismatch")
+        copies.append({"source": str(source.relative_to(ROOT)), "destination": str(target.relative_to(OUT)), **expected})
+    after = {name: info(ROOT / name) for name in before}
+    if after != before or info(INITIAL_RECEIPT) != receipt_info:
+        raise ValueError("Original plot/history sources changed")
+    for name, expected in original_entries.items():
+        if info(OUT / name) != expected:
+            raise ValueError("Original archive file changed during plot addition")
+    if info(ROOT / "scripts/plot_load_transfer.py") != current_producer:
+        raise ValueError("Current producer changed during copy")
+    manifest = {
+        "schema_version": 1,
+        "status": "COPIED_WAITING_FINAL_DOC_EVIDENCE",
+        "initial_archive_verified": {"files": 234, "bytes": 2163470, "inventory_sha256": INITIAL_SHA, "receipt": receipt_info},
+        "initial234files_preserved_exact_bytes_modes": True,
+        "initial_readme_inventory_receipt_preserved_in": "history/pre-final",
+        "source_before": before,
+        "source_after": after,
+        "copies": copies,
+        "plot_producers": producers,
+        "producer01_matches_registration78f63eb": True,
+        "producer03_matches_current": True,
+        "plot_records": records,
+        "selected_final_figures": chosen,
+        "fontcache_exclusions": exclusions,
+        "failed_layout_reviews_retained": ["plots/reviews/prompt35-plots-01-review.json", "plots/reviews/prompt35-plots-02-review.json"],
+        "final_visual_review": "plots/reviews/prompt35-final-visual-review.json",
+        "packaging_new_native_actions": 0,
+        "packaging_tests": 0,
+        "packaging_renders": 0,
+        "packaging_process_queries": 0,
+        "packaging_process_signals": 0,
+        "git_source_object_read_only": "git show78f63eb:scripts/plot_load_transfer.py; no runtime launch",
+        "private_configuration_or_thirdparty_papers_copied": False,
+    }
+    write(OUT / "provenance/plot-archive-copy-proof.json", manifest)
+    shutil.copy2(__file__, OUT / "provenance/plot-archive-packaging.py.txt")
+    files = [p for p in OUT.rglob("*") if p.is_file()]
+    total = sum(p.stat().st_size for p in files)
+    if len(files) > 2048 or total > 64 * 1024 * 1024:
+        raise ValueError("Final archive staging bound exceeded")
+    print(json.dumps({"status": manifest["status"], "files_current": len(files), "bytes_current": total, "source_copies_added": len(copies), "plot_iterations": len(records), "producer_snapshots": len(producers), "fontcache_files_excluded": len(exclusions), "stage_proof_sha256": info(OUT / "provenance/plot-archive-copy-proof.json")["sha256"], "initial_manifest_unchanged": info(inventory)["sha256"] == INITIAL_SHA}))
+
+
+if __name__ == "__main__":
+    main()

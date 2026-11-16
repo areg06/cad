@@ -116,5 +116,10 @@ fixtures and matched [saved examples](examples/aircraft-assembly/README.md).
 Independent native fixtures and actual GUI mass/edit/save/visibility checks pass;
 the [accepted illustrative assembly](docs/evidence/prompt34-acceptance.json)
 remains physically unvalidated.
+The [one-way load-transfer pipeline](docs/load-transfer.md) conserves force and
+moment between differing analytic source and structural receiver grids, with
+passing native support reactions and [saved load figures](examples/load-transfer/README.md).
+Its initial rectangular-wing profile verifies static equilibrium; actual CFD
+coupling, structural accuracy and physical validation remain outside this gate.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

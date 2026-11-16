@@ -1637,3 +1637,25 @@ fail; force failure and retain the final record rather than mask the cause.
 These fixes and targeted SYNTHETIC tests precede all35native data. Independent
 method/RF review reports no remaining physics blocker. Register chosen sources
 and criteria before the native pilot, with no numerical target adjustment.
+
+
+## 2026-11-16 - Accept35's separate mapping and native equilibrium evidence
+
+Accept the three first-pass native cases under the committed source fence and
+unchanged protocol. Source→mapped and serialized input conservation pass before
+native corrected-support equilibrium; none substitutes for another. Keep rawRF,
+root-applied CLOAD and corrected support separate, including nonzero clamped
+loads. Pressure-pilot resource/cleanup admission precedes expansion. Preserve all
+captures/raw fields/process evidence and historical source bytes.
+
+Final figure QA passes after presentation-only header/tick spacing fixes. Retain
+the failed layouts and their producers; no numerical rerun or relaxed criterion
+is warranted by those style changes. Static PNG inspection is a manual artifact
+check, not native GUI acceptance. The complete412-test three-runtime matrix
+passes, with actual-data replay distinct from SYNTHETIC execution fixtures.
+
+This acceptance establishes one-way equilibrium on the affine rectangular-wing
+reference. It does not establish actual CFD/CAD coupling, structural accuracy,
+material allowables, aeroelasticity, flutter or physical validity. Full C3D8
+bending stiffness limitations remain explicit. Exact release/preferences and
+strict vendor seal pass. Continue36 after the bounded archive is finalized.

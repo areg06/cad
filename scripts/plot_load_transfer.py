@@ -96,7 +96,7 @@ def plot(job, directory):
             fig = plt.figure(figsize=(14, 7.5), layout=None)
             axes = [fig.add_subplot(1, 2, n, projection="3d") for n in (1, 2)]
             fig.subplots_adjust(
-                left=0.02, right=0.98, bottom=0.26, top=0.80, wspace=0.08
+                left=0.02, right=0.98, bottom=0.26, top=0.77, wspace=0.08
             )
             for ax in axes:
                 for x in (0, g.chord_m):
@@ -141,6 +141,13 @@ def plot(job, directory):
                 ax.set_box_aspect((0.5, g.semispan_m - g.y_min, 0.5))
                 ax.view_init(elev=24, azim=-145)
                 ax.tick_params(labelsize=8)
+                if g.side == "full":
+                    ax.set_xticks([0, g.chord_m])
+                    ax.set_yticks([g.y_min, 0, g.semispan_m])
+                    ax.set_zticks([-0.2, 0, 0.2])
+                    ax.set_xlabel("FRD X forward [m]", labelpad=10)
+                    ax.set_ylabel("FRD Y right [m]", labelpad=14)
+                    ax.set_zlabel("FRD Z down [m]", labelpad=10)
             patches, sections = source.effective_loads()
             source_points = []
             source_vectors = []
@@ -236,7 +243,7 @@ def plot(job, directory):
                 fontsize=16,
                 y=0.97,
             )
-            fig.text(0.5, 0.835, ptxt, ha="center", fontsize=10)
+            fig.text(0.5, 0.86, ptxt, ha="center", fontsize=10)
 
             def vector(row):
                 return "(" + ", ".join(f"{v:.6g}" for v in row) + ")"

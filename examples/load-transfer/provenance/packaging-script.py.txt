@@ -1,0 +1,370 @@
+"""I/O-only prompt35 native archive; no subprocess, solver, host or plot calls."""
+
+import hashlib
+import importlib.util
+import json
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/load-transfer"
+EVIDENCE = ROOT / "docs/evidence/prompt35-artifacts.json"
+PLAN_SHA = "47c2ec5066e36c25b4761e3f7ef61cc75359da987b39ce0800172743f5b48a01"
+PROPOSAL_SHA = "566b90d3a86e7ab90f9fc3ed2855ed079e3530cb1a184533ce0b8fdf4244df44"
+EXPECTED = {
+    "pressure_right": ("c8db4283-04ed-4891-926d-0a1ff451d0f3", 88532),
+    "sectional_right": ("760cb8fd-8a5d-4e40-bbb5-dd9cdb2dc2e7", 88554),
+    "sectional_mirror_full": ("8c29fdff-89da-46a2-900e-7193fa35cd20", 88563),
+}
+MAX_FILES = 2048
+MAX_BYTES = 64 * 1024 * 1024
+TREES = (
+    (ROOT / "tmp/prompt35/native-01", Path("native-01")),
+    (ROOT / "benchmarks/load-transfer", Path("reference")),
+    (ROOT / "benchmarks/load-transfer-execution-01", Path("execution-plan")),
+)
+
+
+def info(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Regular nonlinked file required: " + str(path))
+    raw = path.read_bytes()
+    return {
+        "bytes": len(raw),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "mode": format(stat.S_IMODE(path.stat().st_mode), "04o"),
+    }
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x") as stream:
+        json.dump(data, stream, sort_keys=True, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
+def exclusion(path):
+    if path.name == "owner.lock":
+        return "Released JobStore ownership lock; historical identifiers are not signaled"
+    if (
+        path.suffix.lower() in (".cfg", ".pyc", ".pyo", ".pem", ".key")
+        or "__pycache__" in path.parts
+        or path.name in (".DS_Store", ".env")
+        or "private-global-preferences" in path.name
+    ):
+        return "Unrelated private configuration, credential or generated cache excluded"
+    return None
+
+
+def source_inventory():
+    entries = {}
+    for base, target in TREES:
+        if base.is_symlink() or not base.is_dir():
+            raise ValueError("Registered regular source tree required")
+        for path in sorted(base.rglob("*")):
+            if path.is_symlink():
+                raise ValueError("Source symlink refused: " + str(path))
+            if path.is_dir():
+                continue
+            relative = path.relative_to(ROOT).as_posix()
+            entries[relative] = {
+                **info(path),
+                "destination": (target / path.relative_to(base)).as_posix(),
+                "exclusion": exclusion(path),
+            }
+    if len(entries) > MAX_FILES or sum(e["bytes"] for e in entries.values()) > MAX_BYTES:
+        raise ValueError("Source archive bound exceeded")
+    return entries
+
+
+def replay(runner, base):
+    rows = []
+    cohort = None
+    for key, (job_id, native_pid) in EXPECTED.items():
+        directory = base / key
+        report = json.loads((directory / "run.json").read_text())
+        observed = runner.load_accepted(directory / "jobs" / job_id)
+        controls = runner.bind_run_report(directory, report, observed)
+        if controls["plan"] != PLAN_SHA or controls["protocol"] != PROPOSAL_SHA:
+            raise ValueError("Registered plan/protocol differs")
+        if cohort is None:
+            cohort = controls
+        elif controls != cohort:
+            raise ValueError("Mixed execution-source/runtime/resource cohort")
+        if (
+            report["job_id"] != job_id
+            or observed["native_execution"]["pid"] != native_pid
+            or observed["data"]["physical_validation"] != "not_validated"
+        ):
+            raise ValueError("Expected actual attempt identity/qualification differs")
+        if not any(
+            q["kind"] == "pid" and q["id"] == native_pid
+            for q in report["cleanup"]["queries"]
+        ):
+            raise ValueError("Recorded native PID absence query missing")
+        mapping = observed["data"]["mapping"]
+        assessment = observed["assessment"]
+        native = observed["native_execution"]
+        rows.append(
+            {
+                "case_key": key,
+                "job_id": job_id,
+                "fingerprint": observed["spec"].fingerprint,
+                "native_pid_historical_only": native_pid,
+                "status": assessment["status"],
+                "mapping_status": mapping["mapping_checks"]["status"],
+                "serialization_status": assessment["input_serialization_error"]["status"],
+                "native_equilibrium_status": assessment["native_solver_equilibrium"]["status"],
+                "source_force_FRD_N": mapping["source_totals"]["force_N"],
+                "source_moment_FRD_N_m": mapping["source_totals"]["moment_N_m"],
+                "mapping_force_normalized_L2": mapping["mapping_checks"]["force_N"]["normalized_L2"],
+                "mapping_moment_normalized_L2": mapping["mapping_checks"]["moment_N_m"]["normalized_L2"],
+                "native_force_normalized_L2": assessment["native_solver_equilibrium"]["force_N"]["normalized_L2"],
+                "native_moment_normalized_L2": assessment["native_solver_equilibrium"]["moment_N_m"]["normalized_L2"],
+                "raw_printed_RF_FRD": assessment["raw_printed_RF_FRD"],
+                "applied_CLOAD_on_FIXED_FRD": assessment["applied_CLOAD_on_FIXED_FRD"],
+                "physical_support_reaction_FRD": assessment["physical_support_reaction_FRD"],
+                "native_execution": native,
+                "recorded_cleanup_status": report["cleanup"]["status"],
+                "recorded_cleanup_queries": report["cleanup"]["queries"],
+                "source_files_per_case": len(controls["sources"]),
+                "frozen_runner_files_per_case": len(controls["runners"]),
+                "physical_validation": "not_validated",
+            }
+        )
+    study = json.loads((base / "study.json").read_text())
+    if study["status"] != "PASS" or study["common_source_plan_runner_cohort"] != cohort:
+        raise ValueError("Recorded study differs from independent cohort replay")
+    for saved, row in zip(study["cases"], rows):
+        if (
+            saved["case_key"] != row["case_key"]
+            or saved["job_id"] != row["job_id"]
+            or saved["native_execution"] != row["native_execution"]
+            or saved["assessment"]["status"] != row["status"]
+        ):
+            raise ValueError("Recorded study case differs from raw replay")
+    if len(study["cases"]) != len(EXPECTED):
+        raise ValueError("Unexpected study size")
+    return {"status": "PASS", "cohort": cohort, "cases": rows}
+
+
+def main():
+    if OUT.exists() or EVIDENCE.exists():
+        raise ValueError("Fresh archive/evidence paths required")
+    baseline = source_inventory()
+    import sys
+
+    sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+    module_spec = importlib.util.spec_from_file_location(
+        "prompt35_archive_readonly", ROOT / "scripts/check_load_transfer.py"
+    )
+    runner = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(runner)
+    critical_before = {
+        str(Path("src/aeroworkbench") / name): info(ROOT / "src/aeroworkbench" / name)
+        for name in runner.implementation_hashes()
+    }
+    critical_before.update(
+        {name: info(ROOT / name) for name in ("scripts/check_load_transfer.py", "scripts/check_structural_beam.py")}
+    )
+    source_replay = replay(runner, ROOT / "tmp/prompt35/native-01")
+    plan_path = ROOT / "benchmarks/load-transfer-execution-01/execution-plan.json"
+    if info(plan_path)["sha256"] != PLAN_SHA:
+        raise ValueError("Execution plan bytes differ")
+    plan = json.loads(plan_path.read_text())
+    cohort = source_replay["cohort"]
+    if (
+        plan["implementation_sha256"] != cohort["sources"]
+        or plan["runner_sha256"] != cohort["runners"]
+        or plan["resource_policy"] != cohort["policy"]
+        or plan["protocol_sha256"] != cohort["protocol"]
+    ):
+        raise ValueError("Cohort does not match actual registered plan bytes")
+    OUT.mkdir(parents=True, exist_ok=False)
+    copied = []
+    excluded = []
+    for relative, entry in baseline.items():
+        if entry["exclusion"]:
+            excluded.append({"source": relative, **entry})
+            continue
+        source = ROOT / relative
+        target = OUT / entry["destination"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        expected = {k: entry[k] for k in ("bytes", "sha256", "mode")}
+        if info(target) != expected or info(source) != expected:
+            raise ValueError("Byte/mode copy mismatch: " + relative)
+        copied.append({"source": relative, **entry})
+    archived_replay = replay(runner, OUT / "native-01")
+    if archived_replay != source_replay:
+        raise ValueError("Copied raw replay differs")
+    after = source_inventory()
+    critical_after = {name: info(ROOT / name) for name in critical_before}
+    if baseline != after or critical_before != critical_after:
+        raise ValueError("Original source baseline changed during packaging")
+    provenance = OUT / "provenance"
+    provenance.mkdir()
+    shutil.copy2(__file__, provenance / "packaging-script.py.txt")
+    write(
+        provenance / "copy-proof.json",
+        {
+            "schema_version": 1,
+            "status": "PASS",
+            "source_inventory_before": baseline,
+            "source_inventory_after_equal": True,
+            "critical_sources_before": critical_before,
+            "critical_sources_after": critical_after,
+            "critical_sources_unchanged": True,
+            "copied_files": copied,
+            "excluded_files": excluded,
+            "copy_byte_mode_verification": "PASS for every copied regular file",
+            "limits": {"files": MAX_FILES, "bytes": MAX_BYTES},
+            "privacy": "No application preferences, credentials, cache bytes, unrelated user data or third-party papers copied. Only three released owner.lock files were present among exclusion candidates.",
+        },
+    )
+    write(
+        provenance / "replay-proof.json",
+        {
+            "schema_version": 1,
+            "method": "load_accepted raw DAT/input/artifact replay and bind_run_report source/monitor/frozen-byte checks; recorded process cleanup only",
+            "source_and_archive_replay_equal": True,
+            "recorded_native_attempts": 3,
+            "recorded_failed_native_attempts": 0,
+            "packaging_new_native_actions": 0,
+            "packaging_tests": 0,
+            "packaging_process_queries": 0,
+            "packaging_process_signals": 0,
+            "report": archived_replay,
+        },
+    )
+    text = """# One-way analytic load-transfer native archive
+
+All three registered cases pass mathematical mapping, serialized-load and native
+corrected-support equilibrium checks. Physical validation is **not established**.
+These are prescribed analytic loads on a rectangular solid reference wing;
+no actual CFD or imported aircraft CAD is associated with this cohort.
+
+`native-01/` preserves all three first-pass native attempts, including captures,
+inputs, accepted receipts/artifacts, complete work outputs and logs, queue
+contexts, recorded cleanup and 17 frozen implementation files plus the exact
+runner/shared harness per case. No prompt35 native failure preceded these runs.
+Frozen `.py.txt` files are exact historical execution bytes, not current modules.
+
+`reference/` retains the registered method, independent analytic answers, small
+source excerpts and primary-source provenance. `execution-plan/` preserves the
+prospective plan committed before the pressure-case pilot (registration78f63eb).
+Protocol SHA256:566b90d3a86e7ab90f9fc3ed2855ed079e3530cb1a184533ce0b8fdf4244df44.
+Plan SHA256:47c2ec5066e36c25b4761e3f7ef61cc75359da987b39ce0800172743f5b48a01.
+
+Cases are pressure_right (80 C3D8), asymmetric sectional_right (80 C3D8), and
+explicitly mirrored sectional_mirror_full (160 C3D8). Source and receiver grids
+differ. Mapping component/L2 tolerance is1e-10 and native corrected reaction
+tolerance is1e-4, with separately declared1N/1N*m floors. Native RF on a clamped
+loaded node includes its CLOAD: physical support=printed RF minus the CLOAD
+decoded from the actual native deck. Raw RF and root-applied contributions are
+retained separately; root loads are not removed from transfer.
+
+The source case/revision/geometry hashes, SI units, FRD/solver proper rotation,
+normal/reference pressure, moment origin and runtime identity remain explicit.
+Each process exited0, observed pressure flags were[1], and the owned runner
+recorded fresh PID/group absence. Those historical cleanup queries are retained;
+packaging did not query or signal any process. Native memory values are sampled
+RSS/footprint plus a worker child-lifetime maximum, not an OS hard cap or a
+capacity claim. Each run stayed within the registered512MiB/120s native policy;
+pressure pilot expansion also passed the75% memory/<90s resource gates.
+
+`provenance/replay-proof.json` records independent read-only raw replay of both
+original and copied accepted jobs and matching plan/source/runtime cohorts.
+`provenance/copy-proof.json` records before/after source byte hashes and modes,
+all copy checks and the three omitted released `owner.lock` files.
+`inventory.json` lists every other archive file with bytes, mode and SHA256;
+it excludes itself. Initial packaging adds zero solver/app/render/test actions.
+
+This is one-way static equilibrium verification only. It does not establish
+displacement/stress accuracy, convergence, strength allowables, contact,
+composites, aeroelastic deformation feedback, flutter or flight validity.
+Full-integration C3D8 can be overly stiff in bending. Figures, final test matrix
+and the current user guide will be added separately by the primary agent;
+in-progress plot attempts are outside this initial native archive.
+"""
+    with (OUT / "README.md").open("x") as stream:
+        stream.write(text)
+    inventory = {
+        p.relative_to(OUT).as_posix(): info(p)
+        for p in sorted(OUT.rglob("*"))
+        if p.is_file()
+    }
+    write(
+        OUT / "inventory.json",
+        {
+            "schema_version": 1,
+            "self_excluded": "inventory.json",
+            "files": inventory,
+            "listed_files": len(inventory),
+            "listed_bytes": sum(i["bytes"] for i in inventory.values()),
+        },
+    )
+    inventory_info = info(OUT / "inventory.json")
+    count = len(inventory) + 1
+    total = sum(i["bytes"] for i in inventory.values()) + inventory_info["bytes"]
+    if count > MAX_FILES or total > MAX_BYTES:
+        raise ValueError("Final archive bound exceeded")
+    if source_inventory() != baseline:
+        raise ValueError("Original source tree changed before evidence closure")
+    if {name: info(ROOT / name) for name in critical_before} != critical_before:
+        raise ValueError("Current execution source changed before evidence closure")
+    evidence = {
+        "schema_version": 1,
+        "status": "PASS",
+        "kind": "Initial native archive; figures/finalmatrix/guide to be integrated separately",
+        "archive": "examples/load-transfer",
+        "archive_files_including_inventory": count,
+        "archive_bytes_including_inventory": total,
+        "inventory": {"path": "examples/load-transfer/inventory.json", **inventory_info},
+        "copied_source_files": len(copied),
+        "copied_source_bytes": sum(e["bytes"] for e in copied),
+        "excluded_files": excluded,
+        "source_baseline_preserved_bytes_modes": True,
+        "critical_sources_preserved_bytes_modes": True,
+        "source_files_per_case": 17,
+        "frozen_runner_files_per_case": 2,
+        "protocol_sha256": PROPOSAL_SHA,
+        "execution_plan_sha256": PLAN_SHA,
+        "recorded_native_attempts": 3,
+        "recorded_failed_native_attempts": 0,
+        "numerical_checks": "PASS on all three actual native cases; source and archived raw replay agree",
+        "physical_validation": "not_validated",
+        "cases": archived_replay["cases"],
+        "common_cohort": cohort,
+        "packaging_new_native_actions": 0,
+        "packaging_tests": 0,
+        "packaging_process_queries": 0,
+        "packaging_process_signals": 0,
+        "proofs": {
+            name: info(provenance / name)
+            for name in ("copy-proof.json", "replay-proof.json", "packaging-script.py.txt")
+        },
+        "privacy": "Only released owner.lock files omitted; no private config/cache/credential candidates observed in the selected source trees. No third-party papers or in-progress figures/current guide included.",
+    }
+    write(EVIDENCE, evidence)
+    print(
+        json.dumps(
+            {
+                "archive": str(OUT),
+                "files": count,
+                "bytes": total,
+                "inventory_sha256": inventory_info["sha256"],
+                "copied_files": len(copied),
+                "excluded_files": len(excluded),
+                "evidence_sha256": info(EVIDENCE)["sha256"],
+                "replay_status": archived_replay["status"],
+                "new_native_actions": 0,
+                "tests": 0,
+            }
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
