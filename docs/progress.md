@@ -2550,3 +2550,36 @@ measurement or printed-strength allowable, arbitrary imported CAD meshing,
 structural GUI gate, general stiffness-rank certificate, asymptotic-order/GCI
 or universal mesh-independence claim. Local stress peaks are not converged
 physical stresses. Next eligible prompt: **33** — modal and thermal benchmarks.
+
+## Prompt33 - Add modal and thermal benchmark cases
+
+Date: 2026-11-16. Status: **PENDING** actual native gates. Prerequisite32 PASS
+was recorded/committed acc5229 before this task. Read progress/decisions,
+analysis-job contracts/environment and exact playbook page38. Source/API work
+uses pinned official CalculiX2.23 archives and a documented university modal
+formula. No modal/thermal solver has run at this checkpoint.
+
+Selected separate protocols: modal52ebe7f6…ccba2c, thermalbd3ea83a…bbc762.
+The modal1×.02×.01m beam uses E200GPa/ν.3/ρ7850, full clamp, no load/prestress
+and six unfiltered modes; analytical firstZ f1=8.153807054677Hz. Fine error≤1%,
+medium/fine change≤.5%, all6 positive/real/ordered/complete, normalized clamp
+≤1e−10, Z fraction≥.99. Negative and near-zero modes fail explicitly; shape
+max-normalization is visualization only. C3D20R meshes80/270/640 cells.
+
+The thermal0.1×.01×.01m constant-k10W/(mK) rod has300/400K ends, insulated
+sides and no sources. Full C3D8 meshes4/32/256 cells have known linear T,
+gradient1000K/m, qx−10000W/m² and cold/hot external heat−1/+1W. Independent
+conductivity units/source do not imply elastic/appearance or temperature-curve
+properties. Field, flux, boundary heat, shared-node and native STA/CVG completion
+criteria are documented in docs/modal-thermal.md and the selected protocol.
+
+Implemented independent references, separate verified input/output profiles,
+versioned adapters/isolated worker and prospective runner with source freeze,
+plan pinning, pressure/disk guard, coarse-first expansion and fresh cleanup.
+Focused checks currently PASS:13 SYNTHETIC/portable feature tests and3 analytical
+unit-boundary tests. Earlier development failures (wrong mesh-reader call and
+ineffective malformed test mutation) were fixed before native runs; initial
+failure output is retained in ignored tmp/prompt33. Read-only review found
+thermal verifier's real-token width gap; fixed and regression-tested against
+source F20.0 truncation before registration. Native results remain UNRUN.
+Next eligible remains33.

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.0004105000989511609,
+  "tests_run": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_structural_benchmarks.ReferenceTests.test_modal_root_units_scaling_and_density_requirement",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_benchmarks.ReferenceTests.test_thermal_has_no_stiffness_appearance_or_unsourced_temperature_curve",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_benchmarks.ReferenceTests.test_thermal_known_gradient_flux_and_reaction_signs",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.41955962497740984,
+  "tests_run": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_calculix_references.CaptureTests.test_feature_capture_provenance_and_changed_source_budget_or_deck_refusal",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.CaptureTests.test_separate_worker_results_preserve_synthetic_labels_and_explicit_units",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ModalFeatureTests.test_missing_duplicate_unknown_or_wrong_time_modal_data_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ModalFeatureTests.test_modal_deck_has_density_full_support_and_no_static_load_or_range_filter",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ModalFeatureTests.test_modal_native_grammar_complete_units_and_visual_amplitude_independence",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ModalFeatureTests.test_negative_zero_imaginary_modes_are_classified_and_never_dropped",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.RunnerTests.test_execution_plan_must_pin_actual_sources_runner_protocols_and_budgets",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.RunnerTests.test_warning_pressure_cannot_capture_or_launch_native_worker",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ThermalFeatureTests.test_convergence_status_and_iterations_are_not_inferred_from_exit_zero",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ThermalFeatureTests.test_scalar_full_integration_patch_and_independent_heat_balance",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ThermalFeatureTests.test_thermal_incomplete_wrong_coordinates_duplicate_or_nonfinite_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ThermalFeatureTests.test_thermal_preflight_rejects_properties_dof_and_truncated_tokens",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ThermalFeatureTests.test_wrong_flux_sign_reaction_and_interior_temperature_do_not_pass",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

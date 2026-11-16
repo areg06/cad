@@ -1379,3 +1379,30 @@ do not rewrite historical execution plans/source snapshots or run redundant
 physical solves for identical semantics. The full346-test three-environment
 matrix precedes that formatting change;18 focused checks follow it. This timing
 is recorded explicitly. Continue to prompt33 after the32 acceptance record.
+
+## 2026-11-16 - Register33 as two separate reference features before native data
+
+Use the verified bundled CalculiX2.23 runtime for modal and steady-thermal
+features with separate adapter identities, protocols and gates. Keep both
+host-independent and serial. Modal uses a rectangular slender beam to separate
+its first bending directions; density/supports are mandatory, all six requested
+eigenvalues/vectors retained, and near-zero/negative modes explicitly fail.
+Do not set a lower-frequency filter. Mode shape scaling is a tagged visual
+choice, with no amplitude or independent mass-normalization verification claim.
+
+Select modal52ebe7f6…ccba2c and thermalbd3ea83a…bbc762 before any solver data.
+The modal fine EB error1% and medium/fine change.5% are independent of source
+ARPACK's internal1e−2 control. Use source-proven DAT frequency/vector fields,
+not guessed FRD APIs. Reuse the supported minimum-two-cell C3D20R profile from32
+as a bounded admission rule, not a general stiffness-rank certificate.
+
+Thermal uses full C3D8 nested4/32/256-element spaces; the structural reduced-
+integration one-layer restriction does not apply. Center the section to reuse
+the existing SI primitive, preserving the same translated-independent analytic
+temperature/flux. Require independent k/source, inputDOF11, both heat reactions,
+native IP flux and actual interior gradient. Require converged STA/finite CVG
+evidence plus physical-equation checks. The representable linear field is a
+patch test, with no invented asymptotic order. Do not require steady density/cp
+or supply unsourced temperature-dependent properties. No hot-engine life,
+thermal stress, fatigue, creep or flutter follows. Keep512MiB/120s native,
+140s parent and8MiB default work bound; review each coarse pilot before expansion.

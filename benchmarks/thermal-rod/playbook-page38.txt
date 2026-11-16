@@ -1,0 +1,34 @@
+ PHASE 7 / STRUCTURES
+
+
+ 33 / Add modal and thermal benchmark cases
+ Prerequisite: 32
+
+
+ COPY INTO CODEX
+ Implement prompt 33. Extend the structural adapter with a small natural-frequency benchmark and a
+ steady thermal-conduction benchmark. Verify the selected CalculiX capabilities and output formats from
+ its actual version. Treat each as a separately tested feature.
+
+ For modal analysis, require density and supports and compare a suitable beam's first mode to a
+ documented analytical solution within stated assumptions. Handle rigid-body modes explicitly. For
+ thermal analysis, solve a simple slab/rod with known conductivity and temperature boundary conditions
+ and compare its temperature gradient and heat balance analytically.
+
+ Keep thermal conductivity, structural stiffness and visual appearance as distinct properties. Add
+ temperature-dependent data only when supplied with provenance. Do not claim these benchmarks
+ establish hot-engine life, thermal stress, fatigue, creep or flutter capability. Display mode-shape scaling
+ as visualization, not actual vibration amplitude. Record real solver outputs, units and convergence
+ evidence with focused regression fixtures.
+
+
+
+  COMPLETION GATE
+  Modal and thermal reference problems pass their own independently defined checks.
+ Record PASS / BLOCKED / FAIL with evidence in docs/progress.md before choosing the next eligible prompt.
+
+
+
+
+AEROWORKBENCH / CODEX PROMPT PLAYBOOK / M2 - 8 GB                                                              38
+

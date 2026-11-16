@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "scope": "Primary analytical formula proof before native modal output; content remains in ignored research only",
+  "url": "https://lampz.tugraz.at/~hadley/memm/mechanics/cbeam.php",
+  "html_bytes": 8388,
+  "html_sha256": "26c27053e36187fa052ee8aa47830b4fe97c2ad9a4a613a0eba86f78c8162c6d",
+  "html_file": "cantilever-reference.html",
+  "source_locations": {
+    "boundary_conditions_lines": [
+      145,
+      152
+    ],
+    "frequency_equation_line": 160,
+    "angular_frequency_formula_line": 165
+  },
+  "source_math_only": {
+    "frequency_equation": "cosh(k_n L_x) cos(k_n L_x) + 1 = 0",
+    "omega": "omega = sqrt(E I / mu) k^2"
+  },
+  "applied_definitions": {
+    "beta": "k*L",
+    "mu": "rho*A",
+    "first_Z_bending_I": "width*height^3/12"
+  },
+  "independent_scalar_root": {
+    "method": "Newton iteration on cos(beta)*cosh(beta)+1, initialized1.875; no FE solver",
+    "beta1": 1.8751040687119611,
+    "equation_residual": 2.220446049250313e-16
+  },
+  "project_formula": "omega1 = beta1^2 * sqrt(E*Iy/(rho*A))/L^2; f1=omega1/(2*pi)",
+  "derived_SI_values": {
+    "L_m": 1.0,
+    "width_m": 0.02,
+    "height_m": 0.01,
+    "E_Pa": 200000000000.0,
+    "rho_kg_m3": 7850,
+    "A_m2": 0.0002,
+    "Iy_m4": 1.666666666666667e-09,
+    "mass_kg": 1.57,
+    "first_Z_omega_rad_s": 51.23188068352304,
+    "first_Z_frequency_Hz": 8.153807054676882,
+    "first_Z_lambda_s_minus2": 2624.705598370741
+  },
+  "limitations": "Straight slender prismatic beam, homogeneous isotropic linear elasticity, small free vibration, rigid full clamp, no shear/rotary inertia/end-layer correction, no damping/preload/attached mass.",
+  "terms": "No general content-reuse license inferred; small mathematical transcription and local ignored cached HTML only."
+}

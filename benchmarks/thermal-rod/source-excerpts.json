@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "official_source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+  "official_source_archive_sha256": "9c88385c10fb04f5dc6c4e98027a51bebdd8aee3920e05190d6c1dd08357d6e7",
+  "license": "GPL-2.0; original complete license retained under prompt32",
+  "files": [
+    {
+      "file": "source/heattransfers.f",
+      "sha256": "fc55c1220219817974c8668c65b3217ff4f159fcb00905181191310981eb43c0",
+      "proofs": [
+        {
+          "first_line": 48,
+          "last_line": 53,
+          "text": "      tmin=0.d0\n      tmax=0.d0\n      nmethod=4\n      alpha(1)=0.d0\n      mei(4)=0\n      timereset=.false."
+        },
+        {
+          "first_line": 100,
+          "last_line": 146,
+          "text": "            read(textpart(i)(8:27),'(a20)') solver\n         elseif((textpart(i)(1:6).eq.'DIRECT').and.\n     &          (textpart(i)(1:9).ne.'DIRECT=NO')) then\n            idirect=1\n         elseif(textpart(i)(1:9).eq.'DIRECT=NO') then\n            idirect=0\n         elseif(textpart(i)(1:11).eq.'STEADYSTATE') then\n            nmethod=1\n         elseif(textpart(i)(1:9).eq.'FREQUENCY') then\n            nmethod=2\n         elseif(textpart(i)(1:12).eq.'MODALDYNAMIC') then\n            iperturb(1)=0\n         elseif(textpart(i)(1:11).eq.'STORAGE=YES') then\n            mei(4)=1\n         elseif(textpart(i)(1:7).eq.'DELTMX=') then\n            read(textpart(i)(8:27),'(f20.0)',iostat=istat) ctrl(27)\n         elseif(textpart(i)(1:9).eq.'TIMERESET') then\n            timereset=.true.\n         elseif(textpart(i)(1:17).eq.'TOTALTIMEATSTART=') then\n            read(textpart(i)(18:37),'(f20.0)',iostat=istat) ttime\n         else\n            write(*,*) \n     &      '*WARNING reading *HEAT TRANSFER: parameter not recognized:'\n            write(*,*) '         ',\n     &                 textpart(i)(1:index(textpart(i),' ')-1)\n            call inputwarning(inpc,ipoinpc,iline,\n     &\"*HEAT TRANSFER%\")\n         endif\n      enddo\n      if(nmethod.eq.1) ctrl(27)=1.d30\n!\n!     default for modal dynamic calculations is DIRECT,\n!     for static or dynamic calculations DIRECT=NO\n!\n      if(iperturb(1).eq.0) then\n         idrct=1\n         if(idirect.eq.0)idrct=0\n      else\n         idrct=0\n         if(idirect.eq.1)idrct=1\n      endif\n!\n      if((ithermal(1).eq.0).and.(nmethod.ne.1).and.\n     &   (nmethod.ne.2).and.(iperturb(1).ne.0)) then\n         write(*,*) \n     &     '*ERROR reading *HEAT TRANSFER: please define initial '\n         write(*,*) '       conditions for the temperature'"
+        }
+      ]
+    },
+    {
+      "file": "source/conductivitys.f",
+      "sha256": "ab7d2ef89239432bd9f93ca3f12b3f8df373c080791ec9c58ef0dab034dd7554",
+      "proofs": [
+        {
+          "first_line": 35,
+          "last_line": 62,
+          "text": "!\n      ntmat=0\n!\n      if((istep.gt.0).and.(irstrt(1).ge.0)) then\n         write(*,*) \n     &     '*ERROR reading *CONDUCTIVITY: *CONDUCTIVITY should be'\n         write(*,*) '  placed before all step definitions'\n         ier=1\n         return\n      endif\n!\n      if(nmat.eq.0) then\n         write(*,*)\n     &      '*ERROR reading *CONDUCTIVITY: *CONDUCTIVITY should be'\n         write(*,*) '  preceded by a *MATERIAL card'\n         ier=1\n         return\n      endif\n!\n      ityp=1\n!\n      do i=2,n\n         if(textpart(i)(1:5).eq.'TYPE=') then\n            if(textpart(i)(6:8).eq.'ISO') then\n               ityp=1\n            elseif(textpart(i)(6:10).eq.'ORTHO') then\n               ityp=3\n            elseif(textpart(i)(6:10).eq.'ANISO') then"
+        },
+        {
+          "first_line": 84,
+          "last_line": 103,
+          "text": "            if(ntmat.gt.ntmat_) then\n               write(*,*) \n     &          '*ERROR reading *CONDUCTIVITY: increase ntmat_'\n               ier=1\n               return\n            endif\n            do i=1,1\n               read(textpart(i)(1:20),'(f20.0)',iostat=istat)\n     &                 cocon(i,ntmat,nmat)\n               if(istat.gt.0) then\n                  call inputerror(inpc,ipoinpc,iline,\n     &                 \"*CONDUCTIVITY%\",ier)\n                  return\n               endif\n            enddo\n            read(textpart(2)(1:20),'(f20.0)',iostat=istat) \n     &            cocon(0,ntmat,nmat)\n            if(istat.gt.0) then\n               call inputerror(inpc,ipoinpc,iline,\n     &              \"*CONDUCTIVITY%\",ier)"
+        }
+      ]
+    },
+    {
+      "file": "source/calinput.f",
+      "sha256": "4a6a4c43d6919857be539a532673780a6b528aee538dd4ec78269e07fb5bf32d",
+      "proofs": [
+        {
+          "first_line": 1627,
+          "last_line": 1664,
+          "text": "!     check whether the density was defined for dynamic calculations\n!     and transient thermal calculations\n!     \n      if((((nbody.gt.0).or.\n     &     (nmethod.eq.2).or.(nmethod.eq.4)).and.(nef.eq.0)).or.\n     &     ((nef.gt.0).and.(iexpl.ne.1))) then\n        ierror=0\n        do i=1,nmat\n          if((nrhcon(i).ne.0).or.(matname(i)(1:6).eq.'SPRING').or.\n     &         (matname(i)(1:7).eq.'DASHPOT')) then\n            if(nrhcon(i).gt.0) ierror=ierror+1\n          else\n            write(*,*)'*WARNING in calinput: no density was assigned'\n            write(*,*) '         to material ',\n     &           matname(i)(1:index(matname(i),' ')-1),\n     &           ' in a dynamic'\n            write(*,*) '         calculation or a calculation with'\n            write(*,*) '         centrifugal or gravitational loads'\n            write(*,*) '         or an incompressible CFD calculation'\n            write(*,*)\n          endif\n        enddo\n        if(ierror.eq.0) then\n          write(*,*) '*ERROR in calinput: no density was assigned'\n          write(*,*) '       to any material ',\n     &         ' in a dynamic'\n          write(*,*) '       calculation or a calculation with'\n          write(*,*) '       centrifugal or gravitational loads'\n          call exit(201)\n        endif\n      endif\n!     \n!     check whether the specific heat was defined for \n!     transient thermal calculations\n!     \n      if((nmethod.eq.2).or.(nmethod.eq.4)) then\n        if(ithermal(1).ge.2) then\n          ierror=0"
+        },
+        {
+          "first_line": 1713,
+          "last_line": 1723,
+          "text": "      endif\n!     \n!     check whether the elastic constants were defined for \n!     mechanical calculations\n!     \n      if((ithermal(1).ne.2).and.solid.and.(nmethod.le.7)) then\n        ierror=0\n        do i=1,nmat\n          if(nelcon(1,i).ne.0) then\n            ierror=ierror+1\n          else"
+        },
+        {
+          "first_line": 1765,
+          "last_line": 1784,
+          "text": "!     check whether the conductivity was defined for thermal calculations\n!     \n      if((ithermal(1).ge.2).and.(nef.eq.0)) then\n        ierror=0\n        do i=1,nmat\n          if(ncocon(1,i).ne.0) then\n            ierror=ierror+1\n          else\n            write(*,*) '*WARNING in calinput: no conductivity '\n            write(*,*) \n     &           '         constants were assigned to material ',\n     &           matname(i)(1:index(matname(i),' ')-1)\n            write(*,*) '         in a thermo(mechanical) calculation'\n            write(*,*)\n          endif\n        enddo\n      endif\n!     \n      if(nef.gt.0) then\n        if(iperturb(1).eq.0) then"
+        }
+      ]
+    },
+    {
+      "file": "source/elements.f",
+      "sha256": "39bed8cd895209c9fff63ba871460d379550f2777a2e87a64fb61c198262ba6f",
+      "proofs": [
+        {
+          "first_line": 126,
+          "last_line": 139,
+          "text": "        set(js)=elset\n        cycle\n      elseif(textpart(i)(1:5).eq.'TYPE=') then\n        read(textpart(i)(6:13),'(a8)') label\n!     \n!     removing the ABAQUS label for heat transfer elements\n!     note: DS are shell heat transfer elements        \n!     \n        if(((label(1:2).eq.'DC').and.(label(1:7).ne.'DCOUP3D')).or.\n     &       (label(1:2).eq.'DS')) then\n          label(1:7)=label(2:8)\n          label(8:8)=' '\n!     \n!     mapping 2D beam and truss elements onto 3D elements"
+        }
+      ]
+    },
+    {
+      "file": "source/e_c3d_th.f",
+      "sha256": "2041889b7b8ae9e1bb20cb80701a02f1435b8d4fb4abd724484fdb15edfcac6e",
+      "proofs": [
+        {
+          "first_line": 155,
+          "last_line": 181,
+          "text": "c      if(intscheme.eq.0) then\n!\n!        # of 2D and 3D integration points\n!\n         if(lakonl(4:5).eq.'8R') then\n            mint2d=1\n            mint3d=1\n         elseif(lakonl(4:7).eq.'20RB') then\n            if((lakonl(8:8).eq.'R').or.(lakonl(8:8).eq.'C')) then\n               mint2d=4\n               mint3d=50\n            else\n               mint2d=4\n               call beamintscheme(lakonl,mint3d,ielprop(nelem),prop,\n     &              null,xi,et,ze,weight)\n            endif\n         elseif((lakonl(4:4).eq.'8').or.(lakonl(4:6).eq.'20R')) then\n            if((lakonl(7:7).eq.'A').or.(lakonl(7:7).eq.'E')) then\n               mint2d=2\n               mint3d=4\n            else\n               mint2d=4\n               mint3d=8\n            endif\n         elseif(lakonl(4:4).eq.'2') then\n            mint2d=9\n            mint3d=27"
+        },
+        {
+          "first_line": 306,
+          "last_line": 321,
+          "text": "               else\n                  call beamintscheme(lakonl,mint3d,ielprop(nelem),prop,\n     &                 kk,xi,et,ze,weight)\n               endif\n            elseif((lakonl(4:4).eq.'8').or.(lakonl(4:6).eq.'20R')) \n     &              then\n               xi=gauss3d2(1,kk)\n               et=gauss3d2(2,kk)\n               ze=gauss3d2(3,kk)\n               weight=weight3d2(kk)\n            elseif(lakonl(4:4).eq.'2') then\n               xi=gauss3d3(1,kk)\n               et=gauss3d3(2,kk)\n               ze=gauss3d3(3,kk)\n               weight=weight3d3(kk)\n            elseif(lakonl(4:5).eq.'10') then"
+        },
+        {
+          "first_line": 436,
+          "last_line": 453,
+          "text": "            do ii=1,jj\n!\n!                   the following section calculates the static\n!                   part of the stiffness matrix which, for buckling \n!                   calculations, is done in a preliminary static\n!                   call\n!\n               if(mattyp.eq.1) then\n!\n                  s(ii,jj)=s(ii,jj)+c1*\n     &                 (shpj(1,ii)*shpj(1,jj)+shpj(2,ii)*shpj(2,jj)\n     &                 +shpj(3,ii)*shpj(3,jj))\n!\n               elseif(mattyp.eq.2) then\n!\n                  s(ii,jj)=s(ii,jj)+(coconloc(1)*shpj(1,ii)*shpj(1,jj)\n     &                +coconloc(2)*shpj(2,ii)*shpj(2,jj)\n     &                +coconloc(3)*shpj(3,ii)*shpj(3,jj))*weight"
+        },
+        {
+          "first_line": 473,
+          "last_line": 479,
+          "text": "!                     mass matrix\n!\n               if(mass.eq.1) then\n                  sm(ii,jj)=sm(ii,jj)\n     &                 +c2*shpj(4,ii)*shp(4,jj)\n               endif\n!"
+        }
+      ]
+    },
+    {
+      "file": "source/shape8h.f",
+      "sha256": "de5405f6c8a0452017d5f7af27515b2d6c5564a54a522cf1326c2b5b6cd8a130",
+      "proofs": [
+        {
+          "first_line": 45,
+          "last_line": 58,
+          "text": "      oph=1.d0+et\n      opr=1.d0+ze\n!\n!     shape functions\n!\n      shp(4, 1)=omg*omh*omr/8.d0\n      shp(4, 2)=opg*omh*omr/8.d0\n      shp(4, 3)=opg*oph*omr/8.d0\n      shp(4, 4)=omg*oph*omr/8.d0\n      shp(4, 5)=omg*omh*opr/8.d0\n      shp(4, 6)=opg*omh*opr/8.d0\n      shp(4, 7)=opg*oph*opr/8.d0\n      shp(4, 8)=omg*oph*opr/8.d0\n!"
+        }
+      ]
+    },
+    {
+      "file": "source/gauss.f",
+      "sha256": "aed2d48b6a63e30894e747a531f6edc32e3cd921338e370902dfb62d8e304df2",
+      "proofs": [
+        {
+          "first_line": 95,
+          "last_line": 109,
+          "text": "!     the order of the Gauss points in gauss3d2 is important\n!     and should not be changed (used to accelerate the code\n!     for CAX8R axisymmetric elements in e_c3d_th.f)\n!\n      gauss3d2=reshape((/\n     &  -0.577350269189626d0,-0.577350269189626d0,-0.577350269189626d0,\n     &  0.577350269189626d0,-0.577350269189626d0,-0.577350269189626d0,\n     &  -0.577350269189626d0,0.577350269189626d0,-0.577350269189626d0,\n     &  0.577350269189626d0,0.577350269189626d0,-0.577350269189626d0,\n     &  -0.577350269189626d0,-0.577350269189626d0,0.577350269189626d0,\n     &  0.577350269189626d0,-0.577350269189626d0,0.577350269189626d0,\n     &  -0.577350269189626d0,0.577350269189626d0,0.577350269189626d0,\n     &  0.577350269189626d0,0.577350269189626d0,0.577350269189626d0/),\n     &  (/3,8/))\n!"
+        }
+      ]
+    },
+    {
+      "file": "source/bounadd.f",
+      "sha256": "c94911a6ada3cba7fdd35b4d43f2926ec60f6b42a2610e42341f4332adc82659",
+      "proofs": [
+        {
+          "first_line": 96,
+          "last_line": 118,
+          "text": "               else\n                  i=ii\n               endif\n            else\nc               if(ii.le.3) then\n               if(ii.le.6) then\n                  i=ii\nc               elseif(ii.eq.4) then\nc                  i=5\nc               elseif(ii.eq.5) then\nc                  i=6\nc               elseif(ii.eq.6) then\nc                  i=7\n               elseif(ii.eq.8) then\n                  i=4\n               elseif(ii.eq.11) then\n                  i=0\n               else\n                  write(*,*) '*ERROR in bounadd: unknown DOF: ',\n     &                 ii\n                  call exit(201)\n               endif\n            endif"
+        }
+      ]
+    },
+    {
+      "file": "source/printout.f",
+      "sha256": "ae2b60b4e086846e2833a1d723c37645c0ff6701d2e28dc7e3163d0a4d136f32",
+      "proofs": [
+        {
+          "first_line": 128,
+          "last_line": 146,
+          "text": "          elseif((prlab(ii)(1:4).eq.'NT  ').or.\n     &           (prlab(ii)(1:4).eq.'TS  ')) then\n            write(5,*)\n            write(5,101) noset(1:ipos-2),ttime+time\n 101        format(' temperatures for set ',A,' and time ',e14.7)\n            write(5,*)\n          elseif((prlab(ii)(1:5).eq.'RF   ').or.\n     &           (prlab(ii)(1:5).eq.'RF  T')) then\n            write(5,*)\n            write(5,102) noset(1:ipos-2),ttime+time\n 102        format(' forces (fx,fy,fz) for set ',A,\n     &           ' and time ',e14.7)\n            write(5,*)\n          elseif((prlab(ii)(1:5).eq.'RFL ').or.\n     &           (prlab(ii)(1:5).eq.'RFL T')) then\n            write(5,*)\n            write(5,103) noset(1:ipos-2),ttime+time\n 103        format(' heat generation for set ',A,' and time ',e14.7)\n            write(5,*)"
+        },
+        {
+          "first_line": 276,
+          "last_line": 294,
+          "text": "            elseif(prlab(ii)(1:4).eq.'HFL ') then\n              write(5,*)\n              write(5,112) elset(1:ipos-2),ttime+time\n 112          format(    ' heat flux (elem, integ.pnt.,qx,qy,qz) for set \n     & ',A,' and time ',e14.7)\n              write(5,*)\n            elseif(prlab(ii)(1:4).eq.'ME  ') then\n              write(5,*)\n              write(5,130) elset(1:ipos-2),ttime+time\n 130          format(    ' mechanical strains (elem, integ.pnt.,exx,eyy,\n     &ezz,exy,exz,eyz) for set ',A,' and time ',e14.7)\n              write(5,*)\n            elseif(prlab(ii)(1:4).eq.'COOR') then\n              write(5,*)\n              write(5,139) elset(1:ipos-2),ttime+time\n 139          format(    ' global coordinates (elem, integ.pnt.,x,y,z) f\n     &or set ',A,' and time ',e14.7)\n              write(5,*)\n            elseif(prlab(ii)(1:4).eq.'DUCT') then"
+        }
+      ]
+    },
+    {
+      "file": "source/printoutnode.f",
+      "sha256": "ed77454fbf771c38ebbb32f0785013dae3585eca50e5cc7b28c646dec0ce4b94",
+      "proofs": [
+        {
+          "first_line": 79,
+          "last_line": 89,
+          "text": "            write(5,'(i10,1x,1p,e13.6)') node,\n     &           t1(node)\n         else\n            write(5,'(i10,1x,1p,e13.6)') node,\n     &           v(0,node)\n         endif\n      elseif(prlab(ii)(1:4).eq.'PS  ') then\n         write(5,'(i10,1x,1p,e13.6)') node,\n     &        v(4,node)\n      elseif(prlab(ii)(1:4).eq.'PN  ') then\n            write(5,'(i10,1x,1p,e13.6)') node,"
+        },
+        {
+          "first_line": 113,
+          "last_line": 119,
+          "text": "         endif\n      elseif(prlab(ii)(1:4).eq.'RFL ') then\n         rftot(0)=rftot(0)+fn(0,node)\n         if(prlab(ii)(5:5).ne.'O') then\n            write(5,'(i10,1p,3(1x,e13.6))') node,\n     &           fn(0,node)\n         endif"
+        }
+      ]
+    },
+    {
+      "file": "source/printoutint.f",
+      "sha256": "b027741cab1b418d4bacfeb94c6f7d198462c80b7ab1d69082cb2f01544bbd0c",
+      "proofs": [
+        {
+          "first_line": 590,
+          "last_line": 596,
+          "text": "     &           (xstate(k,j,nelel),k=1,nstate_)\n         enddo\n      elseif(((prlab(ii)(1:4).eq.'HFL ').or.(prlab(ii)(1:4).eq.'HFLF'))\n     &        .and.(ithermal(1).gt.1)) then\n         do j=1,mint3d\n!\n!           composite materials"
+        },
+        {
+          "first_line": 613,
+          "last_line": 637,
+          "text": "!\n            if(iorien.eq.0) then\n               write(5,'(i10,1x,i3,1p,3(1x,e13.6))') nelem,j,\n     &              (qfx(k,j,nelel),k=1,3)\n            else\n               do k=1,3\n                  qfxl(k)=qfx(k,j,nelel)\n               enddo\n               call transformatrix(orab(1,iorien),coords(1,j),a)\n               write(5,'(i10,1x,i3,1p,3(1x,e13.6),1x,a20)') nelem,j,\n     &              qfxl(1)*a(1,1)+qfxl(2)*a(2,1)+qfxl(3)*a(3,1),\n     &              qfxl(1)*a(1,2)+qfxl(2)*a(2,2)+qfxl(3)*a(3,2),\n     &              qfxl(1)*a(1,3)+qfxl(2)*a(2,3)+qfxl(3)*a(3,3),\n     &              orname(iorien)(1:20)\n            endif\n         enddo\n      elseif(prlab(ii)(1:4).eq.'COOR') then\n         do j=1,mint3d\n            write(5,'(i10,1x,i3,1p,3(1x,e13.6))') nelem,j,\n     &           (coords(k,j),k=1,3)\n         enddo\n      endif\n!\n      return\n      end"
+        }
+      ]
+    },
+    {
+      "file": "source/thermmodel.f",
+      "sha256": "32017e88831a84da52cc40573fe86ed353dba64facffe9904f660bf506d00ae8",
+      "proofs": [
+        {
+          "first_line": 42,
+          "last_line": 56,
+          "text": "!\n      if(kode.eq.1) then\n!\n!         linear isotropic\n!\n         do i=1,3\n            cond(i)=coconloc(1)\n         enddo\n         do i=4,6\n            cond(i)=0.d0\n         enddo\n!\n         do i=1,3\n            qflux(i)=-coconloc(1)*vkl(0,i)\n         enddo"
+        }
+      ]
+    },
+    {
+      "file": "source/resultstherm.f",
+      "sha256": "1828d6b9863335ede46da40a278f7a79a0f62c8d04dd5297819ccb2f8eb97514",
+      "proofs": [
+        {
+          "first_line": 565,
+          "last_line": 577,
+          "text": "          call materialdata_th(cocon,ncocon,imat,iorien,pgauss,orab,\n     &         ntmat_,coconloc,mattyp,t1l,rhcon,nrhcon,rho,shcon,\n     &         nshcon,sph,xstiff,jj,i,istiff,mi(1))\n!     \n          call thermmodel(amat,i,jj,kode,coconloc,vkl,dtime,\n     &         time,ttime,mi(1),nstate_,xstateini,xstate,qflux,xstiff,\n     &         iorien,pgauss,orab,t1l,t1lold,vold,co,lakonl,konl,\n     &         ipompc,nodempc,coefmpc,nmpc,ikmpc,ilmpc,nmethod,\n     &         iperturb)\n!     \n          qfx(1,jj,i)=qflux(1)\n          qfx(2,jj,i)=qflux(2)\n          qfx(3,jj,i)=qflux(3)"
+        },
+        {
+          "first_line": 585,
+          "last_line": 613,
+          "text": "!     \n          if(calcul_fn.eq.1)then\n!     \n!     calculating fn using skl\n!     \n            if(lakonl(6:7).eq.'RA') then\n              do m1=1,nope\n                fn(0,konl(m1))=fn(0,konl(m1))\n     &               -c1*(qflux(1)*(shp(1,m1)+shp(1,iperm(m1)))\n     &               +qflux(2)*(shp(2,m1)+shp(2,iperm(m1)))\n     &               +qflux(3)*(shp(3,m1)+shp(3,iperm(m1))))\n              enddo\n            else\n              do m1=1,nope\n                do m3=1,3\n                  fn(0,konl(m1))=fn(0,konl(m1))-\n     &                 c1*qflux(m3)*shp(m3,m1)\n                enddo\n              enddo\n            endif\n          endif\n        enddo\n!     \n!     q contains the contributions to the nodal force in the nodes\n!     belonging to the element at stake from other elements (elements\n!     already treated). These contributions have to be\n!     subtracted to get the contributions attributable to the element\n!     at stake only\n!     "
+        }
+      ]
+    },
+    {
+      "file": "source/materialdata_th.f",
+      "sha256": "313a5ca18d14cbc9b6a4f4e3df8eae5b6bc997b52d80139bf3f1adf3738b5c1e",
+      "proofs": [
+        {
+          "first_line": 40,
+          "last_line": 80,
+          "text": "!\n         ncond=ncocon(1,imat)\n         if((ncond.le.-100).or.(iorien.ne.0)) ncond=6\n!\n!        calculating the density (needed for the capacity matrix)\n!\n         call ident2(rhcon(0,1,imat),t1l,nrhcon(imat),two,id)\n         if(nrhcon(imat).eq.0) then\n            continue\n         elseif(nrhcon(imat).eq.1) then\n            rho=rhcon(1,1,imat)\n         elseif(id.eq.0) then\n            rho=rhcon(1,1,imat)\n         elseif(id.eq.nrhcon(imat)) then\n            rho=rhcon(1,id,imat)\n         else\n            rho=rhcon(1,id,imat)+\n     &           (rhcon(1,id+1,imat)-rhcon(1,id,imat))*\n     &           (t1l-rhcon(0,id,imat))/\n     &           (rhcon(0,id+1,imat)-rhcon(0,id,imat))\n         endif\n!     \n!        calculating the specific heat (needed for the capacity matrix)\n!     \n         call ident2(shcon(0,1,imat),t1l,nshcon(imat),four,id)\n         if(nshcon(imat).eq.0) then\n            continue\n         elseif(nshcon(imat).eq.1) then\n            sph=shcon(1,1,imat)\n         elseif(id.eq.0) then\n            sph=shcon(1,1,imat)\n         elseif(id.eq.nshcon(imat)) then\n            sph=shcon(1,id,imat)\n         else\n            sph=shcon(1,id,imat)+\n     &           (shcon(1,id+1,imat)-shcon(1,id,imat))*\n     &           (t1l-shcon(0,id,imat))/\n     &           (shcon(0,id+1,imat)-shcon(0,id,imat))\n         endif\n!     \n!        determining the conductivity coefficients"
+        }
+      ]
+    },
+    {
+      "file": "source/checkconvergence.c",
+      "sha256": "776ecbeec10de037dc1a18171b81ede973fca52d587a2c4d4342f0d14f362b11",
+      "proofs": [
+        {
+          "first_line": 165,
+          "last_line": 176,
+          "text": "  /* thermal */\n\n  if(*ithermal==2){\n    if((ram[1]<=c1[1]*qam[1])&&\n       (cam[2]<*deltmx)&&\n       ((cam[1]<=c2[1]*uam[1])||\n\t//   change 25.11.2017\n\t//\t    (((ram[1]*cam[1]<c2[1]*uam[1]*ram2[1])||(ram[1]<=ral*qam[1])||\n\t(((ram[1]*cam[1]<c2[1]*uam[1]*ram2[1])||((ram[1]<=ral*qam[1])&&(*iit>1))||\n\t  (qa[1]<=ea*qam[1]))&&(*ntg==0))||\n\t(cam[1]<1.e-8)))iconvergence=1;\n  }"
+        },
+        {
+          "first_line": 326,
+          "last_line": 331,
+          "text": "  /* increment convergence reached */\n\t\n  if((iconvergence==1)&&(idivergence==0)){\n\n    FORTRAN(writesta,(istep,iinc,icutb,iit,ttime,time,dtime));\n    if(*uncoupled){"
+        },
+        {
+          "first_line": 412,
+          "last_line": 427,
+          "text": "      if((*istab==1)&&(*idrct==0)){\n\t*dtheta=*dthetaref*dd;\n\t*dthetaref=*dtheta;\n\tprintf(\" convergence; the increment size is increased to %e\\n\\n\",*dtheta**tper);\n      }\n      else{\n\t*istab=1;\n\tprintf(\" convergence\\n\\n\");\n\t*dtheta=*dthetaref;\n      }\n    }\n    else{\n      *istab=0;\n      printf(\" convergence\\n\\n\");\n      *dtheta=*dthetaref;\n    }"
+        }
+      ]
+    },
+    {
+      "file": "source/openfile.f",
+      "sha256": "e5e8215d1e400aa74bfb6e63e335fac69540a7de9a3388ac36ef2d69f33ad860",
+      "proofs": [
+        {
+          "first_line": 56,
+          "last_line": 85,
+          "text": "!     .sta-file\n!\n      fnsta=jobname(1:i)//'.sta'\n      open(8,file=fnsta(1:i+4),status='unknown',err=81)\n      close(8,status='delete',err=82)\n      open(8,file=fnsta(1:i+4),status='unknown',err=81)\n      write(8,100)\n      write(8,101)\n 100  format('SUMMARY OF JOB INFORMATION')\n 101  format('  STEP      INC     ATT  ITRS     TOT TIME     STEP TIME      \n     &    INC TIME')\n!\n!     .cvg-file\n!\n      fncvg=jobname(1:i)//'.cvg'\n      open(11,file=fncvg(1:i+4),status='unknown',err=91)\n      close(11,status='delete',err=92)\n      open(11,file=fncvg(1:i+4),status='unknown',err=91)\n      write(11,102)\n      write(11,103)\n      write(11,104)\n      write(11,105)\n 102  format('SUMMARY OF C0NVERGENCE INFORMATION')\n 103  format('  STEP   INC  ATT   ITER     CONT.   RESID.        CORR.   \n     &    RESID.      CORR.'     )\n 104  format('                              EL.    FORCE         DISP    \n     &    FLUX        TEMP.'   )\n 105  format('                              (#)     (%)           (%)    \n     &     (%)         (%)')\n!"
+        }
+      ]
+    },
+    {
+      "file": "archive-excerpt:writecvg.f",
+      "archive_member": "./CalculiX/ccx_2.23/src/writecvg.f",
+      "sha256": "cffd7f25dbae489807f7d06df27b2dc16e8de10a4086a93f08b4be1e7fd44cd4",
+      "full_source_bytes": 2520,
+      "retention": "Only exact line excerpts added here; no new full-source copy",
+      "proofs": [
+        {
+          "first_line": 24,
+          "last_line": 34,
+          "text": "!     writes convergence information in the .cvg-file\n!\n      integer istep,iinc,iit,ne,ne0,ithermal(*),icutb\n!\n      real*8 ram(*),qam(*),cam(*),uam(*),residforce,corrdisp,\n     &  residflux,corrtemp\n!\n      if(ithermal(1).eq.2) then\n         residforce=0.d0\n         corrdisp=0.d0\n      else"
+        },
+        {
+          "first_line": 56,
+          "last_line": 81,
+          "text": "      if(ithermal(1).le.1) then\n         residflux=0.d0\n         corrtemp=0.d0\n      else\n         if(dabs(qam(2)).lt.1.d-30) then\n            if(dabs(ram(2)).lt.1.d-30) then\n               residflux=1.d-30\n            else\n               residflux=1.d30\n            endif\n         else\n            residflux=ram(2)/qam(2)*100.d0\n         endif\n         if(dabs(uam(2)).lt.1.d-30) then\n            if(dabs(cam(2)).lt.1.d-30) then\n               corrtemp=1.d-30\n            else\n               corrtemp=1.d30\n            endif\n         else\n            corrtemp=cam(2)/uam(2)*100.d0\n         endif\n      endif\n!     \n      write(11,'(2x,i4,2x,i4,2x,i4,2x,i4,2x,i7,4(1x,e11.4))') istep,\n     &  iinc,icutb+1,iit,ne-ne0,residforce,corrdisp,residflux,corrtemp"
+        }
+      ]
+    },
+    {
+      "file": "archive-excerpt:writestadiv.f",
+      "archive_member": "./CalculiX/ccx_2.23/src/writestadiv.f",
+      "sha256": "553ecd43909cd4b29fad689c04fef00dd2d9d20fb71197991db25c141251b83f",
+      "full_source_bytes": 1429,
+      "retention": "Only exact line excerpts added here; no new full-source copy",
+      "proofs": [
+        {
+          "first_line": 23,
+          "last_line": 37,
+          "text": "!     writes increment statistics in the .sta file\n!     the close and open guarantees that the computer buffer is\n!     emptied each time a new line is written. That way the file\n!     is always up to data (also during the calculation)\n!\n!     this version of writesummary is meant for increments which did\n!     not converge\n!\n      integer istep,j,icutb,l\n      real*8 ttime,time,dtime\n!\n      write(8,100) istep,j,icutb+1,l,ttime+time-dtime,time-dtime,dtime\n      flush(8)\n!\n 100  format(1x,i5,1x,i10,1x,i5,'U',1x,i4,3(1x,e13.6))"
+        }
+      ]
+    },
+    {
+      "file": "archive-excerpt:writesta.f",
+      "archive_member": "./CalculiX/ccx_2.23/src/writesta.f",
+      "sha256": "6ea931a048cf62af9f75b0e92dbbdc9b630791858470703d9bf73a57d9c5b35e",
+      "full_source_bytes": 1569,
+      "retention": "Only exact line excerpts added here; no new full-source copy",
+      "proofs": [
+        {
+          "first_line": 19,
+          "last_line": 33,
+          "text": "      subroutine writesta(istep,j,icutb,l,ttime,time,dtime)\n      implicit none\n!\n!     writes increment statistics in the .sta file\n!     the close and open guarantees that the computer buffer is\n!     emptied each time a new line is written. That way the file\n!     is always up to date (also during the calculation)\n!\n      integer istep,j,icutb,l\n!     integer iostat\n      real*8 ttime,time,dtime\n!\n      write(8,100) istep,j,icutb+1,l,ttime+time,time,dtime\nc      call flush(8)\n      flush(8)"
+        },
+        {
+          "first_line": 43,
+          "last_line": 43,
+          "text": " 100  format(1x,i5,1x,i10,2(1x,i5),3(1x,e13.6))"
+        }
+      ]
+    },
+    {
+      "file": "archive-excerpt:nonlingeo.c",
+      "archive_member": "./CalculiX/ccx_2.23/src/nonlingeo.c",
+      "sha256": "8684bb6d7fa7097c0a854db5a45eb9e2d11adfde574e688184ecbbbad56ff83f",
+      "full_source_bytes": 139093,
+      "retention": "Only exact line excerpts added here; no new full-source copy",
+      "proofs": [
+        {
+          "first_line": 3434,
+          "last_line": 3442,
+          "text": "\t}\n\tfflush(stdout);\n\t  \n\tFORTRAN(writecvg,(istep,&iinc,&icutb,&iit,ne,&ne0,ram,qam,cam,uam,\n\t\t\t  ithermal));\n\n\tcheckconvergence(co,nk,kon,ipkon,lakon,ne,stn,nmethod, \n\t\t\t kode,filab,een,t1act,&time,epn,ielmat,matname,enern, \n\t\t\t xstaten,nstate_,istep,&iinc,iperturb,ener,mi,output,"
+        }
+      ]
+    }
+  ]
+}
