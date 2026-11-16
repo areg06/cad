@@ -101,7 +101,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 33 | Add modal and thermal benchmark cases | PASS |
 | 34 | Implement assemblies, mass and balance | PASS |
 | 35 | Map aerodynamic loads to structures | PASS |
-| 36 | Add bounded performance and stability studies | PENDING |
+| 36 | Add bounded performance and stability studies | PASS |
 | 37 | Build engine display components | PENDING |
 | 38 | Select and scope the engine physics | PENDING |
 | 39 | Add bounded parameter sweeps | PENDING |
@@ -3131,3 +3131,42 @@ after fixing source capture order and narrowing freshness to declared current
 inputs. Live CAD remains unobserved. Geometry-digest changes invalidate every
 study even if IDs/scalars stay unchanged. Native integrations are not exercised.
 Final public saved cases and current429-test three-runtime matrix remain UNRUN.
+
+36 acceptance: **PASS** for the registered bounded analytic subset. Actual public
+CLI creates/replays two saved cases under2682827;12independent comparisons match
+predeclared1e−12 absolute/relative arithmetic gates. Mathematical W100N/S2m²
+case gives50N/m² wing loading and, at20m/s,11N drag/220W propulsive/275Wshaft
+required power with20Wpropulsive surplus. A separate documented MIT B747 case
+matches CZalpha−4.920186986557391/Cmalpha−1.023106312290922perrad and derived
+relative neutral-reference shift.2079405345947594chord/1.730897009966777m.
+Source stability axes/originalCG origin and unknown absolute MAC-LE/fuselage
+incidence remain explicit. No re-trim/new native derivative result is claimed.
+
+Public changed-weight inspection marks loading/power/stall stale; absent current
+context gives unknown_stale for all. Missing and out-of-envelope data have no
+numerical prediction. CLmax is absent in both saved cases, so no aircraft stall
+speed is generated. Dedicated adapter stability derivatives remain unavailable.
+
+Full current **429tests PASS in each** developer3.13.0(41.706s), embedded3.13.18
+(40.707s),worker3.13.0(41.491s), zero failures/errors/skips;17focused formula/
+reference/refusal/persistence checks included. Scoped251Python/37macros syntax
+and Ruff lint/format PASS. Post-matrix source/case replay, original release and
+preferences byte/mode exact, strict deep vendor signature exit0. Independent
+math/provenance reviews find no remaining blocker. See evidence/prompt36-acceptance.json.
+
+Changed files: independent preliminary model, source/geometry/unit bounds and
+dependency fingerprints; immutable saved-study adapter and public CLI;17focused
+tests; primary-source/independent numeric/capability registrations; method guide,
+environment/README/decisions/evidence and saved example cases. Limits: declared
+reference geometry/current inputs, no liveCAD observation; conditional force/
+power feasibility is not pitch trim; static local derivatives are not dynamic,
+control, aeroelastic or flutter analysis. No solver/GUI/physical actions run36;
+physical/flight validity unestablished. Archive closure follows; next eligible37.
+
+36 archive closure PASS:43files/429,139B, self-excluding inventorySHA256
+8e6409e7f907ce7d962be1030a46a659a12aa59adb95879a3d1ec4cdc4ec0cf1.
+All14original case/source/input/result files and28staged files remain exact
+bytes/modes. Retained12small reference records,10final evidence JSONs and final
+guide snapshot; full third-party publications/configs/caches excluded. Packaging
+adds no tests/calculations/replay/native/UI/process queries or signals. See
+evidence/prompt36-artifacts.json. Task36 PASS complete; next eligible **37**.

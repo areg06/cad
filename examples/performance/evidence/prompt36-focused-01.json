@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.022820209036581218,
+  "tests_run": 17,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_performance.DocumentedStaticReferenceTests.test_MIT_reference_never_acquires_missing_performance_inputs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.DocumentedStaticReferenceTests.test_mit_source_dimensional_derivatives_and_independent_CG_moment_route",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.DocumentedStaticReferenceTests.test_neutral_unstable_and_outside_CG_queries_remain_distinct",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_available_CLmax_also_bounds_power_and_invalidates_it",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_declared_linear_power_and_efficiency_interpolation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_each_flow_coefficient_and_propulsion_bound_prevents_extrapolation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_independent_worked_force_and_power_example",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_insufficient_power_is_not_trim_or_feasibility_success",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_missing_inputs_remain_explicit_and_do_not_poison_independent_subset",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_stall_needs_justified_aircraft_maximum_and_its_own_flow_range",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_capture_is_immutable_and_dependency_freshness_is_selective",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_changed_frozen_source_or_incomplete_record_is_not_accepted",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_geometry_digest_change_invalidates_even_with_same_revision_and_scalars",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_rehashed_wrong_result_does_not_pass_algebra_replay",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_saved_replay_and_declared_current_input_are_separate",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_source_change_during_evaluation_never_publishes_a_record",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_units_frames_finiteness_provenance_and_scope_are_strict",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

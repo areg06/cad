@@ -1,0 +1,21 @@
+{
+  "GUI_actions": 0,
+  "kind": "Independent read-only math/convention and persistence code reviews; no tests or native execution by reviewers",
+  "math_review": [
+    "Aft source-stability-axis shift Cm_new=Cm_ref-delta_h*CZalpha and neutral href+Cm/CZ match pinned MIT references",
+    "Source equilibrium stability axes and relative originalCG origin preserved; no implied fuselage/absoluteMAC transform",
+    "Mach0.8 source derivative translation separate from low-Mach performance model",
+    "Propeller efficiency applied once; force/power feasibility not pitch trim; absent CLmax unavailable"
+  ],
+  "native_solver_jobs": 0,
+  "physical_validation": "not_validated",
+  "provenance_review": {
+    "initial_findings": [
+      "Capture source bytes before evaluate and retain end fence",
+      "Bind declared geometry snapshot digest and label freshness relative to declared inputs"
+    ],
+    "remaining_blockers": [],
+    "resolution": "Both implemented before public case runs/registration2682827; source-change and fixed-revision digest-change regression fixtures pass"
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,483 @@
+{
+  "case_record_inventory_checks": {
+    "analytic-aircraft": {
+      "input": {
+        "bytes": 2858,
+        "mode": "0600",
+        "sha256": "f9890634bb428816906f8cce3294e1735e47980c5b4c138565ba5d78c6347f8a"
+      },
+      "kind": "analytic_preliminary_calculation",
+      "method": "preliminary.linear_parabolic/1",
+      "new_calculation_or_replay_performed": false,
+      "physical_validation": "not_validated",
+      "record": {
+        "bytes": 864,
+        "mode": "0600",
+        "sha256": "b15cebfea309a23a26c1231d47127607fa3276ad0ebeece4e4cf9df5cb06e5d5"
+      },
+      "recorded_implementation_sha256": {
+        "adapters/preliminary_study.py": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c",
+        "domain/manifest.py": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d",
+        "domain/performance.py": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1",
+        "domain/validation.py": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+      },
+      "result": {
+        "bytes": 4934,
+        "mode": "0600",
+        "sha256": "1f0631832b85571dbe533c58f32baa640f15b211b12ac84335083d335a3e7aa0"
+      },
+      "study_statuses": {
+        "cg_sensitivity": "MISSING_INPUTS",
+        "level_balance": "CALCULATED",
+        "stall_speed": "MISSING_INPUTS",
+        "wing_loading": "CALCULATED"
+      }
+    },
+    "mit-b747-local": {
+      "input": {
+        "bytes": 2323,
+        "mode": "0600",
+        "sha256": "e79cdd0fdeb19e269bec3284397075745012d4f1e24d519b8c1bfca62c6fc434"
+      },
+      "kind": "analytic_preliminary_calculation",
+      "method": "preliminary.linear_parabolic/1",
+      "new_calculation_or_replay_performed": false,
+      "physical_validation": "not_validated",
+      "record": {
+        "bytes": 864,
+        "mode": "0600",
+        "sha256": "d88ad1919c8cc13001ad9e26db8f64c114af48718063efe62160610c92be41bb"
+      },
+      "recorded_implementation_sha256": {
+        "adapters/preliminary_study.py": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c",
+        "domain/manifest.py": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d",
+        "domain/performance.py": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1",
+        "domain/validation.py": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+      },
+      "result": {
+        "bytes": 4240,
+        "mode": "0600",
+        "sha256": "cb951f81a34005e0ef19fa76f3874e726bdd0b8a35a257416bcbd4c1064a3d8b"
+      },
+      "study_statuses": {
+        "cg_sensitivity": "CALCULATED",
+        "level_balance": "MISSING_INPUTS",
+        "stall_speed": "MISSING_INPUTS",
+        "wing_loading": "MISSING_INPUTS"
+      }
+    }
+  },
+  "classification": "analytic_preliminary_calculation; no native36 solve exists",
+  "current_sources_after": {
+    "src/aeroworkbench/adapters/preliminary_study.py": {
+      "bytes": 5554,
+      "mode": "0644",
+      "sha256": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c"
+    },
+    "src/aeroworkbench/domain/manifest.py": {
+      "bytes": 5582,
+      "mode": "0644",
+      "sha256": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d"
+    },
+    "src/aeroworkbench/domain/performance.py": {
+      "bytes": 17791,
+      "mode": "0644",
+      "sha256": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1"
+    },
+    "src/aeroworkbench/domain/validation.py": {
+      "bytes": 2820,
+      "mode": "0644",
+      "sha256": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+    }
+  },
+  "current_sources_before": {
+    "src/aeroworkbench/adapters/preliminary_study.py": {
+      "bytes": 5554,
+      "mode": "0644",
+      "sha256": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c"
+    },
+    "src/aeroworkbench/domain/manifest.py": {
+      "bytes": 5582,
+      "mode": "0644",
+      "sha256": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d"
+    },
+    "src/aeroworkbench/domain/performance.py": {
+      "bytes": 17791,
+      "mode": "0644",
+      "sha256": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1"
+    },
+    "src/aeroworkbench/domain/validation.py": {
+      "bytes": 2820,
+      "mode": "0644",
+      "sha256": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+    }
+  },
+  "guide_snapshot": "HELD until primary agent confirms final paragraphs/evidence",
+  "new_calculation_or_replay_performed": false,
+  "original14casefiles_after": {
+    "analytic-aircraft/inputs.json": {
+      "bytes": 2858,
+      "mode": "0600",
+      "sha256": "f9890634bb428816906f8cce3294e1735e47980c5b4c138565ba5d78c6347f8a"
+    },
+    "analytic-aircraft/record.json": {
+      "bytes": 864,
+      "mode": "0600",
+      "sha256": "b15cebfea309a23a26c1231d47127607fa3276ad0ebeece4e4cf9df5cb06e5d5"
+    },
+    "analytic-aircraft/results.json": {
+      "bytes": 4934,
+      "mode": "0600",
+      "sha256": "1f0631832b85571dbe533c58f32baa640f15b211b12ac84335083d335a3e7aa0"
+    },
+    "analytic-aircraft/source/adapters/preliminary_study.py.txt": {
+      "bytes": 5554,
+      "mode": "0600",
+      "sha256": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c"
+    },
+    "analytic-aircraft/source/domain/manifest.py.txt": {
+      "bytes": 5582,
+      "mode": "0600",
+      "sha256": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d"
+    },
+    "analytic-aircraft/source/domain/performance.py.txt": {
+      "bytes": 17791,
+      "mode": "0600",
+      "sha256": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1"
+    },
+    "analytic-aircraft/source/domain/validation.py.txt": {
+      "bytes": 2820,
+      "mode": "0600",
+      "sha256": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+    },
+    "mit-b747-local/inputs.json": {
+      "bytes": 2323,
+      "mode": "0600",
+      "sha256": "e79cdd0fdeb19e269bec3284397075745012d4f1e24d519b8c1bfca62c6fc434"
+    },
+    "mit-b747-local/record.json": {
+      "bytes": 864,
+      "mode": "0600",
+      "sha256": "d88ad1919c8cc13001ad9e26db8f64c114af48718063efe62160610c92be41bb"
+    },
+    "mit-b747-local/results.json": {
+      "bytes": 4240,
+      "mode": "0600",
+      "sha256": "cb951f81a34005e0ef19fa76f3874e726bdd0b8a35a257416bcbd4c1064a3d8b"
+    },
+    "mit-b747-local/source/adapters/preliminary_study.py.txt": {
+      "bytes": 5554,
+      "mode": "0600",
+      "sha256": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c"
+    },
+    "mit-b747-local/source/domain/manifest.py.txt": {
+      "bytes": 5582,
+      "mode": "0600",
+      "sha256": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d"
+    },
+    "mit-b747-local/source/domain/performance.py.txt": {
+      "bytes": 17791,
+      "mode": "0600",
+      "sha256": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1"
+    },
+    "mit-b747-local/source/domain/validation.py.txt": {
+      "bytes": 2820,
+      "mode": "0600",
+      "sha256": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+    }
+  },
+  "original14casefiles_before": {
+    "analytic-aircraft/inputs.json": {
+      "bytes": 2858,
+      "mode": "0600",
+      "sha256": "f9890634bb428816906f8cce3294e1735e47980c5b4c138565ba5d78c6347f8a"
+    },
+    "analytic-aircraft/record.json": {
+      "bytes": 864,
+      "mode": "0600",
+      "sha256": "b15cebfea309a23a26c1231d47127607fa3276ad0ebeece4e4cf9df5cb06e5d5"
+    },
+    "analytic-aircraft/results.json": {
+      "bytes": 4934,
+      "mode": "0600",
+      "sha256": "1f0631832b85571dbe533c58f32baa640f15b211b12ac84335083d335a3e7aa0"
+    },
+    "analytic-aircraft/source/adapters/preliminary_study.py.txt": {
+      "bytes": 5554,
+      "mode": "0600",
+      "sha256": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c"
+    },
+    "analytic-aircraft/source/domain/manifest.py.txt": {
+      "bytes": 5582,
+      "mode": "0600",
+      "sha256": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d"
+    },
+    "analytic-aircraft/source/domain/performance.py.txt": {
+      "bytes": 17791,
+      "mode": "0600",
+      "sha256": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1"
+    },
+    "analytic-aircraft/source/domain/validation.py.txt": {
+      "bytes": 2820,
+      "mode": "0600",
+      "sha256": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+    },
+    "mit-b747-local/inputs.json": {
+      "bytes": 2323,
+      "mode": "0600",
+      "sha256": "e79cdd0fdeb19e269bec3284397075745012d4f1e24d519b8c1bfca62c6fc434"
+    },
+    "mit-b747-local/record.json": {
+      "bytes": 864,
+      "mode": "0600",
+      "sha256": "d88ad1919c8cc13001ad9e26db8f64c114af48718063efe62160610c92be41bb"
+    },
+    "mit-b747-local/results.json": {
+      "bytes": 4240,
+      "mode": "0600",
+      "sha256": "cb951f81a34005e0ef19fa76f3874e726bdd0b8a35a257416bcbd4c1064a3d8b"
+    },
+    "mit-b747-local/source/adapters/preliminary_study.py.txt": {
+      "bytes": 5554,
+      "mode": "0600",
+      "sha256": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c"
+    },
+    "mit-b747-local/source/domain/manifest.py.txt": {
+      "bytes": 5582,
+      "mode": "0600",
+      "sha256": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d"
+    },
+    "mit-b747-local/source/domain/performance.py.txt": {
+      "bytes": 17791,
+      "mode": "0600",
+      "sha256": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1"
+    },
+    "mit-b747-local/source/domain/validation.py.txt": {
+      "bytes": 2820,
+      "mode": "0600",
+      "sha256": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+    }
+  },
+  "original14casefiles_preserved_exact_bytes_modes": true,
+  "packaging_apps": 0,
+  "packaging_native_actions": 0,
+  "packaging_process_queries": 0,
+  "packaging_process_signals": 0,
+  "packaging_renders": 0,
+  "packaging_tests": 0,
+  "physical_validation": "not_validated",
+  "private_config_cache_credentials_thirdparty_documents_copied": false,
+  "reference_copies": [
+    {
+      "bytes": 1224,
+      "destination": "reference/README.md",
+      "mode": "0644",
+      "sha256": "35ed8be627ba14987304d2f6eac1258f5e00c0eb97d8d7e8c304f426fd5472bb",
+      "source": "benchmarks/performance/README.md"
+    },
+    {
+      "bytes": 413,
+      "destination": "reference/analytic-aircraft-geometry.json",
+      "mode": "0644",
+      "sha256": "0409ca3429dc07fe601d0c336b5f8120a791bb0977059ddfa3aff8c07d85fbfd",
+      "source": "benchmarks/performance/analytic-aircraft-geometry.json"
+    },
+    {
+      "bytes": 2858,
+      "destination": "reference/analytic-aircraft.json",
+      "mode": "0644",
+      "sha256": "f9890634bb428816906f8cce3294e1735e47980c5b4c138565ba5d78c6347f8a",
+      "source": "benchmarks/performance/analytic-aircraft.json"
+    },
+    {
+      "bytes": 3934,
+      "destination": "reference/independent-worked-examples.json",
+      "mode": "0644",
+      "sha256": "57009aff8044a574e065a2bc625be2db288ef8b3be62e7b7900719b8d3ed7524",
+      "source": "benchmarks/performance/independent-worked-examples.json"
+    },
+    {
+      "bytes": 31910,
+      "destination": "reference/installed-capability-audit.json",
+      "mode": "0644",
+      "sha256": "94c2618073863dbaaa34fa1ce8e01b7657d8e6928dc66e71fdd2823a1b28c769",
+      "source": "benchmarks/performance/installed-capability-audit.json"
+    },
+    {
+      "bytes": 511,
+      "destination": "reference/mit-b747-local-geometry.json",
+      "mode": "0644",
+      "sha256": "ed3c0b8a5de60eb9181be82624b9041a626bc0683623fd1b27e73481c2f6f538",
+      "source": "benchmarks/performance/mit-b747-local-geometry.json"
+    },
+    {
+      "bytes": 2323,
+      "destination": "reference/mit-b747-local.json",
+      "mode": "0644",
+      "sha256": "e79cdd0fdeb19e269bec3284397075745012d4f1e24d519b8c1bfca62c6fc434",
+      "source": "benchmarks/performance/mit-b747-local.json"
+    },
+    {
+      "bytes": 1564,
+      "destination": "reference/playbook-page41.txt",
+      "mode": "0644",
+      "sha256": "e00b48f6522dba0dea4cf722aa431bb0d0809ae5ac792ba97cba542b2a69696c",
+      "source": "benchmarks/performance/playbook-page41.txt"
+    },
+    {
+      "bytes": 2010,
+      "destination": "reference/research-recommendation.json",
+      "mode": "0644",
+      "sha256": "e56727f5630d8adc910eed8e00731520e268584cc4e5fb7c7da4f0eebe9ea30c",
+      "source": "benchmarks/performance/research-recommendation.json"
+    },
+    {
+      "bytes": 1884,
+      "destination": "reference/selection.json",
+      "mode": "0644",
+      "sha256": "e3393cc48b90e77c112065822da38600bfcaac7322bb24750e31d564f4684422",
+      "source": "benchmarks/performance/selection.json"
+    },
+    {
+      "bytes": 6037,
+      "destination": "reference/source-facts.json",
+      "mode": "0644",
+      "sha256": "c2764bece5e5bd24f63536b34a8dab77f3dba941a3b5e93d01e7f8445bf1c1da",
+      "source": "benchmarks/performance/source-facts.json"
+    },
+    {
+      "bytes": 4851,
+      "destination": "reference/source-index.json",
+      "mode": "0644",
+      "sha256": "5bf4bdb59c795f03fde42fee320b33a9b4ed653628c82fff6bce02a3d65443e9",
+      "source": "benchmarks/performance/source-index.json"
+    }
+  ],
+  "reference_sources_after": {
+    "benchmarks/performance/README.md": {
+      "bytes": 1224,
+      "mode": "0644",
+      "sha256": "35ed8be627ba14987304d2f6eac1258f5e00c0eb97d8d7e8c304f426fd5472bb"
+    },
+    "benchmarks/performance/analytic-aircraft-geometry.json": {
+      "bytes": 413,
+      "mode": "0644",
+      "sha256": "0409ca3429dc07fe601d0c336b5f8120a791bb0977059ddfa3aff8c07d85fbfd"
+    },
+    "benchmarks/performance/analytic-aircraft.json": {
+      "bytes": 2858,
+      "mode": "0644",
+      "sha256": "f9890634bb428816906f8cce3294e1735e47980c5b4c138565ba5d78c6347f8a"
+    },
+    "benchmarks/performance/independent-worked-examples.json": {
+      "bytes": 3934,
+      "mode": "0644",
+      "sha256": "57009aff8044a574e065a2bc625be2db288ef8b3be62e7b7900719b8d3ed7524"
+    },
+    "benchmarks/performance/installed-capability-audit.json": {
+      "bytes": 31910,
+      "mode": "0644",
+      "sha256": "94c2618073863dbaaa34fa1ce8e01b7657d8e6928dc66e71fdd2823a1b28c769"
+    },
+    "benchmarks/performance/mit-b747-local-geometry.json": {
+      "bytes": 511,
+      "mode": "0644",
+      "sha256": "ed3c0b8a5de60eb9181be82624b9041a626bc0683623fd1b27e73481c2f6f538"
+    },
+    "benchmarks/performance/mit-b747-local.json": {
+      "bytes": 2323,
+      "mode": "0644",
+      "sha256": "e79cdd0fdeb19e269bec3284397075745012d4f1e24d519b8c1bfca62c6fc434"
+    },
+    "benchmarks/performance/playbook-page41.txt": {
+      "bytes": 1564,
+      "mode": "0644",
+      "sha256": "e00b48f6522dba0dea4cf722aa431bb0d0809ae5ac792ba97cba542b2a69696c"
+    },
+    "benchmarks/performance/research-recommendation.json": {
+      "bytes": 2010,
+      "mode": "0644",
+      "sha256": "e56727f5630d8adc910eed8e00731520e268584cc4e5fb7c7da4f0eebe9ea30c"
+    },
+    "benchmarks/performance/selection.json": {
+      "bytes": 1884,
+      "mode": "0644",
+      "sha256": "e3393cc48b90e77c112065822da38600bfcaac7322bb24750e31d564f4684422"
+    },
+    "benchmarks/performance/source-facts.json": {
+      "bytes": 6037,
+      "mode": "0644",
+      "sha256": "c2764bece5e5bd24f63536b34a8dab77f3dba941a3b5e93d01e7f8445bf1c1da"
+    },
+    "benchmarks/performance/source-index.json": {
+      "bytes": 4851,
+      "mode": "0644",
+      "sha256": "5bf4bdb59c795f03fde42fee320b33a9b4ed653628c82fff6bce02a3d65443e9"
+    }
+  },
+  "reference_sources_before": {
+    "benchmarks/performance/README.md": {
+      "bytes": 1224,
+      "mode": "0644",
+      "sha256": "35ed8be627ba14987304d2f6eac1258f5e00c0eb97d8d7e8c304f426fd5472bb"
+    },
+    "benchmarks/performance/analytic-aircraft-geometry.json": {
+      "bytes": 413,
+      "mode": "0644",
+      "sha256": "0409ca3429dc07fe601d0c336b5f8120a791bb0977059ddfa3aff8c07d85fbfd"
+    },
+    "benchmarks/performance/analytic-aircraft.json": {
+      "bytes": 2858,
+      "mode": "0644",
+      "sha256": "f9890634bb428816906f8cce3294e1735e47980c5b4c138565ba5d78c6347f8a"
+    },
+    "benchmarks/performance/independent-worked-examples.json": {
+      "bytes": 3934,
+      "mode": "0644",
+      "sha256": "57009aff8044a574e065a2bc625be2db288ef8b3be62e7b7900719b8d3ed7524"
+    },
+    "benchmarks/performance/installed-capability-audit.json": {
+      "bytes": 31910,
+      "mode": "0644",
+      "sha256": "94c2618073863dbaaa34fa1ce8e01b7657d8e6928dc66e71fdd2823a1b28c769"
+    },
+    "benchmarks/performance/mit-b747-local-geometry.json": {
+      "bytes": 511,
+      "mode": "0644",
+      "sha256": "ed3c0b8a5de60eb9181be82624b9041a626bc0683623fd1b27e73481c2f6f538"
+    },
+    "benchmarks/performance/mit-b747-local.json": {
+      "bytes": 2323,
+      "mode": "0644",
+      "sha256": "e79cdd0fdeb19e269bec3284397075745012d4f1e24d519b8c1bfca62c6fc434"
+    },
+    "benchmarks/performance/playbook-page41.txt": {
+      "bytes": 1564,
+      "mode": "0644",
+      "sha256": "e00b48f6522dba0dea4cf722aa431bb0d0809ae5ac792ba97cba542b2a69696c"
+    },
+    "benchmarks/performance/research-recommendation.json": {
+      "bytes": 2010,
+      "mode": "0644",
+      "sha256": "e56727f5630d8adc910eed8e00731520e268584cc4e5fb7c7da4f0eebe9ea30c"
+    },
+    "benchmarks/performance/selection.json": {
+      "bytes": 1884,
+      "mode": "0644",
+      "sha256": "e3393cc48b90e77c112065822da38600bfcaac7322bb24750e31d564f4684422"
+    },
+    "benchmarks/performance/source-facts.json": {
+      "bytes": 6037,
+      "mode": "0644",
+      "sha256": "c2764bece5e5bd24f63536b34a8dab77f3dba941a3b5e93d01e7f8445bf1c1da"
+    },
+    "benchmarks/performance/source-index.json": {
+      "bytes": 4851,
+      "mode": "0644",
+      "sha256": "5bf4bdb59c795f03fde42fee320b33a9b4ed653628c82fff6bce02a3d65443e9"
+    }
+  },
+  "root_reported_registration_commit": "2682827",
+  "schema_version": 1,
+  "status": "PREPARED_WAITING_FINAL_GUIDE_EVIDENCE"
+}

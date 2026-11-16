@@ -1689,3 +1689,21 @@ declared geometry snapshot digests and label input freshness narrowly as
 current_declared_inputs; this calculator has no live CAD observer or implied
 native geometry validation. Preserve missing/out-of-envelope states in saved
 output. An optional explicit CLmax also invalidates/bounds level power results.
+
+
+## 2026-11-16 - Accept36's reproducible bounded subset
+
+Accept actual saved/replayed mathematical force/power and documented MIT local
+static-reference cases after independent1e−12 arithmetic comparisons,17focused
+checks and the429-test three-runtime matrix pass. Preserve missing CLmax and
+unrelated B747 performance data as missing, with out-of-envelope predictions
+withheld. Actual current-input inspection demonstrates selective invalidation;
+an unchanged missing study never becomes available because its fingerprint is
+current. Fixed-source derivative translations do not update with unrelated
+performance atmosphere changes.
+
+Keep arithmetic/source review, actual public local calculation, portable tests,
+native integrations and physical checks separate. No native solver or GUI gate
+is implied by this task. Source/release/preferences and strict vendor seal pass.
+Finalize bounded archive, then proceed37 without selecting an engine family
+or inventing operational parameters.

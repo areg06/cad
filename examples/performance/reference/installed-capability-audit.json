@@ -1,0 +1,843 @@
+{
+  "accepted_record_hash_audits": [
+    {
+      "accepted_numerical_status": "not_run",
+      "artifact_files": 22,
+      "case_directory": "examples/vspaero/reference",
+      "input_files": 4,
+      "main_artifact": {
+        "bytes": 11572,
+        "mode": "0644",
+        "sha256": "891641c7dd87fe571ba7dfc9da9b545ab42cd5ca27f42833285d8858e58d93ff"
+      },
+      "record_state": "completed",
+      "result_receipt": {
+        "bytes": 7939,
+        "mode": "0600",
+        "sha256": "337975663703373bc185175b38145c4792008ceaab53e9c055260046164c1c10"
+      },
+      "scope": "Read-only identity/inventory audit; no new solver/API/parse-mesh execution",
+      "status": "PASS_HASH_IDENTITY_AUDIT",
+      "verified_input_artifact_bytes": 978946
+    },
+    {
+      "accepted_numerical_status": "not_run",
+      "artifact_files": 22,
+      "case_directory": "examples/vspaero/project",
+      "input_files": 4,
+      "main_artifact": {
+        "bytes": 11735,
+        "mode": "0644",
+        "sha256": "8ab19b8a0e9ef505b44226a1d7498d9f44ddcdaf933c66f1f1efba8b6607a02e"
+      },
+      "record_state": "completed",
+      "result_receipt": {
+        "bytes": 7956,
+        "mode": "0600",
+        "sha256": "ff28801eeb1dd42c2d992561421dc19f7fe765d96047baf826346a10fa0e8086"
+      },
+      "scope": "Read-only identity/inventory audit; no new solver/API/parse-mesh execution",
+      "status": "PASS_HASH_IDENTITY_AUDIT",
+      "verified_input_artifact_bytes": 986566
+    },
+    {
+      "accepted_numerical_status": "passed",
+      "artifact_files": 21,
+      "case_directory": "examples/vspaero/asymmetric",
+      "input_files": 4,
+      "main_artifact": {
+        "bytes": 9874,
+        "mode": "0644",
+        "sha256": "645614b19ef46e51187e1cec8c422c79fbbc51bd259f225958e76355ec3b96cb"
+      },
+      "record_state": "completed",
+      "result_receipt": {
+        "bytes": 7119,
+        "mode": "0600",
+        "sha256": "79ce04f76efdc794f7c546e73e4caeba7f6e9bc795492e609d2ba8191e76c5b8"
+      },
+      "scope": "Read-only identity/inventory audit; no new solver/API/parse-mesh execution",
+      "status": "PASS_HASH_IDENTITY_AUDIT",
+      "verified_input_artifact_bytes": 825822
+    },
+    {
+      "accepted_numerical_status": "passed",
+      "artifact_files": 9,
+      "case_directory": "examples/airfoil-analysis/reference-4412",
+      "input_files": 4,
+      "main_artifact": {
+        "bytes": 21180,
+        "mode": "0644",
+        "sha256": "5c71dcba8922cfacbb309a073dad82bd2c1615a294a49a95dcf45e55ed5e93ca"
+      },
+      "record_state": "completed",
+      "result_receipt": {
+        "bytes": 5229,
+        "mode": "0600",
+        "sha256": "58eedcbcae9e72d8ea58900cd8b87814c58b5e6510c10e442a0f3650b166738d"
+      },
+      "scope": "Read-only identity/inventory audit; no new solver/API/parse-mesh execution",
+      "status": "PASS_HASH_IDENTITY_AUDIT",
+      "verified_input_artifact_bytes": 80893
+    },
+    {
+      "accepted_numerical_status": "passed",
+      "artifact_files": 12,
+      "case_directory": "examples/airfoil-analysis/project-0012-root",
+      "input_files": 4,
+      "main_artifact": {
+        "bytes": 35781,
+        "mode": "0644",
+        "sha256": "3e87b64838dd7726a591275096cd3a50282f6b4619b4de70de449a1456f1b267"
+      },
+      "record_state": "completed",
+      "result_receipt": {
+        "bytes": 6474,
+        "mode": "0600",
+        "sha256": "0524e54993a78c88e4bcd8c17c4a456a4a8c50e4d17ad881bd66512cabbe14a5"
+      },
+      "scope": "Read-only identity/inventory audit; no new solver/API/parse-mesh execution",
+      "status": "PASS_HASH_IDENTITY_AUDIT",
+      "verified_input_artifact_bytes": 103292
+    },
+    {
+      "accepted_numerical_status": "failed",
+      "artifact_files": 12,
+      "case_directory": "examples/airfoil-analysis/underiterated-4412",
+      "input_files": 4,
+      "main_artifact": {
+        "bytes": 21603,
+        "mode": "0644",
+        "sha256": "9ad16b54a8055aea9cb5b542598289539849074575f70c165a9b2fb181913a23"
+      },
+      "record_state": "completed",
+      "result_receipt": {
+        "bytes": 5732,
+        "mode": "0600",
+        "sha256": "c239db09577800e57be08370212153235e24669e11c7ef27478e35123dfbfe26"
+      },
+      "scope": "Read-only identity/inventory audit; no new solver/API/parse-mesh execution",
+      "status": "PASS_HASH_IDENTITY_AUDIT",
+      "verified_input_artifact_bytes": 94787
+    },
+    {
+      "accepted_numerical_status": "passed",
+      "artifact_files": 7,
+      "case_directory": "examples/cfd-runtime-comparison/cohorts/O2/euler2d/job",
+      "input_files": 7,
+      "main_artifact": {
+        "bytes": 169186,
+        "mode": "0644",
+        "sha256": "8d38dadeac9d3e5e1082f9b29e98527b541a4db5f27c5a4f889803976accd950"
+      },
+      "record_state": "completed",
+      "result_receipt": {
+        "bytes": 6306,
+        "mode": "0600",
+        "sha256": "c52577594e156dee92ac9895d97bf5eec32b00f94a2b79beed5f7a8909a22125"
+      },
+      "scope": "Read-only identity/inventory audit; no new solver/API/parse-mesh execution",
+      "status": "PASS_HASH_IDENTITY_AUDIT",
+      "verified_input_artifact_bytes": 803304
+    },
+    {
+      "accepted_numerical_status": "failed",
+      "artifact_files": 11,
+      "case_directory": "examples/cfd-wing/attempts/m6-convergence-01/jobs/b94d0f9a-ff86-451e-957c-c7b8a7bb95de",
+      "input_files": 8,
+      "main_artifact": {
+        "bytes": 14404,
+        "mode": "0644",
+        "sha256": "c589c71b253e1ef4f7078bb7462236683bed085c71a8467445ce0c10db1fe85a"
+      },
+      "record_state": "completed",
+      "result_receipt": {
+        "bytes": 7575,
+        "mode": "0600",
+        "sha256": "403076a621b1dc67f7f8b35c8884ff1932ef8a20f71c66caa6d53e80406fb8bc"
+      },
+      "scope": "Read-only identity/inventory audit; no new solver/API/parse-mesh execution",
+      "status": "PASS_HASH_IDENTITY_AUDIT",
+      "verified_input_artifact_bytes": 10480722
+    }
+  ],
+  "critical_interpretation_limits": [
+    "VSPAERO numerical_status/stability_qualification means only the last two recorded wake CL values differ<=.001. It does not mean aerodynamic static or dynamic stability; zero-lift one-sample points correctlyremainnot_run.",
+    "VSPAERO reference/project onlyalpha0/4; asymmetry fixture onlyalpha4. Two-point secants are mathematicallycomputable but are not captured verified local derivatives, mesh/wake-converged slope or aircraft stability.",
+    "VSPAERO Xcg/Ycg/Zcg are explicit aerodynamic moment-referencecoordinates rootedatquarterchord, not actual assemblymassCG. Singlethin-wing geometry excludes body/tail/propulsion/control interactions.",
+    "VSPAERO CDo is an empirical correction; CDi and CDiw are alternative reported induced definitions and must not be added. CDtot is not an evidenced full-aircraft dragpolar.",
+    "XFOIL cm_c4 is isolated2D quarterchord coefficient; sectioncl_alpha/secants cannot be promoted to aircraftCL_alpha or Cm_alpha. Missing nonconvergedrows staymissing; highest requested/convergedcl is not justifiedaircraftCLmax.",
+    "SU2 history coefficient stability is an iteration convergence screen, not derivative with respecttoalpha/beta/rate. Existing source-boundcases keepAoAfixed and cannot establish derivatives;M6longsteadyFAIL densityfloor andofficialshortregressionFAIL remain visible.",
+    "No selected adapter captures control-effectiveness/lateral-directional/dynamic derivatives or complete-aircraft trim/stall. Native source capability alone is not acceptanceevidence for an implemented adapter path."
+  ],
+  "current_selected_runtime_file_hash_audit": [
+    {
+      "bytes": 24380904,
+      "file": ".deps/OpenVSP-3.56.0-MacOS/python/openvsp/openvsp/_vsp.so",
+      "matches_accepted_pin": true,
+      "mode": "0755",
+      "selected_runtime": "OpenVSP3.56.0/VSPAERO7.2.2",
+      "sha256": "d0be068b660c7bc7559f074fc03a7e192ec2c86168eb34499a811980f1da220a"
+    },
+    {
+      "bytes": 1255729,
+      "file": ".deps/OpenVSP-3.56.0-MacOS/python/openvsp/openvsp/vsp.py",
+      "matches_accepted_pin": true,
+      "mode": "0644",
+      "selected_runtime": "OpenVSP3.56.0/VSPAERO7.2.2",
+      "sha256": "1cd04d85bc980e6320699bfe56b73931972c7da34cfbd5f4d6f0f6d3945a419f"
+    },
+    {
+      "bytes": 1411304,
+      "file": ".deps/OpenVSP-3.56.0-MacOS/vspaero",
+      "matches_accepted_pin": true,
+      "mode": "0755",
+      "selected_runtime": "OpenVSP3.56.0/VSPAERO7.2.2",
+      "sha256": "fcacfe7ce76d1533307bcfd49bb9ddbdc22fc43b7d8940e3ce4d51b0cdf07739"
+    },
+    {
+      "bytes": 744104,
+      "file": ".deps/xfoil-6.996-arm64/bin/xfoil",
+      "matches_accepted_pin": true,
+      "mode": "0755",
+      "selected_runtime": "XFOIL source6.996/banner7.00",
+      "sha256": "81ae2857e49c4c80ca20b13a38ce0576ac469a9554746c6516a092160f7d5f89"
+    },
+    {
+      "bytes": 9642168,
+      "file": ".deps/su2-8.6.0-arm64/prefix/bin/SU2_CFD",
+      "matches_accepted_pin": true,
+      "mode": "0755",
+      "selected_runtime": "SU2v8.6.0 defaultO2 arm64 serial",
+      "sha256": "2686b8064c02a4de21f67fe23f9a4b11a71cfb3d02a6801943bb809a370291b8"
+    }
+  ],
+  "installed_saved_API_probe": {
+    "StabilityCalcFlag_present": false,
+    "UnsteadyType": {
+      "default": [
+        0
+      ],
+      "documentation": "Stability and control mode enum.",
+      "type": 1
+    },
+    "note": "The real selected API names UnsteadyType as the stability/control enum; current worker uses defaults and saved native setups have type0. Do not invent a StabilityCalcFlag API or claim a dedicated derivative result from this run.",
+    "solver_version_query_exit_code": 1,
+    "source": "tmp/prompt25/final-runtime-probe/probe.json",
+    "status": "PASS"
+  },
+  "main_conclusion": "No currently integrated/persisted XFOIL,VSPAERO or SU2 adapter output establishes aircraft stability derivatives, aircraftCLmax,trim or complete-aircraft performance. Use separately sourced documented analytic coefficients for the bounded36calculator.",
+  "new_actions": {
+    "API_processes": 0,
+    "apps": 0,
+    "builds": 0,
+    "native_probes": 0,
+    "process_queries": 0,
+    "product_or_docs_edits": 0,
+    "renders": 0,
+    "signals": 0,
+    "solver_runs": 0,
+    "tests": 0,
+    "web_requests": 0
+  },
+  "primary_sources_already_pinned_no_newnetwork_needed": [
+    "https://github.com/OpenVSP/OpenVSP/blob/OpenVSP_3.56.0/src/vsp_aero/Solver/vspaero.C",
+    "https://github.com/OpenVSP/OpenVSP/blob/OpenVSP_3.56.0/src/vsp_aero/Solver/VSP_Solver.C",
+    "https://github.com/OpenVSP/OpenVSP/blob/OpenVSP_3.56.0/examples/scripts/TestAnalysisVSPAERO.vspscript",
+    "https://web.mit.edu/drela/Public/web/xfoil/xfoil_doc.txt",
+    "https://github.com/su2code/SU2/tree/v8.6.0/TestCases"
+  ],
+  "prompt": 36,
+  "reusable_provenance_staleness_apis": [
+    {
+      "apis": [
+        "canonical(data)",
+        "digest(data)",
+        "GeometryStamp",
+        "MeshStamp",
+        "InputFile",
+        "QuantityInput",
+        "JobSpec.fingerprint",
+        "JobSpec.settings_digest",
+        "freshness(spec,geometry,settings)"
+      ],
+      "module": "domain.jobs",
+      "note": "Fingerprint binds all capturedinputs; settingsdigest excludes job/case/geometry identity but includes referencedinputs. Require all performanceinputs and externalcurves/sourcehashes, not just geometry."
+    },
+    {
+      "apis": [
+        "file_digest(path,limit)",
+        "read_json(path)",
+        "write_json(path,data)",
+        "JobStore.note_geometry(stamp)",
+        "JobStore.note_settings(case_id,settings_digest)"
+      ],
+      "module": "adapters.job_store",
+      "note": "Immutablehashinventory and explicitlivecontext; stale onweight/CG/propulsion/curve/atmosphere changes aswellasgeometry."
+    },
+    {
+      "apis": [
+        "load_study(directory)",
+        "source_status(study,current=(),unknown=())",
+        "settings_status(study)",
+        "comparison(studies,normalize_to_first=False)"
+      ],
+      "module": "adapters.analysis_results",
+      "note": "Read-onlyacceptedreceipt/artifact verifier; savedhistoricalgeometry isnot currentwithoutliveoracle. Existingoverlay rejects2D/3Dmixing andneverguessesaxis/momentoriginconversion."
+    },
+    {
+      "apis": [
+        "validate_accepted(spec,record,receipt)"
+      ],
+      "module": "workers.contracts",
+      "note": "Acceptedcompleted isseparatefromnumericalpassed andphysicalnot_validated. Analyticcalculator shouldpersist method/source/version andrawinputs+recomputedoutput, without fabricatingnativeexecution."
+    },
+    {
+      "apis": [
+        "AircraftAssembly.to_dict()/from_dict()",
+        "mass_balance(assembly)",
+        "assembly_store.read_record(path,*,native=None)"
+      ],
+      "module": "domain.assembly/adapters.assembly_store",
+      "note": "IndependentassemblyUUID/revision/nativepairedhash; mass provenance/missinglist mustremainvisible. Do not equateillustrativeassembly withselectedwingaerogeometry."
+    }
+  ],
+  "schema_version": 1,
+  "selected_adapter_dedicated_stability_derivatives": [],
+  "selected_versions": {
+    "OpenVSP": "3.56.0",
+    "SU2": "8.6.0;7048fd35f56d4bf52e586429d6746a36a10255f8",
+    "VSPAERO": "7.2.2",
+    "XFOIL": "source6.996; FortranF5.2 banner7.00"
+  },
+  "source_hash_inventory": {
+    "benchmarks/cfd-wing/source.cfg": {
+      "bytes": 12146,
+      "mode": "0644",
+      "sha256": "f0f81240d05730b51c36575991c864733ed2243e7a69008b07203ebe119d9f58"
+    },
+    "benchmarks/su2-reference/regression-roe.cfg": {
+      "bytes": 3132,
+      "mode": "0644",
+      "sha256": "2592a85c04e0039f95b9c282401281efb82b2ca8a8bd5cca8a7f86b35d50a882"
+    },
+    "docs/cfd-quality.md": {
+      "bytes": 14443,
+      "mode": "0644",
+      "sha256": "e2e1a04d47d6f78545087bcf813d9050e88e2fa8d167f1bd02465041e46d3225"
+    },
+    "docs/evidence/prompt24-dependency.json": {
+      "bytes": 827,
+      "mode": "0644",
+      "sha256": "0cb70be37d65e7bf36b0d9aa6542f8249f1455193805a76255d247f735e63af0"
+    },
+    "docs/evidence/prompt25-dependency.json": {
+      "bytes": 2064,
+      "mode": "0644",
+      "sha256": "e51f855bcd4a798cc6c6c6605c1f57eae2c13874707d39defcf168e456e3282a"
+    },
+    "docs/evidence/prompt25-vspaero.json": {
+      "bytes": 51416,
+      "mode": "0644",
+      "sha256": "394d31fe909771433150ba489d238bf52886c83997e2d5feddcf30f1997a15f3"
+    },
+    "docs/isolated-airfoil-analysis.md": {
+      "bytes": 11036,
+      "mode": "0644",
+      "sha256": "150c0a2d058e8a65d6b167195a85f64484196ba864971bc8a40025ddfd7ec05a"
+    },
+    "docs/openvsp-vspaero.md": {
+      "bytes": 11348,
+      "mode": "0644",
+      "sha256": "a004858698982049045a019a96855d470b494b534dd176104204f48ad3f3d124"
+    },
+    "docs/su2-reference.md": {
+      "bytes": 11392,
+      "mode": "0644",
+      "sha256": "47e79dc64db49f1655d4ba834fffc7d9ff3e3af7d99ed57b09917b07470ee89f"
+    },
+    "src/aeroworkbench/adapters/analysis_results.py": {
+      "bytes": 20466,
+      "mode": "0644",
+      "sha256": "5274c4fc5d98f062365e0ab0d47a2a5bd7f5ab713c43a6683742290baa5ac8be"
+    },
+    "src/aeroworkbench/adapters/assembly_store.py": {
+      "bytes": 3355,
+      "mode": "0644",
+      "sha256": "a89420b1ad3b2dfc760db995d000934d12574ba31ef4372ce6aec6feb5108dcf"
+    },
+    "src/aeroworkbench/adapters/job_store.py": {
+      "bytes": 14528,
+      "mode": "0644",
+      "sha256": "4a1ab914078a7a98d12863f85dbf75581cc581b96d8d62be8926f32d1cc19957"
+    },
+    "src/aeroworkbench/adapters/openvsp.py": {
+      "bytes": 12409,
+      "mode": "0644",
+      "sha256": "bceb210dc595307229df1c5f1363f1b2b0501c371fef0a9c958d41a92dd12587"
+    },
+    "src/aeroworkbench/adapters/su2.py": {
+      "bytes": 12373,
+      "mode": "0644",
+      "sha256": "ce9df285b78261c0a497a7fc83d39ae99e433fd13caa3f4e4d917644488a85f3"
+    },
+    "src/aeroworkbench/adapters/su2_bump.py": {
+      "bytes": 13419,
+      "mode": "0644",
+      "sha256": "037161d93cced58f8715467227c73e33c8f129b1d2810a77d9b24d5d3f6f076b"
+    },
+    "src/aeroworkbench/adapters/su2_bump_data.py": {
+      "bytes": 18143,
+      "mode": "0644",
+      "sha256": "2c4447f7788269191551d45613e724822f61f615eab78f8152e75b5487372e76"
+    },
+    "src/aeroworkbench/adapters/su2_data.py": {
+      "bytes": 28161,
+      "mode": "0644",
+      "sha256": "e2b907f6d664e3edf496215292aa2dc3d4c7fe29db8e607650b11e35709d157b"
+    },
+    "src/aeroworkbench/adapters/su2_wing.py": {
+      "bytes": 10906,
+      "mode": "0644",
+      "sha256": "83dcb22b3fe6caca81d0a686120982c3e07fd1c76cbfd67bd82ff96012fec732"
+    },
+    "src/aeroworkbench/adapters/su2_wing_data.py": {
+      "bytes": 13890,
+      "mode": "0644",
+      "sha256": "1f9b385ba83d332099105051ca6672340ff3c2bead1ff809cd5e85d6230d476c"
+    },
+    "src/aeroworkbench/adapters/xfoil.py": {
+      "bytes": 17882,
+      "mode": "0644",
+      "sha256": "59b05f096e2a7dce3c1a0ec81f0260f94d262d310b2a95ef695d265e20a8df58"
+    },
+    "src/aeroworkbench/domain/aerodynamics.py": {
+      "bytes": 3392,
+      "mode": "0644",
+      "sha256": "1023ddae2c935148f664be2334952b7c946cae95502e4cb2896ea8c4f78374c5"
+    },
+    "src/aeroworkbench/domain/airfoil_analysis.py": {
+      "bytes": 4626,
+      "mode": "0644",
+      "sha256": "eb9404caa5e93b88932ce6cc46c273f5b3488859336fdb6912c9692d31b80968"
+    },
+    "src/aeroworkbench/domain/assembly.py": {
+      "bytes": 20542,
+      "mode": "0644",
+      "sha256": "3e6729a3f716db7f7998dbc46418c9fe26ef8a8dbe6dbf450b8b5074b4c6daac"
+    },
+    "src/aeroworkbench/domain/jobs.py": {
+      "bytes": 9999,
+      "mode": "0644",
+      "sha256": "3d8d8da0388e6dec8ae6210d79d4317dc76ca321c971ee394dad90e559070005"
+    },
+    "src/aeroworkbench/workers/contracts.py": {
+      "bytes": 7323,
+      "mode": "0644",
+      "sha256": "a1123ef5031a7215e3179af8578824d96cc9b4f1ee09b5fa86aa7e8869870dca"
+    },
+    "src/aeroworkbench/workers/openvsp.py": {
+      "bytes": 23381,
+      "mode": "0644",
+      "sha256": "fbc8922d3a126d3fafe4f0f3ae5c90d8b3cd40fb764a743094a34bd2c82e5222"
+    },
+    "src/aeroworkbench/workers/xfoil.py": {
+      "bytes": 7916,
+      "mode": "0644",
+      "sha256": "81cfc7ba9de4c963d55e0ea008c4e288372a30f9258deb1660cab891af87d50c"
+    },
+    "tmp/prompt25/VSP_Solver.C": {
+      "bytes": 1554836,
+      "mode": "0644",
+      "sha256": "dd1cb4de5d395cb1b6b72aba49fb63402a712c44d6991a7f6c673bcbe5331abd"
+    },
+    "tmp/prompt25/final-runtime-probe/probe.json": {
+      "bytes": 10627,
+      "mode": "0600",
+      "sha256": "9703c4a32e01150530c1144504a8d1ce39c1a3cf5024c025d5f13f97b77e6098"
+    },
+    "tmp/prompt25/vspaero.C": {
+      "bytes": 339613,
+      "mode": "0644",
+      "sha256": "0f8175db14810499b6650c3841b01eade02efe22bc405a4c5d6d079144ebb17f"
+    },
+    "tmp/prompt36/playbook-page41.txt": {
+      "bytes": 1564,
+      "mode": "0644",
+      "sha256": "e00b48f6522dba0dea4cf722aa431bb0d0809ae5ac792ba97cba542b2a69696c"
+    }
+  },
+  "source_privacy": "Only selected projectsource/evidence andruntimefiledigests inspected; no unrelatedpersonalconfiguration/credentials recorded.",
+  "status": "READ_ONLY_CAPABILITY_AUDIT_COMPLETE",
+  "su2_observations": [
+    {
+      "accepted_numerical_status": "passed",
+      "adapter_id": "su2.supplied_euler2d",
+      "case_directory": "examples/cfd-runtime-comparison/cohorts/O2/euler2d/job",
+      "coefficient_fields": "2D history CL/CD/CMz;3D history CL/CD/CSF/CMx/CMy/CMz/CFx/CFy/CFz",
+      "dedicated_stability_derivatives": [],
+      "fixed_condition": "NACA0012 Mach.8/AoA1.25deg or ONERA M6 Mach.8395/AoA3.06deg/beta0; source configuration identities pinned",
+      "mode": "release_regression",
+      "physical_validation": "not_validated",
+      "release_regression_status": "pass",
+      "solver_version": "8.6.0;arm64;serial;sha256=2686b8064c02a4de21f67fe23f9a4b11a71cfb3d02a6801943bb809a370291b8",
+      "steady_status": "fail"
+    },
+    {
+      "accepted_numerical_status": "failed",
+      "adapter_id": "su2.supplied_euler3d",
+      "case_directory": "examples/cfd-wing/attempts/m6-convergence-01/jobs/b94d0f9a-ff86-451e-957c-c7b8a7bb95de",
+      "coefficient_fields": "2D history CL/CD/CMz;3D history CL/CD/CSF/CMx/CMy/CMz/CFx/CFy/CFz",
+      "dedicated_stability_derivatives": [],
+      "fixed_condition": "NACA0012 Mach.8/AoA1.25deg or ONERA M6 Mach.8395/AoA3.06deg/beta0; source configuration identities pinned",
+      "mode": "convergence",
+      "physical_validation": "not_validated",
+      "release_regression_status": "FAIL",
+      "solver_version": "8.6.0;arm64;serial;sha256=2686b8064c02a4de21f67fe23f9a4b11a71cfb3d02a6801943bb809a370291b8",
+      "steady_status": "FAIL"
+    }
+  ],
+  "supported_analytic_calculator_route_proposal": {
+    "existing_assembly_mass_input_limit": "AircraftAssembly mass_balance requires everycomponentmass; missingglobalmass/CG must remainUNAVAILABLE. Prototype propulsion mass is not thrust/power data. Illustrative uniformdensity or manualmass provenance remainsphysicallyunvalidated.",
+    "local_CG_convention_check": "FRD xpositiveforward andM_y noseuppositive. General momentreference shiftM_new=M_old-delta_r crossF. Withdelta_y=delta_z=0, Cm_alpha,new=Cm_alpha,old+(delta_x_forward/c_ref)*CZ_alpha. Do not substituteCL_alpha forCZ_alpha without anexplicit validated frame/linearization relation. This is reference/CGsensitivity, not trim or physicalaircraftstabilityvalidation.",
+    "mode": "Independent documented linear/parabolic input calculator; no new native solver selected",
+    "refusals": [
+      "UNAVAILABLE for missingrequiredweight/atmosphere/geometry/propulsion/aero provenance",
+      "UNAVAILABLE for dedicated solver derivatives inexistingadapters",
+      "rejectairfoil/singlewing/unconverged results as complete-aircraftcurve orCLmax",
+      "reject dynamic/control/lateral/trim/flutter claims",
+      "refuse or visiblymarkrequestedextrapolation;never extrapolatesilently",
+      "refuse pressure/reference/frame/angleunit/momentorigin/geometryrevision mismatches"
+    ],
+    "required_inputs": [
+      "explicit sourcedmass+gravity orweightN",
+      "sourcedatmosphere and declared speed/Mach/Re envelope",
+      "referencearea/chord/frame/geometryUUID+revision+digest",
+      "aerodynamiccurve/model coefficients withdocumentedconfiguration and physicalscope",
+      "available shaftpower/propulsive efficiency curves withsource and bounded speeds",
+      "explicit aerodynamicmomentreference and bodyFRD/noseuppitch convention",
+      "Cm_alpha,CZ_alpha perradian onlyforlocalCGsensitivity; justifiedaircraftCLmax optional"
+    ],
+    "supported_outputs": [
+      "wingweightloadingW/S andseparatemassloadingm/S",
+      "level-flightrequiredCL=W/(.5*rho*V^2*S)",
+      "drag fromexplicit linear/parabolic model within its documented bounds",
+      "shaftpowerrequired=D*V/eta, compared toexplicitavailablepowercurve without extrapolation",
+      "local fixed-configuration longitudinalCGreference transfer fromsourcedCm_alpha/CZ_alpha; no pitchtrim/control/dynamic/lateral claim",
+      "stall-speed formula onlywhenjustifiedaircraft-levelCLmax isexplicitly supplied"
+    ]
+  },
+  "vspaero_native_source_capability_separate_from_adapter": {
+    "admission": "NOT_AVAILABLE_IN_SELECTED_ADAPTER; new execution plan/API selection/complete convention+output parser/refcase verification would be required; no such job authorized or run in this audit.",
+    "facts": [
+      {
+        "fact": "Separate -stab finite-difference stability/control path and unsteady p/q/r paths exist in selected native source.",
+        "lines": "674-686,815-823,2851+"
+      },
+      {
+        "fact": "Static derivatives normalize alpha/beta perturbations to radians; p/r use b/(2V),q uses c/(2V); Mach has its own perturbation.",
+        "lines": "3329-3335"
+      },
+      {
+        "fact": "Source writes derivative coefficient tables and derived SM/X_np, but current adapter neither selects nor collects/parses/verifies a .stab result.",
+        "lines": "4010-4050,4265-4277"
+      },
+      {
+        "fact": "Separate unsteady .pstab/.qstab/.rstab outputs include combined(q+alpha_dot) and(r-beta_dot) quantities; these cannot be relabelled independent dynamic derivatives.",
+        "lines": "4340-4344,4535-4563"
+      }
+    ],
+    "primary_url": "https://github.com/OpenVSP/OpenVSP/blob/OpenVSP_3.56.0/src/vsp_aero/Solver/vspaero.C",
+    "source": "tmp/prompt25/vspaero.C; selected OpenVSP_3.56.0 source"
+  },
+  "vspaero_observations": [
+    {
+      "adapter_id": "openvsp.vspaero",
+      "case": "reference",
+      "dedicated_stability_derivatives": [],
+      "physical_validation": "not_validated",
+      "points": [
+        {
+          "CDtot": 0.010495103776,
+          "CLtot": 0.0,
+          "CMytot": 0.0,
+          "alpha_deg": 0,
+          "numerical_status": "not_run",
+          "stability_qualification": "one history sample; comparison unavailable"
+        },
+        {
+          "CDtot": 0.015974364643,
+          "CLtot": 0.29574100786,
+          "CMytot": 0.009270822408,
+          "alpha_deg": 4,
+          "numerical_status": "passed",
+          "stability_qualification": "last two recorded CL values only"
+        }
+      ],
+      "reference_geometry": {
+        "area_definition": "nominal projected span times mean root/tip chord before twist",
+        "area_m2": 50.0,
+        "frame": "openvsp_aft_right_up",
+        "mac_m": 3.0,
+        "moment_reference_m": [
+          0.75,
+          0,
+          0
+        ],
+        "span_m": 16.666666666666668
+      },
+      "result_families": [
+        "VSPAERO_History",
+        "VSPAERO_Load",
+        "VSPAERO_Polar"
+      ],
+      "saved_native_setup": {
+        "StallModel": 0,
+        "VSP_StabilityType": 0
+      },
+      "settings": {
+        "angles_deg": [
+          0,
+          4
+        ],
+        "span_nodes_per_section": 6,
+        "tess_w": 33,
+        "wake_iterations": 5,
+        "wake_nodes": 8
+      },
+      "solver_version": "7.2.2;sha256=fcacfe7ce76d1533307bcfd49bb9ddbdc22fc43b7d8940e3ce4d51b0cdf07739"
+    },
+    {
+      "adapter_id": "openvsp.vspaero",
+      "case": "project",
+      "dedicated_stability_derivatives": [],
+      "physical_validation": "not_validated",
+      "points": [
+        {
+          "CDtot": 0.01782061032,
+          "CLtot": 0.0,
+          "CMytot": 0.0,
+          "alpha_deg": 0,
+          "numerical_status": "not_run",
+          "stability_qualification": "one history sample; comparison unavailable"
+        },
+        {
+          "CDtot": 0.023520691141,
+          "CLtot": 0.332570323268,
+          "CMytot": 0.025035212006,
+          "alpha_deg": 4,
+          "numerical_status": "passed",
+          "stability_qualification": "last two recorded CL values only"
+        }
+      ],
+      "reference_geometry": {
+        "area_definition": "nominal projected span times mean root/tip chord before twist",
+        "area_m2": 0.176,
+        "frame": "openvsp_aft_right_up",
+        "mac_m": 0.1633333333333333,
+        "moment_reference_m": [
+          0.05,
+          0,
+          0
+        ],
+        "span_m": 1.1
+      },
+      "result_families": [
+        "VSPAERO_History",
+        "VSPAERO_Load",
+        "VSPAERO_Polar"
+      ],
+      "saved_native_setup": {
+        "StallModel": 0,
+        "VSP_StabilityType": 0
+      },
+      "settings": {
+        "angles_deg": [
+          0,
+          4
+        ],
+        "span_nodes_per_section": 6,
+        "tess_w": 33,
+        "wake_iterations": 5,
+        "wake_nodes": 8
+      },
+      "solver_version": "7.2.2;sha256=fcacfe7ce76d1533307bcfd49bb9ddbdc22fc43b7d8940e3ce4d51b0cdf07739"
+    },
+    {
+      "adapter_id": "openvsp.vspaero",
+      "case": "asymmetric",
+      "dedicated_stability_derivatives": [],
+      "physical_validation": "not_validated",
+      "points": [
+        {
+          "CDtot": 0.020547431475,
+          "CLtot": 0.222227626405,
+          "CMytot": -0.035138755838,
+          "alpha_deg": 4,
+          "numerical_status": "passed",
+          "stability_qualification": "last two recorded CL values only"
+        }
+      ],
+      "reference_geometry": {
+        "area_definition": "nominal projected span times mean root/tip chord before twist",
+        "area_m2": 0.176,
+        "frame": "openvsp_aft_right_up",
+        "mac_m": 0.1633333333333333,
+        "moment_reference_m": [
+          0.05,
+          0,
+          0
+        ],
+        "span_m": 1.1
+      },
+      "result_families": [
+        "VSPAERO_History",
+        "VSPAERO_Load",
+        "VSPAERO_Polar"
+      ],
+      "saved_native_setup": {
+        "StallModel": 0,
+        "VSP_StabilityType": 0
+      },
+      "settings": {
+        "angles_deg": [
+          4
+        ],
+        "span_nodes_per_section": 6,
+        "tess_w": 33,
+        "wake_iterations": 5,
+        "wake_nodes": 8
+      },
+      "solver_version": "7.2.2;sha256=fcacfe7ce76d1533307bcfd49bb9ddbdc22fc43b7d8940e3ce4d51b0cdf07739"
+    }
+  ],
+  "xfoil_observations": [
+    {
+      "accepted_numerical_status": "passed",
+      "adapter_id": "xfoil.isolated2d",
+      "case": "reference-4412",
+      "coefficient_references": {
+        "force_units": "dimensionless coefficients; no dimensional forces inferred",
+        "input_chord": 1,
+        "moment_reference_x": 0.25,
+        "moment_reference_y": 0,
+        "physical_chord_m": 1,
+        "pressure_x": "normalized input x (aft), not repaneled arclength"
+      },
+      "converged_angles_deg": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "dedicated_stability_derivatives": [],
+      "nonconverged_angles_deg": [],
+      "point_fields": [
+        "alpha_deg",
+        "cd",
+        "cd_pressure",
+        "cl",
+        "cm_c4",
+        "failure_reason",
+        "pressure",
+        "status"
+      ],
+      "requested_angles_deg": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "solver_version": "6.996;banner=7.00;sha256=81ae2857e49c4c80ca20b13a38ce0576ac469a9554746c6516a092160f7d5f89"
+    },
+    {
+      "accepted_numerical_status": "passed",
+      "adapter_id": "xfoil.isolated2d",
+      "case": "project-0012-root",
+      "coefficient_references": {
+        "force_units": "dimensionless coefficients; no dimensional forces inferred",
+        "input_chord": 1,
+        "moment_reference_x": 0.25,
+        "moment_reference_y": 0,
+        "physical_chord_m": 0.2,
+        "pressure_x": "normalized input x (aft), not repaneled arclength"
+      },
+      "converged_angles_deg": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dedicated_stability_derivatives": [],
+      "nonconverged_angles_deg": [],
+      "point_fields": [
+        "alpha_deg",
+        "cd",
+        "cd_pressure",
+        "cl",
+        "cm_c4",
+        "failure_reason",
+        "pressure",
+        "status"
+      ],
+      "requested_angles_deg": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "solver_version": "6.996;banner=7.00;sha256=81ae2857e49c4c80ca20b13a38ce0576ac469a9554746c6516a092160f7d5f89"
+    },
+    {
+      "accepted_numerical_status": "failed",
+      "adapter_id": "xfoil.isolated2d",
+      "case": "underiterated-4412",
+      "coefficient_references": {
+        "force_units": "dimensionless coefficients; no dimensional forces inferred",
+        "input_chord": 1,
+        "moment_reference_x": 0.25,
+        "moment_reference_y": 0,
+        "physical_chord_m": 1,
+        "pressure_x": "normalized input x (aft), not repaneled arclength"
+      },
+      "converged_angles_deg": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "dedicated_stability_derivatives": [],
+      "nonconverged_angles_deg": [
+        0,
+        1,
+        2
+      ],
+      "point_fields": [
+        "alpha_deg",
+        "cd",
+        "cd_pressure",
+        "cl",
+        "cm_c4",
+        "failure_reason",
+        "pressure",
+        "status"
+      ],
+      "requested_angles_deg": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "solver_version": "6.996;banner=7.00;sha256=81ae2857e49c4c80ca20b13a38ce0576ac469a9554746c6516a092160f7d5f89"
+    }
+  ]
+}

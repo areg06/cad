@@ -121,5 +121,10 @@ moment between differing analytic source and structural receiver grids, with
 passing native support reactions and [saved load figures](examples/load-transfer/README.md).
 Its initial rectangular-wing profile verifies static equilibrium; actual CFD
 coupling, structural accuracy and physical validation remain outside this gate.
+The [preliminary performance/static calculator](docs/performance-stability.md)
+adds sourced wing loading, bounded force/power balance and local CG sensitivity,
+with reproducible mathematical and documented MIT reference cases. Missing inputs,
+stale snapshots and out-of-envelope requests remain explicit; pitch trim and
+physical flight validity are unassessed.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

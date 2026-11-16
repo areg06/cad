@@ -1,0 +1,192 @@
+"""Compact I/O-only prompt36 archive closure; no recalculation or process work."""
+
+import hashlib
+import json
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/performance"
+RECEIPT = ROOT / "docs/evidence/prompt36-artifacts.json"
+
+
+def info(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Regular nonlinked archive file required")
+    raw = path.read_bytes()
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "mode": format(stat.S_IMODE(path.stat().st_mode), "04o")}
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x") as stream:
+        json.dump(data, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+
+
+def main():
+    if RECEIPT.exists() or (OUT / "inventory.json").exists() or (OUT / "README.md").exists():
+        raise ValueError("Fresh final archive metadata required")
+    before = {p.relative_to(OUT).as_posix(): info(p) for p in sorted(OUT.rglob("*")) if p.is_file()}
+    if len(before) != 28 or sum(e["bytes"] for e in before.values()) != 163926:
+        raise ValueError("Original28-file staging baseline differs")
+    staged = json.loads((OUT / "provenance/stage-copy-proof.json").read_text())
+    original = staged["original14casefiles_before"]
+    for name, expected in original.items():
+        if info(OUT / name) != expected:
+            raise ValueError("Original saved case changed")
+    current_before = {name: info(ROOT / name) for name in staged["current_sources_after"]}
+    if current_before != staged["current_sources_after"]:
+        raise ValueError("Frozen current calculation source changed")
+    evidence = sorted(p for p in (ROOT / "docs/evidence").glob("prompt36-*.json") if p != RECEIPT)
+    expected_names = {
+        "prompt36-acceptance.json", "prompt36-final-core-developer.json",
+        "prompt36-final-core-embedded.json", "prompt36-final-core-worker.json",
+        "prompt36-final-preservation.json", "prompt36-final-static.json",
+        "prompt36-focused-01.json", "prompt36-independent-review.json",
+        "prompt36-public-calculations.json", "prompt36-public-freshness.json",
+    }
+    if {p.name for p in evidence} != expected_names:
+        raise ValueError("Agreed final evidence inventory differs")
+    summaries = {}
+    for path in evidence:
+        data = json.loads(path.read_text())
+        if data["status"] != "PASS":
+            raise ValueError("Final evidence is notPASS")
+        summaries[path.name] = {k: data[k] for k in ("status", "tests_run", "failures", "errors", "skipped", "python_files", "macros") if k in data}
+    for environment in ("developer", "embedded", "worker"):
+        summary = summaries[f"prompt36-final-core-{environment}.json"]
+        if summary["tests_run"] != 429 or any(summary[k] for k in ("failures", "errors", "skipped")):
+            raise ValueError("Final429-test matrix differs")
+    preserve = json.loads((ROOT / "docs/evidence/prompt36-final-preservation.json").read_text())
+    if preserve["strict_deep_vendor_seal_exit_code"] != 0 or preserve["native_solver_jobs"] != 0 or preserve["GUI_launches"] != 0:
+        raise ValueError("Final analytic/no-native preservation evidence differs")
+    transfers = [(p, OUT / "evidence" / p.name) for p in evidence]
+    transfers.append((ROOT / "docs/performance-stability.md", OUT / "guide/performance-stability.md.txt"))
+    source_before = {str(s.relative_to(ROOT)): info(s) for s, _ in transfers}
+    copies = []
+    for source, target in transfers:
+        if target.exists():
+            raise ValueError("Retain existing archive file")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        expected = source_before[str(source.relative_to(ROOT))]
+        if info(target) != expected or info(source) != expected:
+            raise ValueError("Final evidence/guide byte-mode copy mismatch")
+        copies.append({"source": str(source.relative_to(ROOT)), "destination": target.relative_to(OUT).as_posix(), **expected})
+    source_after = {name: info(ROOT / name) for name in source_before}
+    if source_after != source_before or current_before != {name: info(ROOT / name) for name in current_before}:
+        raise ValueError("Evidence or source changed during final copy")
+    write(OUT / "provenance/final-copy-proof.json", {
+        "schema_version": 1, "status": "PASS",
+        "original28stagedfiles_before": before,
+        "original28stagedfiles_after": {name: info(OUT / name) for name in before},
+        "original14casefiles_preserved_exact_bytes_modes": True,
+        "original28stagedfiles_preserved_exact_bytes_modes": True,
+        "source_before": source_before, "source_after": source_after,
+        "copies": copies, "current_calculation_sources_before": current_before,
+        "current_calculation_sources_after": {name: info(ROOT / name) for name in current_before},
+        "classification": "analytic_preliminary_calculation; no native36 solver jobs",
+        "physical_validation": "not_validated",
+        "new_calculation_or_replay_performed": False,
+        "packaging_tests": 0, "packaging_native_actions": 0,
+        "packaging_apps": 0, "packaging_renders": 0,
+        "packaging_process_queries": 0, "packaging_process_signals": 0,
+        "private_configs_cache_credentials_or_full_thirdparty_documents_copied": False,
+    })
+    shutil.copy2(__file__, OUT / "provenance/final-packaging.py.txt")
+    (OUT / "README.md").write_text("""# Preliminary performance and local stability — PASS
+
+The documented bounded analytic subset is reproducible and convention-checked.
+These are **analytic calculations, not native solver runs**. Physical validation
+is not established, and declared input freshness is not observed live CAD status.
+
+- [Analytic aircraft inputs](analytic-aircraft/inputs.json) and
+  [saved results](analytic-aircraft/results.json): wing loading and bounded
+  linear-lift/parabolic-drag/shaft-power feasibility. Missing stability and CLmax
+  remain missing. Force/power feasibility is not pitch trim.
+- [MIT B747 local inputs](mit-b747-local/inputs.json) and
+  [saved results](mit-b747-local/results.json): documented fixed-control
+  longitudinal derivative/reference translation in equilibrium stability axes.
+  Absolute MAC-LE CG and fuselage incidence are unknown; no body-axis transform,
+  re-trim, speed continuation or dynamic/control response is inferred.
+
+Each original case retains its exact inputs, outputs, completion record and four
+historical calculation-source `.py.txt` copies. [Reference records](reference/README.md)
+retain the selected small source metadata, independent derivations, geometry
+snapshots, capability audit and declared inputs. Full third-party publications
+are not redistributed here. Existing XFOIL/VSPAERO/SU2 adapters provide no
+dedicated verified stability derivatives for these calculations.
+
+See [acceptance](evidence/prompt36-acceptance.json), the
+[exact guide snapshot](guide/performance-stability.md.txt),
+[public saved-case checks](evidence/prompt36-public-calculations.json) and
+[declared-input invalidation checks](evidence/prompt36-public-freshness.json).
+The current [project guide](../../docs/performance-stability.md) describes bounds,
+missing data, explicit justified aircraft CLmax and refusal of extrapolation.
+Changing weight, atmosphere, propulsion, coefficients, CG or geometry digest
+invalidates the relevant study fingerprints. Unknown current inputs stay unknown.
+
+Evidence records17 focused checks and429 tests PASS in each developer, embedded
+and isolated-worker environment. Those existing automated/SYNTHETIC and read-only
+checks are separate from this packaging operation. Final static251Python/37macro,
+release/preferences and strict deep vendor seal0 records are retained.
+No prompt36 native solver or GUI launch occurred; no figure is required.
+
+[Copy proofs](provenance/final-copy-proof.json) preserve all14 original case
+files and all28 staging files byte/mode exact, with source/evidence hashes before
+and after copying. `inventory.json` lists every other current archive file and
+excludes itself. The external [archive receipt](../../docs/evidence/prompt36-artifacts.json)
+records final counts and inventory SHA256. Packaging adds zero tests, calculations,
+replays, native/app/render actions or process queries/signals; no configs/caches,
+credentials, unrelated personal content or full third-party papers were copied.
+
+No aircraft CLmax is inferred from isolated/unconverged airfoil data. These
+results do not establish complete-aircraft pitch trim, dynamic or lateral/control
+stability, flutter clearance, a flight envelope, flight approval or physical safety.
+""")
+    for name, expected in before.items():
+        if info(OUT / name) != expected:
+            raise ValueError("Original staged file changed")
+    inventory = {p.relative_to(OUT).as_posix(): info(p) for p in sorted(OUT.rglob("*")) if p.is_file()}
+    write(OUT / "inventory.json", {"schema_version": 1, "self_excluded": "inventory.json", "files": inventory, "listed_files": len(inventory), "listed_bytes": sum(e["bytes"] for e in inventory.values())})
+    inventory_info = info(OUT / "inventory.json")
+    count, total = len(inventory) + 1, sum(e["bytes"] for e in inventory.values()) + inventory_info["bytes"]
+    if count > 2048 or total > 64 * 1024 * 1024:
+        raise ValueError("Final archive bound exceeded")
+    for name, expected in inventory.items():
+        if info(OUT / name) != expected:
+            raise ValueError("Final inventory byte/mode verification failed")
+    if source_after != {name: info(ROOT / name) for name in source_after} or current_before != {name: info(ROOT / name) for name in current_before}:
+        raise ValueError("Source changed before receipt publication")
+    write(RECEIPT, {
+        "schema_version": 1, "status": "PASS",
+        "kind": "Compact prompt36 analytic-study archive; I/O-only packaging",
+        "archive": "examples/performance",
+        "archive_files_including_inventory": count,
+        "archive_bytes_including_inventory": total,
+        "inventory": {"path": "examples/performance/inventory.json", **inventory_info},
+        "every_inventory_entry_bytes_modes_verified": True,
+        "original14casefiles_preserved_bytes_modes": True,
+        "original28stagedfiles_preserved_bytes_modes": True,
+        "current_calculation_sources_unchanged": True,
+        "small_reference_files": 12, "final_evidence_files": len(evidence),
+        "guide_snapshot": info(OUT / "guide/performance-stability.md.txt"),
+        "copy_proof": info(OUT / "provenance/final-copy-proof.json"),
+        "evidence_summaries": summaries,
+        "case_classifications": staged["case_record_inventory_checks"],
+        "root_reported_registration_commit": "2682827",
+        "native36_solver_jobs": 0, "native36_GUI_launches": 0,
+        "physical_validation": "not_validated",
+        "new_calculation_or_replay_performed": False,
+        "packaging_tests": 0, "packaging_native_actions": 0,
+        "packaging_apps": 0, "packaging_renders": 0,
+        "packaging_process_queries": 0, "packaging_process_signals": 0,
+        "privacy": "Only approved small JSON/text references, original cases, guide and evidence; no configuration/cache/credentials/private unrelated data/full thirdparty publication content copied",
+    })
+    print(json.dumps({"status": "PASS", "files": count, "bytes": total, "inventory_sha256": inventory_info["sha256"], "receipt_sha256": info(RECEIPT)["sha256"], "original14_and_stage28_preserved": True, "new_native_actions": 0, "tests": 0}))
+
+
+if __name__ == "__main__":
+    main()

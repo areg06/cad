@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "scope": "Prompt36 prospective primary-source research only",
+  "parent_selection_observed": "Parent approved MIT B747 local source derivative fixture and the equilibrium_stability_FRD convention before implementation.",
+  "benchmark_copy_candidates": [
+    "source-index.json",
+    "source-facts.json",
+    "independent-worked-examples.json",
+    "research-recommendation.json"
+  ],
+  "exclude_from_repo_or_distribution": [
+    "sources/",
+    "new-source-receipts.json"
+  ],
+  "proposed_bounded_subset": [
+    "Wing loading W/S from explicit SI weight and wing reference area.",
+    "Steady level CL_required, drag, required propulsive/shaft power and available thrust/power using supplied applicable curves or declared mathematical coefficients.",
+    "Single-condition longitudinal local static slope and pure longitudinal reference-CG sensitivity using source equilibrium_stability_FRD CZalpha/Cmalpha per rad."
+  ],
+  "state_policy_recommendation": [
+    "MISSING when needed inputs/provenance/CLmax are absent.",
+    "OUT_OF_DOMAIN or explicit extrapolation status outside supplied coefficient/propulsion/speed ranges; do not invent curves.",
+    "Keep steady force/power feasibility independent from unavailable pitch trim, dynamics and physical validation.",
+    "Invalidate saved results after any relevant weight/geometry/atmosphere/curve/propulsion/convention/source identity change.",
+    "Do not bind source stability-axis CG to bodyFRD assembly CG without an explicit audited transform and reference origin."
+  ],
+  "no_native_or_product_changes": true,
+  "source_selection_notes": {
+    "rejected_for_fixture": [
+      "MIT HW1 tail geometry case lacks explicit eta and is ambiguous about tail-arm convention for a faithful hNP reproduction.",
+      "CODELab static-margin example includes empirical power/stick-free corrections; not selected.",
+      "No need to mix larger aircraft-performance assumptions into the numerical static derivative fixture."
+    ]
+  }
+}

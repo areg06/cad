@@ -314,3 +314,20 @@ Portable412-test suites pass in developer3.13.0, embedded3.13.18 and worker3.13.
 static checks cover247Python/37macros. Standalone bundled Python uses-B plus
 PYTHONDONTWRITEBYTECODE=1. Original preferences/release pair remain byte/mode
 exact and strict deep vendor seal exits0. No physical-validation claim follows.
+
+
+## Prompt36 preliminary calculator observations
+
+The host-independent scalar calculator uses only the Python standard library;
+no runtime/dependency installation, native solver, FreeCAD GUI or heavy worker
+is required. Actual public CLI calculations save/replay two small declared
+reference cases. Existing VSPAERO7.2.2/XFOIL/SU2 adapters expose no verified
+dedicated stability derivatives; source-level engine features are separate from
+accepted adapter capability. No solver capability is inferred from the wake-CL
+check or isolated airfoil moments. See [method and limits](performance-stability.md).
+
+All429portable tests pass in developer3.13.0, embedded3.13.18 and worker3.13.0;
+scoped251Python/37macros Python3.10 grammar/Ruff checks pass. Standalone bundled
+Python uses-B and PYTHONDONTWRITEBYTECODE=1. Original release/preferences remain
+byte/mode exact; strict deep vendor seal exits0 after the matrix. Physical and
+dynamic/control/flight validity remain unestablished.

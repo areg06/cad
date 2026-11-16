@@ -1,0 +1,60 @@
+{
+  "aerodynamics": null,
+  "atmosphere": null,
+  "case_id": "b246bbb2-f9f6-5649-8d1e-2c8869eca4c1",
+  "cg_h": [
+    -0.05,
+    0.0,
+    0.05,
+    0.2079405345947594,
+    0.3,
+    0.4
+  ],
+  "cl_max": null,
+  "configuration": "MIT B747 source equilibrium; relative reference translations only",
+  "conventions": {
+    "alpha_unit": "rad",
+    "cg_coordinate": "aft_from_declared_origin_in_stability_x_over_cbar",
+    "moment_axes": "equilibrium_stability_FRD",
+    "performance_axes": "wind_lift_up_drag_aft",
+    "pitch_moment_positive": "nose_up"
+  },
+  "geometry": {
+    "area_m2": 511.0,
+    "mac_m": 8.324,
+    "representation": "declared_reference_geometry",
+    "source": {
+      "kind": "documented_reference",
+      "qualification": "MIT B747 local equilibrium-stability-axis source derivatives; derived nondimensional values, not new native or measured output",
+      "reference": "source-index.json:mit-lecture4.m lines4-15; mit-lecture4.pdf pp4-7,17-18; independent-worked-examples.json"
+    },
+    "source_geometry_sha256": "ed3c0b8a5de60eb9181be82624b9041a626bc0683623fd1b27e73481c2f6f538"
+  },
+  "geometry_revision_id": "6b628396-5be0-5b98-a9fe-d5b78daa7039",
+  "project_id": "34b98491-588f-50d5-bde3-396080a954ac",
+  "propulsion": null,
+  "schema_version": 1,
+  "speeds_m_s": [
+    235.9
+  ],
+  "stability": {
+    "CZ_alpha_per_rad": -4.920186986557391,
+    "Cm_alpha_per_rad": -1.023106312290922,
+    "Mach_reference": 0.8,
+    "alpha_reference_rad": 0.0,
+    "cg_max_h": 0.3,
+    "cg_min_h": -0.1,
+    "origin_description": "Original source referenceCG, defined h=0; absolute MAC-LE position and fuselage incidence unknown",
+    "reference_conditions": "Published trim: Mach0.8,40000ft,level flight, U0=235.9m/s; axes aligned with equilibrium velocity. Perturbation alpha=w/U0. Fixed derivatives; no re-trim.",
+    "reference_h": 0.0,
+    "scope": "complete_aircraft_fixed_configuration",
+    "source": {
+      "kind": "documented_reference",
+      "qualification": "MIT B747 local equilibrium-stability-axis source derivatives; derived nondimensional values, not new native or measured output",
+      "reference": "source-index.json:mit-lecture4.m lines4-15; mit-lecture4.pdf pp4-7,17-18; independent-worked-examples.json"
+    },
+    "speed_reference_m_s": 235.9
+  },
+  "units": "SI",
+  "weight": null
+}

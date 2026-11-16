@@ -1,0 +1,139 @@
+{
+  "input_sha256": "9396c19868402d84b58f8241874bd75fb57c9e49bec4dc8713675596506e20cf",
+  "limitations": [
+    "Declared preliminary inputs; physical validation not established.",
+    "Steady wings-level force/power feasibility is not pitch trim or flight approval.",
+    "Local fixed-control longitudinal static derivatives only; no dynamic response, lateral stability, controls, aeroelasticity or flutter clearance.",
+    "No automatic aircraft polar or CLmax inference from wing/airfoil/CFD results.",
+    "No extrapolated numerical predictions outside the declared envelope."
+  ],
+  "method": "preliminary.linear_parabolic/1",
+  "physical_validation": "not_validated",
+  "schema_version": 1,
+  "studies": {
+    "cg_sensitivity": {
+      "missing": [
+        "stability"
+      ],
+      "prediction": null,
+      "status": "MISSING_INPUTS"
+    },
+    "level_balance": {
+      "points": [
+        {
+          "Mach": 0.1,
+          "Re": 500000.0,
+          "extrapolation": false,
+          "prediction": {
+            "CD": 0.052000000000000005,
+            "drag_N": 6.500000000000001,
+            "dynamic_pressure_Pa": 62.5,
+            "excess_propulsive_power_W": 175.0,
+            "force_power_feasible": true,
+            "pitch_trim": "NOT_ASSESSED",
+            "propeller_efficiency": 0.8,
+            "propulsive_power_available_W": 240.0,
+            "propulsive_power_required_W": 65.00000000000001,
+            "required_CL": 0.8,
+            "required_alpha_rad": 0.2,
+            "shaft_power_available_W": 300.0,
+            "shaft_power_required_W": 81.25000000000001,
+            "stall_assessment": "NOT_ASSESSED_NO_CLMAX"
+          },
+          "speed_m_s": 10.0,
+          "status": "CALCULATED"
+        },
+        {
+          "Mach": 0.2,
+          "Re": 1000000.0,
+          "extrapolation": false,
+          "prediction": {
+            "CD": 0.022000000000000002,
+            "drag_N": 11.000000000000002,
+            "dynamic_pressure_Pa": 250.0,
+            "excess_propulsive_power_W": 19.99999999999997,
+            "force_power_feasible": true,
+            "pitch_trim": "NOT_ASSESSED",
+            "propeller_efficiency": 0.8,
+            "propulsive_power_available_W": 240.0,
+            "propulsive_power_required_W": 220.00000000000003,
+            "required_CL": 0.2,
+            "required_alpha_rad": 0.05,
+            "shaft_power_available_W": 300.0,
+            "shaft_power_required_W": 275.0,
+            "stall_assessment": "NOT_ASSESSED_NO_CLMAX"
+          },
+          "speed_m_s": 20.0,
+          "status": "CALCULATED"
+        },
+        {
+          "Mach": 0.3,
+          "Re": 1500000.0,
+          "extrapolation": false,
+          "prediction": {
+            "CD": 0.020395061728395062,
+            "drag_N": 22.944444444444446,
+            "dynamic_pressure_Pa": 562.5,
+            "excess_propulsive_power_W": -448.33333333333337,
+            "force_power_feasible": false,
+            "pitch_trim": "NOT_ASSESSED",
+            "propeller_efficiency": 0.8,
+            "propulsive_power_available_W": 240.0,
+            "propulsive_power_required_W": 688.3333333333334,
+            "required_CL": 0.08888888888888889,
+            "required_alpha_rad": 0.022222222222222223,
+            "shaft_power_available_W": 300.0,
+            "shaft_power_required_W": 860.4166666666666,
+            "stall_assessment": "NOT_ASSESSED_NO_CLMAX"
+          },
+          "speed_m_s": 30.0,
+          "status": "CALCULATED"
+        },
+        {
+          "Mach": 0.35,
+          "Re": 1750000.0,
+          "extrapolation": true,
+          "prediction": null,
+          "reasons": [
+            "Mach outside declared envelope",
+            "speed outside aerodynamic envelope",
+            "speed outside propulsion data; no extrapolation"
+          ],
+          "speed_m_s": 35.0,
+          "status": "OUT_OF_ENVELOPE"
+        },
+        {
+          "Mach": 0.05,
+          "Re": 250000.0,
+          "extrapolation": true,
+          "prediction": null,
+          "reasons": [
+            "speed outside aerodynamic envelope",
+            "speed outside propulsion data; no extrapolation",
+            "required lift outside linear-alpha envelope"
+          ],
+          "speed_m_s": 5.0,
+          "status": "OUT_OF_ENVELOPE"
+        }
+      ],
+      "status": "CALCULATED"
+    },
+    "stall_speed": {
+      "missing": [
+        "cl_max"
+      ],
+      "prediction": null,
+      "status": "MISSING_INPUTS"
+    },
+    "wing_loading": {
+      "status": "CALCULATED",
+      "wing_loading_N_m2": 50.0
+    }
+  },
+  "study_fingerprints": {
+    "cg_sensitivity": "e6b975166dee2a64eba6610412a664ad6ea775551212443add49c5d68663f995",
+    "level_balance": "54e2dece6128549ef785c60945b5e858edc4d00854bb79228576dfa1bda6e716",
+    "stall_speed": "e51aeed1ac537f1284aab73c07876409a917380a8c292981017325e7b86376a5",
+    "wing_loading": "f6b09f240259cc4e857d95411989cb3a38b3f4c6eb554a0669731a9ffea4481e"
+  }
+}

@@ -1,7 +1,7 @@
 # Bounded preliminary performance and static stability
 
-Prompt36 provides a small host-independent analytic calculator. Acceptance is
-pending the final saved-case replay and full regression matrix. It launches no
+Prompt36 **PASS** provides a small host-independent analytic calculator. Saved
+case replay and the full429-test matrix pass in all three environments. It launches no
 FreeCAD, aerodynamic solver or heavy worker. Inputs describe a fixed complete-
 aircraft configuration; numerical agreement verifies arithmetic, not a vehicle.
 
@@ -113,5 +113,8 @@ independent check uses `D=W CD/CL`. A250W variant has a20W deficit. These chosen
 constants, including the artificial constant atmosphere, are not a real aircraft.
 
 Focused arithmetic, refusal and persistence tests are distinct from native solver
-integration, manual UI observations and physical checks. Final acceptance and
-saved-case links are recorded after the full matrix completes.
+integration, manual UI observations and physical checks. All17focused checks and
+12public saved-case comparisons pass, alongside429tests in each runtime. Exact
+source/release/preferences and strict deep vendor seal checks pass. See
+[acceptance](evidence/prompt36-acceptance.json), [saved cases](../examples/performance/README.md)
+and [public invalidation evidence](evidence/prompt36-public-freshness.json).

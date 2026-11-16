@@ -1,0 +1,42 @@
+{
+  "acceptance": [
+    "independent hand force/power routes match",
+    "MIT dimensional-to-nondimensional conversion and CG shifts match declared source conventions",
+    "missing/invalid/stale/outside-envelope data cannot silently produce current predictions",
+    "saved inputs/results replay and bind exact implementation bytes"
+  ],
+  "arithmetic_tolerance": {
+    "absolute": 1e-12,
+    "qualification": "Floating arithmetic agreement only, not data uncertainty or physical accuracy",
+    "relative": 1e-12
+  },
+  "benchmarks": [
+    "independent-worked-examples.json",
+    "analytic-aircraft.json",
+    "mit-b747-local.json"
+  ],
+  "formulas": [
+    "q=rho*V^2/2; W/S; CL=W/(qS); alpha=(CL-CL0)/CLalpha; CD=CD0+kCL^2; D=qSCD",
+    "Pprop_required=D*V; Pshaft_required=Pprop_required/eta; Pprop_available=eta*Pshaft_available",
+    "Cm_alpha(h)=Cm_alpha_ref-(h-href)*CZ_alpha; h_neutral=href+Cm_alpha_ref/CZ_alpha",
+    "Vs=sqrt(2W/(rho*S*explicit_aircraft_CLmax)) only with independent CLmax justification/envelope"
+  ],
+  "invalidation": "Per-study dependency fingerprints plus global case/project/geometryrevision/configuration and implementation fence",
+  "kind": "Prospective bounded preliminary arithmetic acceptance",
+  "missing": "Display unmet per-study dependencies, no inferred numeric prediction",
+  "models": [
+    "linear lift/parabolic drag with same complete-aircraft wing-area reference",
+    "linear speed interpolation of shaft power and propeller efficiency",
+    "local fixed-control derivative translation in equilibrium stability axes"
+  ],
+  "native_solver_jobs_proposed": 0,
+  "out_of_envelope": "Keep query/reasons and no numerical prediction; no extrapolation",
+  "physical_validation": "not_validated",
+  "prerequisite": {
+    "commit": "558a66f",
+    "prompt": 35,
+    "status": "PASS"
+  },
+  "schema_version": 1,
+  "unrun_at_registration": true
+}

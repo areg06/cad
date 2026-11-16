@@ -1,0 +1,160 @@
+{
+  "archive": "examples/performance",
+  "archive_bytes_including_inventory": 429139,
+  "archive_files_including_inventory": 43,
+  "case_classifications": {
+    "analytic-aircraft": {
+      "input": {
+        "bytes": 2858,
+        "mode": "0600",
+        "sha256": "f9890634bb428816906f8cce3294e1735e47980c5b4c138565ba5d78c6347f8a"
+      },
+      "kind": "analytic_preliminary_calculation",
+      "method": "preliminary.linear_parabolic/1",
+      "new_calculation_or_replay_performed": false,
+      "physical_validation": "not_validated",
+      "record": {
+        "bytes": 864,
+        "mode": "0600",
+        "sha256": "b15cebfea309a23a26c1231d47127607fa3276ad0ebeece4e4cf9df5cb06e5d5"
+      },
+      "recorded_implementation_sha256": {
+        "adapters/preliminary_study.py": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c",
+        "domain/manifest.py": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d",
+        "domain/performance.py": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1",
+        "domain/validation.py": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+      },
+      "result": {
+        "bytes": 4934,
+        "mode": "0600",
+        "sha256": "1f0631832b85571dbe533c58f32baa640f15b211b12ac84335083d335a3e7aa0"
+      },
+      "study_statuses": {
+        "cg_sensitivity": "MISSING_INPUTS",
+        "level_balance": "CALCULATED",
+        "stall_speed": "MISSING_INPUTS",
+        "wing_loading": "CALCULATED"
+      }
+    },
+    "mit-b747-local": {
+      "input": {
+        "bytes": 2323,
+        "mode": "0600",
+        "sha256": "e79cdd0fdeb19e269bec3284397075745012d4f1e24d519b8c1bfca62c6fc434"
+      },
+      "kind": "analytic_preliminary_calculation",
+      "method": "preliminary.linear_parabolic/1",
+      "new_calculation_or_replay_performed": false,
+      "physical_validation": "not_validated",
+      "record": {
+        "bytes": 864,
+        "mode": "0600",
+        "sha256": "d88ad1919c8cc13001ad9e26db8f64c114af48718063efe62160610c92be41bb"
+      },
+      "recorded_implementation_sha256": {
+        "adapters/preliminary_study.py": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c",
+        "domain/manifest.py": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d",
+        "domain/performance.py": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1",
+        "domain/validation.py": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+      },
+      "result": {
+        "bytes": 4240,
+        "mode": "0600",
+        "sha256": "cb951f81a34005e0ef19fa76f3874e726bdd0b8a35a257416bcbd4c1064a3d8b"
+      },
+      "study_statuses": {
+        "cg_sensitivity": "CALCULATED",
+        "level_balance": "MISSING_INPUTS",
+        "stall_speed": "MISSING_INPUTS",
+        "wing_loading": "MISSING_INPUTS"
+      }
+    }
+  },
+  "copy_proof": {
+    "bytes": 19334,
+    "mode": "0644",
+    "sha256": "1b4fc4fbd0b4fc45a3d3669f492ca527956b216b41d7b119701f61a0c83aed07"
+  },
+  "current_calculation_sources_unchanged": true,
+  "every_inventory_entry_bytes_modes_verified": true,
+  "evidence_summaries": {
+    "prompt36-acceptance.json": {
+      "status": "PASS"
+    },
+    "prompt36-final-core-developer.json": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 429
+    },
+    "prompt36-final-core-embedded.json": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 429
+    },
+    "prompt36-final-core-worker.json": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 429
+    },
+    "prompt36-final-preservation.json": {
+      "status": "PASS"
+    },
+    "prompt36-final-static.json": {
+      "macros": 37,
+      "python_files": 251,
+      "status": "PASS"
+    },
+    "prompt36-focused-01.json": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 17
+    },
+    "prompt36-independent-review.json": {
+      "status": "PASS"
+    },
+    "prompt36-public-calculations.json": {
+      "status": "PASS"
+    },
+    "prompt36-public-freshness.json": {
+      "status": "PASS"
+    }
+  },
+  "final_evidence_files": 10,
+  "guide_snapshot": {
+    "bytes": 7650,
+    "mode": "0644",
+    "sha256": "23481e288141b7a8a4db6b1c3f4509ad5f730959b7a8727037405a6e0519c48e"
+  },
+  "inventory": {
+    "bytes": 7649,
+    "mode": "0644",
+    "path": "examples/performance/inventory.json",
+    "sha256": "8e6409e7f907ce7d962be1030a46a659a12aa59adb95879a3d1ec4cdc4ec0cf1"
+  },
+  "kind": "Compact prompt36 analytic-study archive; I/O-only packaging",
+  "native36_GUI_launches": 0,
+  "native36_solver_jobs": 0,
+  "new_calculation_or_replay_performed": false,
+  "original14casefiles_preserved_bytes_modes": true,
+  "original28stagedfiles_preserved_bytes_modes": true,
+  "packaging_apps": 0,
+  "packaging_native_actions": 0,
+  "packaging_process_queries": 0,
+  "packaging_process_signals": 0,
+  "packaging_renders": 0,
+  "packaging_tests": 0,
+  "physical_validation": "not_validated",
+  "privacy": "Only approved small JSON/text references, original cases, guide and evidence; no configuration/cache/credentials/private unrelated data/full thirdparty publication content copied",
+  "root_reported_registration_commit": "2682827",
+  "schema_version": 1,
+  "small_reference_files": 12,
+  "status": "PASS"
+}

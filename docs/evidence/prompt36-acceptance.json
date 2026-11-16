@@ -1,0 +1,96 @@
+{
+  "GUI_launches": 0,
+  "archive": "examples/performance; final receipt tracked separately",
+  "documented_case": {
+    "CZ_alpha_per_rad": -4.920186986557391,
+    "Cm_alpha_per_rad": -1.023106312290922,
+    "axes": "equilibrium stability FRD, not inferred fuselagebodyFRD",
+    "derived_neutral_reference_shift_chord": 0.2079405345947594,
+    "derived_reference_shift_m": 1.730897009966777,
+    "origin": "original sourceCG declared0; absolute MAC-LE origin and incidence unknown",
+    "qualification": "Independent derived reference translations, not published measured NP or new solver output; fixed source derivatives, no re-trim",
+    "reference": "MIT16.333 B747 dimensional source rows, source-index.json/source-facts.json"
+  },
+  "evidence_sha256": {
+    "docs/evidence/prompt36-final-core-developer.json": "2e763cb5489feaf9f20b07aa80170162f7127786807166967a7e09d4e62c6333",
+    "docs/evidence/prompt36-final-core-embedded.json": "bbc9f7dcb81bd1d75ec1fe5a52bdadc24779a2b362bfe055e1c8f4c602f695bb",
+    "docs/evidence/prompt36-final-core-worker.json": "be99ebe22ce8d4f148f12b3d3ab6a160a8289e9076f1f76abc4dc71bd2c59f55",
+    "docs/evidence/prompt36-final-preservation.json": "ebf459b78ba360cdb7775d16719b13c5a2b56c389f247142f653e623c61cb365",
+    "docs/evidence/prompt36-final-static.json": "6798a5dd6f2c5d8772c4e4696b4f23c77228e558ba1856e9f59d005486bfc555",
+    "docs/evidence/prompt36-focused-01.json": "6fd92abe765deb15748bada5f0d6dba040b4f2f42ce97223e3dceb57ee6d964b",
+    "docs/evidence/prompt36-independent-review.json": "19644073183f005e193a41a1b4c0d331cbbdd194f4bdb6acc6bbfb8590f62c09",
+    "docs/evidence/prompt36-public-calculations.json": "516f6c8cbc6f80ee17db6f3fb249ae7134bfe94da4c4557df633faa3bbb47655",
+    "docs/evidence/prompt36-public-freshness.json": "2fcb6a2439078a37c885c0c40c9fda0c7abb4224ac6633391f8e95c951484fba"
+  },
+  "execution_commit": "2682827",
+  "focused_tests": 17,
+  "freshness": "Dependency-specific declared current input snapshots; absent current ->unknown_stale; geometrydigest/revision/config changes invalidate all; liveCADnotobserved",
+  "gate": "Documented subset reproducible, bounded and convention-checked",
+  "implemented_subset": [
+    "wing loading from explicit weight/reference area",
+    "steady wings-level linear-lift/parabolic-drag force and shaft/propulsive power balance with declared speed interpolation",
+    "local fixed-control longitudinal reference-CG derivative sensitivity in equilibrium stability FRD axes",
+    "conditional stall formula only with explicit justified complete-aircraft CLmax/flow envelope"
+  ],
+  "kind": "Bounded analytic preliminary calculations; no native solver/UI/physical integration",
+  "limitations": [
+    "No actual aircraft polar/CLmax inferred from existing wing/airfoil/unconverged CFD",
+    "Conditional force/power feasibility is not pitch trim",
+    "Local static derivative translation not dynamic/control response, recomputed derivatives or re-trim",
+    "No extrapolated numerical predictions; missing or invalid provenance/units/frames refused",
+    "No fuselage/absoluteMAC/assemblyCG mapping or liveCAD observer",
+    "No aeroelastic/flutter/flight clearance"
+  ],
+  "matrix": [
+    {
+      "elapsed_s": 41.70571904198732,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 429
+    },
+    {
+      "elapsed_s": 40.70706054195762,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.18",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 429
+    },
+    {
+      "elapsed_s": 41.49125020799693,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 429
+    }
+  ],
+  "native_solver_jobs": 0,
+  "next_eligible_prompt": 37,
+  "persistence": "Exact source/input/result hashes, source snapshots, endsourcefence, recordlast, readonly algebra replay; oldfiles retained onrefusal",
+  "physical_validation": "not_validated",
+  "prerequisite": {
+    "commit": "558a66f",
+    "prompt": 35,
+    "status": "PASS"
+  },
+  "prompt": 36,
+  "public_independent_comparisons": 12,
+  "recorded_at_utc": "2026-11-16T19:26:23.007396+00:00",
+  "required_method_inputs": "Each study reports missing dependencies without numerical prediction; complete power calculation requires weight/atmosphere/reference geometry/aircraft aero and propulsion curves with provenance",
+  "selected_adapter_stability_derivatives": "none verified/exposed; inputderivatives explicitly sourced; nativeengine source capabilities not promoted",
+  "static": {
+    "grammar": "Python3.10",
+    "macros": 37,
+    "python_files": 251,
+    "ruff_format": "PASS",
+    "ruff_lint": "PASS",
+    "status": "PASS"
+  },
+  "status": "PASS"
+}

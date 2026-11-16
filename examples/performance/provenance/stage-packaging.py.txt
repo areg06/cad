@@ -1,0 +1,145 @@
+"""I/O-only analytic-study archive stage; no calculation/test/native launch."""
+
+import hashlib
+import json
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/performance"
+CASES = ("analytic-aircraft", "mit-b747-local")
+
+
+def info(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Regular nonlinked archive input required")
+    raw = path.read_bytes()
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "mode": format(stat.S_IMODE(path.stat().st_mode), "04o")}
+
+
+def canonical(data):
+    return json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x") as stream:
+        json.dump(data, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+
+
+def case_inventory():
+    result = {}
+    for case in CASES:
+        for p in sorted((OUT / case).rglob("*")):
+            if p.is_symlink():
+                raise ValueError("Linked analytic study refused")
+            if p.is_dir():
+                continue
+            result[p.relative_to(OUT).as_posix()] = info(p)
+    if len(result) != 14:
+        raise ValueError("Exactly14 original case files required")
+    return result
+
+
+def main():
+    if (OUT / "provenance").exists() or (OUT / "reference").exists():
+        raise ValueError("Fresh archive support directories required")
+    before = case_inventory()
+    cases = {}
+    current_sources = {}
+    for case in CASES:
+        base = OUT / case
+        record = json.loads((base / "record.json").read_text())
+        inputs = json.loads((base / "inputs.json").read_text())
+        result = json.loads((base / "results.json").read_text())
+        if (
+            record["kind"] != "analytic_preliminary_calculation"
+            or record["physical_validation"] != "not_validated"
+            or result["physical_validation"] != "not_validated"
+            or record["input_file_sha256"] != info(base / "inputs.json")["sha256"]
+            or record["result_file_sha256"] != info(base / "results.json")["sha256"]
+            or record["canonical_input_sha256"] != hashlib.sha256(canonical(inputs).encode()).hexdigest()
+            or result["input_sha256"] != record["canonical_input_sha256"]
+            or result["method"] != record["method"]
+        ):
+            raise ValueError("Analytic input/result/classification binding differs")
+        for name, digest in record["implementation_sha256"].items():
+            if info(base / "source" / (name + ".txt"))["sha256"] != digest:
+                raise ValueError("Frozen calculation source changed")
+            source = ROOT / "src/aeroworkbench" / name
+            current_sources[str(source.relative_to(ROOT))] = info(source)
+            if current_sources[str(source.relative_to(ROOT))]["sha256"] != digest:
+                raise ValueError("Current calculation source differs from saved source")
+        cases[case] = {
+            "record": info(base / "record.json"),
+            "input": info(base / "inputs.json"),
+            "result": info(base / "results.json"),
+            "kind": record["kind"],
+            "method": record["method"],
+            "physical_validation": record["physical_validation"],
+            "study_statuses": {k: v["status"] for k, v in result["studies"].items()},
+            "recorded_implementation_sha256": record["implementation_sha256"],
+            "new_calculation_or_replay_performed": False,
+        }
+    reference = ROOT / "benchmarks/performance"
+    sources = {}
+    for p in sorted(reference.rglob("*")):
+        if p.is_symlink():
+            raise ValueError("Linked reference source refused")
+        if p.is_dir():
+            continue
+        if p.suffix not in (".json", ".txt", ".md"):
+            raise ValueError("Only approved small JSON/text/README references allowed")
+        if p.stat().st_size > 131072:
+            raise ValueError("Reference exceeds small-record limit")
+        sources[p.relative_to(ROOT).as_posix()] = info(p)
+    copies = []
+    for name, expected in sources.items():
+        source = ROOT / name
+        target = OUT / "reference" / source.relative_to(reference)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        if info(target) != expected or info(source) != expected:
+            raise ValueError("Reference byte/mode copy mismatch")
+        copies.append({"source": name, "destination": target.relative_to(OUT).as_posix(), **expected})
+    after = case_inventory()
+    sources_after = {name: info(ROOT / name) for name in sources}
+    current_after = {name: info(ROOT / name) for name in current_sources}
+    if before != after or sources != sources_after or current_sources != current_after:
+        raise ValueError("Source or original case changed during archive preparation")
+    write(OUT / "provenance/stage-copy-proof.json", {
+        "schema_version": 1,
+        "status": "PREPARED_WAITING_FINAL_GUIDE_EVIDENCE",
+        "root_reported_registration_commit": "2682827",
+        "original14casefiles_before": before,
+        "original14casefiles_after": after,
+        "original14casefiles_preserved_exact_bytes_modes": True,
+        "case_record_inventory_checks": cases,
+        "current_sources_before": current_sources,
+        "current_sources_after": current_after,
+        "reference_sources_before": sources,
+        "reference_sources_after": sources_after,
+        "reference_copies": copies,
+        "guide_snapshot": "HELD until primary agent confirms final paragraphs/evidence",
+        "classification": "analytic_preliminary_calculation; no native36 solve exists",
+        "physical_validation": "not_validated",
+        "new_calculation_or_replay_performed": False,
+        "packaging_tests": 0,
+        "packaging_native_actions": 0,
+        "packaging_apps": 0,
+        "packaging_renders": 0,
+        "packaging_process_queries": 0,
+        "packaging_process_signals": 0,
+        "private_config_cache_credentials_thirdparty_documents_copied": False,
+    })
+    shutil.copy2(__file__, OUT / "provenance/stage-packaging.py.txt")
+    inventory = {p.relative_to(OUT).as_posix(): info(p) for p in sorted(OUT.rglob("*")) if p.is_file()}
+    if len(inventory) > 2048 or sum(i["bytes"] for i in inventory.values()) > 64 * 1024 * 1024:
+        raise ValueError("Archive stage exceeds bounds")
+    print(json.dumps({"status": "PREPARED_WAITING_FINAL_GUIDE_EVIDENCE", "files_current": len(inventory), "bytes_current": sum(i["bytes"] for i in inventory.values()), "original_case_files_preserved": len(before), "reference_files_copied": len(copies), "stage_proof_sha256": info(OUT / "provenance/stage-copy-proof.json")["sha256"], "new_native_actions": 0, "tests": 0}))
+
+
+if __name__ == "__main__":
+    main()

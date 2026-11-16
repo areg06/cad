@@ -1,0 +1,118 @@
+{
+  "input_sha256": "2538d041b9f045d03f8d8aef7aa3f7c6d95704fe372be0b15818d753f0d72e44",
+  "limitations": [
+    "Declared preliminary inputs; physical validation not established.",
+    "Steady wings-level force/power feasibility is not pitch trim or flight approval.",
+    "Local fixed-control longitudinal static derivatives only; no dynamic response, lateral stability, controls, aeroelasticity or flutter clearance.",
+    "No automatic aircraft polar or CLmax inference from wing/airfoil/CFD results.",
+    "No extrapolated numerical predictions outside the declared envelope."
+  ],
+  "method": "preliminary.linear_parabolic/1",
+  "physical_validation": "not_validated",
+  "schema_version": 1,
+  "studies": {
+    "cg_sensitivity": {
+      "neutral_point_h": 0.2079405345947594,
+      "neutral_point_in_declared_cg_range": true,
+      "neutral_point_m_aft_declared_origin": 1.730897009966777,
+      "neutral_point_status": "CALCULATED",
+      "origin_description": "Original source referenceCG, defined h=0; absolute MAC-LE position and fuselage incidence unknown",
+      "points": [
+        {
+          "extrapolation": false,
+          "h": -0.05,
+          "prediction": {
+            "Cm_alpha_per_rad": -1.2691156616187915,
+            "longitudinal_fixed_control_static": "stable",
+            "static_margin_reference_cbar": 0.2579405345947594
+          },
+          "status": "CALCULATED"
+        },
+        {
+          "extrapolation": false,
+          "h": 0.0,
+          "prediction": {
+            "Cm_alpha_per_rad": -1.023106312290922,
+            "longitudinal_fixed_control_static": "stable",
+            "static_margin_reference_cbar": 0.2079405345947594
+          },
+          "status": "CALCULATED"
+        },
+        {
+          "extrapolation": false,
+          "h": 0.05,
+          "prediction": {
+            "Cm_alpha_per_rad": -0.7770969629630525,
+            "longitudinal_fixed_control_static": "stable",
+            "static_margin_reference_cbar": 0.15794053459475937
+          },
+          "status": "CALCULATED"
+        },
+        {
+          "extrapolation": false,
+          "h": 0.2079405345947594,
+          "prediction": {
+            "Cm_alpha_per_rad": 0.0,
+            "longitudinal_fixed_control_static": "neutral",
+            "static_margin_reference_cbar": 0.0
+          },
+          "status": "CALCULATED"
+        },
+        {
+          "extrapolation": false,
+          "h": 0.3,
+          "prediction": {
+            "Cm_alpha_per_rad": 0.452949783676295,
+            "longitudinal_fixed_control_static": "unstable",
+            "static_margin_reference_cbar": -0.0920594654052406
+          },
+          "status": "CALCULATED"
+        },
+        {
+          "extrapolation": true,
+          "h": 0.4,
+          "prediction": null,
+          "status": "OUT_OF_ENVELOPE"
+        }
+      ],
+      "reference_Mach": 0.8,
+      "reference_alpha_rad": 0.0,
+      "reference_conditions": "Published trim: Mach0.8,40000ft,level flight, U0=235.9m/s; axes aligned with equilibrium velocity. Perturbation alpha=w/U0. Fixed derivatives; no re-trim.",
+      "reference_speed_m_s": 235.9,
+      "scope": "local fixed-derivative reference translation in equilibrium stability axes; no absolute MAC-LE origin, fuselage CG mapping, re-trim or speed/alpha continuation inferred",
+      "status": "CALCULATED"
+    },
+    "level_balance": {
+      "missing": [
+        "weight",
+        "atmosphere",
+        "aerodynamics",
+        "propulsion"
+      ],
+      "prediction": null,
+      "status": "MISSING_INPUTS"
+    },
+    "stall_speed": {
+      "missing": [
+        "weight",
+        "atmosphere",
+        "cl_max"
+      ],
+      "prediction": null,
+      "status": "MISSING_INPUTS"
+    },
+    "wing_loading": {
+      "missing": [
+        "weight"
+      ],
+      "prediction": null,
+      "status": "MISSING_INPUTS"
+    }
+  },
+  "study_fingerprints": {
+    "cg_sensitivity": "c7a8426d0eabc3e55b8caef08e9f1901be7795fa0ebfad8d634fa39508c0acc9",
+    "level_balance": "76baeb3e842cf36df9cd4bcf0c3f2805908e45f8b83fc0f1d8ce2282bd3566e9",
+    "stall_speed": "7e82a9ef2406f55ea7f7bc1c6b56b39753c3cf95b7a544ba05d48a62ce9985b7",
+    "wing_loading": "783281370395c2b0b8d0e5cfc52aa2053b7cad2ddf8327e5523286b6b92a37ba"
+  }
+}

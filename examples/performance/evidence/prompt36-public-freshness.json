@@ -1,0 +1,21 @@
+{
+  "changed_current_file_sha256": "b7592d9a0478e9b2af39f23b64ca79379f05093eb9eb2aa6797b0ba65eacd0d8",
+  "changed_freshness": {
+    "cg_sensitivity": "current_declared_inputs",
+    "level_balance": "stale",
+    "stall_speed": "stale",
+    "wing_loading": "stale"
+  },
+  "changed_parameter": "weight_N100->101",
+  "kind": "Actual public CLI inspection of saved analytic output against declared changed/unknown current inputs",
+  "native_jobs": 0,
+  "physical_validation": "not_validated",
+  "qualification": "Current CG fingerprint still has MISSING_INPUTS for stability; freshness never makes a missing study available. Live CAD not observed. Saved outputs were not rewritten.",
+  "status": "PASS",
+  "unknown_freshness": {
+    "cg_sensitivity": "unknown_stale",
+    "level_balance": "unknown_stale",
+    "stall_speed": "unknown_stale",
+    "wing_loading": "unknown_stale"
+  }
+}

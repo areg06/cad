@@ -1,0 +1,110 @@
+{
+  "GUI_actions": 0,
+  "arithmetic_tolerance": {
+    "absolute": 1e-12,
+    "relative": 1e-12
+  },
+  "cases": [
+    {
+      "directory": "examples/performance/analytic-aircraft",
+      "inputs_sha256": "f9890634bb428816906f8cce3294e1735e47980c5b4c138565ba5d78c6347f8a",
+      "record_sha256": "b15cebfea309a23a26c1231d47127607fa3276ad0ebeece4e4cf9df5cb06e5d5",
+      "results_sha256": "1f0631832b85571dbe533c58f32baa640f15b211b12ac84335083d335a3e7aa0"
+    },
+    {
+      "directory": "examples/performance/mit-b747-local",
+      "inputs_sha256": "e79cdd0fdeb19e269bec3284397075745012d4f1e24d519b8c1bfca62c6fc434",
+      "record_sha256": "d88ad1919c8cc13001ad9e26db8f64c114af48718063efe62160610c92be41bb",
+      "results_sha256": "cb951f81a34005e0ef19fa76f3874e726bdd0b8a35a257416bcbd4c1064a3d8b"
+    }
+  ],
+  "checks": [
+    {
+      "actual": 50.0,
+      "expected": 50.0,
+      "label": "wing loading",
+      "status": "PASS"
+    },
+    {
+      "actual": 11.000000000000002,
+      "expected": 11.000000000000002,
+      "label": "drag_N",
+      "status": "PASS"
+    },
+    {
+      "actual": 220.00000000000003,
+      "expected": 220.00000000000003,
+      "label": "propulsive_power_required_W",
+      "status": "PASS"
+    },
+    {
+      "actual": 275.0,
+      "expected": 275.0,
+      "label": "shaft_power_required_W",
+      "status": "PASS"
+    },
+    {
+      "actual": 240.0,
+      "expected": 240.0,
+      "label": "propulsive_power_available_W",
+      "status": "PASS"
+    },
+    {
+      "actual": 19.99999999999997,
+      "expected": 19.99999999999997,
+      "label": "excess propulsive power W",
+      "status": "PASS"
+    },
+    {
+      "actual": 0.2079405345947594,
+      "expected": 0.2079405345947594,
+      "label": "relative neutral shift chord",
+      "status": "PASS"
+    },
+    {
+      "actual": 1.730897009966777,
+      "expected": 1.730897009966777,
+      "label": "relative neutral shift m",
+      "status": "PASS"
+    },
+    {
+      "actual": -1.2691156616187915,
+      "expected": -1.2691156616187915,
+      "label": "Cm alpha at h=-0.05",
+      "status": "PASS"
+    },
+    {
+      "actual": -1.023106312290922,
+      "expected": -1.023106312290922,
+      "label": "Cm alpha at h=0.0",
+      "status": "PASS"
+    },
+    {
+      "actual": -0.7770969629630525,
+      "expected": -0.7770969629630525,
+      "label": "Cm alpha at h=0.05",
+      "status": "PASS"
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "label": "Cm alpha at h=0.2079405345947594",
+      "status": "PASS"
+    }
+  ],
+  "execution_commit": "2682827",
+  "freshness_basis": "explicit current inputs only; live CAD not observed",
+  "kind": "Actual public CLI analytic calculations and saved algebra replay; no solver/native/UI integration",
+  "native_solver_jobs": 0,
+  "physical_validation": "not_validated",
+  "public_evaluate_exit_codes": [
+    0,
+    0
+  ],
+  "public_inspect_exit_codes": [
+    0,
+    0
+  ],
+  "source_axes": "equilibrium stability FRD; h aft of declared sourceCG, not inferred absolute MAC-LE CG",
+  "status": "PASS"
+}
