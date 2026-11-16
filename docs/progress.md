@@ -3284,3 +3284,21 @@ only the expected leading-dot canonical target keys, additionally reject extra/
 duplicate rows by exact count. No expression-value relaxation, geometry/clearance
 target or native cap changes.17focused portable checks PASS; register49-source
 plan before07. Overall37 FAIL/fix in progress, next eligible37.
+
+Native07 refuses before host launch because the caller supplied an incorrect
+registered-plan SHA; raw failure preserved. No source/geometry action occurs.
+Native08 with the actual registered SHA **PASS** all3fresh phases: legacyZ/X
+recipes, actual seven-pair clearances, cached-invalid child negative+abort recovery,
+parameter/count/mass/pose/stale tests, derived inspection, save/reopen exact pattern
+and actual static3MF topology/scale. All49sources unchanged, owned groups absent,
+prefs exact and strict seal0. Getter Angle observedfloat360; exact named target
+paths now match. Expected negative request errors are retained, not new failures.
+
+Before final visual testing, static review restores the existing export-root
+symlink check on the base exports directory before making its new display child.
+Add portable and owned-native negative boundary checks; no user external path.
+Focused05 records one test assertion FAIL from macOS /var→/private/var alias;
+correct expected successful path to its canonical resolved form. Focused06 then
+18checks PASS. No geometry/tolerance/resource target change; register50-source
+plan and rerun the small native cohort before Terra actualUI. Overall37 pending
+final native/UI acceptance; next eligible37.

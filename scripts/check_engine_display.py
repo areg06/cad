@@ -27,6 +27,7 @@ EXTRA_SOURCES = (
     "benchmarks/engine-display/resource-admission-deferral.json",
     "benchmarks/engine-display/constraint-api.json",
     "benchmarks/engine-display/expression-api-observation.json",
+    "benchmarks/engine-display/export-root-guard.json",
 )
 
 

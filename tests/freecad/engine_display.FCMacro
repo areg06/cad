@@ -119,6 +119,19 @@ try:
     def export_case(doc):
         before = _source_fingerprint(doc)
         data = current()
+        exports_root = native_path.parent / "exports"
+        if not exports_root.exists() and not exports_root.is_symlink():
+            outside = work / "rejected-symlink-export-target"
+            outside.mkdir(exist_ok=False)
+            exports_root.symlink_to(outside,target_is_directory=True)
+            try:
+                unsafe = service.execute(ExportStaticDisplayCasing(expected_revision=data.revision.id))
+                assert unsafe.status == "error" and not list(outside.iterdir())
+            finally:
+                if exports_root.is_symlink():
+                    exports_root.unlink()
+            assert _source_fingerprint(doc) == before
+            report["export_symlink_negative"] = "PASS: owned exports symlink refused, target unchanged"
         failed = service.execute(ExportStaticDisplayCasing(
             expected_revision=data.revision.id,
             profile=PrinterProfile(build_volume_mm=(10,10,10)),

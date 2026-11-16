@@ -1,8 +1,10 @@
 """Display math, logical identities and boundary checks; native geometry is separate."""
 
 import math
+import tempfile
 import unittest
 from dataclasses import replace
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -31,6 +33,28 @@ from aeroworkbench.domain.validation import new_id
 
 
 class StaticDisplayTests(unittest.TestCase):
+    def test_static_export_rejects_exports_symlink_before_creating_child(self):
+        from aeroworkbench.adapters.freecad.engine_display import (
+            static_display_export_root,
+        )
+
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            project = folder / "project"
+            outside = folder / "outside"
+            project.mkdir()
+            outside.mkdir()
+            native = project / "source.FCStd"
+            native.write_bytes(b"SYNTHETIC no CAD")
+            (project / "exports").symlink_to(outside, target_is_directory=True)
+            doc = SimpleNamespace(FileName=str(native))
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                static_display_export_root(doc, new_id(), folder / "runtime")
+            self.assertEqual(list(outside.iterdir()), [])
+            (project / "exports").unlink()
+            result = static_display_export_root(doc, new_id(), folder / "runtime")
+            self.assertEqual(result, (project / "exports/static-display").resolve())
+
     def test_cached_shape_cannot_hide_an_owned_recipe_error_SYNTHETIC(self):
         from aeroworkbench.adapters.freecad.assembly import _validate_sleeve
 

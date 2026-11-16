@@ -85,6 +85,11 @@ def _source_fingerprint(doc):
     }
 
 
+def static_display_export_root(doc, assembly_id, runtime_root):
+    base = prepare_root(export_root(doc, assembly_id, runtime_root))
+    return prepare_root(base / "static-display")
+
+
 def style_display(doc, model):
     """Explicit setup; preserve normal GUI-saved view state on open."""
     parts = {p.id: p.name for p in model.parts}
@@ -339,9 +344,8 @@ class FreeCADEngineDisplay:
                 raise ValueError(
                     "Static casing does not fit the explicit print profile/wall rules"
                 )
-            root = prepare_root(
-                export_root(doc, model.id, self.backend.runtime().root)
-                / "static-display"
+            root = static_display_export_root(
+                doc, model.id, self.backend.runtime().root
             )
             target = root / ("STATIC_DISPLAY_CASING-" + new_id() + ".3mf")
             export = ExportPart(
