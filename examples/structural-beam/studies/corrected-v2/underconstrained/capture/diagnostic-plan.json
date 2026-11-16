@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "registered_utc": "2026-11-16T05:09:55.639447+00:00",
+  "kind": "prospective native negative structural fixtures",
+  "native_structural_runs_seen": 0,
+  "parent_positive_proposal_sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4",
+  "base": "The independently verified normal COARSE C3D20R deck,10elements/128nodes; unchanged geometry/material values/applied load/output requests unless explicitly removed below.",
+  "cases": {
+    "underconstrained": {
+      "transform": "Remove the complete *BOUNDARY keyword/data block; leave all other blocks unchanged.",
+      "known_setup_state": "FAIL: no displacement constraints, free rigid-body modes",
+      "expected_native_exit": "NOT_PREDICTED; record actual exit and any output/timeout"
+    },
+    "missing_material": {
+      "transform": "Remove complete *MATERIAL, *ELASTIC and *DENSITY blocks, retaining the *SOLID SECTION reference to the absent named material.",
+      "known_setup_state": "FAIL: no material definition for the solid section",
+      "expected_native_exit": "NOT_PREDICTED; record actual exit and diagnostics"
+    }
+  },
+  "admission": "Dedicated trusted diagnostic adapter only, separate from the normal structural adapter; finite exact input transformations are verified against this pinned plan. This is intentional invalid-setup testing, not a valid beam result.",
+  "publication_rule": "NEVER publish an accepted engineering result for either negative fixture, including native exit0. Record failed execution or invalid output separately. Numerical/physical success cannot follow from an invalid setup.",
+  "assertions": [
+    "The intended invalid setup is independently established before native launch.",
+    "One bounded monitored native child is observed and its actual execution/logs are retained.",
+    "The job reaches a terminal failure/timeout and has no accepted result.",
+    "Fresh owned solver/adapter/supervisor PID/group absence is checked after terminal state."
+  ],
+  "portable_complements": [
+    "Normal capture/deck verification refuses absent material, units/source and incomplete clamp.",
+    "Explicit SYNTHETIC nonzero/malformed/timeout seams are separate from native diagnostics."
+  ],
+  "resource_policy": {
+    "native_timeout_s": 30,
+    "parent_timeout_s": 50,
+    "sampled_native_memory_stop_bytes": 536870912,
+    "workfile_limit_bytes": 16777216,
+    "Darwin_pressure_required": 1,
+    "serial_only": true
+  },
+  "physical_validation": "not_validated",
+  "scope": "Diagnostic assertion PASS means invalid setups did not produce accepted results; it is never a successful physical beam solution."
+}

@@ -1,0 +1,205 @@
+{
+  "archive": "examples/structural-beam",
+  "bytes_excluding_inventory": 16619427,
+  "copied_accepted_case_replays": [
+    {
+      "acceptance_eligible": false,
+      "case": "attempts/coarse-02-legacy-unsafe",
+      "job_id": "72ceff2a-05e1-4991-9b95-2841f7873969",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298",
+      "profile": {
+        "acceptance_eligible": false,
+        "adapter_version": "1",
+        "mesh_family_sha256": null,
+        "qualification": "UNSAFE_LEGACY_COARSE_ZERO_STRAIN_MODE",
+        "status": "UNAVAILABLE"
+      },
+      "viewer_status": "UNAVAILABLE"
+    },
+    {
+      "acceptance_eligible": false,
+      "case": "studies/original-v1/coarse",
+      "job_id": "b644eb20-5706-4378-a6f3-8ea4d60f6457",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298",
+      "profile": {
+        "acceptance_eligible": false,
+        "adapter_version": "1",
+        "mesh_family_sha256": null,
+        "qualification": "UNSAFE_LEGACY_COARSE_ZERO_STRAIN_MODE",
+        "status": "UNAVAILABLE"
+      },
+      "viewer_status": "UNAVAILABLE"
+    },
+    {
+      "acceptance_eligible": false,
+      "case": "studies/original-v1/medium",
+      "job_id": "f1b15146-9aa7-4f7e-9919-cea0e08d62a3",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "d71a2da7d61a0bee60648918c8e80580ee87e6cc8302965614687e4dba441cba",
+      "profile": {
+        "acceptance_eligible": false,
+        "adapter_version": "1",
+        "mesh_family_sha256": null,
+        "qualification": "LEGACY_PROFILE_NOT_ELIGIBLE_FOR_ACCEPTANCE",
+        "status": "UNAVAILABLE"
+      },
+      "viewer_status": "UNAVAILABLE"
+    },
+    {
+      "acceptance_eligible": false,
+      "case": "studies/original-v1/fine",
+      "job_id": "acc11af5-22cb-4eb1-bc10-e16a873d3780",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "94194730a5da2b6703477205a7b190bc9569bd37843e0e1af549afad1ef404a3",
+      "profile": {
+        "acceptance_eligible": false,
+        "adapter_version": "1",
+        "mesh_family_sha256": null,
+        "qualification": "LEGACY_PROFILE_NOT_ELIGIBLE_FOR_ACCEPTANCE",
+        "status": "UNAVAILABLE"
+      },
+      "viewer_status": "UNAVAILABLE"
+    },
+    {
+      "acceptance_eligible": true,
+      "case": "studies/corrected-v2/coarse",
+      "job_id": "40c35aca-6f99-428f-bd6d-d596b4eab32c",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "d71a2da7d61a0bee60648918c8e80580ee87e6cc8302965614687e4dba441cba",
+      "profile": {
+        "acceptance_eligible": true,
+        "adapter_version": "2",
+        "mesh_family_sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc",
+        "qualification": "Corrected registered family only; no general rank claim",
+        "status": "PASS_SUPPORTED_PROFILE"
+      },
+      "viewer_status": "PASS"
+    },
+    {
+      "acceptance_eligible": true,
+      "case": "studies/corrected-v2/medium",
+      "job_id": "e522442f-c1c6-4199-bf3f-0604f385f2df",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "7cc2eebc97ac775342a72c6b4c2080039a4d888d4451de7799d7b6791cdd3beb",
+      "profile": {
+        "acceptance_eligible": true,
+        "adapter_version": "2",
+        "mesh_family_sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc",
+        "qualification": "Corrected registered family only; no general rank claim",
+        "status": "PASS_SUPPORTED_PROFILE"
+      },
+      "viewer_status": "PASS"
+    },
+    {
+      "acceptance_eligible": true,
+      "case": "studies/corrected-v2/fine",
+      "job_id": "2a321a89-a53c-4a81-96f3-e3dc2928b218",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "94194730a5da2b6703477205a7b190bc9569bd37843e0e1af549afad1ef404a3",
+      "profile": {
+        "acceptance_eligible": true,
+        "adapter_version": "2",
+        "mesh_family_sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc",
+        "qualification": "Corrected registered family only; no general rank claim",
+        "status": "PASS_SUPPORTED_PROFILE"
+      },
+      "viewer_status": "PASS"
+    }
+  ],
+  "copy_file_count": 613,
+  "copy_proof": {
+    "bytes": 198960,
+    "sha256": "42bd39cff1711b613a96ed253ea8a58898b728b29c8bcc0f0aa9a71fcc74a092"
+  },
+  "corrected_gate": {
+    "common_controls_verified": true,
+    "medium_fine_change_limit": 0.005,
+    "medium_fine_tip_relative_change": 0.0003194282511371561,
+    "negative_assertions_status": "PASS",
+    "physical_validation": "not_validated",
+    "positive_levels_complete": true,
+    "positive_status": "PASS",
+    "scope": "Three registered grids only; no order, Richardson, GCI, physical validation or strength allowable",
+    "status": "PASS"
+  },
+  "corrected_negative_assertions": [
+    {
+      "accepted_result_absent": true,
+      "assertion_status": "PASS",
+      "job_id": "d864c93c-5206-44ad-9ce3-d6cf77de1eff",
+      "mode": "underconstrained",
+      "outcome": "worker_publication_refusal_after_native_exit0"
+    },
+    {
+      "accepted_result_absent": true,
+      "assertion_status": "PASS",
+      "job_id": "1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd",
+      "mode": "missing_material",
+      "outcome": "native_error_output_detected_and_stopped"
+    }
+  ],
+  "excluded_owner_lock_count": 12,
+  "file_count_excluding_inventory": 616,
+  "final_archive": {
+    "bytes_excluding_inventory": 17232110,
+    "file_count_excluding_inventory": 630,
+    "inventory": {
+      "bytes": 124932,
+      "sha256": "54b2823d005c989d2d491bed0946694e1ba5cb7bf49ff50987af2a8cb86e8db3"
+    },
+    "new_native_solves": 0,
+    "plots": "3 PNGs; manual visual review PASS; exact source copies and monitored render retained",
+    "plots_verification": {
+      "bytes": 115721,
+      "sha256": "27027483c7dd265c54de2ff93dc76be8d596771e76b547577d7d8fd5a4e3bbb1"
+    },
+    "preplots_inventory": {
+      "bytes": 122799,
+      "sha256": "4805d2c0d828bd7bc09c0140904e5cddbb658e37d1ca7368a0e4cb4352c7d0c1"
+    },
+    "previous_archive_unchanged_except_authored_readme": true,
+    "readme": {
+      "bytes": 6765,
+      "sha256": "349dbe4bfebe4255bdd2578f4be77f4ade1ee4d0d8373649d9578770f519fb24"
+    },
+    "status": "PASS",
+    "total_bytes": 17357042,
+    "total_files": 631
+  },
+  "first_failure_retained": {
+    "error": "DAT data before a known requested header",
+    "error_type": "ValueError",
+    "state": "failed",
+    "status": "FAIL",
+    "terminal_reason": "adapter_exit_1",
+    "worker_error": {
+      "error": "DAT data before a known requested header",
+      "error_type": "ValueError"
+    }
+  },
+  "inventory": {
+    "bytes": 122799,
+    "sha256": "4805d2c0d828bd7bc09c0140904e5cddbb658e37d1ca7368a0e4cb4352c7d0c1"
+  },
+  "legacy_family_qualification": "FAIL; original scalar PASS preserved",
+  "native_attempts_retained": 12,
+  "new_native_runs": 0,
+  "phase": "Initial retention before plots; original counts/metadata below are retained",
+  "physical_validation": "not_validated",
+  "plots": "Not yet added; final plotting/inventory refresh owned by root",
+  "readme": {
+    "bytes": 6512,
+    "sha256": "e5d74734d182c23a4dab598a24a5ebf686887462eb8d8200749790fba81003fe"
+  },
+  "schema_version": 1,
+  "source_before_after_and_copy_hashes": "PASS",
+  "status": "PASS_RETENTION_AND_READ_ONLY_REPLAY",
+  "total_bytes": 16742226,
+  "total_files": 617,
+  "verification": {
+    "bytes": 5328,
+    "sha256": "83c96c41323f6bb22e1052a54a0e93c19169f9ef0dbe470091136d1d7b009e13"
+  }
+}

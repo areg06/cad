@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "Primary source identities and retention terms for prospective mathematical beam verification. No native beam output.",
+  "retrieved_utc": "2026-11-16T04:50:06.892021+00:00",
+  "hash_basis": "Observed SHA256 after HTTPS retrieval; not a claimed independently published vendor digest.",
+  "CalculiX_source": {
+    "url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+    "archive_sha256": "9c88385c10fb04f5dc6c4e98027a51bebdd8aee3920e05190d6c1dd08357d6e7",
+    "archive_bytes": 1551289,
+    "selected_file_receipt": "source/receipt.json",
+    "retained_in_repo": "Only short GPL source excerpts in proofs/source-excerpts.json and full source license.",
+    "terms": "Source files state GNU GPL version 2; no or-later assertion.",
+    "license_file": "ccx-source-license.txt"
+  },
+  "CalculiX_manual": {
+    "pdf_url": "https://www.dhondt.de/ccx_2.23.pdf",
+    "html_archive_url": "https://www.dhondt.de/ccx_2.23.htm.tar.bz2",
+    "html_archive_sha256": "ed14b31b51972d5492209a42fcd52a062e36cbc7843bcd358617cb3aee0da736",
+    "html_archive_bytes": 3082645,
+    "selected_member_receipt": "manual-receipt.json",
+    "retained_in_repo": "Receipts and factual paraphrases only. Full archive/HTML remains in ignored tmp/prompt32/reference.",
+    "terms": "A separate manual redistribution grant was not established in this research; no complete manual content is copied here."
+  },
+  "analytical_references": {
+    "mit-cantilever-formulas.pdf": {
+      "url": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/fd4eff39aec922b8c07660006f40686e_pset04_11.pdf",
+      "bytes": 39812,
+      "sha256": "bb118ef69079d45ec304f27994bc4e6e177ac715a1fe52142113812927c3500c"
+    },
+    "mit-bending-stress.pdf": {
+      "url": "https://web.mit.edu/2.31/www/fall01/Project6.pdf",
+      "bytes": 145937,
+      "sha256": "d397aa0c7eb1e87b1b94fc15f1872d0cc470c31558e27b2681f4f895689ca3a8"
+    },
+    "mit-beam-assumptions.pdf": {
+      "url": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec22lec23lec24.pdf",
+      "bytes": 223882,
+      "sha256": "307cc9503904a6aa861fca0710e5830da7fca3c7943508ec0e5b2e73ec19d7d7"
+    }
+  },
+  "analytical_retention": {
+    "full_PDFs_in_repository": false,
+    "local_research_directory": "tmp/prompt32/reference (git-ignored)",
+    "MIT_OCW_terms": {
+      "url": "https://ocw.mit.edu/pages/privacy-and-terms-of-use/",
+      "observed_html_bytes": 27791,
+      "observed_html_sha256": "c1d94a870e4b1cff596113d20949828db14d39589ed228a382711fc09292484f",
+      "notice": "MIT OpenCourseWare states CC BY-NC-SA 4.0. This records the website notice, not a broader license for separate MIT class websites.",
+      "retained_in_repo": "URL, hash and factual notice only."
+    },
+    "web_mit_edu_class_PDF": "No separate reuse grant established for web.mit.edu/2.31/www/fall01/Project6.pdf; linked and hashed, full PDF retained only in ignored research storage.",
+    "use_here": "Independent mathematical formulas and source attribution; no copied third-party figures or full papers."
+  }
+}

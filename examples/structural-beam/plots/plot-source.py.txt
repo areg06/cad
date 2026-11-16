@@ -1,0 +1,355 @@
+"""Read-only postprocess of completed structural cohorts; never starts an engine."""
+# ruff: noqa: E402 -- one-off repository bootstrap
+
+import argparse
+import hashlib
+import json
+import math
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
+from aeroworkbench.adapters.calculix_beam_data import parse_dat
+from aeroworkbench.adapters.calculix_beam_mesh import mesh_from_dict
+from scripts.check_structural_beam import (
+    assess_study,
+    diagnostic_assessment,
+    load_accepted,
+    protocol,
+)
+
+
+def identity(path):
+    path = Path(path)
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 16 * 1024**2:
+        raise ValueError("Bounded regular source file required")
+    raw = path.read_bytes()
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def inventory(directory):
+    paths = list(Path(directory).rglob("*"))
+    if len(paths) > 2048 or any(p.is_symlink() for p in paths):
+        raise ValueError("Bounded source cohort without links required")
+    files = {
+        str(p.relative_to(directory)): identity(p) for p in sorted(paths) if p.is_file()
+    }
+    if sum(x["bytes"] for x in files.values()) > 128 * 1024**2:
+        raise ValueError("Source cohort byte bound exceeded")
+    return files
+
+
+def read(path):
+    identity(path)
+    return json.loads(Path(path).read_text())
+
+
+def envelope(mesh, native):
+    if set(native.displacements) != set(range(1, len(mesh.nodes) + 1)):
+        raise ValueError("Complete actual native node coverage required")
+    groups = {}
+    for n, point in enumerate(mesh.nodes, 1):
+        u = native.displacements[n]
+        if len(u) != 3 or not all(math.isfinite(v) for v in u):
+            raise ValueError("Finite actual native displacement required")
+        groups.setdefault(point[0], []).append(u)
+    return [
+        [
+            x,
+            min(u[2] for u in values),
+            max(u[2] for u in values),
+            max(abs(u[1]) for u in values),
+        ]
+        for x, values in sorted(groups.items())
+    ]
+
+
+def case(directory, execution):
+    if Path(execution["job_id"]).name != execution["job_id"]:
+        raise ValueError("Local saved job identifier required")
+    job = directory / "jobs" / execution["job_id"]
+    if read(directory / "run.json") != execution:
+        raise ValueError("Saved case execution differs from study snapshot")
+    observed = load_accepted(job)
+    proposal, beam, material, force = protocol(
+        (job / "inputs/proposal.json").read_bytes()
+    )
+    mesh = mesh_from_dict(read(job / "inputs/mesh.json"), beam)
+    native = parse_dat((job / "artifacts/beam.dat").read_bytes(), mesh)
+    return {
+        "observed": observed,
+        "envelope": envelope(mesh, native),
+        "elements": len(mesh.elements),
+        "beam": beam,
+        "proposal": proposal,
+        "fingerprint": observed["data"]["fingerprint"],
+        "DAT": identity(job / "artifacts/beam.dat"),
+    }
+
+
+def prepare(study, legacy):
+    cached = read(study / "study.json")
+    if [c["level"] for c in cached["cases"]] != ["coarse", "medium", "fine"]:
+        raise ValueError("Complete registered three-level cohort required")
+    models, replay = [], []
+    for c in cached["cases"]:
+        m = case(study / c["level"], c["execution"])
+        if m["observed"] != c["data"] or not m["observed"]["acceptance_eligible"]:
+            raise ValueError("Current accepted result/cache/profile differs")
+        models.append(m)
+        replay.append({**c, "data": m["observed"]})
+    negatives = []
+    if {n["mode"] for n in cached["negative_cases"]} != {
+        "underconstrained",
+        "missing_material",
+    }:
+        raise ValueError("Both registered negative assertions required")
+    for n in cached["negative_cases"]:
+        if read(study / n["mode"] / "run.json") != n:
+            raise ValueError("Saved negative execution differs")
+        actual = diagnostic_assessment(study / n["mode"] / "jobs" / n["job_id"])
+        if actual != n["diagnostic_assertion"]:
+            raise ValueError("Actual negative assertion differs")
+        negatives.append({**n, "status": actual["status"]})
+    assessment = assess_study(replay, negatives)
+    if any(cached.get(k) != v for k, v in assessment.items()):
+        raise ValueError("Recorded study criteria disagree with independent replay")
+    old = None
+    if legacy:
+        c = read(legacy / "study.json")["cases"][0]
+        if c["level"] != "coarse":
+            raise ValueError("Explicit legacy coarse required")
+        old = case(legacy / "coarse", c["execution"])
+        if (
+            old["observed"]["acceptance_eligible"]
+            or old["observed"]["profile"]["qualification"]
+            != "UNSAFE_LEGACY_COARSE_ZERO_STRAIN_MODE"
+        ):
+            raise ValueError("Legacy coarse must remain explicitly unsafe")
+    return models, old, assessment, negatives
+
+
+def render(models, legacy, assessment, output):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fine = models[-1]
+    checks = [m["observed"]["assessment"] for m in models]
+    eb = checks[-1]["analytical"]["tip_displacement_z_m"]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), layout="constrained")
+    fig.suptitle(
+        "Corrected C3D20R family | numerical "
+        + assessment["status"]
+        + " | physical validation not established"
+    )
+    axes[0].plot(
+        [m["elements"] for m in models],
+        [c["tip_area_average_displacement_z_m"] * 1000 for c in checks],
+        "o-",
+        label="Native tip-face area average",
+    )
+    axes[0].axhline(eb * 1000, color="black", linestyle="--", label="Euler-Bernoulli")
+    axes[0].axhspan(
+        eb * 1010,
+        eb * 990,
+        alpha=0.12,
+        color="green",
+        label="Registered fine EB limit ±1%",
+    )
+    axes[0].set(xlabel="Solid element count", ylabel="Tip U3, mm")
+    axes[1].plot(
+        [m["elements"] for m in models],
+        [c["tip_EB_relative_error"] * 100 for c in checks],
+        "o-",
+    )
+    axes[1].axhline(1, color="black", linestyle="--", label="Fine EB error limit 1%")
+    axes[1].set(xlabel="Solid element count", ylabel="Absolute relative EB error, %")
+    for axis in axes:
+        axis.grid(alpha=0.2)
+        axis.legend(fontsize=8)
+    fig.supxlabel(
+        f"Medium/fine change {assessment['medium_fine_tip_relative_change']:.6%}; "
+        "limit 0.5%. No extrapolation or strength claim.",
+        fontsize=9,
+    )
+    fig.savefig(output / "beam-refinement.png", dpi=150)
+    plt.close(fig)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), layout="constrained")
+    fig.suptitle(
+        "Corrected fine | physical validation not established\n"
+        "Native displacement and Gauss-grid stress probes"
+    )
+    env = fine["envelope"]
+    x = [r[0] for r in env]
+    L = fine["beam"].length_m
+    axes[0].fill_between(
+        x,
+        [r[1] * 1000 for r in env],
+        [r[2] * 1000 for r in env],
+        alpha=0.5,
+        label="Actual native nodal U3 range",
+    )
+    axes[0].plot(
+        x,
+        [eb * 0.5 * (v / L) ** 2 * (3 - v / L) * 1000 for v in x],
+        "k--",
+        label="Euler-Bernoulli",
+    )
+    axes[0].set(xlabel="Original X, m", ylabel="U3, mm")
+    probes = checks[-1]["stress"]["fixed_physical_probes"]
+    axes[1].plot(
+        [p["coordinates_m"][2] * 1000 for p in probes],
+        [p["EB_Sxx_Pa"] / 1e6 for p in probes],
+        "k--",
+        label="EB at X=L/2",
+    )
+    axes[1].errorbar(
+        [p["coordinates_m"][2] * 1000 for p in probes],
+        [p["EB_Sxx_Pa"] / 1e6 for p in probes],
+        yerr=[abs(p["EB_Sxx_Pa"]) * 0.05 / 1e6 for p in probes],
+        fmt="none",
+        capsize=4,
+        label="Registered 5% comparison tolerance",
+    )
+    axes[1].scatter(
+        [p["coordinates_m"][2] * 1000 for p in probes],
+        [p["Sxx_Pa"] / 1e6 for p in probes],
+        label="Native-Gauss trilinear probes",
+    )
+    axes[1].set(xlabel="Fixed probe Z, mm (Y=0)", ylabel="Sxx, MPa")
+    for axis in axes:
+        axis.grid(alpha=0.2)
+        axis.legend(fontsize=8)
+    fig.supxlabel(
+        "Probes interpolate eight native Gauss samples; "
+        "not exact-point or nodal stresses. Peak stress remains a local diagnostic.",
+        fontsize=9,
+    )
+    fig.savefig(output / "beam-fine-fields.png", dpi=150)
+    plt.close(fig)
+    if legacy:
+        fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), layout="constrained")
+        fig.suptitle(
+            "Legacy v1 coarse: INVALID / NOT PHYSICAL | "
+            "retained sampling-null diagnostic"
+        )
+        for model, label, color in (
+            (legacy, "Legacy coarse: unsafe", "#b34432"),
+            (fine, "Corrected fine", "#246a92"),
+        ):
+            env = model["envelope"]
+            x = [r[0] for r in env]
+            axes[0].fill_between(
+                x,
+                [r[1] * 1000 for r in env],
+                [r[2] * 1000 for r in env],
+                alpha=0.35,
+                label=label,
+                color=color,
+            )
+            positive = [r for r in env if r[3] > 0]
+            axes[1].semilogy(
+                [r[0] for r in positive],
+                [r[3] * 1000 for r in positive],
+                label=label,
+                color=color,
+            )
+        axes[0].set(xlabel="Original X, m", ylabel="Actual nodal U3 range, mm")
+        axes[1].set(xlabel="Original X, m", ylabel="Maximum absolute native U2, mm")
+        for axis in axes:
+            axis.grid(alpha=0.2)
+            axis.legend(fontsize=8)
+        fig.supxlabel(
+            "No displacement magnification. Zero clamp omitted on log axis. "
+            "Legacy scalar PASS does not validate its field.",
+            fontsize=9,
+        )
+        fig.savefig(output / "beam-legacy-nullmode.png", dpi=150)
+        plt.close(fig)
+    return matplotlib.__version__
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--study", type=Path, required=True)
+    parser.add_argument("--legacy-study", type=Path)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--verify-only", action="store_true")
+    args = parser.parse_args()
+    paths = [args.study.resolve()] + (
+        [args.legacy_study.resolve()] if args.legacy_study else []
+    )
+    output = args.output_dir.resolve()
+    if output.exists() or any(
+        output == p or output.is_relative_to(p) or p.is_relative_to(output)
+        for p in paths
+    ):
+        raise ValueError("Fresh separate output directory required")
+    before = [inventory(p) for p in paths]
+    sources = {
+        "wrapper": Path(__file__),
+        "accepted_loader": ROOT / "scripts/check_structural_beam.py",
+        "DAT_parser": ROOT / "src/aeroworkbench/adapters/calculix_beam_data.py",
+    }
+    code_before = {name: identity(path) for name, path in sources.items()}
+    models, old, assessment, negatives = prepare(
+        paths[0], paths[1] if len(paths) > 1 else None
+    )
+    output.mkdir(parents=True)
+    shutil.copyfile(__file__, output / "plot-source.py.txt")
+    shutil.copyfile(
+        sources["accepted_loader"], output / "accepted-loader-source.py.txt"
+    )
+    shutil.copyfile(sources["DAT_parser"], output / "DAT-parser-source.py.txt")
+    version = (
+        "NOT_IMPORTED_VERIFY_ONLY"
+        if args.verify_only
+        else render(models, old, assessment, output)
+    )
+    if before != [inventory(p) for p in paths]:
+        raise ValueError("Source cohorts changed during read-only postprocessing")
+    if code_before != {name: identity(path) for name, path in sources.items()}:
+        raise ValueError("Postprocessing implementation changed during execution")
+    report = {
+        "schema_version": 1,
+        "activity": "Read-only native result verification/plotting; no new solver",
+        "python_version": sys.version,
+        "matplotlib_imported": "matplotlib" in sys.modules,
+        "source_hashes_unchanged": True,
+        "postprocessing_sources": code_before,
+        "postprocessing_sources_unchanged": True,
+        "source_inventories": before,
+        "script": identity(Path(__file__)),
+        "public_loader_script": identity(ROOT / "scripts/check_structural_beam.py"),
+        "matplotlib": version,
+        "study_assessment": assessment,
+        "cases": [
+            {
+                "fingerprint": m["fingerprint"],
+                "DAT": m["DAT"],
+                "profile": m["observed"]["profile"],
+                "assessment": m["observed"]["assessment"],
+            }
+            for m in models
+        ],
+        "negative_assertions": [n["diagnostic_assertion"] for n in negatives],
+        "legacy": None
+        if old is None
+        else {
+            "fingerprint": old["fingerprint"],
+            "DAT": old["DAT"],
+            "profile": old["observed"]["profile"],
+            "qualification": "INVALID / NOT PHYSICAL; original scalar records retained",
+        },
+        "physical_validation": "not_validated",
+        "artifacts": {p.name: identity(p) for p in output.glob("*.png")},
+    }
+    (output / "verification.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

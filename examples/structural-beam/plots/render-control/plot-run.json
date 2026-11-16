@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "activity": "Read-only plotting; NO CalculiX or mesh execution",
+  "arguments": [
+    "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/bin/python",
+    "-B",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt32/plot_structural_beam.py",
+    "--study",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt32/beam-study-02",
+    "--legacy-study",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt32/beam-study-01",
+    "--output-dir",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt32/beam-plots-01"
+  ],
+  "pre_pressure": 1,
+  "timeout_s": 120,
+  "sampled_memory_stop_bytes": 536870912,
+  "archive_inventory_before": {
+    "examples/structural-beam/inventory.json": {
+      "bytes": 122799,
+      "sha256": "4805d2c0d828bd7bc09c0140904e5cddbb658e37d1ca7368a0e4cb4352c7d0c1"
+    }
+  },
+  "status": "PASS",
+  "metrics": {
+    "status": "executed_not_yet_numerically_validated",
+    "pid": 72709,
+    "exit_code": 0,
+    "max_sampled_rss_bytes": 137199616,
+    "max_sampled_footprint_bytes": 85426944,
+    "pressure_flags_seen": [
+      1
+    ],
+    "memory_stop_threshold_bytes": 536870912,
+    "memory_hard_cap": false,
+    "pressure_monitor": "Darwin sysctl dispatch flag",
+    "group": "inherits worker supervisor group",
+    "process_child_lifetime_max_rss_bytes": 137232384,
+    "peak_basis": "process-wide child maximum; one solver child per production worker",
+    "elapsed_s": 13.444692207966,
+    "log_bytes": 63
+  },
+  "post_pressure": 1,
+  "archive_inventory_unchanged": true
+}

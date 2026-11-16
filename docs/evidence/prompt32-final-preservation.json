@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "kind": "post structural/native and embedded-test source/preference/vendor integrity observation",
+  "files": {
+    "source_native": {
+      "sha256": "d8a79d2304f10fbbbf22ca4ff21bbfb6b01eb0b283d7990a4c1ea0a707fffe7c",
+      "mode": 420,
+      "unchanged": true
+    },
+    "source_manifest": {
+      "sha256": "197d1dc4be3ed6abfc0a81a170b9d0c3208662d0754c9d1961d87e9188a3efa3",
+      "mode": 384,
+      "unchanged": true
+    },
+    "global_preferences": {
+      "sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+      "mode": 420,
+      "unchanged": true
+    }
+  },
+  "strict_deep_FreeCAD_signature": {
+    "command": [
+      "/usr/bin/codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "--verbose=2",
+      "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app"
+    ],
+    "exit_code": 0,
+    "output": "--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADThumbnailExtension.appex\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADThumbnailExtension.appex\n--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADPreviewExtension.appex\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADPreviewExtension.appex\n--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/packages.txt\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/packages.txt\n/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app: valid on disk\n/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app: satisfies its Designated Requirement\n"
+  },
+  "scope": "read-only hashes/modes and actual strict signature, no recovery required in32",
+  "post_plot_recheck": {
+    "source_preferences_hashes_modes_unchanged": true,
+    "strict_deep_FreeCAD_signature_exit_code": 0,
+    "output": "--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADPreviewExtension.appex\n--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADThumbnailExtension.appex\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADPreviewExtension.appex\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADThumbnailExtension.appex\n--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/packages.txt\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/packages.txt\n/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app: valid on disk\n/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app: satisfies its Designated Requirement",
+    "no_recovery_performed": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "kind": "manual visual review of actual rendered PNGs by primary agent and reference agent",
+  "figures": [
+    "beam-refinement.png",
+    "beam-fine-fields.png",
+    "beam-legacy-nullmode.png"
+  ],
+  "observations": [
+    "Axis units, selected limits and numerical qualifications are readable with no clipped labels.",
+    "Fine U3 envelope is narrower than a display pixel at this scale; numeric displacement difference is retained in refinement figure and raw data.",
+    "Legacy displacement field is explicitly INVALID / NOT PHYSICAL; no displacement magnification."
+  ],
+  "new_solver_runs": 0,
+  "physical_validation": "not_validated"
+}

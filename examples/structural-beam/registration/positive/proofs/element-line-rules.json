@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "classification": "Primary-document/source addendum before deck writing; no native structural solve or generated solver deck",
+  "version": "2.23",
+  "physics_or_acceptance_changes": false,
+  "approved_proposal_sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4",
+  "source_archive": {
+    "url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+    "sha256": "9c88385c10fb04f5dc6c4e98027a51bebdd8aee3920e05190d6c1dd08357d6e7",
+    "terms": "GNU GPL version2; source license retained at ccx-source-license.txt"
+  },
+  "manual_archive": {
+    "url": "https://www.dhondt.de/ccx_2.23.htm.tar.bz2",
+    "sha256": "ed14b31b51972d5492209a42fcd52a062e36cbc7843bcd358617cb3aee0da736",
+    "members": {
+      "ELEMENT": {
+        "title": "*ELEMENT",
+        "archive_path": "./CalculiX/ccx_2.23/doc/ccx/node277.html",
+        "bytes": 8426,
+        "sha256": "da2a582698bf82b09ac19660df2e5e4a8452ff223b51d73a681fd05d0fc03071",
+        "line_references": [
+          297,
+          303,
+          309
+        ]
+      },
+      "NSET": {
+        "title": "*NSET",
+        "archive_path": "./CalculiX/ccx_2.23/doc/ccx/node328.html",
+        "bytes": 4970,
+        "sha256": "1dbdeeded1edf448c6ba5e60dc86b9e8ea59bd2c10750efffa831d84c5831351",
+        "line_references": [
+          103,
+          109
+        ]
+      }
+    }
+  },
+  "ELEMENT_C3D20R": {
+    "maximum_nonempty_entries_per_line": 16,
+    "total_node_IDs": 20,
+    "canonical_first_line": {
+      "fields": [
+        "element_ID",
+        "node_ID1 through node_ID15"
+      ],
+      "field_count": 16,
+      "trailing_comma": true
+    },
+    "canonical_second_line": {
+      "fields": [
+        "node_ID16 through node_ID20"
+      ],
+      "field_count": 5,
+      "repeat_element_ID": false,
+      "trailing_comma": false
+    },
+    "basis": "Manual node277 gives this exact layout. Source elements.f sets20 connectivity nodes, consumes first-line n-1 IDs, then subsequent complete data lines until20 node IDs have been consumed.",
+    "continuation_trigger": "The source is count-driven, not dependent on a special marker. Use the documented trailing-comma first line for the writer.",
+    "field_limit_proof": "splitline.f uses textpart(16), rejects a17th nonempty entry with exit201, and discards an empty field after a trailing comma.",
+    "writer_scope": "Emit integer IDs without embedded whitespace; no alternative continuation syntax or repeated element number."
+  },
+  "NSET": {
+    "maximum_entries_per_line": 16,
+    "supported_manual_entries": "Node IDs and/or names of earlier node sets; the benchmark writer should emit explicit node IDs only.",
+    "canonical_writer": "Chunk explicit IDs into at most16 entries on each comma-separated data line. Repeat data lines until all IDs are emitted; then begin the next keyword. No element ID or continuation marker is added.",
+    "GENERATE": "Optional separate syntax with start,end,increment; not needed for this explicit-ID writer.",
+    "native_storage": "Names are case-insensitive and internally uppercased with N suffix; entry order is retained according to the manual."
+  },
+  "CLI": {
+    "physical_solve_arguments": [
+      "ccx",
+      "-i",
+      "beam"
+    ],
+    "input_path": "beam.inp in the child working directory; pass basename beam, without .inp.",
+    "basename_source": "ccx_2.23.c parses the argument after -i; readinput.c appends .inp before fopen.",
+    "normal_main_completion_exit_code": 0,
+    "normal_completion_source": "ccx_2.23.c1940 returns0 after calculation/cleanup. This is a successful program-completion convention, not numerical acceptance by itself.",
+    "version_only_arguments": [
+      "ccx",
+      "-v"
+    ],
+    "version_only_expected_exit_code": 201,
+    "version_only_source": "ccx_2.23.c127-130 prints version then calls Fortran stop; stop.f25 calls exit(201). This occurs before openfile.",
+    "native_physical_verification": "UNRUN; only source convention verified here. Existing metadata-only version probe is recorded separately.",
+    "native_result_rule": "Keep the frozen exit0 plus complete finite native tables, setup and numerical criteria. Do not allow metadata-only exit201 as physical-solve success."
+  },
+  "source_line_proofs": [
+    {
+      "file": "elements.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/elements.f",
+      "bytes": 15934,
+      "sha256": "39bed8cd895209c9fff63ba871460d379550f2777a2e87a64fb61c198262ba6f",
+      "line_proof": [
+        {
+          "first_line": 312,
+          "last_line": 324,
+          "text": "!     nope is the number of nodes per element as defined in the input\n!     deck, nopeexp is the number of nodes per element after expansion\n!     (only applicable to 1D and 2D elements such as beams, shells..)\n!     \nc     Bernhardi start\n      if(label(1:5).eq.'C3D8I') then\n        nope=8\n        nopeexp=11\n      elseif(label(4:5).eq.'20') then\nc     Bernhardi end\n        nope=20\n        nopeexp=20\n      elseif((label(1:4).eq.'CPE8').or.(label(1:4).eq.'CPS8').or.\n"
+        },
+        {
+          "first_line": 463,
+          "last_line": 495,
+          "text": "        nkon=nkon+nopeexp\n!     \n        do j=2,min(n,nope+1)\n          read(textpart(j)(1:10),'(i10)',iostat=istat) kon(indexe+j-1)\n          if(istat.gt.0) then\n            call inputerror(inpc,ipoinpc,iline,\n     &           \"*ELEMENT%\",ier)\n            return\n          endif\n        enddo\n        nteller=n-1\n        if(nteller.lt.nope) then\n          do\n            call getnewline(inpc,textpart,istat,n,key,iline,ipol,inl,\n     &           ipoinp,inp,ipoinpc)\n            if((istat.lt.0).or.(key.eq.1)) then\n              write(*,*) \n     &             '*ERROR reading *ELEMENT: element definition'\n              write(*,*) '       incomplete for element ',i\n              ier=1\n              return\n            endif\n            if(nteller+n.gt.nope) n=nope-nteller\n            do j=1,n\n              read(textpart(j)(1:10),'(i10)',iostat=istat) \n     &             kon(indexe+nteller+j)\n              if(istat.gt.0) then\n                call inputerror(inpc,ipoinpc,iline,\n     &               \"*ELEMENT%\",ier)\n                return\n              endif\n            enddo\n            nteller=nteller+n\n"
+        }
+      ]
+    },
+    {
+      "file": "splitline.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/splitline.f",
+      "bytes": 2676,
+      "sha256": "78cdd7c93f64a487839c866f7836ac48b163191fedab1e1be73b3ca5da3f93f5",
+      "line_proof": [
+        {
+          "first_line": 29,
+          "last_line": 31,
+          "text": "      character*1 ctext\n      character*132 textpart(16)\n      character*1320 text\n"
+        },
+        {
+          "first_line": 51,
+          "last_line": 78,
+          "text": "            j=0\n            n=n+1\n            if(n.gt.16) then\n               ierror=0\n               do k=i+1,1320\n                  if(text(k:k).eq.',') cycle\n                  if(text(k:k).eq.' ') then\n                     if(ierror.eq.0) then\n                        exit\n                     else\n                        write(*,*) \n     &                     '*ERROR in splitline: there should not'\n                        write(*,*)'       be more than 16 entries in a '\n                        write(*,*) '       line; '\n                        write(*,'(a)') text(1:k-1)\nc                        write(*,'(a1320)') text(1:k-1)\n                        call exit(201)\n                     endif\n                  endif\n                  ierror=1\n               enddo\n               exit\n            endif\n         endif\n      enddo\n      if(j.eq.0) then\n         n=n-1\n      else\n"
+        }
+      ]
+    },
+    {
+      "file": "noelsets.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/noelsets.f",
+      "bytes": 11813,
+      "sha256": "f4542f32b379fb0690695efb69a0debe09fb0d45beab11ba006bd93b9536eae3",
+      "line_proof": [
+        {
+          "first_line": 29,
+          "last_line": 33,
+          "text": "      character*1 inpc(*)\n      character*81 set(*),noelset\n      character*132 textpart(16)\n!     \n      integer nset,nset_,nalset,nalset_,istep,istat,n,key,i,nk,ne,\n"
+        },
+        {
+          "first_line": 177,
+          "last_line": 183,
+          "text": "!     \n      do\n        call getnewline(inpc,textpart,istat,n,key,iline,ipol,inl,\n     &       ipoinp,inp,ipoinpc)\n        if((istat.lt.0).or.(key.eq.1)) then\nccc   to remove start           \nc     if(iendset(nset).eq.0) then\n"
+        },
+        {
+          "first_line": 271,
+          "last_line": 274,
+          "text": "        else\n          do i=1,n\n            read(textpart(i)(1:10),'(i10)',iostat=istat) \n     &           ialset(nalset+1)\n"
+        }
+      ]
+    },
+    {
+      "file": "ccx_2.23.c",
+      "archive_path": "./CalculiX/ccx_2.23/src/ccx_2.23.c",
+      "bytes": 64487,
+      "sha256": "5b3fffaa55699b61f23c86ddb6bbf016b2411e6beb9a002231338bdd041fd144",
+      "line_proof": [
+        {
+          "first_line": 117,
+          "last_line": 130,
+          "text": "  if(argc==1){printf(\"Usage: CalculiX.exe -i jobname\\n\");FORTRAN(stop,());}\n  else{\n    for(i=1;i<argc;i++){\n      if(strcmp1(argv[i],\"-i\")==0){\n\tif(strlen(argv[i+1])>127){\n\t  printf(\" *ERROR in CalculiX: the number of characters in the name of the input deck (without .inp) exceeds 127 characters\\n\");\n\t  FORTRAN(stop,());\n\t}\n\tstrcpy2(jobnamec,argv[i+1],132);\n\tstrcpy1(jobnamef,argv[i+1],132);jin++;break;}\n      if(strcmp1(argv[i],\"-v\")==0){\n\tprintf(\"\\nThis is Version 2.23\\n\\n\");\n\tFORTRAN(stop,());\n      }\n"
+        },
+        {
+          "first_line": 1934,
+          "last_line": 1940,
+          "text": "  printf(\"________________________________________\\n\\n\");\n  \n  printf(\"Total CalculiX Time: %lf\\n\", totalCalculixTime);\n\n  printf(\"________________________________________\\n\");\n\n  return 0;\n"
+        }
+      ]
+    },
+    {
+      "file": "stop.f",
+      "archive_path": "./CalculiX/ccx_2.23/src/stop.f",
+      "bytes": 887,
+      "sha256": "83d423df43040caa5a53d7e4417b11f7851fe4c9d6c9e435500178e1f5706c68",
+      "line_proof": [
+        {
+          "first_line": 19,
+          "last_line": 26,
+          "text": "      subroutine stop()\n!\n      implicit none\n!\n      call closefile()\n!\n      call exit(201)\n      end\n"
+        }
+      ]
+    },
+    {
+      "file": "readinput.c",
+      "archive_path": "./CalculiX/ccx_2.23/src/readinput.c",
+      "bytes": 16111,
+      "sha256": "22d450400b57694e5b038667d4d19243883c661e9dcd979f9f4d44de4ee8a9c3",
+      "line_proof": [
+        {
+          "first_line": 60,
+          "last_line": 66,
+          "text": "  /* opening the input file */\n\n  strcpy2(fninp,jobnamec,132);\n  strcat(fninp,\".inp\");\n  if((f1[in]=fopen(fninp,\"r\"))==NULL){\n      printf(\" *ERROR in readinput: cannot open file %s\\n\",fninp);\n      exit(201);\n"
+        }
+      ]
+    }
+  ],
+  "frozen_benchmark_modified": false,
+  "native_solver_runs": 0
+}

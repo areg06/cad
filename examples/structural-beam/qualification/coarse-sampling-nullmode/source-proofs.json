@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+  "source_archive_sha256": "9c88385c10fb04f5dc6c4e98027a51bebdd8aee3920e05190d6c1dd08357d6e7",
+  "source_terms": "GNU GPL version2; full license at benchmarks/structural-beam/ccx-source-license.txt.",
+  "files": [
+    {
+      "source_file": "e_c3d.f",
+      "archive_member": "./CalculiX/ccx_2.23/src/e_c3d.f",
+      "bytes": 66353,
+      "sha256": "d009650b48e5ca150080aed9e19d1b65d2b2cf4869ab6d7f2b1a5cd55e2df3fc",
+      "line_proofs": [
+        {
+          "first_line": 45,
+          "last_line": 51,
+          "text": "!     intscheme=0: use the integration scheme corresponding to the element     \n!                  type, i.e. reduced integration for reduced integration    \n!                  elements etc.\n!     intscheme=1: use for C3D8R and C3D20R elements the integration point\n!                  schemes for C3D8 and C3D20, respectively, for all other    \n!                  elements the the integration scheme corresponding to the\n!                  element type     \n"
+        },
+        {
+          "first_line": 288,
+          "last_line": 303,
+          "text": "        elseif((lakonl(4:4).eq.'8').or.(lakonl(4:6).eq.'20R')) then\n          if((lakonl(7:7).eq.'A').or.(lakonl(7:7).eq.'S').or.\n     &         (lakonl(7:7).eq.'E')) then\n            mint2d=2\n            mint3d=4\n          else\n            mint2d=4\n            if(lakonl(7:8).eq.'LC') then\n              mint3d=8*nlayer\n            else\n              if((intscheme.eq.0).or.(lakonl(4:8).ne.'20R  ')) then\n                mint3d=8\n              else\n                mint3d=27\n              endif\n            endif\n"
+        },
+        {
+          "first_line": 513,
+          "last_line": 520,
+          "text": "          elseif((lakonl(4:4).eq.'8').or.(lakonl(4:6).eq.'20R')) \n     &           then\n            if(lakonl(7:8).ne.'LC') then\n              if((intscheme.eq.0).or.(lakonl(4:8).ne.'20R  ')) then\n                xi=gauss3d2(1,kk)\n                et=gauss3d2(2,kk)\n                ze=gauss3d2(3,kk)\n                weight=weight3d2(kk)\n"
+        },
+        {
+          "first_line": 1193,
+          "last_line": 1198,
+          "text": "        endif\n!     \n!     add hourglass control stiffnesses: C3D8R only. \n        if((lakonl(1:5).eq.'C3D8R').and.(intscheme.eq.0)) then \n          call hgstiffness(s,stiff,a,gs)\n        endif\n"
+        }
+      ]
+    },
+    {
+      "source_file": "gauss.f",
+      "archive_member": "./CalculiX/ccx_2.23/src/gauss.f",
+      "bytes": 19209,
+      "sha256": "aed2d48b6a63e30894e747a531f6edc32e3cd921338e370902dfb62d8e304df2",
+      "line_proofs": [
+        {
+          "first_line": 95,
+          "last_line": 108,
+          "text": "!     the order of the Gauss points in gauss3d2 is important\n!     and should not be changed (used to accelerate the code\n!     for CAX8R axisymmetric elements in e_c3d_th.f)\n!\n      gauss3d2=reshape((/\n     &  -0.577350269189626d0,-0.577350269189626d0,-0.577350269189626d0,\n     &  0.577350269189626d0,-0.577350269189626d0,-0.577350269189626d0,\n     &  -0.577350269189626d0,0.577350269189626d0,-0.577350269189626d0,\n     &  0.577350269189626d0,0.577350269189626d0,-0.577350269189626d0,\n     &  -0.577350269189626d0,-0.577350269189626d0,0.577350269189626d0,\n     &  0.577350269189626d0,-0.577350269189626d0,0.577350269189626d0,\n     &  -0.577350269189626d0,0.577350269189626d0,0.577350269189626d0,\n     &  0.577350269189626d0,0.577350269189626d0,0.577350269189626d0/),\n     &  (/3,8/))\n"
+        }
+      ]
+    },
+    {
+      "source_file": "shape20h.f",
+      "archive_member": "./CalculiX/ccx_2.23/src/shape20h.f",
+      "bytes": 6584,
+      "sha256": "d7a81103709ce8d6c3ec7bbfb2d750e41d613092f50485173c050462033e2c02",
+      "line_proofs": [
+        {
+          "first_line": 69,
+          "last_line": 88,
+          "text": "      shp(4, 1)=-omg*omh*omr*tpgphpr/8.d0\n      shp(4, 2)=-opg*omh*omr*tmgphpr/8.d0\n      shp(4, 3)=-opg*oph*omr*tmgmhpr/8.d0\n      shp(4, 4)=-omg*oph*omr*tpgmhpr/8.d0\n      shp(4, 5)=-omg*omh*opr*tpgphmr/8.d0\n      shp(4, 6)=-opg*omh*opr*tmgphmr/8.d0\n      shp(4, 7)=-opg*oph*opr*tmgmhmr/8.d0\n      shp(4, 8)=-omg*oph*opr*tpgmhmr/8.d0\n      shp(4, 9)=omgopg*omh*omr\n      shp(4,10)=omhoph*opg*omr\n      shp(4,11)=omgopg*oph*omr\n      shp(4,12)=omhoph*omg*omr\n      shp(4,13)=omgopg*omh*opr\n      shp(4,14)=omhoph*opg*opr\n      shp(4,15)=omgopg*oph*opr\n      shp(4,16)=omhoph*omg*opr\n      shp(4,17)=omropr*omg*omh\n      shp(4,18)=omropr*opg*omh\n      shp(4,19)=omropr*opg*oph\n      shp(4,20)=omropr*omg*oph\n"
+        }
+      ]
+    },
+    {
+      "source_file": "linstatic.c",
+      "archive_member": "./CalculiX/ccx_2.23/src/linstatic.c",
+      "bytes": 32854,
+      "sha256": "5fb7bca07b59886a35ff203ed7859c96a372f803477576320f0766d9b4e85fc8",
+      "line_proofs": [
+        {
+          "first_line": 79,
+          "last_line": 83,
+          "text": "\n  ITG *inum=NULL,k,*icol=NULL,*irow=NULL,ielas=0,icmd=0,iinc=1,nasym=0,i,j,ic,ir,\n    mass[2]={0,0},stiffness=1,buckling=0,rhsi=1,intscheme=0,*ncocon=NULL,\n    *nshcon=NULL,mode=-1,noddiam=-1,coriolis=0,iout,\n    *itg=NULL,ntg=0,symmetryflag=0,inputformat=0,ngraph=1,im,\n"
+        },
+        {
+          "first_line": 434,
+          "last_line": 445,
+          "text": "  mafillsmmain(co,nk,kon,ipkon,lakon,ne,nodeboun,ndirboun,xbounact,nboun,\n\t       ipompc,nodempc,coefmpc,nmpc,nodeforc,ndirforc,xforcact,\n\t       nforc,nelemload,sideload,xloadact,nload,xbodyact,ipobody,\n\t       nbody,cgr,ad,au,fext,nactdof,icol,jq,irow,neq,nzl,&nmethodl,\n\t       ikmpc,ilmpc,ikboun,ilboun,\n\t       elcon,nelcon,rhcon,nrhcon,alcon,nalcon,alzero,ielmat,\n\t       ielorien,norien,orab,ntmat_,\n\t       t0,t1act,ithermal,prestr,iprestr,vold,iperturb,sti,\n\t       nzs,stx,adb,aub,iexpl,plicon,nplicon,plkcon,nplkcon,\n\t       xstiff,npmat_,&dtime,matname,mi,\n\t       ncmat_,mass,&stiffness,&buckling,&rhsi,&intscheme,physcon,\n\t       shcon,nshcon,cocon,ncocon,ttime,&time,istep,&iinc,&coriolis,\n"
+        }
+      ]
+    }
+  ],
+  "manual_reference": {
+    "url": "https://www.dhondt.de/ccx_2.23.pdf",
+    "topic": "C3D20R",
+    "html_archive_sha256": "ed14b31b51972d5492209a42fcd52a062e36cbc7843bcd358617cb3aee0da736",
+    "member": "./CalculiX/ccx_2.23/doc/ccx/node32.html",
+    "paraphrase": "The manual notes reduced integration can produce spurious displacement patterns while sampled stresses remain plausible. Full manual remains in ignored research storage."
+  }
+}

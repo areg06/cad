@@ -1,0 +1,2679 @@
+{
+  "schema_version": 1,
+  "activity": "Read-only native result verification/plotting; no new solver",
+  "python_version": "3.13.18 | packaged by conda-forge | (main, Oct 26 2026, 11:32:30) [Clang 21.1.8 ]",
+  "matplotlib_imported": true,
+  "source_hashes_unchanged": true,
+  "postprocessing_sources": {
+    "wrapper": {
+      "bytes": 13321,
+      "sha256": "d98a4155c97e71f84ed6508b35a3f23847e8e54bef1ceb67df13d712f0b0d0e1"
+    },
+    "accepted_loader": {
+      "bytes": 36522,
+      "sha256": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+    },
+    "DAT_parser": {
+      "bytes": 11717,
+      "sha256": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853"
+    }
+  },
+  "postprocessing_sources_unchanged": true,
+  "source_inventories": [
+    {
+      "coarse/capture/beam.inp": {
+        "bytes": 50239,
+        "sha256": "5eb04687cb04451c1ed3ac1801e87f070fe1fce4d19cc735fef965b292c219b3"
+      },
+      "coarse/capture/geometry.json": {
+        "bytes": 336,
+        "sha256": "662270069381516bc78f7d248bf6b7846ce3098e7f51898811e1f4f7d19acfc6"
+      },
+      "coarse/capture/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "coarse/capture/mesh-family-erratum.json": {
+        "bytes": 4151,
+        "sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
+      },
+      "coarse/capture/mesh.json": {
+        "bytes": 20736,
+        "sha256": "2135fc93c5239b10e55f9bfb43e3a19ba5576f7197fe26f205c144bcb3e0964c"
+      },
+      "coarse/capture/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "coarse/capture/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "coarse/execution-source/adapters/calculix_beam.py.txt": {
+        "bytes": 14523,
+        "sha256": "1ceae065480628054385c1b3d9ec8332fe7dea043fb095ffee8e149a969756e5"
+      },
+      "coarse/execution-source/adapters/calculix_beam_data.py.txt": {
+        "bytes": 11717,
+        "sha256": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853"
+      },
+      "coarse/execution-source/adapters/calculix_beam_input.py.txt": {
+        "bytes": 16270,
+        "sha256": "b6c7a1b8357e4763b70e1481c0fce44498a790b2b336551c1980e1b2074da4d2"
+      },
+      "coarse/execution-source/adapters/calculix_beam_mesh.py.txt": {
+        "bytes": 11144,
+        "sha256": "36a9ad877cde7de3abfe5282aeb3181119a2b6af6f16c02d63fb3c2b97cac056"
+      },
+      "coarse/execution-source/adapters/calculix_runtime.py.txt": {
+        "bytes": 12102,
+        "sha256": "67177cc51bfaa2127c6d9509ac665dcc350dd01cf39d77327cc9be8cfa4396ca"
+      },
+      "coarse/execution-source/adapters/simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "coarse/execution-source/domain/jobs.py.txt": {
+        "bytes": 9964,
+        "sha256": "278882b9167ae3557a35235c00688ea5d96c946ba0b32a6c8e9cd998baeccc64"
+      },
+      "coarse/execution-source/domain/structures.py.txt": {
+        "bytes": 8801,
+        "sha256": "14653f3c250c122c758980093cbe24c2d3d98e3b243a40b71d56cbb676a8ca57"
+      },
+      "coarse/execution-source/runner.py.txt": {
+        "bytes": 36522,
+        "sha256": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+      },
+      "coarse/execution-source/workers/calculix_beam.py.txt": {
+        "bytes": 11399,
+        "sha256": "0be383fd021f75951c38b9fa1ad760357a23fde7d6fdde815846af097785458f"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/artifacts/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/artifacts/beam.dat": {
+        "bytes": 134258,
+        "sha256": "d71a2da7d61a0bee60648918c8e80580ee87e6cc8302965614687e4dba441cba"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/artifacts/beam.frd": {
+        "bytes": 50900,
+        "sha256": "6bed42ca4df4620068608078466f53e8fb29167691d402a056ab3a0b73296a54"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/artifacts/beam.inp": {
+        "bytes": 50239,
+        "sha256": "5eb04687cb04451c1ed3ac1801e87f070fe1fce4d19cc735fef965b292c219b3"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/artifacts/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/artifacts/calculix-beam-results.json": {
+        "bytes": 8637,
+        "sha256": "eb71ac281998699ef7c5520b5ec972945386908602c41302e5645a36d7374214"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/artifacts/input-verification.json": {
+        "bytes": 1387,
+        "sha256": "6aa6b8298e75c1b03dcbd01102a03be572d9a35ee4a6718e060c3c84c85dba6d"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/artifacts/simulation-monitor.json": {
+        "bytes": 509,
+        "sha256": "713aeac528543b3801eda88b01b8d42ca456369a756472839e64f2d503498148"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/artifacts/solver-process.json": {
+        "bytes": 46,
+        "sha256": "7b7b0197c817d254db1c71a22689a17fff45e66f00fabb8ebb7b3c8539faa6d7"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/artifacts/solver.log": {
+        "bytes": 2220,
+        "sha256": "4f25a04edf3b8fe56736e491a2149ddde1972f29982c07e8f93572bd6caec03c"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/inputs/beam.inp": {
+        "bytes": 50239,
+        "sha256": "5eb04687cb04451c1ed3ac1801e87f070fe1fce4d19cc735fef965b292c219b3"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/inputs/geometry.json": {
+        "bytes": 336,
+        "sha256": "662270069381516bc78f7d248bf6b7846ce3098e7f51898811e1f4f7d19acfc6"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/inputs/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/inputs/mesh-family-erratum.json": {
+        "bytes": 4151,
+        "sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/inputs/mesh.json": {
+        "bytes": 20736,
+        "sha256": "2135fc93c5239b10e55f9bfb43e3a19ba5576f7197fe26f205c144bcb3e0964c"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/inputs/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/inputs/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/record.json": {
+        "bytes": 6255,
+        "sha256": "edd100b91625723ad46c286b930734ebf6190dfa23277d796bdd4640c9ce0a55"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/result.json": {
+        "bytes": 8137,
+        "sha256": "3cb397b80b35208276d1cc5772b9e7fef9181cd84abcdce30d8c08c97cb56af0"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/spec.json": {
+        "bytes": 5179,
+        "sha256": "a05ea84d2df7f8126198b11fc65710538da525b31260d049e924220d9bd4b0d1"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/beam.12d": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/beam.dat": {
+        "bytes": 134258,
+        "sha256": "d71a2da7d61a0bee60648918c8e80580ee87e6cc8302965614687e4dba441cba"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/beam.frd": {
+        "bytes": 50900,
+        "sha256": "6bed42ca4df4620068608078466f53e8fb29167691d402a056ab3a0b73296a54"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/beam.inp": {
+        "bytes": 50239,
+        "sha256": "5eb04687cb04451c1ed3ac1801e87f070fe1fce4d19cc735fef965b292c219b3"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/calculix-beam-results.json": {
+        "bytes": 8637,
+        "sha256": "eb71ac281998699ef7c5520b5ec972945386908602c41302e5645a36d7374214"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/input-verification.json": {
+        "bytes": 1387,
+        "sha256": "6aa6b8298e75c1b03dcbd01102a03be572d9a35ee4a6718e060c3c84c85dba6d"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/simulation-monitor.json": {
+        "bytes": 509,
+        "sha256": "713aeac528543b3801eda88b01b8d42ca456369a756472839e64f2d503498148"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "7b7b0197c817d254db1c71a22689a17fff45e66f00fabb8ebb7b3c8539faa6d7"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/solver.log": {
+        "bytes": 2220,
+        "sha256": "4f25a04edf3b8fe56736e491a2149ddde1972f29982c07e8f93572bd6caec03c"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/spooles.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/work/worker-result.json": {
+        "bytes": 2889,
+        "sha256": "9ad393c92aac1f0414b42d8edd8188df495a70d23890008ecb51db926bc903be"
+      },
+      "coarse/jobs/40c35aca-6f99-428f-bd6d-d596b4eab32c/worker.log": {
+        "bytes": 712,
+        "sha256": "d2ef175cbfedeba8ec8ebf958651efdbc619cb2dd44b1038ed4ed6882255af97"
+      },
+      "coarse/jobs/contexts.json": {
+        "bytes": 472,
+        "sha256": "498d31a57e14335c1540beaf75e4cb58c7a2a2c7389833dabf13d0df5ee257ae"
+      },
+      "coarse/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "coarse/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "coarse/run.json": {
+        "bytes": 7280,
+        "sha256": "c404df5acd837d6b11db24e5d09e8d895513785d3f56047d431046bc85ceae11"
+      },
+      "fine/capture/beam.inp": {
+        "bytes": 324423,
+        "sha256": "fd426e8c89f4269755aa865dfd52c1d84ca3b0e9abc2bd84e660b9882174b5c1"
+      },
+      "fine/capture/geometry.json": {
+        "bytes": 336,
+        "sha256": "662270069381516bc78f7d248bf6b7846ce3098e7f51898811e1f4f7d19acfc6"
+      },
+      "fine/capture/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "fine/capture/mesh-family-erratum.json": {
+        "bytes": 4151,
+        "sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
+      },
+      "fine/capture/mesh.json": {
+        "bytes": 156923,
+        "sha256": "0e2128b655ad8b145878f451d9b13770638f6b195050b7109c2845a30e2523b1"
+      },
+      "fine/capture/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "fine/capture/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "fine/execution-source/adapters/calculix_beam.py.txt": {
+        "bytes": 14523,
+        "sha256": "1ceae065480628054385c1b3d9ec8332fe7dea043fb095ffee8e149a969756e5"
+      },
+      "fine/execution-source/adapters/calculix_beam_data.py.txt": {
+        "bytes": 11717,
+        "sha256": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853"
+      },
+      "fine/execution-source/adapters/calculix_beam_input.py.txt": {
+        "bytes": 16270,
+        "sha256": "b6c7a1b8357e4763b70e1481c0fce44498a790b2b336551c1980e1b2074da4d2"
+      },
+      "fine/execution-source/adapters/calculix_beam_mesh.py.txt": {
+        "bytes": 11144,
+        "sha256": "36a9ad877cde7de3abfe5282aeb3181119a2b6af6f16c02d63fb3c2b97cac056"
+      },
+      "fine/execution-source/adapters/calculix_runtime.py.txt": {
+        "bytes": 12102,
+        "sha256": "67177cc51bfaa2127c6d9509ac665dcc350dd01cf39d77327cc9be8cfa4396ca"
+      },
+      "fine/execution-source/adapters/simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "fine/execution-source/domain/jobs.py.txt": {
+        "bytes": 9964,
+        "sha256": "278882b9167ae3557a35235c00688ea5d96c946ba0b32a6c8e9cd998baeccc64"
+      },
+      "fine/execution-source/domain/structures.py.txt": {
+        "bytes": 8801,
+        "sha256": "14653f3c250c122c758980093cbe24c2d3d98e3b243a40b71d56cbb676a8ca57"
+      },
+      "fine/execution-source/runner.py.txt": {
+        "bytes": 36522,
+        "sha256": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+      },
+      "fine/execution-source/workers/calculix_beam.py.txt": {
+        "bytes": 11399,
+        "sha256": "0be383fd021f75951c38b9fa1ad760357a23fde7d6fdde815846af097785458f"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/artifacts/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/artifacts/beam.dat": {
+        "bytes": 996802,
+        "sha256": "94194730a5da2b6703477205a7b190bc9569bd37843e0e1af549afad1ef404a3"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/artifacts/beam.frd": {
+        "bytes": 335820,
+        "sha256": "03cd3f3731394d2dae6bf28c60a89c58f962d6ee9db972c3c8cedbdf641d0d29"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/artifacts/beam.inp": {
+        "bytes": 324423,
+        "sha256": "fd426e8c89f4269755aa865dfd52c1d84ca3b0e9abc2bd84e660b9882174b5c1"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/artifacts/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/artifacts/calculix-beam-results.json": {
+        "bytes": 8794,
+        "sha256": "9cde826bbf67a7a32529d7d88e9ebce9c6a147fc4dd0b27966364146376dd6f3"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/artifacts/input-verification.json": {
+        "bytes": 1390,
+        "sha256": "b8422bef2c01d01b27d009921f1f6f2bf1b9151cd304a2255a18d2cb79e0cf6a"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/artifacts/simulation-monitor.json": {
+        "bytes": 510,
+        "sha256": "24e2a3e195f17836f38581ac050324e4107b925de59f2724b66cb6207ba874dc"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/artifacts/solver-process.json": {
+        "bytes": 46,
+        "sha256": "28df794ee39d5daa272fd5fab43506bf56ac1568d6ca106f6cf8c9b166e3e719"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/artifacts/solver.log": {
+        "bytes": 2222,
+        "sha256": "95a1028901fe6577f21e8bb2b11ae71b538daf5959fcb6fdf4078ba2f7b795a4"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/inputs/beam.inp": {
+        "bytes": 324423,
+        "sha256": "fd426e8c89f4269755aa865dfd52c1d84ca3b0e9abc2bd84e660b9882174b5c1"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/inputs/geometry.json": {
+        "bytes": 336,
+        "sha256": "662270069381516bc78f7d248bf6b7846ce3098e7f51898811e1f4f7d19acfc6"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/inputs/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/inputs/mesh-family-erratum.json": {
+        "bytes": 4151,
+        "sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/inputs/mesh.json": {
+        "bytes": 156923,
+        "sha256": "0e2128b655ad8b145878f451d9b13770638f6b195050b7109c2845a30e2523b1"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/inputs/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/inputs/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/record.json": {
+        "bytes": 6255,
+        "sha256": "1a19c771b7c9ff032ca458cc760054031145e2e1b445dd32fd251f812b0b11c4"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/result.json": {
+        "bytes": 8311,
+        "sha256": "a2048a2f8710ac7f72ac72849f84ee4e3f7bb06e44e6991f5fee680d60cc854d"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/spec.json": {
+        "bytes": 5179,
+        "sha256": "b36d6481abbe83631465ac26218aeac4815abd09e04387003713dd5a306615e7"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/beam.12d": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/beam.dat": {
+        "bytes": 996802,
+        "sha256": "94194730a5da2b6703477205a7b190bc9569bd37843e0e1af549afad1ef404a3"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/beam.frd": {
+        "bytes": 335820,
+        "sha256": "03cd3f3731394d2dae6bf28c60a89c58f962d6ee9db972c3c8cedbdf641d0d29"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/beam.inp": {
+        "bytes": 324423,
+        "sha256": "fd426e8c89f4269755aa865dfd52c1d84ca3b0e9abc2bd84e660b9882174b5c1"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/calculix-beam-results.json": {
+        "bytes": 8794,
+        "sha256": "9cde826bbf67a7a32529d7d88e9ebce9c6a147fc4dd0b27966364146376dd6f3"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/input-verification.json": {
+        "bytes": 1390,
+        "sha256": "b8422bef2c01d01b27d009921f1f6f2bf1b9151cd304a2255a18d2cb79e0cf6a"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/simulation-monitor.json": {
+        "bytes": 510,
+        "sha256": "24e2a3e195f17836f38581ac050324e4107b925de59f2724b66cb6207ba874dc"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "28df794ee39d5daa272fd5fab43506bf56ac1568d6ca106f6cf8c9b166e3e719"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/solver.log": {
+        "bytes": 2222,
+        "sha256": "95a1028901fe6577f21e8bb2b11ae71b538daf5959fcb6fdf4078ba2f7b795a4"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/spooles.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/work/worker-result.json": {
+        "bytes": 3062,
+        "sha256": "8b78fe280142bd06645fa1560ed381115e999181243de120f7c00717a98f1bbf"
+      },
+      "fine/jobs/2a321a89-a53c-4a81-96f3-e3dc2928b218/worker.log": {
+        "bytes": 712,
+        "sha256": "d6c2131203d8bb6ed681f2469c32cf574c81022d20d2e726d43154ecb4eda401"
+      },
+      "fine/jobs/contexts.json": {
+        "bytes": 472,
+        "sha256": "2483a85cc38a13dcd17f98d56886c97c2d73c6ab8ad2e3f16d02bf48548fb5ca"
+      },
+      "fine/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "fine/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fine/run.json": {
+        "bytes": 7432,
+        "sha256": "d78ffc704a61fdc7f238d6cfcee2f1df492452c05d1e5a2c79fdad88687a2924"
+      },
+      "medium/capture/beam.inp": {
+        "bytes": 146710,
+        "sha256": "ce9e34ea4d9ebd9f964c5ddbe3e9f56659f27470914fbc0bdf6f4d2e58e20d5d"
+      },
+      "medium/capture/geometry.json": {
+        "bytes": 336,
+        "sha256": "662270069381516bc78f7d248bf6b7846ce3098e7f51898811e1f4f7d19acfc6"
+      },
+      "medium/capture/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "medium/capture/mesh-family-erratum.json": {
+        "bytes": 4151,
+        "sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
+      },
+      "medium/capture/mesh.json": {
+        "bytes": 110801,
+        "sha256": "afd990eac3bd465ac3abd46e9686344a292aacf3d58b530bede296dff8940acb"
+      },
+      "medium/capture/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "medium/capture/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "medium/execution-source/adapters/calculix_beam.py.txt": {
+        "bytes": 14523,
+        "sha256": "1ceae065480628054385c1b3d9ec8332fe7dea043fb095ffee8e149a969756e5"
+      },
+      "medium/execution-source/adapters/calculix_beam_data.py.txt": {
+        "bytes": 11717,
+        "sha256": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853"
+      },
+      "medium/execution-source/adapters/calculix_beam_input.py.txt": {
+        "bytes": 16270,
+        "sha256": "b6c7a1b8357e4763b70e1481c0fce44498a790b2b336551c1980e1b2074da4d2"
+      },
+      "medium/execution-source/adapters/calculix_beam_mesh.py.txt": {
+        "bytes": 11144,
+        "sha256": "36a9ad877cde7de3abfe5282aeb3181119a2b6af6f16c02d63fb3c2b97cac056"
+      },
+      "medium/execution-source/adapters/calculix_runtime.py.txt": {
+        "bytes": 12102,
+        "sha256": "67177cc51bfaa2127c6d9509ac665dcc350dd01cf39d77327cc9be8cfa4396ca"
+      },
+      "medium/execution-source/adapters/simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "medium/execution-source/domain/jobs.py.txt": {
+        "bytes": 9964,
+        "sha256": "278882b9167ae3557a35235c00688ea5d96c946ba0b32a6c8e9cd998baeccc64"
+      },
+      "medium/execution-source/domain/structures.py.txt": {
+        "bytes": 8801,
+        "sha256": "14653f3c250c122c758980093cbe24c2d3d98e3b243a40b71d56cbb676a8ca57"
+      },
+      "medium/execution-source/runner.py.txt": {
+        "bytes": 36522,
+        "sha256": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+      },
+      "medium/execution-source/workers/calculix_beam.py.txt": {
+        "bytes": 11399,
+        "sha256": "0be383fd021f75951c38b9fa1ad760357a23fde7d6fdde815846af097785458f"
+      },
+      "medium/jobs/contexts.json": {
+        "bytes": 472,
+        "sha256": "9066247cf5e90dacf8c05021289252a3646b63bbe5422f6ef7ecf4fef7999037"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/artifacts/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/artifacts/beam.dat": {
+        "bytes": 430632,
+        "sha256": "7cc2eebc97ac775342a72c6b4c2080039a4d888d4451de7799d7b6791cdd3beb"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/artifacts/beam.frd": {
+        "bytes": 150880,
+        "sha256": "271ba2bd303be86c1f4ce1c3e50fabb70d11b7c0051404d673392d7ce5fb21e3"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/artifacts/beam.inp": {
+        "bytes": 146710,
+        "sha256": "ce9e34ea4d9ebd9f964c5ddbe3e9f56659f27470914fbc0bdf6f4d2e58e20d5d"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/artifacts/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/artifacts/calculix-beam-results.json": {
+        "bytes": 8682,
+        "sha256": "f414789774c29de2db367911fad6dabd42c7e7c49f4b38bbef929ebd8a54e46d"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/artifacts/input-verification.json": {
+        "bytes": 1406,
+        "sha256": "52f3361e88915efb9c5c72e3cc3c851c3078700b2b7aef987c136024b3c789f1"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/artifacts/simulation-monitor.json": {
+        "bytes": 510,
+        "sha256": "7ede6fa066b30a39690ab2e4a3cd2b84fbcb213e9c5e41173a306f49fd50f616"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/artifacts/solver-process.json": {
+        "bytes": 46,
+        "sha256": "57ec8293500e56902db97aa1f877c8e041e19c7538d3e8bb4d1c91041cd695ad"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/artifacts/solver.log": {
+        "bytes": 2221,
+        "sha256": "010248e3936f131e03299b9f64d2bba8632adc9d6f81d5a8191c5073e90b4a59"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/inputs/beam.inp": {
+        "bytes": 146710,
+        "sha256": "ce9e34ea4d9ebd9f964c5ddbe3e9f56659f27470914fbc0bdf6f4d2e58e20d5d"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/inputs/geometry.json": {
+        "bytes": 336,
+        "sha256": "662270069381516bc78f7d248bf6b7846ce3098e7f51898811e1f4f7d19acfc6"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/inputs/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/inputs/mesh-family-erratum.json": {
+        "bytes": 4151,
+        "sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/inputs/mesh.json": {
+        "bytes": 110801,
+        "sha256": "afd990eac3bd465ac3abd46e9686344a292aacf3d58b530bede296dff8940acb"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/inputs/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/inputs/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/record.json": {
+        "bytes": 6256,
+        "sha256": "8efbb1a73564813879a0e54a016da4099559fedb66ef07246eb3c0e694bdd281"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/result.json": {
+        "bytes": 8138,
+        "sha256": "c76da44d39e134658da90a50c81a647b85f856a9076702c3398e1a9f999ffe4f"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/spec.json": {
+        "bytes": 5181,
+        "sha256": "08e516cd2f08e10ddd7d9da4e330d8949d68c93e3114c4826883f411c54e89ac"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/beam.12d": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/beam.dat": {
+        "bytes": 430632,
+        "sha256": "7cc2eebc97ac775342a72c6b4c2080039a4d888d4451de7799d7b6791cdd3beb"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/beam.frd": {
+        "bytes": 150880,
+        "sha256": "271ba2bd303be86c1f4ce1c3e50fabb70d11b7c0051404d673392d7ce5fb21e3"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/beam.inp": {
+        "bytes": 146710,
+        "sha256": "ce9e34ea4d9ebd9f964c5ddbe3e9f56659f27470914fbc0bdf6f4d2e58e20d5d"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/calculix-beam-results.json": {
+        "bytes": 8682,
+        "sha256": "f414789774c29de2db367911fad6dabd42c7e7c49f4b38bbef929ebd8a54e46d"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/input-verification.json": {
+        "bytes": 1406,
+        "sha256": "52f3361e88915efb9c5c72e3cc3c851c3078700b2b7aef987c136024b3c789f1"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/simulation-monitor.json": {
+        "bytes": 510,
+        "sha256": "7ede6fa066b30a39690ab2e4a3cd2b84fbcb213e9c5e41173a306f49fd50f616"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "57ec8293500e56902db97aa1f877c8e041e19c7538d3e8bb4d1c91041cd695ad"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/solver.log": {
+        "bytes": 2221,
+        "sha256": "010248e3936f131e03299b9f64d2bba8632adc9d6f81d5a8191c5073e90b4a59"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/spooles.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/work/worker-result.json": {
+        "bytes": 2887,
+        "sha256": "2500a9084a080f1799b46d76aec9f1afabad18c2e4ce554f4e06f0124b3926c8"
+      },
+      "medium/jobs/e522442f-c1c6-4199-bf3f-0604f385f2df/worker.log": {
+        "bytes": 712,
+        "sha256": "4e86a95373de5ae77b5237f883ef229512ff06d379a25971d4f30cb89d6777d3"
+      },
+      "medium/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "medium/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "medium/run.json": {
+        "bytes": 7304,
+        "sha256": "acc2fa680328965be53091877bf397bcc318761fc2b58717b3c2d01d83028ef3"
+      },
+      "missing_material/capture/beam.inp": {
+        "bytes": 50123,
+        "sha256": "89a18446d4155b7f06ba56071d1d28a1c1c17bae618d0aa54923d6c6ae5c90aa"
+      },
+      "missing_material/capture/diagnostic-plan.json": {
+        "bytes": 2658,
+        "sha256": "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7"
+      },
+      "missing_material/capture/geometry.json": {
+        "bytes": 336,
+        "sha256": "662270069381516bc78f7d248bf6b7846ce3098e7f51898811e1f4f7d19acfc6"
+      },
+      "missing_material/capture/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "missing_material/capture/mesh-family-erratum.json": {
+        "bytes": 4151,
+        "sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
+      },
+      "missing_material/capture/mesh.json": {
+        "bytes": 20736,
+        "sha256": "2135fc93c5239b10e55f9bfb43e3a19ba5576f7197fe26f205c144bcb3e0964c"
+      },
+      "missing_material/capture/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "missing_material/capture/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "missing_material/execution-source/adapters/calculix_beam.py.txt": {
+        "bytes": 14523,
+        "sha256": "1ceae065480628054385c1b3d9ec8332fe7dea043fb095ffee8e149a969756e5"
+      },
+      "missing_material/execution-source/adapters/calculix_beam_data.py.txt": {
+        "bytes": 11717,
+        "sha256": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853"
+      },
+      "missing_material/execution-source/adapters/calculix_beam_input.py.txt": {
+        "bytes": 16270,
+        "sha256": "b6c7a1b8357e4763b70e1481c0fce44498a790b2b336551c1980e1b2074da4d2"
+      },
+      "missing_material/execution-source/adapters/calculix_beam_mesh.py.txt": {
+        "bytes": 11144,
+        "sha256": "36a9ad877cde7de3abfe5282aeb3181119a2b6af6f16c02d63fb3c2b97cac056"
+      },
+      "missing_material/execution-source/adapters/calculix_runtime.py.txt": {
+        "bytes": 12102,
+        "sha256": "67177cc51bfaa2127c6d9509ac665dcc350dd01cf39d77327cc9be8cfa4396ca"
+      },
+      "missing_material/execution-source/adapters/simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "missing_material/execution-source/domain/jobs.py.txt": {
+        "bytes": 9964,
+        "sha256": "278882b9167ae3557a35235c00688ea5d96c946ba0b32a6c8e9cd998baeccc64"
+      },
+      "missing_material/execution-source/domain/structures.py.txt": {
+        "bytes": 8801,
+        "sha256": "14653f3c250c122c758980093cbe24c2d3d98e3b243a40b71d56cbb676a8ca57"
+      },
+      "missing_material/execution-source/runner.py.txt": {
+        "bytes": 36522,
+        "sha256": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+      },
+      "missing_material/execution-source/workers/calculix_beam.py.txt": {
+        "bytes": 11399,
+        "sha256": "0be383fd021f75951c38b9fa1ad760357a23fde7d6fdde815846af097785458f"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/inputs/beam.inp": {
+        "bytes": 50123,
+        "sha256": "89a18446d4155b7f06ba56071d1d28a1c1c17bae618d0aa54923d6c6ae5c90aa"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/inputs/diagnostic-plan.json": {
+        "bytes": 2658,
+        "sha256": "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/inputs/geometry.json": {
+        "bytes": 336,
+        "sha256": "662270069381516bc78f7d248bf6b7846ce3098e7f51898811e1f4f7d19acfc6"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/inputs/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/inputs/mesh-family-erratum.json": {
+        "bytes": 4151,
+        "sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/inputs/mesh.json": {
+        "bytes": 20736,
+        "sha256": "2135fc93c5239b10e55f9bfb43e3a19ba5576f7197fe26f205c144bcb3e0964c"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/inputs/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/inputs/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/record.json": {
+        "bytes": 6145,
+        "sha256": "e60ae9a18e93479b961b085643a733182a1a98f102043dec80eba6f494844f15"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/spec.json": {
+        "bytes": 5391,
+        "sha256": "13bb755ca553d99da6a8881153fd7530515b70129a9a55aba4318ec146a1b8a0"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/work/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/work/beam.dat": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/work/beam.inp": {
+        "bytes": 50123,
+        "sha256": "89a18446d4155b7f06ba56071d1d28a1c1c17bae618d0aa54923d6c6ae5c90aa"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/work/beam.sta": {
+        "bytes": 98,
+        "sha256": "20946efba93047e4092386fb9fedd29e43961806698459a19066356660f2e1a9"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/work/input-verification.json": {
+        "bytes": 1425,
+        "sha256": "ea0421152c07d60ea41c1b8e8f1d473407cce13f87fbf12b4166297aef10169d"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/work/simulation-monitor.json": {
+        "bytes": 567,
+        "sha256": "35d760b94a752f10887b019d9eb17c604418c488691b7ee7e9cab3672d320951"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "4a91eca96870215e392f773e66ba07bc5eb3949b725fbcab583c8decc5b74680"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/work/solver.log": {
+        "bytes": 1959,
+        "sha256": "fbfec89e46543f67c88f46740bb18cf9c4fcc3ca701183c5e5ae3e09cae0d237"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/work/worker-error.json": {
+        "bytes": 2778,
+        "sha256": "9e24712a99667ccd666199add61d6095213f3070aaad1d88d4c0a07a452e733d"
+      },
+      "missing_material/jobs/1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd/worker.log": {
+        "bytes": 574,
+        "sha256": "3a8cfd9f92e800314b0410ae54d2ec3e40fa7f6aa8876a358c4f2236a49076d1"
+      },
+      "missing_material/jobs/contexts.json": {
+        "bytes": 472,
+        "sha256": "56f1942629edcc7cd16e03c3bcdf8eb3ab79d810686df6446c1990dbd9056643"
+      },
+      "missing_material/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "missing_material/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "missing_material/run.json": {
+        "bytes": 4366,
+        "sha256": "b20c7f0e646c7eeff0ccba2bf44fb594a23510c7a96eab8095bd2dda4619c281"
+      },
+      "study.json": {
+        "bytes": 80218,
+        "sha256": "a8394f68766554decebd45b7f8b741296911b7e8cccc7eeef272c5e98f1a2580"
+      },
+      "underconstrained/capture/beam.inp": {
+        "bytes": 50217,
+        "sha256": "f50b273e43a0ac5a9b76388565cdc2b7910c39dd238d289c6cd366a8a2f6328d"
+      },
+      "underconstrained/capture/diagnostic-plan.json": {
+        "bytes": 2658,
+        "sha256": "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7"
+      },
+      "underconstrained/capture/geometry.json": {
+        "bytes": 336,
+        "sha256": "662270069381516bc78f7d248bf6b7846ce3098e7f51898811e1f4f7d19acfc6"
+      },
+      "underconstrained/capture/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "underconstrained/capture/mesh-family-erratum.json": {
+        "bytes": 4151,
+        "sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
+      },
+      "underconstrained/capture/mesh.json": {
+        "bytes": 20736,
+        "sha256": "2135fc93c5239b10e55f9bfb43e3a19ba5576f7197fe26f205c144bcb3e0964c"
+      },
+      "underconstrained/capture/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "underconstrained/capture/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "underconstrained/execution-source/adapters/calculix_beam.py.txt": {
+        "bytes": 14523,
+        "sha256": "1ceae065480628054385c1b3d9ec8332fe7dea043fb095ffee8e149a969756e5"
+      },
+      "underconstrained/execution-source/adapters/calculix_beam_data.py.txt": {
+        "bytes": 11717,
+        "sha256": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853"
+      },
+      "underconstrained/execution-source/adapters/calculix_beam_input.py.txt": {
+        "bytes": 16270,
+        "sha256": "b6c7a1b8357e4763b70e1481c0fce44498a790b2b336551c1980e1b2074da4d2"
+      },
+      "underconstrained/execution-source/adapters/calculix_beam_mesh.py.txt": {
+        "bytes": 11144,
+        "sha256": "36a9ad877cde7de3abfe5282aeb3181119a2b6af6f16c02d63fb3c2b97cac056"
+      },
+      "underconstrained/execution-source/adapters/calculix_runtime.py.txt": {
+        "bytes": 12102,
+        "sha256": "67177cc51bfaa2127c6d9509ac665dcc350dd01cf39d77327cc9be8cfa4396ca"
+      },
+      "underconstrained/execution-source/adapters/simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "underconstrained/execution-source/domain/jobs.py.txt": {
+        "bytes": 9964,
+        "sha256": "278882b9167ae3557a35235c00688ea5d96c946ba0b32a6c8e9cd998baeccc64"
+      },
+      "underconstrained/execution-source/domain/structures.py.txt": {
+        "bytes": 8801,
+        "sha256": "14653f3c250c122c758980093cbe24c2d3d98e3b243a40b71d56cbb676a8ca57"
+      },
+      "underconstrained/execution-source/runner.py.txt": {
+        "bytes": 36522,
+        "sha256": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+      },
+      "underconstrained/execution-source/workers/calculix_beam.py.txt": {
+        "bytes": 11399,
+        "sha256": "0be383fd021f75951c38b9fa1ad760357a23fde7d6fdde815846af097785458f"
+      },
+      "underconstrained/jobs/contexts.json": {
+        "bytes": 472,
+        "sha256": "18f6e05809abe80dc66a03187c62abbc4318e8a6bc260dfafa0f8c87c1ea24a3"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/inputs/beam.inp": {
+        "bytes": 50217,
+        "sha256": "f50b273e43a0ac5a9b76388565cdc2b7910c39dd238d289c6cd366a8a2f6328d"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/inputs/diagnostic-plan.json": {
+        "bytes": 2658,
+        "sha256": "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/inputs/geometry.json": {
+        "bytes": 336,
+        "sha256": "662270069381516bc78f7d248bf6b7846ce3098e7f51898811e1f4f7d19acfc6"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/inputs/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/inputs/mesh-family-erratum.json": {
+        "bytes": 4151,
+        "sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/inputs/mesh.json": {
+        "bytes": 20736,
+        "sha256": "2135fc93c5239b10e55f9bfb43e3a19ba5576f7197fe26f205c144bcb3e0964c"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/inputs/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/inputs/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/record.json": {
+        "bytes": 6143,
+        "sha256": "876d85a4a929e6590a4848a1def225165523ce2b541183ddae7762ca9d198e2d"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/spec.json": {
+        "bytes": 5391,
+        "sha256": "606aafdc6d6ddfa9f36aca5b82e1288a3d2da6110d6e231f3e0908d84ec95bf4"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/beam.12d": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/beam.dat": {
+        "bytes": 134258,
+        "sha256": "d08897cf00f0657b80c19cf23dbe8f444f1c294e4527da108e33ebb8242ac140"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/beam.frd": {
+        "bytes": 50900,
+        "sha256": "ac9a88273ae8a9f75822436bd0f088b49c1bd0d2f188cd067efcb526f16c449c"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/beam.inp": {
+        "bytes": 50217,
+        "sha256": "f50b273e43a0ac5a9b76388565cdc2b7910c39dd238d289c6cd366a8a2f6328d"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/diagnostic-execution.json": {
+        "bytes": 668,
+        "sha256": "88b7ceeecaf493d10bc1167e7ee760b11f7859a5f4835869a9854ec8ccecaa10"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/input-verification.json": {
+        "bytes": 1425,
+        "sha256": "ad23fb0f5fd636844d7bf4191a099790cbc70d1b93e68199b00b8ff5cdd27c64"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/simulation-monitor.json": {
+        "bytes": 509,
+        "sha256": "3a4c98575542452f8db6a6dc8e73bac28dd6d9dafa04c240121175e0210f3688"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "7dfea48655d4ad0a4fe0e7be3b64ad5c4ce75e2bae7cc167496369663e42a5f6"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/solver.log": {
+        "bytes": 2221,
+        "sha256": "a8b1f399fb722313e0558b46df59f520c4440e387b3e9f523f288ac31ef90adf"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/spooles.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/work/worker-error.json": {
+        "bytes": 2229,
+        "sha256": "31eef45fb3870a48fe8515351e03c96f54ab89ceb7bd0fda3c37e61b3676b347"
+      },
+      "underconstrained/jobs/d864c93c-5206-44ad-9ce3-d6cf77de1eff/worker.log": {
+        "bytes": 560,
+        "sha256": "dbf8cbd6a35f8b4a7a36a9b861a77d111d79f58cee1dc6dc41bec32fe6d9401a"
+      },
+      "underconstrained/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "underconstrained/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "underconstrained/run.json": {
+        "bytes": 4255,
+        "sha256": "136912b89c944bf67885241721b31b0d2e975eb587420c0e70e7931571b1fb5d"
+      }
+    },
+    {
+      "coarse/capture/beam.inp": {
+        "bytes": 10078,
+        "sha256": "d4c0f637aa0f4de58f79f3c16bd904efa583b46412426b2f9caaa2220d738faf"
+      },
+      "coarse/capture/geometry.json": {
+        "bytes": 336,
+        "sha256": "fd5b784a698e8138a40f7921ce5ff8d1b8d73e05c8e697e9a8851f421ac01b8d"
+      },
+      "coarse/capture/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "coarse/capture/mesh.json": {
+        "bytes": 3664,
+        "sha256": "5642c7e2b18a65929ee4a4aa143b6b6e291e4a876252c08b4c86c1579293d415"
+      },
+      "coarse/capture/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "coarse/capture/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "coarse/execution-source/adapters/calculix_beam.py.txt": {
+        "bytes": 13042,
+        "sha256": "1255ae8091e97a4b3b06b837dc8d0f4e701b0c6c6d355c89f256c7addbf411e2"
+      },
+      "coarse/execution-source/adapters/calculix_beam_data.py.txt": {
+        "bytes": 11717,
+        "sha256": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853"
+      },
+      "coarse/execution-source/adapters/calculix_beam_input.py.txt": {
+        "bytes": 16270,
+        "sha256": "b6c7a1b8357e4763b70e1481c0fce44498a790b2b336551c1980e1b2074da4d2"
+      },
+      "coarse/execution-source/adapters/calculix_beam_mesh.py.txt": {
+        "bytes": 11144,
+        "sha256": "36a9ad877cde7de3abfe5282aeb3181119a2b6af6f16c02d63fb3c2b97cac056"
+      },
+      "coarse/execution-source/adapters/calculix_runtime.py.txt": {
+        "bytes": 12102,
+        "sha256": "67177cc51bfaa2127c6d9509ac665dcc350dd01cf39d77327cc9be8cfa4396ca"
+      },
+      "coarse/execution-source/adapters/simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "coarse/execution-source/domain/jobs.py.txt": {
+        "bytes": 9964,
+        "sha256": "278882b9167ae3557a35235c00688ea5d96c946ba0b32a6c8e9cd998baeccc64"
+      },
+      "coarse/execution-source/domain/structures.py.txt": {
+        "bytes": 8801,
+        "sha256": "14653f3c250c122c758980093cbe24c2d3d98e3b243a40b71d56cbb676a8ca57"
+      },
+      "coarse/execution-source/runner.py.txt": {
+        "bytes": 33313,
+        "sha256": "9af0952aceb4c8aa79319f890b736296a7789ceff1f1262079bdc58c518fa238"
+      },
+      "coarse/execution-source/workers/calculix_beam.py.txt": {
+        "bytes": 11337,
+        "sha256": "e9e4666b0f59ad7cbf8fcca0822d419bbbaeafbefef2f9c33af66d6a151dcd45"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/artifacts/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/artifacts/beam.dat": {
+        "bytes": 20080,
+        "sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/artifacts/beam.frd": {
+        "bytes": 9660,
+        "sha256": "4816e6d9b8ccda243d55a404650f04551e5e915d3da98c6a639eb9cb781d725c"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/artifacts/beam.inp": {
+        "bytes": 10078,
+        "sha256": "d4c0f637aa0f4de58f79f3c16bd904efa583b46412426b2f9caaa2220d738faf"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/artifacts/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/artifacts/calculix-beam-results.json": {
+        "bytes": 8423,
+        "sha256": "aab7afbcd5033c29772927f095961318f52e5fb6c91367073b26b579188dcdec"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/artifacts/input-verification.json": {
+        "bytes": 1226,
+        "sha256": "be7de22eba555a2d1f58c86a48f756b710d00591595acc6cc866b39bb987c2ab"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/artifacts/simulation-monitor.json": {
+        "bytes": 509,
+        "sha256": "0866282e3d31e76dd5c1496ab6a17adb210eb28353b61dbc69154406aebcb142"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/artifacts/solver-process.json": {
+        "bytes": 46,
+        "sha256": "25de26660146afedca65ab41d1e9e8d84bc6c5c4885de26c4865d2b9db42038c"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/artifacts/solver.log": {
+        "bytes": 2219,
+        "sha256": "fcfd9e9bfb0ca634d76e9783af54c8807a6d4023c031e3d805624ac1d4832b30"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/inputs/beam.inp": {
+        "bytes": 10078,
+        "sha256": "d4c0f637aa0f4de58f79f3c16bd904efa583b46412426b2f9caaa2220d738faf"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/inputs/geometry.json": {
+        "bytes": 336,
+        "sha256": "fd5b784a698e8138a40f7921ce5ff8d1b8d73e05c8e697e9a8851f421ac01b8d"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/inputs/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/inputs/mesh.json": {
+        "bytes": 3664,
+        "sha256": "5642c7e2b18a65929ee4a4aa143b6b6e291e4a876252c08b4c86c1579293d415"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/inputs/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/inputs/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/record.json": {
+        "bytes": 6022,
+        "sha256": "0272b7106d0f3220a6beddad90968a4034b3b5c421e63ca6a19547ae418bebff"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/result.json": {
+        "bytes": 7912,
+        "sha256": "059346c1e46f8ac117b080d602fdce44440a88ded7cf990ad862e55dc48a0381"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/spec.json": {
+        "bytes": 4946,
+        "sha256": "93610abb7d75027b38725add3400be851ee7e639d2d1bdc8303426ffca6be2d2"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/beam.12d": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/beam.dat": {
+        "bytes": 20080,
+        "sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/beam.frd": {
+        "bytes": 9660,
+        "sha256": "4816e6d9b8ccda243d55a404650f04551e5e915d3da98c6a639eb9cb781d725c"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/beam.inp": {
+        "bytes": 10078,
+        "sha256": "d4c0f637aa0f4de58f79f3c16bd904efa583b46412426b2f9caaa2220d738faf"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/calculix-beam-results.json": {
+        "bytes": 8423,
+        "sha256": "aab7afbcd5033c29772927f095961318f52e5fb6c91367073b26b579188dcdec"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/input-verification.json": {
+        "bytes": 1226,
+        "sha256": "be7de22eba555a2d1f58c86a48f756b710d00591595acc6cc866b39bb987c2ab"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/simulation-monitor.json": {
+        "bytes": 509,
+        "sha256": "0866282e3d31e76dd5c1496ab6a17adb210eb28353b61dbc69154406aebcb142"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "25de26660146afedca65ab41d1e9e8d84bc6c5c4885de26c4865d2b9db42038c"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/solver.log": {
+        "bytes": 2219,
+        "sha256": "fcfd9e9bfb0ca634d76e9783af54c8807a6d4023c031e3d805624ac1d4832b30"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/spooles.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/worker-result.json": {
+        "bytes": 2895,
+        "sha256": "4be3274acf3add9e27ee1696513e45ea5c06c347f7ec0508d1f3f4f9323688d2"
+      },
+      "coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/worker.log": {
+        "bytes": 712,
+        "sha256": "c2b3b793c28ea978b13686d5b86c80dc7c4cd539afaa0c260fb0eb2be89f666f"
+      },
+      "coarse/jobs/contexts.json": {
+        "bytes": 472,
+        "sha256": "113295859f7edb20e53bdc86dad4a3922ff5a81893d52a74ec452bf3903a603a"
+      },
+      "coarse/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "coarse/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "coarse/run.json": {
+        "bytes": 7035,
+        "sha256": "c1515a749e6fcc8921fbfa5000c63462e56b311d3b69df72a8716ddda56a865d"
+      },
+      "fine/capture/beam.inp": {
+        "bytes": 324423,
+        "sha256": "fd426e8c89f4269755aa865dfd52c1d84ca3b0e9abc2bd84e660b9882174b5c1"
+      },
+      "fine/capture/geometry.json": {
+        "bytes": 336,
+        "sha256": "fd5b784a698e8138a40f7921ce5ff8d1b8d73e05c8e697e9a8851f421ac01b8d"
+      },
+      "fine/capture/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "fine/capture/mesh.json": {
+        "bytes": 156923,
+        "sha256": "0e2128b655ad8b145878f451d9b13770638f6b195050b7109c2845a30e2523b1"
+      },
+      "fine/capture/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "fine/capture/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "fine/execution-source/adapters/calculix_beam.py.txt": {
+        "bytes": 13042,
+        "sha256": "1255ae8091e97a4b3b06b837dc8d0f4e701b0c6c6d355c89f256c7addbf411e2"
+      },
+      "fine/execution-source/adapters/calculix_beam_data.py.txt": {
+        "bytes": 11717,
+        "sha256": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853"
+      },
+      "fine/execution-source/adapters/calculix_beam_input.py.txt": {
+        "bytes": 16270,
+        "sha256": "b6c7a1b8357e4763b70e1481c0fce44498a790b2b336551c1980e1b2074da4d2"
+      },
+      "fine/execution-source/adapters/calculix_beam_mesh.py.txt": {
+        "bytes": 11144,
+        "sha256": "36a9ad877cde7de3abfe5282aeb3181119a2b6af6f16c02d63fb3c2b97cac056"
+      },
+      "fine/execution-source/adapters/calculix_runtime.py.txt": {
+        "bytes": 12102,
+        "sha256": "67177cc51bfaa2127c6d9509ac665dcc350dd01cf39d77327cc9be8cfa4396ca"
+      },
+      "fine/execution-source/adapters/simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "fine/execution-source/domain/jobs.py.txt": {
+        "bytes": 9964,
+        "sha256": "278882b9167ae3557a35235c00688ea5d96c946ba0b32a6c8e9cd998baeccc64"
+      },
+      "fine/execution-source/domain/structures.py.txt": {
+        "bytes": 8801,
+        "sha256": "14653f3c250c122c758980093cbe24c2d3d98e3b243a40b71d56cbb676a8ca57"
+      },
+      "fine/execution-source/runner.py.txt": {
+        "bytes": 33313,
+        "sha256": "9af0952aceb4c8aa79319f890b736296a7789ceff1f1262079bdc58c518fa238"
+      },
+      "fine/execution-source/workers/calculix_beam.py.txt": {
+        "bytes": 11337,
+        "sha256": "e9e4666b0f59ad7cbf8fcca0822d419bbbaeafbefef2f9c33af66d6a151dcd45"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/artifacts/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/artifacts/beam.dat": {
+        "bytes": 996802,
+        "sha256": "94194730a5da2b6703477205a7b190bc9569bd37843e0e1af549afad1ef404a3"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/artifacts/beam.frd": {
+        "bytes": 335820,
+        "sha256": "83064320881368859f3c7b47851db72c3751194cdf8d9cc6666542a50a537690"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/artifacts/beam.inp": {
+        "bytes": 324423,
+        "sha256": "fd426e8c89f4269755aa865dfd52c1d84ca3b0e9abc2bd84e660b9882174b5c1"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/artifacts/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/artifacts/calculix-beam-results.json": {
+        "bytes": 8553,
+        "sha256": "49e8054b3034a4fc8b046e8defa23f457c36358100619c26277194927886a104"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/artifacts/input-verification.json": {
+        "bytes": 1236,
+        "sha256": "0faa196b0280d2fd56788a8322b6bf37f80fd16b18669974d9933c1815ed0d2b"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/artifacts/simulation-monitor.json": {
+        "bytes": 511,
+        "sha256": "5c4629cae36a780f19af9b28eda769b718fe68f4dc90bdb939c8f30681c74ad4"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/artifacts/solver-process.json": {
+        "bytes": 46,
+        "sha256": "bc5d51a3b3372f216a55bb618671e2c26016a67ce6f1b129610b13cc3a80abc4"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/artifacts/solver.log": {
+        "bytes": 2222,
+        "sha256": "95a1028901fe6577f21e8bb2b11ae71b538daf5959fcb6fdf4078ba2f7b795a4"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/inputs/beam.inp": {
+        "bytes": 324423,
+        "sha256": "fd426e8c89f4269755aa865dfd52c1d84ca3b0e9abc2bd84e660b9882174b5c1"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/inputs/geometry.json": {
+        "bytes": 336,
+        "sha256": "fd5b784a698e8138a40f7921ce5ff8d1b8d73e05c8e697e9a8851f421ac01b8d"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/inputs/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/inputs/mesh.json": {
+        "bytes": 156923,
+        "sha256": "0e2128b655ad8b145878f451d9b13770638f6b195050b7109c2845a30e2523b1"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/inputs/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/inputs/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/record.json": {
+        "bytes": 6021,
+        "sha256": "cfc7ef334705433c52cc0123d1c2003cfdfd353064b8c50d35392b1720991657"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/result.json": {
+        "bytes": 8079,
+        "sha256": "9631007800d30e374bdaf8fc99c31d8c7bb810d24a3a139fb08c236e1b8ca740"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/spec.json": {
+        "bytes": 4947,
+        "sha256": "6b29610555ccc7e840c944b15f1434047bcc9aa92b0f379b81fed1e2613226bf"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/beam.12d": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/beam.dat": {
+        "bytes": 996802,
+        "sha256": "94194730a5da2b6703477205a7b190bc9569bd37843e0e1af549afad1ef404a3"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/beam.frd": {
+        "bytes": 335820,
+        "sha256": "83064320881368859f3c7b47851db72c3751194cdf8d9cc6666542a50a537690"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/beam.inp": {
+        "bytes": 324423,
+        "sha256": "fd426e8c89f4269755aa865dfd52c1d84ca3b0e9abc2bd84e660b9882174b5c1"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/calculix-beam-results.json": {
+        "bytes": 8553,
+        "sha256": "49e8054b3034a4fc8b046e8defa23f457c36358100619c26277194927886a104"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/input-verification.json": {
+        "bytes": 1236,
+        "sha256": "0faa196b0280d2fd56788a8322b6bf37f80fd16b18669974d9933c1815ed0d2b"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/simulation-monitor.json": {
+        "bytes": 511,
+        "sha256": "5c4629cae36a780f19af9b28eda769b718fe68f4dc90bdb939c8f30681c74ad4"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "bc5d51a3b3372f216a55bb618671e2c26016a67ce6f1b129610b13cc3a80abc4"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/solver.log": {
+        "bytes": 2222,
+        "sha256": "95a1028901fe6577f21e8bb2b11ae71b538daf5959fcb6fdf4078ba2f7b795a4"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/spooles.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/worker-result.json": {
+        "bytes": 3062,
+        "sha256": "a8c562e3ad88d668c85400ce9edd370c900a268367fa45fc5d97bb9111db2106"
+      },
+      "fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/worker.log": {
+        "bytes": 712,
+        "sha256": "28d40fb82a08ae075a42978fb161d9f71e3fb4ef4f777241ca9489f47dc0f373"
+      },
+      "fine/jobs/contexts.json": {
+        "bytes": 472,
+        "sha256": "af16f3ec3a7fd5116fa74dfb17d20b8a6bb58e342ec2034a68e19df22cedf6f4"
+      },
+      "fine/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "fine/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fine/run.json": {
+        "bytes": 7150,
+        "sha256": "0a685738dbda5ec9ea0df5194ed7da51e4cfbffb315ddf1e74433a25f9fddec1"
+      },
+      "medium/capture/beam.inp": {
+        "bytes": 50239,
+        "sha256": "5eb04687cb04451c1ed3ac1801e87f070fe1fce4d19cc735fef965b292c219b3"
+      },
+      "medium/capture/geometry.json": {
+        "bytes": 336,
+        "sha256": "fd5b784a698e8138a40f7921ce5ff8d1b8d73e05c8e697e9a8851f421ac01b8d"
+      },
+      "medium/capture/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "medium/capture/mesh.json": {
+        "bytes": 20736,
+        "sha256": "2135fc93c5239b10e55f9bfb43e3a19ba5576f7197fe26f205c144bcb3e0964c"
+      },
+      "medium/capture/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "medium/capture/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "medium/execution-source/adapters/calculix_beam.py.txt": {
+        "bytes": 13042,
+        "sha256": "1255ae8091e97a4b3b06b837dc8d0f4e701b0c6c6d355c89f256c7addbf411e2"
+      },
+      "medium/execution-source/adapters/calculix_beam_data.py.txt": {
+        "bytes": 11717,
+        "sha256": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853"
+      },
+      "medium/execution-source/adapters/calculix_beam_input.py.txt": {
+        "bytes": 16270,
+        "sha256": "b6c7a1b8357e4763b70e1481c0fce44498a790b2b336551c1980e1b2074da4d2"
+      },
+      "medium/execution-source/adapters/calculix_beam_mesh.py.txt": {
+        "bytes": 11144,
+        "sha256": "36a9ad877cde7de3abfe5282aeb3181119a2b6af6f16c02d63fb3c2b97cac056"
+      },
+      "medium/execution-source/adapters/calculix_runtime.py.txt": {
+        "bytes": 12102,
+        "sha256": "67177cc51bfaa2127c6d9509ac665dcc350dd01cf39d77327cc9be8cfa4396ca"
+      },
+      "medium/execution-source/adapters/simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "medium/execution-source/domain/jobs.py.txt": {
+        "bytes": 9964,
+        "sha256": "278882b9167ae3557a35235c00688ea5d96c946ba0b32a6c8e9cd998baeccc64"
+      },
+      "medium/execution-source/domain/structures.py.txt": {
+        "bytes": 8801,
+        "sha256": "14653f3c250c122c758980093cbe24c2d3d98e3b243a40b71d56cbb676a8ca57"
+      },
+      "medium/execution-source/runner.py.txt": {
+        "bytes": 33313,
+        "sha256": "9af0952aceb4c8aa79319f890b736296a7789ceff1f1262079bdc58c518fa238"
+      },
+      "medium/execution-source/workers/calculix_beam.py.txt": {
+        "bytes": 11337,
+        "sha256": "e9e4666b0f59ad7cbf8fcca0822d419bbbaeafbefef2f9c33af66d6a151dcd45"
+      },
+      "medium/jobs/contexts.json": {
+        "bytes": 472,
+        "sha256": "32c70dec468124195bbe7aadf67458c1ff6d5bca4d3d9821361451a4647d3970"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/artifacts/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/artifacts/beam.dat": {
+        "bytes": 134258,
+        "sha256": "d71a2da7d61a0bee60648918c8e80580ee87e6cc8302965614687e4dba441cba"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/artifacts/beam.frd": {
+        "bytes": 50900,
+        "sha256": "9422ce94749e7a209a4de565d26e35471f59f284100734db140a854be8d18b2c"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/artifacts/beam.inp": {
+        "bytes": 50239,
+        "sha256": "5eb04687cb04451c1ed3ac1801e87f070fe1fce4d19cc735fef965b292c219b3"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/artifacts/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/artifacts/calculix-beam-results.json": {
+        "bytes": 8395,
+        "sha256": "d5884a18ab01a5e0eff3a7d66ae1ee4684ae51dc9c314caa6bc9e1b048269e00"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/artifacts/input-verification.json": {
+        "bytes": 1233,
+        "sha256": "1234caee0d19830756b357a715f36cfd91d162c3a332923b4fcf61ba863a690b"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/artifacts/simulation-monitor.json": {
+        "bytes": 509,
+        "sha256": "3b0b69528ff6398f8ce113d783d731fdef2b5e7bd5dbbbe9d59cc0bc375d5318"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/artifacts/solver-process.json": {
+        "bytes": 46,
+        "sha256": "3b253a73e9ad878870c3a8b6af40657c19055910d9de021da09b8c2d74c1cda4"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/artifacts/solver.log": {
+        "bytes": 2220,
+        "sha256": "4f25a04edf3b8fe56736e491a2149ddde1972f29982c07e8f93572bd6caec03c"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/inputs/beam.inp": {
+        "bytes": 50239,
+        "sha256": "5eb04687cb04451c1ed3ac1801e87f070fe1fce4d19cc735fef965b292c219b3"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/inputs/geometry.json": {
+        "bytes": 336,
+        "sha256": "fd5b784a698e8138a40f7921ce5ff8d1b8d73e05c8e697e9a8851f421ac01b8d"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/inputs/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/inputs/mesh.json": {
+        "bytes": 20736,
+        "sha256": "2135fc93c5239b10e55f9bfb43e3a19ba5576f7197fe26f205c144bcb3e0964c"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/inputs/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/inputs/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/record.json": {
+        "bytes": 6023,
+        "sha256": "7ee219002da03d2092dcf3934684157bf7d84fb2fe90a50fcd4b87cfff74372f"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/result.json": {
+        "bytes": 7906,
+        "sha256": "5a25a6bd1eefa7075ce6a9a7f81311097c090b7ef09d1ae866351e28ba2d176a"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/spec.json": {
+        "bytes": 4947,
+        "sha256": "fea2e931520759826fbcc0518e68e9c2b6ae82c4782164d41008a4d46dd16132"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/beam.12d": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/beam.dat": {
+        "bytes": 134258,
+        "sha256": "d71a2da7d61a0bee60648918c8e80580ee87e6cc8302965614687e4dba441cba"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/beam.frd": {
+        "bytes": 50900,
+        "sha256": "9422ce94749e7a209a4de565d26e35471f59f284100734db140a854be8d18b2c"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/beam.inp": {
+        "bytes": 50239,
+        "sha256": "5eb04687cb04451c1ed3ac1801e87f070fe1fce4d19cc735fef965b292c219b3"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/calculix-beam-results.json": {
+        "bytes": 8395,
+        "sha256": "d5884a18ab01a5e0eff3a7d66ae1ee4684ae51dc9c314caa6bc9e1b048269e00"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/input-verification.json": {
+        "bytes": 1233,
+        "sha256": "1234caee0d19830756b357a715f36cfd91d162c3a332923b4fcf61ba863a690b"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/simulation-monitor.json": {
+        "bytes": 509,
+        "sha256": "3b0b69528ff6398f8ce113d783d731fdef2b5e7bd5dbbbe9d59cc0bc375d5318"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "3b253a73e9ad878870c3a8b6af40657c19055910d9de021da09b8c2d74c1cda4"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/solver.log": {
+        "bytes": 2220,
+        "sha256": "4f25a04edf3b8fe56736e491a2149ddde1972f29982c07e8f93572bd6caec03c"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/spooles.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/worker-result.json": {
+        "bytes": 2889,
+        "sha256": "a84f00fd38fef8140e0f9c72e2064aaf52a14531425d3606d6e0faf7b9c4437a"
+      },
+      "medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/worker.log": {
+        "bytes": 712,
+        "sha256": "6d402483fe72c315db9ed89bca5bb7ed697e9f741a2ece1f3640a752fde64610"
+      },
+      "medium/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "medium/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "medium/run.json": {
+        "bytes": 6996,
+        "sha256": "ca30b839c05e5e4de9ec1700732e1c01bdcae02ed5d227e004f016b38f79428b"
+      },
+      "missing_material/capture/beam.inp": {
+        "bytes": 9962,
+        "sha256": "8d91c96a6e5f1806d3bbd5430c0d167e02268eda05da7dc1c5a19601b4883a70"
+      },
+      "missing_material/capture/diagnostic-plan.json": {
+        "bytes": 2658,
+        "sha256": "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7"
+      },
+      "missing_material/capture/geometry.json": {
+        "bytes": 336,
+        "sha256": "fd5b784a698e8138a40f7921ce5ff8d1b8d73e05c8e697e9a8851f421ac01b8d"
+      },
+      "missing_material/capture/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "missing_material/capture/mesh.json": {
+        "bytes": 3664,
+        "sha256": "5642c7e2b18a65929ee4a4aa143b6b6e291e4a876252c08b4c86c1579293d415"
+      },
+      "missing_material/capture/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "missing_material/capture/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "missing_material/execution-source/adapters/calculix_beam.py.txt": {
+        "bytes": 13042,
+        "sha256": "1255ae8091e97a4b3b06b837dc8d0f4e701b0c6c6d355c89f256c7addbf411e2"
+      },
+      "missing_material/execution-source/adapters/calculix_beam_data.py.txt": {
+        "bytes": 11717,
+        "sha256": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853"
+      },
+      "missing_material/execution-source/adapters/calculix_beam_input.py.txt": {
+        "bytes": 16270,
+        "sha256": "b6c7a1b8357e4763b70e1481c0fce44498a790b2b336551c1980e1b2074da4d2"
+      },
+      "missing_material/execution-source/adapters/calculix_beam_mesh.py.txt": {
+        "bytes": 11144,
+        "sha256": "36a9ad877cde7de3abfe5282aeb3181119a2b6af6f16c02d63fb3c2b97cac056"
+      },
+      "missing_material/execution-source/adapters/calculix_runtime.py.txt": {
+        "bytes": 12102,
+        "sha256": "67177cc51bfaa2127c6d9509ac665dcc350dd01cf39d77327cc9be8cfa4396ca"
+      },
+      "missing_material/execution-source/adapters/simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "missing_material/execution-source/domain/jobs.py.txt": {
+        "bytes": 9964,
+        "sha256": "278882b9167ae3557a35235c00688ea5d96c946ba0b32a6c8e9cd998baeccc64"
+      },
+      "missing_material/execution-source/domain/structures.py.txt": {
+        "bytes": 8801,
+        "sha256": "14653f3c250c122c758980093cbe24c2d3d98e3b243a40b71d56cbb676a8ca57"
+      },
+      "missing_material/execution-source/runner.py.txt": {
+        "bytes": 33313,
+        "sha256": "9af0952aceb4c8aa79319f890b736296a7789ceff1f1262079bdc58c518fa238"
+      },
+      "missing_material/execution-source/workers/calculix_beam.py.txt": {
+        "bytes": 11337,
+        "sha256": "e9e4666b0f59ad7cbf8fcca0822d419bbbaeafbefef2f9c33af66d6a151dcd45"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/inputs/beam.inp": {
+        "bytes": 9962,
+        "sha256": "8d91c96a6e5f1806d3bbd5430c0d167e02268eda05da7dc1c5a19601b4883a70"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/inputs/diagnostic-plan.json": {
+        "bytes": 2658,
+        "sha256": "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/inputs/geometry.json": {
+        "bytes": 336,
+        "sha256": "fd5b784a698e8138a40f7921ce5ff8d1b8d73e05c8e697e9a8851f421ac01b8d"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/inputs/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/inputs/mesh.json": {
+        "bytes": 3664,
+        "sha256": "5642c7e2b18a65929ee4a4aa143b6b6e291e4a876252c08b4c86c1579293d415"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/inputs/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/inputs/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/record.json": {
+        "bytes": 5910,
+        "sha256": "459b2c51cb9ad6e8dce37ad2b2e51878d25eb8050e9d5577280ac300b5558dcc"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/spec.json": {
+        "bytes": 5157,
+        "sha256": "9deba2f1e295e4721b85522ea2bf78119ff646e7588771a51a78f38d7df183e7"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/work/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/work/beam.dat": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/work/beam.inp": {
+        "bytes": 9962,
+        "sha256": "8d91c96a6e5f1806d3bbd5430c0d167e02268eda05da7dc1c5a19601b4883a70"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/work/beam.sta": {
+        "bytes": 98,
+        "sha256": "20946efba93047e4092386fb9fedd29e43961806698459a19066356660f2e1a9"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/work/input-verification.json": {
+        "bytes": 1264,
+        "sha256": "a6b50ed37c4408f59b356199526e7d3d468a6069b7d9d8ae7888991c15cfdd99"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/work/simulation-monitor.json": {
+        "bytes": 565,
+        "sha256": "921cba5d0ac3a6cde9f3d3060792eb21d1b1e23e72a5d241f6e87308175cbdbe"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "b6d955b581c4223f6a769ee47de9cb94951e1d2ff076389bc0646e59da04840e"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/work/solver.log": {
+        "bytes": 1959,
+        "sha256": "a3f03edc42d1595d09962e30c103e97a3708a0767c0eb96b9a4c2b58abdc7723"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/work/worker-error.json": {
+        "bytes": 2778,
+        "sha256": "7830f4961b3a934461b237d86e097de6ac8ade6b10e4ded5fac09686d2111529"
+      },
+      "missing_material/jobs/ae6e9c54-1cac-4543-b29b-14e2b1082676/worker.log": {
+        "bytes": 574,
+        "sha256": "30c6984b236169e7dfd70e519b5061835c8786b5e3c45837c21b3a58e7a5f10d"
+      },
+      "missing_material/jobs/contexts.json": {
+        "bytes": 472,
+        "sha256": "15244544202a2d62329b1b478d2948cb515ecf66c94deeb3cf0e2172693b8afa"
+      },
+      "missing_material/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "missing_material/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "missing_material/run.json": {
+        "bytes": 4360,
+        "sha256": "4071c3d9844caaa00ed709205ddfb8816db3fb742bc9dff35ac86daab24be74e"
+      },
+      "study.json": {
+        "bytes": 77469,
+        "sha256": "5bb229849095c351cd7eb5b6d8d98f5b7746609c081caba8b562b16b88cfc26a"
+      },
+      "underconstrained/capture/beam.inp": {
+        "bytes": 10056,
+        "sha256": "d5d47e4376e2dd81d9ef28cd998ddde16f657cebfa610c41fa00706779f60a8f"
+      },
+      "underconstrained/capture/diagnostic-plan.json": {
+        "bytes": 2658,
+        "sha256": "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7"
+      },
+      "underconstrained/capture/geometry.json": {
+        "bytes": 336,
+        "sha256": "fd5b784a698e8138a40f7921ce5ff8d1b8d73e05c8e697e9a8851f421ac01b8d"
+      },
+      "underconstrained/capture/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "underconstrained/capture/mesh.json": {
+        "bytes": 3664,
+        "sha256": "5642c7e2b18a65929ee4a4aa143b6b6e291e4a876252c08b4c86c1579293d415"
+      },
+      "underconstrained/capture/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "underconstrained/capture/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "underconstrained/execution-source/adapters/calculix_beam.py.txt": {
+        "bytes": 13042,
+        "sha256": "1255ae8091e97a4b3b06b837dc8d0f4e701b0c6c6d355c89f256c7addbf411e2"
+      },
+      "underconstrained/execution-source/adapters/calculix_beam_data.py.txt": {
+        "bytes": 11717,
+        "sha256": "f382a711db9f7bf03373a583dc934b8ea1f39e0b9f42d27dec52414ff0051853"
+      },
+      "underconstrained/execution-source/adapters/calculix_beam_input.py.txt": {
+        "bytes": 16270,
+        "sha256": "b6c7a1b8357e4763b70e1481c0fce44498a790b2b336551c1980e1b2074da4d2"
+      },
+      "underconstrained/execution-source/adapters/calculix_beam_mesh.py.txt": {
+        "bytes": 11144,
+        "sha256": "36a9ad877cde7de3abfe5282aeb3181119a2b6af6f16c02d63fb3c2b97cac056"
+      },
+      "underconstrained/execution-source/adapters/calculix_runtime.py.txt": {
+        "bytes": 12102,
+        "sha256": "67177cc51bfaa2127c6d9509ac665dcc350dd01cf39d77327cc9be8cfa4396ca"
+      },
+      "underconstrained/execution-source/adapters/simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "underconstrained/execution-source/domain/jobs.py.txt": {
+        "bytes": 9964,
+        "sha256": "278882b9167ae3557a35235c00688ea5d96c946ba0b32a6c8e9cd998baeccc64"
+      },
+      "underconstrained/execution-source/domain/structures.py.txt": {
+        "bytes": 8801,
+        "sha256": "14653f3c250c122c758980093cbe24c2d3d98e3b243a40b71d56cbb676a8ca57"
+      },
+      "underconstrained/execution-source/runner.py.txt": {
+        "bytes": 33313,
+        "sha256": "9af0952aceb4c8aa79319f890b736296a7789ceff1f1262079bdc58c518fa238"
+      },
+      "underconstrained/execution-source/workers/calculix_beam.py.txt": {
+        "bytes": 11337,
+        "sha256": "e9e4666b0f59ad7cbf8fcca0822d419bbbaeafbefef2f9c33af66d6a151dcd45"
+      },
+      "underconstrained/jobs/contexts.json": {
+        "bytes": 472,
+        "sha256": "66194978eb3dc6dbe67ce12c0e3af662e3781c6e5172fc312ef33ec5e176e34d"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/inputs/beam.inp": {
+        "bytes": 10056,
+        "sha256": "d5d47e4376e2dd81d9ef28cd998ddde16f657cebfa610c41fa00706779f60a8f"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/inputs/diagnostic-plan.json": {
+        "bytes": 2658,
+        "sha256": "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/inputs/geometry.json": {
+        "bytes": 336,
+        "sha256": "fd5b784a698e8138a40f7921ce5ff8d1b8d73e05c8e697e9a8851f421ac01b8d"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/inputs/material.json": {
+        "bytes": 711,
+        "sha256": "118afc5992d66205e25a9d33e051b2e3ef43ee18f36e8b27e53ea4297e5130ed"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/inputs/mesh.json": {
+        "bytes": 3664,
+        "sha256": "5642c7e2b18a65929ee4a4aa143b6b6e291e4a876252c08b4c86c1579293d415"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/inputs/proposal.json": {
+        "bytes": 21071,
+        "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/inputs/runtime-receipt.json": {
+        "bytes": 21760,
+        "sha256": "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/record.json": {
+        "bytes": 5912,
+        "sha256": "b1794a146c8ce15b9d9b92bcf9ff886047e857690000ac0bac95a29d85ebd20c"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/spec.json": {
+        "bytes": 5158,
+        "sha256": "8aa1b2ac42d17bf826235399b1736cf271ff59488d030989604dd055db29e683"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/beam.12d": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/beam.cvg": {
+        "bytes": 274,
+        "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/beam.dat": {
+        "bytes": 20080,
+        "sha256": "f78145f5e5ebece0b48d830c2ae414d9dc08c799b814da4c1310c53a4b49dd7e"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/beam.frd": {
+        "bytes": 9660,
+        "sha256": "2036ae3a8e9637e7be3491b9394c99f09c5a93d7f4ef6f0329ad23c1e583db94"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/beam.inp": {
+        "bytes": 10056,
+        "sha256": "d5d47e4376e2dd81d9ef28cd998ddde16f657cebfa610c41fa00706779f60a8f"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/beam.sta": {
+        "bytes": 170,
+        "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/diagnostic-execution.json": {
+        "bytes": 668,
+        "sha256": "34e4253802e4e49bb066a0c07f88cc22cdf90896cbd82addfe04de2d45d1a46e"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/input-verification.json": {
+        "bytes": 1264,
+        "sha256": "dc2313383d45e7bd4d926bd1a83fd26c7a090112df81e1db35516da855e601d2"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/simulation-monitor.json": {
+        "bytes": 509,
+        "sha256": "f2d738ffa4bd6a8ce3a993219cfce216685984e05fc95b361716abaa262de3d7"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "b2f33463d2accede96b6138aa17920e1afd27dc6a6e4b087cd4e523ef9f668e5"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/solver.log": {
+        "bytes": 2219,
+        "sha256": "e0614aadf66db38490a4a332c6f6b82d3c721d83389641957e3a6a259c030ed0"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/spooles.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/work/worker-error.json": {
+        "bytes": 2229,
+        "sha256": "9195be6e9a25842f6ebe135e25e89dcac7d90f64b3946d0bd1b981dcc927d4ab"
+      },
+      "underconstrained/jobs/f3ff58b7-b10c-4190-b079-469d38af67b8/worker.log": {
+        "bytes": 560,
+        "sha256": "0a34b83ccffb3354bc2ed5e588ba2bde8163a99900d14004ebf0d3ec05f19372"
+      },
+      "underconstrained/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "underconstrained/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "underconstrained/run.json": {
+        "bytes": 4254,
+        "sha256": "260bdc20b29be6d958def1103f84cd15bde2593168597771069120dc954abc20"
+      }
+    }
+  ],
+  "script": {
+    "bytes": 13321,
+    "sha256": "d98a4155c97e71f84ed6508b35a3f23847e8e54bef1ceb67df13d712f0b0d0e1"
+  },
+  "public_loader_script": {
+    "bytes": 36522,
+    "sha256": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+  },
+  "matplotlib": "3.11.2",
+  "study_assessment": {
+    "status": "PASS",
+    "positive_status": "PASS",
+    "negative_assertions_status": "PASS",
+    "common_controls_verified": true,
+    "positive_levels_complete": true,
+    "medium_fine_tip_relative_change": 0.0003194282511371561,
+    "medium_fine_change_limit": 0.005,
+    "scope": "Three registered grids only; no order, Richardson, GCI, physical validation or strength allowable",
+    "physical_validation": "not_validated"
+  },
+  "cases": [
+    {
+      "fingerprint": "c43412f3cb257bf76e20318afee378e5bc03ce2bae966acb80bfa2f275949788",
+      "DAT": {
+        "bytes": 134258,
+        "sha256": "d71a2da7d61a0bee60648918c8e80580ee87e6cc8302965614687e4dba441cba"
+      },
+      "profile": {
+        "adapter_version": "2",
+        "mesh_family_sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc",
+        "acceptance_eligible": true,
+        "status": "PASS_SUPPORTED_PROFILE",
+        "qualification": "Corrected registered family only; no general rank claim"
+      },
+      "assessment": {
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "clamped_translations",
+            "status": "PASS"
+          },
+          {
+            "name": "tip_displacement_direction",
+            "status": "PASS"
+          },
+          {
+            "name": "force_equilibrium",
+            "status": "PASS"
+          },
+          {
+            "name": "moment_equilibrium",
+            "status": "PASS"
+          }
+        ],
+        "analytical": {
+          "method": "Euler-Bernoulli static slender cantilever",
+          "area_m2": 0.0004,
+          "second_moment_y_m4": 1.3333333333333335e-08,
+          "tip_displacement_z_m": -0.00012499999999999998,
+          "tip_slope_dz_dx_rad": -0.00018749999999999998,
+          "tip_rotation_y_rad": 0.00018749999999999998,
+          "support_force_N": [
+            0,
+            0,
+            1.0
+          ],
+          "support_moment_N_m": [
+            0,
+            -1.0,
+            0
+          ],
+          "tip_displacement_over_length": 0.00012499999999999998,
+          "maximum_slope_magnitude_rad": 0.00018749999999999998,
+          "assumptions": [
+            "homogeneous isotropic linear elasticity; prismatic straight beam",
+            "small strain/rotation; ideal full clamp at X=0",
+            "tip resultant at X=L, Y=Z=0; no applied end couple",
+            "plane sections remain normal; shear/Poisson clamp effects omitted",
+            "no gravity, inertia, plasticity, strength or printed-part allowable"
+          ],
+          "physical_validation": "not_validated"
+        },
+        "tip_area_average_displacement_z_m": -0.00012463834999999998,
+        "tip_EB_relative_error": 0.0028931999999999747,
+        "maximum_clamped_displacement_m": 0.0,
+        "equilibrium": {
+          "applied": {
+            "force_N": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "moment_N_m": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "support": {
+            "force_N": [
+              -4.7645460000003426e-11,
+              -1.4778307000575113e-07,
+              1.0000099999999996
+            ],
+            "moment_N_m": [
+              -3.0348999999999672e-12,
+              -0.999999924,
+              5.4744586e-10
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual": {
+            "force_N": [
+              -4.7645460000003426e-11,
+              -1.4778307000575113e-07,
+              9.999999999676934e-06
+            ],
+            "moment_N_m": [
+              -3.0348999999999672e-12,
+              7.599999993050666e-08,
+              5.4744586e-10
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "force_normalized_components": [
+            4.7645460000003426e-11,
+            1.4778307000575113e-07,
+            9.999999999676934e-06
+          ],
+          "moment_normalized_components": [
+            3.0348999999999672e-12,
+            7.599999993050666e-08,
+            5.4744586e-10
+          ],
+          "force_normalized_L2": 1.0001091931963684e-05,
+          "moment_normalized_L2": 7.600197165611733e-08,
+          "relative_limit": 0.0001
+        },
+        "stress": {
+          "native_region_samples": 64,
+          "native_region_relative_RMS_error": 0.0001940579837196863,
+          "fixed_physical_probes": [
+            {
+              "coordinates_m": [
+                0.5,
+                0,
+                0.005
+              ],
+              "Sxx_Pa": 187499.25499999998,
+              "sample_count": 8,
+              "method": "trilinear interpolation between original native Gauss samples",
+              "extrapolation": false,
+              "native_exact_sample": false,
+              "EB_Sxx_Pa": 187499.99999999997,
+              "relative_error": 3.973333333308499e-06
+            },
+            {
+              "coordinates_m": [
+                0.5,
+                0,
+                -0.005
+              ],
+              "Sxx_Pa": -187499.255,
+              "sample_count": 8,
+              "method": "trilinear interpolation between original native Gauss samples",
+              "extrapolation": false,
+              "native_exact_sample": false,
+              "EB_Sxx_Pa": -187499.99999999997,
+              "relative_error": 3.9733333331532785e-06
+            }
+          ],
+          "peak_native_integration_point_von_Mises_Pa": 592855.8884295645,
+          "peak_element_and_IP": [
+            61,
+            6
+          ],
+          "peak_original_coordinates_m": [
+            0.03943375672974065,
+            0.0021132486540518703,
+            0.00788675134594813
+          ],
+          "peak_qualification": "local mesh diagnostic; clamp/load edges can be singular; no converged physical peak or allowable",
+          "all_six_components_parsed": true
+        },
+        "fine_only_screens_applied": false,
+        "physical_validation": "not_validated"
+      }
+    },
+    {
+      "fingerprint": "d5a9c12f391113482b9d7ac40761355e0064c312d3e8e534b317da196050c1e5",
+      "DAT": {
+        "bytes": 430632,
+        "sha256": "7cc2eebc97ac775342a72c6b4c2080039a4d888d4451de7799d7b6791cdd3beb"
+      },
+      "profile": {
+        "adapter_version": "2",
+        "mesh_family_sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc",
+        "acceptance_eligible": true,
+        "status": "PASS_SUPPORTED_PROFILE",
+        "qualification": "Corrected registered family only; no general rank claim"
+      },
+      "assessment": {
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "clamped_translations",
+            "status": "PASS"
+          },
+          {
+            "name": "tip_displacement_direction",
+            "status": "PASS"
+          },
+          {
+            "name": "force_equilibrium",
+            "status": "PASS"
+          },
+          {
+            "name": "moment_equilibrium",
+            "status": "PASS"
+          }
+        ],
+        "analytical": {
+          "method": "Euler-Bernoulli static slender cantilever",
+          "area_m2": 0.0004,
+          "second_moment_y_m4": 1.3333333333333335e-08,
+          "tip_displacement_z_m": -0.00012499999999999998,
+          "tip_slope_dz_dx_rad": -0.00018749999999999998,
+          "tip_rotation_y_rad": 0.00018749999999999998,
+          "support_force_N": [
+            0,
+            0,
+            1.0
+          ],
+          "support_moment_N_m": [
+            0,
+            -1.0,
+            0
+          ],
+          "tip_displacement_over_length": 0.00012499999999999998,
+          "maximum_slope_magnitude_rad": 0.00018749999999999998,
+          "assumptions": [
+            "homogeneous isotropic linear elasticity; prismatic straight beam",
+            "small strain/rotation; ideal full clamp at X=0",
+            "tip resultant at X=L, Y=Z=0; no applied end couple",
+            "plane sections remain normal; shear/Poisson clamp effects omitted",
+            "no gravity, inertia, plasticity, strength or printed-part allowable"
+          ],
+          "physical_validation": "not_validated"
+        },
+        "tip_area_average_displacement_z_m": -0.0001247795,
+        "tip_EB_relative_error": 0.0017639999999998026,
+        "maximum_clamped_displacement_m": 0.0,
+        "equilibrium": {
+          "applied": {
+            "force_N": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "moment_N_m": [
+              1.6263032587282567e-19,
+              1.0,
+              0.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "support": {
+            "force_N": [
+              -1.2598999999999907e-10,
+              2.410645526057511e-07,
+              0.9999965999999985
+            ],
+            "moment_N_m": [
+              -1.2276343333333312e-11,
+              -0.9999999600000001,
+              -4.128127e-10
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual": {
+            "force_N": [
+              -1.2598999999999907e-10,
+              2.410645526057511e-07,
+              -3.400000001485548e-06
+            ],
+            "moment_N_m": [
+              -1.2276343170702986e-11,
+              3.999999982715746e-08,
+              -4.128127e-10
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "force_normalized_components": [
+            1.2598999999999907e-10,
+            2.410645526057511e-07,
+            3.400000001485548e-06
+          ],
+          "moment_normalized_components": [
+            1.2276343170702986e-11,
+            3.999999982715746e-08,
+            4.128127e-10
+          ],
+          "force_normalized_L2": 3.408535190444455e-06,
+          "moment_normalized_L2": 4.0002131833272085e-08,
+          "relative_limit": 0.0001
+        },
+        "stress": {
+          "native_region_samples": 144,
+          "native_region_relative_RMS_error": 6.14312942774003e-05,
+          "fixed_physical_probes": [
+            {
+              "coordinates_m": [
+                0.5,
+                0,
+                0.005
+              ],
+              "Sxx_Pa": 187500.57603174052,
+              "sample_count": 8,
+              "method": "trilinear interpolation between original native Gauss samples",
+              "extrapolation": false,
+              "native_exact_sample": false,
+              "EB_Sxx_Pa": 187499.99999999997,
+              "relative_error": 3.0721692829392856e-06
+            },
+            {
+              "coordinates_m": [
+                0.5,
+                0,
+                -0.005
+              ],
+              "Sxx_Pa": -187500.57603174046,
+              "sample_count": 8,
+              "method": "trilinear interpolation between original native Gauss samples",
+              "extrapolation": false,
+              "native_exact_sample": false,
+              "EB_Sxx_Pa": -187499.99999999997,
+              "relative_error": 3.0721692826288446e-06
+            }
+          ],
+          "peak_native_integration_point_von_Mises_Pa": 664012.8908017753,
+          "peak_element_and_IP": [
+            211,
+            8
+          ],
+          "peak_original_coordinates_m": [
+            0.026289171153160432,
+            0.0019245008972987524,
+            0.00859116756396542
+          ],
+          "peak_qualification": "local mesh diagnostic; clamp/load edges can be singular; no converged physical peak or allowable",
+          "all_six_components_parsed": true
+        },
+        "fine_only_screens_applied": false,
+        "physical_validation": "not_validated"
+      }
+    },
+    {
+      "fingerprint": "c1a6ebf02902e8d058230ef5f50b6f548be4cd0308eee91272cdff2d4b26f040",
+      "DAT": {
+        "bytes": 996802,
+        "sha256": "94194730a5da2b6703477205a7b190bc9569bd37843e0e1af549afad1ef404a3"
+      },
+      "profile": {
+        "adapter_version": "2",
+        "mesh_family_sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc",
+        "acceptance_eligible": true,
+        "status": "PASS_SUPPORTED_PROFILE",
+        "qualification": "Corrected registered family only; no general rank claim"
+      },
+      "assessment": {
+        "status": "PASS",
+        "checks": [
+          {
+            "name": "clamped_translations",
+            "status": "PASS"
+          },
+          {
+            "name": "tip_displacement_direction",
+            "status": "PASS"
+          },
+          {
+            "name": "force_equilibrium",
+            "status": "PASS"
+          },
+          {
+            "name": "moment_equilibrium",
+            "status": "PASS"
+          },
+          {
+            "name": "fine_tip_Euler_Bernoulli",
+            "status": "PASS"
+          },
+          {
+            "name": "fine_native_stress_region",
+            "status": "PASS"
+          },
+          {
+            "name": "fine_fixed_stress_probes",
+            "status": "PASS"
+          }
+        ],
+        "analytical": {
+          "method": "Euler-Bernoulli static slender cantilever",
+          "area_m2": 0.0004,
+          "second_moment_y_m4": 1.3333333333333335e-08,
+          "tip_displacement_z_m": -0.00012499999999999998,
+          "tip_slope_dz_dx_rad": -0.00018749999999999998,
+          "tip_rotation_y_rad": 0.00018749999999999998,
+          "support_force_N": [
+            0,
+            0,
+            1.0
+          ],
+          "support_moment_N_m": [
+            0,
+            -1.0,
+            0
+          ],
+          "tip_displacement_over_length": 0.00012499999999999998,
+          "maximum_slope_magnitude_rad": 0.00018749999999999998,
+          "assumptions": [
+            "homogeneous isotropic linear elasticity; prismatic straight beam",
+            "small strain/rotation; ideal full clamp at X=0",
+            "tip resultant at X=L, Y=Z=0; no applied end couple",
+            "plane sections remain normal; shear/Poisson clamp effects omitted",
+            "no gravity, inertia, plasticity, strength or printed-part allowable"
+          ],
+          "physical_validation": "not_validated"
+        },
+        "tip_area_average_displacement_z_m": -0.00012481937083333333,
+        "tip_EB_relative_error": 0.0014450333333331478,
+        "maximum_clamped_displacement_m": 0.0,
+        "equilibrium": {
+          "applied": {
+            "force_N": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "moment_N_m": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "support": {
+            "force_N": [
+              1.111285599999991e-11,
+              1.00156068e-09,
+              0.9999901999999977
+            ],
+            "moment_N_m": [
+              1.0597434499999995e-12,
+              -1.0000000199999999,
+              1.6352383749999998e-11
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual": {
+            "force_N": [
+              1.111285599999991e-11,
+              1.00156068e-09,
+              -9.800000002224696e-06
+            ],
+            "moment_N_m": [
+              1.0597434499999995e-12,
+              -1.999999999294233e-08,
+              1.6352383749999998e-11
+            ],
+            "origin_m": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "force_normalized_components": [
+            1.111285599999991e-11,
+            1.00156068e-09,
+            9.800000002224696e-06
+          ],
+          "moment_normalized_components": [
+            1.0597434499999995e-12,
+            1.999999999294233e-08,
+            1.6352383749999998e-11
+          ],
+          "force_normalized_L2": 9.800000053410782e-06,
+          "moment_normalized_L2": 2.0000006706028966e-08,
+          "relative_limit": 0.0001
+        },
+        "stress": {
+          "native_region_samples": 512,
+          "native_region_relative_RMS_error": 1.2271260943328041e-05,
+          "fixed_physical_probes": [
+            {
+              "coordinates_m": [
+                0.5,
+                0,
+                0.005
+              ],
+              "Sxx_Pa": 187499.95,
+              "sample_count": 8,
+              "method": "trilinear interpolation between original native Gauss samples",
+              "extrapolation": false,
+              "native_exact_sample": false,
+              "EB_Sxx_Pa": 187499.99999999997,
+              "relative_error": 2.666666664493581e-07
+            },
+            {
+              "coordinates_m": [
+                0.5,
+                0,
+                -0.005
+              ],
+              "Sxx_Pa": -187499.95,
+              "sample_count": 8,
+              "method": "trilinear interpolation between original native Gauss samples",
+              "extrapolation": false,
+              "native_exact_sample": false,
+              "EB_Sxx_Pa": -187499.99999999997,
+              "relative_error": 2.666666664493581e-07
+            }
+          ],
+          "peak_native_integration_point_von_Mises_Pa": 694616.9294925494,
+          "peak_element_and_IP": [
+            561,
+            8
+          ],
+          "peak_original_coordinates_m": [
+            0.019716878364870325,
+            0.003943375672974065,
+            0.008943375672974065
+          ],
+          "peak_qualification": "local mesh diagnostic; clamp/load edges can be singular; no converged physical peak or allowable",
+          "all_six_components_parsed": true
+        },
+        "fine_only_screens_applied": true,
+        "physical_validation": "not_validated"
+      }
+    }
+  ],
+  "negative_assertions": [
+    {
+      "accepted_result_absent": true,
+      "actual_native_outcome": "worker_publication_refusal_after_native_exit0",
+      "native_execution": {
+        "elapsed_s": 0.03973795799538493,
+        "exit_code": 0,
+        "group": "inherits worker supervisor group",
+        "log_bytes": 2221,
+        "max_sampled_footprint_bytes": 5390816,
+        "max_sampled_rss_bytes": 7618560,
+        "memory_hard_cap": false,
+        "memory_stop_threshold_bytes": 536870912,
+        "peak_basis": "process-wide child maximum; one solver child per production worker",
+        "pid": 71751,
+        "pressure_flags_seen": [
+          1
+        ],
+        "pressure_monitor": "Darwin sysctl dispatch flag",
+        "process_child_lifetime_max_rss_bytes": 16695296,
+        "status": "executed_not_yet_numerically_validated"
+      },
+      "ordinary_valid_setup_verifier_rejected": true,
+      "physical_validation": "not_validated",
+      "status": "PASS",
+      "status_scope": "Negative assertion only"
+    },
+    {
+      "accepted_result_absent": true,
+      "actual_native_outcome": "native_error_output_detected_and_stopped",
+      "native_execution": {
+        "elapsed_s": 0.012414124910719693,
+        "exit_code": 201,
+        "group": "inherits worker supervisor group",
+        "log_bytes": 1959,
+        "max_sampled_footprint_bytes": 3523016,
+        "max_sampled_rss_bytes": 5210112,
+        "memory_hard_cap": false,
+        "memory_stop_threshold_bytes": 536870912,
+        "peak_basis": "process-wide child maximum; one solver child per production worker",
+        "pid": 71760,
+        "pressure_flags_seen": [
+          1
+        ],
+        "pressure_monitor": "Darwin sysctl dispatch flag",
+        "process_child_lifetime_max_rss_bytes": 5554176,
+        "reason": "native_CalculiX_error:  *ERROR reading *SOLID SECTION: nonexistent material",
+        "status": "stopped"
+      },
+      "ordinary_valid_setup_verifier_rejected": true,
+      "physical_validation": "not_validated",
+      "status": "PASS",
+      "status_scope": "Negative assertion only"
+    }
+  ],
+  "legacy": {
+    "fingerprint": "da4a94053baf8655ba7a80d6ad6b01afa8509564a11aa03135d0a4041c0b6f2d",
+    "DAT": {
+      "bytes": 20080,
+      "sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298"
+    },
+    "profile": {
+      "adapter_version": "1",
+      "mesh_family_sha256": null,
+      "acceptance_eligible": false,
+      "status": "UNAVAILABLE",
+      "qualification": "UNSAFE_LEGACY_COARSE_ZERO_STRAIN_MODE"
+    },
+    "qualification": "INVALID / NOT PHYSICAL; original scalar records retained"
+  },
+  "physical_validation": "not_validated",
+  "artifacts": {
+    "beam-refinement.png": {
+      "bytes": 85146,
+      "sha256": "87be0ae539516317b5236b26bc2cc47af8d8f9fc979dc0d6c7af3ddad78d9c48"
+    },
+    "beam-fine-fields.png": {
+      "bytes": 97317,
+      "sha256": "d371ff8971aef02b494dc018533db2393d208cc4281bbe2cb085b74913eeac8e"
+    },
+    "beam-legacy-nullmode.png": {
+      "bytes": 120476,
+      "sha256": "eff2c410f11c3ffb674fda6eb231c9b8741d1e77bb44676d69c7bf550706b5ee"
+    }
+  }
+}

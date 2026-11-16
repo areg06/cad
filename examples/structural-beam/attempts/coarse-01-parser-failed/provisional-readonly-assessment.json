@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "clamped_translations",
+      "status": "PASS"
+    },
+    {
+      "name": "tip_displacement_direction",
+      "status": "PASS"
+    },
+    {
+      "name": "force_equilibrium",
+      "status": "PASS"
+    },
+    {
+      "name": "moment_equilibrium",
+      "status": "PASS"
+    }
+  ],
+  "analytical": {
+    "method": "Euler-Bernoulli static slender cantilever",
+    "area_m2": 0.0004,
+    "second_moment_y_m4": 1.3333333333333335e-08,
+    "tip_displacement_z_m": -0.00012499999999999998,
+    "tip_slope_dz_dx_rad": -0.00018749999999999998,
+    "tip_rotation_y_rad": 0.00018749999999999998,
+    "support_force_N": [
+      0,
+      0,
+      1.0
+    ],
+    "support_moment_N_m": [
+      0,
+      -1.0,
+      0
+    ],
+    "tip_displacement_over_length": 0.00012499999999999998,
+    "maximum_slope_magnitude_rad": 0.00018749999999999998,
+    "assumptions": [
+      "homogeneous isotropic linear elasticity; prismatic straight beam",
+      "small strain/rotation; ideal full clamp at X=0",
+      "tip resultant at X=L, Y=Z=0; no applied end couple",
+      "plane sections remain normal; shear/Poisson clamp effects omitted",
+      "no gravity, inertia, plasticity, strength or printed-part allowable"
+    ],
+    "physical_validation": "not_validated"
+  },
+  "tip_area_average_displacement_z_m": -0.00012345360666666668,
+  "tip_EB_relative_error": 0.012371146666666397,
+  "maximum_clamped_displacement_m": 0.0,
+  "equilibrium": {
+    "applied": {
+      "force_N": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "moment_N_m": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "support": {
+      "force_N": [
+        -1.1428000000000147e-09,
+        -2.1128419972044388e-07,
+        0.9999799999999937
+      ],
+      "moment_N_m": [
+        5.6459999999998376e-11,
+        -1.0000002000000001,
+        9.478936000000001e-09
+      ],
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "residual": {
+      "force_N": [
+        -1.1428000000000147e-09,
+        -2.1128419972044388e-07,
+        -2.0000000006292762e-05
+      ],
+      "moment_N_m": [
+        5.6459999999998376e-11,
+        -2.0000000006126228e-07,
+        9.478936000000001e-09
+      ],
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "force_normalized_components": [
+      1.1428000000000147e-09,
+      2.1128419972044388e-07,
+      2.0000000006292762e-05
+    ],
+    "moment_normalized_components": [
+      5.6459999999998376e-11,
+      2.0000000006126228e-07,
+      9.478936000000001e-09
+    ],
+    "force_normalized_L2": 2.0001116033130597e-05,
+    "moment_normalized_L2": 2.0022450759067585e-07,
+    "relative_limit": 0.0001
+  },
+  "stress": {
+    "native_region_samples": 16,
+    "native_region_relative_RMS_error": 7.128875900354333e-08,
+    "fixed_physical_probes": [
+      {
+        "coordinates_m": [
+          0.5,
+          0,
+          0.005
+        ],
+        "Sxx_Pa": 187499.99918064495,
+        "sample_count": 8,
+        "method": "trilinear interpolation between original native Gauss samples",
+        "extrapolation": false,
+        "native_exact_sample": false,
+        "EB_Sxx_Pa": 187499.99999999997,
+        "relative_error": 4.369893421729406e-09
+      },
+      {
+        "coordinates_m": [
+          0.5,
+          0,
+          -0.005
+        ],
+        "Sxx_Pa": -187499.99918064495,
+        "sample_count": 8,
+        "method": "trilinear interpolation between original native Gauss samples",
+        "extrapolation": false,
+        "native_exact_sample": false,
+        "EB_Sxx_Pa": -187499.99999999997,
+        "relative_error": 4.369893421729406e-09
+      }
+    ],
+    "peak_native_integration_point_von_Mises_Pa": 406043.04852702847,
+    "peak_element_and_IP": [
+      1,
+      8
+    ],
+    "peak_original_coordinates_m": [
+      0.0788675134594813,
+      0.00577350269189626,
+      0.00577350269189626
+    ],
+    "peak_qualification": "local mesh diagnostic; clamp/load edges can be singular; no converged physical peak or allowable",
+    "all_six_components_parsed": true
+  },
+  "fine_only_screens_applied": false,
+  "physical_validation": "not_validated"
+}

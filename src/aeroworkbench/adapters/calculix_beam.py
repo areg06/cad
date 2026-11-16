@@ -29,9 +29,7 @@ from .job_store import file_digest
 PROPOSAL_SHA256 = "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
 NEGATIVE_SHA256 = "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7"
 RUNTIME_SHA256 = "90e4c5538adcb44d062386f59671329cdf0e6915dde43c91b0a756709626729f"
-MESH_FAMILY_SHA256 = (
-    "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
-)
+MESH_FAMILY_SHA256 = "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc"
 LEVELS = {"coarse": (20, 2, 2), "medium": (30, 3, 3), "fine": (40, 4, 4)}
 MODES = {"normal", "underconstrained", "missing_material"}
 MEMORY_BYTES = 512 * 1024 * 1024

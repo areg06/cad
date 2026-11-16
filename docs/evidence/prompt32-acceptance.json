@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "prompt": 32,
+  "status": "PASS",
+  "gate": "A real homogeneous cantilever agrees with the independent analytical benchmark and satisfies force and moment equilibrium.",
+  "kind": "actual native CalculiX verification with separate portable/SYNTHETIC tests and manual plot review",
+  "runtime": "CalculiX2.23 arm64, direct serial environment; source/API/image receipt retained",
+  "native_solves": 12,
+  "final_eligible_family": {
+    "adapter_contract": 2,
+    "elements": [
+      80,
+      270,
+      640
+    ],
+    "mesh_family_sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc",
+    "execution_plan_sha256": "ef4b3f5d2222127266f50473ec185bbfc6a04b57c87d0754414ab053e5dc1a8a"
+  },
+  "observed_corrected_cases": [
+    {
+      "level": "coarse",
+      "job_id": "40c35aca-6f99-428f-bd6d-d596b4eab32c",
+      "elements": 80,
+      "tip_m": -0.00012463834999999998,
+      "EB_error": 0.0028931999999999747,
+      "stress_RMS": 0.0001940579837196863,
+      "force_L2": 1.0001091931963684e-05,
+      "moment_L2": 7.600197165611733e-08,
+      "max_abs_Uy_m": 1.437808e-08,
+      "Uz_range_m": [
+        -0.0001246384,
+        0.0
+      ],
+      "native_s": 0.04400758305564523,
+      "native_peak_bytes": 17350656,
+      "sources_unchanged": true,
+      "cleanup": "PASS"
+    },
+    {
+      "level": "medium",
+      "job_id": "e522442f-c1c6-4199-bf3f-0604f385f2df",
+      "elements": 270,
+      "tip_m": -0.0001247795,
+      "EB_error": 0.0017639999999998026,
+      "stress_RMS": 6.14312942774003e-05,
+      "force_L2": 3.408535190444455e-06,
+      "moment_L2": 4.0002131833272085e-08,
+      "max_abs_Uy_m": 1.353396e-08,
+      "Uz_range_m": [
+        -0.0001247796,
+        0.0
+      ],
+      "native_s": 0.1302967080846429,
+      "native_peak_bytes": 46317568,
+      "sources_unchanged": true,
+      "cleanup": "PASS"
+    },
+    {
+      "level": "fine",
+      "job_id": "2a321a89-a53c-4a81-96f3-e3dc2928b218",
+      "elements": 640,
+      "tip_m": -0.00012481937083333333,
+      "EB_error": 0.0014450333333331478,
+      "stress_RMS": 1.2271260943328041e-05,
+      "force_L2": 9.800000053410782e-06,
+      "moment_L2": 2.0000006706028966e-08,
+      "max_abs_Uy_m": 1.272172e-08,
+      "Uz_range_m": [
+        -0.0001248194,
+        0.0
+      ],
+      "native_s": 0.3222691250266507,
+      "native_peak_bytes": 96239616,
+      "sources_unchanged": true,
+      "cleanup": "PASS"
+    }
+  ],
+  "corrected_study": {
+    "common_controls_verified": true,
+    "medium_fine_change_limit": 0.005,
+    "medium_fine_tip_relative_change": 0.0003194282511371561,
+    "negative_assertions_status": "PASS",
+    "physical_validation": "not_validated",
+    "positive_levels_complete": true,
+    "positive_status": "PASS",
+    "scope": "Three registered grids only; no order, Richardson, GCI, physical validation or strength allowable",
+    "status": "PASS"
+  },
+  "negative_assertions": [
+    {
+      "mode": "underconstrained",
+      "state": "failed",
+      "status": "PASS",
+      "outcome": "worker_publication_refusal_after_native_exit0"
+    },
+    {
+      "mode": "missing_material",
+      "state": "failed",
+      "status": "PASS",
+      "outcome": "native_error_output_detected_and_stopped"
+    }
+  ],
+  "failure_history": {
+    "first_attempt": "native exit0; worker parser FAIL before publication; exact output retained",
+    "original_family": "limited scalar PASS preserved; final family qualification FAIL because original coarse field admits a demonstrated sampling-null mode",
+    "legacy_v1": "read-only, acceptance UNAVAILABLE; coarse explicitly UNSAFE"
+  },
+  "portable_matrix": [
+    {
+      "environment": "developer",
+      "status": "PASS",
+      "python": "3.13.0",
+      "elapsed_s": 40.87356454192195,
+      "tests_run": 346,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "environment": "embedded",
+      "status": "PASS",
+      "python": "3.13.18",
+      "elapsed_s": 40.12504600000102,
+      "tests_run": 346,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "environment": "worker",
+      "status": "PASS",
+      "python": "3.13.0",
+      "elapsed_s": 40.439711790997535,
+      "tests_run": 346,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "formatting_timing": "Full matrix before AST-identical hash-literal formatting change;18 focused checks and final lint/format/syntax after. Historical source snapshots and plans unchanged.",
+  "static": {
+    "status": "PASS",
+    "python_files": 219,
+    "native_macros": 36,
+    "syntax": "Python3.10"
+  },
+  "plots": {
+    "kind": "manual visual review",
+    "status": "PASS",
+    "figures": 3,
+    "native_solves": 0,
+    "record": "examples/structural-beam/plots/visual-review.json"
+  },
+  "archive": {
+    "bytes_excluding_inventory": 17232110,
+    "file_count_excluding_inventory": 630,
+    "inventory": {
+      "bytes": 124932,
+      "sha256": "54b2823d005c989d2d491bed0946694e1ba5cb7bf49ff50987af2a8cb86e8db3"
+    },
+    "new_native_solves": 0,
+    "plots": "3 PNGs; manual visual review PASS; exact source copies and monitored render retained",
+    "plots_verification": {
+      "bytes": 115721,
+      "sha256": "27027483c7dd265c54de2ff93dc76be8d596771e76b547577d7d8fd5a4e3bbb1"
+    },
+    "preplots_inventory": {
+      "bytes": 122799,
+      "sha256": "4805d2c0d828bd7bc09c0140904e5cddbb658e37d1ca7368a0e4cb4352c7d0c1"
+    },
+    "previous_archive_unchanged_except_authored_readme": true,
+    "readme": {
+      "bytes": 6765,
+      "sha256": "349dbe4bfebe4255bdd2578f4be77f4ade1ee4d0d8373649d9578770f519fb24"
+    },
+    "status": "PASS",
+    "total_bytes": 17357042,
+    "total_files": 631
+  },
+  "preservation": {
+    "source_project_preferences": "hashes and modes unchanged",
+    "strict_deep_FreeCAD_signature_exit": 0
+  },
+  "evidence": [
+    {
+      "path": "docs/evidence/prompt32-corrected-native-summary.json",
+      "bytes": 2624,
+      "sha256": "40d84937ce038ea9b0a7ffb682e7eb3dfa1fe6cbd7119f4fa8310c9196f1e053"
+    },
+    {
+      "path": "docs/evidence/prompt32-artifacts.json",
+      "bytes": 7584,
+      "sha256": "f19444aa9faec2e68ee39688b234d42d25c84a4cb89f6d497e8cfa8df9c4c7ee"
+    },
+    {
+      "path": "docs/evidence/prompt32-final-core-developer.json",
+      "bytes": 53532,
+      "sha256": "7cbfc10c3e2fb635f2528dc602da576e711e9defbb4e7171243f44ec95a54e52"
+    },
+    {
+      "path": "docs/evidence/prompt32-final-core-embedded.json",
+      "bytes": 53533,
+      "sha256": "e9a9c12ac8c9fd4933e0cde0400fab8ba84875296049e9e326cd4bdfdeb2e74b"
+    },
+    {
+      "path": "docs/evidence/prompt32-final-core-worker.json",
+      "bytes": 53533,
+      "sha256": "337448c1c4ede20797c1dfc8a269cc606203baa22e50b13c72982a0814c050cf"
+    },
+    {
+      "path": "docs/evidence/prompt32-final-static.json",
+      "bytes": 705,
+      "sha256": "1480495653551346ed57fe272f36e3a22260210a81fc754aa20c5f8efb06692f"
+    },
+    {
+      "path": "docs/evidence/prompt32-final-preservation.json",
+      "bytes": 2961,
+      "sha256": "d50cf2ace8136a29bee547d54be37355fe7175d2492d8e9b913e9ed63a7691e2"
+    },
+    {
+      "path": "docs/evidence/prompt32-format-closure.json",
+      "bytes": 1772,
+      "sha256": "e6bdda9d3a3a4dda4688b36fb56f6da8889db1cfde4874c6d2460dafdc9ed507"
+    }
+  ],
+  "limitations": [
+    "Mathematical homogeneous small-strain linear-static verification, no physical testing.",
+    "Restricted affine rectangular solid and corrected mesh family; no general CAD mesher or stiffness-rank certificate.",
+    "Three grids do not establish asymptotic order, GCI or universal mesh independence.",
+    "Local peak stress is diagnostic; no material strength or printed-part allowable.",
+    "No structural native UI acceptance claimed; worker pipeline runs outside GUI."
+  ],
+  "next_eligible_prompt": 33
+}

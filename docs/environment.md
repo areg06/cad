@@ -212,3 +212,25 @@ SDK15.2/arm64/cleanup and receipt pass. No aggregate application-memory cap is
 claimed. The unchanged2D short goldens pass; the3D short still fails with the
 same four printed values, so optimization change did not resolve that mismatch.
 The original runtime, failures and source-specific physical limits remain intact.
+
+## Prompt32 structural runtime observations
+
+The same signed FreeCAD weekly bundle provides native arm64 CalculiX2.23 at
+`Contents/Resources/bin/ccx`, SHA256
+`0daa4c4ec806877bae2114a8524ecf4f915634308c8fcaef054513d0b8964516`.
+The [runtime receipt](evidence/prompt32-calculix-runtime/runtime-receipt.json)
+pins seven numerical images, dependency aliases, source-backed formats and
+statically linked SPOOLES evidence. No additional solver install/build occurred.
+The version-only probe returns the documented exit201; actual beam solves
+return0. Direct worker environment controls limit native numerical threads to1.
+
+The corrected80/270/640-element C3D20R cantilever family runs serially in
+.0440/.1303/.3223s with child-lifetime peak native RSS17,350,656/46,317,568/
+96,239,616B, pressure normal1. These observed native-process figures exclude
+whole-application memory and do not establish capacity for larger models.
+Monitored stops remain512MiB/120s, parent140s and16MiB workfiles; diagnostic
+negative cases use30/50s. See [beam verification](structural-beam.md).
+All346 portable tests pass in development Python3.13.0, embedded Python3.13.18
+and isolated-worker Python3.13.0. Synthetic job tests are distinct from the
+actual CalculiX cases. Final read-only preservation checks confirm unchanged
+source project/preferences and strict deep FreeCAD signature exit0.

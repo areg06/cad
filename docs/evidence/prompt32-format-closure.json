@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "kind": "post-native formatting-only closure; focused portable/SYNTHETIC tests; no solver execution",
+  "before_static": {
+    "status": "FAIL",
+    "kind": "static syntax/lint/format; no solver or synthetic process execution",
+    "python_files": 219,
+    "freecad_macro_files": 36,
+    "syntax_target": "Python3.10 grammar",
+    "checks": [
+      {
+        "command": [
+          ".venv/bin/ruff",
+          "check",
+          "src",
+          "tests",
+          "scripts",
+          "freecad"
+        ],
+        "exit_code": 0,
+        "output": "All checks passed!"
+      },
+      {
+        "command": [
+          ".venv/bin/ruff",
+          "format",
+          "--check",
+          "src",
+          "tests",
+          "scripts",
+          "freecad"
+        ],
+        "exit_code": 1,
+        "output": "Would reformat: src/aeroworkbench/adapters/calculix_beam.py\n1 file would be reformatted, 218 files already formatted"
+      }
+    ]
+  },
+  "file": "src/aeroworkbench/adapters/calculix_beam.py",
+  "before_sha256": "1ceae065480628054385c1b3d9ec8332fe7dea043fb095ffee8e149a969756e5",
+  "after_sha256": "fdf85bf7bf5e3b1066668613b37b30f6eb44b427ecf08b5795c22f032b42bd2a",
+  "AST_equal_excluding_locations": true,
+  "change": "Remove parentheses around one unchanged mesh-family hash literal; frozen execution plans and source copies remain unchanged",
+  "formatter_output": "1 file reformatted",
+  "focused_tests": {
+    "run": 18,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_s": 1.0193839579587802,
+    "output": "..................\n----------------------------------------------------------------------\nRan 18 tests in 1.019s\n\nOK\n"
+  },
+  "full_matrix": "346 tests per environment run before this AST-identical formatting change"
+}

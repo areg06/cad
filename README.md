@@ -101,8 +101,11 @@ Never install a second Qt into FreeCAD.
 | `workers` | Background job contracts, with one heavy worker by default |
 
 The FreeCAD adapter contains the host integration. The Codex adapter speaks the
-supported app-server protocol; the terminal has its own shell/PTY state. Actual
-full-wing/structural integrations remain for later numbered tasks. Resource admission and
+supported app-server protocol; the terminal has its own shell/PTY state.
+The [structural beam pipeline](docs/structural-beam.md) verifies a homogeneous
+cantilever with native CalculiX; its [retained cases](examples/structural-beam/README.md)
+include the corrected passing mesh family and original failures. General aircraft
+structural analysis remains for later numbered tasks. Resource admission and
 tessellation-cache policy live under workers.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

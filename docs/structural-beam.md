@@ -1,9 +1,10 @@
 # Homogeneous cantilever verification (prompt 32)
 
-Status: **PENDING; no native beam solution yet**. The installed CalculiX identity,
-mathematical reference, mesh/input verification and synthetic parser checks exist.
-The real completion gate requires an actual beam solution to agree with the
-analytical benchmark and satisfy applied/support force and moment equilibrium.
+Status: **PASS — corrected native benchmark and recorded acceptance checks**.
+The actual beam agrees with the independent analytical reference and balances
+applied/support force and moment. The original coarse sampling defect and first
+parser failure remain retained. Physical validation and strength allowables are
+not established.
 
 ## Selected case and assumptions
 
@@ -40,11 +41,18 @@ verification of this case, not measured structural accuracy.
 ## Discretization and native formats
 
 The documented C3D20R quadratic brick uses20 nodes and8 integration points.
-The three meshes have10×1×1,20×2×2 and40×4×4 elements:10/80/640 elements and
-128/621/3665 shared nodes. The mesher verifies complete affine coverage,
+The original10×1×1 grid is excluded from supported positive analysis after a
+demonstrated sampling-null mode. The mandatory
+[family correction](../benchmarks/structural-beam/mesh-family-erratum.json)
+defines20×2×2,30×3×3 and40×4×4 meshes:80/270/640 elements and621/1720/3665 nodes.
+Physics, element formulation and numerical tolerances remain unchanged. The
+mesher verifies complete affine coverage,
 corner/midside sharing, positive nominal Jacobians, and all-and-only FIXED/TIP
-node membership. Boundary faces have8/21/65 nodes. A rigid-body constraint rank6
+node membership. Boundary faces have21/40/65 nodes. A rigid-body constraint rank6
 is required before normal execution; this does not certify FE stiffness rank.
+Normal admission also requires exact membership in the corrected family and at
+least two cells in each direction. This excludes the observed mechanism, rather
+than claiming a general stiffness-rank certificate.
 
 Input verification independently reads the serialized coordinates, connectivity,
 groups, material/section, loads, supports and output requests. Native ELEMENT
@@ -100,8 +108,8 @@ The isolated worker runs outside the CAD UI under JobManager ownership. Serial
 thread settings are passed directly in its environment. Normal limits are
 512 MiB sampled native memory,120 s native/140 s parent,16 MiB workfiles and
 normal Darwin pressure1. These are monitored stops, not OS hard caps. A coarse
-pilot and resource review precede larger levels. Actual capacity is still
-unmeasured at this preparation checkpoint.
+pilot and resource review precede larger levels. Capacity observations are
+limited to the specific results below.
 
 Normal preflight refuses missing material/units/source or an incomplete clamp.
 The separately registered [negative plan](../benchmarks/structural-beam-negative/proposal.json)
@@ -109,10 +117,64 @@ deliberately removes the clamp or material definitions from the verified coarse
 deck. A separate diagnostic adapter has30 s native/50 s parent budgets and can
 never publish an accepted result, including native exit0. Actual failures,
 timeouts and publication refusal will be distinguished. Synthetic fixtures are
-labelled separately. Native positive and negative cases are currently **UNRUN**.
+labelled separately. Both corrected native negative fixtures reached failed jobs
+without accepted results: the underconstrained solve returned0 and was refused
+publication; missing material triggered detected native error output and a stop.
+
+## Actual corrected results and failure history
+
+| Elements | Tip area-average U3(mm) | EB relative error | Native time(s) |
+| --- | ---: | ---: | ---: |
+|80 |−.12463835 |.28932% |.0440 |
+|270 |−.12477950 |.17640% |.1303 |
+|640 |−.12481937 |.14450% |.3223 |
+
+The medium/fine change is.03194%, below.5%. Fine normalized force/moment L2
+residuals are9.8e−6/2.0e−8, below1e−4. Fine native-region Sxx relative RMS
+error is1.2271e−5, below.05, and both fixed-probe checks pass. All three corrected
+models have finite complete fields; max|Uy| is about1.3e−8 m and Uz is in the
+expected downward range. The largest native peak is96,239,616 B, pressure1,
+with actual owned process/group absence and unchanged execution-source hashes.
+These are observations for this serial bounded case, not an inferred larger
+mesh, aggregate application-memory or physical-strength capability.
+
+The first native solve exited0 but its worker rejected the DAT STEP/INCREMENT
+prologue before acceptance. Its exact output is now a parser regression fixture;
+the original failed job was not promoted. A later original-family study passed
+its limited scalar checks but exposed the coarse zero-energy displacement field.
+The [source/algebraic audit](evidence/prompt32-coarse-sampling-nullmode/audit.json)
+shows a non-rigid field with zero strain at the sampled points, zero tip-traction
+work and zero motion at the clamp. It matches the large observed nodal
+oscillations to about1.5e−8 m. Agreement in mean deflection and sampled stress
+does not qualify that field. The source finding does not measure a stiffness
+condition number or prove how the solver selected mode amplitudes.
+
+Original inputs, outputs, source copies, accepted limited checks and the failed
+family qualification remain unchanged. Legacy v1 is available read-only with
+acceptance UNAVAILABLE, the original coarse explicitly UNSAFE. Contract2 binds
+the correction before the new solves and prevents that mesh entering normal
+analysis. No tolerance or material/load adjustment was used to hide the defect.
 
 Primary references: [CalculiX2.23 manual](https://www.dhondt.de/ccx_2.23.pdf),
 [official source](https://www.dhondt.de/ccx_2.23.src.tar.bz2),
 [MIT beam formulas](https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/fd4eff39aec922b8c07660006f40686e_pset04_11.pdf).
 Exact hashes, API source facts, original-coordinate/shape proofs and analytical
 source receipts are in the [benchmark bundle](../benchmarks/structural-beam/README.md).
+
+## Acceptance evidence and retained artifacts
+
+The [acceptance record](evidence/prompt32-acceptance.json) distinguishes native
+CalculiX evidence from portable/SYNTHETIC tests and manual plot review. All346
+portable tests pass in each of the development, embedded-host and isolated-worker
+interpreters. Final static checks pass for219 Python files and36 native macros.
+A final formatter removes parentheses around an unchanged hash literal; AST
+equality and18 focused checks pass afterward. Frozen executed sources and plans
+retain their original bytes.
+
+The [archive](../examples/structural-beam/README.md) retains all12 native attempts,
+including failures and ineligible original-family data, plus exact source copies,
+registration/runtime proofs and three reviewed figures. Its inventory hashes
+every retained file except itself. No solver runs during plotting or packaging.
+Source project/preferences are unchanged and the vendor strict deep signature
+passes. No native structural UI or physical test is claimed by this host-free
+benchmark. Next eligible prompt:33, modal and thermal benchmark cases.

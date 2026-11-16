@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-16T08:45:31.260751+00:00",
+  "classification": "Actual retained raw-field investigation plus source/algebraic sampling-null proof; not a new solve",
+  "status": "RECORDED_COARSE_DISPLACEMENT_FIELD_INVALID",
+  "observed_source_files": {
+    "tmp/prompt32/beam-study-01/study.json": {
+      "bytes": 77469,
+      "sha256": "5bb229849095c351cd7eb5b6d8d98f5b7746609c081caba8b562b16b88cfc26a"
+    },
+    "tmp/prompt32/coarse-01/jobs/27e383fd-d7a8-475a-9c87-4fbc7ba6ce95/work/beam.dat": {
+      "bytes": 20080,
+      "sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298"
+    },
+    "benchmarks/structural-beam/proposal.json": {
+      "bytes": 21071,
+      "sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4"
+    },
+    "benchmarks/structural-beam-negative/proposal.json": {
+      "bytes": 2658,
+      "sha256": "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7"
+    },
+    "tmp/prompt32/beam-study-01/coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/inputs/mesh.json": {
+      "bytes": 3664,
+      "sha256": "5642c7e2b18a65929ee4a4aa143b6b6e291e4a876252c08b4c86c1579293d415"
+    },
+    "tmp/prompt32/beam-study-01/coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/beam.dat": {
+      "bytes": 20080,
+      "sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298"
+    },
+    "tmp/prompt32/beam-study-01/coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/spec.json": {
+      "bytes": 4946,
+      "sha256": "93610abb7d75027b38725add3400be851ee7e639d2d1bdc8303426ffca6be2d2"
+    },
+    "tmp/prompt32/beam-study-01/coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/record.json": {
+      "bytes": 6022,
+      "sha256": "0272b7106d0f3220a6beddad90968a4034b3b5c421e63ca6a19547ae418bebff"
+    },
+    "tmp/prompt32/beam-study-01/medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/inputs/mesh.json": {
+      "bytes": 20736,
+      "sha256": "2135fc93c5239b10e55f9bfb43e3a19ba5576f7197fe26f205c144bcb3e0964c"
+    },
+    "tmp/prompt32/beam-study-01/medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/beam.dat": {
+      "bytes": 134258,
+      "sha256": "d71a2da7d61a0bee60648918c8e80580ee87e6cc8302965614687e4dba441cba"
+    },
+    "tmp/prompt32/beam-study-01/medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/spec.json": {
+      "bytes": 4947,
+      "sha256": "fea2e931520759826fbcc0518e68e9c2b6ae82c4782164d41008a4d46dd16132"
+    },
+    "tmp/prompt32/beam-study-01/medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/record.json": {
+      "bytes": 6023,
+      "sha256": "7ee219002da03d2092dcf3934684157bf7d84fb2fe90a50fcd4b87cfff74372f"
+    },
+    "tmp/prompt32/beam-study-01/fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/inputs/mesh.json": {
+      "bytes": 156923,
+      "sha256": "0e2128b655ad8b145878f451d9b13770638f6b195050b7109c2845a30e2523b1"
+    },
+    "tmp/prompt32/beam-study-01/fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/beam.dat": {
+      "bytes": 996802,
+      "sha256": "94194730a5da2b6703477205a7b190bc9569bd37843e0e1af549afad1ef404a3"
+    },
+    "tmp/prompt32/beam-study-01/fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/spec.json": {
+      "bytes": 4947,
+      "sha256": "6b29610555ccc7e840c944b15f1434047bcc9aa92b0f379b81fed1e2613226bf"
+    },
+    "tmp/prompt32/beam-study-01/fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/record.json": {
+      "bytes": 6021,
+      "sha256": "cfc7ef334705433c52cc0123d1c2003cfdfd353064b8c50d35392b1720991657"
+    }
+  },
+  "original_failed_pilot_DAT_and_study_coarse_DAT_byte_equal": true,
+  "observed_levels": [
+    {
+      "level": "coarse",
+      "job_id": "b644eb20-5706-4378-a6f3-8ea4d60f6457",
+      "fingerprint": "da4a94053baf8655ba7a80d6ad6b01afa8509564a11aa03135d0a4041c0b6f2d",
+      "recorded_job_state": "completed",
+      "recorded_limited_numerical_status": "PASS",
+      "divisions": [
+        10,
+        1,
+        1
+      ],
+      "nodes": 128,
+      "elements": 10,
+      "max_abs_displacement_components_m": [
+        1.859267e-06,
+        0.001086233,
+        0.001172995
+      ],
+      "Uz_range_m": [
+        -0.001172995,
+        0.0009994689
+      ],
+      "recorded_tip_area_average_Uz_m": -0.00012345360666666668,
+      "recorded_EB_relative_error": 0.012371146666666397,
+      "recorded_native_region_Sxx_relative_RMS_error": 7.128875900354333e-08,
+      "native_DAT": {
+        "path": "tmp/prompt32/beam-study-01/coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/work/beam.dat",
+        "bytes": 20080,
+        "sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298"
+      },
+      "source_mesh": {
+        "path": "tmp/prompt32/beam-study-01/coarse/jobs/b644eb20-5706-4378-a6f3-8ea4d60f6457/inputs/mesh.json",
+        "bytes": 3664,
+        "sha256": "5642c7e2b18a65929ee4a4aa143b6b6e291e4a876252c08b4c86c1579293d415"
+      },
+      "qualification": "Large coarse sampling-null component invalidates its full displacement field; medium/fine extrema are observations, not a general stiffness-rank certificate."
+    },
+    {
+      "level": "medium",
+      "job_id": "f1b15146-9aa7-4f7e-9919-cea0e08d62a3",
+      "fingerprint": "e1098b5536336da3c908bb27857a75bebe940f15ec1bd1232329bd6644e24a22",
+      "recorded_job_state": "completed",
+      "recorded_limited_numerical_status": "PASS",
+      "divisions": [
+        20,
+        2,
+        2
+      ],
+      "nodes": 621,
+      "elements": 80,
+      "max_abs_displacement_components_m": [
+        1.871079e-06,
+        1.437808e-08,
+        0.0001246384
+      ],
+      "Uz_range_m": [
+        -0.0001246384,
+        0.0
+      ],
+      "recorded_tip_area_average_Uz_m": -0.00012463834999999998,
+      "recorded_EB_relative_error": 0.0028931999999999747,
+      "recorded_native_region_Sxx_relative_RMS_error": 0.0001940579837196863,
+      "native_DAT": {
+        "path": "tmp/prompt32/beam-study-01/medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/work/beam.dat",
+        "bytes": 134258,
+        "sha256": "d71a2da7d61a0bee60648918c8e80580ee87e6cc8302965614687e4dba441cba"
+      },
+      "source_mesh": {
+        "path": "tmp/prompt32/beam-study-01/medium/jobs/f1b15146-9aa7-4f7e-9919-cea0e08d62a3/inputs/mesh.json",
+        "bytes": 20736,
+        "sha256": "2135fc93c5239b10e55f9bfb43e3a19ba5576f7197fe26f205c144bcb3e0964c"
+      },
+      "qualification": "Large coarse sampling-null component invalidates its full displacement field; medium/fine extrema are observations, not a general stiffness-rank certificate."
+    },
+    {
+      "level": "fine",
+      "job_id": "acc11af5-22cb-4eb1-bc10-e16a873d3780",
+      "fingerprint": "da1581bc5be971875bc3f0a14f5aad756abe1b3854ba225e2b873b831c1cc93b",
+      "recorded_job_state": "completed",
+      "recorded_limited_numerical_status": "PASS",
+      "divisions": [
+        40,
+        4,
+        4
+      ],
+      "nodes": 3665,
+      "elements": 640,
+      "max_abs_displacement_components_m": [
+        1.872907e-06,
+        1.272172e-08,
+        0.0001248194
+      ],
+      "Uz_range_m": [
+        -0.0001248194,
+        0.0
+      ],
+      "recorded_tip_area_average_Uz_m": -0.00012481937083333333,
+      "recorded_EB_relative_error": 0.0014450333333331478,
+      "recorded_native_region_Sxx_relative_RMS_error": 1.2271260943328041e-05,
+      "native_DAT": {
+        "path": "tmp/prompt32/beam-study-01/fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/work/beam.dat",
+        "bytes": 996802,
+        "sha256": "94194730a5da2b6703477205a7b190bc9569bd37843e0e1af549afad1ef404a3"
+      },
+      "source_mesh": {
+        "path": "tmp/prompt32/beam-study-01/fine/jobs/acc11af5-22cb-4eb1-bc10-e16a873d3780/inputs/mesh.json",
+        "bytes": 156923,
+        "sha256": "0e2128b655ad8b145878f451d9b13770638f6b195050b7109c2845a30e2523b1"
+      },
+      "qualification": "Large coarse sampling-null component invalidates its full displacement field; medium/fine extrema are observations, not a general stiffness-rank certificate."
+    }
+  ],
+  "original_study_status_preserved": {
+    "common_controls_verified": true,
+    "medium_fine_change_limit": 0.005,
+    "medium_fine_tip_relative_change": 0.0014502623440961237,
+    "negative_assertions_status": "PASS",
+    "physical_validation": "not_validated",
+    "positive_levels_complete": true,
+    "positive_status": "PASS",
+    "scope": "Three registered grids only; no order, Richardson, GCI, physical validation or strength allowable",
+    "status": "PASS"
+  },
+  "interpretation_overlay": {
+    "coarse": "Original limited numerical screens remain recorded PASS. The coarse full displacement field is invalidated by the observed sampling-null mechanism; do not use it as a full-field accuracy/stability reference.",
+    "medium_fine": "Nodal extrema are clean at the observed scales; neither their extrema nor the original scalar screens prove general stiffness positive-definiteness.",
+    "original_worker_failure": "The first pilot remains a failed job because its DAT prologue was rejected. Its raw field is diagnostic only; no promotion or mutation."
+  },
+  "formal_proof": {
+    "coordinates": "Square section t=.02m, eta=2Y/t,zeta=2Z/t. A(X) is linear per X element, continuous at shared X planes, with A(0)=0.",
+    "source_Gauss_g": 0.577350269189626,
+    "formula": "F(s)=(s^2-g^2)/(1-g^2); H=(0,A*eta*F(zeta),-A*zeta*F(eta)). At ideal g=1/sqrt3 this is the formula used in projection.json.",
+    "membership": "Hy uses eta,eta*zeta^2,xi*eta,xi*eta*zeta^2; Hz uses zeta,zeta*eta^2,xi*zeta,xi*zeta*eta^2. These belong to the20-node serendipity shape space for affine A(X).",
+    "sampled_strain": "exx=0; eyy=2A/t*F(zeta); ezz=-2A/t*F(eta); gamma_xy=A_prime*eta*F(zeta); gamma_xz=-A_prime*zeta*F(eta); gamma_yz=(2A/t)*(eta*F_prime(zeta)-zeta*F_prime(eta))=0. At eta,zeta=+/-g all six components vanish.",
+    "boundary_and_work": "A(0)=0 satisfies all clamp translations. Shared endpoint amplitudes preserve continuity. Hz is odd in zeta, so its tip-face integral and consistent traction work vanish. It is non-rigid despite the rank6 clamp check.",
+    "family_dimension_lower_bound": "For10 X cells, the10 free non-clamp interface amplitudes form an explicit independent family; this is not a complete nullity calculation.",
+    "source_path": "linstatic initializes intscheme=0; e_c3d uses8 Gauss points for normal C3D20R and adds explicit hourglass-control stiffness only in its C3D8R branch.",
+    "qualification": "This proves a null family of the exact sampled bilinear form. No assembled stiffness, eigenvalues, condition number or native pivot analysis was performed. Floating-point amplitude selection by SPOOLES is not established."
+  },
+  "no_scientific_criteria_changed": true,
+  "no_original_artifacts_modified": true,
+  "no_native_engine_or_numerical_matrix_run": true,
+  "physical_validation": "not_validated"
+}

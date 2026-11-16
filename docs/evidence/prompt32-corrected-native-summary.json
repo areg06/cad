@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "kind": "actual corrected-family results and read-only nodal extrema",
+  "cases": [
+    {
+      "level": "coarse",
+      "job_id": "40c35aca-6f99-428f-bd6d-d596b4eab32c",
+      "elements": 80,
+      "tip_m": -0.00012463834999999998,
+      "EB_error": 0.0028931999999999747,
+      "stress_RMS": 0.0001940579837196863,
+      "force_L2": 1.0001091931963684e-05,
+      "moment_L2": 7.600197165611733e-08,
+      "max_abs_Uy_m": 1.437808e-08,
+      "Uz_range_m": [
+        -0.0001246384,
+        0.0
+      ],
+      "native_s": 0.04400758305564523,
+      "native_peak_bytes": 17350656,
+      "sources_unchanged": true,
+      "cleanup": "PASS"
+    },
+    {
+      "level": "medium",
+      "job_id": "e522442f-c1c6-4199-bf3f-0604f385f2df",
+      "elements": 270,
+      "tip_m": -0.0001247795,
+      "EB_error": 0.0017639999999998026,
+      "stress_RMS": 6.14312942774003e-05,
+      "force_L2": 3.408535190444455e-06,
+      "moment_L2": 4.0002131833272085e-08,
+      "max_abs_Uy_m": 1.353396e-08,
+      "Uz_range_m": [
+        -0.0001247796,
+        0.0
+      ],
+      "native_s": 0.1302967080846429,
+      "native_peak_bytes": 46317568,
+      "sources_unchanged": true,
+      "cleanup": "PASS"
+    },
+    {
+      "level": "fine",
+      "job_id": "2a321a89-a53c-4a81-96f3-e3dc2928b218",
+      "elements": 640,
+      "tip_m": -0.00012481937083333333,
+      "EB_error": 0.0014450333333331478,
+      "stress_RMS": 1.2271260943328041e-05,
+      "force_L2": 9.800000053410782e-06,
+      "moment_L2": 2.0000006706028966e-08,
+      "max_abs_Uy_m": 1.272172e-08,
+      "Uz_range_m": [
+        -0.0001248194,
+        0.0
+      ],
+      "native_s": 0.3222691250266507,
+      "native_peak_bytes": 96239616,
+      "sources_unchanged": true,
+      "cleanup": "PASS"
+    }
+  ],
+  "study_criteria": {
+    "common_controls_verified": true,
+    "medium_fine_change_limit": 0.005,
+    "medium_fine_tip_relative_change": 0.0003194282511371561,
+    "negative_assertions_status": "PASS",
+    "physical_validation": "not_validated",
+    "positive_levels_complete": true,
+    "positive_status": "PASS",
+    "scope": "Three registered grids only; no order, Richardson, GCI, physical validation or strength allowable",
+    "status": "PASS"
+  },
+  "negative_assertions": [
+    {
+      "mode": "underconstrained",
+      "state": "failed",
+      "status": "PASS",
+      "outcome": "worker_publication_refusal_after_native_exit0"
+    },
+    {
+      "mode": "missing_material",
+      "state": "failed",
+      "status": "PASS",
+      "outcome": "native_error_output_detected_and_stopped"
+    }
+  ],
+  "physical_validation": "not_validated"
+}

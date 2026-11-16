@@ -1,0 +1,625 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED_FOR_PRIMARY_REVIEW_BEFORE_BEAM_SOLVE",
+  "created_utc": "2026-11-16T04:42:20.415119+00:00",
+  "scope": "New mathematical cantilever verification case using documented CalculiX2.23 C3D20R elements; this is not an official supplied regression case.",
+  "native_structural_solver_runs_or_outputs_seen": 0,
+  "runtime": {
+    "required_version": "2.23",
+    "binary_path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/bin/ccx",
+    "binary_sha256": "0daa4c4ec806877bae2114a8524ecf4f915634308c8fcaef054513d0b8964516",
+    "architecture": "arm64",
+    "linear_solver": "SPOOLES",
+    "version_probe": {
+      "path": "tmp/prompt32/runtime/version-probe-01/probe.json",
+      "bytes": 4127,
+      "sha256": "1f771ddce854a0f6bea74e8f68f2d893ce4072c0b98d97cba96132455360c5e7",
+      "observed_version": "2.23",
+      "observed_exit_code": 201,
+      "scope": "metadata only; official stop.f exits201; not a structural solve"
+    },
+    "launch_guards": {
+      "native_timeout_s": 120,
+      "suggested_parent_timeout_s": 140,
+      "sampled_memory_stop_bytes": 536870912,
+      "memory_hard_cap": false,
+      "work_output_stop_bytes": 16777216,
+      "threads": 1,
+      "required_Darwin_pressure_flag": 1,
+      "serial_jobs_only": true,
+      "sequence": "Run coarse pilot first; review observed resources before medium and fine, each as a separate serial job.",
+      "capacity_qualification": "Forecast from modest counts only; no measured structural-solve capacity yet"
+    },
+    "thread_environment": {
+      "NUMBER_OF_CPUS": "1",
+      "CCX_NPROC_EQUATION_SOLVER": "1",
+      "CCX_NPROC_STIFFNESS": "1",
+      "CCX_NPROC_RESULTS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "units": {
+    "length": "m",
+    "force": "N",
+    "mass": "kg",
+    "time": "s",
+    "stress_and_Young_modulus": "Pa",
+    "density": "kg/m3",
+    "displacement": "m",
+    "moment": "N*m",
+    "native_has_unit_metadata": false
+  },
+  "geometry": {
+    "type": "rectangular_solid",
+    "x_interval_m": [
+      0,
+      1.0
+    ],
+    "y_interval_m": [
+      -0.01,
+      0.01
+    ],
+    "z_interval_m": [
+      -0.01,
+      0.01
+    ],
+    "length_m": 1.0,
+    "width_m": 0.02,
+    "height_m": 0.02,
+    "volume_m3": 0.0004,
+    "frame_definition": "right-handed X length, Y width, Z up; clamp centroid origin",
+    "revision_policy": "Require immutable source geometry, component and revision identity in capture and result. Keep physical geometry unchanged across refinement.",
+    "generated_scope": "affine structured bricks only; not arbitrary imported CAD meshing"
+  },
+  "material": {
+    "name": "verification_isotropic",
+    "source": "Explicit mathematical verification material defined by this protocol; not measured alloy, printed polymer, strength allowable or physical qualification",
+    "E_Pa": 200000000000.0,
+    "poisson_ratio": 0.3,
+    "density_kg_m3": 7850.0,
+    "constitutive": "homogeneous isotropic linear elasticity",
+    "density_use": "Captured explicitly for provenance/future dynamics; static no gravity/centrifugal/inertia here, so density is not used in this displacement/stress calculation",
+    "temperature_dependence": false,
+    "strength_allowable": null
+  },
+  "boundary_conditions": {
+    "clamp_plane_x_m": 0.0,
+    "clamp_translation_dofs": [
+      1,
+      2,
+      3
+    ],
+    "clamp_values_m": [
+      0,
+      0,
+      0
+    ],
+    "tip_plane_x_m": 1.0,
+    "loads_on_clamp": false,
+    "DLOAD_used": false,
+    "rotational_dofs_on_solid_nodes": false,
+    "MPC_rigid_body_transform_or_contact": false,
+    "independent_verification": [
+      "FIXED contains all and only source mesh nodes on X=0; every member has zero translation in DOFs1,2,3.",
+      "TIP contains all and only source mesh nodes on X=L; it does not overlap FIXED.",
+      "Every element has exactly one solid section and material assignment.",
+      "Each element has20 distinct nodes in the documented corner/edge order, exact affine geometry and positive constant Jacobian.",
+      "Tip face count, assembled nodal loads, total force and moment match the declared geometry and load."
+    ],
+    "geometry_comparison_abs_tolerance_m": 1e-12
+  },
+  "load": {
+    "type": "uniform transverse end-face traction represented by consistent nodal CLOAD",
+    "traction_vector_Pa": [
+      0.0,
+      0.0,
+      -2500.0
+    ],
+    "total_force_N": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "total_moment_about_clamp_Nm": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "loaded_dof": 3,
+    "each_tip_face_resultant_fraction": "1/(ny*nz)",
+    "face_corner_weights": [
+      "-1/12",
+      "-1/12",
+      "-1/12",
+      "-1/12"
+    ],
+    "face_midside_weights": [
+      "1/3",
+      "1/3",
+      "1/3",
+      "1/3"
+    ],
+    "local_tip_corner_node_ids": [
+      2,
+      3,
+      7,
+      6
+    ],
+    "local_tip_midside_node_ids": [
+      10,
+      19,
+      14,
+      18
+    ],
+    "assembly": "Add contributions from every tip face at shared global nodes, then write each nonzero node/DOF once. Equal nodal forces are not equivalent to this uniform traction. Opposite signs at corner and midside nodes are expected for consistent quadratic loading.",
+    "derivation": "For each flat8-node quadratic face, wi=(1/Aface)*integral(Ni dA). Restrict shape20h to xi=+1, equivalently use shape8q. Corner means are -1/12 and midside means are+1/3. Two-point Gauss quadrature in each face direction integrates these polynomials exactly.",
+    "geometry_only_quadrature_observed": [
+      -0.08333333333333322,
+      -0.08333333333333322,
+      -0.08333333333333322,
+      -0.08333333333333322,
+      0.33333333333333326,
+      0.33333333333333326,
+      0.33333333333333326,
+      0.33333333333333326
+    ],
+    "sum_weights": 1.0000000000000002,
+    "full_precision_force_and_moment_assembly_abs_tolerance": 1e-12
+  },
+  "mesh_levels": [
+    {
+      "name": "coarse",
+      "divisions_xyz": [
+        10,
+        1,
+        1
+      ],
+      "elements": 10,
+      "nodes": 128,
+      "maximum_structural_dofs": 384,
+      "clamp_nodes": 8,
+      "tip_nodes": 8,
+      "tip_quadratic_faces": 1,
+      "integration_points": 80,
+      "edge_lengths_m": [
+        0.1,
+        0.02,
+        0.02
+      ],
+      "affine_Jacobian_determinant_m3": 5e-06
+    },
+    {
+      "name": "medium",
+      "divisions_xyz": [
+        20,
+        2,
+        2
+      ],
+      "elements": 80,
+      "nodes": 621,
+      "maximum_structural_dofs": 1863,
+      "clamp_nodes": 21,
+      "tip_nodes": 21,
+      "tip_quadratic_faces": 4,
+      "integration_points": 640,
+      "edge_lengths_m": [
+        0.05,
+        0.01,
+        0.01
+      ],
+      "affine_Jacobian_determinant_m3": 6.25e-07
+    },
+    {
+      "name": "fine",
+      "divisions_xyz": [
+        40,
+        4,
+        4
+      ],
+      "elements": 640,
+      "nodes": 3665,
+      "maximum_structural_dofs": 10995,
+      "clamp_nodes": 65,
+      "tip_nodes": 65,
+      "tip_quadratic_faces": 16,
+      "integration_points": 5120,
+      "edge_lengths_m": [
+        0.025,
+        0.005,
+        0.005
+      ],
+      "affine_Jacobian_determinant_m3": 7.8125e-08
+    }
+  ],
+  "element_source_facts": {
+    "type": "C3D20R",
+    "node_corner_natural_coordinates_in_1to8_order": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        -1,
+        1,
+        1
+      ]
+    ],
+    "edge_endpoints_in_9to20_order": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "gauss_rule": "2x2x2",
+    "gauss_natural_coordinates_in_native_IP1to8_order": [
+      [
+        -0.577350269189626,
+        -0.577350269189626,
+        -0.577350269189626
+      ],
+      [
+        0.577350269189626,
+        -0.577350269189626,
+        -0.577350269189626
+      ],
+      [
+        -0.577350269189626,
+        0.577350269189626,
+        -0.577350269189626
+      ],
+      [
+        0.577350269189626,
+        0.577350269189626,
+        -0.577350269189626
+      ],
+      [
+        -0.577350269189626,
+        -0.577350269189626,
+        0.577350269189626
+      ],
+      [
+        0.577350269189626,
+        -0.577350269189626,
+        0.577350269189626
+      ],
+      [
+        -0.577350269189626,
+        0.577350269189626,
+        0.577350269189626
+      ],
+      [
+        0.577350269189626,
+        0.577350269189626,
+        0.577350269189626
+      ]
+    ],
+    "gauss_order_warning": "Gauss IDs use lexicographic signs. IP3 is(-,+,-) and IP4 is(+,+,-); corner node3/4 have the opposite ordering. The same distinction applies to IP7/8 versus corner7/8.",
+    "source_paths": [
+      "shape20h.f:21-29,75-94",
+      "gauss.f:95-108",
+      "printoutint.f:184-201,266-272,348-374"
+    ],
+    "caveat": "Reduced integration does not guarantee no hourglass modes; bounded known affine mesh only. Surface peaks from nodal stress extrapolation are not benchmark truth."
+  },
+  "native_deck_contract": {
+    "model_keywords": [
+      "*NODE",
+      "*ELEMENT,TYPE=C3D20R,ELSET=EALL",
+      "*NSET,NSET=NALL",
+      "*NSET,NSET=FIXED",
+      "*NSET,NSET=TIP",
+      "*MATERIAL,NAME=verification_isotropic",
+      "*ELASTIC",
+      "*DENSITY",
+      "*SOLID SECTION,ELSET=EALL,MATERIAL=verification_isotropic",
+      "*BOUNDARY"
+    ],
+    "step_keywords": [
+      "*STEP,NLGEOM=NO",
+      "*STATIC,SOLVER=SPOOLES",
+      "*CLOAD",
+      "*NODE PRINT,NSET=NALL,GLOBAL=YES",
+      "U",
+      "*NODE PRINT,NSET=FIXED,GLOBAL=YES",
+      "RF",
+      "*EL PRINT,ELSET=EALL,GLOBAL=YES",
+      "S,COORD",
+      "*END STEP"
+    ],
+    "static_second_line": null,
+    "static_time": 1.0,
+    "TOTALS": "NO(default), sum individual RF rows independently",
+    "no_FRD_field_needed_for_primary_verification": true
+  },
+  "native_output_contract": {
+    "file": "jobname.dat",
+    "displacement_header": "displacements (vx,vy,vz) for set NALL and time ...",
+    "displacement_row": [
+      "node_id",
+      "U1_m",
+      "U2_m",
+      "U3_m"
+    ],
+    "reaction_header": "forces (fx,fy,fz) for set FIXED and time ...",
+    "reaction_row": [
+      "node_id",
+      "RF1_N",
+      "RF2_N",
+      "RF3_N"
+    ],
+    "stress_header": "stresses (elem, integ.pnt.,sxx,syy,szz,sxy,sxz,syz) for set EALL and time ...",
+    "stress_row": [
+      "element_id",
+      "integration_point_id",
+      "Sxx_Pa",
+      "Syy_Pa",
+      "Szz_Pa",
+      "Sxy_Pa",
+      "Sxz_Pa",
+      "Syz_Pa"
+    ],
+    "coordinate_header": "global coordinates (elem, integ.pnt.,x,y,z) for set EALL and time ...",
+    "coordinate_row": [
+      "element_id",
+      "integration_point_id",
+      "X_m",
+      "Y_m",
+      "Z_m"
+    ],
+    "numeric_format": "Fortran1P,E13.6: seven significant decimal digits. Time uses E14.7. Structural U has three values despite the six-repeat format capacity.",
+    "original_coordinate_source": "printoutint.f reads original co coordinates and evaluates shape20h; it takes no displacement argument. COORD therefore reports undeformed integration-point geometry.",
+    "join_key": [
+      "element_id",
+      "integration_point_id"
+    ],
+    "RF_semantics": "RF is the sum of external applied loads and reactions. FIXED has no CLOAD, and the model has no DLOAD, so RF at FIXED is the support reaction.",
+    "required_checks": [
+      "Require each requested table exactly once at final time1. Reject duplicate/missing/unknown rows, nonfinite numbers and unexpected table structure.",
+      "U covers all source node IDs; RF covers exactly FIXED. S and COORD cover IP IDs1..8 for every EALL element.",
+      "Cross-check COORD against the original mesh and documented Gauss ordering before mapping any stress.",
+      "A physical solve requires exit0 and complete outputs plus numerical checks. Exit code alone is insufficient; metadata-only ccx-v exit201 is a separate convention."
+    ],
+    "coordinate_crosscheck": {
+      "relative_tolerance": 5.1e-07,
+      "absolute_tolerance_m": 1e-14,
+      "basis": "7-significant-digit DATscientificrounding; maximum relativehalflastplace<=5e-7 fornormalvalues"
+    }
+  },
+  "analytical": {
+    "model": "Euler-Bernoulli small-deflection cantilever under a transverse end resultant.",
+    "I_y_m4": 1.3333333333333335e-08,
+    "tip_displacement_formula": "U3_EB=\u2212P*L^3/(3*E*Iy)",
+    "tip_displacement_m": -0.00012499999999999998,
+    "tip_rotation_magnitude_rad": 0.00018749999999999998,
+    "slenderness_L_over_h": 50.0,
+    "tip_displacement_over_L": 0.00012499999999999998,
+    "stress_formula": "Sxx_EB(x,z)=P*(L-x)*z/Iy. Here P is the positive magnitude of the downward force; positive Z fibers are in tension.",
+    "maximum_EB_nominal_root_surface_stress_magnitude_Pa": 749999.9999999999,
+    "EB_extreme_axial_strain": 3.7499999999999997e-06,
+    "reaction_force_N": [
+      0,
+      0,
+      1.0
+    ],
+    "reaction_moment_about_clamp_Nm": [
+      0,
+      -1.0,
+      0
+    ],
+    "assumptions": [
+      "Straight, slender, prismatic, homogeneous isotropic linear elastic beam.",
+      "Small strains, rotations and displacement; plane cross sections remain normal to the axis.",
+      "Euler-Bernoulli omits shear deformation and local3D clamp/load boundary layers.",
+      "The finite3D solid need not match the beam idealization exactly. Limits are prospective project verification policies, not measurement uncertainty."
+    ]
+  },
+  "tip_quantity": {
+    "name": "area_average_tip_U3",
+    "definition": "q=sum_i(w_i*U3_i), wi=sum_tipfaces(Aface/Atip)*wi_face",
+    "qualification": "Area average of the quadratic FE face displacement, work-conjugate to the uniform traction. This is neither a maximum nodal value nor an arbitrarily selected node.",
+    "units": "m",
+    "same_quantity_across_levels": true
+  },
+  "stress_quantities": {
+    "primary_native_region": {
+      "x_interval_m": [
+        0.4,
+        0.6
+      ],
+      "minimum_abs_z_m": 0.005,
+      "y_interval_m": [
+        -0.01,
+        0.01
+      ],
+      "data": "Native Cauchy Sxx at each actual source integration-point coordinate; retain all six finite stress components.",
+      "error": "sqrt(mean(((Sxx\u2212Sxx_EB)/abs(Sxx_EB))^2))",
+      "zero_denominator": "The fixed abs(z)>=h/4 and x<=0.6L region has nonzero EB stress. An empty region fails.",
+      "fine_error_limit": 0.05
+    },
+    "secondary_fixed_physical_probes": [
+      {
+        "coordinates_m": [
+          0.5,
+          0,
+          0.005
+        ],
+        "Sxx_EB_Pa": 187499.99999999997
+      },
+      {
+        "coordinates_m": [
+          0.5,
+          0,
+          -0.005
+        ],
+        "Sxx_EB_Pa": -187499.99999999997
+      }
+    ],
+    "fixed_probe_method": "After validating native COORD, form the known axis-aligned tensor Gauss grid using original full-precision mesh coordinates and documented integration-point IDs. Bracket the fixed target on each axis and interpolate the eight surrounding native stresses trilinearly with nonnegative weights. Reject missing coverage or extrapolation. Rounded DAT coordinates are checked but do not define the interpolation grid.",
+    "fixed_probe_qualification": "Derived stress interpolation at fixed physical points. These are not exact native sample locations or extrapolated nodal stresses. All three grids bracket both targets.",
+    "fixed_probe_fine_relative_error_limit_each": 0.05,
+    "global_peak_policy": "Retain native integration-point peaks only as local mesh diagnostics. Clamp/load-edge peaks can be singular or highly local; no converged peak, strength allowable or physical qualification is claimed."
+  },
+  "acceptance_policy": {
+    "policy_source": "Project limits selected before any beam solver output; these are not official CalculiX regression targets.",
+    "all_levels": [
+      "Mesh, groups, material and applied-load integrity.",
+      "Native exit0, complete finite U/RF/S/COORD tables and coordinate agreement.",
+      "Every clamped translation has abs(U)<=1e-12m.",
+      "Tip area-average displacement is negative.",
+      "Force and moment equilibrium pass."
+    ],
+    "fine_tip_EB_relative_error_limit": 0.01,
+    "medium_to_fine_tip_relative_change_limit": 0.005,
+    "relative_change_definition": "abs(qfine\u2212qmedium)/abs(qfine)",
+    "force_equilibrium": "R=sum(FIXED RF)+sum(CLOAD). Require each abs(component)/P<=1e-4 and norm2(R)/P<=1e-4.",
+    "moment_equilibrium": "R=sum_FIXED((x-origin)crossRF)+sum_CLOAD((x-origin)crossF). Require each abs(component)/(P*L)<=1e-4 and norm2(R)/(P*L)<=1e-4.",
+    "moment_origin_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "equilibrium_relative_limit": 0.0001,
+    "equilibrium_absolute_scales": {
+      "force_N": 1.0,
+      "moment_Nm": 1.0
+    },
+    "stress_fine_checks": "Native region relative RMS<=0.05 and each secondary fixed-probe relative error<=0.05.",
+    "coarse_medium_analytic_errors": "Record diagnostic errors; do not retune limits or demand monotonic convergence toward an idealization that omits3D end effects.",
+    "refinement_scope": "Three levels quantify this case. Do not infer an asymptotic order, Richardson extrapolation, GCI or universal mesh independence.",
+    "physical_validation": "NOT_VALIDATED",
+    "strength_allowable_validation": "NOT_VALIDATED"
+  },
+  "negative_tests_prospective": {
+    "underconstrained": "Portable preflight rejects an incomplete clamp. A native coarse negative deck with the clamp removed can be registered separately. Even if native exit is0, it cannot be published as a passing beam result without satisfying the complete setup, output and numerical contract.",
+    "missing_material": "Capture rejects absent material properties, units/source or solid-section coverage before launch. Any separately registered native invalid deck must remain a negative fixture.",
+    "failed_solver": "Portable synthetic nonzero-exit, timeout and malformed-output fixtures are labelled as such. Any real invalid native deck is registered separately; preserve its actual exit/logs without predicting an unobserved exit code.",
+    "input_vs_runtime_distinction": "Define negative variants before execution. Preserve failed attempts and distinguish setup, execution and numerical states."
+  },
+  "primary_sources": {
+    "official_manual_pdf": "https://www.dhondt.de/ccx_2.23.pdf",
+    "official_manual_html_archive": {
+      "url": "https://www.dhondt.de/ccx_2.23.htm.tar.bz2",
+      "sha256": "ed14b31b51972d5492209a42fcd52a062e36cbc7843bcd358617cb3aee0da736",
+      "receipt": "manual-receipt.json"
+    },
+    "official_source_archive": {
+      "url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+      "sha256": "9c88385c10fb04f5dc6c4e98027a51bebdd8aee3920e05190d6c1dd08357d6e7",
+      "receipt": "source/receipt.json",
+      "license": {
+        "name": "GPL-2.0",
+        "file": "ccx-source-license.txt",
+        "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+      }
+    },
+    "manual_topics": {
+      "node227.html": "*BOUNDARY",
+      "node242.html": "*CLOAD",
+      "node263.html": "*DENSITY",
+      "node274.html": "*ELASTIC",
+      "node280.html": "*EL PRINT",
+      "node311.html": "*MATERIAL",
+      "node326.html": "*NODE PRINT",
+      "node32.html": "C3D20R",
+      "node346.html": "*SOLID SECTION",
+      "node350.html": "*STATIC",
+      "node352.html": "*STEP",
+      "node4.html": "Units",
+      "node7.html": "Cantilever beam"
+    },
+    "analytic_sources": {
+      "mit-cantilever-formulas.pdf": {
+        "url": "https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/fd4eff39aec922b8c07660006f40686e_pset04_11.pdf",
+        "bytes": 39812,
+        "sha256": "bb118ef69079d45ec304f27994bc4e6e177ac715a1fe52142113812927c3500c"
+      },
+      "mit-bending-stress.pdf": {
+        "url": "https://web.mit.edu/2.31/www/fall01/Project6.pdf",
+        "bytes": 145937,
+        "sha256": "d397aa0c7eb1e87b1b94fc15f1872d0cc470c31558e27b2681f4f895689ca3a8"
+      },
+      "mit-beam-assumptions.pdf": {
+        "url": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/mit16_001_f21_lec22lec23lec24.pdf",
+        "bytes": 223882,
+        "sha256": "307cc9503904a6aa861fca0710e5830da7fca3c7943508ec0e5b2e73ec19d7d7"
+      }
+    }
+  },
+  "implementation_status": "Research and prospective proposal only. This agent has not implemented an adapter, domain model, solver deck or mesh generator, and has run no native structural solve."
+}

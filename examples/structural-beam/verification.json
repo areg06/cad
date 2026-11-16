@@ -1,0 +1,142 @@
+{
+  "accepted_cases": [
+    {
+      "acceptance_eligible": false,
+      "case": "attempts/coarse-02-legacy-unsafe",
+      "job_id": "72ceff2a-05e1-4991-9b95-2841f7873969",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298",
+      "profile": {
+        "acceptance_eligible": false,
+        "adapter_version": "1",
+        "mesh_family_sha256": null,
+        "qualification": "UNSAFE_LEGACY_COARSE_ZERO_STRAIN_MODE",
+        "status": "UNAVAILABLE"
+      },
+      "viewer_status": "UNAVAILABLE"
+    },
+    {
+      "acceptance_eligible": false,
+      "case": "studies/original-v1/coarse",
+      "job_id": "b644eb20-5706-4378-a6f3-8ea4d60f6457",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "49983854a212e6021e2b8ba872bfd1fc6ff42e47dc7ada26c6499c6400917298",
+      "profile": {
+        "acceptance_eligible": false,
+        "adapter_version": "1",
+        "mesh_family_sha256": null,
+        "qualification": "UNSAFE_LEGACY_COARSE_ZERO_STRAIN_MODE",
+        "status": "UNAVAILABLE"
+      },
+      "viewer_status": "UNAVAILABLE"
+    },
+    {
+      "acceptance_eligible": false,
+      "case": "studies/original-v1/medium",
+      "job_id": "f1b15146-9aa7-4f7e-9919-cea0e08d62a3",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "d71a2da7d61a0bee60648918c8e80580ee87e6cc8302965614687e4dba441cba",
+      "profile": {
+        "acceptance_eligible": false,
+        "adapter_version": "1",
+        "mesh_family_sha256": null,
+        "qualification": "LEGACY_PROFILE_NOT_ELIGIBLE_FOR_ACCEPTANCE",
+        "status": "UNAVAILABLE"
+      },
+      "viewer_status": "UNAVAILABLE"
+    },
+    {
+      "acceptance_eligible": false,
+      "case": "studies/original-v1/fine",
+      "job_id": "acc11af5-22cb-4eb1-bc10-e16a873d3780",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "94194730a5da2b6703477205a7b190bc9569bd37843e0e1af549afad1ef404a3",
+      "profile": {
+        "acceptance_eligible": false,
+        "adapter_version": "1",
+        "mesh_family_sha256": null,
+        "qualification": "LEGACY_PROFILE_NOT_ELIGIBLE_FOR_ACCEPTANCE",
+        "status": "UNAVAILABLE"
+      },
+      "viewer_status": "UNAVAILABLE"
+    },
+    {
+      "acceptance_eligible": true,
+      "case": "studies/corrected-v2/coarse",
+      "job_id": "40c35aca-6f99-428f-bd6d-d596b4eab32c",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "d71a2da7d61a0bee60648918c8e80580ee87e6cc8302965614687e4dba441cba",
+      "profile": {
+        "acceptance_eligible": true,
+        "adapter_version": "2",
+        "mesh_family_sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc",
+        "qualification": "Corrected registered family only; no general rank claim",
+        "status": "PASS_SUPPORTED_PROFILE"
+      },
+      "viewer_status": "PASS"
+    },
+    {
+      "acceptance_eligible": true,
+      "case": "studies/corrected-v2/medium",
+      "job_id": "e522442f-c1c6-4199-bf3f-0604f385f2df",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "7cc2eebc97ac775342a72c6b4c2080039a4d888d4451de7799d7b6791cdd3beb",
+      "profile": {
+        "acceptance_eligible": true,
+        "adapter_version": "2",
+        "mesh_family_sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc",
+        "qualification": "Corrected registered family only; no general rank claim",
+        "status": "PASS_SUPPORTED_PROFILE"
+      },
+      "viewer_status": "PASS"
+    },
+    {
+      "acceptance_eligible": true,
+      "case": "studies/corrected-v2/fine",
+      "job_id": "2a321a89-a53c-4a81-96f3-e3dc2928b218",
+      "original_scalar_status": "PASS",
+      "parsed_DAT_sha256": "94194730a5da2b6703477205a7b190bc9569bd37843e0e1af549afad1ef404a3",
+      "profile": {
+        "acceptance_eligible": true,
+        "adapter_version": "2",
+        "mesh_family_sha256": "a90b9ad6ab3dd94d8403acce6d8f233e4a0ccf2ef4fff5b7808d5f48d916fdfc",
+        "qualification": "Corrected registered family only; no general rank claim",
+        "status": "PASS_SUPPORTED_PROFILE"
+      },
+      "viewer_status": "PASS"
+    }
+  ],
+  "corrected_negative_assertions": [
+    {
+      "accepted_result_absent": true,
+      "assertion_status": "PASS",
+      "job_id": "d864c93c-5206-44ad-9ce3-d6cf77de1eff",
+      "mode": "underconstrained",
+      "outcome": "worker_publication_refusal_after_native_exit0"
+    },
+    {
+      "accepted_result_absent": true,
+      "assertion_status": "PASS",
+      "job_id": "1c79f0ee-11b9-4d81-87ee-19c8a0cef9dd",
+      "mode": "missing_material",
+      "outcome": "native_error_output_detected_and_stopped"
+    }
+  ],
+  "first_parser_failure_current_summary": {
+    "error": "DAT data before a known requested header",
+    "error_type": "ValueError",
+    "state": "failed",
+    "status": "FAIL",
+    "terminal_reason": "adapter_exit_1",
+    "worker_error": {
+      "error": "DAT data before a known requested header",
+      "error_type": "ValueError"
+    }
+  },
+  "native_attempts_retained": 12,
+  "new_native_executions": 0,
+  "original_failed_run_json_unchanged": "Includes the historical secondary missing-result error; current summary is separate",
+  "physical_validation": "not_validated",
+  "schema_version": 1,
+  "status": "PASS_RETENTION_AND_READ_ONLY_REPLAY"
+}

@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "proposal_sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4",
+  "role": "Factual implementation notes from the versioned manual/source plus independent geometry-only derivation. Not a new acceptance policy.",
+  "native_source": "source/receipt.json",
+  "manual_source": "manual-receipt.json",
+  "licensed_excerpts": "proofs/source-excerpts.json",
+  "node_order": {
+    "type": "C3D20R",
+    "node_corner_natural_coordinates_in_1to8_order": [
+      [
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        -1,
+        1,
+        1
+      ]
+    ],
+    "edge_endpoints_in_9to20_order": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "gauss_rule": "2x2x2",
+    "gauss_natural_coordinates_in_native_IP1to8_order": [
+      [
+        -0.577350269189626,
+        -0.577350269189626,
+        -0.577350269189626
+      ],
+      [
+        0.577350269189626,
+        -0.577350269189626,
+        -0.577350269189626
+      ],
+      [
+        -0.577350269189626,
+        0.577350269189626,
+        -0.577350269189626
+      ],
+      [
+        0.577350269189626,
+        0.577350269189626,
+        -0.577350269189626
+      ],
+      [
+        -0.577350269189626,
+        -0.577350269189626,
+        0.577350269189626
+      ],
+      [
+        0.577350269189626,
+        -0.577350269189626,
+        0.577350269189626
+      ],
+      [
+        -0.577350269189626,
+        0.577350269189626,
+        0.577350269189626
+      ],
+      [
+        0.577350269189626,
+        0.577350269189626,
+        0.577350269189626
+      ]
+    ],
+    "gauss_order_warning": "Gauss IDs use lexicographic signs. IP3 is(-,+,-) and IP4 is(+,+,-); corner node3/4 have the opposite ordering. The same distinction applies to IP7/8 versus corner7/8.",
+    "source_paths": [
+      "shape20h.f:19-29,48-88",
+      "gauss.f:95-108",
+      "printoutint.f:184-201,266-272,348-374"
+    ],
+    "caveat": "Reduced integration does not guarantee no hourglass modes; bounded known affine mesh only. Surface peaks from nodal stress extrapolation are not benchmark truth."
+  },
+  "local_half_step_offsets_in_node1to20_order": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      2
+    ],
+    [
+      2,
+      0,
+      2
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      2,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      0,
+      2,
+      1
+    ]
+  ],
+  "output_contract": {
+    "file": "jobname.dat",
+    "displacement_header": "displacements (vx,vy,vz) for set NALL and time ...",
+    "displacement_row": [
+      "node_id",
+      "U1_m",
+      "U2_m",
+      "U3_m"
+    ],
+    "reaction_header": "forces (fx,fy,fz) for set FIXED and time ...",
+    "reaction_row": [
+      "node_id",
+      "RF1_N",
+      "RF2_N",
+      "RF3_N"
+    ],
+    "stress_header": "stresses (elem, integ.pnt.,sxx,syy,szz,sxy,sxz,syz) for set EALL and time ...",
+    "stress_row": [
+      "element_id",
+      "integration_point_id",
+      "Sxx_Pa",
+      "Syy_Pa",
+      "Szz_Pa",
+      "Sxy_Pa",
+      "Sxz_Pa",
+      "Syz_Pa"
+    ],
+    "coordinate_header": "global coordinates (elem, integ.pnt.,x,y,z) for set EALL and time ...",
+    "coordinate_row": [
+      "element_id",
+      "integration_point_id",
+      "X_m",
+      "Y_m",
+      "Z_m"
+    ],
+    "numeric_format": "Fortran1P,E13.6: seven significant decimal digits. Time uses E14.7. Structural U has three values despite the six-repeat format capacity.",
+    "original_coordinate_source": "printoutint.f reads original co coordinates and evaluates shape20h; it takes no displacement argument. COORD therefore reports undeformed integration-point geometry.",
+    "join_key": [
+      "element_id",
+      "integration_point_id"
+    ],
+    "RF_semantics": "RF is the sum of external applied loads and reactions. FIXED has no CLOAD, and the model has no DLOAD, so RF at FIXED is the support reaction.",
+    "required_checks": [
+      "Require each requested table exactly once at final time1. Reject duplicate/missing/unknown rows, nonfinite numbers and unexpected table structure.",
+      "U covers all source node IDs; RF covers exactly FIXED. S and COORD cover IP IDs1..8 for every EALL element.",
+      "Cross-check COORD against the original mesh and documented Gauss ordering before mapping any stress.",
+      "A physical solve requires exit0 and complete outputs plus numerical checks. Exit code alone is insufficient; metadata-only ccx-v exit201 is a separate convention."
+    ],
+    "coordinate_crosscheck": {
+      "relative_tolerance": 5.1e-07,
+      "absolute_tolerance_m": 1e-14,
+      "basis": "7-significant-digit DATscientificrounding; maximum relativehalflastplace<=5e-7 fornormalvalues"
+    }
+  },
+  "consistent_face_loading": {
+    "active_local_nodes": {
+      "corners": [
+        2,
+        3,
+        7,
+        6
+      ],
+      "midsides": [
+        10,
+        19,
+        14,
+        18
+      ]
+    },
+    "normalized_exact_weights": {
+      "corner": "-1/12",
+      "midside": "1/3"
+    },
+    "integral_identity": "wi=(1/A)*integral(Ni dA). Quadratic8-node face corner basis is (1/4)*(1+a*r)*(1+b*s)*(a*r+b*s-1), a,b in{-1,+1}. Its area mean is (1/4)*(-1+1/3+1/3)=-1/12. A midside basis is (1/2)*(1-r^2)*(1+s), whose area mean is (1/2)*(1-1/3)=1/3.",
+    "sum_identity": "4*(-1/12)+4*(1/3)=1. First moments about both face-center axes vanish.",
+    "source_derivation_scope": "Restrict shape20h to xi=+1 or use shape8q. The signed weights are consistent virtual-work integrals, not pointwise traction signs.",
+    "observed_geometry_only_quadrature": [
+      -0.08333333333333322,
+      -0.08333333333333322,
+      -0.08333333333333322,
+      -0.08333333333333322,
+      0.33333333333333326,
+      0.33333333333333326,
+      0.33333333333333326,
+      0.33333333333333326
+    ],
+    "tip_QoI": "Use the same assembled area weights for area-average U3; no arbitrary tip node or equal-nodal-force replacement."
+  },
+  "fixed_probe_coordinate_audit": "geometry-only-audit.json",
+  "geometry_and_stress_qualification": "COORD is original undeformed geometry. Join native S and COORD by(element,IP); verify source mapping before using full-precision model GP coordinates. Fixed physical probes are interpolated, not native exact-point values.",
+  "scope_limits": "Only the registered affine structured C3D20R solid. No arbitrary CAD meshing, nodal stress extrapolation, contact, plasticity, dynamic solve or peak-strength validation.",
+  "citation_clarification": "The frozen proposal cites shape20h.f:75-94, a partial span. The complete20 shape definitions are at lines69-88, with helper variables at48-65. The excerpts here include the full span. This clerical line-reference clarification changes no node order, physics or numerical criterion."
+}

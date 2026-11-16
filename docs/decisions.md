@@ -1354,3 +1354,28 @@ resources and all selected tolerances unchanged. Diagnostic base changes to80
 elements under the same explicit correction. v1 inspection remains available,
 but no legacy scalar PASS can satisfy corrected acceptance. The270-element
 case is new; prior80/640 results informed the correction and are disclosed.
+
+## 2026-11-16 - Accept32's corrected bounded verification and preserve failures
+
+Accept the freshly executed contract2 family under plan ef4b3f5d…dc1a8a:
+80/270/640 elements, fine tip−.0001248193708m versus EB−.000125m, relative
+error.1445033%, medium/fine change.0319428%, force/moment residuals9.8e−6/
+2.0e−8 and fine interior Sxx relative RMS1.2271e−5. All original numerical
+limits pass without adjustment. Both actual invalid-setup assertions pass
+without accepted results. This is numerical verification of the specified
+homogeneous case; physical validation, printed-material allowables and general
+stiffness-rank/mesh-independence claims remain unavailable.
+
+Retain every original attempt, including parser failure and invalid original
+coarse field, separately from final corrected acceptance. Keep the original
+limited scalar PASS and explicit failed family qualification together. Archive
+all12 native jobs with frozen sources, raw fields, plans and source/hash proof.
+Store the three reviewed plots as postprocessing artifacts with exact script/
+parser/loader copies and resource observations; do not add a new plotting API.
+
+The final formatter-only source change removes parentheses around one unchanged
+mesh-family hash. Compare ASTs excluding locations and rerun focused checks;
+do not rewrite historical execution plans/source snapshots or run redundant
+physical solves for identical semantics. The full346-test three-environment
+matrix precedes that formatting change;18 focused checks follow it. This timing
+is recorded explicitly. Continue to prompt33 after the32 acceptance record.

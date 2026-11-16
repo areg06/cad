@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "registered_utc": "2026-11-16T08:43:30.405617+00:00",
+  "kind": "prospective corrected structural mesh family after demonstrated sampling-null mode",
+  "adapter_contract_before": "1",
+  "adapter_contract_after": "2",
+  "parent_positive_proposal_sha256": "7e24294230199cc100b540e38fbc1261f8df4491b1cd2bb9cb88f0d5f06984a4",
+  "parent_negative_proposal_sha256": "afd742c5d7aa4da61c03ad7e455349c526c2a714a96cad7640b4627c1d11e3f7",
+  "reason": "The original10x1x1 square C3D20R grid admits a non-rigid sampling-null mode preserving the full clamp and zero tip-traction work. Original scalar checks do not qualify its nodal field. Preserve the original solver data and passed limited checks, but classify the original family as unsuitable for final acceptance.",
+  "observations_seen_before_selection": {
+    "original_native_coarse_field_max_abs_Uy_m": 0.001086233,
+    "original_native_coarse_Uz_range_m": [
+      -0.001172995,
+      0.0009994689
+    ],
+    "original_medium_and_fine": "Metrics already observed; this correction is explicitly informed by a discretization failure, not a blinded new protocol. New270-element level remainsUNRUN.",
+    "original_fine_EB_error": 0.0014450333333331478
+  },
+  "sampling_null_mode": {
+    "eta": "2Y/b",
+    "zeta": "2Z/h",
+    "g": 0.577350269189626,
+    "h(s)": "(s*s-g*g)/(1-g*g)",
+    "field": "Ux=0; Uy=A(X)*eta*h(zeta); Uz=-A(X)*zeta*h(eta)",
+    "conditions": "square section; A continuous piecewise linear per X cell; A(0)=0",
+    "property": "All six sampled strains vanish at the2x2x2 quadrature points; nonzero nodal displacement remains possible. This is a null mode of the sampled bilinear form, not a measured stiffness condition number or a proof of the solver amplitude-selection mechanism.",
+    "source": "CalculiX2.23 shape20h.f, gauss.f and e_c3d.f; exact source receipts already pinned",
+    "e_c3d_f_sha256": "d009650b48e5ca150080aed9e19d1b65d2b2cf4869ab6d7f2b1a5cd55e2df3fc"
+  },
+  "effective_mesh_levels": [
+    {
+      "name": "coarse",
+      "divisions_xyz": [
+        20,
+        2,
+        2
+      ],
+      "elements": 80,
+      "nodes": 621,
+      "fixed_nodes": 21,
+      "tip_nodes": 21,
+      "integration_points": 640
+    },
+    {
+      "name": "medium",
+      "divisions_xyz": [
+        30,
+        3,
+        3
+      ],
+      "elements": 270,
+      "nodes": 1720,
+      "fixed_nodes": 40,
+      "tip_nodes": 40,
+      "integration_points": 2160
+    },
+    {
+      "name": "fine",
+      "divisions_xyz": [
+        40,
+        4,
+        4
+      ],
+      "elements": 640,
+      "nodes": 3665,
+      "fixed_nodes": 65,
+      "tip_nodes": 65,
+      "integration_points": 5120
+    }
+  ],
+  "supported_sampling_guard": "Normal positive registration requires all three division counts>=2 and exact membership in the corrected family. This excludes the demonstrated one-layer mechanism; it is not a general stiffness-rank certificate.",
+  "negative_base_override": "Both intentional negative fixtures now start from the new coarse80-element mesh. This supersedes only the original negative plan base10-element count; exact block-removal transformations, expected no-publication behavior and30/50s budgets remain unchanged.",
+  "unchanged": [
+    "physical geometry, material/source/density, support and uniform traction",
+    "C3D20R element and2x2x2 Gauss ordering",
+    "SI units, geometry revision/component provenance and analytical assumptions",
+    "fine EB1%, medium-fine change0.5%, interior/probe stress5%, force/moment1e-4 limits",
+    "native512MiB/120s, parent140s, work16MiB, serial pressure1 and expansion75%/90s",
+    "no order, Richardson, GCI, strength allowable or physical qualification claim"
+  ],
+  "required_input": "mesh-family-erratum.json pinned by SHA256 in settings and captured inputs",
+  "legacy_results": "v1 accepted records are immutable. Their original metrics remain inspectable, but v1 cannot satisfy corrected study acceptance; original coarse field explicitlyUNSAFE.",
+  "new_native_execution_gate": "No corrected-family solve until reviewed code, this erratum and a fresh source/runner execution plan are committed."
+}

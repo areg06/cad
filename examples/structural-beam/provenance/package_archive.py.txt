@@ -1,0 +1,288 @@
+"""One-shot I/O-only retention; no native executable, tests or plotting launched."""
+
+import hashlib
+import importlib.util
+import json
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/structural-beam"
+CAP_BYTES = 64 * 1024 * 1024
+CAP_FILES = 1024
+
+
+def metadata(path):
+    path = Path(path)
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode):
+        raise ValueError("Only regular source files may be archived: " + str(path))
+    if info.st_size > 8 * 1024 * 1024:
+        raise ValueError("Source exceeds per-file retention bound")
+    return {"bytes": info.st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n")
+
+
+copies, excluded = [], []
+
+
+def add(source, target):
+    source = ROOT / source
+    copies.append((source, Path(target), metadata(source)))
+
+
+def tree(source, target):
+    source = ROOT / source
+    for path in sorted(source.rglob("*")):
+        if path.is_symlink():
+            raise ValueError("Linked source refused: " + str(path))
+        if path.is_dir():
+            continue
+        if path.name == "owner.lock":
+            excluded.append(str(path.relative_to(ROOT)))
+            continue
+        add(path.relative_to(ROOT), Path(target) / path.relative_to(source))
+
+
+for source, target in (
+    ("tmp/prompt32/coarse-01", "attempts/coarse-01-parser-failed"),
+    ("tmp/prompt32/coarse-02", "attempts/coarse-02-legacy-unsafe"),
+    ("tmp/prompt32/beam-study-01", "studies/original-v1"),
+    ("tmp/prompt32/beam-study-02", "studies/corrected-v2"),
+    ("benchmarks/structural-beam", "registration/positive"),
+    ("benchmarks/structural-beam-negative", "registration/negative"),
+    ("docs/evidence/prompt32-calculix-runtime", "runtime-proof"),
+    ("docs/evidence/prompt32-coarse-sampling-nullmode", "qualification/coarse-sampling-nullmode"),
+):
+    tree(source, target)
+for index, source in enumerate(("structural-beam-execution", "structural-beam-execution-02", "structural-beam-execution-03"), 1):
+    tree("benchmarks/" + source, f"registration/execution-0{index}")
+for name in ("prompt32-original-family-qualification.json", "prompt32-corrected-native-summary.json"):
+    add("docs/evidence/" + name, "qualification/" + name)
+add("tmp/prompt32/package_archive.py", "provenance/package_archive.py.txt")
+
+if OUT.exists():
+    raise ValueError("Archive destination must be fresh")
+if len(copies) > CAP_FILES or sum(m["bytes"] for _, _, m in copies) > CAP_BYTES:
+    raise ValueError("Archive exceeds prospective retention bound")
+if len({str(target) for _, target, _ in copies}) != len(copies):
+    raise ValueError("Duplicate archive destination")
+OUT.mkdir(parents=True, exist_ok=False)
+for source, target, expected in copies:
+    if metadata(source) != expected:
+        raise ValueError("Source changed before copy")
+    destination = OUT / target
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, destination)
+    if metadata(destination) != expected:
+        raise ValueError("Copied bytes differ")
+
+spec = importlib.util.spec_from_file_location("beam_runner", ROOT / "scripts/check_structural_beam.py")
+runner = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(runner)
+replay = []
+for name in ("attempts/coarse-02-legacy-unsafe", "studies/original-v1/coarse", "studies/original-v1/medium", "studies/original-v1/fine", "studies/corrected-v2/coarse", "studies/corrected-v2/medium", "studies/corrected-v2/fine"):
+    job = next((OUT / name / "jobs").glob("*/spec.json")).parent
+    value = runner.load_accepted(job)
+    replay.append({
+        "case": name, "job_id": job.name,
+        "viewer_status": value["assessment"]["status"],
+        "original_scalar_status": value["data"]["assessment"]["status"],
+        "acceptance_eligible": value["acceptance_eligible"],
+        "profile": value["profile"],
+        "parsed_DAT_sha256": value["data"]["raw_DAT"]["sha256"],
+    })
+    if name.startswith("studies/corrected-v2"):
+        if value["assessment"]["status"] != "PASS" or not value["acceptance_eligible"]:
+            raise ValueError("Corrected archived case failed read-only verification")
+    elif value["acceptance_eligible"] or value["assessment"]["status"] != "UNAVAILABLE":
+        raise ValueError("Legacy archive accidentally eligible")
+
+negative = []
+for mode in ("underconstrained", "missing_material"):
+    job = next((OUT / "studies/corrected-v2" / mode / "jobs").glob("*/spec.json")).parent
+    checked = runner.diagnostic_assessment(job)
+    if checked["status"] != "PASS":
+        raise ValueError("Corrected archived diagnostic assertion did not verify")
+    negative.append({"mode": mode, "job_id": job.name,
+                     "assertion_status": checked["status"],
+                     "outcome": checked["actual_native_outcome"],
+                     "accepted_result_absent": checked["accepted_result_absent"]})
+
+first = next((OUT / "attempts/coarse-01-parser-failed/jobs").glob("*/spec.json")).parent
+first_summary, first_data = runner.normal_case_outcome(first)
+if first_data is not None or first_summary["state"] != "failed" or (first / "result.json").exists():
+    raise ValueError("Original failed attempt lost its failure classification")
+
+jobs = list(OUT.glob("attempts/*/jobs/*/spec.json")) + list(OUT.glob("studies/*/*/jobs/*/spec.json"))
+if len(jobs) != 12 or not all((p.parent / "work/solver-process.json").is_file() for p in jobs):
+    raise ValueError("Expected twelve observed native attempts")
+verification = {
+    "schema_version": 1, "status": "PASS_RETENTION_AND_READ_ONLY_REPLAY",
+    "native_attempts_retained": len(jobs), "new_native_executions": 0,
+    "accepted_cases": replay, "corrected_negative_assertions": negative,
+    "first_parser_failure_current_summary": first_summary,
+    "original_failed_run_json_unchanged": "Includes the historical secondary missing-result error; current summary is separate",
+    "physical_validation": "not_validated",
+}
+save(OUT / "verification.json", verification)
+
+copied = [{"source": str(source.relative_to(ROOT)), "destination": str(target), **expected}
+          for source, target, expected in copies]
+if any(metadata(source) != expected for source, _, expected in copies):
+    raise ValueError("A source changed while packaging/replaying")
+copy_proof = {
+    "schema_version": 1, "status": "PASS", "copy_file_count": len(copies),
+    "copy_bytes": sum(m["bytes"] for _, _, m in copies),
+    "all_source_bytes_before_after_unchanged": True,
+    "all_copies_match_source": True, "excluded_released_owner_locks": excluded,
+    "copied_files": copied,
+    "no_full_third_party_papers_or_native_runtime_images_copied": True,
+    "historical_python": "Exact execution-source and runner bytes use .py.txt suffixes; not current authored modules",
+}
+save(OUT / "copy-proof.json", copy_proof)
+
+summary = json.loads((ROOT / "docs/evidence/prompt32-corrected-native-summary.json").read_text())
+rows = "\n".join(f"| {c['level']} | {c['elements']} | {c['tip_m']:.12g} | {100*c['EB_error']:.6f}% | {c['force_L2']:.4g} | {c['moment_L2']:.4g} |" for c in summary["cases"])
+readme = f"""# Structural beam verification archive
+
+**Corrected contract2 numerical gate: PASS. Original contract1 mesh-family
+qualification: FAIL. Physical validation and strength allowables are not established.**
+
+The corrected80/270/640-element C3D20R family verifies this homogeneous,
+linear-static mathematical cantilever against Euler–Bernoulli displacement,
+support force/moment balance and prescribed interior stress checks. The original
+10×1×1 coarse grid has a demonstrated non-rigid zero-sampled-strain mode: its
+nodal displacement field is **UNSAFE**, despite its original limited scalar PASS.
+All original job, DAT, source and receipt bytes are preserved.
+
+| Corrected level | Elements | Tip area-average Uz (m) | EB relative error | Force residual/P | Moment residual/(PL) |
+|---|---:|---:|---:|---:|---:|
+{rows}
+
+Fine EB error is **0.144503%** (limit1%); medium/fine tip change is **0.0319428%**
+(limit0.5%). Fine interior native Sxx relative RMS is1.227126e-5 and both fixed
+physical-probe relative errors are2.666667e-7 (each limit5%). All clamp
+translations, load/group integrity and force/moment checks pass. The resource
+maximum in the corrected positive family is96,239,616B (**96.24MB decimal**,
+91.78MiB) and0.322269s native elapsed; pressure stayed normal1. These observations
+do not establish capacity for larger models. Native monitor thresholds remain
+512MiB/120s, parent140s; diagnostics30/50s and work16MiB. Memory guards are sampled,
+not hard OS memory limits.
+
+The verification inputs are a1×0.02×0.02m beam, E200GPa, Poisson ratio0.3,
+density7850kg/m³, full root translation clamp and a downward1N consistent
+quadratic end-face traction. Material values are explicit homogeneous verification
+inputs, **not printed-part strength allowables**. There is no gravity, plasticity,
+contact, damage or experimental validation. Euler–Bernoulli neglects shear and3D
+end effects. Three mesh levels support only this bounded check: **no asymptotic
+order, Richardson extrapolation, GCI or universal mesh-independence claim** is made.
+Native stress peaks near clamps/load edges remain local mesh diagnostics.
+
+## Attempts and qualifications
+
+- [First coarse pilot](attempts/coarse-01-parser-failed/run.json): native exit0,
+  worker parser FAIL on the previously unhandled STEP1/INCREMENT1 DAT prologue;
+  no accepted result. Its original secondary missing-result runner error is also
+  preserved. [Current read-only summary](verification.json) exposes the primary
+  parser cause without changing that historical run.
+- [Coarse retry](attempts/coarse-02-legacy-unsafe/run.json): original accepted v1
+  scalar checks PASS; current inspection UNAVAILABLE and coarse field UNSAFE.
+- [Original family study](studies/original-v1/study.json): its limited original
+  summary remains PASS, while the [separate discretization qualification](qualification/prompt32-original-family-qualification.json)
+  is FAIL. All v1 accepted cases are ineligible for corrected acceptance.
+- [Corrected family study](studies/corrected-v2/study.json): fresh contract2
+  positives and both negative assertions PASS under the frozen correction.
+  The change was informed by observed original-family failure and prior80/640
+  data; the new270-element level and full corrected cohort were separately run.
+
+Both actual negative fixtures are failed jobs with **no accepted result**.
+The unconstrained native child exits0 and the diagnostic worker refuses
+publication; missing material produces native error output and is stopped.
+Negative assertion PASS means invalid setup did not yield accepted engineering
+output; it is never a passing physical solution. All12 native attempts are
+retained: first pilot, retry, five original-family and five corrected-family jobs.
+Packaging launches no native solver or plot process.
+
+## Provenance and replay
+
+Each case retains capture/spec/inputs/work, raw output/progress/monitor/error
+files, accepted receipts/artifacts where present, run reports, exact frozen nine
+execution-source files and exact executed runner copies. Historical Python uses
+`.py.txt` suffixes so formatting tools cannot rewrite it. Only released
+`owner.lock` files are excluded; accepted numerical/raw data are never edited.
+Original absolute paths/Git heads/PIDs remain historical observations.
+
+[Registration](registration/) retains all three execution plans, original
+positive/negative proposals and the [required family correction](registration/positive/mesh-family-erratum.json).
+[Runtime proof](runtime-proof/runtime-receipt.json) pins ccx2.23 arm64 and seven
+image/dependency hashes. The version-only exit201 probe is distinct from native
+solve exit0. Executables/libraries are not duplicated here; reproducing native
+execution requires the matching admitted local runtime. Whole-app seal admission
+is separate, retained in runtime-proof/admission.json and project evidence.
+
+The [sampling-null audit](qualification/coarse-sampling-nullmode/audit.json),
+[source excerpts](qualification/coarse-sampling-nullmode/source-proofs.json) and
+[projection diagnostic](qualification/coarse-sampling-nullmode/projection.json)
+explain the legacy failure. A null mode of the sampled bilinear form is shown;
+no stiffness condition number or solver amplitude-selection mechanism is claimed.
+Projected residuals are not substituted for original solver fields.
+
+[verification.json](verification.json) rechecks all seven copied accepted cases:
+three corrected cases PASS eligible, four legacy cases UNAVAILABLE/ineligible.
+It separately rechecks both corrected native negative assertions and the first
+parser failure. The current public runner's `load_accepted(job)` reparses DAT
+and verifies every accepted input/artifact hash without requiring current source
+hash equality. [copy-proof.json](copy-proof.json) binds every copy to before/after
+source hashes; [inventory.json](inventory.json) hashes every archived file except
+itself. No source/raw bytes changed during packaging.
+
+Full third-party papers, full manuals and source archives remain in ignored
+research storage. Only factual receipts, short GPL source excerpts and the
+[source license](registration/positive/ccx-source-license.txt) are retained here.
+Plots will be added separately after the host/runtime matrix closes; this archive
+snapshot contains no in-progress plot folder.
+"""
+(OUT / "README.md").write_text(readme)
+
+files = {str(p.relative_to(OUT)): metadata(p) for p in sorted(OUT.rglob("*")) if p.is_file()}
+if len(files) > CAP_FILES or sum(x["bytes"] for x in files.values()) > CAP_BYTES:
+    raise ValueError("Final retained archive exceeds bound")
+inventory = {"schema_version": 1, "kind": "structural beam archive before separate plots",
+             "self_excluded": "inventory.json", "files": files,
+             "file_count": len(files), "bytes": sum(x["bytes"] for x in files.values()),
+             "physical_validation": "not_validated"}
+save(OUT / "inventory.json", inventory)
+for name, expected in files.items():
+    if metadata(OUT / name) != expected:
+        raise ValueError("Final inventory mismatch")
+if any(metadata(source) != expected for source, _, expected in copies):
+    raise ValueError("Source changed after final inventory")
+evidence = {
+    "schema_version": 1, "status": "PASS_RETENTION_AND_READ_ONLY_REPLAY",
+    "archive": str(OUT.relative_to(ROOT)), "physical_validation": "not_validated",
+    "inventory": metadata(OUT / "inventory.json"),
+    "file_count_excluding_inventory": len(files),
+    "bytes_excluding_inventory": inventory["bytes"],
+    "total_files": len(files) + 1,
+    "total_bytes": inventory["bytes"] + (OUT / "inventory.json").stat().st_size,
+    "copy_file_count": len(copies), "excluded_owner_lock_count": len(excluded),
+    "source_before_after_and_copy_hashes": "PASS",
+    "native_attempts_retained": 12, "new_native_runs": 0,
+    "copied_accepted_case_replays": replay,
+    "corrected_negative_assertions": negative,
+    "first_failure_retained": first_summary,
+    "corrected_gate": summary["study_criteria"],
+    "legacy_family_qualification": "FAIL; original scalar PASS preserved",
+    "copy_proof": metadata(OUT / "copy-proof.json"),
+    "verification": metadata(OUT / "verification.json"),
+    "readme": metadata(OUT / "README.md"),
+    "plots": "Not yet added; final plotting/inventory refresh owned by root",
+}
+save(ROOT / "docs/evidence/prompt32-artifacts.json", evidence)
+print(json.dumps({k: evidence[k] for k in ("status", "total_files", "total_bytes", "inventory", "copy_file_count", "excluded_owner_lock_count")}, indent=2))

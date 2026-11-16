@@ -97,7 +97,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 29 | Run a reference SU2 case | PASS |
 | 30 | Implement the geometry-to-mesh workflow | PASS |
 | 31 | Add CFD quality checks and a 3D benchmark | PASS |
-| 32 | Integrate structural analysis with a beam | PENDING |
+| 32 | Integrate structural analysis with a beam | PASS |
 | 33 | Add modal and thermal benchmark cases | PENDING |
 | 34 | Implement assemblies, mass and balance | PENDING |
 | 35 | Map aerodynamic loads to structures | PENDING |
@@ -2506,3 +2506,47 @@ UNAVAILABLE, coarse explicitlyUNSAFE. Source audit and original records remain
 preserved. Fresh plan ef4b3f5d…dc1a8a pins the corrected source and runner before
 execution. Corrected-family actual cases remainUNRUN at this checkpoint.
 Next eligible remains32.
+
+
+### Prompt 32 final acceptance — corrected family
+
+Date: 2026-11-16. Status: **PASS**. Evidence:
+[evidence/prompt32-acceptance.json](evidence/prompt32-acceptance.json).
+The actual contract2 beam solution agrees with the independently derived
+Euler–Bernoulli reference and satisfies applied/support force and moment balance.
+Prompt23 prerequisite remains PASS. Earlier failed/unrun checkpoints above are
+historical observations and are not rewritten.
+
+| Check | Evidence type | Observed result |
+| --- | --- | --- |
+| Registered corrected family, unchanged physics/limits | Actual native ccx2.23, three fresh solves | PASS:80/270/640 elements; tip−.12463835/−.12477950/−.12481937mm versus EB−.125mm. Fine error.1445033%≤1%; medium/fine change.0319428%≤.5%. |
+| Groups, input units/material, complete finite U/RF/S/COORD | Independent input/raw DAT replay | PASS on all corrected levels; full clamp, consistent traction, complete fields and captured revision/provenance. |
+| Force/moment equilibrium | Actual native reactions independently summed | PASS all levels; fine normalized L2 residuals9.8e−6/2.0e−8≤1e−4. |
+| Interior stress and fixed physical probes | Actual native Gauss stress; qualified interpolation | PASS: fine relative RMS1.2271e−5≤.05; both probe errors2.6667e−7≤.05. Local peak stress remains diagnostic. |
+| Invalid support/material setups | Two actual native diagnostic jobs | PASS negative assertions: underconstraint native0 is refused publication; missing material native error detected/stopped. Both jobs FAILED with no accepted result. |
+| Resource and source/process ownership | Actual monitor and fresh cleanup queries | PASS: largest corrected native child96,239,616B/.322269s, normal1; serial; unchanged frozen execution sources and all owned PIDs/groups absent. No larger-model capacity claim. |
+| Portable regression matrix | Automated tests with SYNTHETIC process/physics fixtures | PASS:346 tests each in developer3.13.0, embedded3.13.18 and isolated-worker3.13.0; no errors/skips. These tests are separate from native FE solutions. |
+| Final static and formatting closure | Automated source checks | PASS:219 Python files,36 macros, Python3.10 grammar, Ruff lint/format. One initial format failure retained; parentheses-only hash literal correction has identical AST and18 focused tests PASS afterward. Full matrix precedes this formatting-only correction. |
+| Retention and display | Exact-byte archive replay and manual PNG review | PASS:631 files/17,357,042B, all12 native attempts, frozen sources/plans/runtime and3 reviewed figures. Every archived hash rechecked; original pre-plot manifest retained. No solver runs during packaging/plotting. |
+| Source/preference/vendor integrity | Read-only actual file/signature checks | PASS: native/manifest/preferences hashes and modes unchanged; strict deep signature exit0 again after plotting, no recovery required. |
+
+Original first parser failure is retained without an accepted result. Original
+v1 scalar PASS remains unchanged but final family qualification is FAIL because
+the10×1×1 coarse nodal field admits the demonstrated non-rigid zero-sampled-strain
+mode. Corrected acceptance requires the preregistered family erratum and v2;
+legacy inspection is UNAVAILABLE for acceptance and coarse explicitly UNSAFE.
+No failed result is promoted or hidden by numerical tolerance changes.
+
+Changed files across32: independent structural domain/contracts; verified
+CalculiX runtime, affine mesh/input/raw DAT/adapter and isolated worker; bounded
+public runner; focused tests/native parser fixture; registered benchmark,
+negative and execution plans; source/algebraic defect proof; structural guide,
+README/environment/decisions and evidence; examples/structural-beam archive.
+Final source edit after92190d8 is formatting only. Detailed file inventory is in
+the archived inventory and Git history.
+
+Limitations: homogeneous linear-static mathematical case only, no physical
+measurement or printed-strength allowable, arbitrary imported CAD meshing,
+structural GUI gate, general stiffness-rank certificate, asymptotic-order/GCI
+or universal mesh-independence claim. Local stress peaks are not converged
+physical stresses. Next eligible prompt: **33** — modal and thermal benchmarks.
