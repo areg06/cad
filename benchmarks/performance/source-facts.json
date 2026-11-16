@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "status": "PRIMARY_SOURCE_FACTS_AND_INDEPENDENT_DERIVATION_NO_NATIVE_RUN",
+  "course": {
+    "author": "Jonathan P. How",
+    "course": "MIT 16.333 Aircraft Stability and Control",
+    "term": "Fall 2004",
+    "supporting_file": "mit-lecture4.m",
+    "official_index_observation": "The lecture-notes index links lecture4.m as the supporting file for Lecture 6. The downloadable file header credits Etkin and Reid page 166. No MATLAB file was executed."
+  },
+  "stability_source_numeric_rows": {
+    "source": "mit-lecture4.m",
+    "lines": [
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14
+    ],
+    "source_Mach": 0.8,
+    "source_altitude_ft": 40000,
+    "flight": "level",
+    "unit_branch": "metric",
+    "rho_kg_m3": 0.3045,
+    "U0_m_s": 235.9,
+    "S_m2": 511,
+    "cbar_m": 8.324,
+    "Zw_N_per_m_s": -90300.0,
+    "Mw_Nm_per_m_s": -156300.0,
+    "source_weight_N_optional_not_needed": 2831760.0,
+    "source_g_m_s2_optional_not_needed": 9.81,
+    "absolute_CG_MAC_fraction": "UNSTATED"
+  },
+  "conventions": {
+    "primary_proof": {
+      "mit-lecture4.pdf": [
+        "PDF p5 / printed 4-4: body, wind and stability frames are distinguished; all have Y right and Z down.",
+        "PDF p8 / printed 4-7: equilibrium W0=0 because stability axes are selected.",
+        "PDF p11 / printed 4-10: alpha perturbation approximately w/U0.",
+        "PDF p18 / printed 4-17: stability axes have alpha0=0 and force rotation is retained.",
+        "PDF p19 / printed 4-18: CZalpha = -CD0 - CLalpha, so normal-force slope cannot silently be replaced by negative lift slope."
+      ],
+      "mit-lecture2.pdf": [
+        "PDF p3 / printed 2-2: Cm_alpha<0 is the restoring static pitch criterion.",
+        "PDF p10 / printed 2-9: lift-based local relation Cm_alpha=CLalpha(h-hNP), with h aft-positive and normalized by chord.",
+        "PDF p2 / printed 2-1: static restoring tendency is separate from dynamic stability."
+      ]
+    },
+    "required_case_axes": "equilibrium_stability_FRD",
+    "axes": "X forward along original equilibrium velocity, Y right, Z down; rigidly attached to the aircraft for perturbations. This is not necessarily fuselage/bodyFRD.",
+    "positive_pitch": "right-hand +Y moment is nose-up",
+    "angle": "alpha perturbation in radians; original equilibrium reference is 0 in stability axes",
+    "cg_coordinate": "h is distance aft along the NEGATIVE source equilibrium-X direction divided by cbar, from a declared origin. For this fixture that origin is the original source CG, h_ref=0; not MAC leading edge.",
+    "shift": "Change moment reference along source stability X only; no Z or Y shift. Keep original force/derivative field and flight condition fixed.",
+    "unknowns": [
+      "Fuselage-to-stability incidence",
+      "Absolute source CG measured from MAC leading edge",
+      "Valid finite alpha operating interval",
+      "Actual retrimmed derivatives after physical mass redistribution"
+    ]
+  },
+  "exact_reference_shift_derivation": {
+    "classification": "Independent rigid moment-reference algebra using source-defined local derivatives.",
+    "definitions": [
+      "C_Z=Z/(qS); C_m=M_y/(qS*cbar); q=0.5*rho*U0^2.",
+      "At w=0 and fixed U0: d(alpha)/dw=1/U0. Thus CZalpha=Zw*U0/(qS), Cmalpha=Mw*U0/(qS*cbar).",
+      "newCG-oldCG=(-cbar*(h-h_ref),0,0). M_new=M_ref-(newCG-oldCG) cross F.",
+      "Cmalpha(h)=Cmalpha_ref-(h-h_ref)*CZalpha.",
+      "Local neutral moment-reference shift hNP=h_ref+Cmalpha_ref/CZalpha. Local margin hNP-h."
+    ],
+    "limits": "This changes a moment reference for the same local force field. It does not recompute aerodynamics, pitch trim, control authority, or a new flight equilibrium. The zero-slope reference is not an approved flight CG limit."
+  },
+  "performance_equations": {
+    "nasa-lift.html": {
+      "location": "Lift Equation, displayed formula; Flow Conditions",
+      "equation": "L=CL*rho*V^2*S/2",
+      "fact": "Coefficients require applicable geometry and flow conditions."
+    },
+    "nasa-drag.html": {
+      "location": "Drag Equation, displayed formula; Reference Area",
+      "equation": "D=CD*rho*V^2*S/2",
+      "fact": "Reference area must accompany a coefficient and match its dimensionalization."
+    },
+    "nasa-power.html": {
+      "location": "What is Power?, displayed final formula",
+      "equation": "P=F*V for aligned force and constant speed"
+    },
+    "mit-airpowernotes.pdf": {
+      "location": "PDF p1 Eq1 and PDF p2 Eq9-Eq11",
+      "equations": [
+        "eta_prop=T*V/Pshaft",
+        "Steady level flight L=W and T=D.",
+        "Pprop_required=D*V=0.5*rho*V^3*S*CD."
+      ],
+      "fact": "Shaft power and useful propulsive power are distinct."
+    },
+    "mit-lecture1.pdf": {
+      "location": "PDF p3 / printed1-2, stall expression; PDF p4-5 / printed1-3..1-4, drag polar; PDF p7 / printed1-6, wing loading",
+      "equations": [
+        "Vs=sqrt(2*W/(rho*S*CLmax))",
+        "CD=CDmin+k*CL^2",
+        "wing_loading=W/S"
+      ],
+      "fact": "Use stall expression only with an explicit applicable CLmax; source generic stall-angle statement is not an aircraft CLmax justification."
+    }
+  },
+  "allowed_claims": [
+    "Mathematical reference arithmetic reproduces cited numerical inputs and declared conventions.",
+    "Bounded steady level force/shaft-power availability, when every required input is present and in its declared domain.",
+    "Local static pitching-moment derivative and CG-reference sensitivity at one source flight condition."
+  ],
+  "excluded_claims": [
+    "Native stability derivative generation by current SU2/CCX adapters",
+    "Pitch trim or control-surface feasibility from force balance alone",
+    "Absolute MAC-LE CG/neutral-point location for B747",
+    "Dynamic/lateral stability, flutter, control authority, structural or flight clearance",
+    "Aircraft stall speed from absent or unvalidated CLmax",
+    "Continuation to another speed, Mach, atmosphere or geometry without applicable coefficients"
+  ]
+}

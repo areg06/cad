@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "RESEARCH_REFERENCE_ARITHMETIC_ONLY_NO_IMPLEMENTATION_TEST_OR_NATIVE_EXECUTION",
+  "classification": {
+    "mit_case": "Independent mathematical calculations from published MIT numerical derivative rows. New derived outputs below were not published numerical neutral-point goldens.",
+    "performance_case": "Explicit project-defined mathematical verification constants; separate from MIT B747 and all actual aircraft/solver data."
+  },
+  "mit_B747_local_reference": {
+    "inputs_ref": "source-facts.json:stability_source_numeric_rows",
+    "h_ref": 0.0,
+    "alpha_perturb_reference_rad": 0.0,
+    "q_Pa": 8472.5313225,
+    "qS_N": 4329463.505797501,
+    "qSc_Nm": 36038454.2222584,
+    "CZalpha_per_rad": -4.920186986557391,
+    "Cmalpha_ref_per_rad": -1.023106312290922,
+    "neutral_reference_shift_MAC": 0.2079405345947594,
+    "neutral_reference_shift_MAC_independent_Mw_over_cZw": 0.20794053459475945,
+    "neutral_reference_shift_m": 1.730897009966777,
+    "h_cases": [
+      {
+        "h": -0.05,
+        "Cmalpha_per_rad": -1.2691156616187915,
+        "local_static_margin_MAC": 0.2579405345947594,
+        "slope_sign": "restoring"
+      },
+      {
+        "h": 0.0,
+        "Cmalpha_per_rad": -1.023106312290922,
+        "local_static_margin_MAC": 0.2079405345947594,
+        "slope_sign": "restoring"
+      },
+      {
+        "h": 0.05,
+        "Cmalpha_per_rad": -0.7770969629630525,
+        "local_static_margin_MAC": 0.15794053459475937,
+        "slope_sign": "restoring"
+      },
+      {
+        "h": 0.2079405345947594,
+        "Cmalpha_per_rad": 0.0,
+        "local_static_margin_MAC": 0.0,
+        "slope_sign": "neutral"
+      }
+    ],
+    "local_derivative_finite_difference_demo": {
+      "classification": "SYNTHETIC zero-intercept perturbation lines formed from source slopes, not source measured coefficient samples.",
+      "w_perturb_m_s": [
+        -1.0,
+        1.0
+      ],
+      "delta_Z_N": [
+        90300.0,
+        -90300.0
+      ],
+      "delta_M_Nm": [
+        156300.0,
+        -156300.0
+      ],
+      "delta_alpha_linear_rad": [
+        -0.00423908435777872,
+        0.00423908435777872
+      ],
+      "note": "Linearized perturbation alpha=w/U0, not a finite-angle aircraft curve."
+    },
+    "proposed_arithmetic_tolerance": {
+      "absolute": 1e-12,
+      "relative": 1e-12,
+      "provenance": "Project arithmetic agreement only, not empirical data uncertainty."
+    }
+  },
+  "separate_analytic_performance_case": {
+    "inputs": {
+      "weight_N": 100.0,
+      "rho_kg_m3": 1.25,
+      "reference_area_m2": 2.0,
+      "speed_m_s": 20.0,
+      "CD0": 0.02,
+      "k": 0.05,
+      "eta_prop": 0.8,
+      "shaft_power_available_W": 300.0,
+      "classification": "Project mathematical verification constants, no vehicle name.",
+      "required_bounds": "Explicit coefficient/propulsion speed and CL bounds include queried point; no automatic extrapolation.",
+      "CLmax": "ABSENT; stall output must be MISSING"
+    },
+    "expected": {
+      "wing_loading_N_m2": 50.0,
+      "q_Pa": 250.0,
+      "CL_required": 0.2,
+      "CD": 0.022000000000000002,
+      "drag_N": 11.000000000000002,
+      "propulsive_power_required_W": 220.00000000000003,
+      "shaft_power_required_W": 275.0,
+      "propulsive_power_available_W": 240.0,
+      "thrust_available_N": 12.0,
+      "power_margin_W": 19.99999999999997,
+      "thrust_margin_N": 0.9999999999999982
+    },
+    "independent_force_route": "D=W*(CD/CL)=100*(.022/.2)=11N; then power=11*20=220W.",
+    "insufficient_power_variant": {
+      "shaft_power_W": 250.0,
+      "expected_propulsive_W": 200.0,
+      "expected_thrust_N": 10.0,
+      "expected_margin_W": -20.0,
+      "expected_margin_N": -1.0,
+      "classification": "SYNTHETIC changed-input mathematical case"
+    },
+    "limits": "Force and power feasibility only. No pitching moment or control data, so pitch trim remains unavailable."
+  }
+}

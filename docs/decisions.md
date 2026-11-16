@@ -1659,3 +1659,33 @@ reference. It does not establish actual CFD/CAD coupling, structural accuracy,
 material allowables, aeroelasticity, flutter or physical validity. Full C3D8
 bending stiffness limitations remain explicit. Exact release/preferences and
 strict vendor seal pass. Continue36 after the bounded archive is finalized.
+
+
+## 2026-11-16 - Bound36 to explicit algebra and local source-axis derivatives
+
+Existing captured adapters produce no dedicated verified stability derivatives.
+Do not promote a wake-iteration CL comparison, isolated airfoil moment or a
+source-level untested solver flag into aircraft static/dynamic stability.
+Use sourced coefficient inputs and a host-independent bounded calculator.
+
+Support wing loading, steady level force/power feasibility and local fixed-
+control longitudinal CG sensitivity; do not call force balance pitch trim.
+Require all actual method dependencies and show missing inputs without guessed
+values. Aircraft CLmax requires explicit justification and a separate flow
+envelope; never infer it from unconverged/isolated airfoil data. Refuse numerical
+extrapolation and invalid units/frames/provenance. Persist canonical inputs and
+replayable outputs; dependency-specific fingerprints invalidate affected studies.
+
+Use MIT's documented B747 numerical derivatives only in its equilibrium stability
+axes, with sourceCG as declared coordinate origin. Absolute MAC-LE CG and
+fuselage-to-stability incidence are absent and remain unknown. Use body/stability
+CZ derivative rather than silently replacing it with negative CL_alpha. A pure
+aft reference shift obeys Cm_alpha,new=Cm_alpha,ref−delta_h*CZ_alpha. Do not
+re-trim or claim flight/dynamic/control/flutter validity from this relation.
+
+Capture source bytes before calculation and compare again before publishing the
+completion record. Interrupted/drifting writes have no accepted record. Require
+declared geometry snapshot digests and label input freshness narrowly as
+current_declared_inputs; this calculator has no live CAD observer or implied
+native geometry validation. Preserve missing/out-of-envelope states in saved
+output. An optional explicit CLmax also invalidates/bounds level power results.

@@ -3095,3 +3095,39 @@ evidence/prompt35-artifacts-current.json; initial receipt remains unchanged.
 Packaging launches no tests/apps/native/render/process queries or signals.
 Corrected tracker34's stale PENDING to match its prior committed acceptance.
 Task35 PASS complete; next eligible **36**.
+
+
+## Prompt36 - Add bounded performance and stability studies
+
+Status: **PENDING** implementation/acceptance. Prerequisite35 PASS is committed
+558a66f. Read scope/environment/progress/decisions and exact rendered playbook
+page41. Existing VSPAERO/XFOIL/SU2 adapters expose no verified dedicated stability
+derivatives; the VSPAERO last-two-wake CL check is not static stability. Separate
+native engine source capabilities remain uncaptured/unverified by these adapters.
+
+Selected bounded subset: wing loading; steady wings-level lift/drag/shaft-power
+feasibility using explicit linear lift/parabolic aircraft drag and piecewise-
+linear propulsion data; local fixed-control longitudinal CG sensitivity from
+explicit CZ_alpha/Cm_alpha. Force/power feasibility is not pitch trim. Require
+provenance, geometry revision/configuration, SI/radians, declared aerodynamic/
+propulsion intervals and atmosphere. Missing blocks stay missing; no automatic
+wing/airfoil result→aircraft polar/CLmax. Stall speed requires separately justified
+complete-aircraft CLmax with its own flow envelope. No extrapolated predictions.
+
+Verify an independently worked mathematical force/power case and a documented
+MIT B747 local derivative case. The latter uses equilibrium STABILITY axes,
+not an unstated fuselage-FRD conversion. Origin is the source referenceCG with
+unknown absolute MAC-LE location; +h means aft along source stabilityX/cbar.
+Only derivative/reference translation is assessed, not re-trim or dynamic/control
+response. Record saved immutable inputs/results and per-study invalidation.
+No native36 solver, GUI or physical action is proposed. Gate UNRUN; next36.
+
+36 implementation checkpoint: bounded immutable input model, explicit complete-
+aircraft coefficient/CLmax scope and source/geometry digest; pure algebra with
+missing/out-of-range refusal; saved source/input/result records and replay;
+public evaluate/inspect CLI. Focused17 arithmetic/reference/refusal/persistence
+checks PASS. Independent math and provenance reviews report no remaining blocker
+after fixing source capture order and narrowing freshness to declared current
+inputs. Live CAD remains unobserved. Geometry-digest changes invalidate every
+study even if IDs/scalars stay unchanged. Native integrations are not exercised.
+Final public saved cases and current429-test three-runtime matrix remain UNRUN.

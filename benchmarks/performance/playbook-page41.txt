@@ -1,0 +1,36 @@
+ PHASE 8 / AIRCRAFT
+
+
+ 36 / Add bounded performance and stability
+ studies
+ Prerequisite: 35
+
+
+ COPY INTO CODEX
+ Implement prompt 36. Add preliminary aircraft performance and stability studies only from explicitly
+ available inputs and verified analysis capabilities. Require weight, atmosphere, reference geometry,
+ propulsion data and aerodynamic curves with provenance. Define which stability derivatives the selected
+ solver can actually produce.
+
+ Implement a small supported set such as trim feasibility, wing loading, a documented drag/power
+ balance and center-of-gravity sensitivity. Show missing data and method assumptions. Compute stall
+ speed only when an explicitly justified maximum-lift input exists; do not infer a trustworthy aircraft CLmax
+ from an unconverged airfoil result.
+
+ Verify formulas against independent worked examples and compare one documented stability case with
+ matching conventions. Keep static stability separate from dynamic response and control-system
+ behavior. Bound the operating envelope to supported physics and mark extrapolation. Do not generate
+ flight approval or claim flutter clearance. Save inputs and outputs so a parameter change invalidates the
+ appropriate studies.
+
+
+
+  COMPLETION GATE
+  A documented subset of preliminary calculations is reproducible, bounded and convention-checked.
+ Record PASS / BLOCKED / FAIL with evidence in docs/progress.md before choosing the next eligible prompt.
+
+
+
+
+AEROWORKBENCH / CODEX PROMPT PLAYBOOK / M2 - 8 GB                                                           41
+
