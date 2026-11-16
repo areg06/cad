@@ -2583,3 +2583,20 @@ failure output is retained in ignored tmp/prompt33. Read-only review found
 thermal verifier's real-token width gap; fixed and regression-tested against
 source F20.0 truncation before registration. Native results remain UNRUN.
 Next eligible remains33.
+
+
+Prompt33 first modal pilot71b60e14…91f57a under e69edba/plan777fea04…dda253:
+native exit0,.089643s,19,202,048B lifetime peak, pressure1; worker completed
+with six positive modes, first8.173528Hz. Parent study FAILS before expansion
+because its strict replay comparison omitted accepted receipt field
+authority=adapter_report. All raw fields independently match cached results;
+source hashes unchanged and fresh PID/group absence PASS. Preserve the original
+failed study and completed native job unchanged; no thermal run yet.
+
+Correct only that receipt comparison. Exact native input/artifact/receipt bytes
+are retained as a read-only regression fixture with source/hash proof.14 focused
+tests PASS, including real saved DAT/receipt replay without any installed-binary
+inspection or native execution. A new prospective source/runner plan is
+registered before a fresh complete modal cohort and the thermal cohort.
+Physics, materials, grids, numerical criteria and resources remain unchanged.
+Next eligible remains33.

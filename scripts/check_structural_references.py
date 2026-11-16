@@ -168,6 +168,7 @@ def load_accepted(job):
     if any(data.get(k) != v for k, v in expected.items()) or receipt[
         "numerical_checks"
     ] != {
+        "authority": "adapter_report",
         "status": "passed" if assessment["status"] == "PASS" else "failed",
         "checks": checks,
     }:

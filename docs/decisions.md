@@ -1406,3 +1406,14 @@ patch test, with no invented asymptotic order. Do not require steady density/cp
 or supply unsourced temperature-dependent properties. No hot-engine life,
 thermal stress, fatigue, creep or flutter follows. Keep512MiB/120s native,
 140s parent and8MiB default work bound; review each coarse pilot before expansion.
+
+
+## 2026-11-16 - Preserve33's receipt-comparison failure and retry unchanged physics
+
+The first modal native job completes with six positive modes and valid fields;
+the parent rejects its accepted receipt because the comparison omitted the
+contract's authority=adapter_report field. Fix only the strict comparison,
+retain the original failed study and add exact native read-only fixture replay
+to focused regression tests. Do not rewrite its status or treat a single pilot
+as the full modal gate. Register the new runner plan before a fresh full cohort;
+all original modal/thermal physics, limits and resource policy remain unchanged.

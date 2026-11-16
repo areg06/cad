@@ -439,6 +439,36 @@ class RunnerTests(unittest.TestCase):
             capture.assert_not_called()
             manager.assert_not_called()
 
+    def test_actual_native_modal_receipt_replays_without_launch_or_file_changes(self):
+        root = ROOT / "tests/fixtures/calculix-modal-native"
+        proof = json.loads((root / "provenance.json").read_text())
+        case = root / "native-case"
+
+        def inventory():
+            return {
+                str(p.relative_to(case)): {
+                    "bytes": p.stat().st_size,
+                    "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+                }
+                for p in case.rglob("*")
+                if p.is_file()
+            }
+
+        before = inventory()
+        self.assertEqual(before, proof["files"])
+        with patch.object(
+            CalculixBinary,
+            "verify_file",
+            side_effect=AssertionError(
+                "Read-only fixture must not inspect installed binaries"
+            ),
+        ):
+            observed = self.runner.load_accepted(case)
+        self.assertEqual(observed["assessment"]["status"], "PASS")
+        self.assertEqual(observed["assessment"]["first_frequency_Hz"], 8.173528)
+        self.assertEqual(len(observed["parsed"].vectors), 6)
+        self.assertEqual(before, inventory())
+
 
 if __name__ == "__main__":
     unittest.main()
