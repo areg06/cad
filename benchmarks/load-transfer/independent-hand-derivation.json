@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "scope": "Exact rational analytic integration before any prompt35 native outputs; no mapping/solver implementation invoked",
+  "geometry": "Right rectangular wing FRD:x0..0.2m chord,y0..1m span,z\u2212.02..+.02m; upper surfacez\u2212.02; clampy0. All moments about fixed origin(0,0,0)m.",
+  "pressure_case": {
+    "absolute_Pa": 101225,
+    "reference_Pa": 101325,
+    "gauge_Pa": -100,
+    "outward_normal_FRD": [
+      0,
+      0,
+      -1
+    ],
+    "traction_N_m2_FRD": [
+      0,
+      0,
+      -100
+    ],
+    "patch_m": {
+      "x": [
+        0.05,
+        0.15
+      ],
+      "y": [
+        0.13,
+        0.87
+      ]
+    },
+    "source_partition": "Four constant source rectangles splitatx.092 andy.31; not newphysics.",
+    "area_m2": "37/500",
+    "centroid_m": [
+      "1/10",
+      "1/2",
+      "-1/50"
+    ],
+    "derivation": "F=t*A; M=centroid\u00d7F for constant traction."
+  },
+  "sectional_case": {
+    "interval_y_m": [
+      0,
+      1
+    ],
+    "source_knots_y_m": [
+      0,
+      0.17,
+      0.58,
+      1
+    ],
+    "application_line_m": "r(y)=(.05,y,\u2212.02)",
+    "force_density_N_per_m": "q(y)=(-1-2*y,0,-2-6*y)",
+    "intrinsic_couple_density_Nm_per_m": [
+      0,
+      0,
+      0
+    ],
+    "moment_density_about_origin_N": "r\u00d7q=(-2*y-6*y\u00b2,.12+.34*y,y+2*y\u00b2)",
+    "derivation": "Integrate polynomial coefficients c_k/(k+1) independently on[0,1]. q already is a net sectional force; no additional pressure conversion."
+  },
+  "frame_rotation_FRD_to_solver": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1
+    ]
+  ],
+  "proper_rotation_det": 1,
+  "mirror_Y": {
+    "polar_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "det": -1,
+    "axial_moment_matrix_detS_timesS": [
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "proof": "(S*r)\u00d7(S*f)=det(S)*S*(r\u00d7f); moment parity assumes origin fixed by the mirror. At anotherorigin translate first."
+  },
+  "fixtures": {
+    "pressure_right": {
+      "source_force_N_FRD": {
+        "rational": [
+          "0",
+          "0",
+          "-37/5"
+        ],
+        "SI": [
+          0.0,
+          0.0,
+          -7.4
+        ]
+      },
+      "source_moment_Nm_FRD_about_origin": {
+        "rational": [
+          "-37/10",
+          "37/50",
+          "0"
+        ],
+        "SI": [
+          -3.7,
+          0.74,
+          0.0
+        ]
+      },
+      "solver_force_N": {
+        "rational": [
+          "0",
+          "0",
+          "37/5"
+        ],
+        "SI": [
+          0.0,
+          0.0,
+          7.4
+        ]
+      },
+      "solver_moment_Nm_about_origin": {
+        "rational": [
+          "37/50",
+          "-37/10",
+          "0"
+        ],
+        "SI": [
+          0.74,
+          -3.7,
+          0.0
+        ]
+      },
+      "mirrored_left_force_N_FRD": {
+        "rational": [
+          "0",
+          "0",
+          "-37/5"
+        ],
+        "SI": [
+          0.0,
+          0.0,
+          -7.4
+        ]
+      },
+      "mirrored_left_moment_Nm_about_origin_FRD": {
+        "rational": [
+          "37/10",
+          "37/50",
+          "0"
+        ],
+        "SI": [
+          3.7,
+          0.74,
+          0.0
+        ]
+      },
+      "full_mirrored_force_N_FRD": {
+        "rational": [
+          "0",
+          "0",
+          "-74/5"
+        ],
+        "SI": [
+          0.0,
+          0.0,
+          -14.8
+        ]
+      },
+      "full_mirrored_moment_Nm_about_origin_FRD": {
+        "rational": [
+          "0",
+          "37/25",
+          "0"
+        ],
+        "SI": [
+          0.0,
+          1.48,
+          0.0
+        ]
+      }
+    },
+    "sectional_right": {
+      "source_force_N_FRD": {
+        "rational": [
+          "-2",
+          "0",
+          "-5"
+        ],
+        "SI": [
+          -2.0,
+          0.0,
+          -5.0
+        ]
+      },
+      "source_moment_Nm_FRD_about_origin": {
+        "rational": [
+          "-3",
+          "29/100",
+          "7/6"
+        ],
+        "SI": [
+          -3.0,
+          0.29,
+          1.1666666666666667
+        ]
+      },
+      "solver_force_N": {
+        "rational": [
+          "0",
+          "-2",
+          "5"
+        ],
+        "SI": [
+          0.0,
+          -2.0,
+          5.0
+        ]
+      },
+      "solver_moment_Nm_about_origin": {
+        "rational": [
+          "29/100",
+          "-3",
+          "-7/6"
+        ],
+        "SI": [
+          0.29,
+          -3.0,
+          -1.1666666666666667
+        ]
+      },
+      "mirrored_left_force_N_FRD": {
+        "rational": [
+          "-2",
+          "0",
+          "-5"
+        ],
+        "SI": [
+          -2.0,
+          0.0,
+          -5.0
+        ]
+      },
+      "mirrored_left_moment_Nm_about_origin_FRD": {
+        "rational": [
+          "3",
+          "29/100",
+          "-7/6"
+        ],
+        "SI": [
+          3.0,
+          0.29,
+          -1.1666666666666667
+        ]
+      },
+      "full_mirrored_force_N_FRD": {
+        "rational": [
+          "-4",
+          "0",
+          "-10"
+        ],
+        "SI": [
+          -4.0,
+          0.0,
+          -10.0
+        ]
+      },
+      "full_mirrored_moment_Nm_about_origin_FRD": {
+        "rational": [
+          "0",
+          "29/50",
+          "0"
+        ],
+        "SI": [
+          0.0,
+          0.58,
+          0.0
+        ]
+      }
+    },
+    "sectional_mirrorfull": {
+      "source_force_N_FRD": {
+        "rational": [
+          "-4",
+          "0",
+          "-10"
+        ],
+        "SI": [
+          -4.0,
+          0.0,
+          -10.0
+        ]
+      },
+      "source_moment_Nm_FRD_about_origin": {
+        "rational": [
+          "0",
+          "29/50",
+          "0"
+        ],
+        "SI": [
+          0.0,
+          0.58,
+          0.0
+        ]
+      },
+      "solver_force_N": {
+        "rational": [
+          "0",
+          "-4",
+          "10"
+        ],
+        "SI": [
+          0.0,
+          -4.0,
+          10.0
+        ]
+      },
+      "solver_moment_Nm_about_origin": {
+        "rational": [
+          "29/50",
+          "0",
+          "0"
+        ],
+        "SI": [
+          0.58,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "support_reactions": "Expected physical supportforce/moment are negatives of the decoded applied CLOAD totals in the same frame/reference origin. Native printed RF requires the constrained appliedload correction described separately.",
+  "limits": "Analytic numerical fixtures only; no CFD pressure data, physical design, stress/deflection accuracy or aeroelastic feedback."
+}

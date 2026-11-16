@@ -1,0 +1,34 @@
+ PHASE 8 / AIRCRAFT
+
+
+ 35 / Map aerodynamic loads to structures
+ Prerequisite: 34
+
+
+ COPY INTO CODEX
+ Implement prompt 35. Add one-way aerodynamic-to-structural load transfer for a supported wing
+ representation. Start with a known analytic or documented sectional load distribution before using actual
+ CFD pressures. Keep the source case, geometry revision, frames and units explicit.
+
+ Choose a documented interpolation/integration method and verify that transferred forces and moments
+ match the source within a predeclared tolerance. Handle symmetry, surface normals, pressure
+ reference and differing meshes correctly. Reject unmatched or stale geometry. Provide a visual
+ inspection of source and transferred loads.
+
+ Run the structural wing fixture with transferred loads and compare reactions to the aerodynamic totals.
+ Keep mapping error separate from solver error. Add tests for a constant pressure patch and an
+ asymmetric loading distribution so sign mistakes cannot hide behind symmetry. Label this one-way
+ coupling; do not advertise aeroelastic or flutter predictions. Record unsupported contact/composite or
+ deformation feedback assumptions.
+
+
+
+  COMPLETION GATE
+  Mapped loads conserve force/moment and produce matching structural reactions.
+ Record PASS / BLOCKED / FAIL with evidence in docs/progress.md before choosing the next eligible prompt.
+
+
+
+
+AEROWORKBENCH / CODEX PROMPT PLAYBOOK / M2 - 8 GB                                                           40
+

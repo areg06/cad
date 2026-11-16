@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.29123758303467184,
+  "tests_run": 21,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_asymmetric_section_conserves_all_three_nonzero_moments",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_constant_absolute_pressure_patch_nonmatching_grids_has_hand_totals",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_explicit_mirror_has_polar_force_axial_moment_and_no_implicit_doubling",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_force_moment_rotation_and_nonzero_origin_are_explicit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_gauge_reference_and_known_top_normal_produce_correct_force_sign",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_invalid_patch_overlap_receiver_coverage_and_duplicate_ids_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_schema_units_CFD_couples_and_missing_sample_arrays_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_section_exactly_on_receiver_edge_has_one_owner_not_double_force",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_sign_and_metre_millimetre_resultant_errors_cannot_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_source_and_receiver_roundtrip_preserve_provenance_and_units",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_stale_or_unmatched_geometry_refuses_before_transfer",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_expansion_requires_independently_replayed_pressure_pilot",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_finalization_error_preserves_primary_failure_and_final_record",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_native_plan_pins_implementation_references_and_resource_limits",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_pilot_resource_and_case_summary_bind_to_independent_accepted_replay",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_study_refuses_mixed_plan_cohorts_even_when_each_numeric_status_passes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_warning_records_blocked_and_refuses_runtime_capture_or_process",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.TransferCaptureTests.test_all_three_registered_case_inputs_replay_with_complete_units_and_maps",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.TransferCaptureTests.test_changed_source_kind_mapping_and_SI_units_do_not_become_valid_from_rehash",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.TransferCaptureTests.test_loosened_resource_or_malformed_source_hash_refuses",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.TransferCaptureTests.test_receiver_revised_geometry_refuses_even_with_updated_file_digest",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.022186457994394004,
+  "tests_run": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_calculix_wing.SyntheticNativeWingOutputTests.test_reaction_sign_error_missing_duplicate_or_nonfinite_DAT_refuses",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_wing.SyntheticNativeWingOutputTests.test_root_cload_is_subtracted_from_printed_RF_not_dropped",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_wing.WingInputTests.test_bad_mesh_orientation_sharing_units_and_clamp_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_wing.WingInputTests.test_mesh_affine_coverage_receiver_binding_and_native_deck_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_wing.WingInputTests.test_native_deck_refuses_changed_load_units_material_and_boundary",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

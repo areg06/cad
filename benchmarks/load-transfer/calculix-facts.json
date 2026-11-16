@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "version": "2.23",
+  "source_archive_url": "https://www.dhondt.de/ccx_2.23.src.tar.bz2",
+  "manual_archive_url": "https://www.dhondt.de/ccx_2.23.htm.tar.bz2",
+  "archive_and_file_receipts": "ccx-receipts.json",
+  "C3D8": {
+    "manual": "node28.html",
+    "integration": "Fully integrated2\u00d72\u00d72,8points; firstorder brick.",
+    "source": "shape8h.f50\u201357: shapeN=(1\u00b1xi)(1\u00b1eta)(1\u00b1zeta)/8 in standard8corner order. gauss.f95\u2013110 gives nativeGPorder; not identicaltoelementcornerorder.",
+    "limitation": "Manualwarns stiffinbending andpoornear-incompressiblebehavior. This acceptance checks transfer/equilibrium, not deformation/stressaccuracy/strength."
+  },
+  "CLOAD": {
+    "source": "cloads.f244\u2013267 readsdirectionI10,forceF20.0;281ff parsesnode andcallsforcadd.",
+    "profile": "Unique node/direction1..3 records, globalcoordinates; no TRANSFORM/amplitude/DLOAD. Native keywords include *STATIC,SOLVER=SPOOLES; one linearstep.",
+    "fixed_nodes": "Manuallanguage says forces apply to unconstrainednodes, but parser doesnotaccept anSPCtable andstoresrecord; outputdefinition is authoritative forreactionbookkeeping. RetainallmappedCLOADsincludingatfixednodes andsubtractthem fromprintedRFforphysicalsupportreaction. Do not silentlydrop."
+  },
+  "native_output": {
+    "request": [
+      "*NODE PRINT,NSET=NALL,GLOBAL=YES",
+      "U",
+      "*NODE PRINT,NSET=FIXED,GLOBAL=YES",
+      "RF"
+    ],
+    "header": "forces (fx,fy,fz) for set FIXED and time ...; displacementheader(vx,vy,vz) forNALL.",
+    "rows": "printoutnode.f94\u2013107 outputsnodeI10 and3components1P,E13.6. This format has7significantdigits; retainprecisionqualification.",
+    "RF_semantics": "node326107\u2013111 definesRFas reaction+concentrated+distributedloads. WithonlyCLOAD, physicalreaction_at_fixed=RF_printed_at_fixed\u2212actual_decoded_CLOAD_at_fixed.",
+    "moments": "C3D8 has no nodalrotationalreactionfields; compute sum((r_fixed\u2212origin)\u00d7Rphysical), with actualundeformedcoordinates and commonunits/frame.",
+    "independence": "Store rawRF,decodedfixedCLOAD,andcorrectedR separately. Compare R+decodedApplied totals independentlyofmappingerror."
+  },
+  "prospective_rules": "No native35outputhasbeenviewed; allmapping/serialization/reactioncriteria selectedbeforedata.",
+  "sources_license": "CalculiXsourceGPLversion2; officialmanualretainedonlyignoredresearch."
+}

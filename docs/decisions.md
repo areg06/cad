@@ -1598,3 +1598,42 @@ bundle and keep its original failure/unknown attribution. No no-write or
 pre-site suppression claim follows. Earlier GUI02visualFAIL, GUI03resource stop
 and GUI01binding ownership failure remain intact. Task34 PASS permits35 after
 final archive closure, without a new confirmation.
+
+
+## 2026-11-16 - Define35's conservative analytic-to-wing reference before solves
+
+Start with an explicit prismatic mathematical wing/planar top interface, not a
+claim to map arbitrary aircraft CAD or actual CFD. Use common-refinement overlap
+integration of receiver Q4 shape functions, exact two-point Gauss for the chosen
+constant patches/linear sections. Partition unity and affine coordinate
+reproduction provide force/moment conservation without posthoc force fitting.
+Reject unsupported normal/reference/frame/unit/geometry/revision inputs.
+
+FRD→solver R maps(x,y,z)→(y,x,−z), a proper rotation for points/forces/moments.
+MirrorY is a separate improper reflection: forces/normals are polar, resultant
+moments axial, and source geometry must reflect with a known outward normal.
+Use a deterministic single-owner chord cell for a sectional line on a grid edge.
+No independent free couples or solid-node rotational CLOAD DOFs are supported.
+
+Predeclare independent pressure/asymmetric/mirrored force+moment answers and
+1e−10 mapping/1e−4 native normalized component+L2 gates, with separate1N/1Nm
+floors. Native C3D8 fully integrated fixture assesses equilibrium only; no
+deflection/stress accuracy follows. Preserve reaction semantics: RFprinted
+includes root CLOAD, so physical support is RF−decoded root CLOAD, not rawRF.
+Never remove root nodal loads to make an apparent balance pass. Keep mapping,
+serialized input and native solver errors separate. Pin runtime/sources/protocol
+and review modest pressure-case pilot before other cases; no35data exist yet.
+
+
+## 2026-11-16 - Bind35 expansion and aggregation to actual accepted provenance
+
+Do not let cached orchestration resource values alone authorize expansion.
+Replayed accepted case/spec ID/fingerprint/native monitor/source hashes must
+match the run summary and frozen source/runner bytes. Pilot expansion additionally
+requires the current registered cohort and pressure-case identity; three-case
+aggregation requires one matching historical plan/source/runtime/policy cohort.
+Preserve primary errors when final source/pressure/disk/cleanup/monitor queries
+fail; force failure and retain the final record rather than mask the cause.
+These fixes and targeted SYNTHETIC tests precede all35native data. Independent
+method/RF review reports no remaining physics blocker. Register chosen sources
+and criteria before the native pilot, with no numerical target adjustment.

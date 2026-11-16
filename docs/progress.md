@@ -2988,3 +2988,66 @@ configuration contents and bytecode caches excluded; exact90B startup hooks
 retained. Packaging itself launches no app/job/test/process query/signal. Scoped
 whitespace checks exclude byte-exact historical raw `.log` outputs. Task34PASS;
 next eligible **35**.
+
+
+## Prompt35 - Map aerodynamic loads to structures
+
+Status: **PENDING** implementation/native acceptance. Prerequisite34 PASS is
+committed28691ca. Read current progress/decisions/scope/environment and exact
+playbook page40; rendered page inspected. No35solver or GUI workload has run.
+
+Selected initial scope is an explicit mathematical prismatic wing, not imported
+CAD/CFD: chord.2m, semispan1m, thickness.04m, FRD coordinates. Top receiver is
+an affine rectangular Q4 grid associated with native fully integrated C3D8 solid
+nodes. Transfer known absolute/reference pressure patches and piecewise linear
+sectional forces through common-refinement integration (2×2/1D2-point Gauss).
+No nearest-neighbor redistribution or posthoc resultant fitting. Geometry UUID,
+revision/hash, sourcecase, frames, units and moment origin remain explicit;
+stale/mismatched/unsupported interfaces are refused.
+
+Before native data, register80-cell right-wing pressure and asymmetric-section
+cases, then160-cell explicit mirrored full-wing case. Mapping component/L2
+force and moment residual limits1e−10; native corrected-support component/L2
+limits1e−4, with max(sourceL2,1N)/max(sourceMomentL2,1Nm) scales. Closed-form
+pressureF=(0,0,−7.4),M=(−3.7,.74,0); sectionF=(−2,0,−5),M=(−3,.29,7/6);
+mirroredsectionF=(−4,0,−10),M=(0,.58,0), SI aboutorigin. Source/target meshes
+differ; sourcecuts and explicit single-owner rule handle sectional grid edges.
+
+CalculiX RF includes applied CLOAD on fixed nodes. Recover physical support
+R=RFprinted−actual decoded CLOAD_FIXED; keep rawRF and root applied loads,
+never drop clamped loads from transfer. Record mapping/serialization/solver
+error separately. Primary method/manual/source facts and independent derivations
+are retained in ignoredtmp/prompt35/reference before any solve. Source-execution
+plan must be committed before native work. One heavy worker, normal1, existing
+512MiB/120s native/140s parent bounds and modest pilot remain required.
+
+Provide source/mapped load visuals. Label one-way static coupling, illustrative
+geometry/material, full-integration bending stiffness limitations, no contact/
+composites/free couples/deformation feedback/actualCFD/flight/flutter claim.
+Current gate UNRUN; next eligible35.
+
+35 implementation checkpoint: independent typed analytic source/receiver models,
+common-refinement mapper, explicit pressure reference/normal and mirror/rotation,
+stale-geometry guards; separate C3D8 mesh/deck semantic verifier and two-table
+U/RF parser; immutable capture/worker/accepted raw replay, conservative root-load
+reaction bookkeeping; guarded pilot/study runner and lazy load figures. Added
+N/m to explicit quantity units. Native and figure gates remain UNRUN.
+
+Current focused26 checks PASS:11 independent analytic mapping fixtures,5 native-
+format/SYNTHETIC reaction checks,10 capture/runner provenance/refusal checks.
+Runtime installation admission is mocked in portable capture tests; no native
+solve is implied. Prior full407 developer tests PASS before three additional
+runner hardening tests; final current410-test matrix remains pending. Static
+246Python/37macro Python3.10 syntax and Ruff lint/format PASS.
+
+Read-only independent method/input/reaction review finds no blocking physics
+defect. A separate orchestration review identifies/fixes pilot/study binding to
+actual accepted monitor/source/frozen bytes and guards cleanup-query failures so
+the original failure/finalrecord survive. New SYNTHETIC tests verify these cases;
+no prior35native output exists. Selected protocolSHA
+566b90d3a86e7ab90f9fc3ed2855ed079e3530cb1a184533ce0b8fdf4244df44.
+Prospective native planSHA
+47c2ec5066e36c25b4761e3f7ef61cc75359da987b39ce0800172743f5b48a01
+pins17implementation files, runner/shared harness,6reference JSON records and
+unchanged resource controls. Commit registration before pressure_right pilot;
+review actual PASS/resources/cleanup before expansion. Next eligible35.
