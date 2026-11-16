@@ -231,7 +231,12 @@ class AssemblyPanel:
         count = sum(i.part_id == part.id for i in self.model.instances)
         self.part_notice.setText(
             f"{part.name}; {part.submodel.kind}; shared by {count} instances. "
-            "Geometry edits affect every linked instance. "
+            + (
+                "Dimensions: length / outer radius / inner radius (mm). "
+                if part.submodel.kind == "sleeve"
+                else ""
+            )
+            + "Geometry edits affect every linked instance. "
             "Mass overrides take precedence."
         )
         self.scope.blockSignals(True)

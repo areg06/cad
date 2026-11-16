@@ -12,6 +12,13 @@ from aeroworkbench.commands.assembly import (
     UpdateAssembly,
 )
 from aeroworkbench.commands.editing import ApplyEdits, Redo, Undo
+from aeroworkbench.commands.engine_display import (
+    CreateEngineDisplay,
+    ExportStaticDisplayCasing,
+    GetEngineDisplayState,
+    InspectExplodedDisplay,
+    UpdateEngineDisplay,
+)
 from aeroworkbench.commands.exporting import ExportPart
 from aeroworkbench.commands.inspection import Dispatcher
 from aeroworkbench.commands.persistence import OpenProject, SaveProject
@@ -24,6 +31,7 @@ from aeroworkbench.commands.runtime import (
 )
 
 from .assembly import FreeCADAssembly
+from .engine_display import FreeCADEngineDisplay
 from .execution import native_command
 from .runtime import FreeCADRuntime
 
@@ -61,6 +69,19 @@ def create_dispatcher(document_source=None, selection_source=None, **dependencie
         (OpenAssembly, "open_assembly", assembly.open),
         (CheckAssemblyClearance, "check_assembly_clearance", assembly.clearance),
         (TessellateAssemblyPart, "tessellate_assembly_part", assembly.tessellate),
+    ):
+        dispatcher.register(request, name, handler)
+    display = FreeCADEngineDisplay(backend)
+    for request, name, handler in (
+        (CreateEngineDisplay, "create_engine_display", display.create),
+        (GetEngineDisplayState, "get_engine_display_state", display.get_state),
+        (UpdateEngineDisplay, "update_engine_display", display.update),
+        (InspectExplodedDisplay, "inspect_exploded_display", display.inspect_exploded),
+        (
+            ExportStaticDisplayCasing,
+            "export_static_display_casing",
+            display.export_casing,
+        ),
     ):
         dispatcher.register(request, name, handler)
     return dispatcher

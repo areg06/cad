@@ -1707,3 +1707,26 @@ native integrations and physical checks separate. No native solver or GUI gate
 is implied by this task. Source/release/preferences and strict vendor seal pass.
 Finalize bounded archive, then proceed37 without selecting an engine family
 or inventing operational parameters.
+
+
+## 2026-11-16 - Keep37 a recipe-based static display branch
+
+The user has not selected an engine family; record UNRESOLVED. Use deliberately
+illustrative casing/shaft/hub/patterned vanes, no operating or material-performance
+inputs. Extend the existing assembly sleeve submodel and reuse the mechanical
+sketch/revolution graph; no independent geometry engine. Pattern identity derives
+from stable assembly/ordinal IDs, not native object names or list offsets.
+
+Missing mass inputs remain unavailable; test numerical mass only with explicitly
+chosen verification density. Derived inspection copies are separate from source
+engineering placements/mass. Reuse verified mesh validation/publication plus
+explicit demonstration print-profile checks. Native acceptance precedes actual
+Terra UI checks; keep those and physical/operational validation distinct.
+
+Use the explicit proper half-turn profile orientation for X sleeves while leaving
+the old defaultZ recipe unchanged. Register and validate every owned parameter,
+sketch and revolution dependency; reject each dependency's Invalid/Error state,
+not just a prototype's cached Shape. Guard shared-harness final queries and record
+native PID/launch immediately so metadata errors cannot erase a real launch or
+skip the vendor audit. These fixes and portable negative fixtures precede37native
+data. Normal pressure1 and source-frozen plan remain required before launch.

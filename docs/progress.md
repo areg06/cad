@@ -3170,3 +3170,48 @@ bytes/modes. Retained12small reference records,10final evidence JSONs and final
 guide snapshot; full third-party publications/configs/caches excluded. Packaging
 adds no tests/calculations/replay/native/UI/process queries or signals. See
 evidence/prompt36-artifacts.json. Task36 PASS complete; next eligible **37**.
+
+
+## Prompt37 - Build engine display components
+
+Status: **PENDING** implementation/acceptance. Prerequisite36 PASS committed
+c9f6ab6. Read current progress/decisions/scope/environment and exact rendered
+playbook page42. Actual engine family remains **UNRESOLVED**; no operating RPM,
+thermal/pressure/material-allowable/fatigue or operational rotor claims.
+
+Plan a bounded illustrative display assembly using existing common assembly
+commands/instances, mechanical sleeve sketch/revolution recipes for hollow casing
+and hub, cylinder shaft and patterned box display vanes. Extend the existing
+submodel with a sleeve and independent analytic volume/CG/inertia; preserve
+legacy shape/schema behavior. Build native dependencies outside Proxy.execute.
+Dimensions/count/axial placement get a typed command/panel; stable indexed pattern
+identities survive edits. Keep missing masses explicit and test complete sourced
+mathematical density separately. Validate solids/transforms and actual clearances.
+
+Add a derived exploded inspection without changing source placements/mass. Reuse
+verified mesh export/publication and print-profile checks for a small static
+display component. Check parameter/count edits, stale rejection, save/reopen,
+pattern identities, independent native geometry/mass and actual exported mesh.
+Native/UI work is UNRUN, requires normal pressure1/oneheavyworker/registered
+source fence/scoped launch hook and preservation. Terra handles actual UI.
+Next eligible37.
+
+37 implementation checkpoint: typed display parameters/generation and commands,
+existing sleeve graph extended with an explicit X orientation, annular assembly
+volume/CG/inertia and owned-child graph validation; shared links/ordinal IDs,
+transactional preset edits, mass/pose editor, derived exploded inspection and
+existing verified-mesh/static-profile export path. New named display panel/menu.
+DefaultZ recipe behavior is explicitly included in prospective native checks.
+
+15focused portable checks PASS (11domain/child-error and4SYNTHETIC orchestration).
+Full current444 developer tests PASS42.514s; scoped258Python/38macros grammar and
+Ruff lint/format PASS. Native37 and actualGUI remain UNRUN. Read-only review
+identified/fixed child dependency Invalid/Error rejection to prevent stale cached
+geometry admission. Shared harness now retains PID/native-launch state immediately,
+guards absence/final source/pressure/monitor-write errors, preserves the primary
+failure and independently attempts vendor preservation; synthetic negatives pass.
+
+Prospective selection fixes initial and edited volume/CG formulas, seven canonical
+native clearance pairs/tolerances, count/pose/stale/save/reopen/negative graph/
+3MF checks and512MiB/120s/normal1 resource guards before any native output.
+Register source fence/plan and commit before launch. Next eligible37.

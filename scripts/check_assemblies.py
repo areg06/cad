@@ -69,6 +69,8 @@ SOURCES = (
     "benchmarks/assembly/view-restore/actual-xml-readonly.json",
 )
 PREFS = Path.home() / "Library/Preferences/FreeCAD/v27-1/user.cfg"
+MACRO = "tests/freecad/assembly.FCMacro"
+CASE_KIND = "prospective live native console assembly verification"
 
 
 def digest(path):
@@ -82,7 +84,7 @@ def hashes():
 def plan(host):
     return {
         "schema_version": 1,
-        "kind": "prospective live native console assembly verification",
+        "kind": CASE_KIND,
         "host": str(host.resolve()),
         "host_sha256": digest(host),
         "source_sha256": hashes(),
@@ -147,7 +149,36 @@ def prepare_scoped_userbase(userbase):
     return userbase, hook_files
 
 
-def run_phase(host, phase, work, output):
+def absence_queries(pid):
+    queries = []
+    for args in (
+        ["/bin/ps", "-p", str(pid), "-o", "pid=,ppid=,pgid="],
+        ["/usr/bin/pgrep", "-g", str(pid)],
+    ):
+        try:
+            q = subprocess.run(args, capture_output=True, text=True, timeout=5)
+            queries.append(
+                {
+                    "command": args,
+                    "exit_code": q.returncode,
+                    "stdout": q.stdout,
+                    "stderr": q.stderr,
+                }
+            )
+        except BaseException as exc:
+            queries.append(
+                {
+                    "command": args,
+                    "exit_code": None,
+                    "stdout": "",
+                    "stderr": str(exc),
+                    "error_type": type(exc).__name__,
+                }
+            )
+    return queries
+
+
+def run_phase(host, phase, work, output, on_started=None):
     cfg = work / (phase + ".user.cfg")
     cfg.write_bytes(
         profile_module().profile_bytes(
@@ -176,7 +207,7 @@ def run_phase(host, phase, work, output):
         str(cfg),
         "--system-cfg",
         str(work / (phase + ".system.cfg")),
-        str(ROOT / "tests/freecad/assembly.FCMacro"),
+        str(ROOT / MACRO),
     ]
     monitor = {
         "phase": phase,
@@ -201,7 +232,10 @@ def run_phase(host, phase, work, output):
                 env=env,
                 start_new_session=True,
             )
-            monitor.update(pid=process.pid, pgid=os.getpgid(process.pid))
+            monitor["pid"] = process.pid
+            if on_started is not None:
+                on_started(monitor)
+            monitor["pgid"] = os.getpgid(process.pid)
             if monitor["pgid"] != process.pid:
                 raise ValueError("Fresh native session/group ownership required")
             print(
@@ -267,20 +301,7 @@ def run_phase(host, phase, work, output):
                     process.wait(timeout=5)
             if process is not None:
                 monitor["exit_code"] = process.returncode
-                queries = []
-                for args in (
-                    ["/bin/ps", "-p", str(process.pid), "-o", "pid=,ppid=,pgid="],
-                    ["/usr/bin/pgrep", "-g", str(process.pid)],
-                ):
-                    q = subprocess.run(args, capture_output=True, text=True, timeout=5)
-                    queries.append(
-                        {
-                            "command": args,
-                            "exit_code": q.returncode,
-                            "stdout": q.stdout,
-                            "stderr": q.stderr,
-                        }
-                    )
+                queries = absence_queries(process.pid)
                 monitor["fresh_absence_queries"] = queries
                 monitor["owned_process_and_group_absent"] = all(
                     q["exit_code"] == 1
@@ -291,7 +312,11 @@ def run_phase(host, phase, work, output):
                 if not monitor["owned_process_and_group_absent"]:
                     monitor["status"] = "FAIL"
             monitor["elapsed_s"] = time.monotonic() - started
-            write_json(work / (phase + "-monitor.json"), monitor)
+            try:
+                write_json(work / (phase + "-monitor.json"), monitor)
+            except BaseException as exc:
+                monitor["status"] = "FAIL"
+                monitor["monitor_write_error"] = str(exc)
     print(
         json.dumps(
             {"event": "native_finished", "phase": phase, "status": monitor["status"]}
@@ -348,10 +373,21 @@ def run(args):
                 shutil.copyfile(ROOT / name, target)
                 if digest(target) != h:
                     raise ValueError("Source changed while freezing")
-            for phase in ("bootstrap", "create", "reopen"):
-                monitor = run_phase(host, phase, work, work / (phase + "-result.json"))
+
+            def started(monitor):
+                report["native_launched"] = True
                 report["runs"].append(monitor)
-                report["native_launched"] = any("pid" in run for run in report["runs"])
+
+            for phase in ("bootstrap", "create", "reopen"):
+                monitor = run_phase(
+                    host,
+                    phase,
+                    work,
+                    work / (phase + "-result.json"),
+                    on_started=started,
+                )
+                if not any(monitor is r for r in report["runs"]):
+                    report["runs"].append(monitor)
                 if monitor["status"] != "PASS":
                     raise ValueError(
                         "Native phase failed; preserve report and fix in scope"
@@ -367,11 +403,19 @@ def run(args):
     except BaseException as exc:
         report.update(error_type=type(exc).__name__, error=str(exc))
     finally:
-        report.update(
-            source_before=before,
-            source_after=hashes(),
-            pressure_after=memory_pressure_flag(),
-        )
+        report["source_before"] = before
+        for key, query in (
+            ("source_after", hashes),
+            ("pressure_after", memory_pressure_flag),
+        ):
+            try:
+                report[key] = query()
+            except BaseException as exc:
+                report[key] = None
+                report.setdefault("final_query_errors", []).append(
+                    {"query": key, "error_type": type(exc).__name__, "error": str(exc)}
+                )
+                report["status"] = "FAIL"
         report["source_unchanged"] = before == report["source_after"]
         if not report["source_unchanged"]:
             report["status"] = "FAIL"
@@ -392,12 +436,16 @@ def run(args):
                 }
                 if report["preferences_after"] != report["preferences_before"]:
                     report["status"] = "FAIL"
+        except BaseException as exc:
+            report["preservation_error"] = str(exc)
+            report["status"] = "FAIL"
+        try:
             if report["native_launched"]:
                 report["vendor_signature_after"] = vendor_signature(host)
                 if report["vendor_signature_after"]["exit_code"] != 0:
                     report["status"] = "FAIL"
         except BaseException as exc:
-            report["preservation_error"] = str(exc)
+            report["vendor_signature_after_error"] = str(exc)
             report["status"] = "FAIL"
         report["private_config_backups"] = (
             "Ignored work storage only; never archive user preference contents"

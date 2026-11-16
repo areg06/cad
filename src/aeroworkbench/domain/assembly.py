@@ -38,7 +38,7 @@ def _diagonal(values):
 
 @dataclass(frozen=True)
 class PrimitiveSubmodel:
-    """Supported editable shapes: box corner origin; cylinder along local+X."""
+    """Box corner origin; cylinders/sleeves along local+X (millimetres)."""
 
     kind: str
     dimensions_mm: tuple
@@ -46,13 +46,15 @@ class PrimitiveSubmodel:
     def __post_init__(self):
         if not isinstance(self.kind, str):
             raise ValidationError("Shape kind must be text")
-        count = {"box": 3, "cylinder": 2}.get(self.kind)
+        count = {"box": 3, "cylinder": 2, "sleeve": 3}.get(self.kind)
         if (
             count is None
             or not isinstance(self.dimensions_mm, tuple)
             or len(self.dimensions_mm) != count
         ):
-            raise ValidationError("Box requires L/W/H, cylinder requires length/radius")
+            raise ValidationError(
+                "Box L/W/H, cylinder L/R or sleeve L/Router/Rinner required"
+            )
         object.__setattr__(
             self,
             "dimensions_mm",
@@ -61,11 +63,20 @@ class PrimitiveSubmodel:
                 for v in self.dimensions_mm
             ),
         )
+        if self.kind == "sleeve":
+            from .recipes import SleeveRecipe
+
+            length, outer, inner = self.dimensions_mm
+            SleeveRecipe(outer, inner, length)
 
     @property
     def volume_m3(self):
         d = tuple(v * 0.001 for v in self.dimensions_mm)
-        return math.prod(d) if self.kind == "box" else math.pi * d[1] ** 2 * d[0]
+        if self.kind == "box":
+            return math.prod(d)
+        return (
+            math.pi * (d[1] ** 2 - (d[2] ** 2 if self.kind == "sleeve" else 0)) * d[0]
+        )
 
     @property
     def center_m(self):
@@ -84,11 +95,12 @@ class PrimitiveSubmodel:
                 for i in range(3)
             )
         else:
-            length, radius = d
+            length, radius = d[:2]
+            radius_squared = radius**2 + (d[2] ** 2 if self.kind == "sleeve" else 0)
             inertia = (
-                mass_kg * radius**2 / 2,
-                mass_kg * (length**2 + 3 * radius**2) / 12,
-                mass_kg * (length**2 + 3 * radius**2) / 12,
+                mass_kg * radius_squared / 2,
+                mass_kg * (length**2 + 3 * radius_squared) / 12,
+                mass_kg * (length**2 + 3 * radius_squared) / 12,
             )
         return LocalMass(mass_kg, self.center_m, _diagonal(inertia))
 
@@ -585,7 +597,7 @@ def component_bounds_mm(part, transform):
         return tuple(min(p[j] for p in points) for j in range(3)), tuple(
             max(p[j] for p in points) for j in range(3)
         )
-    length, radius = shape.dimensions_mm
+    length, radius = shape.dimensions_mm[:2]
     center = transform.apply((length / 2, 0, 0))
     r = transform.rotation_matrix()
     half = tuple(

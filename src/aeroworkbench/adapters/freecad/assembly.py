@@ -106,6 +106,9 @@ class PartPrototypeProxy:
         import FreeCAD as App
 
         shape = PrimitiveSubmodel.from_dict(json.loads(obj.SubmodelJSON))
+        if shape.kind == "sleeve":
+            obj.Shape = obj.RecipeResult.Shape
+            return
         d = shape.dimensions_mm
         obj.Shape = (
             Part.makeBox(*d)
@@ -114,10 +117,20 @@ class PartPrototypeProxy:
         )
 
     def onDocumentRestored(self, obj):
-        for name in ("AssemblyOwnerId", "PartDefinitionId", "SubmodelJSON"):
-            obj.setEditorMode(name, 1)
+        for name in (
+            "AssemblyOwnerId",
+            "PartDefinitionId",
+            "SubmodelJSON",
+            "RecipeFeatures",
+            "RecipeResult",
+        ):
+            if name in obj.PropertiesList:
+                obj.setEditorMode(name, 1)
         if obj.ViewObject is not None:
             obj.ViewObject.Visibility = False
+        for child in getattr(obj, "RecipeFeatures", ()):
+            if child is not None and child.ViewObject is not None:
+                child.ViewObject.Visibility = False
 
     def dumps(self):
         return None
@@ -142,8 +155,9 @@ class AssemblyRecordProxy:
 
     def onDocumentRestored(self, obj):
         self.loads(None)
-        for name in ("AssemblyJSON", "Definitions", "Instances"):
-            obj.setEditorMode(name, 1)
+        for name in ("AssemblyJSON", "Definitions", "Instances", "EngineDisplayJSON"):
+            if name in obj.PropertiesList:
+                obj.setEditorMode(name, 1)
 
 
 def _has_gui_state(path):
@@ -175,6 +189,10 @@ def _restore_headless_views(doc):
         if obj.ViewObject is not None:
             obj.ViewObject.Visibility = bool(obj.Visibility)
             restored += 1
+    if "EngineDisplayJSON" in doc.AeroAssembly.PropertiesList:
+        from .engine_display import style_display
+
+        style_display(doc, AircraftAssembly.from_json(doc.AeroAssembly.AssemblyJSON))
     return restored
 
 
@@ -232,6 +250,12 @@ def _sync(doc, assembly):
                 if role == "fuselage":
                     obj.ViewObject.Transparency = 70
         raw = json.dumps(part.submodel.to_dict(), sort_keys=True)
+        if part.submodel.kind == "sleeve":
+            _sync_sleeve(doc, obj, part, assembly.id)
+        elif "RecipeFeatures" in obj.PropertiesList:
+            raise ValidationError(
+                "Create a new definition to change sleeve recipe kind"
+            )
         if obj.SubmodelJSON != raw:
             obj.SubmodelJSON = raw
         obj.Label = part.name + " [editable definition]"
@@ -269,11 +293,120 @@ def _sync(doc, assembly):
     meta.AssemblyJSON = assembly.to_json()
     for identifier, obj in definitions.items():
         if identifier not in wanted_parts:
+            children = list(getattr(obj, "RecipeFeatures", ()))
             doc.removeObject(obj.Name)
+            for child in reversed(children):
+                doc.removeObject(child.Name)
     doc.recompute()
     for obj in current_parts:
         if obj.ViewObject is not None:
             obj.ViewObject.Visibility = False
+
+
+def _sync_sleeve(doc, obj, part, owner):
+    from aeroworkbench.domain.recipes import SleeveRecipe
+
+    from .recipes import _sleeve, _values
+
+    length, outer, inner = part.submodel.dimensions_mm
+    recipe = SleeveRecipe(outer, inner, length)
+    if "RecipeFeatures" not in obj.PropertiesList:
+        owned = []
+        params = doc.addObject("App::FeaturePython", "AssemblySleeveParameters")
+        owned.append(params)
+        for name, value in _values(recipe).items():
+            params.addProperty("App::PropertyLength", name, "Display recipe dimensions")
+            setattr(params, name, value)
+            params.setEditorMode(name, 1)
+        result = _sleeve(doc, owned, params, recipe, axis="x")
+        for child in owned:
+            _property(child, "AssemblyOwnerId", owner)
+            _property(child, "AssemblyRecipeOwnerId", part.id)
+        _property(obj, "RecipeFeatures", owned, "App::PropertyLinkList")
+        _property(obj, "RecipeResult", result, "App::PropertyLink")
+    else:
+        params = obj.RecipeFeatures[0]
+        for name, value in _values(recipe).items():
+            setattr(params, name, value)
+    for child in obj.RecipeFeatures:
+        if child.ViewObject is not None:
+            child.ViewObject.Visibility = False
+
+
+def _validate_sleeve(obj, part, owner):
+    from aeroworkbench.domain.recipes import SleeveRecipe
+
+    from .recipes import _values
+
+    owned = list(obj.RecipeFeatures)
+    if [o.TypeId for o in owned] != [
+        "App::FeaturePython",
+        "Sketcher::SketchObject",
+        "Part::Revolution",
+    ]:
+        raise ValidationError(
+            "Sleeve must retain its existing parameter/sketch/revolution graph"
+        )
+    params, sketch, result = owned
+    if any(state in ("Invalid", "Error") for child in owned for state in child.State):
+        raise ValidationError("Sleeve dependency reports an invalid recompute state")
+    if any(
+        o.AssemblyOwnerId != owner or o.AssemblyRecipeOwnerId != part.id for o in owned
+    ):
+        raise ValidationError("Sleeve recipe dependency ownership differs")
+    length, outer, inner = part.submodel.dimensions_mm
+    for name, expected in _values(SleeveRecipe(outer, inner, length)).items():
+        if abs(getattr(params, name).Value - expected) > 1e-9:
+            raise ValidationError("Sleeve graph parameters differ from submodel")
+    if (
+        obj.RecipeResult != result
+        or result.Source != sketch
+        or tuple(result.Axis) != (1.0, 0.0, 0.0)
+        or result.Base.Length > 1e-9
+        or abs(result.Angle.Value - 360) > 1e-9
+        or not result.Solid
+    ):
+        raise ValidationError("Sleeve revolution links/axis/base/angle differ")
+    if getattr(result, "AxisLink", None) and result.AxisLink[0] is not None:
+        raise ValidationError("Sleeve axis must use the declared vector")
+    expected_expressions = {
+        "Constraints.StartX": params.Name + ".InnerRadius",
+        "Constraints.Length": params.Name
+        + ".OuterRadius - "
+        + params.Name
+        + ".InnerRadius",
+        "Constraints.Width": params.Name + ".Length",
+    }
+    if dict(sketch.ExpressionEngine) != expected_expressions:
+        raise ValidationError("Sleeve sketch expression bindings differ")
+    if len(sketch.Geometry) != 4 or sketch.Placement.Base.Length > 1e-9:
+        raise ValidationError("Sleeve profile must be the declared rectangle")
+    points = [(inner, 0), (outer, 0), (outer, length), (inner, length)]
+    for edge, (a, b) in zip(sketch.Geometry, zip(points, points[1:] + points[:1])):
+        if any(
+            abs(x - y) > 1e-7
+            for x, y in zip((*edge.StartPoint, *edge.EndPoint), (*a, 0, *b, 0))
+        ):
+            raise ValidationError("Sleeve profile vertices differ")
+    # Proper half-turn maps local radius/length(u,v,0) to global(v,u,0).
+    import FreeCAD as App
+
+    for point, expected in (
+        ((1, 0, 0), (0, 1, 0)),
+        ((0, 1, 0), (1, 0, 0)),
+        ((0, 0, 1), (0, 0, -1)),
+    ):
+        actual = sketch.Placement.Rotation.multVec(App.Vector(*point))
+        if (actual - App.Vector(*expected)).Length > 1e-9:
+            raise ValidationError("Sleeve profile orientation differs")
+    if not math.isclose(
+        obj.Shape.common(result.Shape).Volume,
+        obj.Shape.Volume,
+        rel_tol=1e-8,
+        abs_tol=1e-6,
+    ):
+        raise ValidationError("Prototype differs from retained sleeve recipe result")
+    return owned
 
 
 def _world_shape(link):
@@ -294,6 +427,13 @@ def validate_native(doc, assembly):
     definitions = {o.PartDefinitionId: o for o in meta.Definitions}
     links = {o.InstanceId: o for o in meta.Instances}
     expected_names = {o.Name for o in (*meta.Definitions, *meta.Instances)}
+    for part in assembly.parts:
+        if part.submodel.kind == "sleeve":
+            try:
+                owned = _validate_sleeve(definitions[part.id], part, assembly.id)
+                expected_names.update(o.Name for o in owned)
+            except (AttributeError, KeyError, TypeError) as exc:
+                raise ValidationError("Incomplete sleeve recipe dependencies") from exc
     for obj in doc.Objects:
         if obj.Name == "AeroAssembly":
             continue

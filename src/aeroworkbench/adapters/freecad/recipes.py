@@ -261,9 +261,11 @@ def _fuselage(doc, owned, parameters, recipe):
     return cut
 
 
-def _sleeve(doc, owned, parameters, recipe):
+def _sleeve(doc, owned, parameters, recipe, *, axis="z"):
     import FreeCAD as App
 
+    if axis not in ("x", "z"):
+        raise ValidationError("Sleeve recipe supports explicit X or Z axis")
     p = parameters.Name
     sketch = _rectangle(
         doc,
@@ -275,11 +277,17 @@ def _sleeve(doc, owned, parameters, recipe):
             "startX": f"{p}.InnerRadius",
         },
         (recipe.inner_radius_mm, 0, recipe.outer_radius_mm, recipe.length_mm),
-        App.Placement(App.Vector(), App.Rotation(App.Vector(1, 0, 0), 90)),
+        App.Placement(
+            App.Vector(),
+            App.Rotation(
+                App.Vector(1, 1, 0) if axis == "x" else App.Vector(1, 0, 0),
+                180 if axis == "x" else 90,
+            ),
+        ),
     )
     result = _add(doc, owned, "Part::Revolution", "SleeveRevolution")
     result.Source = sketch
-    result.Axis = (0, 0, 1)
+    result.Axis = (1, 0, 0) if axis == "x" else (0, 0, 1)
     result.Base = (0, 0, 0)
     result.Angle = 360
     result.Solid = True

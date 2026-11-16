@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.04707512503955513,
+  "tests_run": 10,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_clearance_and_bounded_count_refusals_precede_native_geometry",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_commands_reject_implicit_operating_fields_and_bad_revision",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_default_pattern_wedge_radial_and_axial_clearance_proofs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_dimension_updates_preserve_supplied_mass_and_instance_override",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_independent_common_density_mass_and_symmetric_CG",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_manual_pose_or_definition_edit_cannot_be_silently_regenerated",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_pattern_ordinals_survive_count_edits_without_aliasing_new_definitions",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_sample_is_four_definitions_with_shared_vanes_and_missing_mass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_sleeve_has_independent_annular_volume_center_and_inertia",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_warning_pressure_stops_before_document_or_runtime_access_SYNTHETIC",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

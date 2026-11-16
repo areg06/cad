@@ -29,6 +29,7 @@ COMMANDS = (
     "Aero_ShowResults",
     "Aero_ShowCFDQuality",
     "Aero_ShowAssembly",
+    "Aero_ShowEngineDisplay",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -233,6 +234,7 @@ def register_commands():
     from .assembly_panel import show_assembly
     from .assistant_panel import show_assistant
     from .cfd_panel import show_cfd_quality
+    from .engine_display_panel import show_engine_display
     from .export_panel import show_export
     from .panel import show_panel
     from .print_panel import show_print
@@ -384,6 +386,12 @@ def register_commands():
             "Inspect illustrative rigid assemblies, mass sources, CG and inertia",
             "wing.svg",
             show_assembly,
+        ),
+        _Command(
+            "Static engine display prototype…",
+            "Edit illustrative non-operating parts; engine family unresolved",
+            "panel.svg",
+            show_engine_display,
         ),
     )
     existing = set(Gui.listCommands())
