@@ -251,3 +251,26 @@ All364 portable tests pass in development3.13.0, embedded3.13.18 and isolated
 worker3.13.0 after both features are implemented. Native saved-field regression
 replay is distinct from synthetic job-process fixtures. Static checks cover227
 Python sources and36 macros. No dependency version or host preference changed.
+
+
+## Prompt34 assembly observations
+
+The same FreeCAD27.1.0dev/Python3.13.18/Qt6.11.3 host runs three fresh console
+phases in.796/2.523/.568s, with sampled native RSS up to120,438,784B and normal
+pressure1. Demo creation/save RSS is116,146,176B; first explicit prototype mesh
+is684B/12facets/8points with shared-instance cache reuse. The prior-fixture
+baseline is not isolated model allocation or aggregate application memory.
+See [assembly evidence](assemblies.md). No runtime dependency was added.
+
+Pinned FreeCAD initializes isolated PyConfig without enabling environment-option
+processing: a delivered PYTHONDONTWRITEBYTECODE=1 alone did not apply its flag.
+An owned per-launch PYTHONUSERBASE with an exact90-byte .pth hook sets the flag
+before later startup imports. Effective initial flag/marker/site/env were observed
+in native console phases and the owned GUI startup. No bundle/global-site edit
+was made; no guarantee is inferred for pre-site imports. The native console
+attempts preserve exact preferences and strict deep vendor signature exit0.
+GUI closure/signature/preferences remain pending while the desktop is locked.
+
+All382 portable tests pass in developer3.13.0, embedded3.13.18 and worker3.13.0;
+static checks cover236Python sources/37macros. Actual GUI assembly controls and
+demo viewport memory are unrun, distinct from empty-host startup observations.

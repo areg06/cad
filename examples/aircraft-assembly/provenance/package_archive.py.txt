@@ -1,0 +1,356 @@
+"""I/O-only native assembly retention; no app, tests, tessellation or GUI launch."""
+
+import hashlib
+import json
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/aircraft-assembly"
+MAX_BYTES = 64 * 1024 * 1024
+MAX_FILES = 1024
+HOOK_SHA256 = "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+PLAN03 = "a20497e3252e722eb68f2045edaa76227d02d899212c79e013da92b97a730924"
+
+
+def meta(path):
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_size > 8 * 1024 * 1024:
+        raise ValueError("Regular bounded archive source required")
+    return {"bytes": info.st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "mode": stat.S_IMODE(info.st_mode)}
+
+
+def load(path):
+    if path.is_symlink() or path.stat().st_size > 2_000_000:
+        raise ValueError("Regular bounded JSON evidence required")
+    return json.loads(path.read_text())
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n")
+
+
+copies, excluded = [], []
+
+
+def add(source, target):
+    source = ROOT / source
+    copies.append((source, Path(target), meta(source)))
+
+
+def tree(source, target):
+    source = ROOT / source
+    for path in sorted(source.rglob("*")):
+        if path.is_symlink():
+            raise ValueError("Linked archive source refused")
+        if path.is_dir():
+            continue
+        relative = path.relative_to(source)
+        reason = None
+        if path.name.startswith("private-global-preferences") and path.suffix == ".cfg":
+            reason = "private global preference backup; contents never read/copied"
+        elif path.name.endswith((".user.cfg", ".system.cfg")) or path.name in {"user.cfg", "system.cfg"}:
+            reason = "reproducible generated profile; contents not read/copied"
+        elif any(part.endswith("-python-userbase") for part in relative.parts):
+            if path.name != "00_awb_bytecode.pth":
+                reason = "unrelated scoped userbase content excluded"
+            elif meta(path)["sha256"] != HOOK_SHA256:
+                raise ValueError("Unexpected launch hook bytes")
+        if reason:
+            excluded.append({"source": str(path.relative_to(ROOT)), "reason": reason})
+            continue
+        add(path.relative_to(ROOT), Path(target) / relative)
+
+
+for source, target in (
+    ("tmp/prompt34/native-01", "attempts/native-01"),
+    ("tmp/prompt34/native-02", "attempts/native-02"),
+    ("tmp/prompt34/native-03", "attempts/native-03"),
+    ("benchmarks/assembly", "registration/assembly"),
+    ("benchmarks/assembly-execution-01", "registration/execution-01"),
+    ("benchmarks/assembly-execution-02", "registration/execution-02"),
+    ("benchmarks/assembly-execution-03", "registration/execution-03"),
+):
+    tree(source, target)
+add("tmp/prompt34/package_archive.py", "provenance/package_archive.py.txt")
+if OUT.exists() or len(copies) > MAX_FILES or sum(m["bytes"] for _, _, m in copies) > MAX_BYTES:
+    raise ValueError("Fresh archive within64MiB/1024 files required")
+if len({str(t) for _, t, _ in copies}) != len(copies):
+    raise ValueError("Duplicate archive path")
+OUT.mkdir(parents=True)
+for source, target, before in copies:
+    if meta(source) != before:
+        raise ValueError("Source changed before copy")
+    destination = OUT / target
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, destination)
+    if meta(destination) != before:
+        raise ValueError("Copy differs from source bytes or mode")
+
+# Pure recorded-JSON replay only. No persisted process is queried or signalled.
+attempts = []
+for index in (1, 2, 3):
+    folder = OUT / f"attempts/native-0{index}"
+    record = load(folder / "run.json")
+    if record["source_before"] != record["source_after"] or not record["source_unchanged"]:
+        raise ValueError("Native source fence did not pass")
+    for source, checksum in record["source_before"].items():
+        if meta(folder / "execution-source" / (source + ".txt"))["sha256"] != checksum:
+            raise ValueError("Historical frozen source differs from execution fence")
+    if record["preferences_before"] != record["preferences_after"]:
+        raise ValueError("Recorded preference preservation mismatch")
+    if any(record[k]["exit_code"] != 0 for k in ("vendor_signature_before", "vendor_signature_after")):
+        raise ValueError("Recorded vendor seal closure did not pass")
+    phases = []
+    for phase in record["runs"]:
+        absence = phase["fresh_absence_queries"]
+        if (not phase["owned_process_and_group_absent"] or len(absence) != 2
+                or any(q["exit_code"] != 1 or q["stdout"] or q["stderr"] for q in absence)):
+            raise ValueError("Recorded fresh process/group absence did not pass")
+        phases.append({"phase": phase["phase"], "status": phase["status"],
+                       "pid": phase["pid"], "native_exit_code": phase["exit_code"],
+                       "elapsed_s": phase["elapsed_s"],
+                       "recorded_fresh_pid_and_group_absent": True})
+    expected = "PASS" if index == 3 else "FAIL"
+    if record["status"] != expected:
+        raise ValueError("Original native attempt outcome changed")
+    attempts.append({"attempt": f"native-0{index}", "status": expected,
+                     "source_fence": "PASS", "preferences_preserved": True,
+                     "recorded_vendor_signature_before_after_exit": [0, 0], "phases": phases})
+
+native = OUT / "attempts/native-03"
+bootstrap = load(native / "bootstrap-result.json")
+created = load(native / "create-result.json")
+reopened = load(native / "reopen-result.json")
+for name, data in (("bootstrap", bootstrap), ("create", created), ("reopen", reopened)):
+    if (data["status"] != "PASS" or data["phase"] != name
+            or data["initial_dont_write_bytecode"] is not True
+            or data["dont_write_bytecode"] is not True
+            or data["launch_env_no_bytecode_value"] != "1"
+            or data["scoped_hook_marker"] != "assembly_launch_v1"):
+        raise ValueError("Recorded launch bootstrap was not effective")
+    if "python3.13/site-packages" not in data["actual_user_site"]:
+        raise ValueError("Observed scoped Python site record missing")
+selection = load(OUT / "registration/assembly/selection.json")
+expected = selection["native_density_compound"]
+measured = created["two_mass_native_compound"]
+if abs(measured["mass_kg"] - expected["expected_M_kg"]) > 1e-9:
+    raise ValueError("Recorded compound mass fixture differs")
+for observed, target in zip(measured["CG_CAD_mm"], expected["expected_CG_CAD_mm"]):
+    if abs(observed - target) > 1e-6:
+        raise ValueError("Recorded compound CG fixture differs")
+signs = [1, -1, -1]
+native_I = measured["inertia_CAD_from_native_solids_kg_m2"]
+for i in range(3):
+    for j in range(3):
+        target = signs[i] * expected["expected_I_CG_FRD_kg_m2"][i][j] * signs[j]
+        if abs(native_I[i][j] - target) > 1e-12 + 1e-8 * abs(target):
+            raise ValueError("Recorded per-solid native tensor fixture differs")
+clearance = created["clearances"]
+policy = selection["native_clearance_fixture"]
+for index, item in enumerate(clearance):
+    if (item["classification"] != policy["classifications"][index]
+            or abs(item["minimum_distance_mm"] - policy["expected_distance_mm"][index]) > 1e-6
+            or abs(item["common_volume_mm3"] - policy["expected_common_volume_mm3"][index]) > 1e-5):
+        raise ValueError("Recorded native clearance fixture differs")
+if len(clearance) != 3:
+    raise ValueError("All registered clearance observations required")
+pair_proofs = []
+models = []
+for stem, result_key, result in (("illustrative-aircraft", "baseline_native_sha256", created),
+                                  ("edited-aircraft", "edited_native_sha256", reopened)):
+    sidecar = load(native / (stem + ".awb-assembly.json"))
+    binary_file = native / (stem + ".FCStd")
+    checksum = meta(binary_file)["sha256"]
+    if (sidecar["native_filename"] != binary_file.name or sidecar["native_sha256"] != checksum
+            or result[result_key] != checksum or sidecar["schema_version"] != 1
+            or sidecar["assembly"]["schema_version"] != 1
+            or sidecar["assembly"]["frame"] != "aircraft_frd"):
+        raise ValueError("Native/JSON model pair binding mismatch")
+    models.append(sidecar["assembly"])
+    pair_proofs.append({"native": binary_file.name, "native_sha256": checksum,
+                        "sidecar": stem + ".awb-assembly.json",
+                        "sidecar_sha256": meta(native / (stem + ".awb-assembly.json"))["sha256"]})
+if models[0] != load(native / "baseline-model.json") or models[0] != created["baseline_model"]:
+    raise ValueError("Original model JSON identity differs")
+if (models[0]["id"] != models[1]["id"]
+        or {i["id"] for i in models[0]["instances"]} != {i["id"] for i in models[1]["instances"]}
+        or not {p["id"] for p in models[0]["parts"]} <= {p["id"] for p in models[1]["parts"]}):
+    raise ValueError("Saved model identities were not preserved")
+if len(models[0]["parts"]) != 7 or len(models[1]["parts"]) != 8 or len(models[1]["instances"]) != 10:
+    raise ValueError("Shared/independent edit counts differ")
+if reopened["final_validation"]["status"] != "PASS":
+    raise ValueError("Recorded fresh reopen validation missing")
+if meta(OUT / "registration/execution-03/execution-plan.json")["sha256"] != PLAN03:
+    raise ValueError("Actual native03 plan pin differs")
+
+verification = {
+    "schema_version": 1, "status": "PASS_RETENTION_AND_RECORDED_JSON_REPLAY",
+    "attempts": attempts, "native03_phases_pass": [x["phase"] for x in attempts[2]["phases"]],
+    "recorded_native03_owned_pids_absent": [x["pid"] for x in attempts[2]["phases"]],
+    "process_requery_performed_by_packaging": False, "signals_sent": False,
+    "new_native_actions": 0, "new_tests": 0,
+    "observed_launch_bootstrap": {"environment_no_bytecode": "1", "initial_and_effective_flag": True,
+                                    "hook_marker": "assembly_launch_v1", "site_scope": "owned per-phase userbase"},
+    "native_pair_bindings": pair_proofs, "model_identity_preserved": True,
+    "known_fixture": {"mass_kg": measured["mass_kg"], "expected_CG_FRD_m": [.4, 1.2, 0],
+                      "measured_CG_CAD_mm": measured["CG_CAD_mm"],
+                      "tensor_method": measured["tensor_method"]},
+    "clearance_distance_mm": [x["minimum_distance_mm"] for x in clearance],
+    "clearance_common_volume_mm3": [x["common_volume_mm3"] for x in clearance],
+    "demo_memory": created["demo_memory"], "lazy_tessellation": created["lazy_tessellation"],
+    "native03_source_fence_and_recorded_preservation": "PASS",
+    "gui_observation": "Separate Terra evidence pending; none copied/claimed by this archive snapshot",
+    "physical_validation": "not_validated",
+}
+save(OUT / "verification.json", verification)
+copy_proof = {
+    "schema_version": 1, "status": "PASS", "all_source_bytes_modes_before_after_unchanged": True,
+    "all_copies_match_source": True,
+    "copied_files": [{"source": str(s.relative_to(ROOT)), "destination": str(t), **m} for s, t, m in copies],
+    "copy_file_count": len(copies), "copy_bytes": sum(m["bytes"] for _, _, m in copies),
+    "privacy_exclusions_without_reading_contents": excluded,
+    "safe_launch_pth_sha256": HOOK_SHA256,
+    "scope": "No private preference contents or generated user/system cfg, unrelated userbase/cache, GUI copies or third-party papers retained.",
+}
+save(OUT / "copy-proof.json", copy_proof)
+
+readme = '''# Aircraft assembly native evidence archive
+
+**Native attempt03 console/API gate: PASS.** The earlier bootstrap/API failures
+remain FAIL and are preserved. This snapshot contains no manual GUI observation;
+Terra's GUI evidence and GUI memory measurement are separate and pending here.
+Nothing is represented as a flight-ready design or physical mass validation.
+
+## Attempts and model files
+
+- [native-01](attempts/native-01/run.json): guard FAIL before geometry/add-on
+  imports because `sys.dont_write_bytecode` was false. Native exit0 does not
+  establish macro success. A false flag alone did not prove environment delivery
+  failed; the distinction is preserved in the registered correction.
+- [native-02](attempts/native-02/run.json): observed scoped bootstrap PASS;
+  create FAIL on unsupported `Compound.CenterOfMass`. No full fixture gate.
+- [native-03](attempts/native-03/run.json): bootstrap, create/save, then a fresh
+  process reopen/edit/SaveAs/reopen all PASS under registered plan03.
+
+The actual baseline pair is
+[illustrative-aircraft.FCStd](attempts/native-03/illustrative-aircraft.FCStd) and
+[its assembly record](attempts/native-03/illustrative-aircraft.awb-assembly.json).
+The edited pair is [edited-aircraft.FCStd](attempts/native-03/edited-aircraft.FCStd)
+and [its assembly record](attempts/native-03/edited-aircraft.awb-assembly.json).
+`baseline-model.json` and recorded creation/reopen results bind their exact hashes
+and model identities. The baseline has seven editable definitions and ten physical
+instances, shared engines and an independent payload clone. Its sensor mass is
+missing and full mass/CG/inertia are unavailable. After explicitly assigning an
+illustrative sensor mass, shared-engine and independent-engine edits demonstrate
+mass/CG changes. The edited model retains ten instance UUIDs and adds a distinct
+eighth definition. All old model/source bytes remain unchanged.
+
+## Native independent fixtures
+
+The common-density two-box fixture uses 200×100×100 mm and 300×100×100 mm boxes,
+density1000 kg/m³, with masses2 and3 kg. Native kernel aggregate volume/CG gives
+M≈5 kg and CG_FRD=(0.4,1.2,0) m, or CAD=(400,−1200,0) mm. Its FRD central
+inertia is `[[4.8+1/120,2.4,0],[2.4,1.2+1/30,0],[0,0,6+1/30]] kg·m²`,
+consistent with independent closed-form primitive and parallel-axis results.
+The separately recorded rotated corner-box CG/tensor check passes too.
+
+The [mandatory API erratum](registration/assembly/native-api-erratum.json)
+preserves the actual failed Compound API assumption. Compound exposes aggregate
+Volume and CenterOfGravity; physical CG from this route is valid for the selected
+equal density. There is no aggregate Compound tensor getter. Actual world Solid
+central tensors are measured separately and assembled by an independent macro
+parallel-axis sum, then compared to the unchanged analytic/domain answers.
+
+Native unit-mass prototype geometry audits are distinct from physical component
+masses. Uniform-density or explicit uniform-solid mass distributions are stated
+assumptions; unit-mass kernel audits never fill missing mass. No measured aircraft
+inertia, printed-material allowable or airworthiness follows.
+
+| Explicit 100 mm cube pair | Minimum distance (mm) | Common volume (mm³) |
+|---|---:|---:|
+| Separated | 10 | 0 |
+| Touching / within tolerance | 0 | 0 |
+| Overlapping | 0 | ≈100000 |
+
+These are bounded, explicit supported-solid pair checks, not an automatic large
+assembly scan. The native kernel may use internal threads.
+
+## Memory, lazy cache and preservation
+
+Observed console/API demo RSS was115,408,896 B before creation and116,146,176 B
+after creation/save. Before explicit tessellation, the add-on cache was empty.
+One requested wing prototype produced684 B,12 facets and8 points; the shared
+instance reused it, with one total build. RSS after that first mesh was119,914,496 B.
+Viewport display tessellation is separate from this add-on lazy cache. These
+measurements do not establish large-assembly or GUI memory capacity.
+
+Actual scoped startup `.pth` bytes are retained with their observed hash and
+site paths. Native03 records delivered environment value1, initial/effective
+no-bytecode flagsTrue and the scoped marker before geometry. No new startup
+probe was run during packaging. Global user-site and vendor files were not
+modified by this per-launch hook.
+
+All three native03 recorded PIDs/groups (77515,77518,77521) were freshly queried
+absent after their phases. This archive validates those **recorded** queries;
+it does not signal or kill persisted PIDs, run a new query, or claim current GUI
+closure. Every native attempt records source-fence equality, unchanged preference
+hash/mode and strict deep vendor signature exit0 before/after. Current GUI
+preservation/closure remains a separate root/Terra responsibility.
+
+## Privacy and integrity
+
+Private global-preference backup contents and all generated `*.user.cfg` /
+`*.system.cfg` files are deliberately excluded, without reading their contents.
+Generated profiles are reproducible from the frozen helper. Only the exact
+90-byte launch `.pth` files are retained from scoped userbase directories;
+unrelated userbase/cache content is excluded. Logs/results may retain historical
+profile paths and preference digests, never the private configuration contents.
+No in-progress GUI folder is copied.
+
+[Registration](registration/) retains the selected source/fixture/frame/API
+records and all three native plans. Every attempt includes original logs,
+monitors/results/run record and exact historical execution-source `.txt` copies.
+The archive does not launch native apps, CAD, tests, plots or tessellation.
+[verification.json](verification.json) records bounded JSON/hash replay;
+[copy-proof.json](copy-proof.json) binds every retained source before/after,
+copy bytes/modes and privacy exclusions. [inventory.json](inventory.json) hashes
+all files except itself. A final root guide and GUI evidence can be added later,
+preserving this pre-GUI manifest as history.
+'''
+(OUT / "README.md").write_text(readme)
+for source, _, before in copies:
+    if meta(source) != before:
+        raise ValueError("Source changed during I/O-only archive")
+files = {str(p.relative_to(OUT)): meta(p) for p in sorted(OUT.rglob("*")) if p.is_file()}
+if len(files) > MAX_FILES or sum(m["bytes"] for m in files.values()) > MAX_BYTES:
+    raise ValueError("Final archive exceeds64MiB/1024 files")
+inventory = {"schema_version": 1, "kind": "assembly native archive before separate GUI integration",
+             "self_excluded": "inventory.json", "files": files,
+             "file_count": len(files), "bytes": sum(m["bytes"] for m in files.values()),
+             "physical_validation": "not_validated"}
+save(OUT / "inventory.json", inventory)
+for name, expected in files.items():
+    if meta(OUT / name) != expected:
+        raise ValueError("Final inventory mismatch")
+evidence = {
+    "schema_version": 1, "status": "PASS_RETENTION_AND_RECORDED_JSON_REPLAY",
+    "archive": str(OUT.relative_to(ROOT)), "new_native_actions": 0, "new_tests": 0,
+    "copy_file_count": len(copies), "privacy_exclusion_count": len(excluded),
+    "private_configuration_contents_copied": False,
+    "safe_pth_files_retained": sum(t.suffix == ".pth" for _, t, _ in copies),
+    "source_before_after_and_copy_hashes_modes": "PASS",
+    "inventory": meta(OUT / "inventory.json"), "file_count_excluding_inventory": len(files),
+    "bytes_excluding_inventory": inventory["bytes"], "total_files": len(files) + 1,
+    "total_bytes": inventory["bytes"] + (OUT / "inventory.json").stat().st_size,
+    "attempts": attempts, "native_pairs": pair_proofs,
+    "plan03_sha256": PLAN03, "readme": meta(OUT / "README.md"),
+    "verification": meta(OUT / "verification.json"), "copy_proof": meta(OUT / "copy-proof.json"),
+    "gui_observation_and_gui_memory": "Separate pending evidence; no manual GUI PASS claimed here",
+    "physical_validation": "not_validated",
+}
+save(ROOT / "docs/evidence/prompt34-artifacts.json", evidence)
+print(json.dumps({k: evidence[k] for k in ("status", "total_files", "total_bytes", "inventory", "privacy_exclusion_count", "safe_pth_files_retained")}, indent=2))

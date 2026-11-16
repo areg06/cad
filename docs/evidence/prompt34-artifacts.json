@@ -1,0 +1,139 @@
+{
+  "archive": "examples/aircraft-assembly",
+  "attempts": [
+    {
+      "attempt": "native-01",
+      "phases": [
+        {
+          "elapsed_s": 0.6947244590846822,
+          "native_exit_code": 0,
+          "phase": "create",
+          "pid": 76919,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "FAIL"
+        }
+      ],
+      "preferences_preserved": true,
+      "recorded_vendor_signature_before_after_exit": [
+        0,
+        0
+      ],
+      "source_fence": "PASS",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "native-02",
+      "phases": [
+        {
+          "elapsed_s": 1.0159554170677438,
+          "native_exit_code": 0,
+          "phase": "bootstrap",
+          "pid": 77240,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "PASS"
+        },
+        {
+          "elapsed_s": 0.4450461670057848,
+          "native_exit_code": 0,
+          "phase": "create",
+          "pid": 77243,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "FAIL"
+        }
+      ],
+      "preferences_preserved": true,
+      "recorded_vendor_signature_before_after_exit": [
+        0,
+        0
+      ],
+      "source_fence": "PASS",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "native-03",
+      "phases": [
+        {
+          "elapsed_s": 0.7959182909689844,
+          "native_exit_code": 0,
+          "phase": "bootstrap",
+          "pid": 77515,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "PASS"
+        },
+        {
+          "elapsed_s": 2.522548791952431,
+          "native_exit_code": 0,
+          "phase": "create",
+          "pid": 77518,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "PASS"
+        },
+        {
+          "elapsed_s": 0.5678598750382662,
+          "native_exit_code": 0,
+          "phase": "reopen",
+          "pid": 77521,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "PASS"
+        }
+      ],
+      "preferences_preserved": true,
+      "recorded_vendor_signature_before_after_exit": [
+        0,
+        0
+      ],
+      "source_fence": "PASS",
+      "status": "PASS"
+    }
+  ],
+  "bytes_excluding_inventory": 983090,
+  "copy_file_count": 126,
+  "copy_proof": {
+    "bytes": 42686,
+    "mode": 420,
+    "sha256": "dec725c3c43670e41778f07c7890ba5dfce5a9273776951164930ebd54859fd0"
+  },
+  "file_count_excluding_inventory": 129,
+  "gui_observation_and_gui_memory": "Separate pending evidence; no manual GUI PASS claimed here",
+  "inventory": {
+    "bytes": 26668,
+    "mode": 420,
+    "sha256": "8d7e9b76d613cf9843ccdc1ec128247cc01f8fd8b5f1156dff6c912f65f565c9"
+  },
+  "native_pairs": [
+    {
+      "native": "illustrative-aircraft.FCStd",
+      "native_sha256": "dfb692f5c4729dcb54096ee295d1873febd59e6b844214e30f0a73aae739fd3e",
+      "sidecar": "illustrative-aircraft.awb-assembly.json",
+      "sidecar_sha256": "44004c166488057d74a9a5d5798171df3bfbee7284c557e4b897278c40b56a75"
+    },
+    {
+      "native": "edited-aircraft.FCStd",
+      "native_sha256": "dce72be1c1024a3cde000adb7e38443755ac203f1a30e708ddeb33a1330af2c4",
+      "sidecar": "edited-aircraft.awb-assembly.json",
+      "sidecar_sha256": "7f5e0c8e6e1330f10f339800812ad3f1f0eafafd100868fc25aefe52192d863b"
+    }
+  ],
+  "new_native_actions": 0,
+  "new_tests": 0,
+  "physical_validation": "not_validated",
+  "plan03_sha256": "a20497e3252e722eb68f2045edaa76227d02d899212c79e013da92b97a730924",
+  "privacy_exclusion_count": 15,
+  "private_configuration_contents_copied": false,
+  "readme": {
+    "bytes": 6024,
+    "mode": 420,
+    "sha256": "789ec108cdf3b16c19c1fc9d80bccf6750ce25b758b18f52d20797eb2a0eeb5a"
+  },
+  "safe_pth_files_retained": 10,
+  "schema_version": 1,
+  "source_before_after_and_copy_hashes_modes": "PASS",
+  "status": "PASS_RETENTION_AND_RECORDED_JSON_REPLAY",
+  "total_bytes": 1009758,
+  "total_files": 130,
+  "verification": {
+    "bytes": 6932,
+    "mode": 420,
+    "sha256": "887496b0ccfc0429b94021626cd92ad7f39db020c5c7850a8c7698058c5cc4a7"
+  }
+}

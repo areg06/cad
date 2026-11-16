@@ -1,0 +1,177 @@
+"""Actual native assembly integration. GUI observation is a separate check."""
+
+import json
+import math
+import os
+import sys
+import traceback
+from dataclasses import replace
+from pathlib import Path
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+work = Path(os.environ["AWB_WORK_DIR"])
+phase = os.environ["AWB_PHASE"]
+report = {"status": "FAIL", "kind": "actual native FreeCAD console/API; no manual GUI observation",
+    "phase": phase, "pid": os.getpid(), "dont_write_bytecode": sys.dont_write_bytecode, "checks": []}
+owned = []
+
+try:
+    assert sys.dont_write_bytecode, "Direct no-bytecode environment not delivered"
+    import Part
+    import FreeCAD as App
+    assert not App.GuiUp, "This phase is console/API; GUI is separately observed by Terra"
+    from aeroworkbench.adapters.assembly_store import native_digest, sidecar_path
+    from aeroworkbench.adapters.freecad.assembly import _world_shape, validate_native
+    from aeroworkbench.adapters.freecad.host import diagnostics
+    from aeroworkbench.adapters.freecad.service import create_dispatcher
+    from aeroworkbench.adapters.process_metrics import own_process_memory
+    from aeroworkbench.commands.assembly import (
+        CheckAssemblyClearance, CreateAircraftDemo, CreateAssembly, GetAssemblyState,
+        MakeInstanceIndependent, OpenAssembly, SaveAssembly, TessellateAssemblyPart,
+        UpdateAssembly,
+    )
+    from aeroworkbench.domain.assembly import AircraftAssembly, ComponentInstance, MassInput, PartDefinition, PrimitiveSubmodel
+    from aeroworkbench.domain.frames import Transform
+    from aeroworkbench.domain.validation import new_id
+
+    assert not App.listDocuments(), "Acceptance process must start without documents"
+    service = create_dispatcher();report["host"] = diagnostics();report["memory_start"] = own_process_memory()
+    def execute(request):
+        result = service.execute(request)
+        assert result.status == "ok", result.to_dict()
+        return result.data
+    def state():return execute(GetAssemblyState())
+    def model():return AircraftAssembly.from_dict(state().assembly)
+    def close(doc):
+        name = doc.Name
+        App.closeDocument(name)
+        if name in owned:owned.remove(name)
+    def nearly(a,b,atol=1e-9):assert abs(a-b) <= atol,(a,b,atol)
+    def tensor_close(actual,expected):
+        for row,target in zip(actual,expected):
+            for a,b in zip(row,target):nearly(a,b,1e-12+abs(b)*1e-8)
+    def new_model(candidate):
+        outcome = execute(CreateAssembly(candidate));owned.append(App.ActiveDocument.Name);return outcome
+
+    baseline = work / "illustrative-aircraft.FCStd"
+    if phase == "create":
+        # Native volume integration of a heterogeneous-size, common-density
+        # compound is independent of the domain mass aggregation implementation.
+        p1 = PartDefinition(new_id(), "2kg density box", PrimitiveSubmodel("box", (200,100,100)), MassInput("density",1000,"mathematical common density kg/m^3"))
+        p2 = PartDefinition(new_id(), "3kg density box", PrimitiveSubmodel("box", (300,100,100)), p1.mass)
+        i1 = ComponentInstance(new_id(),"First mass",p1.id,"payload",Transform((900,-50,-50)))
+        i2 = ComponentInstance(new_id(),"Second mass",p2.id,"payload",Transform((-150,1950,-50)))
+        candidate = AircraftAssembly(parts=(p1,p2),instances=(i1,i2),note="Independent two-mass density fixture, not aircraft hardware")
+        outcome = new_model(candidate);doc=App.ActiveDocument
+        compound=Part.makeCompound([_world_shape(o) for o in doc.AeroAssembly.Instances])
+        mass=compound.Volume*1e-9*1000;cg=compound.CenterOfMass
+        nearly(mass,5)
+        for a,b in zip((cg.x,cg.y,cg.z),(400,-1200,0)):nearly(a,b,1e-6)
+        native_tensor=[[getattr(compound.MatrixOfInertia,f"A{i+1}{j+1}")*1000*1e-15 for j in range(3)] for i in range(3)]
+        expected_cad=[[4.8+1/120,-2.4,0],[-2.4,1.2+1/30,0],[0,0,6+1/30]]
+        tensor_close(native_tensor,expected_cad)
+        expected_frd=[[4.8+1/120,2.4,0],[2.4,1.2+1/30,0],[0,0,6+1/30]]
+        tensor_close(outcome.mass_balance["inertia_about_CG_kg_m2"],expected_frd)
+        report["two_mass_native_compound"]={"mass_kg":mass,"CG_CAD_mm":[cg.x,cg.y,cg.z],"inertia_CAD_kg_m2":native_tensor}
+        report["checks"].append("two-density-mass native compound matches independently expected M/CG/inertia in both frames")
+        close(doc)
+
+        # Non-right-angle rotation with a nonzero local CG, sourced density.
+        part=PartDefinition(new_id(),"Rotated density box",PrimitiveSubmodel("box",(20,40,60)),MassInput("density",250,"chosen reference density kg/m^3"))
+        inst=ComponentInstance(new_id(),"Rotated box",part.id,"payload",Transform((40,-40,20),yaw_deg=math.degrees(math.atan2(.8,.6))))
+        outcome=new_model(AircraftAssembly(parts=(part,),instances=(inst,)))
+        shape=_world_shape(App.ActiveDocument.AeroAssembly.Instances[0]);cg=shape.CenterOfMass
+        for a,b in zip((cg.x,cg.y,cg.z),(30,20,-50)):nearly(a,b,1e-7)
+        tensor=[[getattr(shape.MatrixOfInertia,f"A{i+1}{j+1}")*250*1e-15 for j in range(3)] for i in range(3)]
+        tensor_close(tensor,[[4.432e-6,-5.76e-7,0],[-5.76e-7,4.768e-6,0],[0,0,2e-6]])
+        report["checks"].append("rotated corner box native CG/central tensor match source-independent expected values")
+        close(App.ActiveDocument)
+
+        part=PartDefinition(new_id(),"Clearance cube",PrimitiveSubmodel("box",(100,100,100)),MassInput("explicit_mass",1,"illustrative geometric fixture"))
+        first=ComponentInstance(new_id(),"Fixed cube",part.id,"payload")
+        second=ComponentInstance(new_id(),"Moved cube",part.id,"payload",Transform((110,0,0)))
+        candidate=AircraftAssembly(parts=(part,),instances=(first,second));new_model(candidate)
+        report["clearances"]=[]
+        for shift,classification,distance,volume in ((110,"SEPARATED",10,0),(100,"TOUCH_OR_WITHIN_TOLERANCE",0,0),(90,"OVERLAP",0,100000)):
+            current=model()
+            if shift != 110:
+                moved=current.revise(instances=tuple(replace(i,transform=Transform((shift,0,0))) if i.id==second.id else i for i in current.instances))
+                execute(UpdateAssembly(moved,current.revision_id))
+            clearance=execute(CheckAssemblyClearance(first.id,second.id,expected_revision=model().revision_id)).details["clearance"]
+            assert clearance["classification"]==classification,clearance
+            nearly(clearance["minimum_distance_mm"],distance,1e-6);nearly(clearance["common_volume_mm3"],volume,1e-5)
+            report["clearances"].append(clearance)
+        report["checks"].append("actual supported-shape separated/touching/overlap distances and common volumes")
+        close(App.ActiveDocument)
+
+        before=own_process_memory();outcome=execute(CreateAircraftDemo());doc=App.ActiveDocument;owned.append(doc.Name)
+        current=AircraftAssembly.from_dict(outcome.assembly)
+        assert (len(current.parts),len(current.instances))==(7,10)
+        assert outcome.mass_balance["total_mass_kg"] is None
+        nearly(outcome.mass_balance["known_mass_kg"],1.55)
+        assert [m["name"] for m in outcome.mass_balance["missing"]]==["sensor-missing-mass"]
+        assert outcome.details["explicit_mesh_builds"]==0
+        execute(SaveAssembly(str(baseline),current.revision_id))
+        report["baseline_native_sha256"]=native_digest(baseline)
+        report["baseline_model"]=current.to_dict()
+        report["demo_memory"]={"before":before,"after_creation_and_save":own_process_memory(),"native_objects":len(doc.Objects),"definitions":7,"instances":10}
+        wings=[i for i in current.instances if i.role=="wing"]
+        first_mesh=execute(TessellateAssemblyPart(wings[0].id,expected_revision=current.revision_id)).details["tessellation"]
+        shared_mesh=execute(TessellateAssemblyPart(wings[1].id,expected_revision=current.revision_id)).details["tessellation"]
+        assert not first_mesh["cache_hit"] and shared_mesh["cache_hit"]
+        assert state().details["explicit_mesh_builds"]==1
+        report["lazy_tessellation"]={"before_explicit_request":0,"first":first_mesh,"shared_instance":shared_mesh,"builds_after":1}
+        report["checks"].append("demo missing inputs visible,7editable definitions/10physical instances, one requested shared-prototype mesh")
+        close(doc)
+    elif phase == "reopen":
+        before_hash=native_digest(baseline);before_record=sidecar_path(baseline).read_bytes()
+        outcome=execute(OpenAssembly(str(baseline)));doc=App.ActiveDocument;owned.append(doc.Name)
+        saved=AircraftAssembly.from_json(Path(os.environ["AWB_BASELINE_MODEL"]).read_text())
+        current=AircraftAssembly.from_dict(outcome.assembly);assert current==saved
+        assert outcome.details["explicit_mesh_builds"]==0 and outcome.details["explicit_mesh_cache_entries"]==0
+        source_ids={i.name:(i.id,i.part_id) for i in current.instances}
+        sensor=next(i for i in current.instances if i.name=="sensor-missing-mass")
+        filled=current.revise(parts=tuple(replace(p,mass=MassInput("explicit_mass",.015,"ILLUSTRATIVE sensor assumption; no measurement")) if p.id==sensor.part_id else p for p in current.parts))
+        outcome=execute(UpdateAssembly(filled,current.revision_id));current=filled
+        nearly(outcome.mass_balance["total_mass_kg"],1.565)
+        for a,b in zip(outcome.mass_balance["center_of_gravity_m"],(.0255/1.565,0,-.0116/1.565)):nearly(a,b)
+        report["filled_sensor_mass_balance"]=outcome.mass_balance
+        engine=next(i for i in current.instances if i.name=="engine-left")
+        changed=current.revise(parts=tuple(replace(p,mass=MassInput("explicit_mass",.10,"ILLUSTRATIVE shared engine mass update")) if p.id==engine.part_id else p for p in current.parts))
+        outcome=execute(UpdateAssembly(changed,current.revision_id));current=changed
+        nearly(outcome.mass_balance["total_mass_kg"],1.585)
+        for a,b in zip(outcome.mass_balance["center_of_gravity_m"],(.0345/1.585,0,-.0116/1.585)):nearly(a,b)
+        assert {i.name:(i.id,i.part_id) for i in current.instances}==source_ids
+        report["shared_engine_mass_balance"]=outcome.mass_balance
+        right=next(i for i in current.instances if i.name=="engine-right")
+        execute(MakeInstanceIndependent(right.id,current.revision_id));current=model()
+        independent=next(i for i in current.instances if i.id==right.id)
+        assert independent.part_id!=engine.part_id
+        changed=current.revise(parts=tuple(replace(p,mass=MassInput("explicit_mass",.12,"ILLUSTRATIVE independent right engine mass")) if p.id==independent.part_id else p for p in current.parts))
+        outcome=execute(UpdateAssembly(changed,current.revision_id));current=changed
+        nearly(outcome.mass_balance["total_mass_kg"],1.605)
+        for a,b in zip(outcome.mass_balance["center_of_gravity_m"],(.0435/1.605,.0032/1.605,-.0116/1.605)):nearly(a,b)
+        report["independent_engine_mass_balance"]=outcome.mass_balance
+        target=work/"edited-aircraft.FCStd";execute(SaveAssembly(str(target),current.revision_id))
+        close(doc);outcome=execute(OpenAssembly(str(target)));doc=App.ActiveDocument;owned.append(doc.Name)
+        assert AircraftAssembly.from_dict(outcome.assembly)==current
+        assert outcome.mass_balance==report["independent_engine_mass_balance"]
+        assert native_digest(baseline)==before_hash and sidecar_path(baseline).read_bytes()==before_record
+        report["checks"].append("fresh-process baseline reopen preserves UUIDs/editable submodels/placements; source pair unchanged")
+        report["checks"].append("missing mass assignment, shared mass edit, independent clone and CG changes match independent expected answers")
+        report["checks"].append("edited SaveAs/close/reopen preserves complete assembly and mass report")
+        report["edited_native_sha256"]=native_digest(target);report["final_validation"]=validate_native(doc,current)
+        close(doc)
+    else:raise ValueError("Unknown native assembly phase")
+    report["memory_end"]=own_process_memory();report["status"]="PASS"
+except BaseException:
+    report["error"]=traceback.format_exc()[-16000:]
+finally:
+    if "App" in globals():
+        for name in owned:
+            if name in App.listDocuments():App.closeDocument(name)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
+    print("ASSEMBLY_NATIVE",phase,report["status"],flush=True)

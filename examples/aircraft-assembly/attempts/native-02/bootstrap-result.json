@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "kind": "actual native FreeCAD console/API; no manual GUI observation",
+  "phase": "bootstrap",
+  "pid": 77240,
+  "dont_write_bytecode": true,
+  "initial_dont_write_bytecode": true,
+  "launch_env_no_bytecode_value": "1",
+  "launch_userbase": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/native-02/bootstrap-python-userbase",
+  "actual_user_site": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/native-02/bootstrap-python-userbase/lib/python3.13/site-packages",
+  "scoped_hook_marker": "assembly_launch_v1",
+  "sys_no_user_site": 0,
+  "checks": [
+    "Launch-scoped user-site hook observed before macro imports; delivered env and effective flag recorded separately"
+  ],
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "memory_start": {
+    "rss_bytes": 93323264,
+    "physical_footprint_bytes": 41910992,
+    "lifetime_peak_rss_bytes": 93274112,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "document_count": 0,
+  "memory_end": {
+    "rss_bytes": 93323264,
+    "physical_footprint_bytes": 41910992,
+    "lifetime_peak_rss_bytes": 93323264,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  }
+}

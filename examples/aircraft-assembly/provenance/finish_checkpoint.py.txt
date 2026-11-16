@@ -1,0 +1,233 @@
+"""I/O-only blocked checkpoint; no CAD, tests, process queries or signals."""
+
+import hashlib
+import json
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+ARCHIVE = ROOT / "examples/aircraft-assembly"
+
+
+def meta(path):
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_size > 8 * 1024 * 1024:
+        raise ValueError("Bounded regular file required")
+    return {
+        "bytes": info.st_size,
+        "mode": stat.S_IMODE(info.st_mode),
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+    }
+
+
+def load(path):
+    meta(path)
+    return json.loads(path.read_text())
+
+
+def save(path, value):
+    if path.exists():
+        raise ValueError(f"Fresh generated record required: {path.relative_to(ROOT)}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n")
+
+
+original_inventory = load(ARCHIVE / "inventory.json")
+original_inventory_meta = meta(ARCHIVE / "inventory.json")
+for name, expected in original_inventory["files"].items():
+    if meta(ARCHIVE / name) != expected:
+        raise ValueError(f"Initial archive changed: {name}")
+
+run = load(ROOT / "tmp/prompt34/native-03/run.json")
+if run["status"] != "PASS" or run["source_before"] != run["source_after"]:
+    raise ValueError("Native record did not pass")
+for name, checksum in run["source_after"].items():
+    if meta(ROOT / name)["sha256"] != checksum:
+        raise ValueError(f"Current native execution source changed: {name}")
+
+matrix = []
+for environment in ("developer", "embedded", "worker"):
+    name = f"docs/evidence/prompt34-final-core-{environment}.json"
+    record = load(ROOT / name)
+    if record["status"] != "PASS" or record["tests_run"] != 382:
+        raise ValueError("Complete portable matrix required")
+    if any(record[key] for key in ("errors", "failures", "skipped")):
+        raise ValueError("Unexpected portable test result")
+    matrix.append({
+        "environment": environment,
+        **{key: record[key] for key in (
+            "status", "python", "tests_run", "elapsed_s", "errors", "failures", "skipped"
+        )},
+        "evidence": name,
+        "evidence_sha256": meta(ROOT / name)["sha256"],
+    })
+
+native = load(ROOT / "docs/evidence/prompt34-native-summary.json")
+static = load(ROOT / "docs/evidence/prompt34-final-static.json")
+gui = load(ROOT / "docs/evidence/prompt34-gui-01/initial-observation.json")
+lock = load(ROOT / "docs/evidence/prompt34-gui-01/lock-followup.json")
+if static["status"] != "PASS" or not lock["IOConsoleLocked"]:
+    raise ValueError("Checkpoint must match actual static and locked-state records")
+if any(phase["status"] != "PASS" for phase in native["phases"]):
+    raise ValueError("Native phase status mismatch")
+if gui["bootstrap"]["initial_dont_write_bytecode"] is not True:
+    raise ValueError("Actual GUI startup hook evidence missing")
+
+acceptance = {
+    "schema_version": 1,
+    "prompt": 34,
+    "status": "BLOCKED",
+    "prerequisite": {"prompt": 33, "status": "PASS", "commit": "804ac8a"},
+    "completion_gate": "Assembly transforms, mass, center of gravity and inertia pass independent fixture checks.",
+    "independent_fixture_gate": "PASS_PORTABLE_AND_ACTUAL_NATIVE",
+    "reason_not_advanced": "Required visual assembly/control inspection and demo GUI memory remain unrun while macOS is locked; post-quit preservation remains pending.",
+    "next_eligible_prompt": 34,
+    "native_console": {
+        "status": "PASS",
+        "execution_commit": "dc3dece",
+        "plan_sha256": "a20497e3252e722eb68f2045edaa76227d02d899212c79e013da92b97a730924",
+        "phases": [{key: phase[key] for key in (
+            "phase", "status", "pid", "elapsed_s", "process_group_absence"
+        )} for phase in native["phases"]],
+        "native_checks": [
+            "Common-density two-box native volume/CG and per-Solid kernel tensor/PAT match independent unchanged answers",
+            "Rotated corner-box native world CG and central tensor match independent fixture",
+            "Actual supported-shape separated/touching/overlap clearances",
+            "Fresh-process native open preserves UUIDs, poses and editable definitions",
+            "Sensor, shared-engine and independent-engine mass/CG updates match hand answers",
+            "Edited SaveAs/close/reopen agrees; original native/record pair unchanged",
+            "Explicit prototype tessellation lazy; shared instance cache reuse",
+        ],
+        "recorded_source_preferences_and_vendor_integrity": "PASS",
+        "current_execution_source_sha256_unchanged": True,
+        "source_file_count": len(run["source_after"]),
+        "earlier_native_attempts": {"native-01": "FAIL", "native-02": "FAIL", "native-03": "PASS"},
+        "evidence": "docs/evidence/prompt34-native-summary.json",
+    },
+    "portable_matrix": matrix,
+    "static": {key: static[key] for key in ("status", "python_files", "freecad_macro_files", "syntax_target")},
+    "gui": {
+        "status": "BLOCKED",
+        "evidence": "docs/evidence/prompt34-gui-01/lock-followup.json",
+        "observation_utc": lock["recorded_at_utc"],
+        "memory_pressure_level": lock["memory_pressure_level"],
+        "IOConsoleLocked": lock["IOConsoleLocked"],
+        "CGSSessionScreenIsLocked": lock["CGSSessionScreenIsLocked"],
+        "launch_scoped_startup_hook": "PASS_ACTUAL_GUI_STARTUP_ONLY",
+        "manual_assembly_controls": "UNRUN",
+        "demo_GUI_viewport_memory": "UNRUN",
+        "startup_macro_opened_document": False,
+        "complete_document_inventory_queried": False,
+        "owned_host_disposition": lock["host_disposition"],
+        "post_quit_preferences_and_vendor_integrity": "PENDING",
+        "remaining_actions": [
+            "Unlock desktop and inspect actual assembly, hidden prototypes and missing-mass presentation",
+            "Use native panel to assign illustrative sensor mass; observe mass1.565kg and expected CG",
+            "SaveAs/reopen the verified GUI working copy and verify identities",
+            "Measure actual demo GUI/viewport memory separately from console and idle-host baseline",
+            "Safely close owned host, preserving unknown user documents; verify exact preferences and vendor seal",
+        ],
+    },
+    "physical_validation": "not_validated",
+    "limitations": native["limitations"] + [
+        "Only editable box/X-cylinder submodels; legacy Project2 and wing/MCP tool scope unchanged",
+        "No visual GUI acceptance or current post-quit preservation is inferred from console evidence",
+    ],
+    "initial_archive_inventory": original_inventory_meta,
+    "current_archive_evidence": "docs/evidence/prompt34-artifacts-current.json",
+    "checkpoint_work": "Evidence/documentation and bounded recorded-JSON/hash replay only; no new CAD, tests, process queries or signals",
+}
+save(ROOT / "docs/evidence/prompt34-acceptance.json", acceptance)
+
+copies = []
+
+
+def copy(source, destination):
+    before = meta(source)
+    if destination.exists():
+        raise ValueError("Fresh copy destination required")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, destination)
+    if meta(source) != before or meta(destination) != before:
+        raise ValueError("Copy/source bytes or mode changed")
+    copies.append({"source": str(source.relative_to(ROOT)),
+                   "destination": str(destination.relative_to(ARCHIVE)), **before})
+
+
+copy(ARCHIVE / "inventory.json", ARCHIVE / "history/pre-gui/inventory.json")
+copy(ARCHIVE / "README.md", ARCHIVE / "history/pre-gui/README.md")
+copy(ROOT / "docs/evidence/prompt34-artifacts.json", ARCHIVE / "history/pre-gui/artifacts.json")
+for name in ("acceptance", "native-summary", "final-static", "final-core-developer", "final-core-embedded", "final-core-worker"):
+    copy(ROOT / f"docs/evidence/prompt34-{name}.json", ARCHIVE / f"checkpoint/{name}.json")
+for name in ("initial-observation.json", "lock-followup.json", "start.FCMacro"):
+    copy(ROOT / "docs/evidence/prompt34-gui-01" / name, ARCHIVE / "checkpoint/gui-01" / name)
+copy(ROOT / "docs/assemblies.md", ARCHIVE / "checkpoint/assembly-guide.md.txt")
+copy(Path(__file__), ARCHIVE / "provenance/finish_checkpoint.py.txt")
+
+with (ARCHIVE / "README.md").open("a") as stream:
+    stream.write("""
+
+## Later blocked checkpoint
+
+The preceding native archive was retained before GUI startup. Its exact README,
+inventory and artifact receipt are preserved under `history/pre-gui/`.
+The current task34 status is **BLOCKED**: native independent fixtures and all382
+portable tests in three environments PASS, while the Mac remains locked. The
+GUI startup hook itself was observed effective after pressure returned to1;
+visual assembly controls and actual demo GUI memory remain UNRUN. The owned
+host is retained ready, with post-quit preferences/vendor checks PENDING.
+
+[checkpoint/acceptance.json](checkpoint/acceptance.json) records the distinction
+and remaining steps; [GUI lock evidence](checkpoint/gui-01/lock-followup.json)
+does not establish manual acceptance. The copied guide is a source snapshot;
+its relative links refer to the original `docs/assemblies.md` location. No new
+CAD job, test, process query, signal, upload or physical action ran during this
+checkpoint packaging. Private configuration contents remain excluded.
+""")
+
+for name, expected in original_inventory["files"].items():
+    retained = ARCHIVE / ("history/pre-gui/README.md" if name == "README.md" else name)
+    if meta(retained) != expected:
+        raise ValueError(f"Original pre-GUI artifact not retained exactly: {name}")
+save(ARCHIVE / "checkpoint-copy-proof.json", {
+    "status": "PASS", "kind": "I/O-only exact source/copy hash and mode verification",
+    "original_pre_gui_files_retained_exactly": original_inventory["file_count"],
+    "pre_gui_inventory": original_inventory_meta,
+    "new_copy_count": len(copies), "copies": copies,
+    "new_native_actions": 0, "new_tests": 0, "new_process_queries": 0, "signals_sent": 0,
+    "private_configuration_contents_copied": False,
+})
+files = {str(path.relative_to(ARCHIVE)): meta(path)
+         for path in sorted(ARCHIVE.rglob("*")) if path.is_file() and path != ARCHIVE / "inventory.json"}
+inventory = {
+    "schema_version": 1,
+    "kind": "Native assembly evidence with blocked GUI checkpoint and retained original manifest",
+    "self_excluded": "inventory.json", "files": files,
+    "file_count": len(files), "bytes": sum(item["bytes"] for item in files.values()),
+    "physical_validation": "not_validated",
+}
+if len(files) > 1024 or inventory["bytes"] > 64 * 1024 * 1024:
+    raise ValueError("Archive exceeds resource policy")
+(ARCHIVE / "inventory.json").write_text(json.dumps(inventory, indent=2, sort_keys=True) + "\n")
+for name, expected in files.items():
+    if meta(ARCHIVE / name) != expected:
+        raise ValueError("Final inventory mismatch")
+current = {
+    "schema_version": 1, "status": "PASS_RETENTION_AND_RECORDED_EVIDENCE_REPLAY",
+    "task34_status": "BLOCKED", "archive": str(ARCHIVE.relative_to(ROOT)),
+    "inventory": meta(ARCHIVE / "inventory.json"),
+    "total_files": len(files) + 1,
+    "total_bytes": inventory["bytes"] + meta(ARCHIVE / "inventory.json")["bytes"],
+    "original_pre_gui_inventory_retained": original_inventory_meta,
+    "original_pre_gui_file_count": original_inventory["file_count"],
+    "new_source_copies": len(copies),
+    "current_execution_source_unchanged": True,
+    "portable_matrix": [{key: row[key] for key in ("environment", "status", "tests_run")} for row in matrix],
+    "GUI": "BLOCKED locked desktop; startup hook PASS; visual/demo memory UNRUN; post-quit checks PENDING",
+    "private_configuration_contents_copied": False,
+    "acceptance_sha256": meta(ROOT / "docs/evidence/prompt34-acceptance.json")["sha256"],
+    "new_native_actions": 0, "new_tests": 0, "new_process_queries": 0, "signals_sent": 0,
+}
+save(ROOT / "docs/evidence/prompt34-artifacts-current.json", current)
+print(json.dumps({key: current[key] for key in ("status", "task34_status", "total_files", "total_bytes", "inventory")}, indent=2))

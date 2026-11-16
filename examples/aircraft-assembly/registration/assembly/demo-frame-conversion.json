@@ -1,0 +1,1084 @@
+{
+  "schema_version": 1,
+  "status": "PROSPECTIVE_DEMO_INPUT_AND_INDEPENDENT_EXPECTED_NUMBERS; not a native result",
+  "prepared_utc": "2026-11-16T09:54:48.498975+00:00",
+  "source_proposal": "tmp/prompt34/mass-fixtures-proposal.json",
+  "source_proposal_sha256": "8129bc75ce83de6ab0e84ad521dd0b883771f397a6068c36f5ec667ccc8bf3f8",
+  "source_proposal_preserved_exactly": true,
+  "scope": "Only the physical illustrative demo is frame-converted. Generic point/cube/rotated-box mathematical fixtures retain their stated numerical coordinates; root declares their mathematical frame separately.",
+  "frame_change": {
+    "source": "cad_flu (Xforward,Yleft,Zup)",
+    "target": "aircraft_frd (Xforward,Yright,Zdown)",
+    "S": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "world_coordinates": "p_FRD=S*p_CAD",
+    "box_local_parameters": "q_CAD=S*q_coreFRD+b with b=(0,width,height), because each core box again uses0..L/0..W/0..H",
+    "cylinder_local_parameters": "q_CAD=S*q_coreFRD, b=0; circular Y/Z cross section is centered and invariant as a set",
+    "rotation": "Rcore=S*Rcad*S",
+    "translation": "tcore=S*(tcad+Rcad*b)",
+    "centroid": "c_FRD=S*c_CAD",
+    "inertia": "I_FRD=S*I_CAD*S; Ixz and Ixy change sign, Iyz does not",
+    "not_renaming": "Shape origins and placements are explicitly converted, preserving physical geometry; no frame label substitution is used."
+  },
+  "demo_input": {
+    "purpose": "Small named conceptual aircraft using supported corner-origin boxes and X-axis solid cylinders; illustrative geometry/masses, not flight-ready hardware.",
+    "coordinate_frame": "aircraft_frd",
+    "part_definition_count": 7,
+    "instance_count": 10,
+    "definitions": [
+      {
+        "definition_label": "wing-shared",
+        "shape": {
+          "kind": "box",
+          "length_width_height_m": [
+            0.25,
+            0.9,
+            0.025
+          ],
+          "local_bounds": "0..L,0..W,0..H"
+        },
+        "prototype_mass_input": {
+          "mode": "explicit_mass",
+          "mass_kg": 0.3,
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "mass_distribution": "uniform supported primitive"
+      },
+      {
+        "definition_label": "tail-shared",
+        "shape": {
+          "kind": "box",
+          "length_width_height_m": [
+            0.12,
+            0.36,
+            0.015
+          ],
+          "local_bounds": "0..L,0..W,0..H"
+        },
+        "prototype_mass_input": {
+          "mode": "explicit_mass",
+          "mass_kg": 0.06,
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "mass_distribution": "uniform supported primitive"
+      },
+      {
+        "definition_label": "fuselage-independent",
+        "shape": {
+          "kind": "box",
+          "length_width_height_m": [
+            0.75,
+            0.08,
+            0.1
+          ],
+          "local_bounds": "0..L,0..W,0..H"
+        },
+        "prototype_mass_input": {
+          "mode": "explicit_mass",
+          "mass_kg": 0.4,
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "mass_distribution": "uniform supported primitive"
+      },
+      {
+        "definition_label": "engine-shared",
+        "shape": {
+          "kind": "solid_cylinder",
+          "axis": "local+X",
+          "length_m": 0.1,
+          "radius_m": 0.03,
+          "local_bounds": "X0..L;Y/Z centered0"
+        },
+        "prototype_mass_input": {
+          "mode": "explicit_mass",
+          "mass_kg": 0.09,
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "mass_distribution": "uniform supported primitive"
+      },
+      {
+        "definition_label": "payload-original",
+        "shape": {
+          "kind": "box",
+          "length_width_height_m": [
+            0.1,
+            0.06,
+            0.04
+          ],
+          "local_bounds": "0..L,0..W,0..H"
+        },
+        "prototype_mass_input": {
+          "mode": "explicit_mass",
+          "mass_kg": 0.2,
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "mass_distribution": "uniform supported primitive"
+      },
+      {
+        "definition_label": "payload-clone-independent",
+        "shape": {
+          "kind": "box",
+          "length_width_height_m": [
+            0.1,
+            0.06,
+            0.04
+          ],
+          "local_bounds": "0..L,0..W,0..H"
+        },
+        "prototype_mass_input": {
+          "mode": "explicit_mass",
+          "mass_kg": 0.05,
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "mass_distribution": "uniform supported primitive",
+        "clone_relation": {
+          "original_definition_at_creation": "payload-original",
+          "live_dependency_after_clone": false,
+          "independent_geometry_and_mass_edits": true
+        }
+      },
+      {
+        "definition_label": "sensor-unassigned",
+        "shape": {
+          "kind": "box",
+          "length_width_height_m": [
+            0.04,
+            0.04,
+            0.02
+          ],
+          "local_bounds": "0..L,0..W,0..H"
+        },
+        "prototype_mass_input": {
+          "mode": "missing",
+          "source": null
+        },
+        "mass_distribution": "uniform supported primitive"
+      }
+    ],
+    "instances": [
+      {
+        "instance_label": "wing-left",
+        "definition_label": "wing-shared",
+        "rotation_local_to_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "euler_deg": {
+          "roll_X": 0,
+          "pitch_Y": 0,
+          "yaw_Z": 0
+        },
+        "translation_m": [
+          -0.025,
+          -0.9,
+          -0.0125
+        ],
+        "expected_centroid_world_m": [
+          0.1,
+          -0.45,
+          0.0
+        ],
+        "instance_mass_override": null,
+        "frame_conversion": {
+          "source_translation_cad_flu_m": [
+            -0.025,
+            0.0,
+            -0.0125
+          ],
+          "source_rotation_cad_flu": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "canonical_box_shift_b_cad_m": [
+            0.0,
+            0.9,
+            0.025
+          ],
+          "source_centroid_cad_flu_m": [
+            0.1,
+            0.45,
+            0.0
+          ],
+          "local_parameter_map": "q_CAD=S*q_coreFRD+b",
+          "world_map": "p_FRD=S*p_CAD"
+        }
+      },
+      {
+        "instance_label": "wing-right",
+        "definition_label": "wing-shared",
+        "rotation_local_to_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ],
+        "euler_deg": {
+          "roll_X": 180,
+          "pitch_Y": 0,
+          "yaw_Z": 0
+        },
+        "translation_m": [
+          -0.025,
+          0.9,
+          0.0125
+        ],
+        "expected_centroid_world_m": [
+          0.1,
+          0.45,
+          0.0
+        ],
+        "instance_mass_override": null,
+        "frame_conversion": {
+          "source_translation_cad_flu_m": [
+            -0.025,
+            0.0,
+            0.0125
+          ],
+          "source_rotation_cad_flu": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          ],
+          "canonical_box_shift_b_cad_m": [
+            0.0,
+            0.9,
+            0.025
+          ],
+          "source_centroid_cad_flu_m": [
+            0.1,
+            -0.45,
+            0.0
+          ],
+          "local_parameter_map": "q_CAD=S*q_coreFRD+b",
+          "world_map": "p_FRD=S*p_CAD"
+        }
+      },
+      {
+        "instance_label": "tail-left",
+        "definition_label": "tail-shared",
+        "rotation_local_to_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "euler_deg": {
+          "roll_X": 0,
+          "pitch_Y": 0,
+          "yaw_Z": 0
+        },
+        "translation_m": [
+          -0.76,
+          -0.36,
+          -0.0575
+        ],
+        "expected_centroid_world_m": [
+          -0.7,
+          -0.18,
+          -0.05
+        ],
+        "instance_mass_override": null,
+        "frame_conversion": {
+          "source_translation_cad_flu_m": [
+            -0.76,
+            0.0,
+            0.0425
+          ],
+          "source_rotation_cad_flu": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "canonical_box_shift_b_cad_m": [
+            0.0,
+            0.36,
+            0.015
+          ],
+          "source_centroid_cad_flu_m": [
+            -0.7,
+            0.18,
+            0.05
+          ],
+          "local_parameter_map": "q_CAD=S*q_coreFRD+b",
+          "world_map": "p_FRD=S*p_CAD"
+        }
+      },
+      {
+        "instance_label": "tail-right",
+        "definition_label": "tail-shared",
+        "rotation_local_to_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ],
+        "euler_deg": {
+          "roll_X": 180,
+          "pitch_Y": 0,
+          "yaw_Z": 0
+        },
+        "translation_m": [
+          -0.76,
+          0.36,
+          -0.0425
+        ],
+        "expected_centroid_world_m": [
+          -0.7,
+          0.18,
+          -0.05
+        ],
+        "instance_mass_override": null,
+        "frame_conversion": {
+          "source_translation_cad_flu_m": [
+            -0.76,
+            0.0,
+            0.0575
+          ],
+          "source_rotation_cad_flu": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          ],
+          "canonical_box_shift_b_cad_m": [
+            0.0,
+            0.36,
+            0.015
+          ],
+          "source_centroid_cad_flu_m": [
+            -0.7,
+            -0.18,
+            0.05
+          ],
+          "local_parameter_map": "q_CAD=S*q_coreFRD+b",
+          "world_map": "p_FRD=S*p_CAD"
+        }
+      },
+      {
+        "instance_label": "fuselage",
+        "definition_label": "fuselage-independent",
+        "rotation_local_to_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "euler_deg": {
+          "roll_X": 0,
+          "pitch_Y": 0,
+          "yaw_Z": 0
+        },
+        "translation_m": [
+          -0.375,
+          -0.04,
+          -0.05
+        ],
+        "expected_centroid_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "instance_mass_override": null,
+        "frame_conversion": {
+          "source_translation_cad_flu_m": [
+            -0.375,
+            -0.04,
+            -0.05
+          ],
+          "source_rotation_cad_flu": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "canonical_box_shift_b_cad_m": [
+            0.0,
+            0.08,
+            0.1
+          ],
+          "source_centroid_cad_flu_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_parameter_map": "q_CAD=S*q_coreFRD+b",
+          "world_map": "p_FRD=S*p_CAD"
+        }
+      },
+      {
+        "instance_label": "engine-left",
+        "definition_label": "engine-shared",
+        "rotation_local_to_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "euler_deg": {
+          "roll_X": 0,
+          "pitch_Y": 0,
+          "yaw_Z": 0
+        },
+        "translation_m": [
+          0.4,
+          -0.16,
+          0.0
+        ],
+        "expected_centroid_world_m": [
+          0.45,
+          -0.16,
+          0.0
+        ],
+        "instance_mass_override": null,
+        "frame_conversion": {
+          "source_translation_cad_flu_m": [
+            0.4,
+            0.16,
+            0.0
+          ],
+          "source_rotation_cad_flu": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "canonical_box_shift_b_cad_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_centroid_cad_flu_m": [
+            0.45,
+            0.16,
+            0.0
+          ],
+          "local_parameter_map": "q_CAD=S*q_coreFRD+b",
+          "world_map": "p_FRD=S*p_CAD"
+        }
+      },
+      {
+        "instance_label": "engine-right",
+        "definition_label": "engine-shared",
+        "rotation_local_to_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "euler_deg": {
+          "roll_X": 0,
+          "pitch_Y": 0,
+          "yaw_Z": 0
+        },
+        "translation_m": [
+          0.4,
+          0.16,
+          0.0
+        ],
+        "expected_centroid_world_m": [
+          0.45,
+          0.16,
+          0.0
+        ],
+        "instance_mass_override": null,
+        "frame_conversion": {
+          "source_translation_cad_flu_m": [
+            0.4,
+            -0.16,
+            0.0
+          ],
+          "source_rotation_cad_flu": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "canonical_box_shift_b_cad_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_centroid_cad_flu_m": [
+            0.45,
+            -0.16,
+            0.0
+          ],
+          "local_parameter_map": "q_CAD=S*q_coreFRD+b",
+          "world_map": "p_FRD=S*p_CAD"
+        }
+      },
+      {
+        "instance_label": "payload",
+        "definition_label": "payload-original",
+        "rotation_local_to_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "euler_deg": {
+          "roll_X": 0,
+          "pitch_Y": 0,
+          "yaw_Z": 0
+        },
+        "translation_m": [
+          -0.1,
+          -0.03,
+          -0.04
+        ],
+        "expected_centroid_world_m": [
+          -0.05,
+          0.0,
+          -0.02
+        ],
+        "instance_mass_override": null,
+        "frame_conversion": {
+          "source_translation_cad_flu_m": [
+            -0.1,
+            -0.03,
+            0.0
+          ],
+          "source_rotation_cad_flu": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "canonical_box_shift_b_cad_m": [
+            0.0,
+            0.06,
+            0.04
+          ],
+          "source_centroid_cad_flu_m": [
+            -0.05,
+            0.0,
+            0.02
+          ],
+          "local_parameter_map": "q_CAD=S*q_coreFRD+b",
+          "world_map": "p_FRD=S*p_CAD"
+        }
+      },
+      {
+        "instance_label": "payload-light-clone",
+        "definition_label": "payload-clone-independent",
+        "rotation_local_to_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "euler_deg": {
+          "roll_X": 0,
+          "pitch_Y": 0,
+          "yaw_Z": 0
+        },
+        "translation_m": [
+          -0.3,
+          -0.03,
+          -0.04
+        ],
+        "expected_centroid_world_m": [
+          -0.25,
+          0.0,
+          -0.02
+        ],
+        "instance_mass_override": null,
+        "frame_conversion": {
+          "source_translation_cad_flu_m": [
+            -0.3,
+            -0.03,
+            0.0
+          ],
+          "source_rotation_cad_flu": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "canonical_box_shift_b_cad_m": [
+            0.0,
+            0.06,
+            0.04
+          ],
+          "source_centroid_cad_flu_m": [
+            -0.25,
+            0.0,
+            0.02
+          ],
+          "local_parameter_map": "q_CAD=S*q_coreFRD+b",
+          "world_map": "p_FRD=S*p_CAD"
+        }
+      },
+      {
+        "instance_label": "sensor-missing-mass",
+        "definition_label": "sensor-unassigned",
+        "rotation_local_to_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "euler_deg": {
+          "roll_X": 0,
+          "pitch_Y": 0,
+          "yaw_Z": 0
+        },
+        "translation_m": [
+          -0.62,
+          -0.02,
+          -0.05
+        ],
+        "expected_centroid_world_m": [
+          -0.6,
+          0.0,
+          -0.04
+        ],
+        "instance_mass_override": null,
+        "frame_conversion": {
+          "source_translation_cad_flu_m": [
+            -0.62,
+            -0.02,
+            0.03
+          ],
+          "source_rotation_cad_flu": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "canonical_box_shift_b_cad_m": [
+            0.0,
+            0.04,
+            0.02
+          ],
+          "source_centroid_cad_flu_m": [
+            -0.6,
+            0.0,
+            0.04
+          ],
+          "local_parameter_map": "q_CAD=S*q_coreFRD+b",
+          "world_map": "p_FRD=S*p_CAD"
+        }
+      }
+    ],
+    "identity_expectations": [
+      "Wing pair shares one definition; tail pair shares one definition; two engines share one engine definition.",
+      "Payload clone is a separate editable definition with copied initial shape, not a linked instance of the original.",
+      "Instance transforms and all instance/definition UUIDs must persist on save/reopen; these labels stand for future UUIDs."
+    ],
+    "expected_missing_mass_labels": [
+      "sensor-missing-mass"
+    ],
+    "expected_complete_state": "INCOMPLETE_MASS_INPUTS",
+    "expected_whole_assembly_mass_kg": null,
+    "expected_whole_assembly_CG_m": null,
+    "expected_whole_assembly_inertia": null
+  },
+  "independent_expected_known_subset": {
+    "physical_instance_count": 9,
+    "mass_kg": 1.55,
+    "first_moment_kg_m": [
+      0.0345,
+      0.0,
+      -0.011
+    ],
+    "CG_m": [
+      0.022258064516129033,
+      0.0,
+      -0.0070967741935483875
+    ],
+    "CG_exact_rational_m": [
+      "69/3100",
+      "0",
+      "-11/1550"
+    ],
+    "I_about_origin_kg_m2": [
+      [
+        0.1729615,
+        0.0,
+        -0.00465
+      ],
+      [
+        0.0,
+        0.128093,
+        0.0
+      ],
+      [
+        -0.00465,
+        0.0,
+        0.2993731666666667
+      ]
+    ],
+    "I_about_CG_kg_m2": [
+      [
+        0.17288343548387097,
+        0.0,
+        -0.00489483870967742
+      ],
+      [
+        0.0,
+        0.12724703225806452,
+        0.0
+      ],
+      [
+        -0.00489483870967742,
+        0.0,
+        0.2986052634408602
+      ]
+    ],
+    "I_about_origin_exact_rational_kg_m2": [
+      [
+        "345923/2000000",
+        "0",
+        "-93/20000"
+      ],
+      [
+        "0",
+        "128093/1000000",
+        "0"
+      ],
+      [
+        "-93/20000",
+        "0",
+        "1796239/6000000"
+      ]
+    ],
+    "I_about_CG_exact_rational_kg_m2": [
+      [
+        "10718773/62000000",
+        "0",
+        "-7587/1550000"
+      ],
+      [
+        "0",
+        "1972329/15500000",
+        "0"
+      ],
+      [
+        "-7587/1550000",
+        "0",
+        "55540579/186000000"
+      ]
+    ],
+    "qualification": "Nine sourced uniform primitives only; unresolved sensor remains visible, and whole-aircraft M/CG/I remain unavailable."
+  },
+  "independent_derivation": {
+    "first_moment": "Mass unchanged1.55kg; Xmoment.0345kgm; Ymoment0 by symmetry; Zmoment\u2212.011kgm after basis conversion.",
+    "method1": "Transform original exact rational CAD-frame CG and tensors with S.",
+    "method2": "Independently sum nine canonical FRD primitive masses, rotated intrinsic tensors and parallel-axis terms using explicit converted placements.",
+    "exact_arithmetic_agreement": "Primitive aggregation matches S*I_CAD*S and S*c_CAD with rational arithmetic.",
+    "no_production_imports": "No project assembly/mass/CAD code was imported or run."
+  },
+  "frame_converted_update_expectations": [
+    {
+      "change": "Shared engine prototype explicit mass.09->.10kg per engine; other baseline values unchanged",
+      "affected_instances": [
+        "engine-left",
+        "engine-right"
+      ],
+      "known_mass_subtotal_kg": 1.57,
+      "known_first_moment_kg_m": [
+        0.0435,
+        0.0,
+        -0.011
+      ],
+      "known_CG_m": [
+        0.027707006369426752,
+        0.0,
+        -0.0070063694267515925
+      ],
+      "frame": "aircraft_frd"
+    },
+    {
+      "change": "Only right engine instance overrides inherited.09kg to explicit.12kg with its own source",
+      "affected_instances": [
+        "engine-right"
+      ],
+      "known_mass_subtotal_kg": 1.58,
+      "known_first_moment_kg_m": [
+        0.048,
+        0.0048,
+        -0.011
+      ],
+      "known_CG_m": [
+        0.030379746835443037,
+        0.0030379746835443038,
+        -0.006962025316455696
+      ],
+      "frame": "aircraft_frd"
+    },
+    {
+      "change": "Independent payload clone mass.05->.07kg; other baseline values unchanged",
+      "original_payload_mass_kg_unchanged": 0.2,
+      "known_mass_subtotal_kg": 1.57,
+      "known_first_moment_kg_m": [
+        0.0295,
+        0.0,
+        -0.0114
+      ],
+      "known_CG_m": [
+        0.01878980891719745,
+        0.0,
+        -0.007261146496815286
+      ],
+      "frame": "aircraft_frd"
+    },
+    {
+      "change": "Assign missing sensor illustrative explicit mass.015kg with source; other baseline values unchanged",
+      "whole_mass_kg": 1.565,
+      "whole_first_moment_kg_m": [
+        0.0255,
+        0.0,
+        -0.0116
+      ],
+      "whole_CG_m": [
+        0.016293929712460065,
+        0.0,
+        -0.007412140575079872
+      ],
+      "frame": "aircraft_frd"
+    }
+  ],
+  "unperformed": "No CAD/native/test/plot/heavy job, tessellation, save/load or machine-memory measurement. Conversion and expectations are arithmetic fixtures prepared before native demo execution."
+}

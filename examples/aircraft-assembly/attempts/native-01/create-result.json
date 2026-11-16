@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "kind": "actual native FreeCAD console/API; no manual GUI observation",
+  "phase": "create",
+  "pid": 76919,
+  "dont_write_bytecode": false,
+  "checks": [],
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/assembly.FCMacro\", line 21, in <module>\n    assert sys.dont_write_bytecode, \"Direct no-bytecode environment not delivered\"\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Direct no-bytecode environment not delivered\n"
+}

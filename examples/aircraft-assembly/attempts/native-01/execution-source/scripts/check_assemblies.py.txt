@@ -1,0 +1,410 @@
+#!/usr/bin/env python3
+# ruff: noqa: E402 -- standalone bootstrap before project imports
+"""Plan/run sequential native console assembly checks with preserved evidence."""
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+from check_structural_beam import _heavy_lease
+
+from aeroworkbench.adapters.job_store import read_json, write_json
+from aeroworkbench.adapters.simulation_process import child_memory, memory_pressure_flag
+
+POLICY = {
+    "pressure_required": 1,
+    "disk_reserve_bytes": 512 * 1024 * 1024,
+    "native_timeout_s": 120,
+    "sampled_memory_stop_bytes": 1024 * 1024 * 1024,
+    "log_stop_bytes": 2 * 1024 * 1024,
+    "heavy_jobs": 1,
+}
+SOURCES = (
+    "src/aeroworkbench/domain/assembly.py",
+    "src/aeroworkbench/domain/frames.py",
+    "src/aeroworkbench/domain/units.py",
+    "src/aeroworkbench/domain/validation.py",
+    "src/aeroworkbench/commands/assembly.py",
+    "src/aeroworkbench/commands/inspection.py",
+    "src/aeroworkbench/adapters/assembly_demo.py",
+    "src/aeroworkbench/adapters/assembly_store.py",
+    "src/aeroworkbench/adapters/sidecar.py",
+    "src/aeroworkbench/adapters/resources/aircraft_demo.json",
+    "src/aeroworkbench/adapters/freecad/assembly.py",
+    "src/aeroworkbench/adapters/freecad/assembly_panel.py",
+    "src/aeroworkbench/adapters/freecad/service.py",
+    "src/aeroworkbench/adapters/freecad/host.py",
+    "src/aeroworkbench/adapters/freecad/workbench.py",
+    "src/aeroworkbench/workers/resources.py",
+    "src/aeroworkbench/adapters/process_metrics.py",
+    "src/aeroworkbench/adapters/simulation_process.py",
+    "tests/freecad/assembly.FCMacro",
+    "scripts/check_assemblies.py",
+    "scripts/check_structural_beam.py",
+    "scripts/freecad_ui_profile.py",
+    "benchmarks/assembly/selection.json",
+)
+PREFS = Path.home() / "Library/Preferences/FreeCAD/v27-1/user.cfg"
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def hashes():
+    return {name: digest(ROOT / name) for name in SOURCES}
+
+
+def plan(host):
+    return {
+        "schema_version": 1,
+        "kind": "prospective live native console assembly verification",
+        "host": str(host.resolve()),
+        "host_sha256": digest(host),
+        "source_sha256": hashes(),
+        "policy": POLICY,
+        "phases": ["create", "reopen"],
+        "manual_GUI": "Separate, not claimed by console/API",
+        "prepared_git_head": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip(),
+    }
+
+
+def verify_plan(path, expected, host):
+    if not path or not expected or digest(path) != expected:
+        raise ValueError("Pinned prospective native assembly plan required")
+    actual = read_json(path)
+    fresh = plan(host)
+    for p in (actual, fresh):
+        p.pop("prepared_git_head", None)
+    if actual != fresh:
+        raise ValueError("Native assembly source, host or selected criteria changed")
+
+
+def profile_module():
+    spec = importlib.util.spec_from_file_location(
+        "assembly_ui_profile", ROOT / "scripts/freecad_ui_profile.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def selected_hosts_closed(profile, host):
+    candidates = (host, host.with_name("freecad"), host.parents[2] / "MacOS/FreeCAD")
+    for path in candidates:
+        if path.exists():
+            profile._closed(path)
+
+
+def vendor_signature(host):
+    args = ["/usr/bin/codesign", "--verify", "--deep", "--strict", str(host.parents[3])]
+    result = subprocess.run(args, capture_output=True, text=True, timeout=30)
+    return {
+        "command": args,
+        "exit_code": result.returncode,
+        "output": (result.stdout + result.stderr)[:16000],
+    }
+
+
+def run_phase(host, phase, work, output):
+    cfg = work / (phase + ".user.cfg")
+    cfg.write_bytes(
+        profile_module().profile_bytes(
+            b'<FCParameters><FCParamGroup Name="Root"/></FCParameters>'
+        )
+    )
+    log_path = work / (phase + ".log")
+    env = {
+        "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+        "HOME": str(Path.home()),
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "AWB_SOURCE_ROOT": str(ROOT),
+        "AWB_WORK_DIR": str(work),
+        "AWB_PHASE": phase,
+        "AWB_EVIDENCE_FILE": str(output),
+        "AWB_BASELINE_MODEL": str(work / "baseline-model.json"),
+    }
+    if os.environ.get("TMPDIR"):
+        env["TMPDIR"] = os.environ["TMPDIR"]
+    args = [
+        str(host),
+        "--user-cfg",
+        str(cfg),
+        "--system-cfg",
+        str(work / (phase + ".system.cfg")),
+        str(ROOT / "tests/freecad/assembly.FCMacro"),
+    ]
+    monitor = {
+        "phase": phase,
+        "status": "FAIL",
+        "command": args,
+        "policy": POLICY,
+        "samples": [],
+        "signals": [],
+    }
+    process = None
+    started = time.monotonic()
+    with log_path.open("wb") as log:
+        try:
+            if memory_pressure_flag() != 1:
+                raise ValueError("Warning pressure; native phase not launched")
+            process = subprocess.Popen(
+                args,
+                stdin=subprocess.DEVNULL,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                env=env,
+                start_new_session=True,
+            )
+            monitor.update(pid=process.pid, pgid=os.getpgid(process.pid))
+            if monitor["pgid"] != process.pid:
+                raise ValueError("Fresh native session/group ownership required")
+            print(
+                json.dumps(
+                    {"event": "native_started", "phase": phase, "pid": process.pid}
+                ),
+                flush=True,
+            )
+            while process.poll() is None:
+                pressure = memory_pressure_flag()
+                try:
+                    memory = child_memory(process.pid)
+                except OSError:
+                    if process.poll() is not None:
+                        break
+                    raise
+                sample = {
+                    "elapsed_s": time.monotonic() - started,
+                    "pressure": pressure,
+                    **memory,
+                }
+                monitor["samples"].append(sample)
+                if pressure != 1:
+                    raise ValueError("Native stopped on memory-pressure warning")
+                if max(memory.values()) > POLICY["sampled_memory_stop_bytes"]:
+                    raise ValueError("Native sampled memory stop")
+                if sample["elapsed_s"] > POLICY["native_timeout_s"]:
+                    raise ValueError("Native timeout")
+                if (
+                    log_path.stat().st_size > POLICY["log_stop_bytes"]
+                    or shutil.disk_usage(work).free < POLICY["disk_reserve_bytes"]
+                ):
+                    raise ValueError("Native log/disk reserve stop")
+                time.sleep(0.1)
+            monitor["exit_code"] = process.wait(timeout=5)
+            data = read_json(output) if output.is_file() else {}
+            if (
+                monitor["exit_code"] != 0
+                or data.get("status") != "PASS"
+                or data.get("pid") != process.pid
+            ):
+                raise ValueError("Native assembly phase did not complete its checks")
+            monitor["status"] = "PASS"
+        except BaseException as exc:
+            monitor.update(status="FAIL", error_type=type(exc).__name__, error=str(exc))
+        finally:
+            if process is not None and process.poll() is None:
+                # Signal only the still-owned live session leader/group. A
+                # persisted or already reaped PID is never used for signaling.
+                try:
+                    os.killpg(process.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+                monitor["signals"].append("SIGTERM")
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    monitor["signals"].append("SIGKILL")
+                    process.wait(timeout=5)
+            if process is not None:
+                monitor["exit_code"] = process.returncode
+                queries = []
+                for args in (
+                    ["/bin/ps", "-p", str(process.pid), "-o", "pid=,ppid=,pgid="],
+                    ["/usr/bin/pgrep", "-g", str(process.pid)],
+                ):
+                    q = subprocess.run(args, capture_output=True, text=True, timeout=5)
+                    queries.append(
+                        {
+                            "command": args,
+                            "exit_code": q.returncode,
+                            "stdout": q.stdout,
+                            "stderr": q.stderr,
+                        }
+                    )
+                monitor["fresh_absence_queries"] = queries
+                monitor["owned_process_and_group_absent"] = all(
+                    q["exit_code"] == 1
+                    and not q["stdout"].strip()
+                    and not q["stderr"].strip()
+                    for q in queries
+                )
+                if not monitor["owned_process_and_group_absent"]:
+                    monitor["status"] = "FAIL"
+            monitor["elapsed_s"] = time.monotonic() - started
+            write_json(work / (phase + "-monitor.json"), monitor)
+    print(
+        json.dumps(
+            {"event": "native_finished", "phase": phase, "status": monitor["status"]}
+        ),
+        flush=True,
+    )
+    return monitor
+
+
+def run(args):
+    work = args.directory.resolve()
+    work.mkdir(parents=True, exist_ok=False)
+    report = {
+        "status": "FAIL",
+        "kind": "actual native console/API; GUI observation separate",
+        "runs": [],
+        "native_launched": False,
+    }
+    host = args.host.resolve()
+    profile = profile_module()
+    before = hashes()
+    backup = None
+    try:
+        verify_plan(args.plan, args.plan_sha256, host)
+        report.update(
+            pressure_before=memory_pressure_flag(),
+            disk_free_before=shutil.disk_usage(work).free,
+        )
+        if (
+            report["pressure_before"] != 1
+            or report["disk_free_before"] < POLICY["disk_reserve_bytes"]
+        ):
+            report["status"] = "BLOCKED"
+            raise ValueError(
+                "Normal pressure1 and512MiB disk reserve required before native launch"
+            )
+        with _heavy_lease():
+            selected_hosts_closed(profile, host)
+            report["vendor_signature_before"] = vendor_signature(host)
+            if report["vendor_signature_before"]["exit_code"] != 0:
+                raise ValueError("Strict vendor seal must pass before native launch")
+            if PREFS.is_file():
+                backup = work / "private-global-preferences.before.cfg"
+                shutil.copy2(PREFS, backup)
+                report["preferences_before"] = {
+                    "sha256": digest(PREFS),
+                    "mode": stat.S_IMODE(PREFS.stat().st_mode),
+                }
+            freeze = work / "execution-source"
+            freeze.mkdir()
+            for name, h in before.items():
+                target = freeze / (name + ".txt")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / name, target)
+                if digest(target) != h:
+                    raise ValueError("Source changed while freezing")
+            for phase in ("create", "reopen"):
+                monitor = run_phase(host, phase, work, work / (phase + "-result.json"))
+                report["runs"].append(monitor)
+                report["native_launched"] = any("pid" in run for run in report["runs"])
+                if monitor["status"] != "PASS":
+                    raise ValueError(
+                        "Native phase failed; preserve report and fix in scope"
+                    )
+                if phase == "create":
+                    write_json(
+                        work / "baseline-model.json",
+                        read_json(work / "create-result.json")["baseline_model"],
+                    )
+            if report["runs"][0]["pid"] == report["runs"][1]["pid"]:
+                raise ValueError("Fresh-process reopen required")
+            report["status"] = "PASS"
+    except BaseException as exc:
+        report.update(error_type=type(exc).__name__, error=str(exc))
+    finally:
+        report.update(
+            source_before=before,
+            source_after=hashes(),
+            pressure_after=memory_pressure_flag(),
+        )
+        report["source_unchanged"] = before == report["source_after"]
+        if not report["source_unchanged"]:
+            report["status"] = "FAIL"
+        try:
+            if backup is not None:
+                selected_hosts_closed(profile, host)
+                if digest(PREFS) != digest(backup) or stat.S_IMODE(
+                    PREFS.stat().st_mode
+                ) != stat.S_IMODE(backup.stat().st_mode):
+                    shutil.copy2(PREFS, work / "private-global-preferences.after.cfg")
+                    profile._atomic(
+                        PREFS, backup.read_bytes(), stat.S_IMODE(backup.stat().st_mode)
+                    )
+                    report["preference_restoration_performed"] = True
+                report["preferences_after"] = {
+                    "sha256": digest(PREFS),
+                    "mode": stat.S_IMODE(PREFS.stat().st_mode),
+                }
+                if report["preferences_after"] != report["preferences_before"]:
+                    report["status"] = "FAIL"
+            if report["native_launched"]:
+                report["vendor_signature_after"] = vendor_signature(host)
+                if report["vendor_signature_after"]["exit_code"] != 0:
+                    report["status"] = "FAIL"
+        except BaseException as exc:
+            report["preservation_error"] = str(exc)
+            report["status"] = "FAIL"
+        report["private_config_backups"] = (
+            "Ignored work storage only; never archive user preference contents"
+        )
+        write_json(work / "run.json", report)
+    print(
+        json.dumps(
+            {
+                "status": report["status"],
+                "native_launched": report["native_launched"],
+                "directory": str(work),
+            }
+        ),
+        flush=True,
+    )
+    if report["status"] != "PASS":
+        raise SystemExit(1)
+
+
+def main():
+    def interrupted(signum, frame):
+        raise KeyboardInterrupt("Native assembly driver termination requested")
+
+    signal.signal(signal.SIGTERM, interrupted)
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("action", choices=("plan", "run"))
+    p.add_argument("--host", type=Path, required=True)
+    p.add_argument("--directory", type=Path, required=True)
+    p.add_argument("--plan", type=Path)
+    p.add_argument("--plan-sha256")
+    args = p.parse_args()
+    if args.action == "plan":
+        args.directory.mkdir(parents=True, exist_ok=False)
+        write_json(args.directory / "execution-plan.json", plan(args.host))
+    else:
+        run(args)
+
+
+if __name__ == "__main__":
+    main()

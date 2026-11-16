@@ -110,5 +110,9 @@ tessellation-cache policy live under workers.
 Separate [modal and steady-thermal references](docs/modal-thermal.md) add native
 frequency/mode-vector and temperature/heat-balance verification, with explicitly
 scaled visual mode shapes and independent conductivity properties.
+The [assembly model](docs/assemblies.md) adds editable primitive definitions,
+physical instances and sourced mass/CG/inertia, with passing independent native
+fixtures and matched [saved examples](examples/aircraft-assembly/README.md).
+Prompt34's final GUI verification remains blocked by the locked Mac session.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

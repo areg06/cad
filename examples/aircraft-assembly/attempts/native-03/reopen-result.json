@@ -1,0 +1,650 @@
+{
+  "status": "PASS",
+  "kind": "actual native FreeCAD console/API; no manual GUI observation",
+  "phase": "reopen",
+  "pid": 77521,
+  "dont_write_bytecode": true,
+  "initial_dont_write_bytecode": true,
+  "launch_env_no_bytecode_value": "1",
+  "launch_userbase": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/native-03/reopen-python-userbase",
+  "actual_user_site": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/native-03/reopen-python-userbase/lib/python3.13/site-packages",
+  "scoped_hook_marker": "assembly_launch_v1",
+  "sys_no_user_site": 0,
+  "checks": [
+    "fresh-process baseline reopen preserves UUIDs/editable submodels/placements; source pair unchanged",
+    "missing mass assignment, shared mass edit, independent clone and CG changes match independent expected answers",
+    "edited SaveAs/close/reopen preserves complete assembly and mass report"
+  ],
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "memory_start": {
+    "rss_bytes": 93339648,
+    "physical_footprint_bytes": 41927376,
+    "lifetime_peak_rss_bytes": 93290496,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "filled_sensor_mass_balance": {
+    "status": "COMPLETE_ASSUMPTIONS",
+    "known_mass_kg": 1.565,
+    "missing": [],
+    "components": [
+      {
+        "instance_id": "e685f13c-2347-43f3-8ba4-be08191edbfb",
+        "name": "wing-left",
+        "part_id": "864f4dfa-0adf-4099-8a43-20012ece02db",
+        "role": "wing",
+        "mass_kg": 0.3,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.3,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "c203f526-de42-4e0d-9e6f-76069a70eb64",
+        "name": "wing-right",
+        "part_id": "864f4dfa-0adf-4099-8a43-20012ece02db",
+        "role": "wing",
+        "mass_kg": 0.3,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.3,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "e88d7689-d647-4269-baa0-79607a9feee3",
+        "name": "tail-left",
+        "part_id": "917d19fe-30d8-4c95-b2a0-dd2b299ab08e",
+        "role": "tail",
+        "mass_kg": 0.06,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.06,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "8f219d89-496c-4e14-8aeb-dabe6c282266",
+        "name": "tail-right",
+        "part_id": "917d19fe-30d8-4c95-b2a0-dd2b299ab08e",
+        "role": "tail",
+        "mass_kg": 0.06,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.06,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "70e4f539-e08d-4313-9e9a-d85cdb6a5e49",
+        "name": "fuselage",
+        "part_id": "614a3581-2df8-478b-af08-f122bf0751de",
+        "role": "fuselage",
+        "mass_kg": 0.4,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.4,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "e2020874-01fa-4c71-a679-d1201d487456",
+        "name": "engine-left",
+        "part_id": "781ae034-948c-4c7e-b781-d1db5cfacf11",
+        "role": "propulsion",
+        "mass_kg": 0.09,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.09,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "3063df77-3501-471a-8124-5d0b422a9956",
+        "name": "engine-right",
+        "part_id": "781ae034-948c-4c7e-b781-d1db5cfacf11",
+        "role": "propulsion",
+        "mass_kg": 0.09,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.09,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "4f4339f9-15d5-44fd-a2a6-467816ed3de8",
+        "name": "payload",
+        "part_id": "d8113073-f1e0-48b3-94e7-d23003b83d78",
+        "role": "payload",
+        "mass_kg": 0.2,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.2,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "874bfe63-4b11-4b64-bb02-d359ddccb63b",
+        "name": "payload-light-clone",
+        "part_id": "ba7da856-1ff2-4a0f-a6ff-0932ee048e02",
+        "role": "payload",
+        "mass_kg": 0.05,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.05,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "e38bedda-6e4b-4f4e-b261-8525a8fefa10",
+        "name": "sensor-missing-mass",
+        "part_id": "990756d8-f8f3-41fb-b2f1-111f9a238260",
+        "role": "payload",
+        "mass_kg": 0.015,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.015,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE sensor assumption; no measurement"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      }
+    ],
+    "physical_validation": "not_validated",
+    "note": "ILLUSTRATIVE supported primitives and uniform mass assumptions; sensor mass missing; not a flight-ready design",
+    "total_mass_kg": 1.565,
+    "center_of_gravity_m": [
+      0.01629392971246007,
+      0.0,
+      -0.007412140575079861
+    ],
+    "inertia_about_CG_kg_m2": [
+      [
+        0.1729020191693291,
+        0.0,
+        -0.0051990095846645365
+      ],
+      [
+        0.0,
+        0.13301802396166135,
+        -5.204170427930421e-18
+      ],
+      [
+        -0.0051990095846645365,
+        -5.204170427930421e-18,
+        0.3043616714589989
+      ]
+    ],
+    "inertia_about_origin_kg_m2": [
+      [
+        0.17298800000000003,
+        0.0,
+        -0.00501
+      ],
+      [
+        0.0,
+        0.1335195,
+        -5.204170427930421e-18
+      ],
+      [
+        -0.00501,
+        -5.204170427930421e-18,
+        0.3047771666666666
+      ]
+    ],
+    "frame": "aircraft_frd",
+    "inertia_convention": "symmetric tensor; off-diagonal=-integral(x_i*x_j dm)"
+  },
+  "shared_engine_mass_balance": {
+    "status": "COMPLETE_ASSUMPTIONS",
+    "known_mass_kg": 1.585,
+    "missing": [],
+    "components": [
+      {
+        "instance_id": "e685f13c-2347-43f3-8ba4-be08191edbfb",
+        "name": "wing-left",
+        "part_id": "864f4dfa-0adf-4099-8a43-20012ece02db",
+        "role": "wing",
+        "mass_kg": 0.3,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.3,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "c203f526-de42-4e0d-9e6f-76069a70eb64",
+        "name": "wing-right",
+        "part_id": "864f4dfa-0adf-4099-8a43-20012ece02db",
+        "role": "wing",
+        "mass_kg": 0.3,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.3,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "e88d7689-d647-4269-baa0-79607a9feee3",
+        "name": "tail-left",
+        "part_id": "917d19fe-30d8-4c95-b2a0-dd2b299ab08e",
+        "role": "tail",
+        "mass_kg": 0.06,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.06,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "8f219d89-496c-4e14-8aeb-dabe6c282266",
+        "name": "tail-right",
+        "part_id": "917d19fe-30d8-4c95-b2a0-dd2b299ab08e",
+        "role": "tail",
+        "mass_kg": 0.06,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.06,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "70e4f539-e08d-4313-9e9a-d85cdb6a5e49",
+        "name": "fuselage",
+        "part_id": "614a3581-2df8-478b-af08-f122bf0751de",
+        "role": "fuselage",
+        "mass_kg": 0.4,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.4,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "e2020874-01fa-4c71-a679-d1201d487456",
+        "name": "engine-left",
+        "part_id": "781ae034-948c-4c7e-b781-d1db5cfacf11",
+        "role": "propulsion",
+        "mass_kg": 0.1,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.1,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE shared engine mass update"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "3063df77-3501-471a-8124-5d0b422a9956",
+        "name": "engine-right",
+        "part_id": "781ae034-948c-4c7e-b781-d1db5cfacf11",
+        "role": "propulsion",
+        "mass_kg": 0.1,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.1,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE shared engine mass update"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "4f4339f9-15d5-44fd-a2a6-467816ed3de8",
+        "name": "payload",
+        "part_id": "d8113073-f1e0-48b3-94e7-d23003b83d78",
+        "role": "payload",
+        "mass_kg": 0.2,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.2,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "874bfe63-4b11-4b64-bb02-d359ddccb63b",
+        "name": "payload-light-clone",
+        "part_id": "ba7da856-1ff2-4a0f-a6ff-0932ee048e02",
+        "role": "payload",
+        "mass_kg": 0.05,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.05,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "e38bedda-6e4b-4f4e-b261-8525a8fefa10",
+        "name": "sensor-missing-mass",
+        "part_id": "990756d8-f8f3-41fb-b2f1-111f9a238260",
+        "role": "payload",
+        "mass_kg": 0.015,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.015,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE sensor assumption; no measurement"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      }
+    ],
+    "physical_validation": "not_validated",
+    "note": "ILLUSTRATIVE supported primitives and uniform mass assumptions; sensor mass missing; not a flight-ready design",
+    "total_mass_kg": 1.585,
+    "center_of_gravity_m": [
+      0.021766561514195596,
+      0.0,
+      -0.007318611987381692
+    ],
+    "inertia_about_CG_kg_m2": [
+      [
+        0.17342410410094639,
+        0.0,
+        -0.0052624921135646695
+      ],
+      [
+        0.0,
+        0.13675482439537331,
+        -5.421010862427522e-18
+      ],
+      [
+        -0.0052624921135646695,
+        -5.421010862427522e-18,
+        0.3086093869610936
+      ]
+    ],
+    "inertia_about_origin_kg_m2": [
+      [
+        0.17350900000000002,
+        0.0,
+        -0.0050100000000000006
+      ],
+      [
+        0.0,
+        0.1375906666666667,
+        -5.421010862427522e-18
+      ],
+      [
+        -0.0050100000000000006,
+        -5.421010862427522e-18,
+        0.30936033333333335
+      ]
+    ],
+    "frame": "aircraft_frd",
+    "inertia_convention": "symmetric tensor; off-diagonal=-integral(x_i*x_j dm)"
+  },
+  "independent_engine_mass_balance": {
+    "status": "COMPLETE_ASSUMPTIONS",
+    "known_mass_kg": 1.605,
+    "missing": [],
+    "components": [
+      {
+        "instance_id": "e685f13c-2347-43f3-8ba4-be08191edbfb",
+        "name": "wing-left",
+        "part_id": "864f4dfa-0adf-4099-8a43-20012ece02db",
+        "role": "wing",
+        "mass_kg": 0.3,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.3,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "c203f526-de42-4e0d-9e6f-76069a70eb64",
+        "name": "wing-right",
+        "part_id": "864f4dfa-0adf-4099-8a43-20012ece02db",
+        "role": "wing",
+        "mass_kg": 0.3,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.3,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "e88d7689-d647-4269-baa0-79607a9feee3",
+        "name": "tail-left",
+        "part_id": "917d19fe-30d8-4c95-b2a0-dd2b299ab08e",
+        "role": "tail",
+        "mass_kg": 0.06,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.06,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "8f219d89-496c-4e14-8aeb-dabe6c282266",
+        "name": "tail-right",
+        "part_id": "917d19fe-30d8-4c95-b2a0-dd2b299ab08e",
+        "role": "tail",
+        "mass_kg": 0.06,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.06,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "70e4f539-e08d-4313-9e9a-d85cdb6a5e49",
+        "name": "fuselage",
+        "part_id": "614a3581-2df8-478b-af08-f122bf0751de",
+        "role": "fuselage",
+        "mass_kg": 0.4,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.4,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "e2020874-01fa-4c71-a679-d1201d487456",
+        "name": "engine-left",
+        "part_id": "781ae034-948c-4c7e-b781-d1db5cfacf11",
+        "role": "propulsion",
+        "mass_kg": 0.1,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.1,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE shared engine mass update"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "3063df77-3501-471a-8124-5d0b422a9956",
+        "name": "engine-right",
+        "part_id": "9d82fc06-dcef-4b0e-9da7-4213567af61c",
+        "role": "propulsion",
+        "mass_kg": 0.12,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.12,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE independent right engine mass"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "4f4339f9-15d5-44fd-a2a6-467816ed3de8",
+        "name": "payload",
+        "part_id": "d8113073-f1e0-48b3-94e7-d23003b83d78",
+        "role": "payload",
+        "mass_kg": 0.2,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.2,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "874bfe63-4b11-4b64-bb02-d359ddccb63b",
+        "name": "payload-light-clone",
+        "part_id": "ba7da856-1ff2-4a0f-a6ff-0932ee048e02",
+        "role": "payload",
+        "mass_kg": 0.05,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.05,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      },
+      {
+        "instance_id": "e38bedda-6e4b-4f4e-b261-8525a8fefa10",
+        "name": "sensor-missing-mass",
+        "part_id": "990756d8-f8f3-41fb-b2f1-111f9a238260",
+        "role": "payload",
+        "mass_kg": 0.015,
+        "mass_input": {
+          "mode": "explicit_mass",
+          "value": 0.015,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE sensor assumption; no measurement"
+        },
+        "precedence": "part_definition",
+        "distribution_assumption": "uniform mass within supported solid; explicit component mass does not establish a measured distribution"
+      }
+    ],
+    "physical_validation": "not_validated",
+    "note": "ILLUSTRATIVE supported primitives and uniform mass assumptions; sensor mass missing; not a flight-ready design",
+    "total_mass_kg": 1.605,
+    "center_of_gravity_m": [
+      0.027102803738317763,
+      0.001993769470404983,
+      -0.0072274143302180575
+    ],
+    "inertia_about_CG_kg_m2": [
+      [
+        0.17393978193146417,
+        -0.0013532710280373828,
+        -0.005324392523364486
+      ],
+      [
+        -0.0013532710280373828,
+        0.14039902336448598,
+        -2.312772585670267e-05
+      ],
+      [
+        -0.005324392523364486,
+        -2.312772585670267e-05,
+        0.31275814797507784
+      ]
+    ],
+    "inertia_about_origin_kg_m2": [
+      [
+        0.17403,
+        -0.0014399999999999997,
+        -0.0050100000000000006
+      ],
+      [
+        -0.0014399999999999997,
+        0.14166183333333332,
+        -4.90262669870789e-18
+      ],
+      [
+        -0.0050100000000000006,
+        -4.90262669870789e-18,
+        0.31394349999999993
+      ]
+    ],
+    "frame": "aircraft_frd",
+    "inertia_convention": "symmetric tensor; off-diagonal=-integral(x_i*x_j dm)"
+  },
+  "edited_native_sha256": "dce72be1c1024a3cde000adb7e38443755ac203f1a30e708ddeb33a1330af2c4",
+  "final_validation": {
+    "status": "PASS",
+    "part_definitions": 8,
+    "physical_instances": 10,
+    "frame_map": "p_CAD=S*(R*p_part_numeric_FRD+t); S=diag(1,-1,-1)",
+    "native_tensor_scope": "unit-mass uniform primitive geometry audit; not an assumed component mass"
+  },
+  "memory_end": {
+    "rss_bytes": 112427008,
+    "physical_footprint_bytes": 55558864,
+    "lifetime_peak_rss_bytes": 112427008,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  }
+}

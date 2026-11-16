@@ -1,0 +1,29 @@
+{
+  "status": "FAIL",
+  "kind": "actual native FreeCAD console/API; no manual GUI observation",
+  "phase": "create",
+  "pid": 77243,
+  "dont_write_bytecode": true,
+  "initial_dont_write_bytecode": true,
+  "launch_env_no_bytecode_value": "1",
+  "launch_userbase": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/native-02/create-python-userbase",
+  "actual_user_site": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/native-02/create-python-userbase/lib/python3.13/site-packages",
+  "scoped_hook_marker": "assembly_launch_v1",
+  "sys_no_user_site": 0,
+  "checks": [],
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "memory_start": {
+    "rss_bytes": 93290496,
+    "physical_footprint_bytes": 41878224,
+    "lifetime_peak_rss_bytes": 93241344,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/assembly.FCMacro\", line 86, in <module>\n    mass=compound.Volume*1e-9*1000;cg=compound.CenterOfMass\n                                      ^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Part.Compound' object has no attribute 'CenterOfMass'\n"
+}

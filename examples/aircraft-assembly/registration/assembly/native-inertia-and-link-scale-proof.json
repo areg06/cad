@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_PROOF_BEFORE_NATIVE_ASSEMBLY_AUDIT; NO_NEW_CAD_EXECUTION",
+  "original_research_inventory": {
+    "file": "inventory.json",
+    "bytes": 3357,
+    "sha256": "42fae81355d118bb9641c5bc54f87982a6f87c1832a71741bcd556d851da466a"
+  },
+  "source_tag_target": "e140bd89c38a1822d5584348355489cb5515e33a",
+  "native_central_inertia": {
+    "FreeCAD_source": {
+      "path": "tmp/prompt34/research/freecad-source/src/Mod/Part/App/TopoShapeSolidPyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/App/TopoShapeSolidPyImp.cpp",
+      "bytes": 11065,
+      "sha256": "01d1a6a249d8ad29af54503ac0022e740c8c579b0919488170c5823fec288503"
+    },
+    "lines": [
+      104,
+      131
+    ],
+    "proof": "Each property call constructs fresh GProp_GProps and calls BRepGProp.VolumeProperties(shape,props). The matrix returns unchanged gp_Mat upper3x3 from props.MatrixOfInertia; no material density is supplied.",
+    "OCCT_primary": [
+      {
+        "name": "occt-gprop.html",
+        "url": "https://occt3d.com/dev/doc/refman/html/class_g_prop___g_props.html",
+        "bytes": 56908,
+        "sha256": "ab997bb99e3742fb8567a41e312ad77bbb7ef75a491dcdc6e7db4b1655d723ee"
+      },
+      {
+        "name": "occt-brepgprop.html",
+        "url": "https://occt3d.com/dev/doc/refman/html/class_b_rep_g_prop.html",
+        "bytes": 56164,
+        "sha256": "38b0719e24a22496d9ed1f11eceee0389d01b95edfa05dc6764349bbb7a50504"
+      }
+    ],
+    "central_origin_proof": "GProp_GProps MatrixOfInertia docs occt-gprop.html399\u2013403 say the origin is the system centre of mass, and its axes parallel absolute XYZ. BRepGProp VolumeProperties docs occt-brepgprop.html310 identify unit-density volume properties.",
+    "validity_scope": "Valid closed finite solid, coherent orientation and uniform density/explicit uniform mass. Compound/mixed-dimensional shapes are outside this bounded native comparison.",
+    "conversion": "I_central_kg_m2 = I_geom_mm5 * (mass_kg/Volume_mm3) * 1e-6",
+    "derivation": "Igeom/V has unitsmm\u00b2; multiply physicalkg then(1e-3m/mm)\u00b2. Equivalently for\u03c1kg/m\u00b3, Ikgm\u00b2=Igeom_mm5*\u03c1*1e-15.",
+    "expected_prototype_comparison": "PrototypeBRep is localgeometry rotated by S=diag(1,-1,-1) once, identity objectplacement. Compare central native tensor to S*I_local_FRD*S^T. Do not add corner/part-origin parallel-axis term to this central comparison.",
+    "CG": "CentreOfMass is in the coordinates of the supplied shape; compare to S*c_local_mm. Its returned coordinates are not intrinsically world if prototype is local.",
+    "not_yet_claimed": "New App::Link/native prototype mass-property agreement remainsUNRUN."
+  },
+  "ScaleVector_property": {
+    "header_source": {
+      "path": "tmp/prompt34/research/freecad-source/src/App/Link.h",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/Link.h",
+      "bytes": 54914,
+      "sha256": "ab9d44d97de93cd19dd8e9728f836be6b4adbde2faa629caf70d05776b6217d1"
+    },
+    "definition_lines": [
+      171,
+      180
+    ],
+    "extension_addition_lines": [
+      942,
+      958
+    ],
+    "constructor_source": {
+      "path": "tmp/prompt34/research/freecad-source/src/App/Link.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/Link.cpp",
+      "bytes": 100476,
+      "sha256": "96e28553ea56045b9ad1872373f0339a7ee3cdb9247370e900b5ab7bb508fda8"
+    },
+    "constructor_lines": [
+      2632,
+      2634
+    ],
+    "application_link_constructor_lines": [
+      2652,
+      2655
+    ],
+    "fact": "Scale is App::PropertyFloat default1; ScaleVector is App::PropertyVector default(1,1,1), added to LinkExtension as hidden property. LinkExtension is initialized on App::Link. Hidden does not mean absent.",
+    "rigid_admission": "Set/verify Scale1 and ScaleVector(1,1,1) when present; reject nonuniform/reflected scaling. The selected nonarray route should also retain ElementCount0; arrays are a separate multiplicity model.",
+    "synchronization": "Link.cpp1891\u20131908 synchronizes scalar Scale and equal-component ScaleVector. Placement/LinkPlacement are aliases at Link.h105\u2013113 and synchronized by Link.cpp1878\u20131890."
+  },
+  "activity": "Read-only primary/local source inspection and ignored proof metadata only; no engine, GUI, plot or pressure query."
+}

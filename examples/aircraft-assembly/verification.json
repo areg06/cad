@@ -1,0 +1,229 @@
+{
+  "attempts": [
+    {
+      "attempt": "native-01",
+      "phases": [
+        {
+          "elapsed_s": 0.6947244590846822,
+          "native_exit_code": 0,
+          "phase": "create",
+          "pid": 76919,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "FAIL"
+        }
+      ],
+      "preferences_preserved": true,
+      "recorded_vendor_signature_before_after_exit": [
+        0,
+        0
+      ],
+      "source_fence": "PASS",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "native-02",
+      "phases": [
+        {
+          "elapsed_s": 1.0159554170677438,
+          "native_exit_code": 0,
+          "phase": "bootstrap",
+          "pid": 77240,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "PASS"
+        },
+        {
+          "elapsed_s": 0.4450461670057848,
+          "native_exit_code": 0,
+          "phase": "create",
+          "pid": 77243,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "FAIL"
+        }
+      ],
+      "preferences_preserved": true,
+      "recorded_vendor_signature_before_after_exit": [
+        0,
+        0
+      ],
+      "source_fence": "PASS",
+      "status": "FAIL"
+    },
+    {
+      "attempt": "native-03",
+      "phases": [
+        {
+          "elapsed_s": 0.7959182909689844,
+          "native_exit_code": 0,
+          "phase": "bootstrap",
+          "pid": 77515,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "PASS"
+        },
+        {
+          "elapsed_s": 2.522548791952431,
+          "native_exit_code": 0,
+          "phase": "create",
+          "pid": 77518,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "PASS"
+        },
+        {
+          "elapsed_s": 0.5678598750382662,
+          "native_exit_code": 0,
+          "phase": "reopen",
+          "pid": 77521,
+          "recorded_fresh_pid_and_group_absent": true,
+          "status": "PASS"
+        }
+      ],
+      "preferences_preserved": true,
+      "recorded_vendor_signature_before_after_exit": [
+        0,
+        0
+      ],
+      "source_fence": "PASS",
+      "status": "PASS"
+    }
+  ],
+  "clearance_common_volume_mm3": [
+    0.0,
+    0.0,
+    99999.99999999997
+  ],
+  "clearance_distance_mm": [
+    10.0,
+    0.0,
+    0.0
+  ],
+  "demo_memory": {
+    "after_creation_and_save": {
+      "lifetime_peak_rss_bytes": 116146176,
+      "physical_footprint_bytes": 56247016,
+      "rss_bytes": 116146176,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    "before": {
+      "lifetime_peak_rss_bytes": 115408896,
+      "physical_footprint_bytes": 55821032,
+      "rss_bytes": 115408896,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    "definitions": 7,
+    "instances": 10,
+    "native_objects": 18
+  },
+  "gui_observation": "Separate Terra evidence pending; none copied/claimed by this archive snapshot",
+  "known_fixture": {
+    "expected_CG_FRD_m": [
+      0.4,
+      1.2,
+      0
+    ],
+    "mass_kg": 5.000000000000001,
+    "measured_CG_CAD_mm": [
+      400.0,
+      -1199.9999999999993,
+      -2.235174179077148e-15
+    ],
+    "tensor_method": "actual world Solid central tensors plus independent macro parallel-axis sum; no Compound tensor getter"
+  },
+  "lazy_tessellation": {
+    "before_explicit_request": 0,
+    "builds_after": 1,
+    "first": {
+      "MeshPart_imported_before": false,
+      "bytes": 684,
+      "cache_hit": false,
+      "coordinate_frame": "part_local_numeric_frd",
+      "elapsed_s": 1.9387174170697108,
+      "facets": 12,
+      "geometry_revision": "ef5d8b18-9c8b-5c96-babf-161f92a4a830",
+      "length_unit": "mm",
+      "memory_after": {
+        "lifetime_peak_rss_bytes": 119898112,
+        "physical_footprint_bytes": 64308088,
+        "rss_bytes": 119914496,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "memory_before": {
+        "lifetime_peak_rss_bytes": 116162560,
+        "physical_footprint_bytes": 56247016,
+        "rss_bytes": 116162560,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "points": 8,
+      "prototype_id": "864f4dfa-0adf-4099-8a43-20012ece02db",
+      "scope": "One requested local prototype; shared instances reuse it. Native display tessellation is separate."
+    },
+    "shared_instance": {
+      "MeshPart_imported_before": true,
+      "bytes": 684,
+      "cache_hit": true,
+      "coordinate_frame": "part_local_numeric_frd",
+      "elapsed_s": 5.419133231043816e-07,
+      "facets": 12,
+      "geometry_revision": "ef5d8b18-9c8b-5c96-babf-161f92a4a830",
+      "length_unit": "mm",
+      "memory_after": {
+        "lifetime_peak_rss_bytes": 120455168,
+        "physical_footprint_bytes": 64340856,
+        "rss_bytes": 120455168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "memory_before": {
+        "lifetime_peak_rss_bytes": 120455168,
+        "physical_footprint_bytes": 64340856,
+        "rss_bytes": 120455168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "points": 8,
+      "prototype_id": "864f4dfa-0adf-4099-8a43-20012ece02db",
+      "scope": "One requested local prototype; shared instances reuse it. Native display tessellation is separate."
+    }
+  },
+  "model_identity_preserved": true,
+  "native03_phases_pass": [
+    "bootstrap",
+    "create",
+    "reopen"
+  ],
+  "native03_source_fence_and_recorded_preservation": "PASS",
+  "native_pair_bindings": [
+    {
+      "native": "illustrative-aircraft.FCStd",
+      "native_sha256": "dfb692f5c4729dcb54096ee295d1873febd59e6b844214e30f0a73aae739fd3e",
+      "sidecar": "illustrative-aircraft.awb-assembly.json",
+      "sidecar_sha256": "44004c166488057d74a9a5d5798171df3bfbee7284c557e4b897278c40b56a75"
+    },
+    {
+      "native": "edited-aircraft.FCStd",
+      "native_sha256": "dce72be1c1024a3cde000adb7e38443755ac203f1a30e708ddeb33a1330af2c4",
+      "sidecar": "edited-aircraft.awb-assembly.json",
+      "sidecar_sha256": "7f5e0c8e6e1330f10f339800812ad3f1f0eafafd100868fc25aefe52192d863b"
+    }
+  ],
+  "new_native_actions": 0,
+  "new_tests": 0,
+  "observed_launch_bootstrap": {
+    "environment_no_bytecode": "1",
+    "hook_marker": "assembly_launch_v1",
+    "initial_and_effective_flag": true,
+    "site_scope": "owned per-phase userbase"
+  },
+  "physical_validation": "not_validated",
+  "process_requery_performed_by_packaging": false,
+  "recorded_native03_owned_pids_absent": [
+    77515,
+    77518,
+    77521
+  ],
+  "schema_version": 1,
+  "signals_sent": false,
+  "status": "PASS_RETENTION_AND_RECORDED_JSON_REPLAY"
+}

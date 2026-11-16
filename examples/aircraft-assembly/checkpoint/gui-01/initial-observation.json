@@ -1,0 +1,33 @@
+{
+  "status": "BLOCKED: native manual UI unrun while macOS session locked",
+  "host_pid": 78558,
+  "host_ownership": "direct executable process, launched in owned command session 65079",
+  "pressure_at_baseline": 1,
+  "rss_kib": 65408,
+  "physical_footprint_mb": 315,
+  "physical_footprint_peak_mb": 364,
+  "bootstrap": {
+    "initial_dont_write_bytecode": true,
+    "marker": "assembly_launch_v1",
+    "env_flag": "1",
+    "user_site": "tmp/prompt34/gui-01/python-userbase/lib/python3.13/site-packages"
+  },
+  "lock": {
+    "IOConsoleLocked": true,
+    "CGSSessionScreenIsLocked": true,
+    "cua_error": "cgWindowNotFound"
+  },
+  "document": "Startup macro opened no document; full document inventory not queried.",
+  "global_preference_sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+  "note": "Baseline point-in-time observations only; no manual assembly acceptance claimed.",
+  "fresh_check": {
+    "time_utc": "2026-11-16 11:24:49 UTC",
+    "pressure": 1,
+    "owned_pid": 78558,
+    "rss_kib": 46800,
+    "IOConsoleLocked": true,
+    "CGSSessionScreenIsLocked": true,
+    "status": "BLOCKED; host retained for authorized continuation"
+  },
+  "post_quit_preferences_and_vendor_signature": "PENDING while host remains alive"
+}

@@ -53,6 +53,20 @@ additions were quarantined before strict verification passed again. Do not infer
 that `open --env` establishes cache suppression. Capture an owned PID and verify
 the effective setting on future launches; preserve the actual seal result.
 
+Prompt34 subsequently established that this FreeCAD build initializes Python
+without applying environment options: direct delivery of that variable alone
+also leaves the initial flag false. For the pinned host, prepare a fresh owned
+launch-only userbase using `prepare_scoped_userbase` in
+`scripts/check_assemblies.py`, then supply its path as PYTHONUSERBASE to the
+direct owned process. Its fixed .pth enables the flag before later startup
+imports. Require the observed initial flag, assembly_launch_v1 marker, actual
+USER_SITE and delivered environment in the startup record. The hook is observed
+effective in both actual console and GUI startups; it edits neither the vendor
+bundle nor global user site. Pre-site import protection is not inferred. Still
+check the strict vendor seal after safe closure; that final GUI check remains
+pending while prompt34's Mac session is locked. See
+[current GUI evidence](../evidence/prompt34-gui-01/initial-observation.json).
+
 Close generated documents, discard their test changes and quit the host. Then:
 
 ```sh

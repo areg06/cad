@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "scope": "Local ignored exact source proof; FreeCAD LGPL2.1-or-later; CPython PSF license",
+  "files": [
+    {
+      "path": "src/Base/Interpreter.cpp",
+      "bytes": 31908,
+      "sha256": "2699be5f97605958e3e81077c10f213faeb2eef77dd6845f0049dcdda56b372e",
+      "snippets": [
+        {
+          "first_line": 650,
+          "last_line": 665,
+          "text": "{\nvoid initInterpreter(int argc, char* argv[])\n{\n    PyStatus status;\n    PyConfig config;\n    PyConfig_InitIsolatedConfig(&config);\n    config.isolated = 0;\n    config.user_site_directory = 1;\n\n    status = PyConfig_SetBytesArgv(&config, argc, argv);\n    if (PyStatus_Exception(status)) {\n        throw Base::RuntimeError(\"Failed to set config\");\n    }\n\n    status = Py_InitializeFromConfig(&config);\n    if (PyStatus_Exception(status)) {\n"
+        }
+      ]
+    },
+    {
+      "path": "src/App/Application.cpp",
+      "bytes": 145559,
+      "sha256": "fbb5576352c4e92ac6d6f1ce0ec85fd5680fc6513e0f0346434e12cfde00288b",
+      "snippets": [
+        {
+          "first_line": 3075,
+          "last_line": 3083,
+          "text": "\n    // starting the init script\n    Base::Console().log(\"Run App init script\\n\");\n    try {\n        Base::Interpreter().runString(Base::ScriptFactory().ProduceScript(\"CMakeVariables\"));\n        Base::Interpreter().runString(Base::ScriptFactory().ProduceScript(\"FreeCADInit\"));\n    }\n    catch (const Base::Exception& e) {\n        e.reportException();\n"
+        }
+      ]
+    },
+    {
+      "path": "src/App/FreeCADInit.py",
+      "bytes": 59103,
+      "sha256": "ed092c0970e6435ab584e5f5f487cfbb48026c93de7b0944f5f23d5a06781dae",
+      "snippets": [
+        {
+          "first_line": 49,
+          "last_line": 67,
+          "text": "try:\n    import sys\n    import os\n    import traceback\n    import inspect\n    from collections.abc import Callable\n    from enum import IntEnum  # Leak to globals (backwards compat)\n    from datetime import datetime  # Leak to globals (backwards compat)\n    from pathlib import Path  # Removed manually\n    import dataclasses\n    import collections\n    import collections.abc as coll_abc\n    import platform\n    import types\n    import importlib.resources as resources\n    import importlib\n    import functools\n    import re\n    import pkgutil\n"
+        },
+        {
+          "first_line": 1310,
+          "last_line": 1318,
+          "text": "        self.visited = set()\n\n    def iter(self) -> coll_abc.Iterable[DirMod]:\n        \"\"\"All discovered Mods.\"\"\"\n        return self.mods.values()\n\n    def dirs(self) -> list[Path]:\n        \"\"\"Paths of all discovered Mods.\"\"\"\n        return [mod.path for mod in self.mods.values()]\n"
+        },
+        {
+          "first_line": 1337,
+          "last_line": 1353,
+          "text": "        if flat:\n            resolved = resolve_path(base)\n            if any(resolve_path(mod.path) == resolved for mod in self.mods.values()):\n                return\n            self.mods[str(base)] = DirMod(base)\n            return\n\n        for mod_dir in filter(Path.is_dir, base.iterdir()):\n            name = mod_dir.name.lower()\n            if name in DirModScanner.EXCLUDE:\n                continue\n\n            if mod := self.mods.get(name):\n                mod.override_with(mod_dir)\n                continue\n\n            self.mods[name] = DirMod(mod_dir)\n"
+        },
+        {
+          "first_line": 1487,
+          "last_line": 1497,
+          "text": "        # Scan for Directory based Mods\n        # Order is important because of overrides\n        Log(\"Init:   Searching for modules...\")\n        mods = self.dir_mod_scanner\n        mods.scan_and_override(std_mod)\n        mods.scan_and_override(user_mod)\n        mods.scan_and_override(user_macro / \"Mod\")\n        additional_mods = Config.AdditionalModulePaths + Config.AdditionalMacroPaths\n        for add in additional_mods:\n            mods.scan_and_override(add, flat=True)\n\n"
+        },
+        {
+          "first_line": 1538,
+          "last_line": 1550,
+          "text": "\n        # Update search paths to make Mods visible to import system.\n        search_paths = self.search_paths\n        search_paths.commit()\n        self.check_bundled_pivy()\n\n        # Dir Mods first\n        for mod in self.dir_mod_scanner.iter():\n            if mod.state == ModState.Resolved:\n                mod.load(search_paths)\n                module_cache.append(mod)\n\n        # Update search paths: may have changed by dir loads\n"
+        }
+      ]
+    },
+    {
+      "path": "cpython/Python/initconfig.c",
+      "bytes": 94818,
+      "sha256": "b8fd5d6420741d603cbf4edcab64d954acdcf9cf97ba466fc456f456ffc6bf1b",
+      "snippets": [
+        {
+          "first_line": 817,
+          "last_line": 824,
+          "text": "    config->use_hash_seed = -1;\n    config->faulthandler = -1;\n    config->tracemalloc = -1;\n    config->perf_profiling = -1;\n    config->module_search_paths_set = 0;\n    config->parse_argv = 0;\n    config->site_import = -1;\n    config->bytes_warning = -1;\n"
+        },
+        {
+          "first_line": 861,
+          "last_line": 874,
+          "text": "{\n    _PyConfig_InitCompatConfig(config);\n\n    config->isolated = 0;\n    config->use_environment = 1;\n    config->site_import = 1;\n    config->bytes_warning = 0;\n    config->inspect = 0;\n    config->interactive = 0;\n    config->optimization_level = 0;\n    config->parser_debug= 0;\n    config->write_bytecode = 1;\n    config->verbose = 0;\n    config->quiet = 0;\n"
+        },
+        {
+          "first_line": 896,
+          "last_line": 908,
+          "text": "PyConfig_InitIsolatedConfig(PyConfig *config)\n{\n    config_init_defaults(config);\n\n    config->_config_init = (int)_PyConfig_INIT_ISOLATED;\n    config->isolated = 1;\n    config->use_environment = 0;\n    config->user_site_directory = 0;\n    config->dev_mode = 0;\n    config->install_signal_handlers = 0;\n    config->use_hash_seed = 0;\n    config->faulthandler = 0;\n    config->tracemalloc = 0;\n"
+        }
+      ]
+    },
+    {
+      "path": "installed-site.py.txt",
+      "bytes": 25556,
+      "sha256": "ea80b1f9fd676ec6d0c3ce8219d1ecfd103992e93e927c5d0a95a18443059f66",
+      "snippets": [
+        {
+          "first_line": 201,
+          "last_line": 208,
+          "text": "        if line.startswith(\"#\"):\n            continue\n        if line.strip() == \"\":\n            continue\n        try:\n            if line.startswith((\"import \", \"import\\t\")):\n                exec(line)\n                continue\n"
+        },
+        {
+          "first_line": 290,
+          "last_line": 294,
+          "text": "def _getuserbase():\n    env_base = os.environ.get(\"PYTHONUSERBASE\", None)\n    if env_base:\n        return env_base\n\n"
+        },
+        {
+          "first_line": 314,
+          "last_line": 333,
+          "text": "def _get_path(userbase):\n    version = sys.version_info\n    if hasattr(sys, 'abiflags') and 't' in sys.abiflags:\n        abi_thread = 't'\n    else:\n        abi_thread = ''\n\n    implementation = _get_implementation()\n    implementation_lower = implementation.lower()\n    if os.name == 'nt':\n        ver_nodot = sys.winver.replace('.', '')\n        return f'{userbase}\\\\{implementation}{ver_nodot}\\\\site-packages'\n\n    if sys.platform == 'darwin' and sys._framework:\n        return f'{userbase}/lib/{implementation_lower}/site-packages'\n\n    return f'{userbase}/lib/python{version[0]}.{version[1]}{abi_thread}/site-packages'\n\n\ndef getuserbase():\n"
+        },
+        {
+          "first_line": 694,
+          "last_line": 712,
+          "text": "    if orig_path != sys.path:\n        # removeduppaths() might make sys.path absolute.\n        # fix __file__ and __cached__ of already imported modules too.\n        abs_paths()\n\n    known_paths = venv(known_paths)\n    if ENABLE_USER_SITE is None:\n        ENABLE_USER_SITE = check_enableusersite()\n    known_paths = addusersitepackages(known_paths)\n    known_paths = addsitepackages(known_paths)\n    setquit()\n    setcopyright()\n    sethelper()\n    if not sys.flags.isolated:\n        enablerlcompleter()\n    execsitecustomize()\n    if ENABLE_USER_SITE:\n        execusercustomize()\n\n"
+        }
+      ]
+    }
+  ]
+}

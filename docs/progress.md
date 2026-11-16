@@ -2668,7 +2668,8 @@ balance. Continue independent implementation; no new heavy job at pressure2.
 
 ## Prompt34 - Implement assemblies, mass and balance
 
-Status: **PENDING** native/API save/reopen, visual and memory evidence. Read
+Status: **BLOCKED** on the locked macOS session for final GUI verification;
+native/API save/reopen and console memory checks PASS. Initial registration: read
 progress/decisions/scope/contracts and exact playbook page39 after33 PASS
 804ac8a. Optional33 PNG previews remain separately PENDING; no renderer ran.
 
@@ -2742,3 +2743,79 @@ before retry: native aggregate volume/CG, actual per-Solid world central tensors
 plus independent macro parallel-axis assembly, checked against unchanged hand
 answers and domain result. Original selection bytes preserved; no geometry, mass,
 pose, tolerances or budgets changed. Native bootstrap03 plan follows; next34.
+
+
+34 native03 console/API acceptance PASS under dc3dece/plana20497e3…730924.
+Three fresh owned processes: bootstrap77515/.796s, create77518/2.523s and
+reopen77521/.568s. All sampled pressure flags1, source unchanged, fresh PID/group
+absence, original preferences hash/mode unchanged and strict vendor seal exit0.
+Actual launch env1 and initial/effective no-bytecodeTrue/ownedUSER_SITE marker
+are observed, separate from the earlier ignored-envflag failure.
+
+Native compound volume/CenterOfGravity and independently assembled per-Solid
+kernel tensors match unchanged common-density2/3kg expected mass/CG/inertia;
+rotated box matches independent worldCG/tensor. Actual cube gaps10/0/−10mm
+produce distance10/0/0mm and overlap0/0/100000mm3. Source-supported APIs and
+capability erratum are honored, with no claimed Compound tensor getter.
+
+The7-definition/10-instance illustrative demo has18 native objects and visible
+missing sensor in the API report. Native console RSS115,408,896B before demo
+creation and116,146,176B after creation/save; baseline follows earlier fixtures,
+so delta is not an isolated model allocation. First requested prototype mesh is
+684B/12facets/8points, cache miss; second wing reuses it, cache hit, total1build.
+RSS after firstmesh119,914,496B; viewport/GUI memory remains separate and UNRUN.
+
+Fresh-process reopen preserves all IDs/poses/editable submodels and zero fresh
+explicit mesh cache. Missing sensor assignment yields M1.565kg and expectedCG;
+shared engine update yields1.585kg, independent right-engine update1.605kg with
+independent expected CG changes. Edited SaveAs/close/reopen matches full model/
+mass report; source baseline native/JSON pair byte-identical. See
+evidence/prompt34-native-summary.json. Original native01/02 failures retained.
+
+Terra prepared a verified copied GUI pair and scoped startup, but fresh prelaunch
+pressure changed1→2. No GUI launched, no manual control/display pass claimed.
+User asked asynchronously to close unused memory-heavy apps; remaining portable/
+artifact checks continue. Task34 remainsPENDING until actual GUI review and
+final evidence closure. Next eligible remains34.
+
+
+34 final portable matrix PASS: all382 tests pass with zero failures/errors/skips
+in developer3.13.0(41.108s), embedded3.13.18(40.756s) and worker3.13.0(42.147s).
+Static syntax at Python3.10 grammar covers236Python files/37macros; Ruff lint
+and format PASS. These portable/SYNTHETIC checks are separate from the actual
+native03 acceptance above. No product source changed after native03.
+
+Pressure subsequently returned to normal1. Terra launched an owned GUI host
+with the isolated test profile and observed the scoped startup hook effective:
+initial no-bytecodeTrue, marker assembly_launch_v1 and delivered env1. The Mac
+session remains locked on a fresh check; CUA could not capture the window.
+The macro opened no document; full document inventory was not queried. Idle
+GUI baseline is not demonstration-project/viewport memory. Do not claim a
+visual control pass or infer post-quit preservation while this host is alive.
+See evidence/prompt34-gui-01/initial-observation.json and lock-followup.json.
+
+Current task result **BLOCKED**: independent numerical/native save/reopen gates
+PASS, but required visual assembly/control verification and actual GUI demo
+memory remain unrun. Post-quit exact preferences/vendor-signature checks are
+PENDING. The owned host is retained ready for an unlocked desktop. No native
+retry, lock bypass, source modification, renderer or prompt35 work was launched.
+Original failed attempts, all native03 evidence, model pairs and frozen source
+are retained in examples/aircraft-assembly; private configuration contents are
+excluded. Changed files cover the assembly domain/commands, native adapter/panel,
+storage/demo, focused tests/harness, registered protocols, guide and evidence.
+Limitations: illustrative supported primitives/uniform mass assumptions only;
+no physical/flight validation or larger-model capacity claim. Next eligible
+prompt: **34**, finish the listed GUI and preservation checks after unlock.
+
+34 retention checkpoint PASS: examples/aircraft-assembly now contains145files/
+1,293,826B, current inventory SHA256
+af02a4dc5738b0dfacf6938708a5ae5a85ab7784b8a849135605ad52b32f5c8c.
+All129 original pre-GUI listed files are retained byte/mode exact (original
+README and manifest are preserved under history/pre-gui). Current acceptance,
+three final portable matrices, static/native summaries, guide snapshot and
+separate locked-GUI observations are included. All24 native execution-source
+hashes still match native03. This is bounded file/recorded-evidence replay, with
+zero new tests/native jobs/process queries/signals; private preferences remain
+excluded. See evidence/prompt34-acceptance.json and
+evidence/prompt34-artifacts-current.json. Overall34 remains **BLOCKED**;
+next eligible34.

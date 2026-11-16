@@ -1,0 +1,116 @@
+{
+  "copies": [
+    {
+      "bytes": 26668,
+      "destination": "history/pre-gui/inventory.json",
+      "mode": 420,
+      "sha256": "8d7e9b76d613cf9843ccdc1ec128247cc01f8fd8b5f1156dff6c912f65f565c9",
+      "source": "examples/aircraft-assembly/inventory.json"
+    },
+    {
+      "bytes": 6024,
+      "destination": "history/pre-gui/README.md",
+      "mode": 420,
+      "sha256": "789ec108cdf3b16c19c1fc9d80bccf6750ce25b758b18f52d20797eb2a0eeb5a",
+      "source": "examples/aircraft-assembly/README.md"
+    },
+    {
+      "bytes": 4045,
+      "destination": "history/pre-gui/artifacts.json",
+      "mode": 420,
+      "sha256": "3dd531719398f2e7acbcac1415beb6e60331fd6721c71344a313d0699598a17d",
+      "source": "docs/evidence/prompt34-artifacts.json"
+    },
+    {
+      "bytes": 5856,
+      "destination": "checkpoint/acceptance.json",
+      "mode": 420,
+      "sha256": "62d5bb36378c14d2998fbc2666b3a8183704a61ea76ea738aa5b99182984d6c0",
+      "source": "docs/evidence/prompt34-acceptance.json"
+    },
+    {
+      "bytes": 33875,
+      "destination": "checkpoint/native-summary.json",
+      "mode": 420,
+      "sha256": "bd157c176c0ef1b7abe16a9d61ed69c18eefe64d15e5d70a95e0ca29001d5b88",
+      "source": "docs/evidence/prompt34-native-summary.json"
+    },
+    {
+      "bytes": 645,
+      "destination": "checkpoint/final-static.json",
+      "mode": 420,
+      "sha256": "4a05ae8591d5163f20ee05955d94dbda265decf9c8318fb2618ff2b6e7adb47f",
+      "source": "docs/evidence/prompt34-final-static.json"
+    },
+    {
+      "bytes": 59220,
+      "destination": "checkpoint/final-core-developer.json",
+      "mode": 420,
+      "sha256": "424235354c5fbe00a67c2d9d4f90bb23adf095e11e3c494eb1c4963805c60b75",
+      "source": "docs/evidence/prompt34-final-core-developer.json"
+    },
+    {
+      "bytes": 59224,
+      "destination": "checkpoint/final-core-embedded.json",
+      "mode": 420,
+      "sha256": "d4bc356ce8ae765b67ed7a17bfb1cc4a01d0332dad19f57edef611e9e69e86bf",
+      "source": "docs/evidence/prompt34-final-core-embedded.json"
+    },
+    {
+      "bytes": 59222,
+      "destination": "checkpoint/final-core-worker.json",
+      "mode": 420,
+      "sha256": "49ef5c65cdaaf1a2bfecceb1d670685034c059619866883ea3b1bff9c12f2a4c",
+      "source": "docs/evidence/prompt34-final-core-worker.json"
+    },
+    {
+      "bytes": 1260,
+      "destination": "checkpoint/gui-01/initial-observation.json",
+      "mode": 420,
+      "sha256": "dcbd13d498ad32d463d821c2551778554faaa919245f97c0e3f00e548775e86b",
+      "source": "docs/evidence/prompt34-gui-01/initial-observation.json"
+    },
+    {
+      "bytes": 569,
+      "destination": "checkpoint/gui-01/lock-followup.json",
+      "mode": 420,
+      "sha256": "c1c98b04e915672e7932a01f02dafc785348269568b327ad8a24ee0b4a64861a",
+      "source": "docs/evidence/prompt34-gui-01/lock-followup.json"
+    },
+    {
+      "bytes": 402,
+      "destination": "checkpoint/gui-01/start.FCMacro",
+      "mode": 420,
+      "sha256": "37ab6af045b87d1340a580160b84fadf6170cd0c02fbc8b85fd6899e7de3bea5",
+      "source": "docs/evidence/prompt34-gui-01/start.FCMacro"
+    },
+    {
+      "bytes": 7228,
+      "destination": "checkpoint/assembly-guide.md.txt",
+      "mode": 420,
+      "sha256": "e26cc8b3a369520454e3ce18cd4c0dd94061df81141aa01c05b80afefa8c251f",
+      "source": "docs/assemblies.md"
+    },
+    {
+      "bytes": 12160,
+      "destination": "provenance/finish_checkpoint.py.txt",
+      "mode": 420,
+      "sha256": "62ee520ba3ade75bc996ec2043911eb4ed60e47b071a75ffbf67bb63231c7025",
+      "source": "tmp/prompt34/finish_checkpoint.py"
+    }
+  ],
+  "kind": "I/O-only exact source/copy hash and mode verification",
+  "new_copy_count": 14,
+  "new_native_actions": 0,
+  "new_process_queries": 0,
+  "new_tests": 0,
+  "original_pre_gui_files_retained_exactly": 129,
+  "pre_gui_inventory": {
+    "bytes": 26668,
+    "mode": 420,
+    "sha256": "8d7e9b76d613cf9843ccdc1ec128247cc01f8fd8b5f1156dff6c912f65f565c9"
+  },
+  "private_configuration_contents_copied": false,
+  "signals_sent": 0,
+  "status": "PASS"
+}

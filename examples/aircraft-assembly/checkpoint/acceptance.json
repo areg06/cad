@@ -1,0 +1,143 @@
+{
+  "checkpoint_work": "Evidence/documentation and bounded recorded-JSON/hash replay only; no new CAD, tests, process queries or signals",
+  "completion_gate": "Assembly transforms, mass, center of gravity and inertia pass independent fixture checks.",
+  "current_archive_evidence": "docs/evidence/prompt34-artifacts-current.json",
+  "gui": {
+    "CGSSessionScreenIsLocked": true,
+    "IOConsoleLocked": true,
+    "complete_document_inventory_queried": false,
+    "demo_GUI_viewport_memory": "UNRUN",
+    "evidence": "docs/evidence/prompt34-gui-01/lock-followup.json",
+    "launch_scoped_startup_hook": "PASS_ACTUAL_GUI_STARTUP_ONLY",
+    "manual_assembly_controls": "UNRUN",
+    "memory_pressure_level": 1,
+    "observation_utc": "2026-11-16 11:29:12 UTC",
+    "owned_host_disposition": "Left running for authorized continuation; no signal sent",
+    "post_quit_preferences_and_vendor_integrity": "PENDING",
+    "remaining_actions": [
+      "Unlock desktop and inspect actual assembly, hidden prototypes and missing-mass presentation",
+      "Use native panel to assign illustrative sensor mass; observe mass1.565kg and expected CG",
+      "SaveAs/reopen the verified GUI working copy and verify identities",
+      "Measure actual demo GUI/viewport memory separately from console and idle-host baseline",
+      "Safely close owned host, preserving unknown user documents; verify exact preferences and vendor seal"
+    ],
+    "startup_macro_opened_document": false,
+    "status": "BLOCKED"
+  },
+  "independent_fixture_gate": "PASS_PORTABLE_AND_ACTUAL_NATIVE",
+  "initial_archive_inventory": {
+    "bytes": 26668,
+    "mode": 420,
+    "sha256": "8d7e9b76d613cf9843ccdc1ec128247cc01f8fd8b5f1156dff6c912f65f565c9"
+  },
+  "limitations": [
+    "Native console memory is separate from GUI/viewport memory, which is pending.",
+    "Creation RSS baseline follows earlier small native fixtures in the same process; delta is not isolated model allocation.",
+    "One requested prototype mesh; native viewport tessellation remains separate.",
+    "Compound geometricCG is physical only for common-density fixture; tensor audit uses individual solid kernel tensors and independent macro parallel-axis sum.",
+    "Illustrative uniform mass assumptions; no physical aircraft or flight validation.",
+    "Only editable box/X-cylinder submodels; legacy Project2 and wing/MCP tool scope unchanged",
+    "No visual GUI acceptance or current post-quit preservation is inferred from console evidence"
+  ],
+  "native_console": {
+    "current_execution_source_sha256_unchanged": true,
+    "earlier_native_attempts": {
+      "native-01": "FAIL",
+      "native-02": "FAIL",
+      "native-03": "PASS"
+    },
+    "evidence": "docs/evidence/prompt34-native-summary.json",
+    "execution_commit": "dc3dece",
+    "native_checks": [
+      "Common-density two-box native volume/CG and per-Solid kernel tensor/PAT match independent unchanged answers",
+      "Rotated corner-box native world CG and central tensor match independent fixture",
+      "Actual supported-shape separated/touching/overlap clearances",
+      "Fresh-process native open preserves UUIDs, poses and editable definitions",
+      "Sensor, shared-engine and independent-engine mass/CG updates match hand answers",
+      "Edited SaveAs/close/reopen agrees; original native/record pair unchanged",
+      "Explicit prototype tessellation lazy; shared instance cache reuse"
+    ],
+    "phases": [
+      {
+        "elapsed_s": 0.7959182909689844,
+        "phase": "bootstrap",
+        "pid": 77515,
+        "process_group_absence": "PASS",
+        "status": "PASS"
+      },
+      {
+        "elapsed_s": 2.522548791952431,
+        "phase": "create",
+        "pid": 77518,
+        "process_group_absence": "PASS",
+        "status": "PASS"
+      },
+      {
+        "elapsed_s": 0.5678598750382662,
+        "phase": "reopen",
+        "pid": 77521,
+        "process_group_absence": "PASS",
+        "status": "PASS"
+      }
+    ],
+    "plan_sha256": "a20497e3252e722eb68f2045edaa76227d02d899212c79e013da92b97a730924",
+    "recorded_source_preferences_and_vendor_integrity": "PASS",
+    "source_file_count": 24,
+    "status": "PASS"
+  },
+  "next_eligible_prompt": 34,
+  "physical_validation": "not_validated",
+  "portable_matrix": [
+    {
+      "elapsed_s": 41.107966999989,
+      "environment": "developer",
+      "errors": 0,
+      "evidence": "docs/evidence/prompt34-final-core-developer.json",
+      "evidence_sha256": "424235354c5fbe00a67c2d9d4f90bb23adf095e11e3c494eb1c4963805c60b75",
+      "failures": 0,
+      "python": "3.13.0",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 382
+    },
+    {
+      "elapsed_s": 40.756207415950485,
+      "environment": "embedded",
+      "errors": 0,
+      "evidence": "docs/evidence/prompt34-final-core-embedded.json",
+      "evidence_sha256": "d4bc356ce8ae765b67ed7a17bfb1cc4a01d0332dad19f57edef611e9e69e86bf",
+      "failures": 0,
+      "python": "3.13.18",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 382
+    },
+    {
+      "elapsed_s": 42.14719466702081,
+      "environment": "worker",
+      "errors": 0,
+      "evidence": "docs/evidence/prompt34-final-core-worker.json",
+      "evidence_sha256": "49ef5c65cdaaf1a2bfecceb1d670685034c059619866883ea3b1bff9c12f2a4c",
+      "failures": 0,
+      "python": "3.13.0",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 382
+    }
+  ],
+  "prerequisite": {
+    "commit": "804ac8a",
+    "prompt": 33,
+    "status": "PASS"
+  },
+  "prompt": 34,
+  "reason_not_advanced": "Required visual assembly/control inspection and demo GUI memory remain unrun while macOS is locked; post-quit preservation remains pending.",
+  "schema_version": 1,
+  "static": {
+    "freecad_macro_files": 37,
+    "python_files": 236,
+    "status": "PASS",
+    "syntax_target": "Python3.10 grammar"
+  },
+  "status": "BLOCKED"
+}

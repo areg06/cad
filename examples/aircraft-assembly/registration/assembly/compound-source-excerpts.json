@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "scope": "Pinned FreeCAD LGPL2.1-or-later source binding proof; ignored research only",
+  "files": [
+    {
+      "path": "src/Mod/Part/App/TopoShapeCompound.pyi",
+      "bytes": 1486,
+      "sha256": "d3b3baf8b54b094de5d4419f2daafd499bd661fee9e17fb0499ff922faf5a7c7",
+      "snippets": [
+        {
+          "first_line": 1,
+          "last_line": 43,
+          "text": "# SPDX-License-Identifier: LGPL-2.1-or-later\n\nfrom Base.Metadata import export, constmethod\nfrom TopoShape import TopoShape\nfrom typing import Sequence, overload\n\n@export(\n    Twin=\"TopoShape\",\n    TwinPointer=\"TopoShape\",\n    Include=\"Mod/Part/App/TopoShape.h\",\n    FatherInclude=\"Mod/Part/App/TopoShapePy.h\",\n    Constructor=True,\n)\nclass TopoShapeCompound(TopoShape):\n    \"\"\"\n    Create a compound out of a list of shapes\n\n    Author: Juergen Riegel (Juergen.Riegel@web.de)\n    Licence: LGPL\n    \"\"\"\n\n    @overload\n    def __init__(self) -> None: ...\n    @overload\n    def __init__(self, shapes: TopoShape | Sequence[TopoShape], /) -> None: ...\n    def add(self, shape: TopoShape, /) -> None:\n        \"\"\"\n        Add a shape to the compound.\n        add(shape)\n        \"\"\"\n\n    @constmethod\n    def connectEdgesToWires(\n        self, Shared: bool = True, Tolerance: float = 1e-7, /\n    ) -> \"TopoShapeCompound\":\n        \"\"\"\n        Build a compound of wires out of the edges of this compound.\n        connectEdgesToWires([Shared = True, Tolerance = 1e-7]) -> Compound\n        --\n        If Shared is True  connection is performed only when adjacent edges share the same vertex.\n        If Shared is False connection is performed only when ends of adjacent edges are at distance less than Tolerance.\n        \"\"\"\n\n"
+        }
+      ]
+    },
+    {
+      "path": "src/Mod/Part/App/TopoShape.pyi",
+      "bytes": 41547,
+      "sha256": "10a4ad3065f22e64f212266c9e13b9891cc7fc34d05a532960b89d194e15da52",
+      "snippets": [
+        {
+          "first_line": 18,
+          "last_line": 23,
+          "text": "    Hash=True,\n)\nclass TopoShape(ComplexGeoData):\n    \"\"\"\n    TopoShape is the OpenCasCade topological shape wrapper.\n    Sub-elements such as vertices, edges or faces are accessible as:\n"
+        },
+        {
+          "first_line": 61,
+          "last_line": 70,
+          "text": "\n    Length: Final[float] = 0.0\n    \"\"\"Total length of the edges of the shape.\"\"\"\n\n    Area: Final[float] = 0.0\n    \"\"\"Total area of the faces of the shape.\"\"\"\n\n    Volume: Final[float] = 0.0\n    \"\"\"Total volume of the solids of the shape.\"\"\"\n\n"
+        }
+      ]
+    },
+    {
+      "path": "src/App/ComplexGeoData.pyi",
+      "bytes": 4405,
+      "sha256": "83d9bcb4ff06f650ebc301d32a09cd8d8d1edd428f85ea6ce6ddf050905bbda9",
+      "snippets": [
+        {
+          "first_line": 126,
+          "last_line": 135,
+          "text": "        \"\"\"\n        Return the mapped element name\n        \"\"\"\n\n    BoundBox: Final[BoundBox] = ...\n    \"\"\"Get the bounding box (BoundBox) of the complex geometric data.\"\"\"\n\n    CenterOfGravity: Final[Vector] = ...\n    \"\"\"Get the center of gravity\"\"\"\n\n"
+        }
+      ]
+    },
+    {
+      "path": "src/Mod/Part/App/TopoShape.cpp",
+      "bytes": 155994,
+      "sha256": "77ab51efc810591a0049b795742b10ae606f2053ff05cfdf88afe510d47432b3",
+      "snippets": [
+        {
+          "first_line": 1177,
+          "last_line": 1186,
+          "text": "namespace\n{\nbool getShapeProperties(const TopoDS_Shape& shape, GProp_GProps& prop)\n{\n    TopExp_Explorer xpSolid(shape, TopAbs_SOLID);\n    if (xpSolid.More()) {\n        BRepGProp::VolumeProperties(shape, prop);\n        return true;\n    }\n\n"
+        },
+        {
+          "first_line": 1223,
+          "last_line": 1242,
+          "text": "bool TopoShape::getCenterOfGravity(Base::Vector3d& center) const\n{\n    if (_Shape.IsNull()) {\n        return false;\n    }\n\n    // Computing of CentreOfMass\n    GProp_GProps prop;\n    if (getShapeProperties(_Shape, prop)) {\n        if (prop.Mass() > Precision::Infinite()) {\n            return false;\n        }\n        gp_Pnt pnt = prop.CentreOfMass();\n        center.Set(pnt.X(), pnt.Y(), pnt.Z());\n        return true;\n    }\n\n    return false;\n}\n\n"
+        }
+      ]
+    },
+    {
+      "path": "src/App/ComplexGeoDataPyImp.cpp",
+      "bytes": 19636,
+      "sha256": "8f78fcc28b38376cb5d32abc8f510526e9ac4a0211b92b7804b2e32e4cf8b259",
+      "snippets": [
+        {
+          "first_line": 545,
+          "last_line": 552,
+          "text": "Py::Object ComplexGeoDataPy::getCenterOfGravity() const\n{\n    Base::Vector3d center;\n    if (getComplexGeoDataPtr()->getCenterOfGravity(center)) {\n        return Py::Vector(center);\n    }\n    throw Py::RuntimeError(\"Cannot get center of gravity\");\n}\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1502,3 +1502,28 @@ unchanged closed-form answers. Register an explicit capability erratum, preserve
 original selection/failed attempt, and never fake disconnected geometry as Solid.
 The launch-scoped no-bytecode hook is now observed effective in actual console
 processes with delivered env measured separately; GUI bootstrap remains unverified.
+
+
+## 2026-11-16 - Keep34 native console evidence separate from GUI observations
+
+Native03 actual fixtures/save/reopen/mass/CG/cache/memory checks PASS with
+normal1, fresh ownership cleanup, unchanged sources/preferences and vendor seal0.
+Record console RSS snapshots with their prior-fixture baseline qualification;
+never infer GUI/viewport memory or large-assembly capacity. The scoped startup
+hook is actually observed effective in console processes, not yet GUI. Keep
+Terra's visible assembly/control review pending when pressure2 blocks launch,
+while completing independent regression/artifact work. Do not reopen physics
+criteria or promote an unrun GUI check.
+
+
+## 2026-11-16 - Retain34's GUI session at the locked-desktop boundary
+
+Pressure returned to normal1 and the owned GUI startup actually observed the
+launch-scoped no-bytecode marker/flag. This establishes the GUI startup hook,
+not visual assembly acceptance. Fresh macOS lock indicators still prevent
+window capture. Preserve the completed native03 and382-test matrix, mark34
+BLOCKED, and retain the host ready for unlock. Do not start35, bypass the lock,
+force-kill a persisted PID, or infer unknown document state. The macro opened
+no document; no complete document inventory was queried. Empty-host baseline
+memory does not satisfy GUI demo memory. Final preferences/vendor integrity
+remain pending until safe closure of the actual owned session.

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "status": "READ_ONLY_SOURCE_PROOF; NO_NEW_NATIVE_CALL",
+  "commit": "e140bd89c38a1822d5584348355489cb5515e33a",
+  "problem": "Part.Compound does not expose the Solid-only CenterOfMass/MatrixOfInertia property family. The failed native attempt remains retained; no native tensor check is claimed passed.",
+  "binding_proofs": {
+    "Compound": "TopoShapeCompound.pyi14ff inherits TopoShape and declares only construction/add/connectEdgesToWires/setFaces. Installed Part-stubs3163\u20133203 agree.",
+    "Shape": "TopoShape.pyi20 inherits ComplexGeoData;68 declares Volume. No CenterOfMass/MatrixOfInertia declaration exists in this generic shape binding.",
+    "CenterOfGravity": "ComplexGeoData.pyi133 declares it; ComplexGeoDataPyImp.cpp545\u2013552 invokes virtual getCenterOfGravity.",
+    "actual_computation": "TopoShape.cpp1179\u20131184 chooses BRepGProp.VolumeProperties when solids exist;1223\u20131240 returns prop.CentreOfMass.",
+    "module_inspected": "AppPartPy.cpp has no GProp/mass/inertia aggregate factory found in the inspected public binding. Original XML URL attempts404 were retained; exact current .pyi files located and pinned."
+  },
+  "supported_disjoint_solid_aggregate_checks": {
+    "volume": "compound.Volume, inmm\u00b3; generic Shape getter uses BRepGProp.VolumeProperties.",
+    "centroid": "compound.CenterOfGravity, in native CADmm; volume weighted at unit density.",
+    "centroid_limits": "Only a physical massCG when constituent densities are all equal. For unequal densities compare against independent volume-weighted centroid; retain separately densityweighted physical massCG. Requires valid finite coherently oriented solids.",
+    "tensor": "No exposed aggregate Compound/GProp tensor getter identified in inspected bindings. Mark direct compound central-inertia verification UNAVAILABLE/unsupported, rather than substituting a Solid conversion or fabricated API."
+  },
+  "supported_fallback": {
+    "source": "Each actual Part.Solid exposes Volume/CenterOfMass/MatrixOfInertia through independently computed native GProp properties.",
+    "per_solid_tensor": "For uniform solid i, I_i_SI=I_native_mm5_i*(m_i_kg/V_i_mm3)*1e-6. Coordinatesconvertmm->m before summation.",
+    "mass_and_CG": "M=sum(m_i);C=sum(m_i*c_i)/M.",
+    "aggregate_inertia": "Sum native per-solid central tensors plus m_i*((d_i\u00b7d_i)*Id\u2212d_i*d_i^T), d_i=c_i\u2212C, in one consistent frame.",
+    "independence_qualification": "Kernel integrates each solid independently; aggregation uses explicit fixture math and is compared with an independent analytical expected answer. This is not a direct composite GProp tensor call.",
+    "forbidden_substitute": "Do not coerce a compound of disconnected solids into Part.Solid to pretend an exposed aggregate tensor; do not fabricate Part.GProp/Compound.MatrixOfInertia."
+  },
+  "source_receipts": [
+    {
+      "path": "src/Mod/Part/App/TopoShapeCompoundPyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/App/TopoShapeCompoundPyImp.cpp",
+      "bytes": 7667,
+      "sha256": "b82ed133ee93c605228725473e6679bc165b3857e57039e24db280a815f06ce5"
+    },
+    {
+      "path": "src/Mod/Part/App/TopoShapeCompoundPy.xml",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "src/Mod/Part/App/TopoShapePy.xml",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "src/Mod/Part/App/TopoShape.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/App/TopoShape.cpp",
+      "bytes": 155994,
+      "sha256": "77ab51efc810591a0049b795742b10ae606f2053ff05cfdf88afe510d47432b3"
+    },
+    {
+      "path": "src/App/ComplexGeoDataPyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/ComplexGeoDataPyImp.cpp",
+      "bytes": 19636,
+      "sha256": "8f78fcc28b38376cb5d32abc8f510526e9ac4a0211b92b7804b2e32e4cf8b259"
+    },
+    {
+      "path": "src/App/ComplexGeoDataPy.xml",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "src/Mod/Part/App/AppPartPy.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/App/AppPartPy.cpp",
+      "bytes": 103397,
+      "sha256": "60de6f4a29b40be3b4b29694127683911a978f872e0f3b0e1d4d16de7ee4bb85"
+    },
+    {
+      "path": "src/Mod/Part/App/TopoShapeCompound.pyi",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/App/TopoShapeCompound.pyi",
+      "bytes": 1486,
+      "sha256": "d3b3baf8b54b094de5d4419f2daafd499bd661fee9e17fb0499ff922faf5a7c7"
+    },
+    {
+      "path": "src/Mod/Part/App/TopoShape.pyi",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/App/TopoShape.pyi",
+      "bytes": 41547,
+      "sha256": "10a4ad3065f22e64f212266c9e13b9891cc7fc34d05a532960b89d194e15da52"
+    },
+    {
+      "path": "src/App/ComplexGeoData.pyi",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/ComplexGeoData.pyi",
+      "bytes": 4405,
+      "sha256": "83d9bcb4ff06f650ebc301d32a09cd8d8d1edd428f85ea6ce6ddf050905bbda9"
+    }
+  ],
+  "native_status": "No app/GUI/solver/pressure query in this research. Parent retains initial macro failure and will prerecord any adjusted audit scope."
+}
