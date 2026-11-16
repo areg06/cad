@@ -284,3 +284,14 @@ owned command-session exit0. A LaunchServices-based isolated GUI02 plan is
 prepared, not executed. Its actual registration/startup/binding remain unverified;
 memory pressure2 prevents launch even after the desktop unlocked and the user
 closed unused apps. No dependency/version change or larger memory claim follows.
+
+The later GUI04 succeeds after additional memory is freed, at normal1. Registered
+LaunchServices startup verifies actual org.freecad.FreeCAD bundleID, scoped hook,
+zero startup docs and safe CUA profile. Corrected headless-link visibility restore
+now renders the aircraft; fresh GUI creation and saved hidden-view preservation
+also pass. GUI RSS point samples314416/280080/306928KiB startup/opened/edited are
+not peak, isolated allocation or aggregate application capacity. Exact prefs and
+strict deep seal0 pass after preserving the one added ASCII cache outside bundle;
+its creating process is unknown. All384 current-source portable tests pass in
+each of the three runtimes. Native04 source fence covers28files, with no runtime
+or dependency version change. See final34 acceptance for historical failures.

@@ -1,11 +1,11 @@
 # Aircraft assemblies, mass and balance (prompt34)
 
-Status: **FAIL visual gate; view-restore correction awaiting native/GUI replay**.
+Status: **PASS** — independent native fixtures and actual GUI checks complete.
 Prerequisite33 PASS is committed804ac8a. Native independent fixtures, native
-save/reopen and console demo memory checks pass. All382 portable tests pass in
-three environments. The visual controls, GUI demo memory and post-quit
-verification remains pending. The first owned host has closed normally, with
-preferences/vendor integrity restored and verified; next eligible prompt is34.
+save/reopen and console demo memory checks pass. All384 portable tests pass in
+three environments. Actual visual controls, GUI demo memory and post-quit
+verification pass, with recorded bytecode repair before the final vendor check.
+Next eligible prompt is35. Earlier failures below remain historical evidence.
 
 ## Model, identities and frames
 
@@ -164,3 +164,34 @@ mass. New GUI-created FeaturePython prototypes also initialize the supported
 default view provider. Original GUI02 failure and its XML evidence remain intact.
 See the [registered erratum](../benchmarks/assembly/native-view-restore-erratum.json).
 Native04 and a new actual visual check must pass before task34 advances.
+
+## Final accepted observation
+
+Native04 repeats all unchanged numerical fixtures and adds headless visibility
+and hidden-instance persistence/mass-inclusion checks. Actual registered GUI04
+now displays the aircraft when opening the headless sample; fresh GUI creation
+also renders the colored wing, tail, fuselage and twin engines. Read-only GUI
+inspection finds ten visible physical links and seven hidden definitions.
+
+The panel initially reports missing sensor mass and known1.55kg. Entering a
+sourced illustrative0.015kg gives1.565kg and CG_FRD
+(16.29392971246007,0,−7.412140575079861)mm. SaveAs/reopen retains the inputs,
+identities and revision1. Explicitly hiding one link, saving and reopening a
+GUI document preserves nine visible/one hidden while physical mass stays1.565kg.
+Both saved pairs are retained in the
+[completion archive](../examples/aircraft-assembly/completion/README.md).
+
+Actual GUI RSS startup/opened/edited is314416/280080/306928KiB. These are point
+snapshots, not an isolated allocation delta, measured peak or aggregate memory
+budget; pressure was normal1 during accepted work. CUA screenshots were inspected
+manually; no image file was saved. Tests are separate:384 portable checks in each
+of developer3.13.0, embedded3.13.18 and worker3.13.0, plus scoped Python3.10/Ruff
+checks, all PASS. No product source changed after native04.
+
+The host closed normally. A single added ASCII bytecode file was preserved
+outside the bundle; its creating process remains unknown. Exact original
+preferences/release pair and strict deep vendor seal0 pass after all checks.
+This preserves the actual earlier failures instead of claiming a no-write run.
+See [final acceptance](evidence/prompt34-acceptance.json). The design and uniform
+mass distributions remain illustrative, physically unvalidated and bounded to
+supported primitives; these observations establish no larger-assembly capacity.

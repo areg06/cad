@@ -1,3 +1,13 @@
+# Aircraft assembly — current prompt34 PASS
+
+See [completion evidence and matched GUI examples](completion/README.md),
+[corrected native04 and original GUI02 failure](addendum-view-fix/README.md),
+and [current acceptance](completion/acceptance.json). All384 tests pass in each
+of three runtimes; native independent fixtures and actual visible GUI controls
+pass. Models/mass distributions remain illustrative and physically unvalidated.
+The sections below are retained historical checkpoint text; their pending states
+are superseded by the completion record, not rewritten.
+
 # Aircraft assembly native evidence archive
 
 **Native attempt03 console/API gate: PASS.** The earlier bootstrap/API failures

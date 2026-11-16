@@ -1,0 +1,613 @@
+{
+  "status": "PASS",
+  "kind": "actual native FreeCAD console/API; no manual GUI observation",
+  "phase": "create",
+  "pid": 85298,
+  "dont_write_bytecode": true,
+  "initial_dont_write_bytecode": true,
+  "launch_env_no_bytecode_value": "1",
+  "launch_userbase": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/native-04/create-python-userbase",
+  "actual_user_site": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/native-04/create-python-userbase/lib/python3.13/site-packages",
+  "scoped_hook_marker": "assembly_launch_v1",
+  "sys_no_user_site": 0,
+  "checks": [
+    "native compound volume/CG and per-solid kernel tensor aggregation match independent expected answers in both frames",
+    "rotated corner box native CG/central tensor match source-independent expected values",
+    "actual supported-shape separated/touching/overlap distances and common volumes",
+    "demo missing inputs visible,7editable definitions/10physical instances, one requested shared-prototype mesh"
+  ],
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "memory_start": {
+    "rss_bytes": 93356032,
+    "physical_footprint_bytes": 41927352,
+    "lifetime_peak_rss_bytes": 93306880,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "two_mass_native_compound": {
+    "mass_kg": 5.000000000000001,
+    "CG_CAD_mm": [
+      400.0,
+      -1199.9999999999993,
+      -2.235174179077148e-15
+    ],
+    "inertia_CAD_from_native_solids_kg_m2": [
+      [
+        4.808333333333334,
+        -2.4,
+        4.711815563496202e-18
+      ],
+      [
+        -2.4,
+        1.2333333333333336,
+        1.8006699974648653e-17
+      ],
+      [
+        4.711815563496202e-18,
+        1.8006699974648653e-17,
+        6.033333333333333
+      ]
+    ],
+    "solid_measurements": [
+      {
+        "volume_mm3": 1999999.9999999998,
+        "mass_kg": 2.0,
+        "CG_CAD_mm": [
+          1000.0,
+          -7.105427357601002e-15,
+          -7.105427357601002e-15
+        ],
+        "central_inertia_CAD_kg_m2": [
+          [
+            0.0033333333333333305,
+            -3.814697265625e-18,
+            -3.814697265625e-18
+          ],
+          [
+            -3.814697265625e-18,
+            0.008333333333333325,
+            9.5367431640625e-19
+          ],
+          [
+            -3.814697265625e-18,
+            9.5367431640625e-19,
+            0.008333333333333328
+          ]
+        ]
+      },
+      {
+        "volume_mm3": 3000000.0,
+        "mass_kg": 3.0,
+        "CG_CAD_mm": [
+          0.0,
+          -2000.0,
+          0.0
+        ],
+        "central_inertia_CAD_kg_m2": [
+          [
+            0.005,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.025,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.025
+          ]
+        ]
+      }
+    ],
+    "tensor_method": "actual world Solid central tensors plus independent macro parallel-axis sum; no Compound tensor getter"
+  },
+  "clearances": [
+    {
+      "classification": "SEPARATED",
+      "minimum_distance_mm": 10.0,
+      "common_volume_mm3": 0.0,
+      "classification_tolerance_mm": 0.001,
+      "instances": [
+        "cf463bae-ffef-47d6-9766-ab0f0ed08515",
+        "2717b828-34c1-4308-bcea-e1156485818f"
+      ],
+      "elapsed_s": 0.00875658297445625,
+      "memory_before": {
+        "rss_bytes": 110854144,
+        "physical_footprint_bytes": 54575848,
+        "lifetime_peak_rss_bytes": 110854144,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "memory_after": {
+        "rss_bytes": 113426432,
+        "physical_footprint_bytes": 54985448,
+        "lifetime_peak_rss_bytes": 113426432,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "scope": "One explicit pair of supported rigid solids; no automatic large-assembly scan. Kernel may use internal threads."
+    },
+    {
+      "classification": "TOUCH_OR_WITHIN_TOLERANCE",
+      "minimum_distance_mm": 0.0,
+      "common_volume_mm3": 0.0,
+      "classification_tolerance_mm": 0.001,
+      "instances": [
+        "cf463bae-ffef-47d6-9766-ab0f0ed08515",
+        "2717b828-34c1-4308-bcea-e1156485818f"
+      ],
+      "elapsed_s": 0.006737165967933834,
+      "memory_before": {
+        "rss_bytes": 113524736,
+        "physical_footprint_bytes": 55067368,
+        "lifetime_peak_rss_bytes": 113524736,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "memory_after": {
+        "rss_bytes": 114507776,
+        "physical_footprint_bytes": 55313128,
+        "lifetime_peak_rss_bytes": 114507776,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "scope": "One explicit pair of supported rigid solids; no automatic large-assembly scan. Kernel may use internal threads."
+    },
+    {
+      "classification": "OVERLAP",
+      "minimum_distance_mm": 0.0,
+      "common_volume_mm3": 99999.99999999997,
+      "classification_tolerance_mm": 0.001,
+      "instances": [
+        "cf463bae-ffef-47d6-9766-ab0f0ed08515",
+        "2717b828-34c1-4308-bcea-e1156485818f"
+      ],
+      "elapsed_s": 0.00685562496073544,
+      "memory_before": {
+        "rss_bytes": 114556928,
+        "physical_footprint_bytes": 55362280,
+        "lifetime_peak_rss_bytes": 114556928,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "memory_after": {
+        "rss_bytes": 115376128,
+        "physical_footprint_bytes": 55788264,
+        "lifetime_peak_rss_bytes": 115376128,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "scope": "One explicit pair of supported rigid solids; no automatic large-assembly scan. Kernel may use internal threads."
+    }
+  ],
+  "baseline_app_visibility": {
+    "198f28d1-8a9b-4705-a74a-140ec5b39394": true,
+    "6cdc75cc-21d1-4e42-826d-bce59f4003c6": true,
+    "29574993-7baf-4bd0-ab91-a6c29acb8c3a": true,
+    "25ecf767-324c-406a-968e-8ed8578460c8": true,
+    "4341611a-5fef-434f-853b-d82158e50184": true,
+    "f4739b91-7c84-43a5-8e7a-62abcda29fdf": true,
+    "9e46ebe5-8dc0-4e74-9031-dd6a72b9f700": true,
+    "c03f8e0f-034e-47e9-9608-562332437c93": true,
+    "7b552a0b-336d-45f7-8e26-ccf2cb7c63c7": true,
+    "260b096e-b98e-420d-a080-6ff3f447c5a1": true
+  },
+  "baseline_native_sha256": "3abf22f8dfecbe13a57e8b55f5cb0e03d86852e2bea06656b1e2017a01e0ead0",
+  "baseline_model": {
+    "schema_version": 1,
+    "id": "5329e608-b5a7-403f-b1b2-2362eeab7ea0",
+    "name": "ILLUSTRATIVE aircraft \u2014 assumed dimensions and masses",
+    "revision_id": "a0177e23-0eba-4c7e-8b96-72ecd4ac70f9",
+    "revision_number": 0,
+    "length_unit": "mm",
+    "frame": "aircraft_frd",
+    "parts": [
+      {
+        "id": "05c8cd60-567e-4968-90f8-a6e9019519fa",
+        "name": "wing-shared",
+        "submodel": {
+          "kind": "box",
+          "dimensions_mm": [
+            250.0,
+            900.0,
+            25.0
+          ],
+          "frame": "aircraft_frd",
+          "origin": "corner"
+        },
+        "mass": {
+          "mode": "explicit_mass",
+          "value": 0.3,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        }
+      },
+      {
+        "id": "f46d76e7-2d9b-4acf-9453-e749b0f492d4",
+        "name": "tail-shared",
+        "submodel": {
+          "kind": "box",
+          "dimensions_mm": [
+            120.0,
+            360.0,
+            15.0
+          ],
+          "frame": "aircraft_frd",
+          "origin": "corner"
+        },
+        "mass": {
+          "mode": "explicit_mass",
+          "value": 0.06,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        }
+      },
+      {
+        "id": "73e9f30f-9ec3-4ebb-ad6a-d1772193f7ad",
+        "name": "fuselage-independent",
+        "submodel": {
+          "kind": "box",
+          "dimensions_mm": [
+            750.0,
+            80.0,
+            100.0
+          ],
+          "frame": "aircraft_frd",
+          "origin": "corner"
+        },
+        "mass": {
+          "mode": "explicit_mass",
+          "value": 0.4,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        }
+      },
+      {
+        "id": "c9c4359c-9705-4bef-b7a4-78db02e83ae4",
+        "name": "engine-shared",
+        "submodel": {
+          "kind": "cylinder",
+          "dimensions_mm": [
+            100.0,
+            30.0
+          ],
+          "frame": "aircraft_frd",
+          "origin": "axis_start"
+        },
+        "mass": {
+          "mode": "explicit_mass",
+          "value": 0.09,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        }
+      },
+      {
+        "id": "7d1aa67b-803b-482f-a456-eb4eb8e6813c",
+        "name": "payload-original",
+        "submodel": {
+          "kind": "box",
+          "dimensions_mm": [
+            100.0,
+            60.0,
+            40.0
+          ],
+          "frame": "aircraft_frd",
+          "origin": "corner"
+        },
+        "mass": {
+          "mode": "explicit_mass",
+          "value": 0.2,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        }
+      },
+      {
+        "id": "65ab602d-a13c-4124-ac35-f4f32e6b30db",
+        "name": "payload-clone-independent",
+        "submodel": {
+          "kind": "box",
+          "dimensions_mm": [
+            100.0,
+            60.0,
+            40.0
+          ],
+          "frame": "aircraft_frd",
+          "origin": "corner"
+        },
+        "mass": {
+          "mode": "explicit_mass",
+          "value": 0.05,
+          "unit": "kg",
+          "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware"
+        }
+      },
+      {
+        "id": "94b23f1e-1aba-4916-8b67-c427cf7b1a50",
+        "name": "sensor-unassigned",
+        "submodel": {
+          "kind": "box",
+          "dimensions_mm": [
+            40.0,
+            40.0,
+            20.0
+          ],
+          "frame": "aircraft_frd",
+          "origin": "corner"
+        },
+        "mass": {
+          "mode": "missing",
+          "value": null,
+          "unit": null,
+          "source": "Not supplied"
+        }
+      }
+    ],
+    "instances": [
+      {
+        "id": "198f28d1-8a9b-4705-a74a-140ec5b39394",
+        "name": "wing-left",
+        "part_id": "05c8cd60-567e-4968-90f8-a6e9019519fa",
+        "role": "wing",
+        "transform": {
+          "translation_mm": [
+            -25.0,
+            -900.0,
+            -12.5
+          ],
+          "roll_deg": 0.0,
+          "pitch_deg": 0.0,
+          "yaw_deg": 0.0
+        },
+        "mass_override": null
+      },
+      {
+        "id": "6cdc75cc-21d1-4e42-826d-bce59f4003c6",
+        "name": "wing-right",
+        "part_id": "05c8cd60-567e-4968-90f8-a6e9019519fa",
+        "role": "wing",
+        "transform": {
+          "translation_mm": [
+            -25.0,
+            900.0,
+            12.5
+          ],
+          "roll_deg": 180.0,
+          "pitch_deg": 0.0,
+          "yaw_deg": 0.0
+        },
+        "mass_override": null
+      },
+      {
+        "id": "29574993-7baf-4bd0-ab91-a6c29acb8c3a",
+        "name": "tail-left",
+        "part_id": "f46d76e7-2d9b-4acf-9453-e749b0f492d4",
+        "role": "tail",
+        "transform": {
+          "translation_mm": [
+            -760.0,
+            -360.0,
+            -57.5
+          ],
+          "roll_deg": 0.0,
+          "pitch_deg": 0.0,
+          "yaw_deg": 0.0
+        },
+        "mass_override": null
+      },
+      {
+        "id": "25ecf767-324c-406a-968e-8ed8578460c8",
+        "name": "tail-right",
+        "part_id": "f46d76e7-2d9b-4acf-9453-e749b0f492d4",
+        "role": "tail",
+        "transform": {
+          "translation_mm": [
+            -760.0,
+            360.0,
+            -42.5
+          ],
+          "roll_deg": 180.0,
+          "pitch_deg": 0.0,
+          "yaw_deg": 0.0
+        },
+        "mass_override": null
+      },
+      {
+        "id": "4341611a-5fef-434f-853b-d82158e50184",
+        "name": "fuselage",
+        "part_id": "73e9f30f-9ec3-4ebb-ad6a-d1772193f7ad",
+        "role": "fuselage",
+        "transform": {
+          "translation_mm": [
+            -375.0,
+            -40.0,
+            -50.0
+          ],
+          "roll_deg": 0.0,
+          "pitch_deg": 0.0,
+          "yaw_deg": 0.0
+        },
+        "mass_override": null
+      },
+      {
+        "id": "f4739b91-7c84-43a5-8e7a-62abcda29fdf",
+        "name": "engine-left",
+        "part_id": "c9c4359c-9705-4bef-b7a4-78db02e83ae4",
+        "role": "propulsion",
+        "transform": {
+          "translation_mm": [
+            400.0,
+            -160.0,
+            0.0
+          ],
+          "roll_deg": 0.0,
+          "pitch_deg": 0.0,
+          "yaw_deg": 0.0
+        },
+        "mass_override": null
+      },
+      {
+        "id": "9e46ebe5-8dc0-4e74-9031-dd6a72b9f700",
+        "name": "engine-right",
+        "part_id": "c9c4359c-9705-4bef-b7a4-78db02e83ae4",
+        "role": "propulsion",
+        "transform": {
+          "translation_mm": [
+            400.0,
+            160.0,
+            0.0
+          ],
+          "roll_deg": 0.0,
+          "pitch_deg": 0.0,
+          "yaw_deg": 0.0
+        },
+        "mass_override": null
+      },
+      {
+        "id": "c03f8e0f-034e-47e9-9608-562332437c93",
+        "name": "payload",
+        "part_id": "7d1aa67b-803b-482f-a456-eb4eb8e6813c",
+        "role": "payload",
+        "transform": {
+          "translation_mm": [
+            -100.0,
+            -30.0,
+            -40.0
+          ],
+          "roll_deg": 0.0,
+          "pitch_deg": 0.0,
+          "yaw_deg": 0.0
+        },
+        "mass_override": null
+      },
+      {
+        "id": "7b552a0b-336d-45f7-8e26-ccf2cb7c63c7",
+        "name": "payload-light-clone",
+        "part_id": "65ab602d-a13c-4124-ac35-f4f32e6b30db",
+        "role": "payload",
+        "transform": {
+          "translation_mm": [
+            -300.0,
+            -30.0,
+            -40.0
+          ],
+          "roll_deg": 0.0,
+          "pitch_deg": 0.0,
+          "yaw_deg": 0.0
+        },
+        "mass_override": null
+      },
+      {
+        "id": "260b096e-b98e-420d-a080-6ff3f447c5a1",
+        "name": "sensor-missing-mass",
+        "part_id": "94b23f1e-1aba-4916-8b67-c427cf7b1a50",
+        "role": "payload",
+        "transform": {
+          "translation_mm": [
+            -620.0,
+            -20.0,
+            -50.0
+          ],
+          "roll_deg": 0.0,
+          "pitch_deg": 0.0,
+          "yaw_deg": 0.0
+        },
+        "mass_override": null
+      }
+    ],
+    "note": "ILLUSTRATIVE supported primitives and uniform mass assumptions; sensor mass missing; not a flight-ready design"
+  },
+  "demo_memory": {
+    "before": {
+      "rss_bytes": 115376128,
+      "physical_footprint_bytes": 55788264,
+      "lifetime_peak_rss_bytes": 115376128,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    "after_creation_and_save": {
+      "rss_bytes": 116064256,
+      "physical_footprint_bytes": 56165096,
+      "lifetime_peak_rss_bytes": 116064256,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    "native_objects": 18,
+    "definitions": 7,
+    "instances": 10
+  },
+  "lazy_tessellation": {
+    "before_explicit_request": 0,
+    "first": {
+      "length_unit": "mm",
+      "coordinate_frame": "part_local_numeric_frd",
+      "prototype_id": "05c8cd60-567e-4968-90f8-a6e9019519fa",
+      "cache_hit": false,
+      "geometry_revision": "a0dbc286-8ef2-5b93-926b-1ab1b3148208",
+      "bytes": 684,
+      "facets": 12,
+      "points": 8,
+      "elapsed_s": 1.1003145419526845,
+      "MeshPart_imported_before": false,
+      "memory_before": {
+        "rss_bytes": 116097024,
+        "physical_footprint_bytes": 56181480,
+        "lifetime_peak_rss_bytes": 116097024,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "memory_after": {
+        "rss_bytes": 122126336,
+        "physical_footprint_bytes": 64340880,
+        "lifetime_peak_rss_bytes": 122060800,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "scope": "One requested local prototype; shared instances reuse it. Native display tessellation is separate."
+    },
+    "shared_instance": {
+      "length_unit": "mm",
+      "coordinate_frame": "part_local_numeric_frd",
+      "prototype_id": "05c8cd60-567e-4968-90f8-a6e9019519fa",
+      "cache_hit": true,
+      "geometry_revision": "a0dbc286-8ef2-5b93-926b-1ab1b3148208",
+      "bytes": 684,
+      "facets": 12,
+      "points": 8,
+      "elapsed_s": 5.420297384262085e-07,
+      "MeshPart_imported_before": true,
+      "memory_before": {
+        "rss_bytes": 122503168,
+        "physical_footprint_bytes": 64357264,
+        "lifetime_peak_rss_bytes": 122503168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "memory_after": {
+        "rss_bytes": 122503168,
+        "physical_footprint_bytes": 64357264,
+        "lifetime_peak_rss_bytes": 122503168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      },
+      "scope": "One requested local prototype; shared instances reuse it. Native display tessellation is separate."
+    },
+    "builds_after": 1
+  },
+  "memory_end": {
+    "rss_bytes": 122552320,
+    "physical_footprint_bytes": 64357264,
+    "lifetime_peak_rss_bytes": 122552320,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  }
+}

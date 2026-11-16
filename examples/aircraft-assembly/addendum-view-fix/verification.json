@@ -1,0 +1,62 @@
+{
+  "GUI03": "Not read/copied/launched; remains separate",
+  "cache_creating_process": "UNKNOWN",
+  "gui02_added_cache_count": 1,
+  "gui02_edited_native_sha256": "2a3f9d256355ab11d58935e0655485f5db215784e945ac3e97338fd6783bb300",
+  "gui02_initial_vendor_seal": "FAIL",
+  "gui02_mass_edit_save_reopen_observed": "PASS",
+  "gui02_recovered_vendor_seal_exit": 0,
+  "gui02_visual_status": "FAIL",
+  "headless_baseline_app_visibility_all10_true": true,
+  "hidden_display_instance_still_in_all10_physical_masses": [
+    "198f28d1-8a9b-4705-a74a-140ec5b39394"
+  ],
+  "native04_pairs": [
+    {
+      "native_sha256": "3abf22f8dfecbe13a57e8b55f5cb0e03d86852e2bea06656b1e2017a01e0ead0",
+      "sidecar_sha256": "d7a320d15aecd8758d896b751811e9731b317755c80492c8e1e91c2ad4b99db0",
+      "stem": "illustrative-aircraft"
+    },
+    {
+      "native_sha256": "f1e5400dca96cf20248213ce0c1102ccc6bc3064f59571b6cea60e4d3e7c2d5e",
+      "sidecar_sha256": "693e2cc854c4cadc952be2b020a9837352312b917296f5e6651adf5ec32e53bd",
+      "stem": "edited-aircraft"
+    }
+  ],
+  "native04_phases": [
+    {
+      "phase": "bootstrap",
+      "pid": 85295,
+      "recorded_fresh_pid_and_group_absent": true,
+      "status": "PASS"
+    },
+    {
+      "phase": "create",
+      "pid": 85298,
+      "recorded_fresh_pid_and_group_absent": true,
+      "status": "PASS"
+    },
+    {
+      "phase": "reopen",
+      "pid": 85301,
+      "recorded_fresh_pid_and_group_absent": true,
+      "status": "PASS"
+    }
+  ],
+  "native04_plan_sha256": "432641afe876eb20b1966e3f3ccde575800405464b2a7bbd96a94990cd708fd7",
+  "native04_recorded_preferences_preserved": true,
+  "native04_recorded_vendor_seal_before_after_exit": [
+    0,
+    0
+  ],
+  "native04_source_fences": "PASS",
+  "native04_source_files": 28,
+  "native04_status": "PASS",
+  "new_native_actions": 0,
+  "new_process_queries": 0,
+  "new_tests": 0,
+  "physical_validation": "not_validated",
+  "schema_version": 1,
+  "signals_sent": false,
+  "status": "PASS_ADDENDUM_RETENTION_AND_RECORDED_JSON_REPLAY"
+}

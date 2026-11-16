@@ -1581,3 +1581,20 @@ GUI checks, preserving original GUI02FAIL. No numerical expected values change.
 One new ASCII bytecode addition after GUI02 is retained outside bundle, with
 strict seal0 and prefs exact after recovery. Creating process is unknown;
 effective late-startup hook does not prove protection before site imports.
+
+
+## 2026-11-16 - Accept34 from corrected native replay and actual visible controls
+
+Native04 passes unchanged independent numerical gates plus hidden-instance
+persistence/mass inclusion. GUI04 atnormal1 renders the headless sample and fresh
+GUI creation; actual panel mass/save/reopen and explicit saved-GUI hidden view
+preservation pass. Keep numeric fixtures, manual CUA observations, GUI API
+readbacks, portable/SYNTHETIC checks and physicalnot_validated distinct. Full384
+three-runtime matrix passes on unchanged28-file native source fence.
+
+Accept final preservation only after normal host closure, exact prefs/release
+hash/mode checks and strict seal0. Retain the single ASCII addition outside
+bundle and keep its original failure/unknown attribution. No no-write or
+pre-site suppression claim follows. Earlier GUI02visualFAIL, GUI03resource stop
+and GUI01binding ownership failure remain intact. Task34 PASS permits35 after
+final archive closure, without a new confirmation.

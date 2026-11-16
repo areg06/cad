@@ -85,6 +85,23 @@ The next registered-app plan uses documented installed `open` arguments and the
 scoped startup hook, but remains unexecuted at pressure2. Require observed correct
 bundle registration, effective hook and safe profile before CUA model work.
 
+Registered LaunchServices launch later succeeds in GUI04: actual bundle ID,
+scoped initial flag/marker, zero startup docs, expected isolated config and safe
+profile are observed before CUA binds. Use fresh owned work/profile paths with
+the [audited launch structure](../evidence/prompt34-gui-04/launch-plan.json);
+do not replay completed test paths or let getApp auto-launch a default host.
+open-W owns the launcher lifetime rather than the LaunchServices GUI process
+group; revalidate actual PID/start/arguments/bootstrap identity for normal Quit.
+
+When a just-launched known-empty host observes pressure2, stop model work and
+retain it idle until actualnormal1 rather than repeat startup allocations.
+The accepted GUI04 stays atnormal1 for model work. Actual rendering, panel mass,
+save/reopen, hidden-view persistence and fresh creation pass. Its single added
+ASCII cache is retained outside the bundle and strict seal0 restored after Quit;
+creating process unknown. Effective site hook does not establish pre-site or
+other-process cache suppression. No sealed resource, signature or security
+setting is modified. See [final preservation](../evidence/prompt34-final-preservation.json).
+
 Close generated documents, discard their test changes and quit the host. Then:
 
 ```sh

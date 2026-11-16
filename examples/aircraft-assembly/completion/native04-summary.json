@@ -1,0 +1,89 @@
+{
+  "GUI_views": "Separate actualGUI03pending; nativeconsolehasnoViewObjects",
+  "baseline_link_visibility": {
+    "198f28d1-8a9b-4705-a74a-140ec5b39394": true,
+    "25ecf767-324c-406a-968e-8ed8578460c8": true,
+    "260b096e-b98e-420d-a080-6ff3f447c5a1": true,
+    "29574993-7baf-4bd0-ab91-a6c29acb8c3a": true,
+    "4341611a-5fef-434f-853b-d82158e50184": true,
+    "6cdc75cc-21d1-4e42-826d-bce59f4003c6": true,
+    "7b552a0b-336d-45f7-8e26-ccf2cb7c63c7": true,
+    "9e46ebe5-8dc0-4e74-9031-dd6a72b9f700": true,
+    "c03f8e0f-034e-47e9-9608-562332437c93": true,
+    "f4739b91-7c84-43a5-8e7a-62abcda29fdf": true
+  },
+  "create_checks": [
+    "native compound volume/CG and per-solid kernel tensor aggregation match independent expected answers in both frames",
+    "rotated corner box native CG/central tensor match source-independent expected values",
+    "actual supported-shape separated/touching/overlap distances and common volumes",
+    "demo missing inputs visible,7editable definitions/10physical instances, one requested shared-prototype mesh"
+  ],
+  "demo_memory": {
+    "after_creation_and_save": {
+      "lifetime_peak_rss_bytes": 116064256,
+      "physical_footprint_bytes": 56165096,
+      "rss_bytes": 116064256,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    "before": {
+      "lifetime_peak_rss_bytes": 115376128,
+      "physical_footprint_bytes": 55788264,
+      "rss_bytes": 115376128,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    "definitions": 7,
+    "instances": 10,
+    "native_objects": 18
+  },
+  "edited_link_visibility": {
+    "198f28d1-8a9b-4705-a74a-140ec5b39394": false,
+    "25ecf767-324c-406a-968e-8ed8578460c8": true,
+    "260b096e-b98e-420d-a080-6ff3f447c5a1": true,
+    "29574993-7baf-4bd0-ab91-a6c29acb8c3a": true,
+    "4341611a-5fef-434f-853b-d82158e50184": true,
+    "6cdc75cc-21d1-4e42-826d-bce59f4003c6": true,
+    "7b552a0b-336d-45f7-8e26-ccf2cb7c63c7": true,
+    "9e46ebe5-8dc0-4e74-9031-dd6a72b9f700": true,
+    "c03f8e0f-034e-47e9-9608-562332437c93": true,
+    "f4739b91-7c84-43a5-8e7a-62abcda29fdf": true
+  },
+  "execution_commit": "e2967b6",
+  "numerical_expected_values_changed": false,
+  "phases": [
+    {
+      "elapsed_s": 0.8630022500874475,
+      "owned_process_and_group_absent": true,
+      "phase": "bootstrap",
+      "pid": 85295,
+      "status": "PASS"
+    },
+    {
+      "elapsed_s": 1.681813917006366,
+      "owned_process_and_group_absent": true,
+      "phase": "create",
+      "pid": 85298,
+      "status": "PASS"
+    },
+    {
+      "elapsed_s": 0.5443726249504834,
+      "owned_process_and_group_absent": true,
+      "phase": "reopen",
+      "pid": 85301,
+      "status": "PASS"
+    }
+  ],
+  "plan_sha256": "432641afe876eb20b1966e3f3ccde575800405464b2a7bbd96a94990cd708fd7",
+  "preferences_exact": true,
+  "reopen_checks": [
+    "fresh-process baseline reopen preserves UUIDs/editable submodels/placements; source pair unchanged",
+    "missing mass assignment, shared mass edit, independent clone and CG changes match independent expected answers",
+    "edited SaveAs/close/reopen preserves complete assembly and mass report",
+    "headless native visibility persists and a hidden physical instance remains in mass totals through update/save/reopen"
+  ],
+  "source_file_count": 28,
+  "source_unchanged": true,
+  "status": "PASS_ACTUAL_NATIVE04_CONSOLE_API_GUI_RETRY_PENDING",
+  "vendor_seal_after_exit": 0
+}

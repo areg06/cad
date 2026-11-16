@@ -1,0 +1,99 @@
+"""Prepare, never launch, an isolated LaunchServices GUI verification attempt."""
+
+import hashlib
+import importlib.util
+import json
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+WORK = ROOT / "tmp/prompt34/gui-04"
+OUT = ROOT / "docs/evidence/prompt34-gui-04"
+APP = Path.home() / "Applications/FreeCAD-weekly-2026.11.11.app"
+if WORK.exists() or OUT.exists():
+    raise ValueError("Fresh GUI attempt directories required")
+spec = importlib.util.spec_from_file_location("awb_check_assemblies", ROOT / "scripts/check_assemblies.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+WORK.mkdir(parents=True)
+OUT.mkdir(parents=True)
+source = ROOT / "tmp/prompt34/native-04"
+copies = []
+for name in ("illustrative-aircraft.FCStd", "illustrative-aircraft.awb-assembly.json"):
+    original = source / name
+    expected = module.digest(original)
+    shutil.copy2(original, WORK / name)
+    if module.digest(original) != expected or module.digest(WORK / name) != expected:
+        raise ValueError("GUI working copy differs")
+    copies.append({"filename": name, "sha256": expected})
+(WORK / "user.cfg").write_bytes(module.profile_module().profile_bytes(
+    b'<FCParameters><FCParamGroup Name="Root"/></FCParameters>'
+))
+userbase, hooks = module.prepare_scoped_userbase(WORK / "python-userbase")
+macro = '''import sys
+initial_no_bytecode = sys.dont_write_bytecode
+sys.dont_write_bytecode = True
+import os, json, site
+from pathlib import Path
+import FreeCAD as App
+record = {
+    "kind": "GUI startup only; no assembly opened or modified",
+    "pid": os.getpid(), "initial_dont_write_bytecode": initial_no_bytecode,
+    "effective_dont_write_bytecode": sys.dont_write_bytecode,
+    "marker": getattr(sys, "_awb_bytecode_hook", None),
+    "user_site": site.USER_SITE,
+    "env_no_bytecode": os.environ.get("PYTHONDONTWRITEBYTECODE"),
+    "GUI_up": bool(App.GuiUp),
+    "startup_document_count": len(App.listDocuments()),
+}
+work = Path(os.environ["AWB_WORK_DIR"])
+(work / "bootstrap.json").write_text(json.dumps(record, indent=2) + "\\n")
+if not (initial_no_bytecode and record["marker"] == "assembly_launch_v1" and App.GuiUp):
+    raise RuntimeError("Unverified GUI startup; do not open assembly")
+'''
+(WORK / "start.FCMacro").write_text(macro)
+shutil.copy2(WORK / "start.FCMacro", OUT / "start.FCMacro")
+environment = {
+    "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUSERBASE": str(userbase),
+    "AWB_SOURCE_ROOT": str(ROOT), "AWB_WORK_DIR": str(WORK),
+}
+command = ["/usr/bin/open", "-W", "-n"]
+for name, value in environment.items():
+    command.extend(["--env", name + "=" + value])
+command.extend(["-a", str(APP), "--args", "--user-cfg", str(WORK / "user.cfg"),
+                "--system-cfg", str(WORK / "system.cfg"), str(WORK / "start.FCMacro")])
+record = {
+    "schema_version": 1, "status": "PREPARED_NOT_LAUNCHED",
+    "rationale": "Direct raw process lacks bundleID and CUA surface; use registered application launch, then verify actual scoped startup before opening a model",
+    "command": command,
+    "launcher_documentation": "Installed /usr/bin/open -h advertises -W/-n/--env/-a/--args; --env uses NAME=value. Help exit1 is documentation output.",
+    "launcher_help_exit_code": 1,
+    "launch_gate": {
+        "required_memory_pressure_level": 1, "heavy_workers": 1,
+        "required_matching_FreeCAD_hosts_before": 0,
+        "strict_deep_vendor_seal_before_required": 0,
+        "original_global_preferences_sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+        "note": "Warning2 blocks launch; elapsed time or user app-closure report is not a normal-pressure measurement",
+    },
+    "postlaunch_gate": [
+        "Read bootstrap actualPID/GUI_up/initial flag/marker/site/env and startup document count",
+        "Verify actualPID fresh identity, expected config/macro and NSRunningApplication bundleID org.freecad.FreeCAD",
+        "Read-only CUA inventory must show intended registered app before getApp; compare process set before/after binding, no automatic default-host relaunch",
+        "Confirm safe UI profile hides tree/property views before accessibility traversal",
+        "Fresh normal1 before opening working model; preserve any unexpected documents or prompts",
+    ],
+    "source_sha256": module.hashes(),
+    "app_launcher_sha256": module.digest(APP / "Contents/MacOS/FreeCAD"),
+    "app_resource_executable_sha256": module.digest(APP / "Contents/Resources/bin/freecad"),
+    "macro_sha256": module.digest(WORK / "start.FCMacro"),
+    "isolated_user_profile_sha256": module.digest(WORK / "user.cfg"),
+    "scoped_hooks": hooks, "working_pair": copies,
+    "memory_scope": "Measure actual host RSS/footprint at empty registered startup, opened demo and after edits; no whole-application/large-capacity inference",
+    "ownership": "open -W owns launcher lifetime, GUI belongs to LaunchServices; do not claim GUI as Popen child/group. Fresh PID+starttime+argv+bootstrap identity for normal GUI Quit only, no persisted-PID kill",
+    "closure": "Preserve unknown work; safe normal Quit, fresh absence, exact preference restoration if necessary and strict vendor seal. Retain failed checks; no vendor changes unless individually justified additions are preserved outside bundle.",
+    "new_native_host_launches": 0, "new_tests": 0,
+}
+(OUT / "launch-plan.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+shutil.copy2(Path(__file__), OUT / "prepare_registered_gui.py.txt")
+print(json.dumps({"status": record["status"], "plan": str((OUT / "launch-plan.json").relative_to(ROOT)),
+                  "plan_sha256": module.digest(OUT / "launch-plan.json"), "native_launches": 0}, indent=2))

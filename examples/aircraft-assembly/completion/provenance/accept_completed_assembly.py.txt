@@ -1,0 +1,140 @@
+"""Final evidence replay and fresh preservation checks, no CAD/job launch."""
+
+import hashlib
+import json
+import shutil
+import stat
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+from zipfile import ZipFile
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+EVIDENCE = ROOT / "docs/evidence"
+BUNDLE = Path.home() / "Applications/FreeCAD-weekly-2026.11.11.app"
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def meta(path):
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode):
+        raise ValueError("Regular file required")
+    return {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "bytes": info.st_size, "mode": stat.S_IMODE(info.st_mode)}
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n")
+
+
+matrix = []
+for environment in ("developer", "embedded", "worker"):
+    path = EVIDENCE / f"prompt34-viewfix-core-{environment}.json"
+    record = load(path)
+    assert record["status"] == "PASS" and record["tests_run"] == 384
+    assert not any(record[key] for key in ("failures", "errors", "skipped"))
+    matrix.append({"environment": environment,
+                   **{key: record[key] for key in ("status", "python", "tests_run", "elapsed_s", "failures", "errors", "skipped")},
+                   "evidence": str(path.relative_to(ROOT)), "sha256": meta(path)["sha256"]})
+run = load(ROOT / "tmp/prompt34/native-04/run.json")
+assert run["status"] == "PASS" and run["source_before"] == run["source_after"]
+for name, expected in run["source_after"].items():
+    assert meta(ROOT / name)["sha256"] == expected, name
+for phase in run["runs"]:
+    assert phase["status"] == "PASS" and phase["owned_process_and_group_absent"]
+assert run["preferences_before"] == run["preferences_after"]
+assert run["vendor_signature_after"]["exit_code"] == 0
+gui = load(EVIDENCE / "prompt34-gui-04/manual-observation.json")
+assert gui["manual_visual"].startswith("PASS:")
+assert gui["pressure_pre_and_post_launch"] == 1
+assert gui["initial_bytecode_flag"] is True and gui["startup_documents"] == 0
+assert load(EVIDENCE / "prompt34-gui-04/baseline-recovery.json")["status"] == "PASS"
+
+pairs = []
+models = []
+for stem, visible in (("gui-edited", 10), ("gui-hidden", 9)):
+    path = ROOT / f"tmp/prompt34/gui-04/{stem}.FCStd"
+    sidecar = path.with_suffix(".awb-assembly.json")
+    record = load(sidecar)
+    assert record["native_sha256"] == meta(path)["sha256"]
+    assert record["native_filename"] == path.name
+    with ZipFile(path) as archive:
+        assert archive.getinfo("GuiDocument.xml").file_size < 2 * 1024 * 1024
+        root = ET.fromstring(archive.read("GuiDocument.xml"))
+        states = {view.get("name"): view.find("Properties/Property[@name='Visibility']/Bool").get("value")
+                  for view in root.findall(".//ViewProvider") if view.get("name").startswith("AircraftInstance")}
+    assert len(states) == 10 and sum(value == "true" for value in states.values()) == visible
+    models.append(record["assembly"])
+    pairs.append({"native": str(path.relative_to(ROOT)), "native_meta": meta(path),
+                  "sidecar": str(sidecar.relative_to(ROOT)), "sidecar_meta": meta(sidecar),
+                  "saved_visible_physical_instances": visible, "states": states})
+assert models[0] == models[1], "Display-only hide must not change domain assembly/mass inputs"
+assert len(models[0]["parts"]) == 7 and len(models[0]["instances"]) == 10
+commands = subprocess.run(["ps", "-axo", "comm="], check=True, capture_output=True, text=True).stdout.splitlines()
+gui_executables = {str(BUNDLE / "Contents/Resources/bin/freecad"), str(BUNDLE / "Contents/MacOS/FreeCAD")}
+assert not any(row.strip() in gui_executables for row in commands)
+extensions = [row.strip() for row in commands if str(BUNDLE) in row and ".appex/" in row]
+prefs = meta(Path.home() / "Library/Preferences/FreeCAD/v27-1/user.cfg")
+assert prefs["sha256"] == "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406" and prefs["mode"] == 420
+release = []
+for name, expected in (("release.FCStd", "d8a79d2304f10fbbbf22ca4ff21bbfb6b01eb0b283d7990a4c1ea0a707fffe7c"),
+                       ("release.awb.json", "197d1dc4be3ed6abfc0a81a170b9d0c3208662d0754c9d1961d87e9188a3efa3")):
+    path = ROOT / "examples/release-v0.1/project" / name
+    assert meta(path)["sha256"] == expected
+    release.append({"file": str(path.relative_to(ROOT)), **meta(path)})
+seal = subprocess.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", "--verbose=2", str(BUNDLE)], capture_output=True, text=True)
+(EVIDENCE / "prompt34-final-vendor-seal.txt").write_text(seal.stdout + seal.stderr)
+assert seal.returncode == 0, "Retain final seal failure; do not accept until repaired"
+preservation = {"status": "PASS", "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+                "GUI_hosts_absent": True, "extension_processes_observed": extensions,
+                "extensions_terminated": False, "preferences": prefs, "release_pair": release,
+                "current_native_source_files_unchanged": len(run["source_after"]),
+                "strict_deep_vendor_seal_exit_code": seal.returncode,
+                "qualification": "Final checks after recorded cache repairs; original closure failures retained, not a no-write claim"}
+save(EVIDENCE / "prompt34-final-preservation.json", preservation)
+old = EVIDENCE / "prompt34-acceptance.json"
+prior = EVIDENCE / "prompt34-pre-final-acceptance.json"
+assert not prior.exists()
+shutil.copy2(old, prior)
+acceptance = {
+    "schema_version": 1, "prompt": 34, "status": "PASS",
+    "completion_gate": "Assembly transforms, mass, center of gravity and inertia pass independent fixture checks.",
+    "prerequisite": {"prompt": 33, "status": "PASS", "commit": "804ac8a"},
+    "next_eligible_prompt": 35,
+    "native": {"status": "PASS_ACTUAL_NATIVE04", "execution_commit": "e2967b6",
+               "plan_sha256": "432641afe876eb20b1966e3f3ccde575800405464b2a7bbd96a94990cd708fd7",
+               "source_file_count": len(run["source_after"]),
+               "summary": "docs/evidence/prompt34-native04-summary.json",
+               "scope": "Unchanged independent two-mass/rotated tensor, clearance, persistence and mass-update checks; hidden display remains in physical totals",
+               "native_attempt_history": {"01": "FAIL_startup_flag", "02": "FAIL_compound_API", "03": "PASS_original_console", "04": "PASS_corrected_source"}},
+    "GUI": {"status": "PASS_ACTUAL_MANUAL_AND_GUI_API", "model_visualization": gui["manual_visual"],
+            "actual_view_readback": gui["native_gui_console"], "actual_mass_report": gui["mass_panel"],
+            "evidence": "docs/evidence/prompt34-gui-04/manual-observation.json",
+            "rss_kib_point_samples": gui["rss_kib_point_samples"],
+            "memory_qualification": "Point snapshots, not peak, isolated allocation or whole-application/large-assembly budget",
+            "screenshots": gui["screenshots"], "working_pairs": pairs,
+            "closed_normally": True,
+            "history": {"01": "BLOCKED_locked_then_default_binding_ownership_failure", "02": "FAIL_blank_links_mass_save_PASS", "03": "BLOCKED_postlaunch_pressure2", "04": "PASS_visual_mass_saved_visibility_and_fresh_GUI_creation"}},
+    "portable_matrix": matrix,
+    "static": {"status": "PASS_SAME_SOURCE_AS_NATIVE04", "python_files": 236, "freecad_macro_files": 37,
+               "syntax_target": "Python3.10", "lint_format": "RuffPASS", "evidence": "docs/evidence/prompt34-view-fix-pre-native.json"},
+    "final_preservation": "docs/evidence/prompt34-final-preservation.json",
+    "preservation": "PASS_AFTER_RECORDED_ADDED_BYTECODE_REPAIRS; exact prefs/release and strict seal0",
+    "original_failure_and_protocol_evidence": ["benchmarks/assembly/native-api-erratum.json", "benchmarks/assembly/native-view-restore-erratum.json", "docs/evidence/prompt34-pre-final-acceptance.json"],
+    "physical_validation": "not_validated",
+    "limitations": ["Editable box/X-cylinder primitives only; legacy Project2 and wing/MCP scope unchanged",
+                    "Uniform illustrative mass distributions, not measured aircraft or flight qualification",
+                    "Native viewport tessellation separate from explicit bounded prototype cache",
+                    "Headless visibility workaround is specific to verified missingGUI XML; normal GUI hidden views preserved",
+                    "Effective startup hook does not guarantee pre-site/other-process cache suppression; creating process of single ASCII cache remains UNKNOWN",
+                    "Original numerical failures and GUI ownership/visual/resource/closure failures remain retained"],
+    "artifacts": "docs/evidence/prompt34-artifacts-current.json",
+}
+save(old, acceptance)
+print(json.dumps({"status": "PASS", "prompt": 34, "tests_each_environment": 384,
+                  "GUI_saved_view_counts": [10, 9], "native_source_files": len(run["source_after"]),
+                  "final_vendor_seal_exit": seal.returncode, "next_eligible": 35}, indent=2))

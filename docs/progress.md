@@ -2668,7 +2668,7 @@ balance. Continue independent implementation; no new heavy job at pressure2.
 
 ## Prompt34 - Implement assemblies, mass and balance
 
-Status: **FAIL** visual gate; correction/native04/actual GUI replay pending;
+Status: **PASS** — corrected native04 and actual GUI04 verification complete;
 native/API save/reopen and console memory checks PASS. Initial registration: read
 progress/decisions/scope/contracts and exact playbook page39 after33 PASS
 804ac8a. Optional33 PNG previews remain separately PENDING; no renderer ran.
@@ -2945,3 +2945,46 @@ If startup pressure changes2, retain the known-empty host idle, do no model work
 and wait for actualnormal1 rather than repeat startup allocations. Freshnormal1
 remains required before launch and model work. Native source remains unchanged;
 current full portable regression deferred until GUI closure. Next eligible34.
+
+
+34 final acceptance **PASS**. Current-source native04 independent transform/
+mass/CG/inertia, clearance, save/reopen/update/cache and hidden physical-mass
+checks PASS. Actual registered GUI04 atnormal1 renders the headless example and
+fresh GUI-created aircraft. Native GUI readback10visiblelinks/7hiddendefinitions
+matches visual inspection. Sensor.015kg panelApply gives1.565kg/expectedCG;
+public SaveAs/reopen preserves revision1. Explicitly hidden physical link stays
+hidden after savedGUI reopen (9visible/1hidden) with totalmass1.565kg unchanged.
+Screenshots were inspected through CUA; no image file was saved.
+
+Measured GUI RSS startup/opened/edited314416/280080/306928KiB are point samples,
+not peak/allocation/whole-application capacity claims. GUI04 closes normally,
+launcherexit0 and fresh GUI absence; exact original preferences/source working
+pair PASS. Single added ASCII bytecode file retained outside bundle; creator
+UNKNOWN. Final strict deep seal0 and release native/JSON hashes/modes PASS after
+all checks. All original startup/API/ownership/visual/resource/closure failures
+and recoveries remain separate retained evidence.
+
+Current full regression **384tests PASS in each** developer3.13.0(41.221s),
+embedded3.13.18(40.203s), worker3.13.0(40.917s), zero failures/errors/skips.
+Scoped236Python/37macro Python3.10 grammar and Ruff lint/format PASS on same
+source; all28 native04 source hashes still match after tests. See
+evidence/prompt34-acceptance.json and prompt34-final-preservation.json.
+
+Changed files: independent assembly model/commands/demo/storage; FreeCAD link,
+view-restore/panel/service integration; native harness and focused portable/
+live fixtures; source/API/coordinate/visibility protocols; guide/environment/
+profile/decisions/evidence and retained example pairs. Limitations: editable
+box/X-cylinder primitives, assumed uniform illustrative mass, legacy wing/MCP
+scope unchanged, no physical/flight or larger-capacity claim. Next eligible
+prompt: **35**. Artifact final inventory follows before advancing.
+
+34 archive closure PASS:265files/2,365,320B, inventorySHA256
+3e5f87260659517588c83f2bed6acdeee3e6728461f6bec55915729f9928207f.
+All224 preceding files retained byte/mode exact, with previous topREADME/manifest
+under history/pre-final. Complete native04/source/proofs, all prior native and
+GUI failures, GUI03resource stop, GUI04observations/edited+hidden native/JSON
+pairs, three384-test matrices, guide and final preservation included. Private
+configuration contents and bytecode caches excluded; exact90B startup hooks
+retained. Packaging itself launches no app/job/test/process query/signal. Scoped
+whitespace checks exclude byte-exact historical raw `.log` outputs. Task34PASS;
+next eligible **35**.

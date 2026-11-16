@@ -1,152 +1,153 @@
 {
-  "GUI_continuation_recorded_at_utc": "2026-11-16T16:28:02.024614+00:00",
-  "checkpoint_work": "Read-only UI/OS diagnosis, normal first-host closure, verified baseline repair, prospective registered launch preparation, syntax-only macro parse and evidence updates; no new assembly/solver workload or numerical suite rerun",
-  "completion_gate": "Assembly transforms, mass, center of gravity and inertia pass independent fixture checks.",
-  "current_archive_evidence": "docs/evidence/prompt34-artifacts-current.json",
-  "gui": {
-    "CGSSessionScreenIsLocked": "Absent in16:17:19UTC filtered output",
-    "IOConsoleLocked": false,
-    "binding_observation": "Owned raw host lacks bundleID/CUA surface. Binder selected default Start window; Quit before independent ownership validation, Save disabled/no prompt observed, full document inventory not queried.",
-    "complete_document_inventory_queried": false,
-    "demo_GUI_viewport_memory": "MeasuredGUI02 RSS snapshots; geometryvisibilityFAIL",
-    "evidence": "docs/evidence/prompt34-gui-01/baseline-recovery.json",
-    "first_closure": {
-      "global_preferences": "CHANGED",
-      "original_observation_retained": "docs/evidence/prompt34-gui-01/owned-host-closure.json",
-      "vendor_seal": "FAIL244added_pyc"
+  "GUI": {
+    "actual_mass_report": "initial UNAVAILABLE known 1.55 kg; sensor explicit illustrative 0.015 kg gives COMPLETE_ASSUMPTIONS mass 1.565 kg, CG m [0.01629392971246007,0,-0.007412140575079861], revision 1; saved and reopened mass retained including after hidden view",
+    "actual_view_readback": "10 visible physical App::Link views, 7 hidden prototypes; after hiding AircraftInstance, SaveAs and public reopen, 9 visible / 1 hidden",
+    "closed_normally": true,
+    "evidence": "docs/evidence/prompt34-gui-04/manual-observation.json",
+    "history": {
+      "01": "BLOCKED_locked_then_default_binding_ownership_failure",
+      "02": "FAIL_blank_links_mass_save_PASS",
+      "03": "BLOCKED_postlaunch_pressure2",
+      "04": "PASS_visual_mass_saved_visibility_and_fresh_GUI_creation"
     },
-    "latest_observation": "docs/evidence/prompt34-gui-02/manual-observation.json",
-    "latest_recovery": "docs/evidence/prompt34-gui-02/baseline-recovery.json",
-    "launch_scoped_startup_hook": "PASS_ACTUAL_GUI_STARTUP_ONLY",
-    "lock_observation": "Desktop unlocked at16:17:19UTC; separate pressure-followup.json preserves exact time, not remeasured by this file update",
-    "manual_assembly_controls": "ActualGUI02massedit/save/reopenPASS; visualFAIL",
-    "memory_pressure_level": 1,
-    "next_launch": {
-      "plan": "docs/evidence/prompt34-gui-02/launch-plan.json",
-      "plan_sha256": "e4253102016bb3d48d04d0c14bc4ec1702c7d8e6c21a8729369900482a1e28d2",
-      "registered_startup_hook_and_CUA_binding": "UNRUN",
-      "status": "PREPARED_NOT_LAUNCHED"
+    "memory_qualification": "Point snapshots, not peak, isolated allocation or whole-application/large-assembly budget",
+    "model_visualization": "PASS: public Open of headless-saved copy displayed illustrative wing, tail, fuselage and twin engines after Isometric/Fit; fresh public Create also displayed colored aircraft",
+    "rss_kib_point_samples": {
+      "edited": 306928,
+      "open": 280080,
+      "startup": 314416
     },
-    "observation_utc": "2026-11-16T16:28:02.024614+00:00",
-    "owned_host_disposition": "Closed normally after fresh identity validation, owned session exit0 and matching hosts absent",
-    "post_quit_preferences_and_vendor_integrity": "GUI02strictsealinitialFAIL1addedcache; PASS_AFTER_RECORDED_RECOVERY",
-    "recovery": {
-      "added_pyc_preserved_outside_bundle": 244,
-      "evidence": "docs/evidence/prompt34-gui-01/baseline-recovery.json",
-      "exact_original_preferences": "PASS",
-      "strict_deep_vendor_seal_exit_code": 0
-    },
-    "remaining_actions": [
-      "Fresh actual normal1, zero matching hosts, baseline prefs and vendor seal0 before registered GUI02 launch",
-      "Verify actual registered PID/bundle/config/macro/scoped startup and safe CUA surface before binding; stop on unexpected documents/prompts",
-      "Inspect actual assembly and missing-mass presentation on verified working copy",
-      "Use native panel sensor mass.015kg illustrative edit and verify M1.565kg/expected CG",
-      "Panel SaveAs/reopen and actual demo GUI/viewport memory",
-      "Safe normal closure and exact prefs/vendor checks for the new attempt"
-    ],
-    "startup_macro_opened_document": false,
-    "status": "FAIL_VISUAL_CORRECTION_AWAITING_REPLAY"
-  },
-  "independent_fixture_gate": "PASS_PORTABLE_AND_ACTUAL_NATIVE",
-  "initial_archive_inventory": {
-    "bytes": 26668,
-    "mode": 420,
-    "sha256": "8d7e9b76d613cf9843ccdc1ec128247cc01f8fd8b5f1156dff6c912f65f565c9"
-  },
-  "limitations": [
-    "Native console memory is separate from GUI/viewport memory, which is pending.",
-    "Creation RSS baseline follows earlier small native fixtures in the same process; delta is not isolated model allocation.",
-    "One requested prototype mesh; native viewport tessellation remains separate.",
-    "Compound geometricCG is physical only for common-density fixture; tensor audit uses individual solid kernel tensors and independent macro parallel-axis sum.",
-    "Illustrative uniform mass assumptions; no physical aircraft or flight validation.",
-    "Only editable box/X-cylinder submodels; legacy Project2 and wing/MCP tool scope unchanged",
-    "No visual GUI acceptance or current post-quit preservation is inferred from console evidence"
-  ],
-  "native_console": {
-    "current_execution_source_sha256_unchanged": false,
-    "earlier_native_attempts": {
-      "native-01": "FAIL",
-      "native-02": "FAIL",
-      "native-03": "PASS"
-    },
-    "evidence": "docs/evidence/prompt34-native-summary.json",
-    "execution_commit": "dc3dece",
-    "native_checks": [
-      "Common-density two-box native volume/CG and per-Solid kernel tensor/PAT match independent unchanged answers",
-      "Rotated corner-box native world CG and central tensor match independent fixture",
-      "Actual supported-shape separated/touching/overlap clearances",
-      "Fresh-process native open preserves UUIDs, poses and editable definitions",
-      "Sensor, shared-engine and independent-engine mass/CG updates match hand answers",
-      "Edited SaveAs/close/reopen agrees; original native/record pair unchanged",
-      "Explicit prototype tessellation lazy; shared instance cache reuse"
-    ],
-    "next_execution_plan": "benchmarks/assembly-execution-04/execution-plan.json",
-    "phases": [
+    "screenshots": "CUA screenshots visually inspected; no file saved",
+    "status": "PASS_ACTUAL_MANUAL_AND_GUI_API",
+    "working_pairs": [
       {
-        "elapsed_s": 0.7959182909689844,
-        "phase": "bootstrap",
-        "pid": 77515,
-        "process_group_absence": "PASS",
-        "status": "PASS"
+        "archive_native": "examples/aircraft-assembly/completion/gui-04/gui-edited.FCStd",
+        "archive_sidecar": "examples/aircraft-assembly/completion/gui-04/gui-edited.awb-assembly.json",
+        "native": "tmp/prompt34/gui-04/gui-edited.FCStd",
+        "native_meta": {
+          "bytes": 24489,
+          "mode": 420,
+          "sha256": "2aba81c7357962341225606fa99f4271fc57318a001ffd8c6ff8d7d67f51612b"
+        },
+        "saved_visible_physical_instances": 10,
+        "sidecar": "tmp/prompt34/gui-04/gui-edited.awb-assembly.json",
+        "sidecar_meta": {
+          "bytes": 8639,
+          "mode": 384,
+          "sha256": "bfda38379ae6d125602c535af2667b5e25d6bebb4895665d8f93ebd72b42f181"
+        },
+        "states": {
+          "AircraftInstance": "true",
+          "AircraftInstance001": "true",
+          "AircraftInstance002": "true",
+          "AircraftInstance003": "true",
+          "AircraftInstance004": "true",
+          "AircraftInstance005": "true",
+          "AircraftInstance006": "true",
+          "AircraftInstance007": "true",
+          "AircraftInstance008": "true",
+          "AircraftInstance009": "true"
+        }
       },
       {
-        "elapsed_s": 2.522548791952431,
-        "phase": "create",
-        "pid": 77518,
-        "process_group_absence": "PASS",
-        "status": "PASS"
-      },
-      {
-        "elapsed_s": 0.5678598750382662,
-        "phase": "reopen",
-        "pid": 77521,
-        "process_group_absence": "PASS",
-        "status": "PASS"
+        "archive_native": "examples/aircraft-assembly/completion/gui-04/gui-hidden.FCStd",
+        "archive_sidecar": "examples/aircraft-assembly/completion/gui-04/gui-hidden.awb-assembly.json",
+        "native": "tmp/prompt34/gui-04/gui-hidden.FCStd",
+        "native_meta": {
+          "bytes": 24442,
+          "mode": 420,
+          "sha256": "60b9cfa2fe14472e99e3a5986d6795e47c6b2ebb076536c63c38e04f3462d229"
+        },
+        "saved_visible_physical_instances": 9,
+        "sidecar": "tmp/prompt34/gui-04/gui-hidden.awb-assembly.json",
+        "sidecar_meta": {
+          "bytes": 8639,
+          "mode": 384,
+          "sha256": "a71e64b8b664c6316af543f319d956005cab3958d517b372bc35bf37ca3b35e7"
+        },
+        "states": {
+          "AircraftInstance": "false",
+          "AircraftInstance001": "true",
+          "AircraftInstance002": "true",
+          "AircraftInstance003": "true",
+          "AircraftInstance004": "true",
+          "AircraftInstance005": "true",
+          "AircraftInstance006": "true",
+          "AircraftInstance007": "true",
+          "AircraftInstance008": "true",
+          "AircraftInstance009": "true"
+        }
       }
-    ],
-    "plan_sha256": "a20497e3252e722eb68f2045edaa76227d02d899212c79e013da92b97a730924",
-    "recorded_source_preferences_and_vendor_integrity": "PASS",
-    "source_file_count": 24,
-    "status": "PASS_HISTORICAL_NATIVE03_CURRENT_SOURCE_REPLAY_PENDING"
+    ]
   },
-  "next_eligible_prompt": 34,
+  "artifacts": "docs/evidence/prompt34-artifacts-current.json",
+  "completion_gate": "Assembly transforms, mass, center of gravity and inertia pass independent fixture checks.",
+  "final_preservation": "docs/evidence/prompt34-final-preservation.json",
+  "limitations": [
+    "Editable box/X-cylinder primitives only; legacy Project2 and wing/MCP scope unchanged",
+    "Uniform illustrative mass distributions, not measured aircraft or flight qualification",
+    "Native viewport tessellation separate from explicit bounded prototype cache",
+    "Headless visibility workaround is specific to verified missingGUI XML; normal GUI hidden views preserved",
+    "Effective startup hook does not guarantee pre-site/other-process cache suppression; creating process of single ASCII cache remains UNKNOWN",
+    "Original numerical failures and GUI ownership/visual/resource/closure failures remain retained"
+  ],
+  "native": {
+    "execution_commit": "e2967b6",
+    "native_attempt_history": {
+      "01": "FAIL_startup_flag",
+      "02": "FAIL_compound_API",
+      "03": "PASS_original_console",
+      "04": "PASS_corrected_source"
+    },
+    "plan_sha256": "432641afe876eb20b1966e3f3ccde575800405464b2a7bbd96a94990cd708fd7",
+    "scope": "Unchanged independent two-mass/rotated tensor, clearance, persistence and mass-update checks; hidden display remains in physical totals",
+    "source_file_count": 28,
+    "status": "PASS_ACTUAL_NATIVE04",
+    "summary": "docs/evidence/prompt34-native04-summary.json"
+  },
+  "next_eligible_prompt": 35,
+  "original_failure_and_protocol_evidence": [
+    "benchmarks/assembly/native-api-erratum.json",
+    "benchmarks/assembly/native-view-restore-erratum.json",
+    "docs/evidence/prompt34-pre-final-acceptance.json"
+  ],
   "physical_validation": "not_validated",
   "portable_matrix": [
     {
-      "elapsed_s": 41.107966999989,
+      "elapsed_s": 41.22154437506106,
       "environment": "developer",
       "errors": 0,
-      "evidence": "docs/evidence/prompt34-final-core-developer.json",
-      "evidence_sha256": "424235354c5fbe00a67c2d9d4f90bb23adf095e11e3c494eb1c4963805c60b75",
+      "evidence": "docs/evidence/prompt34-viewfix-core-developer.json",
       "failures": 0,
       "python": "3.13.0",
+      "sha256": "b4960370c3e06b71328a2f212b620bc3c66c081e820bcab4157790d04e19b99d",
       "skipped": 0,
       "status": "PASS",
-      "tests_run": 382
+      "tests_run": 384
     },
     {
-      "elapsed_s": 40.756207415950485,
+      "elapsed_s": 40.203015084029175,
       "environment": "embedded",
       "errors": 0,
-      "evidence": "docs/evidence/prompt34-final-core-embedded.json",
-      "evidence_sha256": "d4bc356ce8ae765b67ed7a17bfb1cc4a01d0332dad19f57edef611e9e69e86bf",
+      "evidence": "docs/evidence/prompt34-viewfix-core-embedded.json",
       "failures": 0,
       "python": "3.13.18",
+      "sha256": "2c495cce3418154842ca0719d6cc847cf2a93fbfc28720fbc3fbb6ee741006f6",
       "skipped": 0,
       "status": "PASS",
-      "tests_run": 382
+      "tests_run": 384
     },
     {
-      "elapsed_s": 42.14719466702081,
+      "elapsed_s": 40.91675670794211,
       "environment": "worker",
       "errors": 0,
-      "evidence": "docs/evidence/prompt34-final-core-worker.json",
-      "evidence_sha256": "49ef5c65cdaaf1a2bfecceb1d670685034c059619866883ea3b1bff9c12f2a4c",
+      "evidence": "docs/evidence/prompt34-viewfix-core-worker.json",
       "failures": 0,
       "python": "3.13.0",
+      "sha256": "2b0585815e7d12371959c805dd9dde836fe5dac1f679950585c8f776275fe48e",
       "skipped": 0,
       "status": "PASS",
-      "tests_run": 382
+      "tests_run": 384
     }
   ],
   "prerequisite": {
@@ -154,14 +155,16 @@
     "prompt": 33,
     "status": "PASS"
   },
+  "preservation": "PASS_AFTER_RECORDED_ADDED_BYTECODE_REPAIRS; exact prefs/release and strict seal0",
   "prompt": 34,
-  "reason_not_advanced": "Actual registeredGUI02 visualFAIL on blankviewport; source-backed headless link-view correction implemented, native04/GUI03 and current full regression pending.",
   "schema_version": 1,
   "static": {
+    "evidence": "docs/evidence/prompt34-view-fix-pre-native.json",
     "freecad_macro_files": 37,
+    "lint_format": "RuffPASS",
     "python_files": 236,
-    "status": "PASS",
-    "syntax_target": "Python3.10 grammar"
+    "status": "PASS_SAME_SOURCE_AS_NATIVE04",
+    "syntax_target": "Python3.10"
   },
-  "status": "FAIL"
+  "status": "PASS"
 }

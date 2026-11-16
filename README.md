@@ -113,7 +113,8 @@ scaled visual mode shapes and independent conductivity properties.
 The [assembly model](docs/assemblies.md) adds editable primitive definitions,
 physical instances and sourced mass/CG/inertia, with passing independent native
 fixtures and matched [saved examples](examples/aircraft-assembly/README.md).
-Prompt34's final GUI verification is pending a registered-app retry;
-the first host is closed and its preference/vendor baseline restored.
+Independent native fixtures and actual GUI mass/edit/save/visibility checks pass;
+the [accepted illustrative assembly](docs/evidence/prompt34-acceptance.json)
+remains physically unvalidated.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

@@ -1,11 +1,406 @@
 {
-  "bytes": 1264551,
-  "file_count": 144,
+  "bytes": 2312014,
+  "file_count": 264,
   "files": {
     "README.md": {
-      "bytes": 7057,
+      "bytes": 7633,
       "mode": 420,
-      "sha256": "2192a9359e33be1b16176a30119ec425a7a21ddbc0b5331a00621daee6115026"
+      "sha256": "4439f5c42e5970d18f7cf737f9e61b53a43355ae10b0d5e9d168417055b85c73"
+    },
+    "addendum-view-fix/README.md": {
+      "bytes": 4469,
+      "mode": 420,
+      "sha256": "49a40868c5f864f8ad4816da213ea4005ed091b69d29fb4a3f56ab8a50fceb37"
+    },
+    "addendum-view-fix/copy-proof.json": {
+      "bytes": 54601,
+      "mode": 420,
+      "sha256": "f450fa6c530ec31bef6dde05a105d5af94058fde8641bcc4a58fbaea9e7a40e2"
+    },
+    "addendum-view-fix/gui-01-closed-continuation/baseline-recovery.json": {
+      "bytes": 62086,
+      "mode": 420,
+      "sha256": "638247a0192550faa20faff8663d6bc933ba9e3cb38c96775f62eecc98832014"
+    },
+    "addendum-view-fix/gui-01-closed-continuation/extra-host-observation.json": {
+      "bytes": 720,
+      "mode": 420,
+      "sha256": "8381cd6b19f33dd63bd3e037fbcfde9acd7e04050317ad11febd77fb6d1144e0"
+    },
+    "addendum-view-fix/gui-01-closed-continuation/owned-host-closure.json": {
+      "bytes": 816,
+      "mode": 420,
+      "sha256": "aaa5ad56a591fe239e5fbe26898a5e255ca86a22f2d362ddd38e254b35928363"
+    },
+    "addendum-view-fix/gui-01-closed-continuation/preceding-artifact-receipt.json": {
+      "bytes": 1269,
+      "mode": 420,
+      "sha256": "c7f520614fe5bcc74aa5333951a987a575228c405aecb1831aff53cb20754928"
+    },
+    "addendum-view-fix/gui-01-closed-continuation/pressure-followup.json": {
+      "bytes": 479,
+      "mode": 420,
+      "sha256": "22fff65f0bd9268b0bfcffcb60c97f8c78a30e21f2d140f0b670f4c08c1eee2d"
+    },
+    "addendum-view-fix/gui-01-closed-continuation/restore_gui_baseline.py.txt": {
+      "bytes": 4943,
+      "mode": 420,
+      "sha256": "eeca83249ea73d63023323ad53ed7b7ea84702747f8bbecadfe4082fde2ea423"
+    },
+    "addendum-view-fix/gui-01-closed-continuation/vendor-seal-after-recovery.txt": {
+      "bytes": 886,
+      "mode": 420,
+      "sha256": "85e1e99b169c05585fd3530d0362bad7ec1a4c567cb29b696e5590bb6bbb268a"
+    },
+    "addendum-view-fix/gui-01-closed-continuation/vendor-seal-failure.txt": {
+      "bytes": 41206,
+      "mode": 420,
+      "sha256": "fe19d0c3601d8abb687f0414f75e1b9918282d9a8b856336b9134d2ecf4047e5"
+    },
+    "addendum-view-fix/gui-02/evidence/baseline-recovery.json": {
+      "bytes": 1238,
+      "mode": 420,
+      "sha256": "7810814713316a6393ffdbc061d085b43b5b53a6e3529eeff8e6303377a805d0"
+    },
+    "addendum-view-fix/gui-02/evidence/launch-plan.json": {
+      "bytes": 6797,
+      "mode": 420,
+      "sha256": "e4253102016bb3d48d04d0c14bc4ec1702c7d8e6c21a8729369900482a1e28d2"
+    },
+    "addendum-view-fix/gui-02/evidence/manual-observation.json": {
+      "bytes": 1406,
+      "mode": 420,
+      "sha256": "c875afe0edd02a2d4274aab5a168f29ab871a0d83da7fc0503068a9e2b948ec4"
+    },
+    "addendum-view-fix/gui-02/evidence/prelaunch-static.json": {
+      "bytes": 308,
+      "mode": 420,
+      "sha256": "2ed3b9e338c6ac1d0dc53f856204d882822ba67c1589c619fab66bd12b97d6d0"
+    },
+    "addendum-view-fix/gui-02/evidence/prepare_registered_gui.py.txt": {
+      "bytes": 5724,
+      "mode": 420,
+      "sha256": "ab6ffcc032e8726b93712e08c07d9ebaf123dea434514d83889f846c86483508"
+    },
+    "addendum-view-fix/gui-02/evidence/recorded-view-state.json": {
+      "bytes": 5977,
+      "mode": 420,
+      "sha256": "978168b5123d1009a06ef9ee1b3ae67b5036116f77ee511e8613247195ad0b46"
+    },
+    "addendum-view-fix/gui-02/evidence/retain_gui02_failure.py.txt": {
+      "bytes": 5473,
+      "mode": 420,
+      "sha256": "d79f18c33957b769ea8f07d2f37d567f7fe98bc2811e7c171a0eba1c63881c4b"
+    },
+    "addendum-view-fix/gui-02/evidence/start.FCMacro": {
+      "bytes": 888,
+      "mode": 420,
+      "sha256": "301ab187eedc54dcf4154adcdabdd9ebca4fa0090ffac02cf8315ebcb98ad168"
+    },
+    "addendum-view-fix/gui-02/evidence/vendor-seal-after-recovery.txt": {
+      "bytes": 886,
+      "mode": 420,
+      "sha256": "85e1e99b169c05585fd3530d0362bad7ec1a4c567cb29b696e5590bb6bbb268a"
+    },
+    "addendum-view-fix/gui-02/evidence/vendor-seal-failure.txt": {
+      "bytes": 964,
+      "mode": 420,
+      "sha256": "ff41c8ba78b87df6c499da3c0016ade4ad93baf4b479aa177f75679efe92af39"
+    },
+    "addendum-view-fix/gui-02/model/gui-edited.FCStd": {
+      "bytes": 19856,
+      "mode": 420,
+      "sha256": "2a3f9d256355ab11d58935e0655485f5db215784e945ac3e97338fd6783bb300"
+    },
+    "addendum-view-fix/gui-02/model/gui-edited.awb-assembly.json": {
+      "bytes": 8639,
+      "mode": 384,
+      "sha256": "6ad49b18ccc91435f5556c83b68bff9eb7fbc1d8871ae77f6a49bffc8bda1c20"
+    },
+    "addendum-view-fix/inventory.json": {
+      "bytes": 15312,
+      "mode": 420,
+      "sha256": "39ade981291d73c94ebb76b87c4e9f741a8c9551753efc3b06d97828a6708250"
+    },
+    "addendum-view-fix/native-04/baseline-model.json": {
+      "bytes": 5011,
+      "mode": 384,
+      "sha256": "f73673c9fbc23d6e95c845dd968530f7a4d8b0677d77459b8c76d51620de68f5"
+    },
+    "addendum-view-fix/native-04/bootstrap-monitor.json": {
+      "bytes": 2229,
+      "mode": 384,
+      "sha256": "da1912a20f45c09c53f23cf3eb7d469f8ba4e045e497c1e282d38ea54e7cc7dd"
+    },
+    "addendum-view-fix/native-04/bootstrap-python-userbase/lib/python/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": 420,
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "addendum-view-fix/native-04/bootstrap-python-userbase/lib/python3.13/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": 420,
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "addendum-view-fix/native-04/bootstrap-result.json": {
+      "bytes": 1356,
+      "mode": 420,
+      "sha256": "ac33b9fe7b37d4c297ceee41a3040d0586eeb2b21d48e8718e3d01ce9a2dddcb"
+    },
+    "addendum-view-fix/native-04/bootstrap.log": {
+      "bytes": 207,
+      "mode": 420,
+      "sha256": "da93b7f5e8b452c1a0b6c0dbbf32f84d5a19af88e34dfcfc047fb5a597fcc811"
+    },
+    "addendum-view-fix/native-04/create-monitor.json": {
+      "bytes": 2974,
+      "mode": 384,
+      "sha256": "345d01db887dac62fbe3d6c5ca94cd80323fa00f9bd5e645e21764ea3a39ed9a"
+    },
+    "addendum-view-fix/native-04/create-python-userbase/lib/python/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": 420,
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "addendum-view-fix/native-04/create-python-userbase/lib/python3.13/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": 420,
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "addendum-view-fix/native-04/create-result.json": {
+      "bytes": 18356,
+      "mode": 420,
+      "sha256": "6429f05a5272bb006edffb7e39fddebc5ef8459268695497824c9b50299f3f17"
+    },
+    "addendum-view-fix/native-04/create.log": {
+      "bytes": 204,
+      "mode": 420,
+      "sha256": "065736d494c3435689a015381d18b6ed812a46ab346c882b327a9b5a39985f21"
+    },
+    "addendum-view-fix/native-04/edited-aircraft.FCStd": {
+      "bytes": 14704,
+      "mode": 420,
+      "sha256": "f1e5400dca96cf20248213ce0c1102ccc6bc3064f59571b6cea60e4d3e7c2d5e"
+    },
+    "addendum-view-fix/native-04/edited-aircraft.awb-assembly.json": {
+      "bytes": 9093,
+      "mode": 384,
+      "sha256": "693e2cc854c4cadc952be2b020a9837352312b917296f5e6651adf5ec32e53bd"
+    },
+    "addendum-view-fix/native-04/execution-source/benchmarks/assembly/native-api-erratum.json.txt": {
+      "bytes": 1397,
+      "mode": 420,
+      "sha256": "5666162a6ccf6bfeca2842c8316dab60a0e2c4ef2b317e190ec6cffca514788a"
+    },
+    "addendum-view-fix/native-04/execution-source/benchmarks/assembly/native-view-restore-erratum.json.txt": {
+      "bytes": 1384,
+      "mode": 420,
+      "sha256": "e3f826ed49fc5a60884ca317be9acac98e8056f1bac44bbfef8a769820878e7c"
+    },
+    "addendum-view-fix/native-04/execution-source/benchmarks/assembly/selection.json.txt": {
+      "bytes": 4890,
+      "mode": 420,
+      "sha256": "bcb9822db558396feb84e7edef17fe98cffe5e390f5561fc96aaa7bed89db7d8"
+    },
+    "addendum-view-fix/native-04/execution-source/benchmarks/assembly/view-restore/actual-xml-readonly.json.txt": {
+      "bytes": 9799,
+      "mode": 420,
+      "sha256": "1154bf4a6724c33cbd55987c42b5a704c4b9f46bbd8b074435c06464d6871693"
+    },
+    "addendum-view-fix/native-04/execution-source/benchmarks/assembly/view-restore/assembly-view-restore-proof.json.txt": {
+      "bytes": 9315,
+      "mode": 420,
+      "sha256": "e7250dccf8c75325d86149071ce49f8fd296de64fb8156068c3d70747ba2923c"
+    },
+    "addendum-view-fix/native-04/execution-source/benchmarks/assembly/view-restore/source-excerpts.json.txt": {
+      "bytes": 10227,
+      "mode": 420,
+      "sha256": "2c946aef7f1593c83bd84a7152411bb397cd6d01c035b6e8b767a6baf83d046d"
+    },
+    "addendum-view-fix/native-04/execution-source/scripts/check_assemblies.py.txt": {
+      "bytes": 17199,
+      "mode": 420,
+      "sha256": "3cc5138d8e5c99c23e210f9fd846a074be7a5749d6a06f4626b5d43e611af3de"
+    },
+    "addendum-view-fix/native-04/execution-source/scripts/check_structural_beam.py.txt": {
+      "bytes": 36522,
+      "mode": 420,
+      "sha256": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+    },
+    "addendum-view-fix/native-04/execution-source/scripts/freecad_ui_profile.py.txt": {
+      "bytes": 6103,
+      "mode": 420,
+      "sha256": "2a445dc8891df6203a99f3f84a68fd81e16195445f70dbbd4d93966e49bdcb97"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/adapters/assembly_demo.py.txt": {
+      "bytes": 790,
+      "mode": 420,
+      "sha256": "8eb13db833283457a23275d576250f464f5caf574fdb4cca7ac89d85f684925f"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/adapters/assembly_store.py.txt": {
+      "bytes": 3355,
+      "mode": 420,
+      "sha256": "a89420b1ad3b2dfc760db995d000934d12574ba31ef4372ce6aec6feb5108dcf"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/adapters/freecad/assembly.py.txt": {
+      "bytes": 28439,
+      "mode": 420,
+      "sha256": "3687c510c90ffe745f1a7d896c4d4630e29e016e119255f91c8063612956a31a"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/adapters/freecad/assembly_panel.py.txt": {
+      "bytes": 14446,
+      "mode": 420,
+      "sha256": "c44732f37fe0503aa1c196195d1f60465499e9e820c7ef7685b18fb67480a1f7"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/adapters/freecad/host.py.txt": {
+      "bytes": 4823,
+      "mode": 420,
+      "sha256": "d71eaa6d116ddb4130f7677c731bb6377ee7e51e596e675d2eacf2959e2e3ab8"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/adapters/freecad/service.py.txt": {
+      "bytes": 2861,
+      "mode": 420,
+      "sha256": "dc4cd2bf6b2a83ed7107976d4cff53870f4d2dd09ae07471f3e5fad3843c063e"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/adapters/freecad/workbench.py.txt": {
+      "bytes": 12974,
+      "mode": 420,
+      "sha256": "603265a29313305d22f4b86e80bcdfb8450a6cc8371f3b1a23735dd75119f928"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/adapters/process_metrics.py.txt": {
+      "bytes": 2322,
+      "mode": 420,
+      "sha256": "362f715c13ac7f375e9b85c8fd86dfe69f1cd2bc3c1506c7f4f6392b1294f90d"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/adapters/resources/aircraft_demo.json.txt": {
+      "bytes": 7763,
+      "mode": 420,
+      "sha256": "67c2c95ff087bf9f9c5f94372c6c825ace7bc3a8ca9f7109056367417f1da1f8"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/adapters/sidecar.py.txt": {
+      "bytes": 2877,
+      "mode": 420,
+      "sha256": "8df2a5c8931636e21128306450d6d3f8a61f99720281ed36ad8f39f52d3511a3"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/adapters/simulation_process.py.txt": {
+      "bytes": 7970,
+      "mode": 420,
+      "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/commands/assembly.py.txt": {
+      "bytes": 2713,
+      "mode": 420,
+      "sha256": "deedb6723edea6c76b20510bc79adeee6dbff67c668005e9e273838c6798b97d"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/commands/inspection.py.txt": {
+      "bytes": 8430,
+      "mode": 420,
+      "sha256": "5380d6897d0f201137cc1c7bb5c0c21222a460ff27546fbd5cfeccb7fdfbc3ee"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/domain/assembly.py.txt": {
+      "bytes": 20542,
+      "mode": 420,
+      "sha256": "3e6729a3f716db7f7998dbc46418c9fe26ef8a8dbe6dbf450b8b5074b4c6daac"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/domain/frames.py.txt": {
+      "bytes": 2869,
+      "mode": 420,
+      "sha256": "594c749597b75b315521452852b8a00116b144b7482e0a13cea5d6b7cfa3ad98"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/domain/units.py.txt": {
+      "bytes": 1536,
+      "mode": 420,
+      "sha256": "9a4bc525d9f6378e523fd3f6cec4a93a033b32c5e5f1d040789c2d868a55aa5d"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/domain/validation.py.txt": {
+      "bytes": 2820,
+      "mode": 420,
+      "sha256": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+    },
+    "addendum-view-fix/native-04/execution-source/src/aeroworkbench/workers/resources.py.txt": {
+      "bytes": 5438,
+      "mode": 420,
+      "sha256": "cfd86cb04630cc87379252c741cb9aebe13f07400b65538ec19ecc8e54aba41d"
+    },
+    "addendum-view-fix/native-04/execution-source/tests/freecad/assembly.FCMacro.txt": {
+      "bytes": 15905,
+      "mode": 420,
+      "sha256": "c1d5f269410b9324448040452113c1b1eb2339445fa0de5f008f2aa6fe8eefc7"
+    },
+    "addendum-view-fix/native-04/illustrative-aircraft.FCStd": {
+      "bytes": 13608,
+      "mode": 420,
+      "sha256": "3abf22f8dfecbe13a57e8b55f5cb0e03d86852e2bea06656b1e2017a01e0ead0"
+    },
+    "addendum-view-fix/native-04/illustrative-aircraft.awb-assembly.json": {
+      "bytes": 8587,
+      "mode": 384,
+      "sha256": "d7a320d15aecd8758d896b751811e9731b317755c80492c8e1e91c2ad4b99db0"
+    },
+    "addendum-view-fix/native-04/reopen-monitor.json": {
+      "bytes": 1934,
+      "mode": 384,
+      "sha256": "256768d3a8a1288a1dc224bc958c01617b7e6831585ab8983a9476d15d78d12e"
+    },
+    "addendum-view-fix/native-04/reopen-python-userbase/lib/python/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": 420,
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "addendum-view-fix/native-04/reopen-python-userbase/lib/python3.13/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": 420,
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "addendum-view-fix/native-04/reopen-result.json": {
+      "bytes": 24448,
+      "mode": 420,
+      "sha256": "6f2cd6d438de8c80840f0242bba355b2e270f4e3b3bbea3193a257dcbf3350f1"
+    },
+    "addendum-view-fix/native-04/reopen.log": {
+      "bytes": 204,
+      "mode": 420,
+      "sha256": "da2fe3acca9575635b51151731147ea790e8cdd303f97d9a3df5b252fe9e003d"
+    },
+    "addendum-view-fix/native-04/run.json": {
+      "bytes": 14343,
+      "mode": 384,
+      "sha256": "0d23aec90bcac573239450e7c72e9eec2792db73120849992f06a27c8c90af43"
+    },
+    "addendum-view-fix/provenance/package_view_addendum.py.txt": {
+      "bytes": 16090,
+      "mode": 420,
+      "sha256": "fc9e4c2852c2d3727a4cfaa0d9ab7e90e4f74558e3b8aff1de3f875f71f07cf4"
+    },
+    "addendum-view-fix/registration/execution-04/execution-plan.json": {
+      "bytes": 4180,
+      "mode": 384,
+      "sha256": "432641afe876eb20b1966e3f3ccde575800405464b2a7bbd96a94990cd708fd7"
+    },
+    "addendum-view-fix/registration/native-view-restore-erratum.json": {
+      "bytes": 1384,
+      "mode": 420,
+      "sha256": "e3f826ed49fc5a60884ca317be9acac98e8056f1bac44bbfef8a769820878e7c"
+    },
+    "addendum-view-fix/registration/view-restore/actual-xml-readonly.json": {
+      "bytes": 9799,
+      "mode": 420,
+      "sha256": "1154bf4a6724c33cbd55987c42b5a704c4b9f46bbd8b074435c06464d6871693"
+    },
+    "addendum-view-fix/registration/view-restore/assembly-view-restore-proof.json": {
+      "bytes": 9315,
+      "mode": 420,
+      "sha256": "e7250dccf8c75325d86149071ce49f8fd296de64fb8156068c3d70747ba2923c"
+    },
+    "addendum-view-fix/registration/view-restore/source-excerpts.json": {
+      "bytes": 10227,
+      "mode": 420,
+      "sha256": "2c946aef7f1593c83bd84a7152411bb397cd6d01c035b6e8b767a6baf83d046d"
+    },
+    "addendum-view-fix/verification.json": {
+      "bytes": 2014,
+      "mode": 420,
+      "sha256": "239bc5940da7e21f168deabec48a2b50a228163b2269f73649363359581a6bfb"
     },
     "attempts/native-01/create-monitor.json": {
       "bytes": 1549,
@@ -592,10 +987,215 @@
       "mode": 420,
       "sha256": "bd157c176c0ef1b7abe16a9d61ed69c18eefe64d15e5d70a95e0ca29001d5b88"
     },
+    "completion/README.md": {
+      "bytes": 1891,
+      "mode": 420,
+      "sha256": "8aad75b50190409de68fd2490f8715fb97025c215d6fde8f02f49424303d452e"
+    },
+    "completion/acceptance.json": {
+      "bytes": 7172,
+      "mode": 420,
+      "sha256": "964629aaab8080b4e0b9f65561270db947566c2d14917a4f04191847a58e3ca1"
+    },
+    "completion/assembly-guide.md.txt": {
+      "bytes": 12503,
+      "mode": 420,
+      "sha256": "fa443819686887b86c9e74223fec2100f337c81859f3227f6b6d7abfc9da6a1f"
+    },
+    "completion/copy-proof.json": {
+      "bytes": 10952,
+      "mode": 420,
+      "sha256": "a3334d940a4986d1095e5dbf0e00ab59988060a13d1b99e5d46d669bdde5d0a6"
+    },
+    "completion/core-developer.json": {
+      "bytes": 59538,
+      "mode": 420,
+      "sha256": "b4960370c3e06b71328a2f212b620bc3c66c081e820bcab4157790d04e19b99d"
+    },
+    "completion/core-embedded.json": {
+      "bytes": 59540,
+      "mode": 420,
+      "sha256": "2c495cce3418154842ca0719d6cc847cf2a93fbfc28720fbc3fbb6ee741006f6"
+    },
+    "completion/core-worker.json": {
+      "bytes": 59538,
+      "mode": 420,
+      "sha256": "2b0585815e7d12371959c805dd9dde836fe5dac1f679950585c8f776275fe48e"
+    },
+    "completion/final-preservation.json": {
+      "bytes": 1120,
+      "mode": 420,
+      "sha256": "df85d240034e30a248b42fa15158403f209599dcb5df44a25e8c1cab0963d98e"
+    },
+    "completion/final-vendor-seal.txt": {
+      "bytes": 886,
+      "mode": 420,
+      "sha256": "0f6c3db7aec3e917c90cb31360aad4aa6b33b0094ce87fa366b02c848532ab3c"
+    },
+    "completion/gui-03/baseline-recovery.json": {
+      "bytes": 679,
+      "mode": 420,
+      "sha256": "960b2349b03ee3b8197b66060f10a6d9b04ee0d6613292ff1b7cbe94451d5d5b"
+    },
+    "completion/gui-03/bootstrap.json": {
+      "bytes": 388,
+      "mode": 420,
+      "sha256": "dd05fb52bb7074936a9b8e884ad0371e21d86a8fa92f2c48ed2ac8d0769223b5"
+    },
+    "completion/gui-03/launch-plan.json": {
+      "bytes": 8140,
+      "mode": 420,
+      "sha256": "53cfd1e7e25698087b9ed30594f83a87c5e9639d8a16087fa6911410f786bfae"
+    },
+    "completion/gui-03/prepare_registered_gui.py.txt": {
+      "bytes": 5724,
+      "mode": 420,
+      "sha256": "5ae629d0657e3af85ce13abec9652af7baa69802187f8de0b8e92a9de1690e5e"
+    },
+    "completion/gui-03/pressure-stop.json": {
+      "bytes": 532,
+      "mode": 420,
+      "sha256": "d69f7e5738b6cce1529aa05d502843808a49ca2a740f56840206a2ed926387e9"
+    },
+    "completion/gui-03/python-userbase/lib/python/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": 420,
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "completion/gui-03/python-userbase/lib/python3.13/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": 420,
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "completion/gui-03/start.FCMacro": {
+      "bytes": 888,
+      "mode": 420,
+      "sha256": "301ab187eedc54dcf4154adcdabdd9ebca4fa0090ffac02cf8315ebcb98ad168"
+    },
+    "completion/gui-03/vendor-seal-after-recovery.txt": {
+      "bytes": 886,
+      "mode": 420,
+      "sha256": "0f6c3db7aec3e917c90cb31360aad4aa6b33b0094ce87fa366b02c848532ab3c"
+    },
+    "completion/gui-03/vendor-seal-failure.txt": {
+      "bytes": 964,
+      "mode": 420,
+      "sha256": "ff41c8ba78b87df6c499da3c0016ade4ad93baf4b479aa177f75679efe92af39"
+    },
+    "completion/gui-04/baseline-recovery.json": {
+      "bytes": 1023,
+      "mode": 420,
+      "sha256": "170c7ac7c7174d70bb9dedc45d436e66af25a3629d7c38afb469f76347b4faa1"
+    },
+    "completion/gui-04/bootstrap.json": {
+      "bytes": 388,
+      "mode": 420,
+      "sha256": "17d1a3ed10da7ea9d6c2f9110d56414d4f7b6842e5ebee50e1e45e257ac50994"
+    },
+    "completion/gui-04/gui-edited.FCStd": {
+      "bytes": 24489,
+      "mode": 420,
+      "sha256": "2aba81c7357962341225606fa99f4271fc57318a001ffd8c6ff8d7d67f51612b"
+    },
+    "completion/gui-04/gui-edited.awb-assembly.json": {
+      "bytes": 8639,
+      "mode": 384,
+      "sha256": "bfda38379ae6d125602c535af2667b5e25d6bebb4895665d8f93ebd72b42f181"
+    },
+    "completion/gui-04/gui-hidden.FCStd": {
+      "bytes": 24442,
+      "mode": 420,
+      "sha256": "60b9cfa2fe14472e99e3a5986d6795e47c6b2ebb076536c63c38e04f3462d229"
+    },
+    "completion/gui-04/gui-hidden.awb-assembly.json": {
+      "bytes": 8639,
+      "mode": 384,
+      "sha256": "a71e64b8b664c6316af543f319d956005cab3958d517b372bc35bf37ca3b35e7"
+    },
+    "completion/gui-04/launch-plan.json": {
+      "bytes": 8314,
+      "mode": 420,
+      "sha256": "da97089814bda64e6c058f27814f74dbdd6fb02af932a1ca8e2bdb0db60cc1d0"
+    },
+    "completion/gui-04/manual-observation.json": {
+      "bytes": 1489,
+      "mode": 420,
+      "sha256": "a98d2bcd2f18e703e7fde46e29f13a1ea1d8cabd7d42afa9a1ebbac41bc4e68b"
+    },
+    "completion/gui-04/prepare_registered_gui.py.txt": {
+      "bytes": 5724,
+      "mode": 420,
+      "sha256": "e8d3c90fb0c79f28769cdbe3c1bdf607b0ef2d7e58a8bddbdf3f666b78911d1d"
+    },
+    "completion/gui-04/python-userbase/lib/python/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": 420,
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "completion/gui-04/python-userbase/lib/python3.13/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": 420,
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "completion/gui-04/start.FCMacro": {
+      "bytes": 888,
+      "mode": 420,
+      "sha256": "301ab187eedc54dcf4154adcdabdd9ebca4fa0090ffac02cf8315ebcb98ad168"
+    },
+    "completion/gui-04/vendor-seal-after-recovery.txt": {
+      "bytes": 886,
+      "mode": 420,
+      "sha256": "85e1e99b169c05585fd3530d0362bad7ec1a4c567cb29b696e5590bb6bbb268a"
+    },
+    "completion/gui-04/vendor-seal.txt": {
+      "bytes": 964,
+      "mode": 420,
+      "sha256": "ff41c8ba78b87df6c499da3c0016ade4ad93baf4b479aa177f75679efe92af39"
+    },
+    "completion/native04-summary.json": {
+      "bytes": 3533,
+      "mode": 420,
+      "sha256": "6a62047269c743c81a55d99552f249cea9a1df2f4848d4b8ae18ed2d19fa9d19"
+    },
+    "completion/provenance/accept_completed_assembly.py.txt": {
+      "bytes": 9135,
+      "mode": 420,
+      "sha256": "71c6b7e8c022a70de5059d165de14c78df526a42d514632517ee2779aa12d248"
+    },
+    "completion/provenance/archive_final_assembly.py.txt": {
+      "bytes": 8684,
+      "mode": 420,
+      "sha256": "9a73433beba94773539348be7a536d35d042d5b5ea7321e4801f1fb911953aa1"
+    },
+    "completion/view-fix-pre-native.json": {
+      "bytes": 365,
+      "mode": 420,
+      "sha256": "8a182815b20ba9ae117ca376820e9f21f5d7dd2dc37f31e48308f15c359a5089"
+    },
     "copy-proof.json": {
       "bytes": 42686,
       "mode": 420,
       "sha256": "dec725c3c43670e41778f07c7890ba5dfce5a9273776951164930ebd54859fd0"
+    },
+    "history/pre-final/README.md": {
+      "bytes": 7057,
+      "mode": 420,
+      "sha256": "2192a9359e33be1b16176a30119ec425a7a21ddbc0b5331a00621daee6115026"
+    },
+    "history/pre-final/acceptance.json": {
+      "bytes": 7827,
+      "mode": 420,
+      "sha256": "dc142f89632e90e2461cad25f78e6d03f4a651ce8bbf850d6f14571af77fc377"
+    },
+    "history/pre-final/artifacts-current.json": {
+      "bytes": 1966,
+      "mode": 420,
+      "sha256": "be30f6deb932bf00483a400e41c81c8f9b721d1b6d2489b065ae06ca66ba579b"
+    },
+    "history/pre-final/inventory.json": {
+      "bytes": 29275,
+      "mode": 420,
+      "sha256": "af02a4dc5738b0dfacf6938708a5ae5a85ab7784b8a849135605ad52b32f5c8c"
     },
     "history/pre-gui/README.md": {
       "bytes": 6024,
@@ -723,7 +1323,7 @@
       "sha256": "887496b0ccfc0429b94021626cd92ad7f39db020c5c7850a8c7698058c5cc4a7"
     }
   },
-  "kind": "Native assembly evidence with blocked GUI checkpoint and retained original manifest",
+  "kind": "Completed prompt34 with exact retained earlier checkpoints",
   "physical_validation": "not_validated",
   "schema_version": 1,
   "self_excluded": "inventory.json"

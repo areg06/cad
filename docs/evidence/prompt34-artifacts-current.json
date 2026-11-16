@@ -1,55 +1,25 @@
 {
-  "GUI": "GUI02mass/save/reopenPASS, visualFAIL; headlessrestorefiximplemented/native04+GUI03pending",
-  "acceptance_sha256": "dc142f89632e90e2461cad25f78e6d03f4a651ce8bbf850d6f14571af77fc377",
+  "GUI04": "PASS_MANUAL_AND_GUI_API",
+  "acceptance_sha256": "964629aaab8080b4e0b9f65561270db947566c2d14917a4f04191847a58e3ca1",
   "archive": "examples/aircraft-assembly",
-  "archive_kind": "Historical blocked GUI checkpoint unchanged; latest continuation evidence is separately retained in docs/evidence/prompt34-gui-01 and -02",
-  "current_execution_source_unchanged": true,
+  "completion_source_copy_count": 39,
   "inventory": {
-    "bytes": 29275,
+    "bytes": 53306,
     "mode": 420,
-    "sha256": "af02a4dc5738b0dfacf6938708a5ae5a85ab7784b8a849135605ad52b32f5c8c"
+    "sha256": "3e5f87260659517588c83f2bed6acdeee3e6728461f6bec55915729f9928207f"
   },
-  "later_GUI_continuation": {
-    "current_memory_pressure_level": 1,
-    "current_native_execution_source_unchanged": false,
-    "new_source_replay_plan": "benchmarks/assembly-execution-04/execution-plan.json",
-    "observed_at_utc": "2026-11-16T16:28:02.024614+00:00",
-    "preceding_artifact_receipt": "docs/evidence/prompt34-gui-01/preceding-artifact-receipt.json",
-    "recovery": "docs/evidence/prompt34-gui-01/baseline-recovery.json",
-    "registered_plan_sha256": "e4253102016bb3d48d04d0c14bc4ec1702c7d8e6c21a8729369900482a1e28d2"
-  },
+  "native04": "PASS",
   "new_native_actions": 0,
-  "new_process_queries": 0,
-  "new_source_copies": 14,
   "new_tests": 0,
-  "original_pre_gui_file_count": 129,
-  "original_pre_gui_inventory_retained": {
-    "bytes": 26668,
-    "mode": 420,
-    "sha256": "8d7e9b76d613cf9843ccdc1ec128247cc01f8fd8b5f1156dff6c912f65f565c9"
-  },
-  "portable_matrix": [
-    {
-      "environment": "developer",
-      "status": "PASS",
-      "tests_run": 382
-    },
-    {
-      "environment": "embedded",
-      "status": "PASS",
-      "tests_run": 382
-    },
-    {
-      "environment": "worker",
-      "status": "PASS",
-      "tests_run": 382
-    }
-  ],
+  "physical_validation": "not_validated",
+  "portable": "384PASS_each_3runtimes",
+  "prior_files_retained_exactly": 224,
   "private_configuration_contents_copied": false,
+  "process_queries": 0,
   "schema_version": 1,
   "signals_sent": 0,
   "status": "PASS_RETENTION_AND_RECORDED_EVIDENCE_REPLAY",
-  "task34_status": "FAIL",
-  "total_bytes": 1293826,
-  "total_files": 145
+  "task34_status": "PASS",
+  "total_bytes": 2365320,
+  "total_files": 265
 }

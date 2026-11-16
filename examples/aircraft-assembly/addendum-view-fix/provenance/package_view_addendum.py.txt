@@ -1,0 +1,290 @@
+"""Append a fresh local archive only; no original archive file is changed."""
+
+import hashlib
+import json
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PARENT = ROOT / "examples/aircraft-assembly"
+OUT = PARENT / "addendum-view-fix"
+PLAN = "432641afe876eb20b1966e3f3ccde575800405464b2a7bbd96a94990cd708fd7"
+HOOK = "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+
+
+def meta(path):
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_size > 8 * 1024 * 1024:
+        raise ValueError("Regular bounded archive source required")
+    return {"bytes": info.st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "mode": stat.S_IMODE(info.st_mode)}
+
+
+def load(path):
+    if path.is_symlink() or path.stat().st_size > 2_000_000:
+        raise ValueError("Regular bounded JSON required")
+    return json.loads(path.read_text())
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n")
+
+
+if OUT.exists():
+    raise ValueError("Addendum must be fresh")
+original_files = {str(p.relative_to(PARENT)): meta(p) for p in sorted(PARENT.rglob("*")) if p.is_file()}
+copies, privacy, duplicates = [], [], []
+
+
+def add(source, target):
+    source = ROOT / source
+    copies.append((source, Path(target), meta(source)))
+
+
+def tree(source, target, *, omit_parent_duplicates=False):
+    source = ROOT / source
+    for path in sorted(source.rglob("*")):
+        if path.is_symlink():
+            raise ValueError("Linked source refused")
+        if path.is_dir():
+            continue
+        relative = path.relative_to(source)
+        reason = None
+        if path.suffix.lower() in {".cfg", ".pyc", ".pyo"} or "__pycache__" in relative.parts:
+            reason = "private/generated profile or bytecode excluded without reading contents"
+        elif any(part.endswith("-python-userbase") for part in relative.parts):
+            if path.name != "00_awb_bytecode.pth":
+                reason = "unrelated userbase content excluded"
+            elif meta(path)["sha256"] != HOOK or path.stat().st_size != 90:
+                raise ValueError("Unexpected launch hook bytes")
+        if reason:
+            privacy.append({"source": str(path.relative_to(ROOT)), "reason": reason})
+            continue
+        observed = meta(path)
+        matches = [name for name, old in original_files.items() if old == observed]
+        if omit_parent_duplicates and matches:
+            duplicates.append({"source": str(path.relative_to(ROOT)),
+                               "already_retained_parent_paths": matches, **observed})
+            continue
+        add(path.relative_to(ROOT), Path(target) / relative)
+
+
+tree("tmp/prompt34/native-04", "native-04")
+tree("benchmarks/assembly-execution-04", "registration/execution-04")
+add("benchmarks/assembly/native-view-restore-erratum.json", "registration/native-view-restore-erratum.json")
+tree("benchmarks/assembly/view-restore", "registration/view-restore")
+tree("docs/evidence/prompt34-gui-02", "gui-02/evidence")
+tree("docs/evidence/prompt34-gui-01", "gui-01-closed-continuation", omit_parent_duplicates=True)
+add("tmp/prompt34/gui-02/gui-edited.FCStd", "gui-02/model/gui-edited.FCStd")
+add("tmp/prompt34/gui-02/gui-edited.awb-assembly.json", "gui-02/model/gui-edited.awb-assembly.json")
+add("tmp/prompt34/package_view_addendum.py", "provenance/package_view_addendum.py.txt")
+if len(copies) > 1024 or sum(m["bytes"] for _, _, m in copies) > 64 * 1024 * 1024:
+    raise ValueError("Addendum exceeds64MiB/1024files")
+if len({str(t) for _, t, _ in copies}) != len(copies):
+    raise ValueError("Duplicate addendum path")
+OUT.mkdir()
+for source, target, before in copies:
+    if meta(source) != before:
+        raise ValueError("Source changed before copy")
+    destination = OUT / target
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, destination)
+    if meta(destination) != before:
+        raise ValueError("Copy differs from source bytes/mode")
+
+native = OUT / "native-04"
+record = load(native / "run.json")
+if (record["status"] != "PASS" or len(record["source_before"]) != 28
+        or record["source_before"] != record["source_after"]
+        or not record["source_unchanged"]
+        or record["preferences_before"] != record["preferences_after"]
+        or any(record[k]["exit_code"] != 0 for k in ("vendor_signature_before", "vendor_signature_after"))):
+    raise ValueError("Recorded native04 source/preservation gate did not pass")
+for name, checksum in record["source_before"].items():
+    if meta(native / "execution-source" / (name + ".txt"))["sha256"] != checksum:
+        raise ValueError("Native04 historical source freeze mismatch")
+if meta(OUT / "registration/execution-04/execution-plan.json")["sha256"] != PLAN:
+    raise ValueError("Native04 prospective plan pin differs")
+phases = []
+for phase in record["runs"]:
+    queries = phase["fresh_absence_queries"]
+    if (phase["status"] != "PASS" or phase["exit_code"] != 0
+            or not phase["owned_process_and_group_absent"]
+            or len(queries) != 2
+            or any(x["exit_code"] != 1 or x["stdout"] or x["stderr"] for x in queries)):
+        raise ValueError("Recorded native04 phase/absence gate did not pass")
+    result = load(native / (phase["phase"] + "-result.json"))
+    if (result["status"] != "PASS" or result["pid"] != phase["pid"]
+            or result["initial_dont_write_bytecode"] is not True
+            or result["dont_write_bytecode"] is not True):
+        raise ValueError("Recorded native04 effective bootstrap missing")
+    phases.append({"phase": phase["phase"], "pid": phase["pid"], "status": "PASS",
+                   "recorded_fresh_pid_and_group_absent": True})
+if [p["phase"] for p in phases] != ["bootstrap", "create", "reopen"]:
+    raise ValueError("All three native04 phases required")
+created = load(native / "create-result.json")
+reopened = load(native / "reopen-result.json")
+if len(created["baseline_app_visibility"]) != 10 or not all(created["baseline_app_visibility"].values()):
+    raise ValueError("Recorded baseline visibility values differ")
+hidden = {name for name, visible in reopened["edited_app_visibility"].items() if not visible}
+included = {p["instance_id"] for p in reopened["independent_engine_mass_balance"]["components"]}
+if len(hidden) != 1 or not hidden <= included or len(included) != 10:
+    raise ValueError("Hidden-instance physical mass inclusion differs")
+pairs = []
+for stem, data, key in (("illustrative-aircraft", created, "baseline_native_sha256"),
+                         ("edited-aircraft", reopened, "edited_native_sha256")):
+    side = load(native / (stem + ".awb-assembly.json"))
+    checksum = meta(native / (stem + ".FCStd"))["sha256"]
+    if side["native_sha256"] != checksum or data[key] != checksum:
+        raise ValueError("Native04 model pair mismatch")
+    pairs.append({"stem": stem, "native_sha256": checksum,
+                  "sidecar_sha256": meta(native / (stem + ".awb-assembly.json"))["sha256"]})
+gui_side = load(OUT / "gui-02/model/gui-edited.awb-assembly.json")
+gui_native = OUT / "gui-02/model" / gui_side["native_filename"]
+if gui_side["native_sha256"] != meta(gui_native)["sha256"]:
+    raise ValueError("Closed GUI02 native/sidecar pair differs")
+observed = load(OUT / "gui-02/evidence/manual-observation.json")
+recovery = load(OUT / "gui-02/evidence/baseline-recovery.json")
+if (not observed["manual"]["visual"].startswith("FAIL")
+        or observed["manual"]["save_as_reopen"][:4] != "PASS"
+        or not observed["closure"]["vendor_strict_seal"].startswith("FAIL")
+        or recovery["strict_deep_vendor_seal_after_exit_code"] != 0
+        or recovery["added_pyc_count"] != 1
+        or not recovery["creating_process_attribution"].startswith("UNKNOWN")):
+    raise ValueError("Original GUI02 failure/recovery classification changed")
+verification = {
+    "schema_version": 1, "status": "PASS_ADDENDUM_RETENTION_AND_RECORDED_JSON_REPLAY",
+    "native04_status": "PASS", "native04_plan_sha256": PLAN,
+    "native04_source_files": 28, "native04_source_fences": "PASS",
+    "native04_recorded_preferences_preserved": True,
+    "native04_recorded_vendor_seal_before_after_exit": [0, 0],
+    "native04_phases": phases, "native04_pairs": pairs,
+    "headless_baseline_app_visibility_all10_true": True,
+    "hidden_display_instance_still_in_all10_physical_masses": sorted(hidden),
+    "gui02_visual_status": "FAIL", "gui02_mass_edit_save_reopen_observed": "PASS",
+    "gui02_edited_native_sha256": meta(gui_native)["sha256"],
+    "gui02_initial_vendor_seal": "FAIL", "gui02_recovered_vendor_seal_exit": 0,
+    "gui02_added_cache_count": 1, "cache_creating_process": "UNKNOWN",
+    "new_native_actions": 0, "new_tests": 0, "new_process_queries": 0,
+    "signals_sent": False, "GUI03": "Not read/copied/launched; remains separate",
+    "physical_validation": "not_validated",
+}
+save(OUT / "verification.json", verification)
+copy_proof = {
+    "schema_version": 1, "status": "PASS",
+    "copied_files": [{"source": str(s.relative_to(ROOT)), "destination": str(t), **m} for s, t, m in copies],
+    "copy_file_count": len(copies), "copy_bytes": sum(m["bytes"] for _, _, m in copies),
+    "source_bytes_modes_before_after_unchanged": True,
+    "all_copies_match_source": True, "privacy_exclusions_without_reading_contents": privacy,
+    "closed_gui01_files_already_in_parent_not_duplicated": duplicates,
+    "safe_pth_sha256": HOOK,
+    "original_parent_files_unchanged": original_files,
+    "parent_inventory_before": original_files["inventory.json"],
+    "parent_inventory_is_intentionally_not_refreshed": True,
+}
+save(OUT / "copy-proof.json", copy_proof)
+(OUT / "README.md").write_text('''# View-restoration addendum
+
+**Native04 bootstrap/create/reopen: PASS. GUI02 visual observation: FAIL.**
+GUI02's successful mass edit/save/reopen does not pass its blank-viewport check.
+GUI03 is separate; no current or future manual GUI PASS is inferred here.
+The original parent archive, manifest and checkpoint files are unchanged.
+
+## What is retained
+
+- [native-04/run.json](native-04/run.json), all closed native04 logs/results,
+  monitor records, exact 28-file execution-source freeze, baseline/edited native
+  FCStd/assembly-record pairs and baseline JSON.
+- [Registered plan04](registration/execution-04/execution-plan.json), pinned by
+  SHA256432641afe876eb20b1966e3f3ccde575800405464b2a7bbd96a94990cd708fd7,
+  and [view-restoration erratum](registration/native-view-restore-erratum.json)
+  with its exact [source/XML proof](registration/view-restore/).
+- Closed [GUI02 observation/recovery evidence](gui-02/evidence/) and its matched
+  [GUI-edited native file](gui-02/model/gui-edited.FCStd) / assembly sidecar.
+  The model pair is retained even though its viewport observation failed.
+- Closed GUI01 continuation/recovery evidence not already present in the parent
+  checkpoint. Exact duplicates, including the startup macro, are referenced by
+  copy proof instead of copied again.
+
+Native04 under commit e2967b6 repeats the unchanged numeric fixtures and adds
+headless visibility persistence checks. All ten baseline App links retain true
+visibility; after one physical instance is hidden for display, it remains in all
+ten physical mass contributions through update/SaveAs/fresh reopen. Native App
+visibility persistence is distinct from an observed rendered GUI viewport.
+
+The registered repair copies saved App visibility to link views after opening
+headless files without GuiDocument.xml; explicit saved GUI visibility is kept.
+Source proof rejects the earlier default-false hypothesis: App.Visibility defaults
+true, while Link.finishRestoring omits the generic missing-GUI visibility resync.
+New GUI FeaturePython prototype view initialization is separately corrected.
+No geometry, physical assumptions, expected mass/CG/tensor or tolerance changed.
+
+## Failure and recovery remain explicit
+
+GUI02 observed a real registered app and effective scoped startup hook. Its public
+panel displayed the missing sensor/known1.55kg, then assigning an illustrative
+.015kg sensor produced1.565kg and the expected CG; SaveAs/reopen preserved the edit.
+Nevertheless the viewport stayed blank, including after Fit/isometric/FitAll;
+the original manual visual status remains **FAIL**.
+
+GUI02 normal quit preserved the working source pair and exact global preferences.
+Its first strict vendor seal check **FAILed** on one added ASCII bytecode cache.
+Only that individually listed regular addition was preserved outside the bundle;
+recovery then obtained strict seal exit0. Creating-process attribution is
+**UNKNOWN**. The observed late startup hook does not prove no pre-site writes,
+and the presence of a thumbnail extension does not identify the creator.
+Initial failure output and later recovery are both retained without rewriting.
+
+Native04 separately records all three phases exited0, unchanged 28-source fences,
+exact preference hash/mode preservation and vendor seal0 before/after. Fresh
+recorded PID/group absence for85295,85298,85301 is verified from the closed run.
+Packaging performs no process requery or signaling and makes no current GUI03
+closure/preservation claim.
+
+## Privacy and integrity
+
+All private/generated CFG files, pyc/vendor caches and unrelated userbase content
+are excluded without reading their contents. Only the exact fixed 90-byte scoped
+launch .pth files are retained. No unrelated private preference backup, in-progress
+GUI03 file or third-party paper is copied.
+
+[verification.json](verification.json) contains recorded JSON/hash replay only;
+[copy-proof.json](copy-proof.json) binds source/copy bytes and modes, exclusions,
+duplicate references and every pre-existing parent file's unchanged identity.
+[inventory.json](inventory.json) hashes this addendum only, excluding itself.
+The parent inventory is deliberately untouched; root will integrate/refresh it
+later while preserving the preceding manifest history.
+
+No native app, CAD job, test, plot, render or GUI action was launched by this
+packaging operation. No physical validation, flight readiness or larger-capacity
+claim follows from these bounded illustrative fixtures.
+''')
+for source, _, before in copies:
+    if meta(source) != before:
+        raise ValueError("Source changed during addendum copying/replay")
+for name, before in original_files.items():
+    if meta(PARENT / name) != before:
+        raise ValueError("Pre-existing parent file changed")
+files = {str(p.relative_to(OUT)): meta(p) for p in sorted(OUT.rglob("*")) if p.is_file()}
+if len(files) + 1 > 1024 or sum(m["bytes"] for m in files.values()) > 64 * 1024 * 1024:
+    raise ValueError("Final addendum exceeds64MiB/1024files")
+inventory = {"schema_version": 1, "kind": "local view-fix addendum, parent untouched",
+             "self_excluded": "inventory.json", "files": files, "file_count": len(files),
+             "bytes": sum(m["bytes"] for m in files.values()), "physical_validation": "not_validated"}
+save(OUT / "inventory.json", inventory)
+for name, before in original_files.items():
+    if meta(PARENT / name) != before:
+        raise ValueError("Parent file changed after final inventory")
+for name, expected in files.items():
+    if meta(OUT / name) != expected:
+        raise ValueError("Addendum inventory mismatch")
+print(json.dumps({"status": verification["status"], "total_files": len(files) + 1,
+                  "total_bytes": inventory["bytes"] + (OUT / "inventory.json").stat().st_size,
+                  "inventory": meta(OUT / "inventory.json"), "copy_files": len(copies),
+                  "privacy_exclusions": len(privacy), "gui01_duplicates_referenced": len(duplicates),
+                  "safe_pth_files": sum(t.suffix == ".pth" for _, t, _ in copies),
+                  "original_parent_files_unchanged": len(original_files),
+                  "parent_inventory_unchanged": original_files["inventory.json"],
+                  "actual_new_tests": 0}, indent=2))

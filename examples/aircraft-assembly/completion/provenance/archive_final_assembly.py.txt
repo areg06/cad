@@ -1,0 +1,161 @@
+"""I/O-only completion archive, preserving every preceding checkpoint byte."""
+
+import hashlib
+import json
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+ARCHIVE = ROOT / "examples/aircraft-assembly"
+DEST = ARCHIVE / "completion"
+
+
+def meta(path):
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_size > 8 * 1024 * 1024:
+        raise ValueError("Bounded regular archive file required")
+    return {"bytes": info.st_size, "mode": stat.S_IMODE(info.st_mode),
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n")
+
+
+if DEST.exists():
+    raise ValueError("Fresh completion archive required")
+prior = {str(path.relative_to(ARCHIVE)): meta(path) for path in ARCHIVE.rglob("*") if path.is_file()}
+old_inventory = load(ARCHIVE / "inventory.json")
+for name, expected in old_inventory["files"].items():
+    assert meta(ARCHIVE / name) == expected, name
+acceptance_path = ROOT / "docs/evidence/prompt34-acceptance.json"
+acceptance = load(acceptance_path)
+assert acceptance["status"] == "PASS"
+for item in acceptance["GUI"]["working_pairs"]:
+    stem = Path(item["native"]).name
+    item["archive_native"] = "examples/aircraft-assembly/completion/gui-04/" + stem
+    item["archive_sidecar"] = "examples/aircraft-assembly/completion/gui-04/" + Path(item["sidecar"]).name
+save(acceptance_path, acceptance)
+copies = []
+
+
+def copy(source, destination):
+    before = meta(source)
+    assert not destination.exists()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, destination)
+    assert meta(source) == before and meta(destination) == before
+    copies.append({"source": str(source.relative_to(ROOT)),
+                   "destination": str(destination.relative_to(ARCHIVE)), **before})
+
+
+for name in ("inventory.json", "README.md"):
+    copy(ARCHIVE / name, ARCHIVE / "history/pre-final" / name)
+for name in ("acceptance", "artifacts-current"):
+    source = ROOT / f"docs/evidence/prompt34-{'pre-final-acceptance' if name == 'acceptance' else name}.json"
+    copy(source, ARCHIVE / "history/pre-final" / (name + ".json"))
+for name in ("acceptance", "native04-summary", "final-preservation", "view-fix-pre-native"):
+    copy(ROOT / f"docs/evidence/prompt34-{name}.json", DEST / (name + ".json"))
+for environment in ("developer", "embedded", "worker"):
+    copy(ROOT / f"docs/evidence/prompt34-viewfix-core-{environment}.json", DEST / f"core-{environment}.json")
+copy(ROOT / "docs/evidence/prompt34-final-vendor-seal.txt", DEST / "final-vendor-seal.txt")
+copy(ROOT / "docs/assemblies.md", DEST / "assembly-guide.md.txt")
+for number in (3, 4):
+    source = ROOT / f"docs/evidence/prompt34-gui-0{number}"
+    for path in sorted(source.iterdir()):
+        if path.is_file() and (path.suffix in (".json", ".txt", ".FCMacro")):
+            copy(path, DEST / f"gui-0{number}" / path.name)
+    work = ROOT / f"tmp/prompt34/gui-0{number}"
+    copy(work / "bootstrap.json", DEST / f"gui-0{number}/bootstrap.json")
+    for hook in sorted((work / "python-userbase").rglob("*.pth")):
+        assert meta(hook)["bytes"] == 90
+        assert meta(hook)["sha256"] == "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+        copy(hook, DEST / f"gui-0{number}" / hook.relative_to(work))
+for pair in acceptance["GUI"]["working_pairs"]:
+    for key in ("native", "sidecar"):
+        source = ROOT / pair[key]
+        copy(source, DEST / "gui-04" / source.name)
+for name in ("accept_completed_assembly.py", "archive_final_assembly.py"):
+    copy(ROOT / "tmp/prompt34" / name, DEST / "provenance" / (name + ".txt"))
+readme = """# Prompt34 completion evidence
+
+**PASS:** corrected native04 independent fixtures, actual GUI04 assembly/mass/
+save/reopen/visibility/fresh-creation checks and384 portable tests in each of
+three runtimes. Physical validation remains not_validated. No publication or
+manufacturing occurred.
+
+The [accepted record](acceptance.json), [native summary](native04-summary.json)
+and [manual GUI observation](gui-04/manual-observation.json) distinguish actual
+native, manual, GUI API and portable/SYNTHETIC evidence. CUA screenshots were
+inspected, not saved. [Final preservation](final-preservation.json) checks exact
+prefs/release and strict vendor seal0 after retained cache repairs, not a claim
+that no cache was ever written. Single-ASCII-cache creator remains unknown.
+
+Open [gui-edited.FCStd](gui-04/gui-edited.FCStd) with its matched
+[assembly record](gui-04/gui-edited.awb-assembly.json) through the assembly panel.
+It has ten visible physical instances and illustrative mass1.565kg. The matched
+[gui-hidden.FCStd](gui-04/gui-hidden.FCStd) and
+[record](gui-04/gui-hidden.awb-assembly.json) preserve one explicitly hidden
+view, with unchanged domain inputs/total mass. Supported editable box/X-cylinder
+shapes and assumed uniform mass do not establish a flight-ready aircraft.
+
+GUI RSS startup/opened/edited314416/280080/306928KiB are point samples, not peak
+or isolated allocation/whole-application capacity. GUI03's resource stop is
+retained separately. Native04/all earlier native attempts and original GUI02
+visual failure remain in the parent archive/addendum. The guide copy is a source
+snapshot; its relative links refer to original docs/assemblies.md.
+
+Packaging performs only bounded file copies/hash checks; no new app, solver,
+test, tessellation, process query or signal. Generated/private configs and
+bytecode caches are excluded. Only exact90B scoped startup hooks are retained.
+"""
+(DEST / "README.md").write_text(readme)
+old_readme = (ARCHIVE / "README.md").read_text()
+(ARCHIVE / "README.md").write_text("""# Aircraft assembly — current prompt34 PASS
+
+See [completion evidence and matched GUI examples](completion/README.md),
+[corrected native04 and original GUI02 failure](addendum-view-fix/README.md),
+and [current acceptance](completion/acceptance.json). All384 tests pass in each
+of three runtimes; native independent fixtures and actual visible GUI controls
+pass. Models/mass distributions remain illustrative and physically unvalidated.
+The sections below are retained historical checkpoint text; their pending states
+are superseded by the completion record, not rewritten.
+
+""" + old_readme)
+for name, expected in prior.items():
+    retained = ARCHIVE / ("history/pre-final/" + name if name in ("README.md", "inventory.json") else name)
+    assert meta(retained) == expected, name
+save(DEST / "copy-proof.json", {
+    "status": "PASS", "prior_file_count_retained_exactly": len(prior),
+    "prior_top_inventory": prior["inventory.json"], "source_copies": copies,
+    "private_configuration_contents_copied": False, "new_native_actions": 0,
+    "new_tests": 0, "process_queries": 0, "signals_sent": 0,
+})
+files = {str(path.relative_to(ARCHIVE)): meta(path) for path in sorted(ARCHIVE.rglob("*"))
+         if path.is_file() and path != ARCHIVE / "inventory.json"}
+assert len(files) < 1024 and sum(item["bytes"] for item in files.values()) < 64 * 1024 * 1024
+assert not any(name.endswith((".cfg", ".pyc")) for name in files)
+inventory = {"schema_version": 1, "kind": "Completed prompt34 with exact retained earlier checkpoints",
+             "files": files, "file_count": len(files), "bytes": sum(item["bytes"] for item in files.values()),
+             "self_excluded": "inventory.json", "physical_validation": "not_validated"}
+save(ARCHIVE / "inventory.json", inventory)
+for name, expected in files.items():
+    assert meta(ARCHIVE / name) == expected
+receipt = {
+    "schema_version": 1, "status": "PASS_RETENTION_AND_RECORDED_EVIDENCE_REPLAY", "task34_status": "PASS",
+    "archive": str(ARCHIVE.relative_to(ROOT)), "inventory": meta(ARCHIVE / "inventory.json"),
+    "total_files": len(files) + 1, "total_bytes": inventory["bytes"] + meta(ARCHIVE / "inventory.json")["bytes"],
+    "prior_files_retained_exactly": len(prior), "completion_source_copy_count": len(copies),
+    "acceptance_sha256": meta(acceptance_path)["sha256"],
+    "native04": "PASS", "GUI04": "PASS_MANUAL_AND_GUI_API", "portable": "384PASS_each_3runtimes",
+    "physical_validation": "not_validated", "new_native_actions": 0, "new_tests": 0,
+    "process_queries": 0, "signals_sent": 0, "private_configuration_contents_copied": False,
+}
+save(ROOT / "docs/evidence/prompt34-artifacts-current.json", receipt)
+print(json.dumps({key: receipt[key] for key in ("status", "task34_status", "total_files", "total_bytes", "inventory")}, indent=2))
