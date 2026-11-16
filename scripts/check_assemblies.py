@@ -62,6 +62,7 @@ SOURCES = (
     "scripts/check_structural_beam.py",
     "scripts/freecad_ui_profile.py",
     "benchmarks/assembly/selection.json",
+    "benchmarks/assembly/native-api-erratum.json",
 )
 PREFS = Path.home() / "Library/Preferences/FreeCAD/v27-1/user.cfg"
 

@@ -1489,3 +1489,16 @@ Use an owned per-launch PYTHONUSERBASE/.pth hook, never global user-site or bund
 edits; establish actual framework path and vendor integrity rather than assume
 zero earlier writes. A macro first-line flag protects its later imports. New
 bootstrap registration precedes any native geometry retry; physics/limits unchanged.
+
+
+## 2026-11-16 - Correct the34 compound audit to exposed APIs
+
+Do not generalize Solid properties to Compound. Actual native02 proves
+Compound.CenterOfMass unavailable. Use source-supported Volume and
+CenterOfGravity, with equal-density restriction for physicalCG. No direct
+aggregate tensor getter is exposed. Use measured valid world Solid central
+tensors plus an independently implemented parallel-axis sum checked against
+unchanged closed-form answers. Register an explicit capability erratum, preserve
+original selection/failed attempt, and never fake disconnected geometry as Solid.
+The launch-scoped no-bytecode hook is now observed effective in actual console
+processes with delivered env measured separately; GUI bootstrap remains unverified.

@@ -82,17 +82,32 @@ try:
         i2 = ComponentInstance(new_id(),"Second mass",p2.id,"payload",Transform((-150,1950,-50)))
         candidate = AircraftAssembly(parts=(p1,p2),instances=(i1,i2),note="Independent two-mass density fixture, not aircraft hardware")
         outcome = new_model(candidate);doc=App.ActiveDocument
-        compound=Part.makeCompound([_world_shape(o) for o in doc.AeroAssembly.Instances])
-        mass=compound.Volume*1e-9*1000;cg=compound.CenterOfMass
+        native_solids=[_world_shape(o) for o in doc.AeroAssembly.Instances]
+        compound=Part.makeCompound(native_solids)
+        mass=compound.Volume*1e-9*1000;cg=compound.CenterOfGravity
         nearly(mass,5)
         for a,b in zip((cg.x,cg.y,cg.z),(400,-1200,0)):nearly(a,b,1e-6)
-        native_tensor=[[getattr(compound.MatrixOfInertia,f"A{i+1}{j+1}")*1000*1e-15 for j in range(3)] for i in range(3)]
+        # Compound exposes volume/geometric CG, but no central tensor getter.
+        # Use actual world Solid tensors and a separately coded parallel-axis
+        # sum. All densities are1000, so geometric compoundCG is physicalCG.
+        native_tensor=[[0.0]*3 for _ in range(3)];solid_measurements=[]
+        for solid in native_solids:
+            center=solid.CenterOfMass;component_mass=solid.Volume*1e-9*1000
+            offset=[(a-b)*.001 for a,b in zip((center.x,center.y,center.z),(cg.x,cg.y,cg.z))]
+            central=[[getattr(solid.MatrixOfInertia,f"A{i+1}{j+1}")*1000*1e-15 for j in range(3)] for i in range(3)]
+            for i in range(3):
+                for j in range(3):
+                    native_tensor[i][j]+=central[i][j]+component_mass*((sum(v*v for v in offset) if i==j else 0)-offset[i]*offset[j])
+            solid_measurements.append({"volume_mm3":solid.Volume,"mass_kg":component_mass,
+                "CG_CAD_mm":[center.x,center.y,center.z],"central_inertia_CAD_kg_m2":central})
         expected_cad=[[4.8+1/120,-2.4,0],[-2.4,1.2+1/30,0],[0,0,6+1/30]]
         tensor_close(native_tensor,expected_cad)
         expected_frd=[[4.8+1/120,2.4,0],[2.4,1.2+1/30,0],[0,0,6+1/30]]
         tensor_close(outcome.mass_balance["inertia_about_CG_kg_m2"],expected_frd)
-        report["two_mass_native_compound"]={"mass_kg":mass,"CG_CAD_mm":[cg.x,cg.y,cg.z],"inertia_CAD_kg_m2":native_tensor}
-        report["checks"].append("two-density-mass native compound matches independently expected M/CG/inertia in both frames")
+        report["two_mass_native_compound"]={"mass_kg":mass,"CG_CAD_mm":[cg.x,cg.y,cg.z],
+            "inertia_CAD_from_native_solids_kg_m2":native_tensor,"solid_measurements":solid_measurements,
+            "tensor_method":"actual world Solid central tensors plus independent macro parallel-axis sum; no Compound tensor getter"}
+        report["checks"].append("native compound volume/CG and per-solid kernel tensor aggregation match independent expected answers in both frames")
         close(doc)
 
         # Non-right-angle rotation with a nonzero local CG, sourced density.

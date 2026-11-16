@@ -2725,3 +2725,20 @@ before any model work, and strict seal checks remain required. This hook remains
 UNTESTED at this checkpoint; macro first-line flag separately protects later
 imports. Geometry, mass conditions, expected answers and numerical limits unchanged.
 New source/runner/native plan is registered before retry. Next eligible34.
+
+
+34 native02 bootstrap phase PASS: actual delivered envflag1, scoped tempUSER_SITE,
+startup marker and initial/effective no-bytecodeTrue observed before macro imports.
+Create phase then returns valid native two-box/rigid-link model but the independent
+macro FAILS on an unavailable Compound.CenterOfMass property. It does not reach
+a full fixture gate. Preserve both native phases and all source/logs. Source/
+prefs unchanged, all owned PID/groups absent and strict vendor seal remains0.
+
+Pinned binding/source proof distinguishes Solid.CenterOfMass/MatrixOfInertia from
+Compound.Volume and inherited CenterOfGravity. The latter is volume weighted and
+physical only for equal density, as the registered1000kg/m3 fixture specifies.
+Compound has no direct aggregate tensor getter. Register mandatory API erratum
+before retry: native aggregate volume/CG, actual per-Solid world central tensors
+plus independent macro parallel-axis assembly, checked against unchanged hand
+answers and domain result. Original selection bytes preserved; no geometry, mass,
+pose, tolerances or budgets changed. Native bootstrap03 plan follows; next34.

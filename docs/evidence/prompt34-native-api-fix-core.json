@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.0857971670338884,
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_assembly.AssemblyIdentityTests.test_missing_mass_is_visible_and_never_an_implicit_zero",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.AssemblyIdentityTests.test_round_trip_preserves_editable_submodels_refs_transforms_and_sources",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.AssemblyIdentityTests.test_shared_definition_and_independent_clone_keep_instance_identity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.AssemblyIdentityTests.test_two_uniform_boxes_add_known_intrinsic_inertia_and_override",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.MassFixtureTests.test_cylinder_inertia_and_rigid_shape_bounds",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.MassFixtureTests.test_invalid_tensors_and_ambiguous_unsourced_mass_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.MassFixtureTests.test_rotated_corner_box_density_cg_and_both_tensor_origins",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.MassFixtureTests.test_two_point_masses_have_independent_cg_products_and_parallel_axes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.AssemblyStoreTests.test_foreign_or_future_record_is_preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.AssemblyStoreTests.test_synthetic_native_bytes_pair_roundtrip_backup_and_tamper_refusal",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.DemoAndFrameTests.test_demo_has_fresh_ids_shared_definitions_independent_clone_and_missing_mass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.DemoAndFrameTests.test_independent_frd_demo_subtotal_and_filled_mass_cg_tensor_expectations",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.DemoAndFrameTests.test_native_numeric_prototype_embedding_converts_frd_once",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.HostBoundaryTests.test_source_placeholder_is_not_valid_provenance_for_a_provided_mass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.HostBoundaryTests.test_warning_refuses_before_native_document_or_demo_creation_synthetic_host",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.HostBoundaryTests.test_worker_thread_cannot_mutate_native_prototype",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.NativeHarnessContractTests.test_plan_pins_sources_host_and_unchanged_resource_policy",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.NativeHarnessContractTests.test_warning_preflight_records_blocked_without_host_profile_or_process",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

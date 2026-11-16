@@ -44,8 +44,9 @@ The two-point fixture2kg@(1,0,0)m,3kg@(0,2,0)m gives M5kg, CG(.4,1.2,0)m,
 ICG=[[4.8,2.4,0],[2.4,1.2,0],[0,0,6]]kg·m². Two0.1m uniform cubes add
 (1/120)Id. A20×40×60mm corner box at density250 with non-right-angle yaw
 checks nonzero local CG, rotation, translation and both tensor origins.
-Native verification also integrates a common-density two-box compound
-independently with the kernel, and compares native volume/CG/central tensors.
+Native verification uses kernel volume/CenterOfGravity of a common-density
+two-box compound. Its tensor uses measured per-Solid central tensors and an
+independent parallel-axis sum; Compound exposes no aggregate tensor getter.
 Geometric unit-mass audits never supply a missing physical component mass.
 
 ## Native operation, persistence and resource scope
