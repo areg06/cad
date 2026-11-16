@@ -1,0 +1,17 @@
+{
+  "correction": "Compare result.Angle directly with360degrees; record type/value on successful retry",
+  "host": "FreeCAD27.1.0devR20261110, Python3.13.18",
+  "kind": "Actual installed native02 exception; no accepted display result",
+  "native01_and02": "Both failed attempts retained, owned process/group absence recorded; source fences unchanged, preferences exact, strict seal0 before/after",
+  "observed": "Part::Revolution.Angle Python value is float; .Value access raises AttributeError",
+  "record": "tmp/prompt37/native-02/create-result.json",
+  "record_sha256": "62d35e36db9d390c6c78458bb0705a75b87857914097ea9b39ad8e123b64274e",
+  "source_commit": "bd49ed8",
+  "status": "OBSERVED_API_ERRATUM",
+  "unchanged": [
+    "Geometry/volume/CG/clearance targets and tolerances",
+    "512MiB/120s/normal1/serial resource policy",
+    "Legacy Z recipe behavior"
+  ],
+  "unobserved": "Actual numeric angle not captured by the failed attempt; prospective value360degrees remains unchanged"
+}

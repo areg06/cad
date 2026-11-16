@@ -3225,3 +3225,11 @@ after. Preserve native01; fixture-only transparent handler observation now recor
 the underlying exception without repeating a command inside an attempt. No
 geometry target/tolerance/resource policy changes. Register02 before diagnostic
 retry; overall37 remains PENDING acceptance.
+
+37 diagnostic native02 **FAIL** retained, same preserved source/preferences/seal0
+and fresh owned absence. Exact handler traceback identifies an API mistake in
+_validate_sleeve: installed Part::Revolution.Angle is float, not a Quantity with
+.Value. Correct direct degree comparison; add actual type/value observation to
+the next fixture and retain factual angle-api-observation.json. No geometry,
+numeric tolerance or resource limit changes. Register03 before another native
+attempt. Overall37 acceptance remains PENDING.

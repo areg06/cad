@@ -23,6 +23,7 @@ EXTRA_SOURCES = (
     "benchmarks/engine-display/selection.json",
     "benchmarks/engine-display/api-integration-review.json",
     "benchmarks/engine-display/source-receipts.json",
+    "benchmarks/engine-display/angle-api-observation.json",
 )
 
 

@@ -363,7 +363,7 @@ def _validate_sleeve(obj, part, owner):
         or result.Source != sketch
         or tuple(result.Axis) != (1.0, 0.0, 0.0)
         or result.Base.Length > 1e-9
-        or abs(result.Angle.Value - 360) > 1e-9
+        or abs(result.Angle - 360) > 1e-9
         or not result.Solid
     ):
         raise ValidationError("Sleeve revolution links/axis/base/angle differ")

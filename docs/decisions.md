@@ -1730,3 +1730,14 @@ not just a prototype's cached Shape. Guard shared-harness final queries and reco
 native PID/launch immediately so metadata errors cannot erase a real launch or
 skip the vendor audit. These fixes and portable negative fixtures precede37native
 data. Normal pressure1 and source-frozen plan remain required before launch.
+
+
+## 2026-11-17 - Correct37's observed revolution-angle API representation
+
+Retain both failed native attempts. The production dispatcher correctly masks
+arbitrary exceptions; the authorized disposable fixture now retains exact handler
+causes without rerunning a command inside an attempt. Actual native02 proves
+Revolution.Angle returns float, so compare its degree value directly rather than
+assuming Length-style Quantity.Value. Keep all preregistered geometry/clearance
+targets and limits. Observe the successful type/value explicitly on the retry;
+do not claim the failed display was accepted or manufacture an unobserved value.

@@ -176,6 +176,9 @@ try:
         assert not casing.Shape.isInside(App.Vector(20,0,0),1e-7,False)
         assert casing.Shape.isInside(App.Vector(20,31,0),1e-7,False)
         assert len(casing.RecipeFeatures) == 3
+        report["revolution_API"] = {"angle_type":type(casing.RecipeResult.Angle).__name__,
+            "angle_deg":float(casing.RecipeResult.Angle),
+            "axis":list(casing.RecipeResult.Axis)}
         nearly(casing.Shape.BoundBox.XLength,40)
         nearly(casing.Shape.BoundBox.YLength,64)
         nearly(casing.Shape.BoundBox.ZLength,64)
