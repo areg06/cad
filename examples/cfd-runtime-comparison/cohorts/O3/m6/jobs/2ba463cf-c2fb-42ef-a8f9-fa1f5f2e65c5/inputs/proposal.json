@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "kind": "primary_source_prospective_reference_proposal",
+  "created_utc": "2026-11-15T23:39:41.048277+00:00",
+  "no_new_CFD_outputs_observed": true,
+  "scope": "Exact SU2 v8.6.0 TestCases Euler ONERA M6 release case. Not reproduction of the larger tutorial grid. No selected RANS/viscous model. Independent mesh study, if attempted, is a separate case/study.",
+  "selected_case": {
+    "source_release": "8.6.0",
+    "source_commit": "7048fd35f56d4bf52e586429d6746a36a10255f8",
+    "config": {
+      "path": "release-inv_ONERAM6.cfg",
+      "bytes": 12146,
+      "provenance": "exact copy of already pinned SU2 8.6.0 installed-source tree",
+      "sha256": "f0f81240d05730b51c36575991c864733ed2243e7a69008b07203ebe119d9f58",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/TestCases/euler/oneram6/inv_ONERAM6.cfg"
+    },
+    "mesh": {
+      "download_owner": "su2_runtime",
+      "path": "tmp/prompt31/runtime/testcases-mesh/mesh_ONERAM6_inv_ffd.su2",
+      "url": "https://raw.githubusercontent.com/su2code/TestCases/4d2b3728e93f657199c9eec1919c4a752e1159cb/euler/oneram6/mesh_ONERAM6_inv_ffd.su2",
+      "repository_commit": "4d2b3728e93f657199c9eec1919c4a752e1159cb",
+      "bytes": 8240939,
+      "sha256": "059f0cb979e2426cc64f8bbc320129e16cd49fb291744499b0545bbd4f68bcf4",
+      "observed_counts_from_runtime_agent": {
+        "nodes": 38810,
+        "total_volume_cells": 140244,
+        "volume_types": {
+          "tetrahedra_VTK10": 104141,
+          "prisms_VTK13": 34201,
+          "pyramids_VTK14": 1902
+        },
+        "boundary_markers": {
+          "FARFIELD": {
+            "tri5": 4506
+          },
+          "SYMMETRY": {
+            "tri5": 3748,
+            "quad9": 397
+          },
+          "WING": {
+            "tri5": 5640
+          }
+        }
+      },
+      "format_notes": "Actual release source mesh isHYBRID tet/prism/pyramid withtriangle+quadsymmetryboundary, explicitvolume/pointIDs andNPERIODIC/FFD trailer. Preserve full original bytes. Initial header-only label140244tets wasincorrect andcorrected BEFORECFD afteractualtypeinspection. NotGmshgenerated input.",
+      "read_only_metadata_path": "tmp/prompt31/runtime/testcases-mesh/metadata-inspection.json",
+      "native_parser_feasibility": "CurrentportableFluidMesh supports tet10/prism13 butrejectspyramid14; implementationextension or explicitlylimitedsource-formatreport required beforequalityclaim. No droppingpyramids, tetrahedralization orgeometrysubstitution withoutseparateregistration."
+    },
+    "license": {
+      "code": "SU2 source LICENSE.md LGPL-2.1",
+      "mesh_repository": "TestCases COPYING LGPL-2.1",
+      "testcases_decoded_license": "testcases-LICENSE.txt",
+      "testcases_decoded_license_sha256": "21d403b3e2862effbc6988988fa40cca1c2996f8dcf7aee95bfe9914f7a8dcb0"
+    }
+  },
+  "physics": {
+    "solver": "EULER",
+    "math_problem": "DIRECT",
+    "wall_treatment": "inviscid_slip",
+    "Mach": 0.8395,
+    "angle_of_attack_deg": 3.06,
+    "sideslip_deg": 0.0,
+    "pressure_Pa": 101325.0,
+    "temperature_K": 288.15,
+    "fluid_default": "STANDARD_AIR",
+    "gamma": 1.4,
+    "gas_constant_J_kg_K": 287.058,
+    "system_measurements_default": "SI",
+    "restart": false,
+    "reference_area_input": 0.0,
+    "reference_area_meaning": "Native automatic sum of negative inward dual/vertex normal z components over monitored solid-wall vertices, clipped pervertex after accumulation within each marker. Native printed result is authoritative. Not hardcoded1m2 nor full-span area.",
+    "reference_length_m": 1.0,
+    "moment_origin_m": [
+      0.25,
+      0.0,
+      0.0
+    ],
+    "markers": {
+      "slip": [
+        "WING"
+      ],
+      "farfield": [
+        "FARFIELD"
+      ],
+      "symmetry": [
+        "SYMMETRY"
+      ],
+      "monitoring": [
+        "WING"
+      ],
+      "plotting": [
+        "WING"
+      ]
+    },
+    "original_numerics": {
+      "convective_scheme": "JST",
+      "sensor": [
+        0.5,
+        0.02
+      ],
+      "gradient": "WEIGHTED_LEAST_SQUARES",
+      "CFL": 1000.0,
+      "CFL_adapt": false,
+      "linear_solver": "FGMRES",
+      "preconditioner": "LU_SGS",
+      "linear_error": 0.1,
+      "linear_iterations": 5,
+      "multigrid_coarse_levels": 3,
+      "cycle": "V_CYCLE",
+      "pre_post_smoothing": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "correction_smoothing": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "restriction_and_prolongation_damping": 0.75,
+      "MG_IMPLICIT_LINES": true,
+      "time_discretization": "EULER_IMPLICIT",
+      "native_max_ITER": 99999,
+      "native_CONV_FIELD_default": "RMS_DENSITY",
+      "native_CONV_RESIDUAL_MINVAL": -12,
+      "native_CONV_STARTITER": 10,
+      "native_CONV_CAUCHY_ELEMS": 100,
+      "native_CONV_CAUCHY_EPS": 1e-10,
+      "native_Cauchy_note": "Density residual is selected; do not interpret coefficient Cauchy epsilon as an independent native CL/CD convergence requirement."
+    },
+    "geometry_note": "Direct CFD uses supplied undeformed mesh. FFD/optimization config entries and trailing mesh blocks are retained original provenance, not permission to run SU2_DEF/design optimization."
+  },
+  "conventions": {
+    "frame": "native CFD x aft, y span/right, z up; positive AoA freestream has positive z component",
+    "force_transform_beta0": {
+      "CD": "CFx*cos(alpha)+CFz*sin(alpha)",
+      "CL": "-CFx*sin(alpha)+CFz*cos(alpha)"
+    },
+    "moment": "CMy is3D pitch. Right-handed r cross F; +Y rotates the forward(-X) nose toward+Z, hence positiveCMy nose-up (geometric interpretation). CMz is not pitch in this3Dcase.",
+    "moment_dimensionalization": "M_y=CMy*q_inf_SI*Aref_native*REF_LENGTH; loads pertain monitored halfwing, no implicit doubling.",
+    "nondimensionalization": "FREESTREAM_VEL_EQ_ONE",
+    "derived_SI_references": {
+      "density_kg_m3": 1.2249781262066513,
+      "velocity_m_s": 285.6793556404623,
+      "pressure_Pa": 99973.76526375001,
+      "temperature_K": 288.15,
+      "length_m": 1.0,
+      "q_inf_Pa": 49986.882631875
+    },
+    "ND_freestream": {
+      "density": 1.0,
+      "velocity_magnitude": 1.0,
+      "temperature": 1.0,
+      "pressure": 1.0135158932214383,
+      "dynamic_pressure": 0.5
+    },
+    "Cp": "(Pressure_ND−1/(gamma*Mach^2))/.5. Retain signedCp; ordinary Cp<0 is suction. Any inverted plot axis must say so.",
+    "surface_conversion": "Pressure*Pref->Pa; Density*rhoref->kg/m3; Velocity*Uref->m/s; Temperature*Tref->K; momentum density*rhoref*Uref and total energy density*rhoref*Uref^2. Source coordinates in SI meters.",
+    "automatic_area_geometric_estimate_m2": 0.7571877051006073,
+    "area_estimate_qualification": "Runtimepuremetadata estimatefromWINGtriangleareas/3 accumulatedpernode andclipped aftersum. Notnativeprintedarea/notflowresult. ConfirmactualnativeinitializationRefArea beforeSIloadclaims."
+  },
+  "capture_only_changes": {
+    "allowed": "Explicit bounded ITER perrun, output filenames/history/output options only; all changes/diffs captured. No physics/numerics/mesh modification tofit outputs.",
+    "reason": "Installed serial arm64 runtime lacksCGNS; original config requestsCGNS.",
+    "suggested_options": {
+      "OUTPUT_FILES": "(SURFACE_CSV)",
+      "WRT_RESTART_COMPACT": "NO",
+      "VOLUME_OUTPUT": "(COORDINATES,SOLUTION,PRIMITIVE)",
+      "HISTORY_OUTPUT": "(ITER,RMS_RES,AERO_COEFF)",
+      "OUTPUT_WRT_FREQ": "large enough forfinalonly orregistered limitedfrequency"
+    },
+    "surface_header": [
+      "PointID",
+      "x",
+      "y",
+      "z",
+      "Density",
+      "Momentum_x",
+      "Momentum_y",
+      "Momentum_z",
+      "Energy",
+      "Pressure",
+      "Temperature",
+      "Mach",
+      "Pressure_Coefficient",
+      "Velocity_x",
+      "Velocity_y",
+      "Velocity_z"
+    ],
+    "surface_writer": "CSU2FileWriter scientific precision15;16columns in3D; primitives remain ND.",
+    "history_notes": "Actual quote padding normalized narrowly. 3D rms[RhoW], CFz andCMy required; never apply2Dtransform. Preserve full unmodified originalcfg+mesh beside capturedconfig."
+  },
+  "official_serial_regression": {
+    "scope": "Numerical reproducibility of exact selected release cfg/mesh at printed iteration10; not converged flow and no experiment target.",
+    "source": "release-serial_regression.py lines125–132,1337–1350; release-TestCase.py lines217–257,939–985,1054–1067",
+    "ITER_override": 11,
+    "printed_iteration_index": 10,
+    "last_four_fields": [
+      "RMS_DENSITY",
+      "RMS_ENERGY",
+      "LIFT",
+      "DRAG"
+    ],
+    "targets": [
+      -4.825509,
+      -4.205271,
+      0.277086,
+      0.006619
+    ],
+    "absolute_tolerance_inclusive": 1e-05,
+    "architecture": "No oneram6 test_vals_aarch64 or tol_aarch64 override; default serialtol applies toarm64. Official parallel targets differ and are notaccepted forserial. AppleClang16/nativearm64 exactreproduction remains tobeobserved.",
+    "official_case_timeout_seconds": 9600,
+    "timeout_note": "Official regression timeout is not authorization/resourcebudget for this8GBmachine. Rootregisters smaller measured local budget beforelaunch."
+  },
+  "proposed_longer_convergence_policy": {
+    "selection_state": "FROZEN byparent /root message beforeanynewCFD; exactSteadyPolicyformula/window/floor/limits accepted.",
+    "minimum_history_rows": 101,
+    "maximum_rows": "Rootregistered localruntime/iterationcap; original99999notassumed locallyfeasible.",
+    "execution": "Ownednativeengine actualexit0+completeexpectedartifacts+no monitorbudgetabort; exit0alone insufficient.",
+    "residual_limits": {
+      "rms[Rho]": -12.0
+    },
+    "residual_limit_inclusive": true,
+    "residual_nonfinite_or_invalid_history": "FAIL, nevergreen. Absolute log10RMS semantics; report drop from observedmaximum separately.",
+    "coefficient_names": [
+      "CL",
+      "CD",
+      "CMy"
+    ],
+    "window_adjacent_differences": 100,
+    "normalization_floor": 0.1,
+    "mean_normalized_step_formula": "mean(abs(b−a)/max(.1,abs(a),abs(b))) overlast100adjacentdifferences",
+    "mean_normalized_step_limit_inclusive": 1e-06,
+    "window_range_formula": "(max(values)−min(values))/max(.1,abs(mean(values))) overlast101values",
+    "normalized_window_range_limit_inclusive": 0.0001,
+    "policy_origin": "Projectengineering postprocessor chosenprospectively; not an officialSU2 regressiongolden orexperimentalaccuracy claim.",
+    "early_stop_note": "If native residualcriterion stops before101samples, coefficientstabilityUNAVAILABLE, notPASS; noautomaticconvergenceoverride/restart tohide it.",
+    "history": "All capturednumericfields finite; iterationIDs contiguousfromzero, no duplicates, missingfieldsorholes."
+  },
+  "experiment": {
+    "primary_overview": "https://www.grc.nasa.gov/WWW/wind/valid/m6wing/m6wing.html",
+    "primary_original_report": "Schmitt,V.;Charpin,F.(1979), AGARDAR138, ONERA M6 pressuredistributions; NASAhostedscans pages1,2,3,20,38 preserved.",
+    "test": 2308,
+    "conditions": {
+      "Mach": 0.8395,
+      "alpha_deg": 3.06,
+      "beta_deg": 0.0,
+      "Re_based_MAC": 11720000.0,
+      "MAC_m": 0.64607,
+      "semispan_m": 1.1963,
+      "root_chord_m": 0.8059,
+      "LE_sweep_deg": 30.0,
+      "taper_ratio": 0.562
+    },
+    "regime_mismatch": "Experiment isfiniteReynolds transonic flow includingboundarylayers/shockinteraction; selectedsolver isEuler/slip. P/T sourcecase standardsealevel are not asserted exacttunnelvalues. Cpcomparison is informative limitedcomparison, not physicalvalidation or viscousdragprediction.",
+    "source_quantities": "Pressurecoefficient only inthese downloadedtables; noexperimentalCL/CD/CMy reference supplied here. Originalreportmentionsotherforceexperiments but those are not these pressuredata/targets.",
+    "raw_signed_data": "nasa-cp-tec.dat, variables NP,X/L,Y/b,Z/L,Cp,271points",
+    "canonical_parsed_data": "nasa-cp-canonical.json",
+    "data_sign_check": "All14cp?*.ex secondcolumns equal negativeTEC-Cp to<=4e-9; retainraw and usecanonicalTECsign. Do nottreatEXsecondcolumn directly asCp.",
+    "measurement_accuracy_Cp": 0.02,
+    "uncertainty_meaning": "NASAstatesaccuracy±.02 nearMach.84; no1sigma/confidencelevel invented.",
+    "section6_conflict": "OriginalAGARDFigB1-1+NASAHTML y/b=.95; TECsection6 Y/b=.96. Rawcoordinates preserved; section6excludedquantitatively pendingexplicitdocumentedresolution.",
+    "comparison_sections": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "comparison_eta": [
+      0.2,
+      0.44,
+      0.65,
+      0.8,
+      0.9,
+      0.99
+    ],
+    "comparison_points": 226,
+    "geometry_mapping": "Use original report NOMINAL semispan b=1.1963m, y=eta*b atrooty0, NOT actualsourceWINGmaxY1.2175752m (roundedtipcapbulge). Source rootgeometryobservedx0..8059m corroboratesSIscale. Intersectactual WINGtriangles atrequestedplane; interpolateCp linearlyongraphedcutedges, separateupper/lowerconnectedbranches usingLE/TE andbranchmeanZ, notpointZalone. NormalizeX byactualsourceplanformlocalchord/LE andverifyagreementwithnominal30degLE/rootchord/taper beforequantitativeNASAcomparison. Nevernearestspanwindow/RBF/extrapolate missingtapcoverage.",
+    "metrics_before_results": [
+      "persection andaggregate MAE,RMSE,maxabsCp error",
+      "fraction ofcoveredtaps within±.02,withoutpromisingpassing",
+      "numbermissingtaps/noextrapolation andsourcecoordinateconflicts",
+      "plot rawcomparison withmeasurement±.02 bars andsignedCp axislabel"
+    ],
+    "experimental_status": "Comparison mayberecorded iffinitecovereddata; physical_validation remainsnot_validated. If unconverged, comparison clearlymarked unconvergeddiagnostic andcannotpromotenumericalstatus.",
+    "mesh_geometry_observations": {
+      "root_x_range_m": [
+        0.0,
+        0.8059
+      ],
+      "root_y_m": 0.0,
+      "nominal_semispan_m": 1.1963,
+      "actual_rounded_tip_max_y_m": 1.217575200654092,
+      "WING_x_range_m": [
+        0.0,
+        1.143761127
+      ],
+      "WING_z_range_m": [
+        -0.03939962487959255,
+        0.03939962488001002
+      ]
+    },
+    "licensing": "Publiclyaccessible NASAhostedfacttables/researchreference; originalscansauthoredONERA/AGARD, notassumedUSGovernmentpublicdomain merelybecauseNASAhosts them. Localresearchcopiesonly; retain attribution. No new publication/uploadauthorized. DistributiontermsfororiginalAGARDreportnotindependentlydetermined."
+  },
+  "mesh_and_study_limits": {
+    "selected_mesh_checks": "Independenthybrid SU2connectivity, positivity/Jacobiandiagnostics foreachsupportedshape, completeorientedboundaryincidence/connectedfluid/markers. Sourcehaspyramids14 unsupportedbyprompt30reader; rejectratherthanignoring. Tets/prismsnotautomaticallyadequateBL; inviscidEulerref remainsEulerdespitelayeredcells. NPERIODIC/FFDoriginaltrailermustpreserveandstrictlybound/verify. Recordshapequalitystatistics/celltypes; doNOTimportprompt30tetqualityfloorasifdefinedforprisms/pyramids.",
+    "near_wall": "Euler/slip: geometricfirstoffwallNODE distancesavailable; actualy+/viscouswallresolutionNOT_APPLICABLE.",
+    "tutorial_not_same_case": {
+      "commit": "310ae180a7789803df0bba1bf53bbe73ec2e6e1e",
+      "cfg_sha256": "018d2c8df7d8f405543c071a7e11cf0cfaaf24cdbd4cf63197c73165099bb79c",
+      "mesh_sha256": "4293af48a08165633c872bf12c4dbc896a398e338f0165182acb4e1f696130e4",
+      "nodes": 108396,
+      "tetrahedra": 582752,
+      "markers": 7,
+      "algorithms_differ": "CFL25/adaptYES,ILU/1e-6/10,Wcycle/pre1,2,3,3/post0/damping.9 vsreleasefixedCFL1000,LU_SGS/.1/5,Vcycle/prepost2/damping.75.",
+      "execution": "UNRUN; no releasegolden applicable"
+    },
+    "multigrid_is_not_refinement_study": "MGLEVEL3 suppliesagglomeratedaccelerationrepresentations insideonesolve,not3independentphysicalmeshsolutions.",
+    "official_small_alternative": "OfficialInviscid_Bump isEulerbutdirectoryonlyone256x128quadmesh; rootrequestedprospectiveexactstructuredcoarseningfeasibility next. OfficialV&V Bump_Channel refinedsequence isRANS/SA/SST andcannot besilentlysubstitutedasEuler.",
+    "domain_size": "SelectedreleaseM6 actualouterdomainnotassumedtutorialbox: actualbounds x[−10.798525,11.201475],y[0,11],z≈±10.993857. FARFIELDmaybespherical; runtimeverifying. No othercontrolledouterdomainmesh yet. Scalingentiremeshchangeswingandisnotdomainonlyvariation; markdomain_sensitivityUNAVAILABLEuntilregisteredcontrolledstudyactuallyconverges.",
+    "grid_study_source": "https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html",
+    "study_guards": "Eachgridrequirescompletefiniteconvergedflow/samegeometrymodelconditions/domain/numerics/reference conventions andcontrolled spacingratio>=1.1. Threelevels canreportcandidateobservedp; nonmonotonic/oscillatory/unconverged/nearzero differences refuseextrapolation. Rootpolicyrequiresatleast4consistentregisteredlevels beforeconditionalasymptotic/Richardson claim. This4levelrule isprojectconservatism,notNASAmandate. ShocksinvalidatepointwiseRichardson atdiscontinuities; integralquantities maystillbeanalyzedwithguards."
+  },
+  "pending_before_execution": [
+    "Rootfreezeactualboundedrun/resourceexecutionplan beforelaunch; noCFDperformedbyresearchagent.",
+    "Portableindependenthybridparsercurrentlyunsupportedpyramid14: mustimplementexplicitdiagnostics/limitsorrecordunavailablebeforequalityclaim.",
+    "NativeautocalculatedArefstillpending; useobservednativevalueinloadnormalization.",
+    "Sourcegeometrynominaltipmapping/farfieldshape metadata pendingruntimefinalread-onlyobservations; preserveagainstthispreregisteredidentity."
+  ],
+  "source_files": "source-receipts.json plus source-api-excerpts.json withversionpinnedURLs/fullsourcefileSHAandexactlines. Hashinventorycoversallfiles separately."
+}

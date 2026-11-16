@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "registered_utc": "2026-11-16T02:21:20.047590+00:00",
+  "new_CFD_or_full_mesh_parser_runs_seen": 0,
+  "reference_proposal_sha256": "0b7253d81c717dd1c26311c81e9f18e03752a8cf550ffbba1031e50ea5a9d3b8",
+  "pyramid_verifier_sha256": "6d0eb48f0c7b4d0a4d80f619b2a2d7eea2dd9f7d2e46b45313b577fede670413",
+  "source_mesh_sha256": "059f0cb979e2426cc64f8bbc320129e16cd49fb291744499b0545bbd4f68bcf4",
+  "source_config_sha256": "f0f81240d05730b51c36575991c864733ed2243e7a69008b07203ebe119d9f58",
+  "adapter": {
+    "id": "su2.supplied_euler3d",
+    "version": "1",
+    "worker": "aeroworkbench.workers.su2_wing"
+  },
+  "source_unchanged": "Raw supplied hybridmesh, originalconfig, periodic/FFD trailer retained; no deformation, replacement, model, freestream, BC ornumericalscheme changes",
+  "capture_overrides": {
+    "ITER": "11 regression;2000 maximum convergence",
+    "HISTORY_OUTPUT": "(ITER, RMS_RES, AERO_COEFF)",
+    "HISTORY_WRT_FREQ_INNER": "1",
+    "OUTPUT_FILES": "(SURFACE_CSV)",
+    "OUTPUT_WRT_FREQ": "2000",
+    "WRT_SURFACE_OVERWRITE": "YES",
+    "WRT_RESTART_COMPACT": "NO",
+    "VOLUME_OUTPUT": "(COORDINATES, SOLUTION, PRIMITIVE)",
+    "TABULAR_FORMAT": "CSV",
+    "CONV_FILENAME": "history",
+    "SURFACE_FILENAME": "surface_flow"
+  },
+  "preserved_native_stop": "Source densitycriterion<=-12/start10 remains; earlynativeexit before101rows makesforcewindowUNAVAILABLE, noautomaticoverride",
+  "modes": {
+    "release_regression": {
+      "maximum_iterations": 11,
+      "native_timeout_s": 120,
+      "job_timeout_s": 260,
+      "numerical_receipt_scope": "official index10 serialregression, notsteadyconvergence"
+    },
+    "convergence": {
+      "maximum_iterations": 2000,
+      "native_timeout_s": 600,
+      "job_timeout_s": 740,
+      "numerical_receipt_scope": "source density+prospectiveprojectCL/CD/CMy stability policy"
+    }
+  },
+  "serial_stage_order": [
+    "independent_hybrid_mesh_verifier",
+    "native_SU2",
+    "bounded_postprocessing"
+  ],
+  "mesh_verifier": {
+    "separate_owned_child": true,
+    "timeout_s": 120,
+    "sampled_memory_stop_bytes": 536870912,
+    "normal_pressure_dispatch_flag": 1,
+    "file_byte_limit": 16777216,
+    "points_limit": 50000,
+    "cells_limit": 150000,
+    "boundary_faces_limit": 60000,
+    "markers_limit": 3,
+    "types": [
+      10,
+      13,
+      14
+    ],
+    "wall_marker": "WING",
+    "expected_markers": [
+      "FARFIELD",
+      "SYMMETRY",
+      "WING"
+    ],
+    "checks": "finitepositive supportedcell mappings;expectedreferencepyramidapexcollapse;completeorientedboundaryincidence;oneconnectedfluid;volumeclosure;geometricfirstoffwallNODEdiagnostics",
+    "shape_quality": "diagnostic only; no inherited30tet.01 floor appliedtohybridcase; no viscouslayeradequacy",
+    "trailer": "Exactpinnedfullrawbytes nativeinput; independentmeshprefix separatelyhashed; boundedsource-specificperiodic/FFD bytespreserved"
+  },
+  "resources": {
+    "one_heavy_worker": true,
+    "estimated_job_memory_bytes": 536870912,
+    "sampled_native_memory_stop_bytes": 536870912,
+    "normal_pressure_dispatch_flag": 1,
+    "poll_interval_s": 0.05,
+    "serial_cpus": 1,
+    "work_total_limit_bytes": 16777216,
+    "artifact_per_file_limit_bytes": 8388608,
+    "main_report_limit_bytes": 2000000,
+    "original_mesh_workcopy_bytes": 8240939,
+    "minimum_disk_free_bytes": 536870912,
+    "hard_OS_memory_cap": false,
+    "unmodified_shared_input_cap_bytes": 16777216
+  },
+  "sequence_gate": "Runreviewedindependentmeshverification+11iterpilotfirst. Observepressure,memory,cleanupandrawoutputs beforeadmittingprospectivelyboundedlongmode. Noconcurrentmesh/CFD/FreeCADGUIwork.",
+  "reference_area": {
+    "input": 0,
+    "meaning": "nativeautomatic",
+    "native_RefForce": "NDq(.5)*Aref, soAref=2*RefForce; notSIqdenominator",
+    "native_printed_area": "mustconfirmactual; nohardcoded1m2 orimplicitfullwingdoubling",
+    "independent_geometric_estimate_m2": 0.7571877051006073,
+    "SI_force": "coefficient*q_inf_SI*Aref_actual",
+    "SI_moment_y": "CMy*q_inf_SI*Aref_actual*REF_LENGTH(1m)"
+  },
+  "study_scope": "Officialregressioncomparison separatefromlongsteadyquality andNASAfiniteReCpdiagnostic. No3Dmesh/domainstudy implied; independentsmallbumpstudy needsseparatepreregistration.",
+  "physical_validation": "not_validated",
+  "remote_execution": "not_configured_or_authorized",
+  "publication_upload_purchase_manufacture": false
+}

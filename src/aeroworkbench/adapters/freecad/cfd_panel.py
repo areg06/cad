@@ -30,12 +30,13 @@ def _steady_text(assessment):
             f"mean normalized change {step}; "
             f"window range {result.get('normalized_window_range', 'unavailable')}"
         )
-    # Historical2D assessments have a list of checks instead of metric maps.
+    # Historical2D assessments retain explicit failure reasons instead of maps.
     if not assessment.get("residuals") and not assessment.get("coefficients"):
         lines.extend(
             f"{item.get('name', 'check')}: {item.get('status', 'unavailable')}"
             for item in assessment.get("checks", [])
         )
+        lines.extend(str(reason) for reason in assessment.get("failures", []))
     return "\n".join(lines)
 
 

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "kind": "source_format_correction_before_first_local_CFD",
+  "recorded_utc": "2026-11-15T20:42:36.729101+00:00",
+  "release": "SU2 v8.6.0 Harrier",
+  "source_commit": "7048fd35f56d4bf52e586429d6746a36a10255f8",
+  "original_proposal_sha256_unchanged": "11ce11e817de3d5fe01e1700a1d4994b385393dd02a9d3aced48cbe01d7bc460",
+  "local_CFD_outputs_seen": false,
+  "local_solver_runs_by_reference_agent": 0,
+  "reason": "Source-tracing correction: SURFACE_CSV dispatch uses CSU2FileWriter, not legacy CCSVFileWriter. Correct native schema and disable default compact restart field restriction for surface primitive capture. This corrects source facts before any local CFD, without changing physics, numerical targets, thresholds or iteration criteria.",
+  "corrections": [
+    {
+      "incorrect_original_fact": "SURFACE_CSV uses legacy CCSVFileWriter and Point header",
+      "verified_fact": "COutput.cpp:404-424 instantiates CSU2FileWriter; CSU2FileWriter.cpp:43-46 writes PointID followed by selected field names. PointID is the native volume/global mesh node ID.",
+      "parser_change": "Require PointID, preserve integer IDs and complete supplied-wall coverage; do not accept the unrelated legacy Point schema."
+    },
+    {
+      "incorrect_original_fact": "SURFACE_CSV uses defaultfloat precision15 (15 significant digits)",
+      "verified_fact": "CSU2FileWriter.cpp:55-70 uses scientific with precision15, i.e.15 digits after the decimal point and16 significant digits; PointID is printed as an integer.",
+      "parser_change": "Use sixteen-significant-digit rounding bounds plus arithmetic ULP bounds for coordinates and Cp. Synthetic tests now use the actual scientific field syntax."
+    },
+    {
+      "missing_original_capture_requirement": "WRT_RESTART_COMPACT defaults YES and restricts SURFACE_CSV fields even with PRIMITIVE selected",
+      "verified_fact": "CConfig.cpp:1264-1265 default true; COutput.cpp:415-416 applies required restart field names when compact. COutput.hpp:310 restart groups exclude PRIMITIVE. CParallelDataSorter.cpp:35-36 otherwise initializes requiredFieldNames from all selected volume fields.",
+      "capture_override": "WRT_RESTART_COMPACT=NO",
+      "rationale": "Capture-only field selection change needed to retain Pressure,Temperature,Mach,Pressure_Coefficient and velocity. It does not change solver physics, algorithms, iteration count or convergence rules."
+    }
+  ],
+  "expected_surface_header_order": [
+    "PointID",
+    "x",
+    "y",
+    "Density",
+    "Momentum_x",
+    "Momentum_y",
+    "Energy",
+    "Pressure",
+    "Temperature",
+    "Mach",
+    "Pressure_Coefficient",
+    "Velocity_x",
+    "Velocity_y"
+  ],
+  "expected_surface_header_count": 13,
+  "header_scope": "Exact stationary2D EULER/STANDARD_AIR case, no scalar/turbulent/viscous extras; VOLUME_OUTPUT=(COORDINATES,SOLUTION,PRIMITIVE), WRT_RESTART_COMPACT=NO, MARKER_PLOTTING=(airfoil).",
+  "native_point_ids": "CSurfaceFVMDataSorter.hpp:76-82 returns Renumber2Global; CSurfaceFVMDataSorter.cpp:395-402 stores volume/global IDs. Output row ordering must not replace ID-based joins.",
+  "source_fields": "CFlowCompOutput.cpp:213-246 defines two coordinates, four solution fields and six primitive fields for this2D case; CFVMOutput.cpp:34-38 defines x,y. CSU2FileWriter adds PointID.",
+  "nondimensionalization": "FREESTREAM_PRESS_EQ_ONE, unchanged from pinned Roe cfg. CFlowCompOutput.cpp:322-346 exports raw solver solution/primitive values; Cp=(p-1)/0.448. Coordinates preserve meter-based input mesh. CEulerSolver.cpp:1034-1070 defines reference scales.",
+  "explicit_SI_scales": {
+    "pressure_Pa": 101325.0,
+    "temperature_K": 288.15,
+    "density_kg_m3": 1.2249781262066513,
+    "velocity_m_s": 287.60348172440473,
+    "momentum_kg_m2_s": 352.3079741332702,
+    "energy_density_J_m3": 101325.0,
+    "gas_constant_J_kg_K": 287.058,
+    "gamma": 1.4,
+    "mach": 0.8,
+    "freestream_speed_m_s": 272.2376230046097,
+    "dynamic_pressure_Pa": 45393.600000000006,
+    "dynamic_pressure_nondimensional": 0.44800000000000006,
+    "reference_area_m2": 1.0,
+    "reference_length_m": 1.0,
+    "moment_origin_m": [
+      0.25,
+      0.0,
+      0.0
+    ]
+  },
+  "SI_conversion": {
+    "Pressure": "multiply by101325 Pa",
+    "Temperature": "multiply by288.15 K",
+    "Density": "multiply by101325/(287.058*288.15) kg/m^3",
+    "Velocity_x_and_y": "multiply by sqrt(287.058*288.15) m/s",
+    "Momentum_x_and_y": "multiply by rho_ref*V_ref kg/(m^2*s)",
+    "Energy": "multiply by101325 J/m^3 (conservative total energy density)",
+    "Pressure_Coefficient_and_Mach": "already dimensionless",
+    "x_and_y": "already m",
+    "CMz": "native positive counterclockwise/nose-down in x-aft/y-up; no sign change"
+  },
+  "unchanged_frozen_criteria": {
+    "regression_iteration_count": 21,
+    "regression_index": 20,
+    "fields": [
+      "rms[Rho]",
+      "rms[RhoE]",
+      "CL",
+      "CD"
+    ],
+    "targets": [
+      -4.031446,
+      -3.52453,
+      0.273056,
+      0.009703
+    ],
+    "absolute_tolerance_each": 1e-05,
+    "longer_run_max_iterations": 1000,
+    "longer_run_native_density_threshold": -10.0,
+    "longer_run_stability": "at least101 rows; mean of last100 abs(delta)/max(abs(current),0.1)<1e-6 separately for CL,CD,CMz",
+    "physical_validation": "not_validated"
+  },
+  "sources_observed_locally": [
+    {
+      "path": "SU2_CFD/src/output/COutput.cpp",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/output/COutput.cpp",
+      "bytes": 92943,
+      "sha256": "adb4ab29db8cc72f9263721499de28511ca8cd827d3c847afb54efb439ef9053"
+    },
+    {
+      "path": "SU2_CFD/src/output/filewriter/CSU2FileWriter.cpp",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/output/filewriter/CSU2FileWriter.cpp",
+      "bytes": 2249,
+      "sha256": "36567a98be312c2a4af8bc25a5d9e8152bdba5c936dd892ccf15f08c6d47b8b0"
+    },
+    {
+      "path": "SU2_CFD/src/output/filewriter/CParallelDataSorter.cpp",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/output/filewriter/CParallelDataSorter.cpp",
+      "bytes": 13654,
+      "sha256": "0b498bad5f24775fd5cbc9d5bc0c9229e136abd7262330005e45dbc305a61fd8"
+    },
+    {
+      "path": "SU2_CFD/src/output/filewriter/CSurfaceFVMDataSorter.cpp",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/output/filewriter/CSurfaceFVMDataSorter.cpp",
+      "bytes": 47537,
+      "sha256": "cc8e8ca25951e3dbf1f677bbcde6fc80df2a5ede74f4cff181bdec59bcc66c5f"
+    },
+    {
+      "path": "SU2_CFD/include/output/filewriter/CSurfaceFVMDataSorter.hpp",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/include/output/filewriter/CSurfaceFVMDataSorter.hpp",
+      "bytes": 5076,
+      "sha256": "91fae8b0713da32ee8d40a7d743bf6ee92d6980c8edfdfde7ea6bada30c181df"
+    },
+    {
+      "path": "SU2_CFD/src/output/CFlowCompOutput.cpp",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/output/CFlowCompOutput.cpp",
+      "bytes": 44096,
+      "sha256": "4b8bc323df943d2aab441a561777ac3f8a8e57d994a6c17a91c9d68eb94c7b29"
+    },
+    {
+      "path": "SU2_CFD/src/output/CFVMOutput.cpp",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/output/CFVMOutput.cpp",
+      "bytes": 3399,
+      "sha256": "32091737ff2c20c1faf0530b4964048509f2fa2e6f1e7a1fe949cf1e8a37132f"
+    },
+    {
+      "path": "Common/src/CConfig.cpp",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/Common/src/CConfig.cpp",
+      "bytes": 534484,
+      "sha256": "17cbab1350fe9d5f24cb61e8084d9a21fd7f749b5c1cc6776f148a17bf4ad1bf"
+    },
+    {
+      "path": "SU2_CFD/src/solvers/CEulerSolver.cpp",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/solvers/CEulerSolver.cpp",
+      "bytes": 421624,
+      "sha256": "a02047d187aeb4dcd5dffadbce9c21243ace41df79f806e58091b99b3465dc20"
+    },
+    {
+      "path": "SU2_CFD/include/output/COutput.hpp",
+      "url": "https://raw.githubusercontent.com/su2code/SU2/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/include/output/COutput.hpp",
+      "bytes": 48625,
+      "sha256": "e46a57f1b1ef7e92ac8ff3a1bf3a97e16d80553324317cb7946cfa33a075e2e7"
+    }
+  ]
+}

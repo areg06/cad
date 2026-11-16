@@ -1,0 +1,180 @@
+"""SYNTHETIC pure build-policy tests: no compiler, process signals or CFD."""
+
+import json
+import os
+import shlex
+import signal
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from build_release_default import (
+    CURRENT,
+    SOURCE,
+    build_version,
+    compare_commands,
+    compare_options,
+    normalized_command,
+)
+from native_build_guard import OwnedTree
+
+
+class FakeProcess:
+    pid = 900001
+    alive = True
+
+    def poll(self):
+        return None if self.alive else 0
+
+
+class BuildPolicyTests(unittest.TestCase):
+    def test_actual_saved_O2_commands_normalize_without_compilation(self):
+        rows = json.loads((CURRENT / "build/compile_commands.json").read_text())
+        normalized = [normalized_command(row, CURRENT / "build", "-O2") for row in rows]
+        self.assertEqual(len(normalized), 307)
+        self.assertEqual(len({key for key, _ in normalized}), 307)
+        self.assertTrue(
+            all(args.count("<OPTIMIZATION>") == 1 for _, args in normalized)
+        )
+
+    def test_only_optimization_and_isolated_prefix_changes_are_allowed(self):
+        old = {
+            "optimization": "2",
+            "prefix": "/old",
+            "with-mpi": "disabled",
+            "b_lto": False,
+        }
+        new = {**old, "optimization": "3", "prefix": "/new"}
+        self.assertEqual(
+            compare_options(old, new, Path("/old"), Path("/new"))["status"], "PASS"
+        )
+        for bad in (
+            {**new, "with-mpi": "enabled"},
+            {**new, "b_lto": True},
+            {**new, "invented": True},
+            {**new, "optimization": "2"},
+        ):
+            with self.assertRaises(ValueError):
+                compare_options(old, bad, Path("/old"), Path("/new"))
+
+    def test_compile_commands_resolve_paths_and_reject_extra_math_tuning(self):
+        with tempfile.TemporaryDirectory(prefix="build policy ") as temp:
+            root = Path(temp)
+            before_build, after_build = root / "baseline", root / "isolated"
+
+            def rows(build, opt):
+                result = []
+                for index in range(307):
+                    source = SOURCE / ("unit" + str(index) + ".cpp")
+                    args = [
+                        "/usr/bin/clang++",
+                        "-I./generated include",
+                        "-I" + str(SOURCE / "Common/include"),
+                        opt,
+                        "-ffast-math",
+                        "-fno-finite-math-only",
+                        "-o",
+                        "unit" + str(index) + ".o",
+                        "-c",
+                        str(source),
+                    ]
+                    result.append(
+                        {
+                            "directory": str(build),
+                            "file": str(source),
+                            "output": "unit" + str(index) + ".o",
+                            "command": shlex.join(args),
+                        }
+                    )
+                return result
+
+            old, new = rows(before_build, "-O2"), rows(after_build, "-O3")
+            a, b = root / "old.json", root / "new.json"
+            a.write_text(json.dumps(old))
+            b.write_text(json.dumps(new))
+            self.assertEqual(
+                compare_commands(a, b, before_build, after_build)[
+                    "compile_commands_checked"
+                ],
+                307,
+            )
+            new[10]["command"] += " -ffp-contract=off"
+            b.write_text(json.dumps(new))
+            with self.assertRaisesRegex(ValueError, "flag changes"):
+                compare_commands(a, b, before_build, after_build)
+
+    def test_descendant_groups_and_reparented_exec_are_still_owned(self):
+        process = FakeProcess()
+        table = {
+            process.pid: {
+                "pid": process.pid,
+                "ppid": os.getpid(),
+                "pgid": process.pid,
+                "rss_bytes": 10,
+                "stat": "S",
+                "executable": "ninja",
+            },
+            900002: {
+                "pid": 900002,
+                "ppid": process.pid,
+                "pgid": 900002,
+                "rss_bytes": 100,
+                "stat": "R",
+                "executable": "clang++",
+            },
+            900003: {
+                "pid": 900003,
+                "ppid": 900002,
+                "pgid": 900002,
+                "rss_bytes": 1000,
+                "stat": "R",
+                "executable": "clang-cc1",
+            },
+            900004: {
+                "pid": 900004,
+                "ppid": 1,
+                "pgid": 900004,
+                "rss_bytes": 99999,
+                "stat": "R",
+                "executable": "UNRELATED",
+            },
+        }
+        tokens = {pid: pid * 10 for pid in table}
+        owner = OwnedTree(
+            process, inventory=lambda: table, identity=lambda pid: tokens[pid]
+        )
+        first = owner.snapshot()
+        self.assertEqual(sum(row["rss_bytes"] for row in first), 1110)
+        self.assertEqual(len(first), 3)
+        process.alive = False
+        del table[process.pid]
+        table[900002].update(ppid=1, executable="clang-after-exec")
+        self.assertEqual({row["pid"] for row in owner.snapshot()}, {900002, 900003})
+        tokens[900002] += 1  # Same PID, different actual process start.
+        self.assertEqual({row["pid"] for row in owner.snapshot()}, {900003})
+
+    def test_stale_start_token_never_receives_signal(self):
+        process = FakeProcess()
+        owner = OwnedTree(process, inventory=lambda: {}, identity=lambda _: 222)
+        with patch("os.kill") as kill:
+            self.assertFalse(
+                owner.signal_fresh(
+                    {"pid": 900002, "start_abstime": 111}, signal.SIGTERM
+                )
+            )
+            kill.assert_not_called()
+
+    def test_binary_sdk_receipt_requires_one_complete_load_command(self):
+        text = (
+            "cmd LC_BUILD_VERSION\ncmdsize 32\nplatform 1\nminos 15.2\n"
+            "sdk 15.2\nntools 1\ntool 3\nversion 1115.7.3\n"
+        )
+        self.assertEqual(build_version(text)["sdk"], "15.2")
+        for bad in (text + text, "sdk15.2", ""):
+            with self.assertRaises(ValueError):
+                build_version(bad)
+
+
+if __name__ == "__main__":
+    unittest.main()

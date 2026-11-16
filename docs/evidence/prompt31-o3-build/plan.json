@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "registered_utc": "2026-11-16T04:00:15.022136+00:00",
+  "kind": "prospective_isolated_build_optimization_comparison",
+  "new_O3_configure_compile_or_CFD_outputs_seen": false,
+  "execution_authorization": "Preparation only. Root must explicitly clear soleheavy slot after all Bump children have exited; this plan does not start work.",
+  "motivation": "Existing native build intentionally selected O2 before CFD; pinnedSU2/Meson release default isO3. Measure one isolated default-optimization alternative without hiding original failed regression.",
+  "causal_claim_before_data": "NONE: nondefault optimization is an observed profile difference, not an established cause of regression mismatch",
+  "baseline": {
+    "source_version": "8.6.0",
+    "source_commit": "7048fd35f56d4bf52e586429d6746a36a10255f8",
+    "source_archive_path": "tmp/prompt29/runtime/SU2-v8.6.0-source.tar.gz",
+    "source_archive_sha256": "75c06a9542a1b9c621acea9a60e1c37bead9ac84a19c9a3b3f4d899a958445c1",
+    "release_source_files": 2626,
+    "prefix": ".deps/su2-8.6.0-arm64/prefix",
+    "binary_sha256": "2686b8064c02a4de21f67fe23f9a4b11a71cfb3d02a6801943bb809a370291b8",
+    "receipt_sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc",
+    "original_O2_M6_short_receipt_sha256": "3d457fb6a185df760c1395bf9eeebdf452073ca7ca85ddfbf6f1920fe59ced01",
+    "original_O2_M6_long_receipt_sha256": "403076a621b1dc67f7f8b35c8884ff1932ef8a20f71c66caa6d53e80406fb8bc",
+    "preservation": "Original prefix/receipt, source and all historical O2 case files remain untouched; record before/after hashes,modes,mtimes. No default-runtime switch.",
+    "intro_buildoptions_sha256": "692f130b3692c1679f428832e4ba1cd7b8167adce7fcd3ffede04b2905efe593",
+    "intro_compilers_sha256": "139d66795cb715222097ccffa555be930465ade0e498dc4b7b65cbe48144781c",
+    "compile_commands_sha256": "f8608213b10b48a6ea3d54fc3cbf1578e583c9b10b3b12a7e773a3139f954b28"
+  },
+  "toolchain": {
+    "meson_version": "1.8.2",
+    "ninja_version": "1.13.0",
+    "compiler": {
+      "default_suffix": "cpp",
+      "exelist": [
+        "/usr/bin/clang++"
+      ],
+      "file_suffixes": [
+        "cpp",
+        "cppm",
+        "cc",
+        "cp",
+        "cxx",
+        "c++",
+        "hh",
+        "hp",
+        "hpp",
+        "ipp",
+        "hxx",
+        "h++",
+        "ino",
+        "ixx",
+        "CPP",
+        "C",
+        "HPP",
+        "H"
+      ],
+      "full_version": "Apple clang version 16.0.0 (clang-1600.0.26.6)",
+      "id": "clang",
+      "linker_exelist": [
+        "/usr/bin/clang++"
+      ],
+      "linker_id": "ld64",
+      "version": "16.0.0"
+    },
+    "compiler_invocations": {
+      "CC": "/usr/bin/clang",
+      "CXX": "/usr/bin/clang++"
+    },
+    "selected_Xcode": "/Applications/Xcode.app/Contents/Developer",
+    "sdk_path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk",
+    "sdk_version": "15.2",
+    "sdk_settings_sha256": "2fa5c0ce1bbcd261b132b572b1a9eece3b5905b04640a44deae1a6a8812928fb",
+    "baseline_binary_build_version": {
+      "platform": "1",
+      "minos": "15.2",
+      "sdk": "15.2",
+      "ntools": "1",
+      "tool": "3",
+      "version": "1115.7.3"
+    },
+    "historical_fingerprint_limit": "Original receipt recorded compiler version/options; original Mach-O recordsSDK/minimumOS/linker. CurrentSDKsettings are pinned prospectively; historicalunrecorded SDKfilebyteidentity is not invented."
+  },
+  "build": {
+    "new_root": ".deps/su2-8.6.0-arm64-upstream-release",
+    "source": ".deps/su2-8.6.0-arm64/source",
+    "prefix": ".deps/su2-8.6.0-arm64-upstream-release/prefix",
+    "evidence": "tmp/prompt31/runtime/o3-default-build-01",
+    "configure_arguments": [
+      "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/build-env/bin/meson",
+      "setup",
+      "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64-upstream-release/build",
+      "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/source",
+      "--prefix=/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64-upstream-release/prefix",
+      "--buildtype=release",
+      "-Db_lto=false",
+      "-Dwith-mpi=disabled",
+      "-Dwith-omp=false",
+      "-Denable-cgns=false",
+      "-Denable-tecio=false",
+      "-Denable-autodiff=false",
+      "-Denable-directdiff=false",
+      "-Denable-pywrapper=false",
+      "-Denable-tests=false",
+      "-Denable-cuda=false",
+      "-Denable-mpp=false",
+      "-Denable-coolprop=false",
+      "-Denable-cantera=false",
+      "-Denable-mlpcpp=false",
+      "-Denable-openblas=false",
+      "-Denable-mkl=false",
+      "-Denable-pastix=false",
+      "-Denable-librom=false",
+      "-Dtracy_enable=false",
+      "-Dcpu-arch=native",
+      "-Dcpp_args=['-I/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/source/SU2_CFD/include/interfaces']"
+    ],
+    "compile_arguments": [
+      "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/build-env/bin/ninja",
+      "-C",
+      "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64-upstream-release/build",
+      "-j1",
+      "SU2_CFD/src/SU2_CFD"
+    ],
+    "environment": {
+      "CC": "/usr/bin/clang",
+      "CXX": "/usr/bin/clang++",
+      "LC_ALL": "C",
+      "PATH": "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/build-env/bin:/bin:/usr/bin",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "only_build_option_changes": {
+      "optimization": [
+        "2",
+        "3"
+      ],
+      "prefix": [
+        "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64/prefix",
+        "/Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64-upstream-release/prefix"
+      ]
+    },
+    "default_selection": "Omit--optimization=2; keeprelease and verifyactualoptimization3/debugfalse. Exactsource/flags/SDK/features/include-searchworkaround otherwise unchanged.",
+    "minimal_serial_features": "MPI/OMP/AD/directdiff/wrappers/tests/CGNS/TECIO/GPU/otheroptionalheavydeps remain disabled; fullprecision, nativearchitecture, noLTO/debug; same prior profile",
+    "upstream_faithfulness_limit": "Uses upstream release optimizationdefault only. Optionalfeatures remain minimalserial, not an asserted exact upstream CI build environment.",
+    "source_patch": false,
+    "downloads_expected": false
+  },
+  "resource_policy": {
+    "one_heavy_worker": true,
+    "serial_ninja_jobs": 1,
+    "owned_descendant_tree_RSS_stop_bytes": 1610612736,
+    "RSS_basis": "Sum sampledRSS of fresh observed owned root/descendants across separate compilergroups; no OShardcap",
+    "prior_O2_measured_peak_bytes": 902397952,
+    "cap_origin": "Root explicitly retained original1536MiB buildbudget;902MB was measured peak, not cap. Earlierunexecuted conservativeproposal is superseded before any new build.",
+    "pressure_required_dispatch_flag": 1,
+    "stop_on_warning_critical_flags": [
+      2,
+      4
+    ],
+    "unknown_pressure_or_identity_measurement": "Stop and retain diagnostic; do not infer normal",
+    "poll_interval_s": 0.25,
+    "minimum_additional_disk_budget_bytes": 1073741824,
+    "minimum_free_disk_reserve_bytes": 536870912,
+    "minimum_free_disk_before_start_bytes": 1610612736,
+    "disk_budget_kind": "1GiB conservative prerequisite reservation, not measured O3 footprint; continuously stop below512MiBfree",
+    "configure_plus_compile_wall_stop_s": 900,
+    "per_stage_log_stop_bytes": 16777216,
+    "precompile_small_monitor_proof_timeout_s": 5,
+    "native_help_probe_timeout_s": 5,
+    "help_output_bound_bytes": 65536,
+    "receipt_bound_bytes": 262144,
+    "O3_peak_and_duration": "UNMEASURED; no completion/runtime guarantee before guarded attempt"
+  },
+  "verification_order": [
+    "Verify frozen plan/tooling, normalpressure/disk and original binary/receipt; refuse existingnewroot or evidencefolder",
+    "Rehash all2626releasefiles against pinnedarchive plus fullsource/dependencyinventory and originalprefixinventory",
+    "Verify recordedcompilerversion andSDK15.2settings/loadcommand baseline",
+    "Run bounded tinyPython monitorproof afterrootgo: observe child in another group and prove both processesexit; no compiler/solver",
+    "IsolatedMesonconfigure underguards; compareALLoptionkeys/values: onlyoptimization2\u21923 andprefix relocation allowed",
+    "Compareactualcompiler/linkerintrospection andALL307compilecommands with resolvedpaths; only-O2\u2192-O3 plusisolatedbuild-relativepaths allowed",
+    "Compile onlySU2_CFD target,j1 under shared900s deadline/fullownedtree RSS/pressure/diskguards",
+    "Require exit0 andfreshowneddescendantcleanup; repeat fullsource+originalprefixinventories/releasearchiveaudit",
+    "Checkactualarm64, SDK/minimumOS/linker,dylibdependencies,strictsignature,unchangedinstallcopy and actual--help",
+    "Validate completecandidatebuildreceipt throughSu2Binary before publishingnewprefix/build.json; fullrawcompiler/monitor inventories retained separately"
+  ],
+  "tooling_sha256": {
+    "build_release_default.py": "3dd91f4295359a2bf692f958459869881fff83a1852a649c0854c9ee35a9c75a",
+    "native_build_guard.py": "d156c968869b847468e5c430f14208ebc350de1590c54869ba566ac87803ea40",
+    "test_build_release_default.py": "d545e7a5053c3e00cbd8945c4c70f07cf812cc831c3bf270833c3cb3126ee379"
+  },
+  "preparation_checks": {
+    "classification": "Six portable tests: SYNTHETIC policies/processidentities plus actualsavedO2compile-command parsing; no configure/compiler/nativechildren",
+    "tests_passed": 6,
+    "elapsed_s": 1.006,
+    "ruff": "PASS",
+    "live_new_guard_monitor_proof": "PENDING untilrootgo/precompile stage"
+  },
+  "prospective_native_benchmarks_after_runtime_verification": [
+    {
+      "order": 1,
+      "case": "Exact existing2DsuppliedEulerRoe reference",
+      "adapter_id": "su2.supplied_euler2d",
+      "adapter_version": "1",
+      "source_config_sha256": "2592a85c04e0039f95b9c282401281efb82b2ca8a8bd5cca8a7f86b35d50a882",
+      "source_mesh_sha256": "9094b51c2628d3bb4c865d774b2308dbb59a213ad19c007cfcd7d57e7aaeebeb",
+      "iterations": 21,
+      "screen_index": 20,
+      "fields": [
+        "rms[Rho]",
+        "rms[RhoE]",
+        "CL",
+        "CD"
+      ],
+      "unchanged_targets": [
+        -4.031446,
+        -3.52453,
+        0.273056,
+        0.009703
+      ],
+      "absolute_tolerance_inclusive": 1e-05,
+      "resources": "Existing512MiB monitor/native120s/job120s and unchanged profile/capture/mesh contracts"
+    },
+    {
+      "order": 2,
+      "case": "Exact existing3DreleaseONERAM6",
+      "adapter_id": "su2.supplied_euler3d",
+      "adapter_version": "2",
+      "source_config_sha256": "f0f81240d05730b51c36575991c864733ed2243e7a69008b07203ebe119d9f58",
+      "source_mesh_sha256": "059f0cb979e2426cc64f8bbc320129e16cd49fb291744499b0545bbd4f68bcf4",
+      "mesh_ordering_erratum_sha256": "7bfb9ec98cdafd4c58f0367e6df4d4cf17052f26aaab25f5dfc24640fc588dce",
+      "iterations": 11,
+      "screen_index": 10,
+      "fields": [
+        "rms[Rho]",
+        "rms[RhoE]",
+        "CL",
+        "CD"
+      ],
+      "unchanged_targets": [
+        -4.825509,
+        -4.205271,
+        0.277086,
+        0.006619
+      ],
+      "absolute_tolerance_inclusive": 1e-05,
+      "resources": "Original512MiB parser120s thennative120s/job260s;fullhybridverificationmustPASSbeforeCFD"
+    }
+  ],
+  "benchmark_execution_gate": "No automaticCFD in buildscript. Root reviewsverifiednewreceipt, cleanup andcapacity before separate exactshortcase executions. Keep targetPASS/FAIL independent of buildexecution; retainoriginalO2FAILs.",
+  "long_case_gate": "No newlongcase untilrootreviewofbothshortcomparisons/headroom; noextraflags/iterations/relaxedtolerance/physics afterseeingnumbers",
+  "existing_M6_execution_source_sha256": {
+    "adapters/su2_wing.py": "83dcb22b3fe6caca81d0a686120982c3e07fd1c76cbfd67bd82ff96012fec732",
+    "adapters/su2_wing_data.py": "1f9b385ba83d332099105051ca6672340ff3c2bead1ff809cd5e85d6230d476c",
+    "workers/su2_wing.py": "4c3898d3c204a202332d0789eddddd89680d6121f59b4fe8a09909309772f785",
+    "adapters/fluid_mesh.py": "911e3a15cc65242e5c4f0b51d2ef0ba9674498ee9f6c0585a571a43197bbafae",
+    "domain/cfd_quality.py": "7ff2d3ead51e599da8e29a92b9b15df205a8ddb70dae396f1e45e25201dccb9c",
+    "adapters/su2.py": "ce9df285b78261c0a497a7fc83d39ae99e433fd13caa3f4e4d917644488a85f3",
+    "adapters/su2_data.py": "e2b907f6d664e3edf496215292aa2dc3d4c7fe29db8e607650b11e35709d157b",
+    "adapters/simulation_process.py": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b",
+    "workers/su2.py": "c3b5c0082b3bd701019d2d1b4cf739617f6393f104f3c5e7acb6a78bd1b4fbc1"
+  },
+  "physical_validation": "not_validated",
+  "default_runtime_replacement": false
+}

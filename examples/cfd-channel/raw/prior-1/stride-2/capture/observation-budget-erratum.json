@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "kind": "prospective_observation_budget_erratum",
+  "created_utc": "2026-11-16T03:24:29.892390+00:00",
+  "effective_when": "Only after primary review, original v1 implementation archival, and a separate registered contract-v2 commit before any Bump CFD. This document alone starts no job.",
+  "original_proposal": {
+    "path": "benchmarks/su2-bump-reference/proposal.json",
+    "sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5",
+    "preservation": "Original proposal bytes, source inputs, scientific criteria and resource limits remain unchanged; this separate file supersedes only the prospective observation stop-control and completed-history budget."
+  },
+  "before_new_Bump_data": {
+    "Bump_native_runs_started": false,
+    "Bump_native_outputs_observed_by_author": false,
+    "evidence_basis": "Primary explicitly identified this protocol concern before any Bump CFD. The author has seen only labelled SYNTHETIC Bump pressure/history fixtures. Actual M6 outputs are a different case and do not set these Bump controls."
+  },
+  "logical_concern": "CONV_STARTITER=100 only guarantees an initial 101-sample history. A coarse case may then stop as soon as its density residual is small while the last100 adjacent force differences still include startup transients. Unequal early-stop histories make the intended controlled four-level and domain comparison less comparable. No actual Bump result was used to identify this issue.",
+  "protocol_change": {
+    "adapter_id": "su2.supplied_bump2d",
+    "previous_adapter_contract": "1",
+    "new_adapter_contract": "2",
+    "previous_CAPTURE_CONV_STARTITER": 100,
+    "new_CAPTURE_CONV_STARTITER": 2000,
+    "ITER_unchanged": 2000,
+    "original_official_source_CONV_STARTITER_unchanged": 10,
+    "applies_to": [
+      "stride16 baseline:128quads",
+      "stride8 baseline:512quads",
+      "stride4 baseline:2048quads",
+      "stride2 baseline:8192quads",
+      "stride2 extended-domain variant:11520quads"
+    ],
+    "interpretation": "All five cases attempt the same fixed2000 iteration observation budget, native IDs0..1999. Start2000 prevents residual-based early stopping inside that budget. Physical boundary conditions and numerical update equations are unchanged.",
+    "completion_contract": {
+      "required_history_rows": 2000,
+      "first_iteration": 0,
+      "last_iteration": 1999,
+      "all_numeric_fields_finite": true,
+      "iteration_ids_unique_contiguous": true,
+      "short_history_policy": "A stopped, incomplete, signalled, nonfinite or fewer-than2000-row run cannot be accepted as a completed fixed-budget case, even if native exit code is0. Preserve failure evidence; no automatic retry or iteration/CFL adjustment."
+    },
+    "only_solver_configuration_delta_from_contract_v1": {
+      "CONV_STARTITER": {
+        "from": "100",
+        "to": "2000"
+      }
+    },
+    "native_exit_message": "A normal fixed-budget exit may say maximum iterations reached before native convergence because the native stop gate is intentionally not enabled before2000. Report the fixed observation-budget completion separately. The final postprocessed density/force criteria determine the numerical screen; do not reinterpret that banner as a physical validation or alter native source criteria."
+  },
+  "unchanged_acceptance": {
+    "density_final_log10_RMS_max_inclusive": -10.0,
+    "density_origin": "Original source CONV_FIELD=RMS_DENSITY and CONV_RESIDUAL_MINVAL=-10.",
+    "force_fields": [
+      "CL",
+      "CD",
+      "CMz"
+    ],
+    "window_adjacent_differences": 100,
+    "window_samples": 101,
+    "fixed_budget_window_iteration_ids": [
+      1899,
+      1999
+    ],
+    "normalization_floor": 0.1,
+    "mean_step_formula": "mean(abs(b-a)/max(0.1,abs(a),abs(b)))",
+    "mean_step_max_inclusive": 1e-06,
+    "window_range_formula": "(max(values)-min(values))/max(0.1,abs(mean(values)))",
+    "window_range_max_inclusive": 0.0001,
+    "qualification": "Prospectively chosen project force screens, not native CONV_CAUCHY_EPS1e-10. A fixed iteration count alone does not establish convergence, field stability or an asymptotic mesh range.",
+    "pressure_QoI": "Same final signed DIMENSIONAL Cp at retained original source point128; no new analytic or experimental target.",
+    "near_wall": "Euler/slip: y+ NOT_APPLICABLE; geometric node-distance diagnostics retain their original limited scope.",
+    "physical_validation": "not_validated"
+  },
+  "unchanged_physics_and_discretization": [
+    "Original Euler/slip total-inlet288.6K/102010Pa and static-outlet101300Pa conditions",
+    "Original initial/referenceMach0.5 versus boundary-driven approximatelyMach0.1 distinction",
+    "Original JST/GreenGauss/CFL adaptation/linear solver/multigrid/time-update settings",
+    "Original source mesh/configuration hashes and all selected node coordinates",
+    "Same four nested levels, geometry-discretization diagnostics and finest-grid controlled domain extension",
+    "Same DIMENSIONAL output scales, fixed geometry/source identity and explicit channel frame"
+  ],
+  "unchanged_resource_limits": {
+    "serial_cpus": 1,
+    "pressure_required": 1,
+    "memory_stop_bytes": 536870912,
+    "per_case_timeout_s": 120,
+    "workfile_bytes_limit": 8388608,
+    "maximum_iterations": 2000,
+    "hard_OS_cap": false,
+    "observation_limit_note": "Pressure/memory remain sampled; work size is checked on native output lines and after exit. No increase to original caps and no new local-capacity claim."
+  },
+  "capture_and_provenance_requirements": [
+    "Capture this exact observation-budget-erratum.json as a required reference input in every contract-v2 JobSpec.",
+    "Pin its SHA256 in adapter settings and independently verify it with original proposal/source/config/derived-mesh hashes before launch.",
+    "Keep contract1 inputs/results distinct; reject a missing, changed or unregistered erratum and a version1 JobSpec in the version2 verifier.",
+    "Retain explicit observation-policy fields in compact result metadata; require all2000 expected native history/screen iterations before treating fixed-budget execution as complete.",
+    "Preserve the original version1 implementation bytes and hashes before code changes, then register source changes before native Bump execution."
+  ],
+  "original_implementation_sha256": {
+    "src/aeroworkbench/adapters/su2_bump.py": "4cec5ac7eeff5e0b5516ed7f329423466a21b163c33bb2cfea348e6a924c0e80",
+    "src/aeroworkbench/adapters/su2_bump_data.py": "2c4447f7788269191551d45613e724822f61f615eab78f8152e75b5487372e76",
+    "src/aeroworkbench/workers/su2_bump.py": "f9133eca8af048b359a95dc08f2de8573cfdd3bb12a3ea2af2ef70e2cdae90ac",
+    "tests/test_su2_bump.py": "20753a63c0e0a73f03c27aed24bd339aba1472d0263fc7a758d7e7e677e082c4"
+  },
+  "source_version": {
+    "SU2": "8.6.0",
+    "commit": "7048fd35f56d4bf52e586429d6746a36a10255f8",
+    "reason_start2000_suppresses_in_budget_early_stop": "COutput::ConvergenceMonitoring forces convergence=false while Iteration<CONV_STARTITER; CFluidIteration iterates Inner_Iter=0; Inner_Iter<nInner_Iter and passes that ID to SetHistoryOutput. A requested2000-iteration run therefore has IDs0..1999, all below2000.",
+    "primary_source_facts": [
+      {
+        "path": "SU2_CFD/src/output/COutput.cpp",
+        "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/output/COutput.cpp",
+        "full_source_sha256": "adb4ab29db8cc72f9263721499de28511ca8cd827d3c847afb54efb439ef9053",
+        "excerpts": [
+          {
+            "first_line": 1019,
+            "last_line": 1037,
+            "text": "      /*--- Residual based convergence criteria ---*/\n      case HistoryFieldType::RESIDUAL:\n      case HistoryFieldType::AUTO_RESIDUAL:\n\n        fieldConverged = (Iteration != 0) && (monitor <= minLogResidual);\n        break;\n\n      default:\n        break;\n    }\n\n    convergence = fieldConverged && convergence;\n  }\n\n  /*--- Do not apply any convergence criteria if the number\n   *    of iterations is less than a particular value. ---*/\n\n  if (convFields.empty() || Iteration < config->GetStartConv_Iter()) convergence = false;\n"
+          }
+        ]
+      },
+      {
+        "path": "SU2_CFD/src/iteration/CFluidIteration.cpp",
+        "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/iteration/CFluidIteration.cpp",
+        "full_source_sha256": "127bcf641915da25ad73b9035d36f05509050257ff19890daaa29169a7ef79e4",
+        "excerpts": [
+          {
+            "first_line": 421,
+            "last_line": 421,
+            "text": "  unsigned long Inner_Iter, nInner_Iter = config[val_iZone]->GetnInner_Iter();"
+          },
+          {
+            "first_line": 436,
+            "last_line": 460,
+            "text": "  for (Inner_Iter = 0; Inner_Iter < nInner_Iter; Inner_Iter++) {\n    config[val_iZone]->SetInnerIter(Inner_Iter);\n\n    /*--- Run a single iteration of the solver ---*/\n    Iterate(output, integration, geometry, solver, numerics, config, surface_movement, grid_movement, FFDBox, val_iZone,\n            INST_0);\n\n    /*--- Postprocessing Step ---*/\n    Postprocess(output, integration, geometry, solver, numerics, config, surface_movement, grid_movement, FFDBox, val_iZone, val_iInst);\n\n    /*--- Monitor the pseudo-time ---*/\n    StopCalc = Monitor(output, integration, geometry, solver, numerics, config, surface_movement, grid_movement, FFDBox,\n                       val_iZone, INST_0);\n\n    /*--- Output files at intermediate iterations if the problem is single zone ---*/\n\n    if (singlezone && steady) {\n      Output(output, geometry, solver, config, Inner_Iter, StopCalc, val_iZone, val_iInst);\n    }\n\n    /*--- If the iteration has converged, break the loop ---*/\n    if (StopCalc) break;\n  }\n\n  if (multizone && steady) {"
+          },
+          {
+            "first_line": 274,
+            "last_line": 278,
+            "text": "  output->SetHistoryOutput(geometry[val_iZone][val_iInst][finestMesh], solver[val_iZone][val_iInst][finestMesh],\n                           config[val_iZone], config[val_iZone]->GetTimeIter(), config[val_iZone]->GetOuterIter(),\n                           config[val_iZone]->GetInnerIter());\n\n  auto StopCalc = output->GetConvergence();"
+          }
+        ]
+      },
+      {
+        "path": "SU2_CFD/src/drivers/CSinglezoneDriver.cpp",
+        "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/drivers/CSinglezoneDriver.cpp",
+        "full_source_sha256": "603432ca47cda3e60b53518c63f18ea8dc509985e75b4222775dc687c98e252b",
+        "excerpts": [
+          {
+            "first_line": 272,
+            "last_line": 284,
+            "text": "  /*--- Check whether the inner solver has converged --- */\n\n  if (TimeDomain == NO){\n\n    InnerConvergence = output_container[ZONE_0]->GetConvergence();\n    MaxIterationsReached = InnerIter+1 >= nInnerIter;\n\n    if ((MaxIterationsReached || InnerConvergence) && (rank == MASTER_NODE)) {\n      cout << \"\\n----------------------------- Solver Exit -------------------------------\" << endl;\n      if (output_container[ZONE_0]->GetConvergenceInterrupted())\n        cout << \"Interrupt signal received, exiting before the convergence criteria were satisfied.\" << endl;\n      else if (InnerConvergence) cout << \"All convergence criteria satisfied.\" << endl;\n      else cout << \"\\nMaximum number of iterations reached (ITER = \" << nInnerIter << \") before convergence.\" << endl;"
+          }
+        ]
+      }
+    ]
+  },
+  "unaffected_cases": "All ONERA M6 stop settings, its original frozen plans, regression targets, acceptance tolerances, active native run and accepted files remain untouched. This erratum is scoped solely to the not-yet-run Bump study.",
+  "no_execution": "Research/source inspection and document preparation only; no solver, native mesh, generator, GUI action or remote execution."
+}

@@ -1,0 +1,277 @@
+"""Owned descendant monitoring for a separately authorized native build only."""
+
+import ctypes
+import errno
+import os
+import shutil
+import signal
+import subprocess
+import time
+
+from aeroworkbench.adapters.job_store import write_json
+from aeroworkbench.adapters.process_metrics import _RUsageInfoV0
+from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+
+RSS_LIMIT = 1536 * 1024 * 1024
+DISK_RESERVE = 512 * 1024 * 1024
+POLL_SECONDS = 0.25
+_usage = None
+
+
+def start_token(pid):
+    """Existing verified Darwin RUSAGE_INFO_V0; monotonic start survives exec."""
+    global _usage
+    if _usage is None:
+        library = ctypes.CDLL("/usr/lib/libproc.dylib", use_errno=True)
+        _usage = library.proc_pid_rusage
+        _usage.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_void_p]
+        _usage.restype = ctypes.c_int
+    usage = _RUsageInfoV0()
+    if _usage(pid, 0, ctypes.byref(usage)) != 0:
+        raise OSError(ctypes.get_errno(), "Fresh owned-process identity unavailable")
+    if not usage.proc_start_abstime:
+        raise OSError("Missing process start identity")
+    return int(usage.proc_start_abstime)
+
+
+def process_table():
+    result = subprocess.run(
+        ["/bin/ps", "-axo", "pid=,ppid=,pgid=,rss=,stat=,comm="],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=5,
+        env={"PATH": os.defpath, "LC_ALL": "C"},
+    )
+    table = {}
+    for line in result.stdout.splitlines():
+        parts = line.split(maxsplit=5)
+        if len(parts) == 6:
+            table[int(parts[0])] = {
+                "pid": int(parts[0]),
+                "ppid": int(parts[1]),
+                "pgid": int(parts[2]),
+                "rss_bytes": int(parts[3]) * 1024,
+                "stat": parts[4],
+                "executable": parts[5],
+            }
+    return table
+
+
+class OwnedTree:
+    def __init__(self, process, *, inventory=process_table, identity=start_token):
+        self.process = process
+        self.inventory = inventory
+        self.identity = identity
+        self.known = {}  # In-memory start tokens only; never loaded from receipts.
+
+    def snapshot(self):
+        table = self.inventory()
+        mine = set()
+        for pid, token in tuple(self.known.items()):
+            if pid in table:
+                try:
+                    if self.identity(pid) == token:
+                        mine.add(pid)
+                except OSError as exc:
+                    if exc.errno not in (errno.ESRCH, errno.ENOENT):
+                        raise
+        # Popen child is unreused while alive; require fresh direct ancestry.
+        root = table.get(self.process.pid)
+        if root and root["ppid"] == os.getpid() and self.process.poll() is None:
+            mine.add(self.process.pid)
+        while True:
+            expanded = mine | {pid for pid, row in table.items() if row["ppid"] in mine}
+            if expanded == mine:
+                break
+            mine = expanded
+        result = []
+        for pid in sorted(mine):
+            try:
+                token = self.identity(pid)
+            except OSError as exc:
+                if exc.errno in (errno.ESRCH, errno.ENOENT):
+                    continue
+                raise
+            if pid in self.known and self.known[pid] != token:
+                # A reused PID does not inherit historical ownership.
+                continue
+            self.known[pid] = token
+            result.append({**table[pid], "start_abstime": token})
+        return result
+
+    def signal_fresh(self, row, sig):
+        """Re-observe exact start token immediately before every signal."""
+        try:
+            if self.identity(row["pid"]) != row["start_abstime"]:
+                return False
+            os.kill(row["pid"], sig)
+            return True
+        except ProcessLookupError:
+            return False
+        except OSError as exc:
+            if exc.errno in (errno.ESRCH, errno.ENOENT):
+                return False
+            raise
+
+    def cleanup(self):
+        before = self.snapshot()
+        # Freeze the scheduler first, then rescan to catch compiler job groups.
+        stopped = set()
+        for _ in range(4):
+            fresh = self.snapshot()
+            for row in sorted(fresh, key=lambda item: item["pid"] != self.process.pid):
+                self.signal_fresh(row, signal.SIGSTOP)
+                stopped.add((row["pid"], row["start_abstime"]))
+            if {(r["pid"], r["start_abstime"]) for r in self.snapshot()} <= stopped:
+                break
+        term = self.snapshot()
+        for row in sorted(term, key=lambda item: item["pid"] == self.process.pid):
+            self.signal_fresh(row, signal.SIGTERM)
+            self.signal_fresh(row, signal.SIGCONT)
+        deadline = time.monotonic() + 2
+        while time.monotonic() < deadline:
+            self.process.poll()
+            if not self.snapshot():
+                break
+            time.sleep(0.05)
+        forced = self.snapshot()
+        for row in forced:
+            self.signal_fresh(row, signal.SIGKILL)
+        self.process.wait(timeout=3)
+        time.sleep(0.05)
+        return {
+            "owned_before_stop": before,
+            "owned_at_term": term,
+            "owned_at_kill": forced,
+            "remaining_owned": self.snapshot(),
+            "identity_basis": (
+                "Fresh PPID ancestry and libproc start tokens; no persisted PID kills"
+            ),
+        }
+
+
+def run_guarded(arguments, work, evidence, name, env, deadline):
+    """Monitor configure or j1 compile; shared900s deadline supplied by caller."""
+    evidence.mkdir(parents=True, exist_ok=True)
+    log = evidence / (name + ".log")
+    watch = evidence / (name + "-watch.json")
+    process = None
+    owner = None
+    started = time.monotonic()
+    report = {
+        "status": "starting",
+        "arguments": arguments,
+        "pid": None,
+        "pressure_flags_seen": [],
+        "peak_owned_tree_rss_bytes": 0,
+        "minimum_free_disk_bytes": shutil.disk_usage(work).free,
+        "rss_stop_bytes": RSS_LIMIT,
+        "disk_reserve_bytes": DISK_RESERVE,
+        "poll_seconds": POLL_SECONDS,
+        "memory_hard_cap": False,
+        "peak_basis": (
+            "Sampled observed owned descendant tree, including compiler groups"
+        ),
+        "samples": [],
+    }
+    last_write = last_print = 0.0
+    try:
+        if memory_pressure_flag() != 1 or shutil.disk_usage(work).free < DISK_RESERVE:
+            raise ValueError("Normal pressure/disk reserve unavailable before child")
+        if time.monotonic() >= deadline:
+            raise ValueError("Registered total build900s deadline reached")
+        with log.open("xb") as output:
+            process = subprocess.Popen(
+                arguments,
+                cwd=work,
+                env=env,
+                stdin=subprocess.DEVNULL,
+                stdout=output,
+                stderr=subprocess.STDOUT,
+                start_new_session=True,
+            )
+            owner = OwnedTree(process)
+            report.update(status="running", pid=process.pid)
+            write_json(watch, report)
+            while True:
+                now = time.monotonic()
+                rows = owner.snapshot()
+                flag = memory_pressure_flag()
+                free = shutil.disk_usage(work).free
+                rss = sum(row["rss_bytes"] for row in rows)
+                if flag not in report["pressure_flags_seen"]:
+                    report["pressure_flags_seen"].append(flag)
+                if rss > report["peak_owned_tree_rss_bytes"]:
+                    report.update(
+                        peak_owned_tree_rss_bytes=rss, peak_owned_tree_snapshot=rows
+                    )
+                report["minimum_free_disk_bytes"] = min(
+                    free, report["minimum_free_disk_bytes"]
+                )
+                reason = (
+                    "memory_pressure_" + str(flag)
+                    if flag != 1
+                    else "disk_reserve"
+                    if free < DISK_RESERVE
+                    else "owned_tree_RSS_budget"
+                    if rss > RSS_LIMIT
+                    else "build900s_deadline"
+                    if now >= deadline
+                    else "log16MiB_bound"
+                    if log.stat().st_size > 16 * 1024 * 1024
+                    else None
+                )
+                if reason:
+                    raise ValueError(reason)
+                if now - last_write >= 1:
+                    report.update(
+                        elapsed_s=now - started,
+                        last_pressure_flag=flag,
+                        last_owned_tree_rss_bytes=rss,
+                    )
+                    report["samples"].append(
+                        {
+                            "elapsed_s": now - started,
+                            "pressure": flag,
+                            "rss_bytes": rss,
+                            "free_disk_bytes": free,
+                        }
+                    )
+                    write_json(watch, report)
+                    last_write = now
+                if now - last_print >= 30:
+                    print(
+                        {
+                            "stage": name,
+                            "elapsed_s": now - started,
+                            "rss_bytes": rss,
+                            "peak_rss_bytes": report["peak_owned_tree_rss_bytes"],
+                            "pressure": flag,
+                        },
+                        flush=True,
+                    )
+                    last_print = now
+                if process.poll() is not None:
+                    break
+                time.sleep(POLL_SECONDS)
+        report["exit_code"] = process.wait(timeout=2)
+        remaining = owner.snapshot()
+        report["remaining_owned_after_leader_exit"] = remaining
+        if remaining:
+            report["cleanup"] = owner.cleanup()
+            raise ValueError("Descendants survived build leader exit")
+        if report["exit_code"] != 0:
+            raise ValueError("Build stage exit " + str(report["exit_code"]))
+        report["status"] = "completed"
+    except BaseException as exc:
+        report.update(status="stopped", reason=str(exc)[:2000])
+        if owner is not None:
+            report["cleanup"] = owner.cleanup()
+        raise
+    finally:
+        report["elapsed_s"] = time.monotonic() - started
+        if process is not None:
+            report["exit_code"] = process.poll()
+        write_json(watch, report)
+    return report

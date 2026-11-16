@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "kind": "independent read-only final archive byte audit",
+  "archives": [
+    {
+      "path": "examples/cfd-wing",
+      "manifest_sha256": "23db5b525a9b845f2578373b5689f76d349caec15bc6801ea6c96d45530c9991",
+      "files_including_manifest": 230,
+      "bytes_including_manifest": 77080646,
+      "all_inventory_hashes_verified": true
+    },
+    {
+      "path": "examples/cfd-channel",
+      "manifest_sha256": "993b617586786b795f74049f0bbbcf134563744c1f684300a4a9b36eb1566163",
+      "files_including_manifest": 468,
+      "bytes_including_manifest": 81920365,
+      "all_inventory_hashes_verified": true
+    },
+    {
+      "path": "examples/cfd-runtime-comparison",
+      "manifest_sha256": "d342ddd98280faf3190955d09441dff5af0146ef7c7ab2a5e92a5913472d724f",
+      "files_including_manifest": 194,
+      "bytes_including_manifest": 59511381,
+      "all_inventory_hashes_verified": true
+    }
+  ]
+}

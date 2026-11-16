@@ -1,0 +1,12 @@
+SU2 v8.6.0 "Harrier", The Open-Source CFD Code
+Usage: /Users/aregkhachatryan/Desktop/CAD/.deps/su2-8.6.0-arm64-upstream-release/prefix/bin/SU2_CFD [OPTIONS] [configfile]
+
+Positionals:
+  configfile TEXT:FILE        A config file.
+
+Options:
+  -h,--help                   Print this help message and exit
+  -d,--dryrun                 Enable dry run mode.
+                              Only execute preprocessing steps using a dummy geometry.
+  -t,--threads INT            Number of OpenMP threads per MPI rank.
+  --thread_multiple           Request MPI_THREAD_MULTIPLE thread support.

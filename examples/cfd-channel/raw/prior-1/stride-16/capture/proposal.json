@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "kind": "prospective_bounded_Euler_channel_study",
+  "frozen_before_any_Bump_CFD": true,
+  "created_utc": "2026-11-16T02:25:03.601398+00:00",
+  "source_version": "SU2 8.6.0 native serial arm64, source7048fd35f56d4bf52e586429d6746a36a10255f8",
+  "tutorial_repository_commit": "310ae180a7789803df0bba1bf53bbe73ec2e6e1e",
+  "official_documentation": "https://su2code.github.io/tutorials/Inviscid_Bump/",
+  "primary_grid_study_method_source": "https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html",
+  "source_files": {
+    "inv_channel.cfg": {
+      "url": "https://raw.githubusercontent.com/su2code/Tutorials/310ae180a7789803df0bba1bf53bbe73ec2e6e1e/compressible_flow/Inviscid_Bump/inv_channel.cfg",
+      "bytes": 6860,
+      "sha256": "7e1143964aaf38da2dd0c2f2bdc0cc25d9bcf3e794d82987283389886df20399"
+    },
+    "mesh_channel_256x128.su2": {
+      "url": "https://raw.githubusercontent.com/su2code/Tutorials/310ae180a7789803df0bba1bf53bbe73ec2e6e1e/compressible_flow/Inviscid_Bump/mesh_channel_256x128.su2",
+      "bytes": 2888639,
+      "sha256": "1a7eac64244f1e4206eae3eb2af48a41d614ace59b357026c5f9dd0f56b1271f"
+    }
+  },
+  "source_license": "Tutorials LICENSE LGPL2.1, exact copy alongsideinputs; originalauthorsattributionretained.",
+  "scope": "Independent small2D Euler numerical-quality study, notONERAgridrefinement/experimentalvalidation. Fullsource256x128nodegrid isgeometryreferenceonly; fouractualstudygrids areselectednestedsubsets.",
+  "geometry": {
+    "intended_common_geometry": "Height1m channel; lowerflatwall0 withcirculararc betweenx1and2; circlecenter(1.5,-1.2)m/radius1.3m;height.1m. All85nonzerolowerwallnodes satisfy circleequationwithin4.22e-15m2.",
+    "source_point_identity": "EveryretainedcoordinateIEEEfloatvalueunchanged; originalsourcebytesarchivedhashbound. No profile regeneration/fitting/snapping.",
+    "nominal_base_domain_m": [
+      0,
+      0,
+      3,
+      1
+    ],
+    "geometry_identity": "Canonical intendedcircle/height/sourcehashes independentofdomainextentandmeshdiscretization. Actualpolylines/areas/errorsreportedseparately; notclaimexactanalyticwallintheengine.",
+    "geometry_feasibility_sha256": "8ffdb61bb43d9332ecfb95401d1ceb10996eb46919490cc600fce4ea7ca83b14"
+  },
+  "physics": {
+    "SOLVER": "EULER",
+    "MATH_PROBLEM": "DIRECT",
+    "RESTART_SOL": "NO",
+    "MACH_NUMBER_initial_reference": 0.5,
+    "AOA_deg": 0,
+    "SIDESLIP_deg": 0,
+    "freestream_reference_pressure_Pa": 101300.0,
+    "freestream_reference_temperature_K": 288.0,
+    "inlet_type": "TOTAL_CONDITIONS",
+    "inlet_T0_K": 288.6,
+    "inlet_P0_Pa": 102010.0,
+    "inlet_direction": [
+      1,
+      0,
+      0
+    ],
+    "outlet_static_pressure_Pa": 101300.0,
+    "actual_boundary_driven_Mach": "Approximately.1 peroriginalsourcecomment; notinitialMACH_NUMBER.5. Actualcomputedfieldmustbereported. Commentedtransonicconditions remaininactive.",
+    "wall": "Euler/slip upper_wall andlower_wall",
+    "monitoring": [
+      "upper_wall",
+      "lower_wall"
+    ],
+    "plotting": [
+      "lower_wall"
+    ],
+    "nondimensionalization": "DIMENSIONAL defaultverifiedSU2v8.6CConfig.cpp1617; primitivesalreadySI",
+    "reference_area_m2": 1.0,
+    "reference_length_m": 1.0,
+    "moment_origin_m": [
+      0.25,
+      0,
+      0
+    ],
+    "gas": "STANDARD_AIR SI defaults gamma1.4,R287.058J/(kgK)",
+    "q_reference_Pa": 17727.5,
+    "Cp": "(pressure_Pa−101300)/17727.5",
+    "force_axes": "xdownstream,yup;alpha0meansCL=CFy,CD=CFx; CMz positivecounterclockwise about(.25,0), noaircraftnoseinterpretation.2D1mreferencespan."
+  },
+  "numerics": "RetainALLactive sourcecfgvaluesexceptregisteredtermination/output/meshfilenamechanges: JSTsensor(.5,.02),GreenGauss,CFL50/adaptYES(.1,2,50,1e10),FGMRES/ILU1e-10/20,WcycleMG3/pre(1,2,3,3),post0,correction0,damping1,implicitEuler. NoRANS/viscosity/turbulenceintroduced.",
+  "registered_changes": {
+    "ITER": 2000,
+    "CONV_STARTITER": 100,
+    "stop_change_reason": "Prospective minimum101sampleobservationwindow, chosenbeforeCFD toassess100adjacentforcechanges. Changesonlyterminationobservationstart, notphysicalBCorupdateequations. Originalsourcevalue10retainedinarchivedsourcecfg; doNOTclaimnativeearlystopsettingsidentical.",
+    "MESH_FILENAME": "mesh_channel.su2",
+    "output_only": {
+      "HISTORY_OUTPUT": "(ITER,RMS_RES,AERO_COEFF)",
+      "HISTORY_WRT_FREQ_INNER": "1",
+      "SCREEN_OUTPUT": "(INNER_ITER,RMS_DENSITY,RMS_ENERGY,LIFT,DRAG)",
+      "OUTPUT_FILES": "(SURFACE_CSV)",
+      "OUTPUT_WRT_FREQ": "(2000)",
+      "WRT_SURFACE_OVERWRITE": "YES",
+      "WRT_RESTART_COMPACT": "NO",
+      "VOLUME_OUTPUT": "(COORDINATES,SOLUTION,PRIMITIVE)",
+      "TABULAR_FORMAT": "CSV",
+      "CONV_FILENAME": "history",
+      "SURFACE_FILENAME": "surface_flow"
+    }
+  },
+  "mesh_study": {
+    "source_strides_coarsest_first": [
+      16,
+      8,
+      4,
+      2
+    ],
+    "select_indices": "i=range(0,255,stride)+[255];j=range(0,127,stride)+[127]; newlexicographicID=j_local*nx+i_local",
+    "grids": [
+      {
+        "stride": 16,
+        "nodes": [
+          17,
+          9
+        ],
+        "quads": 128
+      },
+      {
+        "stride": 8,
+        "nodes": [
+          33,
+          17
+        ],
+        "quads": 512
+      },
+      {
+        "stride": 4,
+        "nodes": [
+          65,
+          33
+        ],
+        "quads": 2048
+      },
+      {
+        "stride": 2,
+        "nodes": [
+          129,
+          65
+        ],
+        "quads": 8192
+      }
+    ],
+    "topology": "Exactsourcecanonicaltensorconnectivityproven;derivedsamefirstorderquadtopologywithstrictpositivebilinearcornerJacobiansandfourcompleteorientedboundaryedgesets.",
+    "h_proxy": "sqrt(FIXEDnominalrectanglearea3m2/Nnearfield_cells). Ratios2bycellcountdefinition; notclaimpointwiser2norconstantpolygonfluidarea.",
+    "nonuniform_terminal_source_index_gaps": [
+      15,
+      7,
+      3,
+      1
+    ],
+    "coarse_geometry_error_m": [
+      0.00702158292933192,
+      0.002472708672560733,
+      0.0008967780592339125,
+      0.0005866510836469531
+    ],
+    "geometry_error_meaning": "Maximumdistance ofalloriginalsourcewallnodes toselectedcoarsepolyline, notanalyticHausdorffcertificate; arcapproximationchanges andcoarsegridmaybenonasymptotic.",
+    "QoI": "NativePressure_Coefficient atsourcePointID128,xy(1.50002435002941,.09999999977195184)m; pointretainedexactlyallgrids; nativeIDs8,16,32,64 respectively.",
+    "guards": "Requireconvergedcompletefiniteall4runs/samegeometrymodelconditions/registeredcontrols, nonzeroandmonotonicQoIdifferencesabovenumericalfloor, consistentpositivecandidateordersbetweenoverlappingtriples beforeconditionalextrapolation. Rootpurequalitytoolpolicyregisteredseparately; hproxyaloneisnotasymptoticproof. Failed/unavailable/oscillatoryfixturemustnotgreen.",
+    "no_physical_target": "NoanalyticCp/experimentgoldenasserted; nonzeroQoIexpectedfromconstrictionbutactualvalueUNRUN."
+  },
+  "domain_study": {
+    "baseline": "finestsource_stride2,8192quads",
+    "variant": "samecoarsenednearfieldnodesandcellsEXACTLYunchanged;append26equalxstripsEACHend oflength.5m;newbounds[-.5,0,3.5,1];11520quads,11765nodes(181x65)",
+    "construction": "Originalinletx0/outletx3allnodeYcoordinatesidenticalexactly;appendstraightverticalcolumns atx=-.5+k*(.5/26),k0..25 andx=3+k*(.5/26),k1..26. Preserveoriginalsource-selectedinteriorcoordinatevaluesandconnectivityunderindextranslation.",
+    "physical_controls": "Samecircle/channelheight/totalinlet/staticoutlet/initialfreestream/numerics/referencequantities; boundarylocationsandstraightwalllengthchangeonly. Tagsinlet/outletmovetonewends;lower/upperwallsextend.",
+    "QoI": "SamefixedapexCp; comparewholewallforcessparinglybecauseaddedwallschangeintegrationdomain.",
+    "h_proxy": "SameNEARFIELDh/resolutionasbaseline;notanotherrefinementlevel.",
+    "status": "Prospectiveconstructiononly; actualdomaininsensitivitynotestablishedbeforetwoconvergedsolves."
+  },
+  "quality_policy": {
+    "native_source_density_final_log10_limit": -10.0,
+    "all_numeric_history_finite": true,
+    "iterations_contiguous_from0": true,
+    "window_differences": 100,
+    "minimum_rows": 101,
+    "coefficient_fields": [
+      "CL",
+      "CD",
+      "CMz"
+    ],
+    "normalization_floor": 0.1,
+    "mean_step": "mean(abs(b−a)/max(.1,abs(a),abs(b)))<=1e-6",
+    "range": "(max−min)/max(.1,abs(windowmean))<=1e-4",
+    "divergence_residual_log10_guard": 100.0,
+    "origin": "SourceRho criterionplusprospectivelyselectedprojectforcequalityscreens; notnativecoefficientCauchy1e-10 norphysicalaccuracy.",
+    "execution": "Nativeexit0andcompletesourceboundfinitehistory/surface required; exit0alonecannotgreen.",
+    "final_pressure_QoI": "FinitecompleteDIMENSIONALsurfaceCSV, nativePointID+coordinatecoverage, Cpformulaindependentcheck; finalCpafterhistoryqualityscreen. NoclaimtimehistoryofCpifnotcaptured.",
+    "states": "Setup/execution/numerical/experimental distinct; experimentalUNAVAILABLE/physicalnot_validated.",
+    "near_wall": "Geometricwall-adjacentfirstoffwallNODE distancesreported; actualEuler/slip y+NOT_APPLICABLE; noBLadequacyclaim."
+  },
+  "local_resource_policy": {
+    "serial_cpus": 1,
+    "pressure_required": 1,
+    "memory_stop_bytes": 536870912,
+    "timeout_s": 120,
+    "max_ITER": 2000,
+    "workfile_bytes_limit": 8388608,
+    "workfile_limit_observation": "Eachnativeoutputlineandafterexit; noOShardquota. Existingrun_monitoredsamplespressure/memory0.05s; lifetimeRSS/sampledmaxreported.",
+    "estimated_memory_bytes": 268435456,
+    "maximum_derived_cells": 11520,
+    "maximum_derived_nodes": 11765,
+    "one_heavy_worker": true,
+    "on_failure": "Keepmonitor/log/rawfailedoutputs; noautomaticCFL/physics/qualitythresholdtuning. ActualruntimebudgetobservationsremainPENDINGuntilrootauthorizedrun."
+  },
+  "implementation_plan": "NewportableadapterIDsu2.supplied_bump2d/version1,isolatedworker,strictderivedquad/CSVreaders;immutableJobSpecbindssourcecfg/fullmesh/proposal/derivedmesh/analyticgeometry+codehashes/binaryreceipt. Compactsu2-bump-results.json referencesrawCSVs andseparateassessments; setup/execution/numerical/experimentalneverconflated.",
+  "prohibited_inference": "No3Dwing/aerodynamicaircraftvalidation,stallprediction,viscousdrag,gridindependenceoraccurateBLclaim. Noengineexecutedbyresearchagent."
+}

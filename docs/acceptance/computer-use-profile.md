@@ -37,6 +37,15 @@ controls. Distinguish an accessibility crash, a capture-service error and a
 product validation error; a transient tool error alone is not a crash report.
 Record the test configuration with its evidence.
 
+Pass `PYTHONDONTWRITEBYTECODE=1` directly to the owned native host process and
+every bundled-Python child, or direct Python caches outside the app bundle.
+Do not assume a shell variable is forwarded by LaunchServices. Verify the
+vendor's strict deep signature before/after the session. Prompt31 found144
+added bytecode caches; only the codesign-listed additions were preserved
+outside the app, and strict verification then passed. No sealed resource,
+signature or security setting was changed. See
+[preservation evidence](../evidence/prompt31-final-preservation.json).
+
 Close generated documents, discard their test changes and quit the host. Then:
 
 ```sh

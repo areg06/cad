@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "kind": "read-only source/preference preservation audit",
+  "files": {
+    "source_native": {
+      "sha256": "d8a79d2304f10fbbbf22ca4ff21bbfb6b01eb0b283d7990a4c1ea0a707fffe7c",
+      "mode": 420,
+      "unchanged": true
+    },
+    "source_manifest": {
+      "sha256": "197d1dc4be3ed6abfc0a81a170b9d0c3208662d0754c9d1961d87e9188a3efa3",
+      "mode": 384,
+      "unchanged": true
+    },
+    "global_preferences": {
+      "sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+      "mode": 420,
+      "unchanged": true
+    }
+  },
+  "session_lock_flags": [
+    {
+      "IOConsoleLocked": true
+    },
+    {
+      "CGSSessionScreenIsLocked": true
+    }
+  ],
+  "native_GUI_observation": "BLOCKED/UNRUN while locked",
+  "FreeCAD_strict_deep_signature": {
+    "status": "PASS_AFTER_GENERATED_CACHE_RELOCATION",
+    "initial_check": {
+      "exit_code": 1,
+      "status": "FAIL",
+      "observation": "Added Python bytecode caches reported by codesign; restoration/recheck pending",
+      "record_correction": "An uncommitted intermediate status was prematurely written PASS by the orchestration script before its exit-code branch; corrected immediately from the actual observed exit1. No passed signature is claimed."
+    },
+    "final_exit_code": 0,
+    "final_observation": "--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADThumbnailExtension.appex\n--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADPreviewExtension.appex\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADThumbnailExtension.appex\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADPreviewExtension.appex\n--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/packages.txt\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/packages.txt\n/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app: valid on disk\n/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app: satisfies its Designated Requirement",
+    "generated_added_cache_count": 144,
+    "only_added_pyc_moved_to_ignored_quarantine": true,
+    "sealed_files_or_signing_policy_changed": false,
+    "evidence": "docs/evidence/prompt31-vendor-signature",
+    "bytecode_quarantine": "tmp/prompt31/vendor-signature-01/generated-bytecode"
+  }
+}

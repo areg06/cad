@@ -1,8 +1,9 @@
 # CFD quality checks and 3D comparison (prompt31)
 
-Status: **PENDING**. Implementation and actual 3D evidence exist; channel-study,
-runtime-comparison and native-panel acceptance are still being completed.
+Status: **PASS for prompt31's evidence/tooling gate**. Numerical failures remain
+explicit; native-panel observation remains BLOCKED/UNRUN in the locked session.
 Every reported flow result is `analysis`, with `physical_validation=not_validated`.
+See [acceptance evidence](evidence/prompt31-acceptance.json). Next eligible:32.
 
 ## Independent decisions
 
@@ -87,6 +88,21 @@ no definite integration mismatch; cause remains unresolved. A separate isolated
 preserves these failures and changes no target/tolerance. No architecture-based
 excuse or causal attribution is inferred.
 
+The separately registered O3-default build and both short comparisons have now
+completed. Build267.870s/969080832B sampled full-tree peakRSS, normal1, unchanged
+2626 release files/full4442-file source inventory/original O2 prefix, verified
+arm64/SDK/dependencies/signature/help/cleanup. The2D21-row comparison still
+matches all four targets exactly. The3D11-row comparison still misses all four
+targets with the exact same printed values/errors as O2. This registered
+optimization change does not resolve the mismatch. Raw surface files differ
+between builds, and M6 history files differ too; equality of four printed fields
+does not imply equality at all captured precision. No new O3 long run, extra
+compiler-flag search or default-runtime replacement follows.
+
+The [runtime comparison archive](../examples/cfd-runtime-comparison/README.md)
+retains all four accepted short jobs, original reports, exact runners and the
+read-only correction of the first2D runner's legacy-regression status scope.
+
 The long run ends at index1999 with CL.280799751, CD.008622877011,
 CMy-.06220767527. Its force windows cannot override the failed density screen.
 No restart, extra iterations or relaxed criterion is used. Native automatic
@@ -166,6 +182,10 @@ budgets to240s native/260s overall. All solver configuration bytes and numerical
 criteria remain unchanged in the fresh common-code cohort above. All189 old
 files were rehashed unchanged after the second cohort; all five new solver/
 adapter/supervisor PIDs and groups were freshly absent after terminal states.
+
+The [saved channel study](../examples/cfd-channel/README.md) retains both cohorts,
+raw CSV/configuration/monitor/source files, references, independent replay and
+three visually checked plots. The original timeout remains a timeout.
 
 ## Observed local capacity
 

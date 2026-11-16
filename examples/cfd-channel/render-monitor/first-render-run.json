@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "activity": "read_only_plotting_and_archive_NO_CFD",
+  "command": [
+    "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/bin/python",
+    "-B",
+    "/Users/aregkhachatryan/Desktop/CAD/scripts/plot_cfd_channel.py",
+    "--study",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt31/bump-study-02",
+    "--prior-study",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt31/bump-study-01",
+    "--output-dir",
+    "/Users/aregkhachatryan/Desktop/CAD/examples/cfd-channel",
+    "--archive"
+  ],
+  "timeout_s": 120,
+  "sampled_memory_stop_bytes": 536870912,
+  "preflight_pressure_flag": 1,
+  "status": "PASS",
+  "metrics": {
+    "status": "executed_not_yet_numerically_validated",
+    "pid": 66251,
+    "exit_code": 0,
+    "max_sampled_rss_bytes": 164921344,
+    "max_sampled_footprint_bytes": 124781360,
+    "pressure_flags_seen": [
+      1
+    ],
+    "memory_stop_threshold_bytes": 536870912,
+    "memory_hard_cap": false,
+    "pressure_monitor": "Darwin sysctl dispatch flag",
+    "group": "inherits worker supervisor group",
+    "process_child_lifetime_max_rss_bytes": 168624128,
+    "peak_basis": "process-wide child maximum; one solver child per production worker",
+    "elapsed_s": 18.238354124943726,
+    "log_bytes": 63
+  },
+  "post_pressure_flag": 1
+}

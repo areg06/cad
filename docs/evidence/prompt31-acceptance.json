@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-11-16T04:29:57.793825+00:00",
+  "status": "PASS",
+  "status_scope": "Originalprompt31page36evidence/toolingcompletiongateonly;doesnotpromotefailednumericalchecksornativeGUIunrun",
+  "gate": "Numerical-quality evidence and a documented 3D comparison are recorded without overstating scope.",
+  "checks": [
+    {
+      "name": "prerequisite30",
+      "status": "PASS",
+      "observed": "Actual usable bounded labeledfluidmesh demonstrated; originalfailuresretained",
+      "evidence": "docs/meshing.md"
+    },
+    {
+      "name": "portable_quality_tools",
+      "status": "PASS",
+      "observed": "Residual/force/moment/divergence/refinement/domain screens; no host dependency",
+      "evidence": "docs/evidence/prompt31-final-core-developer.json"
+    },
+    {
+      "name": "supplied_3d_setup_execution",
+      "status": "PASS",
+      "observed": "Exactv8.6M6Eulerconditions/rawhybridmesh, independentfullmeshthenserialnative; sourceerratumfixedonlyverifierreferenceconvention",
+      "evidence": "examples/cfd-wing/README.md"
+    },
+    {
+      "name": "3d_official_regression",
+      "status": "FAIL",
+      "observed": "All4originalgoldensmissunderO2andO3; causalexplanationUNRESOLVED; unchangedtargets/tol",
+      "evidence": "examples/cfd-runtime-comparison/comparison.json"
+    },
+    {
+      "name": "3d_long_steady_quality",
+      "status": "FAIL",
+      "observed": "2000rowscompleted;Rho-11.87599835>-12;CL/CD/CMywindowsPASS",
+      "evidence": "examples/cfd-wing/outcomes.json"
+    },
+    {
+      "name": "documented_3d_experimental_comparison",
+      "status": "RECORDED",
+      "observed": "226/226includedNASAtaps;sixstations;section6conflictexcluded;qualifiedunconvergedEulermetrics;noagreementPASS",
+      "evidence": "docs/evidence/prompt31-pressure-comparison-long.json"
+    },
+    {
+      "name": "small_case_mesh_study",
+      "status": "RECORDED",
+      "observed": "4levels128/512/2048/8192cells,2000rows;NUMFAIL/FAIL/PASS/PASS",
+      "evidence": "docs/evidence/prompt31-channel-cohort02.json"
+    },
+    {
+      "name": "refinement_asymptotic_estimate",
+      "status": "FAIL",
+      "observed": "Unconvergedlevels;order/Richardson/GCIrefused",
+      "evidence": "examples/cfd-channel/channel-studies.json"
+    },
+    {
+      "name": "domain_sensitivity",
+      "status": "PASS",
+      "observed": "11520cellextension;8385points/8192nearfieldcellsunchanged;normalizedCpchange6.4182013e-6<=1e-5;singleQoIlimit",
+      "evidence": "docs/evidence/prompt31-channel-cohort02.json"
+    },
+    {
+      "name": "near_wall",
+      "status": "RECORDED",
+      "observed": "GeometricoffwallNODEdistancesavailable;viscousBL/wallshear/y+NOT_APPLICABLEEuler/slip",
+      "evidence": "docs/cfd-quality.md"
+    },
+    {
+      "name": "independent_UI_report_states",
+      "status": "PASS_PORTABLE_VIEW_MODEL",
+      "observed": "Actualfailedfixtureandpassingregression/failedsteadyfixturecannotpasssteadysummary;comparisonmetricprivatetamperrefused;nonativeUIclaim",
+      "evidence": "docs/evidence/prompt31-readonly-view-model.json"
+    },
+    {
+      "name": "native_GUI_observation",
+      "status": "BLOCKED_UNRUN",
+      "observed": "Macsessionlocked/CUAcgWindowNotFound;ownedhostclosed/prefsrestored;notrequiredbyexplicitpage36gate",
+      "evidence": "docs/evidence/prompt31-gui-blocked-01.json"
+    },
+    {
+      "name": "resource_and_capacity_record",
+      "status": "PASS_OBSERVATIONS",
+      "observed": "Oneheavyworker;native512MiBmonitor/normal1;140244hybridM6specificlocalobservedcase,notlargeroraggregatepromise",
+      "evidence": "docs/environment.md"
+    },
+    {
+      "name": "preservation",
+      "status": "PASS_AFTER_RECOVERY",
+      "observed": "Sourcepair/prefshashesmodesunchanged;144addedcachespreservedoutsidebundle;strictdeepvendorsignaturepasses;initialfailure/correctionretained",
+      "evidence": "docs/evidence/prompt31-final-preservation.json"
+    }
+  ],
+  "portable_tests": [
+    {
+      "runtime": "developer",
+      "evidence": "docs/evidence/prompt31-final-core-developer.json",
+      "tests": 289,
+      "elapsed_s": 39.40214462496806,
+      "python": "3.13.0",
+      "status": "PASS"
+    },
+    {
+      "runtime": "embedded",
+      "evidence": "docs/evidence/prompt31-final-core-embedded.json",
+      "tests": 289,
+      "elapsed_s": 36.236634292057715,
+      "python": "3.13.18",
+      "status": "PASS"
+    },
+    {
+      "runtime": "worker",
+      "evidence": "docs/evidence/prompt31-final-core-worker.json",
+      "tests": 289,
+      "elapsed_s": 38.83316600008402,
+      "python": "3.13.0",
+      "status": "PASS"
+    }
+  ],
+  "scientific_validation": "not_validated",
+  "remote_execution_or_uploads": false,
+  "unresolved": [
+    "OriginalM6shortregressionmismatch",
+    "OriginalM6longdensitycriterion",
+    "Coarsechannelnumericalfailures/refinementunavailable",
+    "NativeCFDpanelGUIobservationblockedbysessionlock"
+  ],
+  "next_eligible_prompt": 32
+}

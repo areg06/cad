@@ -68,6 +68,9 @@ regression and retains a separate longer-run convergence failure. The
 [geometry-to-mesh workflow](docs/meshing.md) demonstrates a labeled Euler/slip
 wing mesh, preserves the coarse/fine failures and supports bounded external
 SU2 mesh inspection. These checks establish no viscous or physical validation.
+The [CFD quality tools](docs/cfd-quality.md) keep execution, convergence and
+experimental comparison separate, retain the supplied3D wing's numerical
+failures and refuse extrapolation from unconverged channel meshes.
 
 ## Develop the core
 

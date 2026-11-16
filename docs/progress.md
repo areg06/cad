@@ -91,12 +91,12 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 23 | Implement the analysis job system | PASS |
 | 24 | Integrate isolated airfoil analysis | PASS |
 | 25 | Integrate OpenVSP and VSPAERO | PASS |
-| 26 | Build comparison and results views | PENDING |
-| 27 | Create aerodynamic regression benchmarks | PENDING |
-| 28 | Add a remote-worker option | PENDING |
-| 29 | Run a reference SU2 case | PENDING |
-| 30 | Implement the geometry-to-mesh workflow | PENDING |
-| 31 | Add CFD quality checks and a 3D benchmark | PENDING |
+| 26 | Build comparison and results views | PASS |
+| 27 | Create aerodynamic regression benchmarks | PASS |
+| 28 | Add a remote-worker option | PASS |
+| 29 | Run a reference SU2 case | PASS |
+| 30 | Implement the geometry-to-mesh workflow | PASS |
+| 31 | Add CFD quality checks and a 3D benchmark | PASS |
 | 32 | Integrate structural analysis with a beam | PENDING |
 | 33 | Add modal and thermal benchmark cases | PENDING |
 | 34 | Implement assemblies, mass and balance | PENDING |
@@ -2302,3 +2302,80 @@ new native case yet. Isolated O3 configure/monitor proof/105option and307command
 comparisons PASS; only registered optimization/path changes observed. Native
 compilation is ongoing under original guards, not yet a verified runtime.
 Overall31PENDING; nexteligible31.
+
+## Prompt31 - Quality evidence and documented3D comparison, final acceptance
+
+Date:2026-11-16. Status:**PASS for the original page36 evidence/tooling gate**.
+This accepts recorded numerical-quality evidence and the documented3D comparison;
+it does not turn failed CFD criteria into passes. Prerequisite30's usable fluid
+mesh is demonstrated. The older tracker26-30 cells were reconciled to their
+already recorded finalPASS entries; no historical scientific failure changed.
+
+- PASS(automated portable):289tests in developer3.13.0(39.402s), embedded3.13.18
+  (36.237s) and isolatedworker3.13.0(38.833s), no failures/errors.204Python sources
+  Ruff/format/3.10grammar and36macros parse. Earlier unchanged SDK3checks remain
+  separately recorded. These include actual saved failed/native-data fixtures,
+  purequality signals and SYNTHETIC lifecycle children, not289CFD runs.
+- PASS(actual3D setup/execution): exact suppliedv8.6M6Euler conditions/raw
+  140244hybrid-cell/38810-point mesh. Full independent topology/mapping/labels/
+  volume/near-wall diagnostics pass in a separate child before serialCFD.
+  Original reference-convention failure and preregistered prism erratum retained;
+  no mesh node/coordinate/native-input repair. Near-wall geometricNODE metrics
+  available; viscousBL/shear/y+ NOT_APPLICABLE for Euler/slip.
+- FAIL(actual3D numerical checks, preserved): both original O2 solves execute,
+  short11-row officialregression misses all4goldens, long2000-row Rho-11.87599835
+  misses-12 while CL/CD/CMywindows pass. Actual NASA finite-Re Cp comparison is
+  RECORDED/UNCONVERGED_DIAGNOSTIC:226/226included taps, sixstations, conflicting
+  section6 excludedprospectively; longMAE.06785524/RMSE.10374976. No agreementPASS,
+  converged3Dresult, experimentalforce/physical/flight/stall claim.
+- RECORDED(actual4levelchannel study):128/512/2048/8192cells each2000rows,
+  numericalFAIL/FAIL/PASS/PASS. RefinementFAIL/unconverged_level refuses observed
+  order/Richardson/GCI. Nonuniform terminal spacing/changing wall polylines and
+  declaredhproxy are explicit. Alloriginal firstcohort files/timeouthistory remain;
+  no accepted partialfine result or missingpeak is invented. Preregistered
+  externalbudget-only erratum yields fresh complete cohort with identicalcfg.
+- PASS(actualspecificdomain screen): extended11520-cell case numericalPASS,
+  205.376s/76,087,296B native sampledRSS. All8385nearfield points/8192cells match
+  under explicit mapping. Normalized apexCpchange6.4182013e-6 passes1e-5; this
+  oneQoI/two-domain result establishes no universal domain independence.
+- PASS(actualisolatedruntime build), FAIL(M6regression preserved): one planned
+  upstreamO3-default optimization contrast,267.870s/969,080,832B fullownedtree
+  sampledRSS/normal1. Only optimization/path differences across105options and
+  307commands;2626release and4442full-source files/originalprefix unchanged.
+  Nativearm64/SDK15.2/signature/help/cleanup verified. Unchanged2D shortgoldens
+  pass; M6 short stillmissesall4withsameprintedvalues. RawCSVbytes differ, so no
+  fullprecision equalityclaim. O2default retained, no extra longrun/flagsearch.
+- PASS(readonlyviewmodel/report): setup/execution/steadynumerical/experimental
+  states remain distinct; failedcase nevergreen, regressionPASS neverpasses
+  steadyquality, privatelytamperedcomparisonmetrics refused. First2DO3legacy
+  runnerstatus preserved with read-only scope-correctionaudit; currentrunner
+  separatessteady/regression. UItext carries retained failure reasons.
+  **BLOCKED/UNRUN(nativeGUI):** Macsessionlocked/CUAcgWindowNotFound. Ownedhost
+  closed and prefs restored. No nativepaneloperation is calledpassed. The exact
+  written gate requiresrecordedevidence; it doesnotadd an observedGUIsession.
+- PASS(actualpostprocess/retention):7realplots visuallyreviewed(4M6,3channel),
+  originaldisplay-onlyrender retained. Finalthree archives independentlyhashed:
+  M6 230files/77,080,646B; channel468files/81,920,365B; runtimecontrast194files/
+  59,511,381B. Both copiedchannelcohorts replay independently of originalpaths.
+  Buildproof31files/3,684,252B separatelyretained. No uploads/remoteexecution.
+- PASS(preservationafterrecovery): sourceproject/manifest/globalprefshashes and
+  modes unchanged. InitialstrictdeepFreeCADsignaturefails on144addedbytecode
+  caches only; diagnostics/cachebytes/hashes retained outsidebundle, no sealed
+  file/securitypolicy modified, freshstrictdeepcheck0. An intermediatepremature
+  PASSstatus was immediatelycorrected and retained in the before/afteraudit.
+  AllnativeCFD/build/plot ownedchildren freshlyclosed; oneheavyworker andnormal
+  pressure maintained. Measured140244-cell M6 fits the registered512MiB native
+  monitor onthisMac; no larger/viscous/aggregate-memory capability is inferred.
+
+Changed: host-independent quality/screens and reports, explicit hybridreader
+profiles/pyramidproof, isolated3D/channel adapters/workers, boundedworkspace
+registration, public pinned-runtime runner, read-onlyFreeCADpanel/command,
+pressurecomparison/plot/archive tools, meaningfultests and retained evidence.
+See [quality guide](cfd-quality.md), [gate evidence](evidence/prompt31-acceptance.json),
+[M6 archive](../examples/cfd-wing/README.md), [channel archive](../examples/cfd-channel/README.md)
+and [runtime comparison](../examples/cfd-runtime-comparison/README.md).
+
+Remaining limitations: M6regression causeunresolved, longdensityscreenFAIL,
+coarsechannelFAIL/refinementunavailable, nativeCFDpanelGUIobservationblocked.
+These remain visible and do not authorize validated CFD loads or aircraft
+qualification. **Next eligible:32 - Integrate structural analysis with a beam.**

@@ -1,0 +1,947 @@
+{
+  "schema_version": 1,
+  "kind": "measured_runtime_budget_candidate_erratum",
+  "created_utc": "2026-11-16T03:52:27.733424+00:00",
+  "effective_when": "Only after primary review, version2 source preservation and a separate registered adapter-contract3 commit before launching the new cohort. This document starts no engine.",
+  "scope": "Wall-clock deadline extension only for the independent small Euler channel study. Existing numerical failures, timeout and unavailable domain result remain preserved. No solver, compiler, runtime, physics, discretization or acceptance-tolerance tuning.",
+  "previous_registered_documents": {
+    "proposal.json": {
+      "sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5",
+      "bytes": 10333
+    },
+    "observation-budget-erratum.json": {
+      "sha256": "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c",
+      "bytes": 12042
+    },
+    "assessment-plan.json": {
+      "sha256": "80190c9a43da1bf028580e9e69016dec5330e6f646ca89cf6997ee06ee1525c0",
+      "bytes": 1638
+    }
+  },
+  "previous_cohort": {
+    "path": "tmp/prompt31/bump-study-01",
+    "registered_source_commit": "0486f81",
+    "state": "Stopped after finest baseline hit the overall host deadline; no complete four-level/domain study.",
+    "cases": [
+      {
+        "case": "stride-16",
+        "job_id": "39ecea65-69c1-447f-95b6-fad0e7633358",
+        "fingerprint": "874d611b551303507522c60680c899d3e643c0ea4979746d80ce4974679f5ca8",
+        "execution_state": "completed",
+        "overall_timeout_s": 120,
+        "accepted_result_present": true,
+        "accepted_analysis_present": true,
+        "numerical_status": "FAIL",
+        "density_final_log10RMS": -5.550837209,
+        "native_elapsed_s": 1.0020198749843985,
+        "sampled_native_peak_RSS_bytes": 8536064,
+        "native_final_monitor_present": true
+      },
+      {
+        "case": "stride-8",
+        "job_id": "0f5ccf47-5ba5-460b-89b6-ffbf82223c9b",
+        "fingerprint": "09cc2ce25482a7b260bc374a4d6f1911fe4d2dcb0ba683009b4367e349528f49",
+        "execution_state": "completed",
+        "overall_timeout_s": 120,
+        "accepted_result_present": true,
+        "accepted_analysis_present": true,
+        "numerical_status": "FAIL",
+        "density_final_log10RMS": -8.36128926,
+        "native_elapsed_s": 3.6000795839354396,
+        "sampled_native_peak_RSS_bytes": 10715136,
+        "native_final_monitor_present": true
+      },
+      {
+        "case": "stride-4",
+        "job_id": "fb92b002-cf3d-4f10-b6d2-e6851b2212d9",
+        "fingerprint": "ad9c74fa64fbfda14633c027d82998570c98bf4c3471f9992b8df688d82248e0",
+        "execution_state": "completed",
+        "overall_timeout_s": 120,
+        "accepted_result_present": true,
+        "accepted_analysis_present": true,
+        "numerical_status": "PASS",
+        "density_final_log10RMS": -12.67096106,
+        "native_elapsed_s": 32.36287358298432,
+        "sampled_native_peak_RSS_bytes": 21200896,
+        "native_final_monitor_present": true
+      },
+      {
+        "case": "stride-2",
+        "job_id": "36564d8f-56ba-43fe-923e-75eb3a2fa056",
+        "fingerprint": "67f362b82c68bf6711265ec057eda3d55b8f27b7768a7759732cd5f1be0cbe3b",
+        "execution_state": "timed_out",
+        "overall_timeout_s": 120,
+        "accepted_result_present": false,
+        "accepted_analysis_present": false,
+        "numerical_status": "UNAVAILABLE",
+        "density_final_log10RMS": null,
+        "native_elapsed_s": null,
+        "sampled_native_peak_RSS_bytes": null,
+        "native_final_monitor_present": false,
+        "partial_complete_history_rows": 1628,
+        "last_complete_history_iteration": 1627,
+        "native_peak_memory": "UNAVAILABLE: no final monitor; do not infer from another case",
+        "final_surface": "UNAVAILABLE: no accepted final output; any initial or partial work file is not a final solution",
+        "numerical_assessment": "UNAVAILABLE: incomplete fixed2000-row observation; partial values are not an accepted result"
+      }
+    ],
+    "domain_variant": "UNRUN in this cohort",
+    "preservation": "All original jobs, accepted failed/passed receipts, timeout record, raw partial history and source bytes remain untouched. Never accept or promote the partial fine result, invent a missing native monitor/peak or call the unrun domain case passed.",
+    "owned_process_status": "Primary freshly observed the owned native child absent after timeout. Saved PIDs are inert provenance and are not instructions to inspect/terminate a future process.",
+    "artifact_manifest": {
+      "assessment-plan.json": {
+        "bytes": 1638,
+        "sha256": "80190c9a43da1bf028580e9e69016dec5330e6f646ca89cf6997ee06ee1525c0"
+      },
+      "stride-16/capture/build-receipt.json": {
+        "bytes": 27509,
+        "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+      },
+      "stride-16/capture/geometry.json": {
+        "bytes": 648,
+        "sha256": "3abfa9814dd982b21c3e2b5b0edf773d10d9d46df4cad9c36e75b90903cabc53"
+      },
+      "stride-16/capture/mesh_channel.su2": {
+        "bytes": 8572,
+        "sha256": "40fb2f56dc511ef78959ac33aad8f15eb388f0a00699a789c0e07375a1d3817f"
+      },
+      "stride-16/capture/observation-budget-erratum.json": {
+        "bytes": 12042,
+        "sha256": "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c"
+      },
+      "stride-16/capture/proposal.json": {
+        "bytes": 10333,
+        "sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5"
+      },
+      "stride-16/capture/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-16/capture/source.cfg": {
+        "bytes": 6860,
+        "sha256": "7e1143964aaf38da2dd0c2f2bdc0cc25d9bcf3e794d82987283389886df20399"
+      },
+      "stride-16/capture/source_mesh.su2": {
+        "bytes": 2888639,
+        "sha256": "1a7eac64244f1e4206eae3eb2af48a41d614ace59b357026c5f9dd0f56b1271f"
+      },
+      "stride-16/execution-source/adapters--simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "stride-16/execution-source/adapters--su2.py.txt": {
+        "bytes": 12373,
+        "sha256": "ce9df285b78261c0a497a7fc83d39ae99e433fd13caa3f4e4d917644488a85f3"
+      },
+      "stride-16/execution-source/adapters--su2_bump.py.txt": {
+        "bytes": 12594,
+        "sha256": "721091b43f225f16b9b8046fe3a625c1da9008e3df56077eb43dbaa5a9580704"
+      },
+      "stride-16/execution-source/adapters--su2_bump_data.py.txt": {
+        "bytes": 18143,
+        "sha256": "2c4447f7788269191551d45613e724822f61f615eab78f8152e75b5487372e76"
+      },
+      "stride-16/execution-source/adapters--su2_data.py.txt": {
+        "bytes": 28161,
+        "sha256": "e2b907f6d664e3edf496215292aa2dc3d4c7fe29db8e607650b11e35709d157b"
+      },
+      "stride-16/execution-source/domain--cfd_quality.py.txt": {
+        "bytes": 15881,
+        "sha256": "7ff2d3ead51e599da8e29a92b9b15df205a8ddb70dae396f1e45e25201dccb9c"
+      },
+      "stride-16/execution-source/runner.py.txt": {
+        "bytes": 14961,
+        "sha256": "d87bb2f3e27d62984363504599d9c9740cb1a42f5925b5259e18d36560e98af4"
+      },
+      "stride-16/execution-source/workers--su2.py.txt": {
+        "bytes": 9511,
+        "sha256": "c3b5c0082b3bd701019d2d1b4cf739617f6393f104f3c5e7acb6a78bd1b4fbc1"
+      },
+      "stride-16/execution-source/workers--su2_bump.py.txt": {
+        "bytes": 13474,
+        "sha256": "6ecb22e21e1b7e7ee9b7036a8ec34134920b1df70ea8e8fd30fa825437957add"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/artifacts/history.csv": {
+        "bytes": 646323,
+        "sha256": "74312f4a072d37630e0866c44de2426fac8799f4de3d55b3f8a7c5a3afc15774"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/artifacts/mesh_channel.su2": {
+        "bytes": 8572,
+        "sha256": "40fb2f56dc511ef78959ac33aad8f15eb388f0a00699a789c0e07375a1d3817f"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/artifacts/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/artifacts/simulation-monitor.json": {
+        "bytes": 509,
+        "sha256": "2f40745ac5d2fd4cc8a8dc31bfe37fb5337919cde8ce1dfc47cb3bbeb8b10635"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/artifacts/solver-process.json": {
+        "bytes": 46,
+        "sha256": "426749d3d39d3c421de11465108ef177c87a714f0810c36e20a3ed958e58f828"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/artifacts/solver.log": {
+        "bytes": 147203,
+        "sha256": "cdb2d2aa878f09a4ccf49b99872f396b0e485700111490c19486e49e478aff2a"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/artifacts/su2-bump-results.json": {
+        "bytes": 10573,
+        "sha256": "d5e7ac145c21ca3fc4ea054097b302b648ab3718afe7d97eff790c9b495df474"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/artifacts/surface_flow.csv": {
+        "bytes": 4891,
+        "sha256": "3d9f0889457beb7877f7dc0843a3be30a9b4c59e6f44025edfc1dc9a7be92701"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/inputs/build-receipt.json": {
+        "bytes": 27509,
+        "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/inputs/geometry.json": {
+        "bytes": 648,
+        "sha256": "3abfa9814dd982b21c3e2b5b0edf773d10d9d46df4cad9c36e75b90903cabc53"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/inputs/mesh_channel.su2": {
+        "bytes": 8572,
+        "sha256": "40fb2f56dc511ef78959ac33aad8f15eb388f0a00699a789c0e07375a1d3817f"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/inputs/observation-budget-erratum.json": {
+        "bytes": 12042,
+        "sha256": "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/inputs/proposal.json": {
+        "bytes": 10333,
+        "sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/inputs/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/inputs/source.cfg": {
+        "bytes": 6860,
+        "sha256": "7e1143964aaf38da2dd0c2f2bdc0cc25d9bcf3e794d82987283389886df20399"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/inputs/source_mesh.su2": {
+        "bytes": 2888639,
+        "sha256": "1a7eac64244f1e4206eae3eb2af48a41d614ace59b357026c5f9dd0f56b1271f"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/record.json": {
+        "bytes": 8731,
+        "sha256": "b663b3f28bcb7460686bdbd6315cd95cebb5dfdfb90ee590e5359e050eebaa48"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/result.json": {
+        "bytes": 9767,
+        "sha256": "6638ba40cd6386ade051dc6ab685945534ddd99cf10f6423fc5eaa3859c8eca9"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/spec.json": {
+        "bytes": 7797,
+        "sha256": "baf4fc151428ecfa636ce85983baa0e9654a5fa955d7f8f25121e2ae447e3100"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/work/history.csv": {
+        "bytes": 646323,
+        "sha256": "74312f4a072d37630e0866c44de2426fac8799f4de3d55b3f8a7c5a3afc15774"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/work/mesh_channel.su2": {
+        "bytes": 8572,
+        "sha256": "40fb2f56dc511ef78959ac33aad8f15eb388f0a00699a789c0e07375a1d3817f"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/work/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/work/simulation-monitor.json": {
+        "bytes": 509,
+        "sha256": "2f40745ac5d2fd4cc8a8dc31bfe37fb5337919cde8ce1dfc47cb3bbeb8b10635"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "426749d3d39d3c421de11465108ef177c87a714f0810c36e20a3ed958e58f828"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/work/solver.log": {
+        "bytes": 147203,
+        "sha256": "cdb2d2aa878f09a4ccf49b99872f396b0e485700111490c19486e49e478aff2a"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/work/su2-bump-results.json": {
+        "bytes": 10573,
+        "sha256": "d5e7ac145c21ca3fc4ea054097b302b648ab3718afe7d97eff790c9b495df474"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/work/surface_flow.csv": {
+        "bytes": 4891,
+        "sha256": "3d9f0889457beb7877f7dc0843a3be30a9b4c59e6f44025edfc1dc9a7be92701"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/work/worker-result.json": {
+        "bytes": 1889,
+        "sha256": "333b39bf79d43b23c805e213b811943c42d7d68ef92faf83cd9f542caa25623e"
+      },
+      "stride-16/jobs/39ecea65-69c1-447f-95b6-fad0e7633358/worker.log": {
+        "bytes": 554,
+        "sha256": "b268d00e14c94daf6ba4a27a00b3d278de4f09cf5032213248fe8ce3d21d2d1a"
+      },
+      "stride-16/jobs/contexts.json": {
+        "bytes": 486,
+        "sha256": "5c4dc33604d5150e0f1305c717388e1de9fa1605f846d51c98ec32c7221b73da"
+      },
+      "stride-16/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "stride-16/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stride-16/run.json": {
+        "bytes": 2061,
+        "sha256": "6f02a804b7cd1cafc2a6bb4af7890f07c0faec3ae7ae3b31c8ad41655b5d4439"
+      },
+      "stride-2/capture/build-receipt.json": {
+        "bytes": 27509,
+        "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+      },
+      "stride-2/capture/geometry.json": {
+        "bytes": 648,
+        "sha256": "3abfa9814dd982b21c3e2b5b0edf773d10d9d46df4cad9c36e75b90903cabc53"
+      },
+      "stride-2/capture/mesh_channel.su2": {
+        "bytes": 582276,
+        "sha256": "49958339eddaa3e619a6674eb40aa7bb66e018aba36c964cdde6f2b09c5a7142"
+      },
+      "stride-2/capture/observation-budget-erratum.json": {
+        "bytes": 12042,
+        "sha256": "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c"
+      },
+      "stride-2/capture/proposal.json": {
+        "bytes": 10333,
+        "sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5"
+      },
+      "stride-2/capture/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-2/capture/source.cfg": {
+        "bytes": 6860,
+        "sha256": "7e1143964aaf38da2dd0c2f2bdc0cc25d9bcf3e794d82987283389886df20399"
+      },
+      "stride-2/capture/source_mesh.su2": {
+        "bytes": 2888639,
+        "sha256": "1a7eac64244f1e4206eae3eb2af48a41d614ace59b357026c5f9dd0f56b1271f"
+      },
+      "stride-2/execution-source/adapters--simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "stride-2/execution-source/adapters--su2.py.txt": {
+        "bytes": 12373,
+        "sha256": "ce9df285b78261c0a497a7fc83d39ae99e433fd13caa3f4e4d917644488a85f3"
+      },
+      "stride-2/execution-source/adapters--su2_bump.py.txt": {
+        "bytes": 12594,
+        "sha256": "721091b43f225f16b9b8046fe3a625c1da9008e3df56077eb43dbaa5a9580704"
+      },
+      "stride-2/execution-source/adapters--su2_bump_data.py.txt": {
+        "bytes": 18143,
+        "sha256": "2c4447f7788269191551d45613e724822f61f615eab78f8152e75b5487372e76"
+      },
+      "stride-2/execution-source/adapters--su2_data.py.txt": {
+        "bytes": 28161,
+        "sha256": "e2b907f6d664e3edf496215292aa2dc3d4c7fe29db8e607650b11e35709d157b"
+      },
+      "stride-2/execution-source/domain--cfd_quality.py.txt": {
+        "bytes": 15881,
+        "sha256": "7ff2d3ead51e599da8e29a92b9b15df205a8ddb70dae396f1e45e25201dccb9c"
+      },
+      "stride-2/execution-source/runner.py.txt": {
+        "bytes": 14961,
+        "sha256": "d87bb2f3e27d62984363504599d9c9740cb1a42f5925b5259e18d36560e98af4"
+      },
+      "stride-2/execution-source/workers--su2.py.txt": {
+        "bytes": 9511,
+        "sha256": "c3b5c0082b3bd701019d2d1b4cf739617f6393f104f3c5e7acb6a78bd1b4fbc1"
+      },
+      "stride-2/execution-source/workers--su2_bump.py.txt": {
+        "bytes": 13474,
+        "sha256": "6ecb22e21e1b7e7ee9b7036a8ec34134920b1df70ea8e8fd30fa825437957add"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/inputs/build-receipt.json": {
+        "bytes": 27509,
+        "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/inputs/geometry.json": {
+        "bytes": 648,
+        "sha256": "3abfa9814dd982b21c3e2b5b0edf773d10d9d46df4cad9c36e75b90903cabc53"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/inputs/mesh_channel.su2": {
+        "bytes": 582276,
+        "sha256": "49958339eddaa3e619a6674eb40aa7bb66e018aba36c964cdde6f2b09c5a7142"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/inputs/observation-budget-erratum.json": {
+        "bytes": 12042,
+        "sha256": "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/inputs/proposal.json": {
+        "bytes": 10333,
+        "sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/inputs/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/inputs/source.cfg": {
+        "bytes": 6860,
+        "sha256": "7e1143964aaf38da2dd0c2f2bdc0cc25d9bcf3e794d82987283389886df20399"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/inputs/source_mesh.su2": {
+        "bytes": 2888639,
+        "sha256": "1a7eac64244f1e4206eae3eb2af48a41d614ace59b357026c5f9dd0f56b1271f"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/record.json": {
+        "bytes": 9055,
+        "sha256": "d62f2536c9bc2c0d7a05cdd5868116615daa886be3892b2735147c24a2e6fdb6"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/spec.json": {
+        "bytes": 8382,
+        "sha256": "5734dbc98824b2b673b72a9a9c73dfb9bbcc6edaae747df85590dc514ec90312"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/work/history.csv": {
+        "bytes": 526167,
+        "sha256": "8b51da4be1dc9a0a0fee4d5c583f0fa2eb4dd80dbc8f714f738f5bccf77e7c2f"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/work/mesh_channel.su2": {
+        "bytes": 582276,
+        "sha256": "49958339eddaa3e619a6674eb40aa7bb66e018aba36c964cdde6f2b09c5a7142"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/work/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "186004e1ca18c1bfc5b53f60077cf047b342dd9b0f1277bea8b0ed5b39fc8fc2"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/work/solver.log": {
+        "bytes": 111212,
+        "sha256": "f2f64c9c02ff70b0d5ae4bc24254159e3ce1cf3e199926a39a9cea1aa635b750"
+      },
+      "stride-2/jobs/36564d8f-56ba-43fe-923e-75eb3a2fa056/worker.log": {
+        "bytes": 215,
+        "sha256": "ba2ab8dbdcc76595827a6829eaa1d4476c11798cfa069bebcdd63f0cd929afae"
+      },
+      "stride-2/jobs/contexts.json": {
+        "bytes": 486,
+        "sha256": "3eb1a2c4e849e12b71719391ae80d3d78ab9f0df9b34cbd820762a9f15e14e4c"
+      },
+      "stride-2/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "stride-2/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stride-2/run.json": {
+        "bytes": 2040,
+        "sha256": "b8e11063c620cd54c0dad71fa882c2a0100356231fa94aaa9115dc8d0565b191"
+      },
+      "stride-4/capture/build-receipt.json": {
+        "bytes": 27509,
+        "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+      },
+      "stride-4/capture/geometry.json": {
+        "bytes": 648,
+        "sha256": "3abfa9814dd982b21c3e2b5b0edf773d10d9d46df4cad9c36e75b90903cabc53"
+      },
+      "stride-4/capture/mesh_channel.su2": {
+        "bytes": 142439,
+        "sha256": "ed20f98231e153b199601f51b361a06380d1b55f747436e8bdc641bd345ed42b"
+      },
+      "stride-4/capture/observation-budget-erratum.json": {
+        "bytes": 12042,
+        "sha256": "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c"
+      },
+      "stride-4/capture/proposal.json": {
+        "bytes": 10333,
+        "sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5"
+      },
+      "stride-4/capture/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-4/capture/source.cfg": {
+        "bytes": 6860,
+        "sha256": "7e1143964aaf38da2dd0c2f2bdc0cc25d9bcf3e794d82987283389886df20399"
+      },
+      "stride-4/capture/source_mesh.su2": {
+        "bytes": 2888639,
+        "sha256": "1a7eac64244f1e4206eae3eb2af48a41d614ace59b357026c5f9dd0f56b1271f"
+      },
+      "stride-4/execution-source/adapters--simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "stride-4/execution-source/adapters--su2.py.txt": {
+        "bytes": 12373,
+        "sha256": "ce9df285b78261c0a497a7fc83d39ae99e433fd13caa3f4e4d917644488a85f3"
+      },
+      "stride-4/execution-source/adapters--su2_bump.py.txt": {
+        "bytes": 12594,
+        "sha256": "721091b43f225f16b9b8046fe3a625c1da9008e3df56077eb43dbaa5a9580704"
+      },
+      "stride-4/execution-source/adapters--su2_bump_data.py.txt": {
+        "bytes": 18143,
+        "sha256": "2c4447f7788269191551d45613e724822f61f615eab78f8152e75b5487372e76"
+      },
+      "stride-4/execution-source/adapters--su2_data.py.txt": {
+        "bytes": 28161,
+        "sha256": "e2b907f6d664e3edf496215292aa2dc3d4c7fe29db8e607650b11e35709d157b"
+      },
+      "stride-4/execution-source/domain--cfd_quality.py.txt": {
+        "bytes": 15881,
+        "sha256": "7ff2d3ead51e599da8e29a92b9b15df205a8ddb70dae396f1e45e25201dccb9c"
+      },
+      "stride-4/execution-source/runner.py.txt": {
+        "bytes": 14961,
+        "sha256": "d87bb2f3e27d62984363504599d9c9740cb1a42f5925b5259e18d36560e98af4"
+      },
+      "stride-4/execution-source/workers--su2.py.txt": {
+        "bytes": 9511,
+        "sha256": "c3b5c0082b3bd701019d2d1b4cf739617f6393f104f3c5e7acb6a78bd1b4fbc1"
+      },
+      "stride-4/execution-source/workers--su2_bump.py.txt": {
+        "bytes": 13474,
+        "sha256": "6ecb22e21e1b7e7ee9b7036a8ec34134920b1df70ea8e8fd30fa825437957add"
+      },
+      "stride-4/jobs/contexts.json": {
+        "bytes": 486,
+        "sha256": "35737c7fb044498572825c8e05bcf19d5dcc6cd84f9313b4ea729c5a6a43c5fc"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/artifacts/history.csv": {
+        "bytes": 646323,
+        "sha256": "72ff1453a12006d934b9375ddb625648203abd3eee5a0aeb944edc974394baa1"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/artifacts/mesh_channel.su2": {
+        "bytes": 142439,
+        "sha256": "ed20f98231e153b199601f51b361a06380d1b55f747436e8bdc641bd345ed42b"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/artifacts/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/artifacts/simulation-monitor.json": {
+        "bytes": 511,
+        "sha256": "264f8e72f43bc3d8b69a0f4028b0779b9653f462773dd6dc007693b0daf86ff7"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/artifacts/solver-process.json": {
+        "bytes": 46,
+        "sha256": "82eb6f943cbf7d5f99c4e880e2b77c4e4ea2f2548290d33d15dbf6101d242408"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/artifacts/solver.log": {
+        "bytes": 147988,
+        "sha256": "dc17ed1298ae36926d4ffbb4e0be2f884f00240291d28b03c179f0a86da19f4b"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/artifacts/su2-bump-results.json": {
+        "bytes": 10850,
+        "sha256": "09e25f6834fed61caf53ea394da148553690a43e99bdf8452fa2531edbd037bb"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/artifacts/surface_flow.csv": {
+        "bytes": 18321,
+        "sha256": "2f84ed5894f06f0cb3cad5e46d6f382db9a95bf4b4f08ecf48298076c2d2f5a7"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/inputs/build-receipt.json": {
+        "bytes": 27509,
+        "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/inputs/geometry.json": {
+        "bytes": 648,
+        "sha256": "3abfa9814dd982b21c3e2b5b0edf773d10d9d46df4cad9c36e75b90903cabc53"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/inputs/mesh_channel.su2": {
+        "bytes": 142439,
+        "sha256": "ed20f98231e153b199601f51b361a06380d1b55f747436e8bdc641bd345ed42b"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/inputs/observation-budget-erratum.json": {
+        "bytes": 12042,
+        "sha256": "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/inputs/proposal.json": {
+        "bytes": 10333,
+        "sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/inputs/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/inputs/source.cfg": {
+        "bytes": 6860,
+        "sha256": "7e1143964aaf38da2dd0c2f2bdc0cc25d9bcf3e794d82987283389886df20399"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/inputs/source_mesh.su2": {
+        "bytes": 2888639,
+        "sha256": "1a7eac64244f1e4206eae3eb2af48a41d614ace59b357026c5f9dd0f56b1271f"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/record.json": {
+        "bytes": 8986,
+        "sha256": "cf7aa46e5b5b114dd69131a4c619c9b45eed53ca4bdf25d4f8c110d47ef99b6a"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/result.json": {
+        "bytes": 10025,
+        "sha256": "9c9c546f8ad8ba614e13d3de9e4479dc099724379b7dca778d41c80d161a85bb"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/spec.json": {
+        "bytes": 8051,
+        "sha256": "207748f92988fcfa60ed174ca9d2ec2b74ab3822845c6ffe33a1ab50df526ba5"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/work/history.csv": {
+        "bytes": 646323,
+        "sha256": "72ff1453a12006d934b9375ddb625648203abd3eee5a0aeb944edc974394baa1"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/work/mesh_channel.su2": {
+        "bytes": 142439,
+        "sha256": "ed20f98231e153b199601f51b361a06380d1b55f747436e8bdc641bd345ed42b"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/work/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/work/simulation-monitor.json": {
+        "bytes": 511,
+        "sha256": "264f8e72f43bc3d8b69a0f4028b0779b9653f462773dd6dc007693b0daf86ff7"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "82eb6f943cbf7d5f99c4e880e2b77c4e4ea2f2548290d33d15dbf6101d242408"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/work/solver.log": {
+        "bytes": 147988,
+        "sha256": "dc17ed1298ae36926d4ffbb4e0be2f884f00240291d28b03c179f0a86da19f4b"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/work/su2-bump-results.json": {
+        "bytes": 10850,
+        "sha256": "09e25f6834fed61caf53ea394da148553690a43e99bdf8452fa2531edbd037bb"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/work/surface_flow.csv": {
+        "bytes": 18321,
+        "sha256": "2f84ed5894f06f0cb3cad5e46d6f382db9a95bf4b4f08ecf48298076c2d2f5a7"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/work/worker-result.json": {
+        "bytes": 1894,
+        "sha256": "27b59c9b6c5c8d1d33f790cd54f9e4d6fa53651271fff885e3bdc93d8b825e28"
+      },
+      "stride-4/jobs/fb92b002-cf3d-4f10-b6d2-e6851b2212d9/worker.log": {
+        "bytes": 554,
+        "sha256": "d94dc9c9c6fc8c75a33d9abc262c535c49c7613958fc0059344d96ff5be92414"
+      },
+      "stride-4/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "stride-4/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stride-4/run.json": {
+        "bytes": 2060,
+        "sha256": "13bcdd848eab851224812b481d6d312cd8eed9d215df401161623758b466a994"
+      },
+      "stride-8/capture/build-receipt.json": {
+        "bytes": 27509,
+        "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+      },
+      "stride-8/capture/geometry.json": {
+        "bytes": 648,
+        "sha256": "3abfa9814dd982b21c3e2b5b0edf773d10d9d46df4cad9c36e75b90903cabc53"
+      },
+      "stride-8/capture/mesh_channel.su2": {
+        "bytes": 34323,
+        "sha256": "71b70c8705b9cdc42773d7f12f3d616d45ce645898cc1bce000daafa0751b34c"
+      },
+      "stride-8/capture/observation-budget-erratum.json": {
+        "bytes": 12042,
+        "sha256": "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c"
+      },
+      "stride-8/capture/proposal.json": {
+        "bytes": 10333,
+        "sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5"
+      },
+      "stride-8/capture/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-8/capture/source.cfg": {
+        "bytes": 6860,
+        "sha256": "7e1143964aaf38da2dd0c2f2bdc0cc25d9bcf3e794d82987283389886df20399"
+      },
+      "stride-8/capture/source_mesh.su2": {
+        "bytes": 2888639,
+        "sha256": "1a7eac64244f1e4206eae3eb2af48a41d614ace59b357026c5f9dd0f56b1271f"
+      },
+      "stride-8/execution-source/adapters--simulation_process.py.txt": {
+        "bytes": 7970,
+        "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+      },
+      "stride-8/execution-source/adapters--su2.py.txt": {
+        "bytes": 12373,
+        "sha256": "ce9df285b78261c0a497a7fc83d39ae99e433fd13caa3f4e4d917644488a85f3"
+      },
+      "stride-8/execution-source/adapters--su2_bump.py.txt": {
+        "bytes": 12594,
+        "sha256": "721091b43f225f16b9b8046fe3a625c1da9008e3df56077eb43dbaa5a9580704"
+      },
+      "stride-8/execution-source/adapters--su2_bump_data.py.txt": {
+        "bytes": 18143,
+        "sha256": "2c4447f7788269191551d45613e724822f61f615eab78f8152e75b5487372e76"
+      },
+      "stride-8/execution-source/adapters--su2_data.py.txt": {
+        "bytes": 28161,
+        "sha256": "e2b907f6d664e3edf496215292aa2dc3d4c7fe29db8e607650b11e35709d157b"
+      },
+      "stride-8/execution-source/domain--cfd_quality.py.txt": {
+        "bytes": 15881,
+        "sha256": "7ff2d3ead51e599da8e29a92b9b15df205a8ddb70dae396f1e45e25201dccb9c"
+      },
+      "stride-8/execution-source/runner.py.txt": {
+        "bytes": 14961,
+        "sha256": "d87bb2f3e27d62984363504599d9c9740cb1a42f5925b5259e18d36560e98af4"
+      },
+      "stride-8/execution-source/workers--su2.py.txt": {
+        "bytes": 9511,
+        "sha256": "c3b5c0082b3bd701019d2d1b4cf739617f6393f104f3c5e7acb6a78bd1b4fbc1"
+      },
+      "stride-8/execution-source/workers--su2_bump.py.txt": {
+        "bytes": 13474,
+        "sha256": "6ecb22e21e1b7e7ee9b7036a8ec34134920b1df70ea8e8fd30fa825437957add"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/artifacts/history.csv": {
+        "bytes": 646323,
+        "sha256": "1d2f3fd1e33801218086ce026cae96e3c828f9f59ea3e6fef95fb1927882166a"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/artifacts/mesh_channel.su2": {
+        "bytes": 34323,
+        "sha256": "71b70c8705b9cdc42773d7f12f3d616d45ce645898cc1bce000daafa0751b34c"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/artifacts/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/artifacts/simulation-monitor.json": {
+        "bytes": 511,
+        "sha256": "525022d29dfea43e8edfc79f5687685d61dd100f696fa90a708431a5fe8f966e"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/artifacts/solver-process.json": {
+        "bytes": 46,
+        "sha256": "af3eb593fd9af6e5b4807e2541240572a9ec3830156789e52376b91eb082ca71"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/artifacts/solver.log": {
+        "bytes": 147206,
+        "sha256": "36a4af0d25f641f80ceb5a9535fabbde1476733d030d761800661e5f466a7698"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/artifacts/su2-bump-results.json": {
+        "bytes": 10658,
+        "sha256": "d52f6831f1982fe315545ba7206ddbcf8a5ed209e60d34fbbf0bac308505a7b2"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/artifacts/surface_flow.csv": {
+        "bytes": 9366,
+        "sha256": "702a7f781268842a566281f58c8a139f07547afae1c00ca505d4eb23eb9e9c5c"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/inputs/build-receipt.json": {
+        "bytes": 27509,
+        "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/inputs/geometry.json": {
+        "bytes": 648,
+        "sha256": "3abfa9814dd982b21c3e2b5b0edf773d10d9d46df4cad9c36e75b90903cabc53"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/inputs/mesh_channel.su2": {
+        "bytes": 34323,
+        "sha256": "71b70c8705b9cdc42773d7f12f3d616d45ce645898cc1bce000daafa0751b34c"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/inputs/observation-budget-erratum.json": {
+        "bytes": 12042,
+        "sha256": "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/inputs/proposal.json": {
+        "bytes": 10333,
+        "sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/inputs/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/inputs/source.cfg": {
+        "bytes": 6860,
+        "sha256": "7e1143964aaf38da2dd0c2f2bdc0cc25d9bcf3e794d82987283389886df20399"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/inputs/source_mesh.su2": {
+        "bytes": 2888639,
+        "sha256": "1a7eac64244f1e4206eae3eb2af48a41d614ace59b357026c5f9dd0f56b1271f"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/record.json": {
+        "bytes": 8817,
+        "sha256": "3540f39f479e3e3e7414ee70833007594fba02aa1074f92cf1b1039b3e129b64"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/result.json": {
+        "bytes": 9849,
+        "sha256": "0c83302751d7009404b47204d930656cceb3ec5e38887d185e5fa85fb8917abd"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/spec.json": {
+        "bytes": 7879,
+        "sha256": "9b04049fa522f518ae2437ba8602b51f9d7a2d4d2370edb04a4b208aa4bcb2fa"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/work/history.csv": {
+        "bytes": 646323,
+        "sha256": "1d2f3fd1e33801218086ce026cae96e3c828f9f59ea3e6fef95fb1927882166a"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/work/mesh_channel.su2": {
+        "bytes": 34323,
+        "sha256": "71b70c8705b9cdc42773d7f12f3d616d45ce645898cc1bce000daafa0751b34c"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/work/run.cfg": {
+        "bytes": 7122,
+        "sha256": "c82839929440466cdd6223474f240fd43bc26980d637662ae86717461dbef994"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/work/simulation-monitor.json": {
+        "bytes": 511,
+        "sha256": "525022d29dfea43e8edfc79f5687685d61dd100f696fa90a708431a5fe8f966e"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "af3eb593fd9af6e5b4807e2541240572a9ec3830156789e52376b91eb082ca71"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/work/solver.log": {
+        "bytes": 147206,
+        "sha256": "36a4af0d25f641f80ceb5a9535fabbde1476733d030d761800661e5f466a7698"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/work/su2-bump-results.json": {
+        "bytes": 10658,
+        "sha256": "d52f6831f1982fe315545ba7206ddbcf8a5ed209e60d34fbbf0bac308505a7b2"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/work/surface_flow.csv": {
+        "bytes": 9366,
+        "sha256": "702a7f781268842a566281f58c8a139f07547afae1c00ca505d4eb23eb9e9c5c"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/work/worker-result.json": {
+        "bytes": 1890,
+        "sha256": "20a40124a828f050fd93aa0ebd0267503e582c89cdc049e17866a267397f8c6c"
+      },
+      "stride-8/jobs/0f5ccf47-5ba5-460b-89b6-ffbf82223c9b/worker.log": {
+        "bytes": 554,
+        "sha256": "ead1c1736a31a7cbf3c82afce62ced49620762c8e873b4d05d17d0e1cd030403"
+      },
+      "stride-8/jobs/contexts.json": {
+        "bytes": 486,
+        "sha256": "6e03efae70c4fdf874aab87c4d7725fa92211349ee83bc7080f49e6a4fd3126f"
+      },
+      "stride-8/jobs/job-root.json": {
+        "bytes": 54,
+        "sha256": "0cf0f751228b054852430a6664d7a9a0614a45bf8f4f3cabc332953141da3e2c"
+      },
+      "stride-8/jobs/owner.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stride-8/run.json": {
+        "bytes": 2060,
+        "sha256": "3741aa44177e2e7c0d609f4e4e12ec41f30c6729d5078c95463320afb3cc80d2"
+      },
+      "study.json": {
+        "bytes": 40710,
+        "sha256": "de70672458dd0ce23c78e4a38819f3d9103b5004b5a65808cd588b0d9600af9c"
+      }
+    }
+  },
+  "selection_basis": {
+    "observed_partial_fine_complete_CSV_rows": 1628,
+    "observed_partial_fine_last_iteration": 1627,
+    "overall_host_deadline_s": 120,
+    "requested_fixed_rows": 2000,
+    "fine_linear_runtime_estimate_s": 147.42014742014743,
+    "fine_estimate_rounded_up_s": 148,
+    "domain_to_fine_cell_count_ratio": 1.40625,
+    "domain_linear_runtime_estimate_s": 207.3095823095823,
+    "domain_estimate_rounded_up_s": 208,
+    "proposed_native_timeout_s": 240,
+    "proposed_overall_timeout_s": 260,
+    "overall_margin_over_native_s": 20,
+    "qualification": "A rough capacity forecast from completed CSV row count and the old host deadline, not a guaranteed solver runtime or measured full-case completion time. CSV buffering, initialization, CFL/linear-solver behavior, geometry/domain size and system load can invalidate linear scaling. Missing final fine-stage monitoring means its actual native peak/resource summary is unavailable.",
+    "deadline_race": "Previously native and overall deadlines were both120s, so the host timeout could end the worker before its native monitor finally block wrote a final record. The separate260s parent versus240s native budget provides20s for bounded setup/postprocessing/cleanup; it does not guarantee monitoring on all external failures."
+  },
+  "protocol_change": {
+    "adapter_id": "su2.supplied_bump2d",
+    "previous_adapter_contract": "2",
+    "new_adapter_contract": "3",
+    "previous_native_timeout_s": 120,
+    "new_native_timeout_s": 240,
+    "previous_JobSpec_timeout_s": 120,
+    "new_JobSpec_timeout_s": 260,
+    "resource_policy_semantics": "JobSpec timeout_s is the overall parent deadline. Store native_timeout_s240 separately and pass that value, not the full260s JobSpec deadline, into run_monitored for the native solver.",
+    "solver_configuration_delta_from_contract2": "NONE: all run.cfg bytes must be identical for the same derived mesh filename/conditions; ITER2000 and CONV_STARTITER2000 remain unchanged.",
+    "new_required_reference_input": "runtime-budget-erratum.json",
+    "new_required_settings_pin": "runtime_budget_erratum_sha256",
+    "registration": "Pin this exact erratum hash and exact resource policy in every new contract3 JobSpec; reject missing/changed/rehashed unregistered budget input or older adapter contracts."
+  },
+  "fresh_controlled_cohort": {
+    "all_cases_new_jobs": true,
+    "cases": [
+      "stride16:128quads",
+      "stride8:512quads",
+      "stride4:2048quads",
+      "stride2:8192quads",
+      "stride2 extended-domain:11520quads"
+    ],
+    "common_metadata": "All five fresh jobs share the same contract3 implementation, approved time policy, original binary, scientific settings, fixed2000-row observation protocol and original assessment plan. Do not pool older contract2 jobs into the new cohort to manufacture common provenance.",
+    "execution_order": "One heavy native worker at a time. Run the same four refinement levels and controlled finest-grid domain variant; preserve any new failure and stop dependent conclusions.",
+    "old_numerical_failures": "The coarse levels already failed numerical criteria under a complete fixed budget. A time extension does not repair those failures or justify relabeling the old cases. New cases receive independent unchanged assessments; no all-pass or asymptotic/domain-independence result is promised."
+  },
+  "unchanged_controls": {
+    "native_binary_sha256": "2686b8064c02a4de21f67fe23f9a4b11a71cfb3d02a6801943bb809a370291b8",
+    "native_build_receipt_sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc",
+    "SU2_source_version": "8.6.0 native arm64 serial",
+    "optimization_or_runtime_change": "NONE. No O3 rebuild, compiler switch, MPI/OpenMP change, alternate binary or runtime substitution belongs to this candidate.",
+    "ITER": 2000,
+    "CONV_STARTITER": 2000,
+    "required_history_rows": 2000,
+    "required_screen_rows": 2000,
+    "iteration_ids": [
+      0,
+      1999
+    ],
+    "force_window_iteration_ids": [
+      1899,
+      1999
+    ],
+    "original_source_Euler_BC": "Total-inlet288.6K/102010Pa and static-outlet101300Pa; Euler/slip walls; same initial/referenceMach0.5 versus boundary-driven approximatelyMach0.1 distinction.",
+    "original_numerical_updates": "JST/GreenGauss/CFL adaptation/FGMRES/ILU/multigrid/implicit Euler remain exact source settings.",
+    "source_mesh_and_geometry": "Original source/configuration hashes, retained node coordinates, all four nested discretizations, same geometric diagnostics and26-strip0.5m domain extension each end.",
+    "density_final_log10RMS_max_inclusive": -10.0,
+    "force_fields": [
+      "CL",
+      "CD",
+      "CMz"
+    ],
+    "force_window_differences": 100,
+    "coefficient_normalization_floor": 0.1,
+    "mean_normalized_step_max_inclusive": 1e-06,
+    "normalized_window_range_max_inclusive": 0.0001,
+    "fixed_QoI": "Same final DIMENSIONAL signed Cp at original source point128; no Cp target fitting.",
+    "assessment_plan_sha256": "80190c9a43da1bf028580e9e69016dec5330e6f646ca89cf6997ee06ee1525c0",
+    "formal_order": 2.0,
+    "formal_order_tolerance": 0.5,
+    "minimum_resolved_Cp_difference": 1e-08,
+    "domain_normalized_change_limit": 1e-05,
+    "memory_stop_bytes": 536870912,
+    "workfile_limit_bytes": 8388608,
+    "serial_cpus": 1,
+    "pressure_required": 1,
+    "hard_OS_cap": false,
+    "one_heavy_worker": true,
+    "physical_validation": "not_validated",
+    "unavailable_or_failed_study_policy": "Incomplete/unconverged/uncontrolled cases cannot support grid extrapolation or a domain-insensitivity claim."
+  },
+  "data_dependence_statement": "This runtime candidate is intentionally informed by the first cohort timeout and throughput. It is not falsely described as chosen before all Bump data. Numerical thresholds and the prospective observation/assessment plans are unchanged; no partial fine Cp/force/density result is used as an accepted outcome or to tune a scientific tolerance.",
+  "version2_implementation_sha256": {
+    "src/aeroworkbench/adapters/su2_bump.py": "721091b43f225f16b9b8046fe3a625c1da9008e3df56077eb43dbaa5a9580704",
+    "src/aeroworkbench/adapters/su2_bump_data.py": "2c4447f7788269191551d45613e724822f61f615eab78f8152e75b5487372e76",
+    "src/aeroworkbench/workers/su2_bump.py": "6ecb22e21e1b7e7ee9b7036a8ec34134920b1df70ea8e8fd30fa825437957add",
+    "tests/test_su2_bump.py": "059b237eeac0eaa0003c71d6d1d807652a3e480c693c62c719ef8687c15135e6"
+  },
+  "outside_scope": "All M6 cases, stop settings and accepted files remain unchanged. The separate compiler feasibility review is read-only and is not authorization for a rebuild or another solver run.",
+  "no_engine_execution": "Document preparation and read-only saved metadata/history-index inspection only; no solver, mesher, GUI action, native rerun or active-process manipulation."
+}

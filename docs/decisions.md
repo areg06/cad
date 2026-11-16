@@ -1228,3 +1228,51 @@ dependencies, signature, help and cleanup before accepting a separate receipt.
 The prepared tooling starts no CFD. Only the unchanged2D21-row and3D11-row
 regressions are planned after runtime review; any longer run requires a separate
 capacity/result review. No compiler-flag search or tolerance change is planned.
+
+## 2026-11-16 - Close the registered optimization contrast without tuning
+
+The separately guarded O3 build verifies and its2D short comparison passes all
+four original goldens. Its M6 short comparison still fails all four original
+goldens with the same printed fields/errors as O2. Thus this registered profile
+change does not resolve the observed regression mismatch. Retain original and
+candidate binaries/receipts/raw cases; keep O2 as the default. Raw surface bytes
+and M6 history bytes differ, so do not claim complete numerical/bitwise equality
+or infer a general floating-point cause from printed-field agreement. Do not
+start a new long run or search more compiler flags to chase the target.
+
+The legacy2D accepted receipt's numerical pass refers to its short regression,
+while its separate steady assessment fails. Preserve the original O3 run.json
+and receipt, adding a read-only interpretation audit. Update the public runner
+to report steady quality and official regression independently; test the actual
+retained passing-regression/failed-steady fixture so it cannot yield a passing
+steady summary. Surface the retained failure reasons in the panel text too.
+
+## 2026-11-16 - Apply31's written evidence gate with separate unavailable UI check
+
+Page36's completion gate is numerical-quality evidence and a documented3D
+comparison recorded without overstating scope. It does not require all solver
+criteria to pass or an observed native GUI session. Assess that gate against the
+actual source-case executions, independent pressure comparison, controlled
+channel study and failure-safe tools; preserve every failed criterion. The body
+requires distinct states in UI/reports, supported by actual retained-data view-
+model checks. Keep the locked-session native panel observation explicitly
+BLOCKED/UNRUN; portable checks are not a native UI pass. This scoped gate
+interpretation does not change the earlier GUI blocker or numerical failures.
+
+## 2026-11-16 - Preserve generated vendor-cache additions and correct status
+
+Final31 strict deep FreeCAD verification initially exits1, listing144 added
+CPython313 __pycache__ files and no modified/missing sealed resources. Preserve
+the original diagnostic, file hashes/modes/timestamps and exact cache bytes in
+ignored quarantine; move only those listed additions while no native host is
+running. Do not re-sign or disable security checks. Fresh strict deep check
+exits0 afterward. Source project/manifest and global preference hashes/modes
+remain unchanged. Cache birthtimes are02:31:35-37UTC; a specific producing
+process is not established by that observation alone.
+
+An uncommitted orchestration record briefly wrote PASS before checking the
+actual signature exit code. Correct it immediately to the observed failure and
+retain that correction inside the final before/after evidence. Future status
+writes must be conditional on the observed exit code. Require the no-bytecode
+environment directly on owned native launches as well as bundled Python; a
+LaunchServices shell-variable assumption is insufficient evidence.

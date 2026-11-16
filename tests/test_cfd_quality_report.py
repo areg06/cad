@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from aeroworkbench.adapters.cfd_quality_report import describe_cfd, load_cfd_study
+from aeroworkbench.adapters.freecad.cfd_panel import _steady_text
 
 CASE = Path(__file__).resolve().parents[1] / "examples/su2-reference/convergence"
 
@@ -20,6 +21,10 @@ class CFDReportTests(unittest.TestCase):
         self.assertEqual(view["states"]["overall"], "FAIL")
         self.assertFalse(view["states"]["success_summary_allowed"])
         self.assertIn("2D", view["method"])
+        details = _steady_text(view["steady_assessment"])
+        self.assertTrue(view["steady_assessment"]["failures"])
+        for reason in view["steady_assessment"]["failures"]:
+            self.assertIn(reason, details)
 
     def test_corrupt_history_prevents_numeric_view_despite_complete_receipt(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "registered_utc": "2026-11-16T03:18:07.610714+00:00",
+  "Bump_CFD_runs_or_outputs_seen": 0,
+  "source_proposal_sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5",
+  "quantity": "Cp_apex",
+  "formal_order": 2.0,
+  "formal_order_qualification": "JST/linear geometricdiscretization nominal secondorder smoothcase, notobservedconvergenceclaim",
+  "order_tolerance": 0.5,
+  "minimum_Cp_difference": 1e-08,
+  "difference_floor_qualification": "Prospectiveprojectresolution screen, not an established bound oniterativeerror ormeasurementuncertainty",
+  "domain_normalized_change_limit": 1e-05,
+  "domain_normalization_floor": 0.1,
+  "domain_qualification": "Compare samefixedapexCp, withsame nearfieldnodes/cells underknownindextranslation, nottotalforceoverdifferentwalllength",
+  "control_checks": [
+    "samecapturedsourceconfig/geometrycontent/physicalinputs/referencequantities/solveridentity",
+    "sameimplementationhashmap/profilepolicies",
+    "exactsource-preservingnestedcoarseningwithmeasuredwallapproximation",
+    "domainbaselineandextendedcoordinate/connectivityequalityunderregistered26columntranslation"
+  ],
+  "h_proxy": "sqrt(fixednominal3m2/Nnearfield), ratios2bydefinition, not pointwiseuniform meshrefinement",
+  "extrapolation": "Require4convergedcontrolledlevels, resolvednonzeromonotonicdifferences, consistentpositiveorderswithin.5ofnominal2; refuseextrapolationwhenunavailable, oscillatory,unconvergedorunresolved. Conditionalleadingerror modelonly.",
+  "physical_validation": "not_validated",
+  "M6_scope": "Independent2Dchannelstudy, notM6grid/domainvalidation"
+}

@@ -188,3 +188,27 @@ bounded geometry-only Euler mesh, with no3D flow solve, viscous layer or larger
 workload memory claim. See [meshing workflow](meshing.md). Source project and
 global preferences remain byte-identical; strict FreeCAD signature passes after
 the three console source captures, with no added-bytecode relocation required.
+
+## Prompt31 bounded CFD observations
+
+The supplied3D M6 hybrid mesh has140244cells/38810points. Independent verification
+uses about355-358MB sampledRSS, releases its graph, then native serial CFD uses
+about362-366MB sampledRSS; its2000-row run takes533.454s. Native execution passes,
+but density-11.87599835 misses the fixed-12 screen and the original short
+regression remainsFAIL. See [CFD quality and comparison](cfd-quality.md).
+Four smaller channel meshes and a controlled extended domain complete serially;
+the largest11520-cell case takes205.376s/76,087,296B sampled nativeRSS. The two
+coarsest cases fail numerical checks; no GCI is claimed. Completed CFD pressure
+flags remain normal1. These are observed cases, not a whole-application cap or
+an inferred larger/viscous mesh budget.
+
+A separately planned O3-default release-optimization build is isolated at
+`.deps/su2-8.6.0-arm64-upstream-release/prefix`; the original O2 default is
+preserved. Same source/toolchain/features,105options and307compiler commands
+were compared, allowing only O2→O3 and output-path relocation. All2626 original
+release files and the full4442-file source inventory remain unchanged. Native
+compile267.870s/969,080,832B sampled full-tree peakRSS, normal1; signature/help/
+SDK15.2/arm64/cleanup and receipt pass. No aggregate application-memory cap is
+claimed. The unchanged2D short goldens pass; the3D short still fails with the
+same four printed values, so optimization change did not resolve that mismatch.
+The original runtime, failures and source-specific physical limits remain intact.

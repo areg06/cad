@@ -1,0 +1,188 @@
+{
+  "checks": {
+    "final_manifest_recheck": "PASS",
+    "focused_portable_tests": "10 PASS",
+    "ruff_check_and_format": "PASS",
+    "source_byte_preservation": "PASS"
+  },
+  "copied_cohorts_portable_replay": "PASS",
+  "created_utc": "2026-11-16T04:27:37.115755+00:00",
+  "first_render_preserved": {
+    "bytes": 78662586,
+    "display_only_changes": [
+      "full decimal Cp axis tick labels",
+      "title/caption spacing"
+    ],
+    "file_count": 448,
+    "hashes_unchanged_after_directory_move": true,
+    "inventory_sha256": "7c150baf3426d473985eafa8d81f17d163ac5b90b9e0efec35d609e06c54c8c8",
+    "path": "tmp/prompt31/channel-package-render-01",
+    "scientific_summaries_byte_identical": true
+  },
+  "kind": "actual read-only channel plot and archive verification",
+  "limitations": [
+    "Refinement FAIL/unconverged_level; no observed order, extrapolation or GCI",
+    "Two-domain PASS concerns the registered fixed-apex Cp only",
+    "Euler/slip offwall-node geometric diagnostics do not establish viscous y+ adequacy",
+    "Earlier timed-out partial fine data remains unaccepted; prior domain case UNRUN"
+  ],
+  "manifest": {
+    "bytes": 88969,
+    "sha256": "993b617586786b795f74049f0bbbcf134563744c1f684300a4a9b36eb1566163"
+  },
+  "native_solver_or_mesher_runs": 0,
+  "original_prior_all_189_files_unchanged": true,
+  "package": "examples/cfd-channel",
+  "package_bytes_including_manifest": 81920365,
+  "package_files_including_manifest": 468,
+  "plot_child": {
+    "fresh_absent": true,
+    "matplotlib": "3.11.2",
+    "metrics": {
+      "elapsed_s": 17.92111387499608,
+      "exit_code": 0,
+      "group": "inherits worker supervisor group",
+      "log_bytes": 63,
+      "max_sampled_footprint_bytes": 136446768,
+      "max_sampled_rss_bytes": 154730496,
+      "memory_hard_cap": false,
+      "memory_stop_threshold_bytes": 536870912,
+      "peak_basis": "process-wide child maximum; one solver child per production worker",
+      "pid": 66715,
+      "pressure_flags_seen": [
+        1
+      ],
+      "pressure_monitor": "Darwin sysctl dispatch flag",
+      "process_child_lifetime_max_rss_bytes": 157433856,
+      "status": "executed_not_yet_numerically_validated"
+    },
+    "pid": 66715,
+    "reaped": true,
+    "renderer": "Agg"
+  },
+  "provenance": {
+    "bytes": 136811,
+    "sha256": "33e42f7923ada88a7c2d77b8388b5aed7401dc526ae61f56bd4f981f88bf21c4"
+  },
+  "raw_archive_counts": {
+    "current": {
+      "bytes": 45661035,
+      "excluded_released_owner_locks": [
+        "stride-16/jobs/owner.lock",
+        "stride-2/jobs/owner.lock",
+        "stride-2-extended/jobs/owner.lock",
+        "stride-4/jobs/owner.lock",
+        "stride-8/jobs/owner.lock"
+      ],
+      "files": 257
+    },
+    "prior-1": {
+      "bytes": 32385945,
+      "excluded_released_owner_locks": [
+        "stride-16/jobs/owner.lock",
+        "stride-2/jobs/owner.lock",
+        "stride-4/jobs/owner.lock",
+        "stride-8/jobs/owner.lock"
+      ],
+      "files": 185
+    }
+  },
+  "raw_source_inventories_unchanged": true,
+  "reference_files_unchanged": true,
+  "render_monitor": "examples/cfd-channel/render-monitor/plot-run.json",
+  "schema_version": 1,
+  "scientific_states": {
+    "domain_nearfield_audit": {
+      "cells_compared": 8192,
+      "nearfield_cells_equal": true,
+      "nearfield_points_equal": true,
+      "node_ID_translation": "(old//129)*181+(old%129)+26",
+      "passed": true,
+      "points_compared": 8385
+    },
+    "domain_sensitivity": {
+      "cases": [
+        "stride-2",
+        "stride-2-extended"
+      ],
+      "classification": "controlled_domain_comparison",
+      "comparisons": [
+        {
+          "larger": "stride-2-extended",
+          "limit": 1e-05,
+          "normalized_change": 6.418201322494488e-06,
+          "quantity": "Cp_apex",
+          "smaller": "stride-2",
+          "status": "PASS"
+        }
+      ],
+      "normalization_floor": 0.1,
+      "physical_validation": "not_validated",
+      "status": "PASS"
+    },
+    "numerical": [
+      "FAIL",
+      "FAIL",
+      "PASS",
+      "PASS",
+      "PASS"
+    ],
+    "physical_validation": "not_validated",
+    "refinement": {
+      "absolute_GCI_fine": null,
+      "caveat": "Conditional equal-ratio leading-error model; no physical validation",
+      "classification": "unconverged_level",
+      "extrapolated_value": null,
+      "levels": [
+        "stride-2",
+        "stride-4",
+        "stride-8",
+        "stride-16"
+      ],
+      "observed_orders": [],
+      "physical_validation": "not_validated",
+      "relative_GCI_fine": null,
+      "status": "FAIL"
+    },
+    "success_summary_allowed": false
+  },
+  "script_sha256": "d1ce5156af0b95dfa380883442a8166bd2cded4bd6dd6ec7e8a2154de28e547d",
+  "status": "PASS",
+  "tests_sha256": "e4956e8c1a5102f9a4bd452d628b295149891ce2676188f693f66a61a00e563a",
+  "verification": {
+    "bytes": 6761,
+    "sha256": "faf139f3c0aa9860eb6842e5d1533340dcfce8ff9a5894558314ef555847bbe0"
+  },
+  "visual_checks": {
+    "channel-domain.png": {
+      "bytes": 66803,
+      "dimensions_px": [
+        1200,
+        750
+      ],
+      "method": "actual PNG viewed with view_image; labels legible, statuses retained, no clipping",
+      "sha256": "1d8e593c24910b143cc26fbf82deedb73b4f31a3d2e7675a84d8459c2f0cd04a",
+      "visual_inspection": "PASS"
+    },
+    "channel-history.png": {
+      "bytes": 293324,
+      "dimensions_px": [
+        2700,
+        1050
+      ],
+      "method": "actual PNG viewed with view_image; labels legible, statuses retained, no clipping",
+      "sha256": "efce7760d1bca3b8721583e18c13cc814bf719f010191a5815e8a2f0e4b09f5f",
+      "visual_inspection": "PASS"
+    },
+    "channel-refinement.png": {
+      "bytes": 90897,
+      "dimensions_px": [
+        1800,
+        750
+      ],
+      "method": "actual PNG viewed with view_image; labels legible, statuses retained, no clipping",
+      "sha256": "23c4d87c61c44c6e757c5ce9a9251a9dfaafd80a162371a1623460a9cd15a78e",
+      "visual_inspection": "PASS"
+    }
+  }
+}

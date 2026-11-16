@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "kind": "final static source checks after display and failure-text changes; no native execution",
+  "python_files": 204,
+  "freecad_macro_files": 36,
+  "syntax_target": "Python3.10 grammar",
+  "checks": [
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts",
+        "freecad"
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!"
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts",
+        "freecad"
+      ],
+      "exit_code": 0,
+      "output": "204 files already formatted"
+    }
+  ]
+}
