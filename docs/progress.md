@@ -2819,3 +2819,9 @@ zero new tests/native jobs/process queries/signals; private preferences remain
 excluded. See evidence/prompt34-acceptance.json and
 evidence/prompt34-artifacts-current.json. Overall34 remains **BLOCKED**;
 next eligible34.
+
+Checkpoint6e5b117 is committed with a clean working tree. Whitespace review
+passes for source/docs/evidence excluding six retained raw native `.log` files;
+the unfiltered check flags their original trailing blank line at EOF. Those
+logs remain byte-identical to execution evidence and are deliberately not
+normalized. This is an archive-format observation, not a native/test failure.
