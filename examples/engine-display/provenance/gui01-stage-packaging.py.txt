@@ -1,0 +1,94 @@
+"""I/O-only GUI01/automated evidence staging; no GUI02 access or final closure."""
+
+import importlib.util
+import json
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/engine-display"
+spec = importlib.util.spec_from_file_location("archive_io_helpers", ROOT / "tmp/prompt37/package_native09_stage.py")
+helpers = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(helpers)
+info, ordinary, walk, write = helpers.info, helpers.ordinary, helpers.walk, helpers.write
+
+
+def excluded(path):
+    reason = helpers.exclusion(path)
+    if reason:
+        return reason
+    if any(p == "python-userbase" or p.endswith("-python-userbase") for p in path.parts) and path.suffix != ".pth":
+        return "Generated scoped userbase content excluded except known90B hook source"
+    return None
+
+
+def main():
+    proof = OUT / "provenance/gui01-stage-copy-proof.json"
+    if proof.exists() or (OUT / "gui/gui-01").exists():
+        raise ValueError("Fresh GUI01 staging targets required")
+    previous = {p.relative_to(OUT).as_posix(): ordinary(info(p)) for p in walk(OUT)}
+    if len(previous) != 503 or sum(r["bytes"] for r in previous.values()) != 4302509:
+        raise ValueError("Previous503-file staging baseline changed")
+    initial = json.loads((OUT / "history/pre-final/inventory.json").read_text())
+    for name, expected in initial["files"].items():
+        if ordinary(info(OUT / name)) != expected:
+            raise ValueError("Initial177-file original changed")
+    native09 = json.loads((OUT / "attempts/native-09/run.json").read_text())
+    current_before = {name: ordinary(info(ROOT / name)) for name in native09["source_before"]}
+    if any(current_before[name]["sha256"] != digest for name, digest in native09["source_before"].items()):
+        raise ValueError("Current50-file native source fence changed")
+    gui = ROOT / "tmp/prompt37/gui-01"
+    transfers = [(p, Path("gui/gui-01") / p.relative_to(gui)) for p in walk(gui)]
+    names = [f"prompt37-portable-{n:02d}.json" for n in range(1, 7)]
+    names += [f"prompt37-444-core-{env}.json" for env in ("developer", "embedded", "worker")]
+    names += [f"prompt37-final-core-{env}.json" for env in ("developer", "embedded", "worker")]
+    names += ["prompt37-444-static.json", "prompt37-core-pre-native.json", "prompt37-domain-01.json", "prompt37-static-pre-native.json", "prompt37-final-static.json", "prompt37-matrix-summary.json", "prompt37-native-summary.json", "prompt37-native03-resource-stop.json", "prompt37-gui01-observation.json", "prompt37-gui01-vendor-restoration.json"]
+    transfers += [(ROOT / "docs/evidence" / name, Path("evidence/through-gui01") / name) for name in names]
+    before = {str(p.relative_to(ROOT)): {**helpers.metadata(p), "exclusion": excluded(p)} for p, _ in transfers}
+    summaries = {}
+    for name in names:
+        d = json.loads((ROOT / "docs/evidence" / name).read_text())
+        summaries[name] = {k: d[k] for k in ("status", "kind", "tests_run", "failures", "errors", "skipped") if k in d}
+    if summaries["prompt37-portable-05.json"]["status"] != "FAIL" or summaries["prompt37-portable-06.json"]["status"] != "PASS":
+        raise ValueError("Historical focused failure/success classification changed")
+    for env in ("developer", "embedded", "worker"):
+        if summaries[f"prompt37-444-core-{env}.json"]["tests_run"] != 444 or summaries[f"prompt37-final-core-{env}.json"]["tests_run"] != 447:
+            raise ValueError("Historical444/final447 matrix distinction changed")
+    restoration = json.loads((ROOT / "docs/evidence/prompt37-gui01-vendor-restoration.json").read_text())
+    if restoration["status"] != "PASS_RESTORED_AFTER_RECORDED_FAIL" or restoration["bytes"] != 2780 or not str(restoration["creator"]).lower().startswith("unknown"):
+        raise ValueError("Recorded GUI01 vendor failure/recovery attribution differs")
+    copied, omitted = [], []
+    for source, destination in transfers:
+        row = before[str(source.relative_to(ROOT))]
+        if row["exclusion"]:
+            omitted.append({"source": str(source.relative_to(ROOT)), **row})
+            continue
+        if source.suffix == ".pth" and (row["bytes"] != 90 or b"assembly_launch_v1" not in source.read_bytes()):
+            raise ValueError("Unexpected scoped hook source")
+        if source.suffix == ".py":
+            destination = Path(str(destination) + ".txt")
+        target = OUT / destination
+        if target.exists() or target.is_symlink():
+            raise ValueError("Existing archive files must stay immutable")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        if info(target) != {k: row[k] for k in ("bytes", "sha256", "mode", "entry_type")}:
+            raise ValueError("GUI/evidence byte/mode copy mismatch")
+        copied.append({"source": str(source.relative_to(ROOT)), "destination": str(destination), **row})
+    after = {name: {**helpers.metadata(ROOT / name), "exclusion": excluded(ROOT / name)} for name in before}
+    current_after = {name: ordinary(info(ROOT / name)) for name in current_before}
+    if before != after or current_before != current_after:
+        raise ValueError("Closed evidence/source changed during copying")
+    for name, expected in previous.items():
+        if ordinary(info(OUT / name)) != expected:
+            raise ValueError("Previous503-file archive changed")
+    write(proof, {"schema_version": 1, "status": "STAGED_PARTIAL_GUI01_AUTOMATED_EVIDENCE", "task37_gate": "PENDING remaining actualGUI acceptance/preservation", "previous503files_before": previous, "previous503files_preserved_exact_bytes_modes": True, "initial177files_preserved_exact_bytes_modes": True, "source_before": before, "source_after": after, "copies": copied, "excluded_metadata_only": omitted, "current50sources_before": current_before, "current50sources_after": current_after, "evidence_summaries": summaries, "GUI01_interpretation": "Partial manual sample visual/edit/save/close/public-reopen PASS; explodedUNVERIFIED, freshGUIcreation/exportUIUNRUN afterpressure2. OwnednormalQuit/absence/exactprefs retained as recorded observations, not new packaging queries.", "vendor_interpretation": "OriginalsealFAIL and one unlisted2780B ASCIIpyc addition are retained as observations. Root preserved it outsidebundle, removed only that addition, CodeResources remainedunchanged and seal0restored. CreatorUNKNOWN. Quarantinedpyc bytes not selected/copied.", "GUI02_accessed": False, "full447_matrix_is_distinct_from_historical444_and_failedfocused05": True, "shared_io_helper": ordinary(info(ROOT / "tmp/prompt37/package_native09_stage.py")), "privacy": "Allcfg/private backups/pyc/caches/links excluded; no quarantinedbytecode bytes copied", "packaging_tests": 0, "packaging_replays": 0, "packaging_calculations": 0, "packaging_native_actions": 0, "packaging_apps": 0, "packaging_process_queries": 0, "packaging_process_signals": 0})
+    shutil.copy2(__file__, OUT / "provenance/gui01-stage-packaging.py.txt")
+    files = list(walk(OUT)); total = sum(p.stat().st_size for p in files)
+    if len(files) > 2048 or total > 64 * 1024 * 1024:
+        raise ValueError("Staged archive exceeds bounds")
+    print(json.dumps({"status": "STAGED_PARTIAL_GUI01_AUTOMATED_EVIDENCE", "files_current": len(files), "bytes_current": total, "copied_files_added": len(copied), "excluded_files": len(omitted), "original503_preserved": True, "stage_proof_sha256": info(proof)["sha256"], "GUI02_accessed": False, "new_native_actions": 0, "tests": 0}))
+
+
+if __name__ == "__main__":
+    main()

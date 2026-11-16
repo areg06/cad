@@ -1,0 +1,90 @@
+{
+  "archive": "examples/engine-display; final bounded inventory/receipt recorded separately",
+  "engine_family": "UNRESOLVED",
+  "evidence_sha256": {
+    "docs/evidence/prompt37-final-core-developer.json": "2d7d68a08f2772010ccea6e5bcf32acd8f0fdcb5c57ddacf666bc25087cc3b0e",
+    "docs/evidence/prompt37-final-core-embedded.json": "d6b9028af70f5b4bddc9051f17011fd86d8b321875bdd6bf9786e761af6be6f4",
+    "docs/evidence/prompt37-final-core-worker.json": "e4dddf3914b2e69e1e3ca7b573e2f0e7d0e4841e58dbbf15eeffa35e14aeabb9",
+    "docs/evidence/prompt37-final-preservation.json": "f3b4c88fc831ffc518912b60b5e454999078ffe0733811b65e642a60610dca37",
+    "docs/evidence/prompt37-final-static.json": "f7eda7336ed8ecbfd2df166f7e5b980880b0da2511013d3c926240ceef556103",
+    "docs/evidence/prompt37-gui01-observation.json": "f7cff40bbca28d5686e02eb467f3a0576a672bf2cf0d52696b104f51b840e9d8",
+    "docs/evidence/prompt37-gui01-vendor-restoration.json": "c470137c1550edae0281a7e9b5c84f897fc00cfb6e825abbc6ecce4d2dfb0de1",
+    "docs/evidence/prompt37-gui02-observation.json": "457742d96bf5d0d9ce93b987fdc8a35f50ccf305bb52e272e7472cbcdacd75ed",
+    "docs/evidence/prompt37-gui02-vendor-restoration.json": "e4050572c6c07ed5ed7b187287dbce213f76854dbe913d19e428e547e3e1ee8c",
+    "docs/evidence/prompt37-matrix-summary.json": "4491f0bcc2d112f952ba27019fa68941c83258b516d8ede751f58cd6b7712beb",
+    "docs/evidence/prompt37-native-summary.json": "03269b2abf28e0d2007910658f1afe8e2beb6c5ad4c6155c58273da26e888e1d",
+    "docs/evidence/prompt37-portable-06.json": "f94f3c579f05d32618ceba796a034f0ecfe1b13a470fddf5b2e4b0aa1c1ba15a"
+  },
+  "focused_tests": 18,
+  "gate": "Editable illustrative display components and verified static print export work without operational-performance claims",
+  "implementation_commit": "ba8eb77",
+  "kind": "Actual native CAD console/API, separate actual manual GUI observations, portable/SYNTHETIC regression and read-only preservation",
+  "limitations": [
+    "Illustrative static display; engine family unresolved",
+    "Default masses missing; chosen verification density is not measured material",
+    "Canonical seven-pair pattern clearance check is not arbitrary-assembly certification",
+    "Demo printer profile; self-intersection/support/adhesion/physical fit/material strength unvalidated",
+    "No operational RPM/temperature/pressure/allowables/fatigue/manufacturing claim"
+  ],
+  "manual_GUI": {
+    "GUI01": "Visible sample; public count/dimension/rotor edit; SaveAs, close and fresh Open preserve values/revision; exploded completion unverified at that attempt",
+    "GUI02": "Fresh public Create/SaveAs, verified static3MF export receipt matching actual file, separate visible derived exploded document with source retained",
+    "closure": "Both owned hosts/documents close normally; exact original preferences retained",
+    "image_evidence": "CUA screenshots inspected but not saved; manual observations only",
+    "resources": "Model work paused at actual2; export/exploded run after actual1"
+  },
+  "native": "native09 all three fresh phases PASS including legacyZ/X recipes, solids/properties/clearances/transforms, mass completeness, count identity, editing/stale/drift/invalid-child negatives, derived copy, save/reopen and actual3MF",
+  "next_eligible_prompt": 38,
+  "physical_validation": "not_validated",
+  "portable_matrix": [
+    {
+      "elapsed_s": 41.75528733304236,
+      "errors": 0,
+      "evidence_sha256": "2d7d68a08f2772010ccea6e5bcf32acd8f0fdcb5c57ddacf666bc25087cc3b0e",
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "developer",
+      "skipped": 0,
+      "tests_run": 447
+    },
+    {
+      "elapsed_s": 40.71882874995936,
+      "errors": 0,
+      "evidence_sha256": "d6b9028af70f5b4bddc9051f17011fd86d8b321875bdd6bf9786e761af6be6f4",
+      "failures": 0,
+      "python": "3.13.18",
+      "runtime": "embedded",
+      "skipped": 0,
+      "tests_run": 447
+    },
+    {
+      "elapsed_s": 41.923599041067064,
+      "errors": 0,
+      "evidence_sha256": "e4dddf3914b2e69e1e3ca7b573e2f0e7d0e4841e58dbbf15eeffa35e14aeabb9",
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "worker",
+      "skipped": 0,
+      "tests_run": 447
+    }
+  ],
+  "prerequisite": {
+    "commit": "c9f6ab6",
+    "prompt": 36,
+    "status": "PASS"
+  },
+  "preservation": "Final50-file source fence, original preferences/release pair and known saved source pairs exact; final strict vendor seal0",
+  "prompt": 37,
+  "recorded_at_utc": "2026-11-16T21:10:25.771006+00:00",
+  "source_files_unchanged": 50,
+  "static": {
+    "grammar": "Python3.10",
+    "macros": 38,
+    "python_files": 258,
+    "ruff_format": "PASS",
+    "ruff_lint": "PASS",
+    "status": "PASS"
+  },
+  "status": "PASS",
+  "vendor_seal_qualification": "Both GUI closures initially FAIL one unlisted ASCII bytecode addition; exact additions preserved outside bundle and removed with unchanged manifest, strict seal0 restored. Creator unknown; no no-write/pre-site guarantee. Raw failures retained."
+}

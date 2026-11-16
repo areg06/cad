@@ -1,0 +1,27 @@
+{
+  "cause": "Native03 and05 see flag1 at initial preflight then2 before bootstrap; both correctly launch no host",
+  "change": "Up to30s idle after profile/signature preflight, repeatedly observe actual flag; launch only after observed1. Unknown/critical pressure refuses. Midrun warning still stops owned worker.",
+  "classification": "Resource block explicitly BLOCKED; original rawFAIL histories unchanged",
+  "deadline_qualification": "Per-phase wait counts in that phase elapsed/native timeout; initial driver idle also bounded30s. No native deadline increases and elapsed time never supplies approval/normality.",
+  "kind": "Bounded idle admission deferral, no model launch at warning pressure",
+  "latest_raw_record_sha256": "f997ca60b260f3937bd2c91df1f505527bab05d02ebff681f6550bd673f49c64",
+  "native_limits_unchanged": {
+    "disk_reserve_bytes": 536870912,
+    "heavy_jobs": 1,
+    "native_timeout_s": 120,
+    "pressure_required": 1,
+    "sampled_memory_stop_bytes": 536870912
+  },
+  "new_native_result": "UNRUN",
+  "no_numerical_target_or_tolerance_change": true,
+  "prelaunch_wait_s": 30,
+  "schema_version": 1,
+  "tests_required": [
+    "warning->normal actualflag sequence before Popen",
+    "deadline expired while warning never Popen"
+  ],
+  "wait_scopes": [
+    "driver preflight",
+    "each phase immediately before Popen"
+  ]
+}

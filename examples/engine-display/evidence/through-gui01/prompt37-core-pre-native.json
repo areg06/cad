@@ -1,0 +1,1795 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 42.51379958295729,
+  "tests_run": 444,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_aero_benchmarks.AeroBenchmarkTests.test_cambered_nominal_chord_is_not_its_coordinate_bounding_box",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aero_benchmarks.AeroBenchmarkTests.test_changed_criteria_refuse_before_creating_run_or_launching_worker",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aero_benchmarks.AeroBenchmarkTests.test_injected_SI_area_and_lift_sign_errors_are_detected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aero_benchmarks.AeroBenchmarkTests.test_missing_compatible_worker_is_pending_not_passed",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aero_benchmarks.AeroBenchmarkTests.test_missing_extra_nonfinite_and_invalid_tolerances_do_not_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aero_benchmarks.AeroBenchmarkTests.test_preregistered_existing_goldens_and_independent_raw_checks",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aero_benchmarks.AeroBenchmarkTests.test_print_quantum_failure_and_zero_reference_are_explicit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aerodynamics.AerodynamicTests.test_actual_exported_csv_matches_actual_native_brep_vertices",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aerodynamics.AerodynamicTests.test_actual_recorded_coefficients_loads_and_one_sample_qualification",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aerodynamics.AerodynamicTests.test_distribution_does_not_invent_a_missing_native_runtime",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aerodynamics.AerodynamicTests.test_incomplete_nonfinite_or_wrong_csv_inventory_refuses",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aerodynamics.AerodynamicTests.test_known_references_units_handedness_and_scope",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aerodynamics.AerodynamicTests.test_partial_misaligned_and_nonfinite_mandatory_results_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aerodynamics.AerodynamicTests.test_scale_mirror_and_native_reference_mismatch_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_aerodynamics.AerodynamicTests.test_small_explicit_analysis_manager_sequences_and_mesh_bounds",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil.AirfoilTests.test_0012_analytical_known_answers_and_trailing_edge",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil.AirfoilTests.test_cambered_four_digit_formula_and_generated_contour",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil.AirfoilTests.test_cosine_profile_symmetry_chord_order_winding_and_reproducibility",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil.AirfoilTests.test_import_preserves_source_and_only_changes_order_exact_duplicates",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil.AirfoilTests.test_malformed_formats_values_and_crossing_contours_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil.AirfoilTests.test_sampled_area_converges_to_independent_continuous_integral",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil_analysis.AirfoilAnalysisTests.test_actual_recorded_polar_coefficients_and_pressure",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil_analysis.AirfoilAnalysisTests.test_canonical_root_binding_checks_component_profile_and_physical_chord",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil_analysis.AirfoilAnalysisTests.test_dimensional_conditions_derive_and_cross_check_independent_relations",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil_analysis.AirfoilAnalysisTests.test_missing_inconsistent_nonfinite_or_unsupported_conditions_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil_analysis.AirfoilAnalysisTests.test_missing_points_stay_gaps_and_wrong_or_invalid_output_refuses",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil_analysis.AirfoilAnalysisTests.test_small_gradual_sequences_transition_and_explicit_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil_analysis.AirfoilAnalysisTests.test_solver_input_and_captured_provenance_cannot_disagree",
+      "status": "PASS"
+    },
+    {
+      "test": "test_airfoil_analysis.AirfoilAnalysisTests.test_source_capture_has_separate_physical_chord_and_normalized_coordinates",
+      "status": "PASS"
+    },
+    {
+      "test": "test_analysis_results.AnalysisResultsTests.test_corruption_incomplete_and_failed_execution_have_no_numeric_view",
+      "status": "PASS"
+    },
+    {
+      "test": "test_analysis_results.AnalysisResultsTests.test_current_stale_unknown_conflicting_and_restored_source",
+      "status": "PASS"
+    },
+    {
+      "test": "test_analysis_results.AnalysisResultsTests.test_discovery_never_recurses_and_has_a_hard_bound",
+      "status": "PASS"
+    },
+    {
+      "test": "test_analysis_results.AnalysisResultsTests.test_explicit_reference_conversion_keeps_raw_and_requires_same_origin",
+      "status": "PASS"
+    },
+    {
+      "test": "test_analysis_results.AnalysisResultsTests.test_links_and_oversized_metadata_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_analysis_results.AnalysisResultsTests.test_recorded_real_success_and_failed_points_are_distinct",
+      "status": "PASS"
+    },
+    {
+      "test": "test_analysis_results.AnalysisResultsTests.test_unknown_external_conventions_do_not_get_a_curve",
+      "status": "PASS"
+    },
+    {
+      "test": "test_analysis_results.AnalysisResultsTests.test_view_only_downsampling_preserves_extrema_bounds_and_gaps",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_child_isolation_disables_injected_servers_with_valid_transports",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_event_retention_bounds_and_redacts_named_credentials",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_generated_installed_schema_hashes_unchanged",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_new_cli_version_requires_revalidation_before_child_start",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_recorded_synthetic_frames_and_interrupted_completion",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_reject_malformed_nonfinite_duplicate_or_oversized_frame",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_child_exit_unblocks_pending_request",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_invalid_stream_unblocks_pending_request",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_timeout_no_automatic_replay_and_transport_remains_usable",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_unhandled_interactive_request_fails_closed",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.AssemblyIdentityTests.test_missing_mass_is_visible_and_never_an_implicit_zero",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.AssemblyIdentityTests.test_round_trip_preserves_editable_submodels_refs_transforms_and_sources",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.AssemblyIdentityTests.test_shared_definition_and_independent_clone_keep_instance_identity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.AssemblyIdentityTests.test_two_uniform_boxes_add_known_intrinsic_inertia_and_override",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.MassFixtureTests.test_cylinder_inertia_and_rigid_shape_bounds",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.MassFixtureTests.test_invalid_tensors_and_ambiguous_unsourced_mass_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.MassFixtureTests.test_rotated_corner_box_density_cg_and_both_tensor_origins",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly.MassFixtureTests.test_two_point_masses_have_independent_cg_products_and_parallel_axes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.AssemblyStoreTests.test_foreign_or_future_record_is_preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.AssemblyStoreTests.test_invalid_or_unsupported_native_archive_inventory_refuses",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.AssemblyStoreTests.test_native_archive_distinguishes_headless_from_explicit_gui_state",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.AssemblyStoreTests.test_synthetic_native_bytes_pair_roundtrip_backup_and_tamper_refusal",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.DemoAndFrameTests.test_demo_has_fresh_ids_shared_definitions_independent_clone_and_missing_mass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.DemoAndFrameTests.test_independent_frd_demo_subtotal_and_filled_mass_cg_tensor_expectations",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.DemoAndFrameTests.test_native_numeric_prototype_embedding_converts_frd_once",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.HostBoundaryTests.test_source_placeholder_is_not_valid_provenance_for_a_provided_mass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.HostBoundaryTests.test_warning_refuses_before_native_document_or_demo_creation_synthetic_host",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.HostBoundaryTests.test_worker_thread_cannot_mutate_native_prototype",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.NativeHarnessContractTests.test_plan_pins_sources_host_and_unchanged_resource_policy",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assembly_adapter.NativeHarnessContractTests.test_warning_preflight_records_blocked_without_host_profile_or_process",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_application_can_retain_configured_policy_without_invented_overrides",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_async_close_does_not_wait_for_a_pending_protocol_action",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_document_switch_or_stop_latches_until_new_scope",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_manual_revision_cannot_be_refreshed_into_existing_turn",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_one_time_approvals_preserve_installed_decisions",
+      "status": "PASS"
+    },
+    {
+      "test": "test_assistant.AssistantBoundaryTests.test_permissions_grant_only_requested_scope_and_cancel_unsupported_form",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_capture_binds_geometry_revision_material_units_and_trusted_budgets",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_dedicated_invalid_profile_never_publishes_even_if_native_returns_zero",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_nonzero_false_or_fractional_exit_cannot_publish_success",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_normal_admission_refuses_the_demonstrated_sampling_null_mesh",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_rehashed_missing_material_or_altered_geometry_is_not_silently_defaulted",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_synthetic_complete_outputs_remain_qualified_and_physical_unvalidated",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_adapter.BeamAdapterTests.test_weakened_policy_or_changed_implementation_is_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_actual_failed_first_parser_fixture_replays_without_promoting_job",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_all_documented_tables_and_consecutive_negative_fields_parse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_balanced_force_without_moment_and_wrong_displacement_cannot_be_green",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_fixed_physical_probes_are_interpolated_without_extrapolation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_missing_duplicate_or_nonfinite_output_cannot_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_observed_single_step_prologue_is_strict_not_ignored_text",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_data.BeamDataTests.test_swapped_gauss_coordinates_are_rejected_before_stress_mapping",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_changed_source_coordinates_or_connectivity_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_duplicate_records_unsupported_keywords_and_bad_bytes_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_equal_force_resultant_cannot_hide_changed_torsional_moment",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_field_overflow_and_alternative_element_wrapping_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_forged_fixed_or_tip_group_preserving_count_is_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_material_support_load_and_output_tampering_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_missing_material_mesh_or_incomplete_supports_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_native_twenty_column_width_and_truncated_exponents_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_nondecimal_source_geometry_retains_declared_input_rounding_bound",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_parsed_consistent_forces_have_both_signs_and_correct_moment",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_registered_levels_wrap_actual_connectivity_and_groups",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_input.BeamDeckTests.test_verifier_accepts_equivalent_field_spelling_without_generating",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_mesh.BeamMeshTests.test_face_weights_match_independent_quadrature_of_quadratic_basis",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_mesh.BeamMeshTests.test_gauss3_and4_are_not_corner3_and4",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_mesh.BeamMeshTests.test_malformed_or_boolean_identifiers_and_units_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_mesh.BeamMeshTests.test_moved_midnode_wrong_order_or_wrong_boundary_cannot_pass_counts",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_beam_mesh.BeamMeshTests.test_three_registered_geometries_share_shape_and_verified_groups",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.CaptureTests.test_feature_capture_provenance_and_changed_source_budget_or_deck_refusal",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.CaptureTests.test_separate_worker_results_preserve_synthetic_labels_and_explicit_units",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ModalFeatureTests.test_missing_duplicate_unknown_or_wrong_time_modal_data_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ModalFeatureTests.test_modal_deck_has_density_full_support_and_no_static_load_or_range_filter",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ModalFeatureTests.test_modal_native_grammar_complete_units_and_visual_amplitude_independence",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ModalFeatureTests.test_negative_zero_imaginary_modes_are_classified_and_never_dropped",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.RunnerTests.test_actual_native_fixtures_replay_without_launch_or_file_changes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.RunnerTests.test_execution_plan_must_pin_actual_sources_runner_protocols_and_budgets",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.RunnerTests.test_rehashed_cached_green_report_cannot_override_real_fields",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.RunnerTests.test_warning_pressure_cannot_capture_or_launch_native_worker",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ThermalFeatureTests.test_convergence_status_and_iterations_are_not_inferred_from_exit_zero",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ThermalFeatureTests.test_scalar_full_integration_patch_and_independent_heat_balance",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ThermalFeatureTests.test_thermal_incomplete_wrong_coordinates_duplicate_or_nonfinite_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ThermalFeatureTests.test_thermal_preflight_rejects_properties_dof_and_truncated_tokens",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_references.ThermalFeatureTests.test_wrong_flux_sign_reaction_and_interior_temperature_do_not_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_absolute_paths_and_valid_pins_required",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_alias_escape_with_matching_bytes_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_dependency_hash_change_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_executable_permission_and_symlink_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_identity_is_read_only_without_whole_app_admission",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_malformed_receipt_raises_value_error",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_missing_dependency_and_edge_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_receipt_pin_and_file_hash_change_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_recorded_image_escape_refused_even_if_repinned",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_semantic_probe_source_backend_thread_changes_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_runtime.CalculixRuntimeTests.test_synthetic_wrong_architecture_and_truncated_fat_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_wing.SyntheticNativeWingOutputTests.test_reaction_sign_error_missing_duplicate_or_nonfinite_DAT_refuses",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_wing.SyntheticNativeWingOutputTests.test_root_cload_is_subtracted_from_printed_RF_not_dropped",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_wing.WingInputTests.test_bad_mesh_orientation_sharing_units_and_clamp_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_wing.WingInputTests.test_mesh_affine_coverage_receiver_binding_and_native_deck_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "test": "test_calculix_wing.WingInputTests.test_native_deck_refuses_changed_load_units_material_and_boundary",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SectionGeometryTests.test_close_distinct_branches_are_unavailable_even_if_one_Cp_matches",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SectionGeometryTests.test_distinct_topology_ids_are_not_merged_by_coordinate_proximity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SectionGeometryTests.test_full_tap_location_overrides_wrong_plot_group_without_pressure_fit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SectionGeometryTests.test_linear_native_field_and_face_order_are_exact",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SectionGeometryTests.test_metrics_do_not_cancel_signed_errors_or_hide_missing_taps",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SectionGeometryTests.test_missing_x_coverage_and_bad_tap_geometry_never_extrapolate",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SectionGeometryTests.test_open_coplanar_or_x_reversing_sections_are_unavailable",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SectionGeometryTests.test_shared_le_endpoint_is_one_pressure_value",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SectionGeometryTests.test_source_vertex_snap_and_bad_native_point_coverage",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SourcePressureComparisonTests.test_accepted_manifest_tampering_is_rejected_without_writing_job",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SourcePressureComparisonTests.test_actual_source_geometry_and_experiment_with_invented_pressure_field",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SourcePressureComparisonTests.test_invalid_source_data_or_changed_thresholds_fail_without_comparison",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_pressure_comparison.SourcePressureComparisonTests.test_numerical_screen_pass_still_grants_no_physical_or_agreement_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality.CFDQualityTests.test_completed_execution_never_overrides_failed_or_missing_quality",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality.CFDQualityTests.test_divergence_earlier_in_run_cannot_be_hidden_by_final_value",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality.CFDQualityTests.test_domain_extent_effect_requires_converged_cases_and_verified_controls",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality.CFDQualityTests.test_exit_zero_and_small_residual_do_not_hide_force_oscillation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality.CFDQualityTests.test_four_known_quadratic_levels_recover_limit_with_positive_GCI",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality.CFDQualityTests.test_known_steady_signal_and_near_zero_coefficient_do_not_divide_by_zero",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality.CFDQualityTests.test_missing_samples_failed_execution_and_nonfinite_are_distinct",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality.CFDQualityTests.test_oscillation_unconverged_or_uncontrolled_grids_have_no_extrapolation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality.CFDQualityTests.test_policy_is_explicit_immutable_and_rejects_incoherent_fields",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality.CFDQualityTests.test_slow_drift_passes_small_steps_but_fails_registered_window_range",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality.CFDQualityTests.test_three_points_do_not_independently_establish_asymptotic_range",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality_report.CFDReportTests.test_actual_completed_but_nonconverged_fixture_cannot_get_green_summary",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality_report.CFDReportTests.test_corrupt_history_prevents_numeric_view_despite_complete_receipt",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_quality_report.CFDReportTests.test_same_bytes_through_link_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_runner.CFDRunnerTests.test_actual_short_regression_pass_does_not_pass_steady_cli_summary",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_runner.CFDRunnerTests.test_exact_domain_control_audit_detects_one_moved_nearfield_node",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cfd_runner.CFDRunnerTests.test_explicit_runtime_requires_all_pins_and_verifies_before_launch",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cli_evidence.CLIEvidenceTests.test_native_frames_extract_from_actual_mcp_result_shapes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cli_evidence.CLIEvidenceTests.test_retained_error_text_redacts_common_credentials",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.ProjectSchemaTests.test_missing_incompatible_or_unknown_external_declarations_fail",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.ProjectSchemaTests.test_nested_nonfinite_and_malformed_values_fail",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.ProjectSchemaTests.test_ranges_ids_revision_and_duplicate_component_rejection",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.ProjectSchemaTests.test_serialization_preserves_ids_parameters_transforms_and_references",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.ProjectSchemaTests.test_view_changes_do_not_change_geometry_revision",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.UnitsAndFramesTests.test_composed_rotation_has_independent_known_answer",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.UnitsAndFramesTests.test_coordinate_and_component_transform_round_trips",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.UnitsAndFramesTests.test_frame_axes_and_handedness",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.UnitsAndFramesTests.test_invalid_units_and_nonfinite_numbers",
+      "status": "PASS"
+    },
+    {
+      "test": "test_domain.UnitsAndFramesTests.test_known_unit_conversions_and_round_trips",
+      "status": "PASS"
+    },
+    {
+      "test": "test_editing_contracts.EditingContractTests.test_box_dimensions_are_finite_positive_and_bounded_mm",
+      "status": "PASS"
+    },
+    {
+      "test": "test_editing_contracts.EditingContractTests.test_edit_batch_requires_revision_and_typed_bounded_actions",
+      "status": "PASS"
+    },
+    {
+      "test": "test_editing_contracts.EditingContractTests.test_edit_never_accepts_unvalidated_parameters_or_host_names",
+      "status": "PASS"
+    },
+    {
+      "test": "test_editing_contracts.EditingContractTests.test_transaction_identity_and_cancelled_summary_are_request_scoped",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_cached_shape_cannot_hide_an_owned_recipe_error_SYNTHETIC",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_clearance_and_bounded_count_refusals_precede_native_geometry",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_commands_reject_implicit_operating_fields_and_bad_revision",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_default_pattern_wedge_radial_and_axial_clearance_proofs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_dimension_updates_preserve_supplied_mass_and_instance_override",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_independent_common_density_mass_and_symmetric_CG",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_manual_pose_or_definition_edit_cannot_be_silently_regenerated",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_pattern_ordinals_survive_count_edits_without_aliasing_new_definitions",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_sample_is_four_definitions_with_shared_vanes_and_missing_mass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_sleeve_has_independent_annular_volume_center_and_inertia",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_warning_pressure_stops_before_document_or_runtime_access_SYNTHETIC",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display_pipeline.DisplayHarnessTests.test_cleanup_query_failure_is_unknown_not_absence_SYNTHETIC",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display_pipeline.DisplayHarnessTests.test_engine_plan_binds_recipe_protocol_wrapper_and_unchanged_pressure",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display_pipeline.DisplayHarnessTests.test_primary_error_PID_and_vendor_check_survive_final_query_errors_SYNTHETIC",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display_pipeline.DisplayHarnessTests.test_started_PID_and_monitor_write_error_are_retained_SYNTHETIC",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.ExportContractTests.test_publish_has_ready_metadata_and_atomic_exclusive_or_confirmed_replace",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.ExportContractTests.test_settings_filename_and_overwrite_identity_validate",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.MeshValidationTests.test_binary_ascii_and_3mf_tetrahedron_scale_and_outward_volume",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.MeshValidationTests.test_malformed_units_transforms_indices_and_nonfinite_coordinates_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.MeshValidationTests.test_open_nonmanifold_duplicate_degenerate_and_orientation_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exports.MeshValidationTests.test_step_context_unit_resolves_references_not_incidental_unit_entities",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_import.FluidImportTests.test_count_caps_are_enforced_below_reader_resource_bounds",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_import.FluidImportTests.test_invalid_topology_is_rejected_before_any_approval_report",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_import.FluidImportTests.test_low_tet_quality_stays_fail_with_unchanged_boundary_and_volume",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_import.FluidImportTests.test_metadata_rejects_hash_source_units_frames_and_unknown_claims",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_import.FluidImportTests.test_nonplanar_farfield_face_fails_even_when_global_bounds_and_volume_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_import.FluidImportTests.test_synthetic_hollow_box_pass_is_geometric_read_only_and_snapshot_scoped",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_import.FluidImportTests.test_synthetic_prisms_are_ingested_but_not_promoted_or_called_layers",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_import.FluidImportTests.test_synthetic_pyramid_parser_support_does_not_expand_tet_import_approval",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_import.FluidImportTests.test_tiny_exterior_face_near_two_planes_is_ambiguous_and_fails",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_import.FluidImportTests.test_weakened_or_unrelated_acceptance_plan_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_import.FluidImportTests.test_wrong_declared_source_volume_is_reported_as_geometric_failure",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_explicit_native_prism_ordering_is_fixed_not_adaptive_repair",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_explicit_uppercase_wall_marker_preserves_names_and_spacing",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_folded_pyramid_rejected_despite_positive_volume_and_gauss_samples",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_pyramid_exact_volume_collapsed_apex_and_warped_base_flux",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_synthetic_boundary_coverage_duplicates_and_quad_order_are_strict",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_synthetic_disconnected_overlapping_nonmanifold_and_orphan_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_synthetic_folded_prism_is_rejected_between_positive_sample_planes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_synthetic_hybrid_prism_tet_face_incidence_is_conforming",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_synthetic_invalid_ids_cells_numeric_values_and_resource_bounds",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_synthetic_prism_analytic_jacobian_and_warped_quad_flux",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_synthetic_tetra_exact_volume_closure_normals_and_node_spacing",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_synthetic_wall_with_no_offwall_vertex_is_reported_without_yplus_claim",
+      "status": "PASS"
+    },
+    {
+      "test": "test_fluid_mesh.FluidMeshTests.test_synthetic_winding_is_diagnostic_and_expected_regions_are_explicit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh.GmshCaptureTests.test_global_extrema_do_not_prove_farfield_face_plane_membership",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh.GmshCaptureTests.test_optimizer_claim_requires_exact_bound_sidecars_and_requested_profile",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh.GmshCaptureTests.test_stopped_or_unknown_execution_refuses_before_reading_complete_outputs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh.GmshCaptureTests.test_synthetic_capture_roundtrip_and_changed_geometry_sidecar_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh.GmshCaptureTests.test_synthetic_case_plan_and_resources_cannot_be_changed_independently",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh.GmshCaptureTests.test_synthetic_completed_mesh_with_failed_geometry_retains_failed_result",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh.GmshCaptureTests.test_synthetic_false_chord_component_and_geometry_stamp_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh.GmshCaptureTests.test_synthetic_farfield_plane_classification_requires_all_six_and_wall",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh.GmshCaptureTests.test_synthetic_pinned_library_compatibility_link_escape_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh_netgen.GmshNetgenTests.test_recorded_baseline_old_settings_without_profile_still_verify",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh_netgen.GmshNetgenTests.test_recorded_candidate_cannot_use_fine_or_changed_caps",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh_netgen.GmshNetgenTests.test_recorded_registration_candidate_changes_only_netgen_option",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh_netgen.GmshNetgenTests.test_synthetic_signature_detects_coordinate_and_winding_change",
+      "status": "PASS"
+    },
+    {
+      "test": "test_gmsh_netgen.GmshNetgenTests.test_synthetic_signature_ignores_node_element_ids_and_triangle_cycles",
+      "status": "PASS"
+    },
+    {
+      "test": "test_import_boundaries.ImportBoundaryTests.test_all_packages_import_when_host_modules_are_forbidden",
+      "status": "PASS"
+    },
+    {
+      "test": "test_inspection_contracts.InspectionContractTests.test_malformed_identity_revision_and_intent_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_inspection_contracts.InspectionContractTests.test_structured_errors_and_unexpected_exception_redaction",
+      "status": "PASS"
+    },
+    {
+      "test": "test_inspection_contracts.InspectionContractTests.test_unknown_request_does_not_reach_backend",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_abrupt_manager_death_cleans_lease_and_restart_never_replays_running_job",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_actual_queue_duplicate_results_and_three_separate_validation_levels",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_cancel_timeout_descendant_cleanup_and_unrelated_process_survives",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_cancellation_at_publication_boundary_prevents_accepted_result",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_configured_venv_runtime_is_retained_through_supervisor_and_adapter",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_context_io_failure_is_fail_closed_and_same_context_can_resynchronize",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_crashes_partial_zero_exit_invalid_physical_claim_and_log_flood",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_geometry_settings_stale_running_results_and_queued_jobs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_inputs_are_snapshotted_and_artifact_tampering_refuses",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_numerical_failure_is_completed_execution_and_never_physical_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_only_trusted_adapter_registration_can_raise_workspace_budget",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_restart_preserves_queue_results_and_exclusive_owner",
+      "status": "PASS"
+    },
+    {
+      "test": "test_jobs.JobContractTests.test_strict_portable_provenance_roundtrip_and_content_identity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_asymmetric_section_conserves_all_three_nonzero_moments",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_constant_absolute_pressure_patch_nonmatching_grids_has_hand_totals",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_explicit_mirror_has_polar_force_axial_moment_and_no_implicit_doubling",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_force_moment_rotation_and_nonzero_origin_are_explicit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_gauge_reference_and_known_top_normal_produce_correct_force_sign",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_invalid_patch_overlap_receiver_coverage_and_duplicate_ids_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_schema_units_CFD_couples_and_missing_sample_arrays_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_section_exactly_on_receiver_edge_has_one_owner_not_double_force",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_sign_and_metre_millimetre_resultant_errors_cannot_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_source_and_receiver_roundtrip_preserve_provenance_and_units",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer.ConservativeTransferTests.test_stale_or_unmatched_geometry_refuses_before_transfer",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_native_fixture.ActualNativeLoadTransferTests.test_actual_fixed_node_loads_explain_raw_RF_and_corrected_support_difference",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_native_fixture.ActualNativeLoadTransferTests.test_actual_three_case_U_RF_replay_conserves_independent_hand_totals",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_expansion_requires_independently_replayed_pressure_pilot",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_finalization_error_preserves_primary_failure_and_final_record",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_native_plan_pins_implementation_references_and_resource_limits",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_pilot_resource_and_case_summary_bind_to_independent_accepted_replay",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_study_refuses_mixed_plan_cohorts_even_when_each_numeric_status_passes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.NativeRunnerGuardTests.test_warning_records_blocked_and_refuses_runtime_capture_or_process",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.TransferCaptureTests.test_all_three_registered_case_inputs_replay_with_complete_units_and_maps",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.TransferCaptureTests.test_changed_source_kind_mapping_and_SI_units_do_not_become_valid_from_rehash",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.TransferCaptureTests.test_loosened_resource_or_malformed_source_hash_refuses",
+      "status": "PASS"
+    },
+    {
+      "test": "test_load_transfer_pipeline.TransferCaptureTests.test_receiver_revised_geometry_refuses_even_with_updated_file_digest",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_bounds_strict_json_method_and_duplicate_request_guards",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_client_failure_keeps_mutation_attempt_identity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_draining_can_supply_running_cancellation_without_partial_replay",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_known_old_discovery_only_replaced_after_owner_is_dead",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_pending_timeout_and_running_uncertainty_have_different_meanings",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_real_private_socket_reply_permissions_timeout_disconnect_and_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_bridge.BridgeProtocolTests.test_unknown_endpoint_and_unowned_permissions_are_preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "test_meshing.MeshingDomainTests.test_asymmetric_bounding_box_reorders_extrema_after_rotation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_meshing.MeshingDomainTests.test_cad_mm_conversion_is_proper_rotation_and_explicit_si_scale",
+      "status": "PASS"
+    },
+    {
+      "test": "test_meshing.MeshingDomainTests.test_coarse_and_fine_plans_keep_slip_geometry_targets_separate_from_yplus",
+      "status": "PASS"
+    },
+    {
+      "test": "test_meshing.MeshingDomainTests.test_explicit_cf_spacing_is_first_node_distance_with_no_centroid_factor",
+      "status": "PASS"
+    },
+    {
+      "test": "test_meshing.MeshingDomainTests.test_explicit_spacing_rejects_overflow_and_underflow_results",
+      "status": "PASS"
+    },
+    {
+      "test": "test_meshing.MeshingDomainTests.test_small_source_geometry_counts_sizes_and_numeric_bounds_are_enforced",
+      "status": "PASS"
+    },
+    {
+      "test": "test_meshing.MeshingDomainTests.test_surface_json_roundtrip_preserves_identity_and_is_immutable",
+      "status": "PASS"
+    },
+    {
+      "test": "test_meshing.MeshingDomainTests.test_surface_rejects_changed_units_frames_identity_and_unknown_fields",
+      "status": "PASS"
+    },
+    {
+      "test": "test_meshing.MeshingDomainTests.test_synthetic_surface_measurements_must_be_self_consistent",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.DocumentedStaticReferenceTests.test_MIT_reference_never_acquires_missing_performance_inputs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.DocumentedStaticReferenceTests.test_mit_source_dimensional_derivatives_and_independent_CG_moment_route",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.DocumentedStaticReferenceTests.test_neutral_unstable_and_outside_CG_queries_remain_distinct",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_available_CLmax_also_bounds_power_and_invalidates_it",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_declared_linear_power_and_efficiency_interpolation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_each_flow_coefficient_and_propulsion_bound_prevents_extrapolation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_independent_worked_force_and_power_example",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_insufficient_power_is_not_trim_or_feasibility_success",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_missing_inputs_remain_explicit_and_do_not_poison_independent_subset",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PerformanceFormulaTests.test_stall_needs_justified_aircraft_maximum_and_its_own_flow_range",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_capture_is_immutable_and_dependency_freshness_is_selective",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_changed_frozen_source_or_incomplete_record_is_not_accepted",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_geometry_digest_change_invalidates_even_with_same_revision_and_scalars",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_rehashed_wrong_result_does_not_pass_algebra_replay",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_saved_replay_and_declared_current_input_are_separate",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_source_change_during_evaluation_never_publishes_a_record",
+      "status": "PASS"
+    },
+    {
+      "test": "test_performance.PreliminaryBoundaryTests.test_units_frames_finiteness_provenance_and_scope_are_strict",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.PersistenceContractsTests.test_future_duplicate_nonfinite_or_unportable_manifests_reject",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.PersistenceContractsTests.test_manifest_roundtrip_preserves_parameters_identities_revision_and_reference",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.PersistenceContractsTests.test_semantic_quarter_chord_follows_parameters_and_never_reuses_face_index",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.SidecarIOTests.test_injected_replace_failure_keeps_head_and_valid_backup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.SidecarIOTests.test_invalid_previous_or_pre_replace_sync_failure_never_loses_head",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistence.SidecarIOTests.test_successful_atomic_update_preserves_last_good_manifest",
+      "status": "PASS"
+    },
+    {
+      "test": "test_plot_cfd_channel.ChannelArchiveTests.test_archive_only_route_never_imports_or_calls_Matplotlib",
+      "status": "PASS"
+    },
+    {
+      "test": "test_plot_cfd_channel.ChannelArchiveTests.test_archive_preserves_manifests_and_source_and_excludes_released_lock",
+      "status": "PASS"
+    },
+    {
+      "test": "test_plot_cfd_channel.ChannelArchiveTests.test_archive_refuses_linked_files",
+      "status": "PASS"
+    },
+    {
+      "test": "test_plot_cfd_channel.ChannelPlotPreparationTests.test_archived_runner_is_verified_without_requiring_current_CLI_identity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_plot_cfd_channel.ChannelPlotPreparationTests.test_cached_case_tampering_is_rejected_before_using_its_values",
+      "status": "PASS"
+    },
+    {
+      "test": "test_plot_cfd_channel.ChannelPlotPreparationTests.test_conditional_synthetic_order_and_domain_guard_do_not_grant_physical_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_plot_cfd_channel.ChannelPlotPreparationTests.test_failed_coarse_level_refuses_extrapolation_but_domain_is_independent",
+      "status": "PASS"
+    },
+    {
+      "test": "test_plot_cfd_channel.ChannelPlotPreparationTests.test_imports_are_portable_and_history_uses_named_inner_iteration",
+      "status": "PASS"
+    },
+    {
+      "test": "test_plot_cfd_channel.ChannelPlotPreparationTests.test_missing_cases_unresolved_difference_and_domain_failure_are_explicit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_plot_cfd_channel.ChannelPlotPreparationTests.test_unfinished_or_unregistered_study_is_refused_without_plotting",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_measurement_sheet_escapes_profile_text_and_has_no_invented_actuals",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_owned_synthetic_child_output_bound_and_cancellation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_requested_finite_trailing_edge_uses_smallest_section_chord",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_slicer_measurements_parse_observed_spacing_and_refuse_false_scale",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_unknown_printer_stays_demonstration_and_build_checks_are_dimensional",
+      "status": "PASS"
+    },
+    {
+      "test": "test_printing.PrintPlanningTests.test_unsupported_wing_invalid_splits_units_and_ranges_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_recipes.RecipeTests.test_fuselage_radial_and_normal_wall_are_distinct_on_taper",
+      "status": "PASS"
+    },
+    {
+      "test": "test_recipes.RecipeTests.test_plate_known_net_volume_and_clearance_rejections",
+      "status": "PASS"
+    },
+    {
+      "test": "test_recipes.RecipeTests.test_schema2_catalog_roundtrip_and_legacy_v1_preservation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_recipes.RecipeTests.test_unknown_fields_recipe_and_station_data_never_execute",
+      "status": "PASS"
+    },
+    {
+      "test": "test_remote_bundles.RemoteBundleTests.test_cancel_request_requires_worker_confirmation_and_owned_child_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_remote_bundles.RemoteBundleTests.test_existing_contract_round_trip_keeps_identity_and_explicit_fixture_origin",
+      "status": "PASS"
+    },
+    {
+      "test": "test_remote_bundles.RemoteBundleTests.test_injected_interrupted_record_is_not_replayed_or_claimed_stopped",
+      "status": "PASS"
+    },
+    {
+      "test": "test_remote_bundles.RemoteBundleTests.test_interrupted_transfer_resumes_verified_prefix_and_is_idempotent",
+      "status": "PASS"
+    },
+    {
+      "test": "test_remote_bundles.RemoteBundleTests.test_modified_partial_prefix_and_result_artifact_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_remote_bundles.RemoteBundleTests.test_queued_cancel_and_policy_cannot_authorize_paid_execution",
+      "status": "PASS"
+    },
+    {
+      "test": "test_remote_bundles.RemoteBundleTests.test_result_from_other_submission_and_linked_files_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_remote_bundles.RemoteBundleTests.test_status_is_read_only_idempotent_and_does_not_infer_remote_stop",
+      "status": "PASS"
+    },
+    {
+      "test": "test_rendering.RenderSceneTests.test_frame_axis_basis_and_camera_preserve_handedness",
+      "status": "PASS"
+    },
+    {
+      "test": "test_rendering.RenderSceneTests.test_glb_standard_chunks_decode_to_known_asymmetric_source_mm",
+      "status": "PASS"
+    },
+    {
+      "test": "test_rendering.RenderSceneTests.test_invalid_appearance_camera_ranges_and_inverted_mesh_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_rendering.RenderSceneTests.test_missing_blender_diagnostic_and_derived_retention_preserve_foreign_files",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.RecoveryFileTests.test_child_exit_before_atomic_head_replace_retains_valid_previous_file",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.RecoveryFileTests.test_failed_copy_does_not_publish_over_prior_record",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.RecoveryFileTests.test_generation_retention_hash_verification_fallback_and_foreign_preservation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.ResourceTests.test_estimate_busy_and_error_release_are_honest_soft_limits",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.ResourceTests.test_mesh_cache_lru_byte_limits_and_revision_release",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.ResourceTests.test_opt_in_log_bounds_sanitization_and_owned_handler_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.ResourceTests.test_own_process_metrics_label_scope_and_diagnostic_retention",
+      "status": "PASS"
+    },
+    {
+      "test": "test_runtime.ResourceTests.test_runtime_settings_validate_without_rewriting_input",
+      "status": "PASS"
+    },
+    {
+      "test": "test_simulation_process.SimulationProcessTests.test_deadline_and_rejected_output_cleanup_without_accepted_results",
+      "status": "PASS"
+    },
+    {
+      "test": "test_simulation_process.SimulationProcessTests.test_exit_zero_is_explicitly_not_a_numerical_validation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_simulation_process.SimulationProcessTests.test_injected_live_pressure_and_memory_threshold_stop_real_tiny_children",
+      "status": "PASS"
+    },
+    {
+      "test": "test_simulation_process.SimulationProcessTests.test_pressure_warning_preflight_never_starts_a_child",
+      "status": "PASS"
+    },
+    {
+      "test": "test_simulation_process.SimulationProcessTests.test_unavailable_monitor_refuses_instead_of_assuming_normal",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_expansion_gate_is_strict_and_missing_metrics_never_admit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_failed_or_unrun_positive_cannot_green_study",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_failed_worker_cause_retained_without_loading_missing_accepted_result",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_fresh_cleanup_queries_only_and_never_signals_persisted_pids",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_preflight_warning_cannot_call_capture_or_manager",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_prospective_plan_requires_explicit_hash_and_unchanged_gates",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_rehashed_cached_green_assessment_cannot_override_raw_dat",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_synthetic_raw_artifact_tamper_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_synthetic_saved_dat_reparsed_without_current_execution_source_guard",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_beam_runner.StructuralRunnerTests.test_v2_family_requires_pinned_erratum_and_v1_uses_frozen_original_levels",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_benchmarks.ReferenceTests.test_modal_root_units_scaling_and_density_requirement",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_benchmarks.ReferenceTests.test_thermal_has_no_stiffness_appearance_or_unsourced_temperature_curve",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structural_benchmarks.ReferenceTests.test_thermal_known_gradient_flux_and_reaction_signs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structures.BeamMechanicsTests.test_SI_solution_matches_independent_mm_N_hand_calculation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structures.BeamMechanicsTests.test_force_balance_alone_does_not_hide_missing_support_moment",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structures.BeamMechanicsTests.test_full_face_removes_rigid_modes_but_single_node_or_axial_only_does_not",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structures.BeamMechanicsTests.test_invalid_geometry_material_units_or_strength_allowable_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_structures.BeamMechanicsTests.test_static_density_independence_and_reversed_load_sign",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_acceptance_runner.Su2AcceptanceRunnerTests.test_actual_synthetic_child_cancel_and_deadline_require_cleanup_and_no_result",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_acceptance_runner.Su2AcceptanceRunnerTests.test_fast_completion_without_child_does_not_pass_a_stop_check",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_acceptance_runner.Su2AcceptanceRunnerTests.test_wrong_action_or_classification_and_reused_job_refuse_before_stop",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_adapter.Su2AdapterTests.test_capture_binds_exact_supplied_mesh_and_rejects_tampered_provenance",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_adapter.Su2AdapterTests.test_configuration_preserves_physics_and_refuses_modified_source",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_adapter.Su2AdapterTests.test_exit_zero_synthetic_outputs_keep_regression_and_convergence_distinct",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_adapter.Su2AdapterTests.test_injected_screen_divergence_and_nan_stop_actual_tiny_child",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_capture_has_distinct_adapter_and_immutable_physics_policy",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_exit_zero_full_budget_unconverged_fixture_never_green",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_exit_zero_incomplete_or_extra_observation_history_is_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_failure_preserves_traceback_without_breaking_worker_protocol",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_incomplete_screen_with_complete_history_is_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_injected_complete_outputs_produce_compact_contract_not_physical_pass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_missing_rehashed_or_weakened_runtime_budget_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_screen_history_disagreement_and_nonfinite_outputs_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_surface_uses_SI_pressure_signed_Cp_and_exact_native_node_coverage",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_v1_missing_or_rehashed_observation_erratum_cannot_be_accepted",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_work_byte_guard_rejects_oversized_outputs_without_engine",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpCaptureOutputTests.test_worker_native_deadline_is240_while_overall_deadline_is260",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_configuration_retains_total_inlet_and_only_registered_deltas",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_domain_extension_preserves_every_nearfield_cell_and_node",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_independent_quad_reader_rejects_folded_nonfinite_and_bad_coverage",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_official_source_and_registered_nested_geometry",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_source_substitution_and_nonregistered_mesh_choices_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_v2_only_solver_delta_from_frozen_v1_is_observation_start",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_bump.BumpSourceTests.test_v3_external_budget_change_preserves_actual_v2_run_cfg_bytes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_data.Su2DataTests.test_actual_supplied_inputs_identity_topology_and_exact_wall_geometry",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_data.Su2DataTests.test_config_is_single_line_unique_bounded_and_preserves_source_values",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_data.Su2DataTests.test_mesh_refuses_invalid_indices_cells_boundaries_and_bounds",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_data.Su2DataTests.test_mesh_refuses_multiple_closed_wall_cycles_even_when_edges_are_real",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_data.Su2DataTests.test_synthetic_convergence_requires_residual_stability_and_exit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_data.Su2DataTests.test_synthetic_history_rejects_missing_duplicate_and_nonfinite",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_data.Su2DataTests.test_synthetic_regression_uses_absolute_frozen_targets_and_exit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_data.Su2DataTests.test_synthetic_screen_selects_only_unique_native_iteration_last_four",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_data.Su2DataTests.test_synthetic_surface_matches_native_ids_print_precision_and_explicit_si",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_data.Su2DataTests.test_synthetic_surface_refuses_wrong_nodes_units_and_cp",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_native_fixture.Su2NativeFixtureTests.test_actual_1000iteration_exit_zero_keeps_all_four_convergence_failures",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_native_fixture.Su2NativeFixtureTests.test_actual_padded_history_complete_surface_and_unchanged_reference",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_native_fixture.Su2NativeFixtureTests.test_padding_support_still_refuses_duplicate_header_and_nonfinite_rows",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_wing_adapter.WingAdapterTests.test_complete_synthetic_result_keeps_regression_and_steady_separate",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_wing_adapter.WingAdapterTests.test_configuration_changes_only_registered_capture_and_iteration_keys",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_wing_adapter.WingAdapterTests.test_exact_capture_geometry_and_resource_binding",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_wing_adapter.WingAdapterTests.test_failed_stage_preserves_traceback_without_breaking_host_json",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_wing_adapter.WingAdapterTests.test_synthetic_long_stability_cannot_pass_with_unmet_density",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_wing_data.WingDataTests.test_actual_source_prefix_and_wall_extraction_is_not_graph_validation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_wing_data.WingDataTests.test_all_three_components_and_whole_wall_ids_required",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_wing_data.WingDataTests.test_freestream_velocity_one_scale_and_native_area_not_SI_q",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_wing_data.WingDataTests.test_history_3d_required_finite_contiguous_and_padding",
+      "status": "PASS"
+    },
+    {
+      "test": "test_su2_wing_data.WingDataTests.test_only_serial_release_targets_can_pass_and_not_convergence",
+      "status": "PASS"
+    },
+    {
+      "test": "test_terminal.TerminalBoundaryTests.test_close_signals_owned_session_and_preserves_unrelated_process",
+      "status": "PASS"
+    },
+    {
+      "test": "test_terminal.TerminalBoundaryTests.test_directory_spaces_resolved_without_shell_interpolation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_turn_context.TurnContextTests.test_atomic_turn_replacement_inactive_and_private_permissions",
+      "status": "PASS"
+    },
+    {
+      "test": "test_turn_context.TurnContextTests.test_untrusted_files_and_noncanonical_actors_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_ui_profile.UIProfileFilesTests.test_corrupt_backup_never_overwrites_current_preferences",
+      "status": "PASS"
+    },
+    {
+      "test": "test_ui_profile.UIProfileFilesTests.test_invalid_input_and_reused_state_preserve_existing_files",
+      "status": "PASS"
+    },
+    {
+      "test": "test_ui_profile.UIProfileFilesTests.test_restore_original_bytes_even_after_host_rewrites_test_profile",
+      "status": "PASS"
+    },
+    {
+      "test": "test_wing.WingStationTests.test_full_span_semispan_and_taper_stations",
+      "status": "PASS"
+    },
+    {
+      "test": "test_wing.WingStationTests.test_invalid_dimensions_and_unvalidated_commands_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_wing.WingStationTests.test_leading_edge_sweep_dihedral_and_quarter_chord_pitch",
+      "status": "PASS"
+    },
+    {
+      "test": "test_workbench_boundaries.WorkbenchBoundaryTests.test_install_remove_reinstall_only_owns_its_symlink",
+      "status": "PASS"
+    },
+    {
+      "test": "test_workbench_boundaries.WorkbenchBoundaryTests.test_installer_preserves_unowned_workbench",
+      "status": "PASS"
+    },
+    {
+      "test": "test_workbench_boundaries.WorkbenchBoundaryTests.test_worker_cannot_reach_host_operations",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

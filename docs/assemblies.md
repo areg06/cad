@@ -10,13 +10,18 @@ Next eligible prompt is35. Earlier failures below remain historical evidence.
 ## Model, identities and frames
 
 `AircraftAssembly` schema1 is separate from unchanged legacy `Project` schema2.
-Definitions contain editable box/cylinder parameters; physical instances have
+Definitions initially contain editable box/cylinder parameters; physical instances have
 their own UUIDs, roles and rigid poses and reference a definition UUID. Editing
 a shared definition affects its instances. Making independent creates a new
 definition while preserving the instance identity/pose. Both persist in native
 metadata and the `.awb-assembly.json` pair. Existing wing/MCP tools retain
 their legacy model scope; new assembly requests use the shared dispatcher/panel.
 This initial profile supports primitives, not arbitrary imported or baked wings.
+Prompt37 adds an X-axis sleeve backed by the existing mechanical sketch/revolution
+recipe, with annular volume/CG/inertia and explicit owned-feature validation.
+The generic editor shows length/outer radius/inner radius for this kind. The
+[static display branch](engine-display.md) adds its separate native checks;
+prompt34's original acceptance does not imply it tested this later extension.
 
 Domain coordinates are aircraft FRD (Xforward/Yright/Zdown), mm and degrees;
 active pose is Rz(yaw)Ry(pitch)Rx(roll). Boxes occupy0..L/0..W/0..H;

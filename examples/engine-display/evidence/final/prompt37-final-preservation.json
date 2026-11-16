@@ -1,0 +1,100 @@
+{
+  "GUI02_export": {
+    "bytes": 6794,
+    "file": "tmp/prompt37/gui-02/exports/static-display/STATIC_DISPLAY_CASING-ecf987db-aa63-4c0c-b1a4-14d83da313b9.3mf",
+    "mode": 384,
+    "sha256": "500b1d7844d3b22ac224e2951f2421dc9ef9801380153815a3753ba952dcfc63"
+  },
+  "GUI_seal_failures_and_restoration": [
+    "prompt37-gui01-vendor-restoration.json",
+    "prompt37-gui02-vendor-restoration.json"
+  ],
+  "owned_historical_PID_absence": [
+    {
+      "absent_at_check": true,
+      "historical_pid": 95502
+    },
+    {
+      "absent_at_check": true,
+      "historical_pid": 95505
+    },
+    {
+      "absent_at_check": true,
+      "historical_pid": 95508
+    },
+    {
+      "absent_at_check": true,
+      "historical_pid": 96605
+    },
+    {
+      "absent_at_check": true,
+      "historical_pid": 97217
+    }
+  ],
+  "physical_validation": "not_validated",
+  "preferences": {
+    "bytes": 17287,
+    "file": "/Users/aregkhachatryan/Library/Preferences/FreeCAD/v27-1/user.cfg",
+    "mode": 420,
+    "sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406"
+  },
+  "qualification": "Read-only final source/release/preferences/owned-PID checks after native09, final447 matrix and two closed manual GUI sessions; prior failures and exact targeted cache restorations retained. Does not assert every unrelated bundle extension absent.",
+  "recorded_at_utc": "2026-11-16T21:09:22.765881+00:00",
+  "release_pair": [
+    {
+      "bytes": 63943,
+      "file": "examples/release-v0.1/project/release.FCStd",
+      "mode": 420,
+      "sha256": "d8a79d2304f10fbbbf22ca4ff21bbfb6b01eb0b283d7990a4c1ea0a707fffe7c"
+    },
+    {
+      "bytes": 1557,
+      "file": "examples/release-v0.1/project/release.awb.json",
+      "mode": 384,
+      "sha256": "197d1dc4be3ed6abfc0a81a170b9d0c3208662d0754c9d1961d87e9188a3efa3"
+    }
+  ],
+  "source_code_commit": "ba8eb77",
+  "source_files_unchanged": 50,
+  "source_plan_sha256": "081a2672392805960b826e379703c27352fcd0b849eb9f92ff65ffd7bf67c27c",
+  "status": "PASS",
+  "strict_deep_vendor_seal_exit_code": 0,
+  "working_pairs": [
+    {
+      "bytes": 22301,
+      "file": "tmp/prompt37/native-09/static-display.FCStd",
+      "mode": 420,
+      "sha256": "6415ae3968c5875fd32a7535301e9a4e52a114701743de712b551678cdccca73"
+    },
+    {
+      "bytes": 8757,
+      "file": "tmp/prompt37/native-09/static-display.awb-assembly.json",
+      "mode": 384,
+      "sha256": "5cf6a11b69878b40f123e2d079e0a55dd5294b73b8a9ac5eb8ac897f98df0f6c"
+    },
+    {
+      "bytes": 57252,
+      "file": "tmp/prompt37/gui-01/gui-edited.FCStd",
+      "mode": 420,
+      "sha256": "f4a826bb6537bfe86711fff29d699b4a52faed89a291a644641e09ef7d28605f"
+    },
+    {
+      "bytes": 7785,
+      "file": "tmp/prompt37/gui-01/gui-edited.awb-assembly.json",
+      "mode": 384,
+      "sha256": "6f45e4c6a0aa72aa6ca413607c09cb4da70119293b485d2ab3335060b8dcb624"
+    },
+    {
+      "bytes": 57185,
+      "file": "tmp/prompt37/gui-02/fresh-display.FCStd",
+      "mode": 420,
+      "sha256": "299fa4cdd9d86dd81309f5d7fee0aef734814c21b25094d000fc0302749cd9b1"
+    },
+    {
+      "bytes": 7676,
+      "file": "tmp/prompt37/gui-02/fresh-display.awb-assembly.json",
+      "mode": 384,
+      "sha256": "eeb22bd8fd0532a7330415c2429a4df9ae2fe4c94ff2c395c98e2ed698f1414f"
+    }
+  ]
+}

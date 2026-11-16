@@ -1,0 +1,22 @@
+{
+  "GUI_additional_checks": [
+    "visibleaircraftafterpublicheadlessOpen",
+    "newGUIcreatedprototypesrender",
+    "savedGUI hiddeninstancevisibility survivesOpen withoutforcedresync"
+  ],
+  "actual_failure": "GUI02mass/edit/save/reopenPASS but blankviewport; AppLink.Visibilitytrue/GUIVisibilityfalse",
+  "cause": "Pinned Link.finishRestoring omits generic base App-to-GUI visibility resync for files lackingGuiDocument.xml",
+  "native_additional_checks": [
+    "allbaselineAppLinkVisibilitytrue inheadlesscreation/freshopen",
+    "display-only hiddeninstance remains hidden throughmassupdate/SaveAs/reopen andremainsincludedinphysicalmass"
+  ],
+  "numerical_conditions_expected_answers_tolerances_changed": false,
+  "original_native_fixture_selection_unchanged": true,
+  "physical_validation": "not_validated",
+  "proof": "view-restore/assembly-view-restore-proof.json",
+  "proof_sha256": "e7250dccf8c75325d86149071ce49f8fd296de64fb8156068c3d70747ba2923c",
+  "rejected_hypothesis": "App.Visibility defaultsfalse; actual source defaultstrue and nativeXMLtrue",
+  "repair": "After opening files withoutGuiDocument.xml, copy savedApp visibility to linkviews; preserve existingGUI saves and per-instance false values. Keep definitionshidden. Initialize newlycreatedGUI FeaturePythonProxy0.",
+  "schema_version": 1,
+  "status": "REGISTERED_BEFORE_CORRECTED_NATIVE_OR_GUI_EXECUTION"
+}

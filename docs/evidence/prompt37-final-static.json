@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts",
+        "freecad"
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts",
+        "freecad"
+      ],
+      "exit_code": 0,
+      "output": "258 files already formatted\n"
+    }
+  ],
+  "kind": "Scoped Python3.10 grammar/Ruff, source fence; no GUI/physical check",
+  "macros": 38,
+  "plan_sha256": "081a2672392805960b826e379703c27352fcd0b849eb9f92ff65ffd7bf67c27c",
+  "python_files": 258,
+  "source_files_unchanged": 50,
+  "status": "PASS"
+}

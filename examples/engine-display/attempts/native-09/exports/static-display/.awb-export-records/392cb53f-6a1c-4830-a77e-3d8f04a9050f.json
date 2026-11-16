@@ -1,0 +1,91 @@
+{
+  "assembly_id": "79dc6bb2-8173-4c9e-8e5f-875524e290e4",
+  "bytes": 6807,
+  "engine_family": null,
+  "file_units": "millimeter",
+  "filename": "STATIC_DISPLAY_CASING-55f273b7-72fd-4da5-8f19-a14804a04512.3mf",
+  "format": "3mf",
+  "geometry_revision_id": "51ebb22f-bd66-4e64-9de3-e4690e5f0300",
+  "host": {
+    "architecture": "arm64",
+    "freecad": "27.1.0",
+    "gui_up": false,
+    "python": "3.13.18",
+    "qt": "6.11.3"
+  },
+  "manufacturing_validated": false,
+  "model_length_unit": "mm",
+  "notice": "DISPLAY PROTOTYPE: illustrative dimensions, non-operating separate parts; engine family UNRESOLVED; no RPM, thermal/pressure ratings, allowables or fatigue data",
+  "part_definition_id": "eb0c6a9f-ae47-55d0-847a-04d23e9b5657",
+  "physical_fit_status": "PENDING",
+  "print_checks": {
+    "analytic_straight_radial_wall_mm": 2.0,
+    "build_fit": true,
+    "print_pose": "casing axis +Z, minimum bounds at zero",
+    "source_unchanged": true,
+    "supports_overhangs_adhesion": "not_assessed"
+  },
+  "print_profile": {
+    "build_volume_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "demonstration": true,
+    "layer_height_mm": 0.2,
+    "material": "PLA demonstration; no strength properties",
+    "minimum_feature_mm": 0.8,
+    "minimum_wall_mm": 0.8,
+    "name": "DEMONSTRATION \u2014 not your printer",
+    "nozzle_mm": 0.4,
+    "process": "FDM"
+  },
+  "purpose": "non_operating_static_display",
+  "schema_version": 1,
+  "settings": {
+    "angular_deflection_deg": 10.0,
+    "linear_deflection_mm": 0.1,
+    "step_file_unit": "mm",
+    "stl_encoding": "binary"
+  },
+  "sha256": "e5dea3fb5ba01151329f02908496459285dc808a2bb72bb4cf265fc68a703a05",
+  "source_BREP_sha256": "49da0f3e7ee78babfa00c673142d80e18ea63de6b181a319a084094394aecfa4",
+  "source_instance_id": "6afd8bd6-ecdf-5ebb-afda-5b3705379c38",
+  "source_submodel_sha256": "d9b7399488a9912878e5c24e31a2689e8daa7e2645feb45a4b58493fda12abef",
+  "verification": {
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        1.57772e-30
+      ],
+      [
+        64.0,
+        64.0,
+        44.0
+      ]
+    ],
+    "bounds_tolerance_mm": 0.2,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "dimensions_mm": [
+      64.0,
+      64.0,
+      44.0
+    ],
+    "duplicate_triangles": 0,
+    "exact_coordinate_welding": true,
+    "expected_components": 1,
+    "facets": 576,
+    "inconsistent_edges": 0,
+    "nonmanifold_edges": 0,
+    "open_edges": 0,
+    "passed": true,
+    "self_intersection_checked": false,
+    "signed_volumes_mm3": [
+      17118.771173662408
+    ],
+    "vertices": 288,
+    "volume_error_mm3": -21.758344323458005
+  }
+}

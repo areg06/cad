@@ -1,6 +1,6 @@
 # Static engine display prototype
 
-Prompt37 status: **PENDING native and actual UI acceptance**. Engine family is
+Prompt37 status: **PASS — native and actual UI checks complete**. Engine family is
 **UNRESOLVED**. The sample is deliberately illustrative, with no operating RPM,
 temperature/pressure ratings, material allowables or fatigue life. Separate
 display vanes and a printable casing establish no operational hardware.
@@ -93,7 +93,39 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B scripts/check_engine_display.py ru
 ```
 
 Portable tests cover annular mass properties, known display totals, count identity,
-invalid dimensions/clearances, manual-edit preservation and synthetic harness
-failures. Actual native default-Z/X recipes, negative dependency, edits,
-save/reopen and mesh export remain UNRUN at this checkpoint. Terra's actual UI
-review and physical checks are distinct; the latter remain unvalidated.
+invalid dimensions/clearances, manual-edit preservation, filesystem boundaries
+and synthetic harness failures.18focused checks pass. Native09 passes the full
+registered default-Z/X, negative-dependency/rollback, editing, count identity,
+mass, derived inspection, save/reopen and actual3MF checks on unchanged50sources.
+It also refuses an owned exports symlink without changing its target. Expected
+stale/manual-drift/profile refusals are separate negative checks.
+
+Native phases take.759/1.480/.651s, maximum sampled RSS157,663,232B, pressure1.
+These samples establish no larger-model or whole-application capacity. Exact
+preferences and strict vendor seal0 pass before/after; owned process/groups are
+freshly absent. See [native evidence](evidence/prompt37-native-summary.json).
+Earlier API-format failures, no-launch resource stops and a caller-hash refusal
+remain retained. Installed Revolution.Angle is float degrees; ExpressionEngine
+returns leading-dot named targets. Neither correction changes geometry targets.
+
+The final447-test matrix passes in all three selected Python environments, with
+zero errors, failures or skips; scoped258Python/38macros static checks pass.
+Terra manually observes the native sample, changes count/dimensions/placement,
+and saves/closes/reopens it through the public panel in GUI01. GUI02 creates a
+fresh default display, saves it, exports the casing, and opens a separate visible
+exploded inspection while retaining the source tab. Its measured export has
+576facets,64×64×40mm bounds and a matching receipt SHA256. CUA screenshots were
+inspected but not saved; these are manual observations, not retained image proof.
+
+Model work stops while actual pressure is2 and resumes only after observing1.
+Both GUI hosts close normally; preferences and the50-file source fence remain
+exact. Each GUI closure initially fails the strict seal on one unlisted ASCII
+bytecode addition. Its exact bytes/mode are preserved outside the bundle and only
+that addition removed; the unchanged vendor manifest and final strict seal0 are
+verified. The creator is unknown, and the startup hook establishes no general
+no-write guarantee. See [GUI01](evidence/prompt37-gui01-observation.json),
+[GUI02](evidence/prompt37-gui02-observation.json),
+[preservation](evidence/prompt37-final-preservation.json) and
+[acceptance](evidence/prompt37-acceptance.json). Physical fit, operation and
+material performance remain unvalidated. Prompt38 requires the user's engine
+family and intended use before dependent physics work.

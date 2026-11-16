@@ -1,0 +1,307 @@
+"""Live static-display geometry/commands; console evidence, not GUI or operation."""
+
+import hashlib
+import json
+import math
+import os
+import site
+import sys
+import traceback
+from dataclasses import replace
+from pathlib import Path
+
+initial_flag = sys.dont_write_bytecode
+hook = getattr(sys, "_awb_bytecode_hook", None)
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["AWB_WORK_DIR"])
+phase = os.environ["AWB_PHASE"]
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+sys.path.insert(0, str(root / "src"))
+report = {
+    "status": "FAIL", "kind": "actual native console/API static display",
+    "phase": phase, "pid": os.getpid(), "engine_family": None,
+    "physical_validation": "not_validated", "checks": [],
+    "initial_dont_write_bytecode": initial_flag, "scoped_hook_marker": hook,
+    "launch_userbase": os.environ.get("PYTHONUSERBASE"),
+    "actual_user_site": site.USER_SITE,
+}
+owned = []
+runtime = None
+
+
+def nearly(a, b, atol=1e-9, rtol=1e-8):
+    assert math.isclose(a, b, abs_tol=atol, rel_tol=rtol), (a, b, atol, rtol)
+
+
+try:
+    assert initial_flag and hook == "assembly_launch_v1"
+    assert str(site.USER_SITE).startswith(report["launch_userbase"] + os.sep)
+    import Part
+    import FreeCAD as App
+
+    from aeroworkbench.adapters.assembly_store import native_digest, sidecar_path
+    from aeroworkbench.adapters.freecad.assembly import validate_native, _world_shape
+    from aeroworkbench.adapters.freecad.engine_display import _parameters, _source_fingerprint
+    from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+    from aeroworkbench.adapters.freecad.recipes import validate_recipe
+    from aeroworkbench.adapters.freecad.service import create_dispatcher
+    from aeroworkbench.adapters.process_metrics import own_process_memory
+    from aeroworkbench.adapters.runtime_state import RuntimeSession
+    from aeroworkbench.commands.assembly import GetAssemblyState, UpdateAssembly, SaveAssembly, OpenAssembly
+    from aeroworkbench.commands.editing import ApplyEdits, CreateRecipe, EditRecipe
+    from aeroworkbench.commands.engine_display import CreateEngineDisplay, GetEngineDisplayState, UpdateEngineDisplay, ExportStaticDisplayCasing, InspectExplodedDisplay
+    from aeroworkbench.commands.inspection import GetProjectState
+    from aeroworkbench.domain.assembly import AircraftAssembly, MassInput
+    from aeroworkbench.domain.engine_display import EngineDisplayParameters, verify_display_pattern
+    from aeroworkbench.domain.export_validation import parse_mesh, check_mesh
+    from aeroworkbench.domain.frames import Transform
+    from aeroworkbench.domain.printing import PrinterProfile
+    from aeroworkbench.domain.recipes import RecipeComponent, SleeveRecipe
+    from aeroworkbench.domain.validation import new_id
+
+    assert not App.GuiUp
+    assert not App.listDocuments()
+    report["host"] = diagnostics()
+    report["memory_start"] = own_process_memory()
+    runtime = RuntimeSession(work / (phase + "-runtime"))
+    service = create_dispatcher(runtime=runtime)
+    # Authorized disposable fixture only: production dispatch intentionally hides
+    # arbitrary exception strings; retain the exact cause without retrying a command.
+    def observe_handler(name, handler):
+        def observed(request):
+            try:
+                return handler(request)
+            except BaseException as exc:
+                report.setdefault("command_failures", []).append({
+                    "command": name, "error_type": type(exc).__name__,
+                    "error": str(exc), "traceback": traceback.format_exc(),
+                    "native_observation": getattr(exc,"native_observation",None),
+                })
+                raise
+        return observed
+    service._handlers = {kind:(name,observe_handler(name,handler))
+        for kind,(name,handler) in service._handlers.items()}
+
+    def execute(request):
+        result = service.execute(request)
+        assert result.status == "ok", result.to_dict()
+        return result.data
+
+    def current():
+        return execute(GetEngineDisplayState())
+
+    def model():
+        return AircraftAssembly.from_dict(current().assembly)
+
+    def close(doc):
+        name = doc.Name
+        App.closeDocument(name)
+        if name in owned:
+            owned.remove(name)
+
+    def mass_native(doc, data, expected_volume, x_mm):
+        native_shapes = [_world_shape(o) for o in doc.AeroAssembly.Instances]
+        compound = Part.makeCompound(native_shapes)
+        nearly(compound.Volume, expected_volume, atol=1e-5)
+        nearly(data.mass_balance["total_mass_kg"], compound.Volume * 1e-6, atol=1e-13)
+        cg = compound.CenterOfGravity
+        for actual, expected in zip((cg.x,cg.y,cg.z), (x_mm,0,0)):
+            nearly(actual, expected, atol=1e-6)
+        for actual, expected in zip(data.mass_balance["center_of_gravity_m"], (x_mm*.001,0,0)):
+            nearly(actual, expected, atol=1e-12)
+        report.setdefault("native_mass_checks", []).append({
+            "volume_mm3": compound.Volume, "expected_volume_mm3": expected_volume,
+            "native_CG_CAD_mm": [cg.x,cg.y,cg.z],
+            "domain_mass_kg": data.mass_balance["total_mass_kg"],
+            "source": "Chosen uniform1000kg/m3 numerical verification density, not a measured material",
+        })
+
+    def export_case(doc):
+        before = _source_fingerprint(doc)
+        data = current()
+        failed = service.execute(ExportStaticDisplayCasing(
+            expected_revision=data.revision.id,
+            profile=PrinterProfile(build_volume_mm=(10,10,10)),
+        ))
+        assert failed.status == "error"
+        assert _source_fingerprint(doc) == before
+        exported = execute(ExportStaticDisplayCasing(expected_revision=data.revision.id))
+        record = exported.details["static_display_export"]
+        path = Path(record["path"])
+        assert path.is_file() and path.suffix == ".3mf"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == record["sha256"]
+        independent = check_mesh(parse_mesh(path.read_bytes(), "3mf"), expected_components=1)
+        assert independent.passed, independent
+        assert record["manufacturing_validated"] is False
+        assert record["physical_fit_status"] == "PENDING"
+        assert record["engine_family"] is None
+        assert record["verification"]["self_intersection_checked"] is False
+        assert _source_fingerprint(doc) == before
+        nearly(max(p[0] for p in independent.bounds_mm)-min(p[0] for p in independent.bounds_mm), 64, atol=.2)
+        report.setdefault("exports", []).append(record)
+
+    native_path = work / "static-display.FCStd"
+    if phase == "bootstrap":
+        assert os.environ.get("PYTHONDONTWRITEBYTECODE") == "1"
+        report["checks"].append("Scoped effective hook/flag before source imports, console only, empty initial document set")
+    elif phase == "create":
+        # Default Z sleeve graph remains the old common-command recipe path.
+        legacy = create_project_document("LegacySleeveRegression")
+        owned.append(legacy.Name)
+        part = RecipeComponent(name="Legacy Z sleeve regression", recipe=SleeveRecipe(12,10,8))
+        state = execute(GetProjectState())
+        execute(ApplyEdits((CreateRecipe(part),), expected_revision=state.revision.id))
+        obj = next(o for o in legacy.Objects if getattr(o,"StableId",None) == part.id)
+        validate_recipe(obj,part)
+        nearly(obj.Shape.BoundBox.ZLength,8)
+        nearly(obj.Shape.Volume, math.pi*44*8, atol=1e-5)
+        part = replace(part, recipe=replace(part.recipe, length_mm=10))
+        state = execute(GetProjectState())
+        execute(ApplyEdits((EditRecipe(part),), expected_revision=state.revision.id))
+        validate_recipe(obj,part)
+        nearly(obj.Shape.BoundBox.ZLength,10)
+        close(legacy)
+        report["checks"].append("Legacy default-Z sleeve creation/edit via common command path remains valid")
+
+        data = execute(CreateEngineDisplay())
+        doc = App.ActiveDocument
+        owned.append(doc.Name)
+        initial = AircraftAssembly.from_dict(data.assembly)
+        assert len(initial.parts) == 4 and len(initial.instances) == 11
+        assert data.mass_balance["status"] == "UNAVAILABLE"
+        assert len(data.mass_balance["missing"]) == 11
+        assert data.details["display_clearances"]["status"] == "PASS"
+        report["initial_clearances"] = data.details["display_clearances"]
+        casing = next(o for o in doc.AeroAssembly.Definitions if o.Label.startswith("STATIC DISPLAY casing"))
+        nearly(casing.Shape.Volume, 4960*math.pi, atol=1e-5)
+        assert not casing.Shape.isInside(App.Vector(20,0,0),1e-7,False)
+        assert casing.Shape.isInside(App.Vector(20,31,0),1e-7,False)
+        assert len(casing.RecipeFeatures) == 3
+        report["revolution_API"] = {"angle_type":type(casing.RecipeResult.Angle).__name__,
+            "angle_deg":float(casing.RecipeResult.Angle),
+            "axis":list(casing.RecipeResult.Axis)}
+        nearly(casing.Shape.BoundBox.XLength,40)
+        nearly(casing.Shape.BoundBox.YLength,64)
+        nearly(casing.Shape.BoundBox.ZLength,64)
+        # Actual conflicting sketch attempt in an owned disposable transaction.
+        # Native rejection may be immediate; otherwise retained cache must not pass.
+        import Sketcher
+        sketch = casing.RecipeFeatures[1]
+        doc.openTransaction("Negative display dependency fixture")
+        conflict_report = {}
+        try:
+            try:
+                sketch.addConstraint(Sketcher.Constraint("DistanceX",0,1,99.0))
+                doc.recompute()
+            except (RuntimeError,ValueError) as exc:
+                conflict_report["immediate_host_rejection"] = str(exc)
+            else:
+                conflict_report["owned_states"] = {o.Name:list(o.State) for o in casing.RecipeFeatures}
+                try:
+                    validate_native(doc,initial)
+                except ValueError as exc:
+                    conflict_report["validator_rejection"] = str(exc)
+                else:
+                    raise AssertionError("Broken sleeve dependency retained an admissible cached shape")
+        finally:
+            doc.abortTransaction()
+            doc.recompute()
+        assert validate_native(doc,initial)
+        report["negative_dependency_fixture"] = conflict_report
+        report["checks"].append("Actual X-axis sleeve recipe graph, closed solids, analytic properties, seven independent canonical clearances and missing masses")
+
+        filled = replace(initial, revision_id=new_id(), revision_number=1,
+            parts=tuple(replace(p,mass=MassInput("density",1000,
+                "Chosen mathematical verification density; not a measured material")) for p in initial.parts))
+        data = execute(UpdateAssembly(filled,initial.revision_id))
+        mass_native(doc,data,5797*math.pi+1632,20)
+        before = _source_fingerprint(doc)
+        stale = service.execute(UpdateEngineDisplay(EngineDisplayParameters(),initial.revision_id))
+        assert stale.status == "error" and stale.error.code.value == "stale_revision"
+        assert _source_fingerprint(doc) == before
+
+        params = EngineDisplayParameters(casing_length_mm=44,rotor_x_mm=20,vane_count=10)
+        data = execute(UpdateEngineDisplay(params,filled.revision_id))
+        changed = AircraftAssembly.from_dict(data.assembly)
+        assert [i.id for i in initial.instances] == [i.id for i in changed.instances[:11]]
+        assert len(changed.instances) == 13
+        assert data.details["display_clearances"]["status"] == "PASS"
+        report["edited_clearances"] = data.details["display_clearances"]
+        reduced = execute(UpdateEngineDisplay(replace(params,vane_count=6),changed.revision_id))
+        restored = execute(UpdateEngineDisplay(params,reduced.revision.id))
+        canonical = AircraftAssembly.from_dict(restored.assembly)
+        assert [i.id for i in canonical.instances] == [i.id for i in changed.instances]
+        mass_native(doc,restored,6293*math.pi+2040,22)
+        assert verify_display_pattern(canonical,params)
+
+        # A direct common-command pose edit remains possible; preset regeneration refuses drift.
+        source_shaft = canonical.instances[1]
+        moved = replace(canonical, revision_id=new_id(), revision_number=canonical.revision_number+1,
+            instances=tuple(replace(i,transform=Transform((i.transform.translation_mm[0]+5,0,0))) if i.id==source_shaft.id else i for i in canonical.instances))
+        execute(UpdateAssembly(moved,canonical.revision_id))
+        assert current().details["pattern_status"].startswith("independently_edited")
+        before = _source_fingerprint(doc)
+        refused = service.execute(UpdateEngineDisplay(params,moved.revision_id))
+        assert refused.status == "error" and _source_fingerprint(doc) == before
+        final = replace(canonical,revision_id=new_id(),revision_number=moved.revision_number+1)
+        execute(UpdateAssembly(final,moved.revision_id))
+        assert current().details["pattern_status"] == "parameterized_pattern"
+        report["checks"].append("Count8->10->6->10 keeps logical ordinal identities; dimensions/placement edit, stale refusal and independent-pose preservation use common commands")
+
+        before = _source_fingerprint(doc)
+        inspection = execute(InspectExplodedDisplay(expected_revision=final.revision_id))
+        inspection_doc = App.getDocument(inspection.details["inspection_document"])
+        owned.append(inspection_doc.Name)
+        shapes = [o for o in inspection_doc.Objects if hasattr(o,"SourceInstanceId")]
+        assert len(shapes) == 13 and all(o.Shape.isValid() and len(o.Shape.Solids)==1 for o in shapes)
+        assert {o.SourceInstanceId for o in shapes} == {i.id for i in final.instances}
+        assert _source_fingerprint(doc) == before
+        close(inspection_doc)
+        App.setActiveDocument(doc.Name)
+        saved = execute(SaveAssembly(str(native_path),final.revision_id))
+        report["saved"] = saved.details
+        report["baseline_model"] = saved.assembly
+        report["saved_parameters"] = params.to_dict()
+        export_case(doc)
+        report["source_pair"] = {"native":native_digest(native_path),"sidecar_sha256":hashlib.sha256(sidecar_path(native_path).read_bytes()).hexdigest()}
+        report["checks"].append("Derived exploded copies preserve source; static casing 3MF validated through existing mesh/publication and explicit print-profile checks")
+        close(doc)
+    elif phase == "reopen":
+        before_native = native_digest(native_path)
+        data = execute(OpenAssembly(str(native_path)))
+        doc = App.ActiveDocument
+        owned.append(doc.Name)
+        expected = json.loads(Path(os.environ["AWB_BASELINE_MODEL"]).read_text())
+        assert data.assembly == expected
+        state = current()
+        candidate = AircraftAssembly.from_dict(state.assembly)
+        params = EngineDisplayParameters(casing_length_mm=44,rotor_x_mm=20,vane_count=10)
+        assert _parameters(doc) == params
+        assert verify_display_pattern(candidate,params)
+        assert state.details["pattern_status"] == "parameterized_pattern"
+        assert len(doc.AeroAssembly.Definitions) == 4 and len(doc.AeroAssembly.Instances) == 13
+        assert validate_native(doc,candidate)
+        mass_native(doc,state,6293*math.pi+2040,22)
+        export_case(doc)
+        assert native_digest(native_path) == before_native
+        report["baseline_model"] = state.assembly
+        report["saved_parameters"] = params.to_dict()
+        report["checks"].append("Fresh process restores exact parameter/pattern/mass/recipe graph, source native bytes and independently checked static mesh")
+        close(doc)
+    else:
+        raise ValueError("Unexpected native display phase")
+    assert runtime.admission.active_jobs == 0
+    assert not App.listDocuments()
+    report["memory_end"] = own_process_memory()
+    report["status"] = "PASS"
+except BaseException as exc:
+    report.update(error_type=type(exc).__name__,error=str(exc),traceback=traceback.format_exc())
+finally:
+    if runtime is not None:
+        runtime.close()
+    if "App" in globals():
+        for name in reversed(owned):
+            if name in App.listDocuments():
+                App.closeDocument(name)
+        report["final_document_count"] = len(App.listDocuments())
+    output.write_text(json.dumps(report,sort_keys=True,indent=2,allow_nan=False)+"\n")

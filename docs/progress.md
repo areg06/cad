@@ -102,7 +102,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 34 | Implement assemblies, mass and balance | PASS |
 | 35 | Map aerodynamic loads to structures | PASS |
 | 36 | Add bounded performance and stability studies | PASS |
-| 37 | Build engine display components | FAIL |
+| 37 | Build engine display components | PASS |
 | 38 | Select and scope the engine physics | PENDING |
 | 39 | Add bounded parameter sweeps | PENDING |
 | 40 | Implement constrained design optimization | PENDING |
@@ -3302,3 +3302,79 @@ correct expected successful path to its canonical resolved form. Focused06 then
 18checks PASS. No geometry/tolerance/resource target change; register50-source
 plan and rerun the small native cohort before Terra actualUI. Overall37 pending
 final native/UI acceptance; next eligible37.
+
+Native09 **PASS** on final50-file source fence/codeba8eb77, registered plan07 SHA
+081a2672392805960b826e379703c27352fcd0b849eb9f92ff65ffd7bf67c27c.
+All3fresh processes pass, including actual exports symlink refusal with unchanged
+owned target followed by valid3MF export and fresh-process reopen/export. Existing
+geometry/clearance/identity/mass/negative-dependency/source-copy gates remain PASS.
+Normal1 throughout, sampledRSS max157,663,232B; phases.759/1.480/.651s. These
+samples are not whole-system capacity or lifetime peaks. Source50/prefs exact,
+strict seal0 before/after, fresh owned PID/group absence. See native-summary.json.
+
+Preserve historical444-test matrices under prompt37-444-* names. Current final
+447-test matrix is running on the final source after18focused checks PASS; no
+source edits planned. Terra read-only preflight observes unlocked session,
+normal1/no weeklyGUI and prepares disposable GUI01pair/startup/profile plan,
+not launched. Root reviewed its plan/startup/ownership/zero-doc gate; actualUI
+waits for the portable matrix. Overall37 **PENDING actualGUI acceptance**, not
+blocked by prior corrected failures. Next eligible37.
+
+Final447 tests PASS in all3runtimes (developer41.755s, embedded40.719s,
+worker41.924s), zero errors/failures/skips; scoped258Python/38macros staticPASS,
+source50 exact. GUI01 starts registeredPID96605 with verifiedhook/zero docs/normal1.
+ActualCUA observes headless sample transparentcasing/shaft/hub/pattern and changes
+count10/L44/rotor20 to8/L42/rotor19, revision7. FreshSaveAs/close/publicOpen
+preserves these values. Exploded click has no observed derived document; later
+read-only App.listDocuments shows onlygui_edited, completion UNVERIFIED. Pressure2
+blocks furthermodel/create/export actions. Hostresponsive/idle and closesnormally,
+launcher0/PIDabsent, prefs/sourcepair exact. No freshGUIcreation/exportUI pass yet.
+
+GUI01 closure strictseal **FAIL** on one added encodings/ascii.cpython-313.pyc,
+creatorunknown. Preserve rawfailure and exact2780B/SHA
+5c53dcc31625a85273641de6bea940e23803bb4206e419a6575a7b09c09fcc16 outsidebundle
+after provingunlistedinCodeResources/copyexact; removeonlythataddition. Manifest
+bytes unchanged, strictdeepseal0 afterwards. This is not a no-write/pre-site
+guarantee. See gui01-observation/vendor-restoration records. Normalpressure1
+returnsafterownedhostclosure. Terra retriesremainingGUI02usingreviewedtemplate,
+one model/view, freshcreation/staticexport first, optionalexplodedlast. No source
+edits or otherheavyjobs; overall37 stillPENDINGactualGUIacceptance.
+
+37 final acceptance **PASS**,2026-11-17 local. After the user frees more memory,
+GUI02 fresh public Create visibly renders the default8-vane display with family
+UNRESOLVED and massUNAVAILABLE. At pressure2 no new model/export actions run;
+actualnormal1 later permits public SaveAs/static3MF export and exploded inspection.
+The export is6794B,576facets,64×64×40mm, SHA256
+500b1d7844d3b22ac224e2951f2421dc9ef9801380153815a3753ba952dcfc63,
+matching the panel receipt. Separate derived document visibly separates casing,
+shaft and rotor with source tab retained. These are actual manual observations;
+CUA screenshots were inspected but not saved. GUI01's earlier unverified click
+and resource stop remain historical, not retroactively passed.
+
+GUI02 closes its owned documents/host normally, launcher0/PIDabsent. Its strict
+seal initially FAILS on the same one unlisted2780B ASCII cache; creator unknown.
+After fresh owned-host absence and manifest-membership checks, preserve exact
+bytes/mode outside the bundle and remove only this reported addition. Manifest
+SHA remains b3663e32842063661592b4838321a2c112fb66af4aff58df31e9e3112188e817;
+strict deep seal0 is restored. No pre-site/no-write guarantee is inferred.
+
+Final read-only preservation PASS: all50 implementation/reference files exact,
+original preferences/release pair bytes/modes exact, native09 and GUI01 model
+pairs unchanged, final strict vendor seal0. Native09 actual console/API gates,
+447tests in each of3runtimes and258Python/38macros static checks PASS. Independent
+read-only acceptance review finds the prompt37 gate supported. See
+evidence/prompt37-acceptance.json, native-summary, matrix-summary, gui01/gui02
+observations/restorations and final-preservation. Earlier failures/no-launch
+blocks remain retained; physical printing/fit, operating behavior and materials
+are unvalidated. Changed implementation is registered through ba8eb77; final
+changes are guide/environment/assembly/README, evidence and bounded archive.
+Next eligible prompt38: required engine family and intended use remain unresolved.
+
+37 bounded archive closure PASS:573regularfiles/6,092,805B under
+examples/engine-display, self-excluding inventory SHA256
+b8446aa44d460c3b6e04b5225993d9ee90333588220657af2fd6a92a4efcbbf2.
+All earlier attempts/metadata remain exact in place/history;42private configs and
+2quarantined cache payloads are excluded with metadata only. Root independently
+verifies every final inventory size/mode/hash, no links/config/cache payloads,
+and all12 acceptance evidence hashes. Packaging adds no tests/native actions.
+Current receipt: evidence/prompt37-artifacts-current.json. Next eligible38.

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "state": "REGISTERED_BEFORE_ANY_NATIVE_ASSEMBLY_EXECUTION",
+  "prerequisite": {
+    "prompt": 33,
+    "commit": "804ac8a",
+    "status": "PASS"
+  },
+  "scope": "Supported rigid primitive assemblies with independent part definitions and component instances; all demonstration dimensions/masses illustrative, no flight-ready claim",
+  "model_schema": "Independent AircraftAssembly1, existing Project2 unchanged",
+  "units": {
+    "geometry": "mm",
+    "frame": "aircraft_frd",
+    "mass": "kg",
+    "density": "kg/m^3",
+    "CG_computation": "m",
+    "tensor": "kg*m^2",
+    "rotation": "activeRzRyRx;R I R^T",
+    "parallel_axis": "m[(d.d)Id-dd^T]"
+  },
+  "native_embedding": "Prototype BREP coordinates are numeric part-local FRD millimetres with identity placement; native link maps pCAD=S*(R*qFRD+t),S=diag(1,-1,-1), exactly once. No baked existing wing BREP reused.",
+  "mass_rule": "One mode perinput:missing/explicit_mass/density, units/source mandatory; explicit instance override takes precedence overdefinition. Uniform supported solid distribution assumed. Unknown mass makes full M/CG/I unavailable, never an implicitzero.",
+  "portable_references": [
+    "two point masses2/3kg at(1,0,0)/(0,2,0)m; M5/CG(.4,1.2,0),independent tensors",
+    "two.1m uniform cubes add(1/120)Identity to point tensors",
+    "cornerbox20x40x60mm,rho250,Rzatan2(.8,.6),t(40,-40,20)mm; known M/CG/tensors"
+  ],
+  "native_density_compound": {
+    "description": "Two disjoint common-density boxes, native compound volume/CG/tensor independent of domain aggregation",
+    "density_kg_m3": 1000,
+    "box_dimensions_mm": [
+      [
+        200,
+        100,
+        100
+      ],
+      [
+        300,
+        100,
+        100
+      ]
+    ],
+    "translations_FRD_mm": [
+      [
+        900,
+        -50,
+        -50
+      ],
+      [
+        -150,
+        1950,
+        -50
+      ]
+    ],
+    "expected_M_kg": 5,
+    "expected_CG_FRD_m": [
+      0.4,
+      1.2,
+      0
+    ],
+    "expected_I_CG_FRD_kg_m2": [
+      [
+        4.808333333333334,
+        2.4,
+        0
+      ],
+      [
+        2.4,
+        1.2333333333333334,
+        0
+      ],
+      [
+        0,
+        0,
+        6.033333333333333
+      ]
+    ],
+    "expected_CG_CAD_mm": [
+      400,
+      -1200,
+      0
+    ],
+    "tensor_frame_map": "I_CAD=S*I_FRD*S^T; nativeunitdensitymm5*rho*1e-15=kgm2"
+  },
+  "native_clearance_fixture": {
+    "shape": "two100mm cubes",
+    "second_X_mm": [
+      110,
+      100,
+      90
+    ],
+    "expected_distance_mm": [
+      10,
+      0,
+      0
+    ],
+    "expected_common_volume_mm3": [
+      0,
+      0,
+      100000
+    ],
+    "classifications": [
+      "SEPARATED",
+      "TOUCH_OR_WITHIN_TOLERANCE",
+      "OVERLAP"
+    ],
+    "native_kernel_note": "Explicit one-pair distToShape/common; OCC may use internal threads, no singlethread cap claim."
+  },
+  "tolerances": {
+    "mass_absolute_kg": 1e-09,
+    "CG_absolute_mm": 1e-06,
+    "tensor_absolute_plus_relative_kg_m2": "1e-12+1e-8*abs(expected)",
+    "native_prototype_volume_relative": 1e-08,
+    "native_proto_unitmass_I_relative": 1e-08,
+    "posed_bbox_absolute_mm": 1e-05,
+    "clearance_distance_absolute_mm": 1e-06,
+    "common_volume_absolute_mm3": 1e-05
+  },
+  "demo": {
+    "definitions": 7,
+    "instances": 10,
+    "missing": "sensor-missing-mass",
+    "known_subtotal_kg": 1.55,
+    "frame_conversion": "Original CAD proposal retained, boxoriginshift and SRS/S(t+Rb) in demo-frame-conversion.json preserve physical positions",
+    "sensor_assignment_kg": 0.015,
+    "complete_M_kg": 1.565,
+    "complete_CG_FRD_m": [
+      0.016293929712460062,
+      0,
+      -0.007412140575079872
+    ],
+    "shared_engine_edit_kg_each": 0.1,
+    "after_shared_M_kg": 1.585,
+    "after_shared_CG_FRD_m": [
+      0.021766561514195586,
+      0,
+      -0.007318611987381703
+    ],
+    "independent_right_engine_edit_kg": 0.12,
+    "after_independent_M_kg": 1.605,
+    "after_independent_CG_FRD_m": [
+      0.027102803738317756,
+      0.0019937694704049843,
+      -0.007227414330218068
+    ]
+  },
+  "lazy_tessellation": "No explicit MeshPart mesh creation until requested; one prototype shared between instances,8MiB/8entry cache; viewport may triangulate visible prototypes separately",
+  "native_resources": {
+    "one_heavy_process": true,
+    "normal_pressure": 1,
+    "sampled_child_memory_stop_bytes": 1073741824,
+    "timeout_s_perphase": 120,
+    "disk_reserve_bytes": 536870912
+  },
+  "required_observations": [
+    "Actual native compound/rotated/clearance fixtures",
+    "Freshprocess native Save/Open with identities/editable submodels",
+    "Observed mass updates andCG changes",
+    "Actualdemo wholeprocessRSS/footprint before/aftercreation/save/tessellation",
+    "SeparateTerra nativevisual/control inspection after normalpressure1"
+  ],
+  "unrun": "No native FreeCAD process has run for34 at registration"
+}

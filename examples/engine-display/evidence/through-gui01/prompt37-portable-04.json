@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.172614041948691,
+  "tests_run": 17,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_cached_shape_cannot_hide_an_owned_recipe_error_SYNTHETIC",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_clearance_and_bounded_count_refusals_precede_native_geometry",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_commands_reject_implicit_operating_fields_and_bad_revision",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_default_pattern_wedge_radial_and_axial_clearance_proofs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_dimension_updates_preserve_supplied_mass_and_instance_override",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_independent_common_density_mass_and_symmetric_CG",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_manual_pose_or_definition_edit_cannot_be_silently_regenerated",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_pattern_ordinals_survive_count_edits_without_aliasing_new_definitions",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_sample_is_four_definitions_with_shared_vanes_and_missing_mass",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_sleeve_has_independent_annular_volume_center_and_inertia",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display.StaticDisplayTests.test_warning_pressure_stops_before_document_or_runtime_access_SYNTHETIC",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display_pipeline.DisplayHarnessTests.test_cleanup_query_failure_is_unknown_not_absence_SYNTHETIC",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display_pipeline.DisplayHarnessTests.test_elapsed_deadline_at_warning_never_launches_SYNTHETIC",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display_pipeline.DisplayHarnessTests.test_engine_plan_binds_recipe_protocol_wrapper_and_unchanged_pressure",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display_pipeline.DisplayHarnessTests.test_observed_warning_to_normal_precedes_launch_SYNTHETIC",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display_pipeline.DisplayHarnessTests.test_primary_error_PID_and_vendor_check_survive_final_query_errors_SYNTHETIC",
+      "status": "PASS"
+    },
+    {
+      "test": "test_engine_display_pipeline.DisplayHarnessTests.test_started_PID_and_monitor_write_error_are_retained_SYNTHETIC",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

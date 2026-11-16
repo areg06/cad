@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_NOT_LAUNCHED",
+  "command": [
+    "/usr/bin/open",
+    "-W",
+    "-n",
+    "--env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "--env",
+    "PYTHONUSERBASE=/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/gui-02/python-userbase",
+    "--env",
+    "AWB_SOURCE_ROOT=/Users/aregkhachatryan/Desktop/CAD",
+    "--env",
+    "AWB_WORK_DIR=/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/gui-02",
+    "-a",
+    "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app",
+    "--args",
+    "--user-cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/gui-02/user.cfg",
+    "--system-cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/gui-02/system.cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/gui-02/start.FCMacro"
+  ],
+  "source_plan_sha256": "081a2672392805960b826e379703c27352fcd0b849eb9f92ff65ffd7bf67c27c",
+  "preflight": "pressure 1, no host, original prefs and strict seal; source fence",
+  "postlaunch": "bootstrap hook/PID/zero docs, bundle/inventory, no duplicate, safe profile, pressure 1",
+  "scope": "fresh public creation, save, static 3MF export, exploded last; normal quit/preservation"
+}

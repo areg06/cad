@@ -1,0 +1,110 @@
+{
+  "all_inventory_entries_verified_bytes_modes": true,
+  "archive": "examples/engine-display",
+  "archive_bytes_including_inventory": 5837724,
+  "archive_files_including_inventory": 569,
+  "engine_family": null,
+  "exclusions": {
+    "configuration_files": 42,
+    "files_metadata_only": 44,
+    "other_excluded_files": 0,
+    "quarantined_bytecode_files": 2
+  },
+  "final_copy_proof": {
+    "bytes": 173812,
+    "mode": "0644",
+    "sha256": "5c10b041ac74164793b56d157896a2c101ff410c68c692e0e1f1b58683fba128"
+  },
+  "final_evidence_index": {
+    "bytes": 10504,
+    "mode": "0644",
+    "sha256": "a64caa8c68ba3a7b807f991d40ee4bdfcc677668537494e1bbb87e6bca660f88"
+  },
+  "final_vendor_seal_record": {
+    "archive_path": "evidence/final-vendor-seal.txt",
+    "bytes": 886,
+    "mode": "0644",
+    "sha256": "85e1e99b169c05585fd3530d0362bad7ec1a4c567cb29b696e5590bb6bbb268a"
+  },
+  "focused_tests_recorded": 18,
+  "initial177_preserved": true,
+  "initial_receipt_unchanged": {
+    "bytes": 8869,
+    "mode": "0644",
+    "path": "docs/evidence/prompt37-artifacts-initial.json",
+    "sha256": "61ca4a4c5747880336bfc4c270ef9a539e7b9163459827ecafe3444be8f2d29d"
+  },
+  "inventory": {
+    "bytes": 122202,
+    "mode": "0644",
+    "path": "examples/engine-display/inventory.json",
+    "sha256": "57ea1216a50bdf0798af8057ea0cf7488452f1929b21d7aebaeec9cdef8d68b8"
+  },
+  "kind": "Final bounded prompt37 archive; I/O-only packaging",
+  "known90B_hook_sources": 36,
+  "manual_GUI": {
+    "GUI01": "Visible sample; public count/dimension/rotor edit; SaveAs, close and fresh Open preserve values/revision; exploded completion unverified at that attempt",
+    "GUI02": "Fresh public Create/SaveAs, verified static3MF export receipt matching actual file, separate visible derived exploded document with source retained",
+    "closure": "Both owned hosts/documents close normally; exact original preferences retained",
+    "image_evidence": "CUA screenshots inspected but not saved; manual observations only",
+    "resources": "Model work paused at actual2; export/exploded run after actual1"
+  },
+  "native09": "Actual three-phase console/API PASS",
+  "packaging_apps": 0,
+  "packaging_calculations": 0,
+  "packaging_native_actions": 0,
+  "packaging_process_queries": 0,
+  "packaging_process_signals": 0,
+  "packaging_replays": 0,
+  "packaging_tests": 0,
+  "physical_validation": "not_validated",
+  "portable_matrix": [
+    {
+      "elapsed_s": 41.75528733304236,
+      "errors": 0,
+      "evidence_sha256": "2d7d68a08f2772010ccea6e5bcf32acd8f0fdcb5c57ddacf666bc25087cc3b0e",
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "developer",
+      "skipped": 0,
+      "tests_run": 447
+    },
+    {
+      "elapsed_s": 40.71882874995936,
+      "errors": 0,
+      "evidence_sha256": "d6b9028af70f5b4bddc9051f17011fd86d8b321875bdd6bf9786e761af6be6f4",
+      "failures": 0,
+      "python": "3.13.18",
+      "runtime": "embedded",
+      "skipped": 0,
+      "tests_run": 447
+    },
+    {
+      "elapsed_s": 41.923599041067064,
+      "errors": 0,
+      "evidence_sha256": "e4dddf3914b2e69e1e3ca7b573e2f0e7d0e4841e58dbbf15eeffa35e14aeabb9",
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "worker",
+      "skipped": 0,
+      "tests_run": 447
+    }
+  ],
+  "previous553_preserved_bytes_modes": true,
+  "prior_metadata": "history/pre-final and history/pre-final-553",
+  "saved_screenshots": false,
+  "schema_version": 1,
+  "source50_fence_unchanged_before_after": true,
+  "source_code_commit": "ba8eb77",
+  "source_plan_sha256": "081a2672392805960b826e379703c27352fcd0b849eb9f92ff65ffd7bf67c27c",
+  "static": {
+    "grammar": "Python3.10",
+    "macros": 38,
+    "python_files": 258,
+    "ruff_format": "PASS",
+    "ruff_lint": "PASS",
+    "status": "PASS"
+  },
+  "status": "PASS",
+  "vendor_seal_qualification": "Both GUI closures initially FAIL one unlisted ASCII bytecode addition; exact additions preserved outside bundle and removed with unchanged manifest, strict seal0 restored. Creator unknown; no no-write/pre-site guarantee. Raw failures retained."
+}

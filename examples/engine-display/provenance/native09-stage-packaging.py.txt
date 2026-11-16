@@ -1,0 +1,174 @@
+"""I/O-only historical/native09 archive staging; no host or replay execution."""
+
+import hashlib
+import json
+import os
+import shutil
+import stat
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/engine-display"
+INITIAL = ROOT / "docs/evidence/prompt37-artifacts-initial.json"
+INITIAL_SHA = "739996547f94fd729c79643852c3659ad07e4ebd1cdd4d594e00ab3093dc7b5a"
+PLAN07 = "081a2672392805960b826e379703c27352fcd0b849eb9f92ff65ffd7bf67c27c"
+
+
+def info(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Regular nonlinked file required: " + str(path))
+    data = path.read_bytes()
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "mode": format(stat.S_IMODE(path.stat().st_mode), "04o"), "entry_type": "regular"}
+
+
+def metadata(path):
+    if path.is_symlink():
+        value = path.lstat()
+        return {"bytes": value.st_size, "sha256": hashlib.sha256(os.fsencode(os.readlink(path))).hexdigest(), "mode": format(stat.S_IMODE(value.st_mode), "04o"), "entry_type": "symlink_target_text_hash_only"}
+    return info(path)
+
+
+def ordinary(value):
+    return {k: value[k] for k in ("bytes", "sha256", "mode")}
+
+
+def exclusion(path):
+    if path.is_symlink():
+        return "Symlink excluded without traversing or retaining target text"
+    if path.suffix.lower() == ".cfg" or "private-global-preferences" in path.name:
+        return "All configuration/private preference contents excluded"
+    if path.name == "owner.lock" or path.suffix == ".lock":
+        return "Ownership/transient lock excluded"
+    if "logs" in path.parts and any(p.endswith("-runtime") for p in path.parts):
+        return "Generated RuntimeSession log excluded; native phase logs retained"
+    if path.suffix.lower() in (".pyc", ".pyo", ".pdf", ".pem", ".key") or any(p in ("__pycache__", ".cache", "matplotlib-cache") for p in path.parts):
+        return "Cache, credential or full third-party publication excluded"
+    if any(p.endswith("-python-userbase") for p in path.parts) and path.suffix != ".pth":
+        return "Generated userbase content excluded except known90B hook source"
+    return None
+
+
+def walk(base):
+    if base.is_symlink() or not base.is_dir():
+        raise ValueError("Registered regular source directory required")
+    for p in sorted(base.iterdir()):
+        if p.is_symlink():
+            yield p
+        elif p.is_dir():
+            yield from walk(p)
+        else:
+            yield p
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x") as stream:
+        json.dump(data, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+
+
+def main():
+    if (OUT / "history/pre-final").exists() or (OUT / "provenance/native09-stage-copy-proof.json").exists():
+        raise ValueError("Fresh staging/history paths required")
+    previous = {p.relative_to(OUT).as_posix(): ordinary(info(p)) for p in walk(OUT)}
+    initial_inventory = json.loads((OUT / "inventory.json").read_text())
+    expected = dict(initial_inventory["files"])
+    expected["inventory.json"] = ordinary(info(OUT / "inventory.json"))
+    if previous != expected or len(previous) != 177 or sum(r["bytes"] for r in previous.values()) != 1520331 or expected["inventory.json"]["sha256"] != INITIAL_SHA:
+        raise ValueError("Initial177-file archive changed")
+    receipt_info = info(INITIAL)
+    receipt = json.loads(INITIAL.read_text())
+    if receipt["inventory"]["sha256"] != INITIAL_SHA:
+        raise ValueError("Initial receipt differs")
+    plans = {}
+    for n in range(1, 8):
+        p = ROOT / f"benchmarks/engine-display-execution-{n:02d}/execution-plan.json"
+        plans[n] = (p, json.loads(p.read_text()))
+    if info(plans[7][0])["sha256"] != PLAN07:
+        raise ValueError("Final native09 prospective plan differs")
+    observations = []
+    current_before = {}
+    for n in range(4, 10):
+        base = ROOT / f"tmp/prompt37/native-{n:02d}"
+        run = json.loads((base / "run.json").read_text())
+        if not run["source_unchanged"] or run["source_before"] != run["source_after"]:
+            raise ValueError("Recorded native source fence changed")
+        matching = [k for k, (_, plan) in plans.items() if plan["source_sha256"] == run["source_before"]]
+        if not matching:
+            raise ValueError("No retained plan matches recorded source cohort")
+        frozen = base / "execution-source"
+        frozen_count = 0
+        if frozen.is_dir():
+            for name, digest in run["source_before"].items():
+                if info(frozen / (name + ".txt"))["sha256"] != digest:
+                    raise ValueError("Frozen historical source changed")
+                frozen_count += 1
+        if n != 7 and frozen_count != len(run["source_before"]):
+            raise ValueError("Expected full source freeze missing")
+        if n in (8, 9):
+            if run["status"] != "PASS" or len(run["runs"]) != 3 or not run["native_launched"]:
+                raise ValueError("Expected completed native console cohort missing")
+            if any(r["status"] != "PASS" or not r["owned_process_and_group_absent"] for r in run["runs"]):
+                raise ValueError("Recorded successful phase/closure differs")
+            if run["preferences_before"] != run["preferences_after"] or run["vendor_signature_before"]["exit_code"] != 0 or run["vendor_signature_after"]["exit_code"] != 0:
+                raise ValueError("Recorded successful preservation differs")
+        if n in (5, 7) and run["native_launched"]:
+            raise ValueError("No-launch history unexpectedly includes host")
+        if n == 9:
+            if matching != [7] or len(run["source_before"]) != 50:
+                raise ValueError("Final native09 source/plan mismatch")
+            current_before = {name: ordinary(info(ROOT / name)) for name in run["source_before"]}
+            if any(current_before[name]["sha256"] != digest for name, digest in run["source_before"].items()):
+                raise ValueError("Current registered50-source cohort differs")
+        observations.append({"attempt": f"native-{n:02d}", "raw_status": run["status"], "native_launched": run["native_launched"], "recorded_source_files": len(run["source_before"]), "frozen_source_files": frozen_count, "matched_plan_numbers": matching, "note": "Caller SHA refused before host/source-freeze; matching source metadata is not execution admission" if n == 7 else "Historical49-source consolePASS before export-root guard" if n == 8 else "Final50-source consolePASS; GUI/final task evidence still pending" if n == 9 else "Resource no-host stop" if n == 5 else "Preserved native binding failure", "phases": [{k: r.get(k) for k in ("phase", "status", "pid", "exit_code", "error", "owned_process_and_group_absent")} for r in run["runs"]]})
+    transfers = [(OUT / "README.md", Path("history/pre-final/README.md")), (OUT / "inventory.json", Path("history/pre-final/inventory.json")), (INITIAL, Path("history/pre-final/prompt37-artifacts-initial.json"))]
+    for n in range(4, 10):
+        base = ROOT / f"tmp/prompt37/native-{n:02d}"
+        transfers += [(p, Path(f"attempts/native-{n:02d}") / p.relative_to(base)) for p in walk(base)]
+    for n in range(4, 8):
+        base = plans[n][0].parent
+        transfers += [(p, Path(f"plans/execution-{n:02d}") / p.relative_to(base)) for p in walk(base)]
+    reference_handling = []
+    for p in sorted((ROOT / "benchmarks/engine-display").glob("*.json")):
+        existing = OUT / "reference" / p.name
+        if existing.exists() and ordinary(info(p)) == ordinary(info(existing)):
+            reference_handling.append({"source": str(p.relative_to(ROOT)), "handling": "Existing original reference byte/mode exact; no duplicate"})
+        else:
+            destination = Path("reference/native09-current") / p.name if existing.exists() else Path("reference") / p.name
+            transfers.append((p, destination))
+            reference_handling.append({"source": str(p.relative_to(ROOT)), "handling": "Changed source preserved in separate native09-current namespace" if existing.exists() else "New small reference JSON copied", "destination": str(destination)})
+    before = {str(p.relative_to(ROOT)): {**metadata(p), "exclusion": exclusion(p)} for p, _ in transfers}
+    copied, excluded = [], []
+    for source, destination in transfers:
+        row = before[str(source.relative_to(ROOT))]
+        if row["exclusion"]:
+            excluded.append({"source": str(source.relative_to(ROOT)), **row})
+            continue
+        if source.suffix == ".pth" and (row["bytes"] != 90 or b"assembly_launch_v1" not in source.read_bytes()):
+            raise ValueError("Unexpected hook source")
+        target = OUT / destination
+        if target.exists() or target.is_symlink():
+            raise ValueError("Existing archive data must remain immutable")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        if info(source) != info(target) or info(source) != {k: row[k] for k in ("bytes", "sha256", "mode", "entry_type")}:
+            raise ValueError("Byte/mode copy mismatch")
+        copied.append({"source": str(source.relative_to(ROOT)), "destination": str(destination), **row})
+    after = {name: {**metadata(ROOT / name), "exclusion": exclusion(ROOT / name)} for name in before}
+    current_after = {name: ordinary(info(ROOT / name)) for name in current_before}
+    if after != before or current_after != current_before or info(INITIAL) != receipt_info:
+        raise ValueError("Historical/current source or initial receipt changed")
+    for name, row in previous.items():
+        if ordinary(info(OUT / name)) != row:
+            raise ValueError("Original177 archive file changed")
+    write(OUT / "provenance/native09-stage-copy-proof.json", {"schema_version": 1, "status": "STAGED_WAITING_FINAL_GUI_GUIDE_EVIDENCE", "initial177files_verified_and_preserved_bytes_modes": previous, "initial_inventory_sha256": INITIAL_SHA, "initial_receipt_unchanged": receipt_info, "source_before": before, "source_after": after, "copied_files": copied, "excluded_metadata_only": excluded, "current50sources_before": current_before, "current50sources_after": current_after, "reference_handling": reference_handling, "attempt_observations": observations, "native09_console_status": "PASS", "task37_gate": "PENDING final UI/evidence", "privacy": "All .cfg/private preference contents, generated RuntimeSession logs, caches, locks and links excluded; exact known90B hook source and actual models/sidecars/mesh exports retained", "packaging_tests": 0, "packaging_replays": 0, "packaging_calculations": 0, "packaging_native_actions": 0, "packaging_apps": 0, "packaging_process_queries": 0, "packaging_process_signals": 0})
+    shutil.copy2(__file__, OUT / "provenance/native09-stage-packaging.py.txt")
+    files = [p for p in walk(OUT)]
+    total = sum(p.stat().st_size for p in files)
+    if len(files) > 2048 or total > 64 * 1024 * 1024:
+        raise ValueError("Archive stage exceeds agreed bounds")
+    print(json.dumps({"status": "STAGED_WAITING_FINAL_GUI_GUIDE_EVIDENCE", "files_current": len(files), "bytes_current": total, "original177_preserved": True, "copied_source_files_added": len(copied), "excluded_new_files": len(excluded), "hook_sources_added": sum(r["source"].endswith(".pth") for r in copied), "stage_proof_sha256": info(OUT / "provenance/native09-stage-copy-proof.json")["sha256"], "initial_inventory_unchanged": info(OUT / "inventory.json")["sha256"] == INITIAL_SHA, "new_native_actions": 0, "tests": 0}))
+
+
+if __name__ == "__main__":
+    main()

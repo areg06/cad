@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "state": "REGISTERED_BEFORE_NATIVE_GEOMETRY_RETRY",
+  "original_selection_sha256": "bcb9822db558396feb84e7edef17fe98cffe5e390f5561fc96aaa7bed89db7d8",
+  "original_selection_bytes": "unchanged",
+  "actual_native_failure": "native02 create: Part.Compound has no CenterOfMass; no full fixture acceptance",
+  "supported_capabilities": {
+    "aggregate_volume": "Compound.Volume",
+    "aggregate_geometric_CG": "Compound.CenterOfGravity, inherited ComplexGeoData; source selects VolumeProperties when solids are present",
+    "physical_CG_condition": "All constituent densities must be equal, as registered1000kg/m3; otherwise geometricCG is not physicalCG",
+    "aggregate_central_tensor_getter": "NOT_EXPOSED in inspected Compound/Shape bindings",
+    "tensor_audit": "Actual valid world Solid central MatrixOfInertia values from kernel, density/units applied, independent macro parallel-axis sum; compare unchanged hand expected tensor and domain result"
+  },
+  "unchanged": [
+    "geometry",
+    "density/material inputs",
+    "transforms",
+    "hand expected M/CG/tensors",
+    "all numerical tolerances",
+    "resources",
+    "model/production mass algorithm"
+  ],
+  "proof": "compound-compound-mass-properties-proof.json",
+  "scope": "Corrects native audit API/method only. Does not fake a disconnected Part.Solid or claim an unavailable aggregate tensor property."
+}

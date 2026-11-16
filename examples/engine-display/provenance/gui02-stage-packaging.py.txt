@@ -1,0 +1,79 @@
+"""I/O-only closed GUI02 staging, preserving every preceding archive byte."""
+
+import importlib.util
+import json
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/engine-display"
+spec = importlib.util.spec_from_file_location("display_archive_io", ROOT / "tmp/prompt37/package_native09_stage.py")
+helpers = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(helpers)
+info, ordinary, walk, write = helpers.info, helpers.ordinary, helpers.walk, helpers.write
+
+
+def excluded(path):
+    reason = helpers.exclusion(path)
+    if reason:
+        return reason
+    if any(p == "python-userbase" or p.endswith("-python-userbase") for p in path.parts) and path.suffix != ".pth":
+        return "Generated scoped userbase content excluded except known90B hook source"
+    return None
+
+
+def main():
+    proof = OUT / "provenance/gui02-stage-copy-proof.json"
+    if proof.exists() or (OUT / "gui/gui-02").exists():
+        raise ValueError("Fresh GUI02 archive stage required")
+    previous = {p.relative_to(OUT).as_posix(): ordinary(info(p)) for p in walk(OUT)}
+    if len(previous) != 538 or sum(r["bytes"] for r in previous.values()) != 5100432:
+        raise ValueError("Preceding538-file archive baseline changed")
+    native09 = json.loads((OUT / "attempts/native-09/run.json").read_text())
+    current_before = {name: ordinary(info(ROOT / name)) for name in native09["source_before"]}
+    if any(current_before[name]["sha256"] != digest for name, digest in native09["source_before"].items()):
+        raise ValueError("Current50-file source fence differs")
+    base = ROOT / "tmp/prompt37/gui-02"
+    transfers = [(p, Path("gui/gui-02") / p.relative_to(base)) for p in walk(base)]
+    names = ("prompt37-gui02-observation.json", "prompt37-gui02-vendor-restoration.json")
+    transfers += [(ROOT / "docs/evidence" / n, Path("evidence/through-gui02") / n) for n in names]
+    before = {str(p.relative_to(ROOT)): {**helpers.metadata(p), "exclusion": excluded(p)} for p, _ in transfers}
+    observed = json.loads((ROOT / "docs/evidence" / names[0]).read_text())
+    restored = json.loads((ROOT / "docs/evidence" / names[1]).read_text())
+    if str(observed["physical_validation"]).replace(" ", "_") != "not_validated" or restored["status"] != "PASS_RESTORED_AFTER_RECORDED_FAIL" or restored["bytes"] != 2780 or not str(restored["creator"]).lower().startswith("unknown"):
+        raise ValueError("Recorded GUI02 classification/attribution differs")
+    copied, omissions = [], []
+    for source, destination in transfers:
+        row = before[str(source.relative_to(ROOT))]
+        if row["exclusion"]:
+            omissions.append({"source": str(source.relative_to(ROOT)), **row})
+            continue
+        if source.suffix == ".pth" and (row["bytes"] != 90 or b"assembly_launch_v1" not in source.read_bytes()):
+            raise ValueError("Unexpected scoped hook source")
+        if source.suffix == ".py":
+            destination = Path(str(destination) + ".txt")
+        target = OUT / destination
+        if target.exists() or target.is_symlink():
+            raise ValueError("Existing archive data must remain immutable")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        if info(target) != {k: row[k] for k in ("bytes", "sha256", "mode", "entry_type")}:
+            raise ValueError("GUI02 byte/mode copy mismatch")
+        copied.append({"source": str(source.relative_to(ROOT)), "destination": str(destination), **row})
+    after = {name: {**helpers.metadata(ROOT / name), "exclusion": excluded(ROOT / name)} for name in before}
+    current_after = {name: ordinary(info(ROOT / name)) for name in current_before}
+    if before != after or current_before != current_after:
+        raise ValueError("Closed GUI02 source changed during copy")
+    for name, expected in previous.items():
+        if ordinary(info(OUT / name)) != expected:
+            raise ValueError("Preceding538 archive file changed")
+    write(proof, {"schema_version": 1, "status": "STAGED_CLOSED_GUI02_WAITING_FINAL_ACCEPTANCE_DOCS", "task37_gate": "PENDING root final preservation/acceptance/archive closure", "previous538files_before": previous, "previous538files_preserved_exact_bytes_modes": True, "source_before": before, "source_after": after, "copies": copied, "excluded_metadata_only": omissions, "current50sources_before": current_before, "current50sources_after": current_after, "recorded_GUI02_observation": observed, "recorded_vendor_restoration": restored, "interpretation": "Closed actual GUI creation/export/exploded observations retained as recorded by Terra/root. Original seal failure and later restoration remain separate; creator unknown. No new visual observation or app/process action performed by packaging.", "quarantined_pyc_payload_copied": False, "private_configuration_contents_copied": False, "shared_io_helper": ordinary(info(ROOT / "tmp/prompt37/package_native09_stage.py")), "packaging_tests": 0, "packaging_replays": 0, "packaging_calculations": 0, "packaging_native_actions": 0, "packaging_apps": 0, "packaging_process_queries": 0, "packaging_process_signals": 0})
+    shutil.copy2(__file__, OUT / "provenance/gui02-stage-packaging.py.txt")
+    files = list(walk(OUT)); total = sum(p.stat().st_size for p in files)
+    if len(files) > 2048 or total > 64 * 1024 * 1024:
+        raise ValueError("Archive stage exceeds agreed bound")
+    print(json.dumps({"status": "STAGED_CLOSED_GUI02_WAITING_FINAL_ACCEPTANCE_DOCS", "files_current": len(files), "bytes_current": total, "copied_files_added": len(copied), "excluded_files": len(omissions), "previous538_preserved": True, "stage_proof_sha256": info(proof)["sha256"], "new_native_actions": 0, "tests": 0}))
+
+
+if __name__ == "__main__":
+    main()

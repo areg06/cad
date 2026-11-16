@@ -1,0 +1,888 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 2815,
+      "mode": "0644",
+      "sha256": "d63ed313fa67025d34c3eaae12368372111632f44ecb22423a5d97a3ac8e2546"
+    },
+    "attempts/native-01/bootstrap-monitor.json": {
+      "bytes": 2419,
+      "mode": "0600",
+      "sha256": "1080aff15a5d24caf693ddc94a4a7d1aaf9ec76a9b28a28d751e39a8b3e5932e"
+    },
+    "attempts/native-01/bootstrap-python-userbase/lib/python/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": "0644",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "attempts/native-01/bootstrap-python-userbase/lib/python3.13/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": "0644",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "attempts/native-01/bootstrap-result.json": {
+      "bytes": 1292,
+      "mode": "0644",
+      "sha256": "0db1f86ff954b3e6991a0cf3abbdd44f5baa54dd630579cf9bc6e5f08d6bbef7"
+    },
+    "attempts/native-01/bootstrap.log": {
+      "bytes": 176,
+      "mode": "0644",
+      "sha256": "c726e82d0813a19614e4746a9cf51d4fd8aded236951c70ca106fc0274e3f639"
+    },
+    "attempts/native-01/create-monitor.json": {
+      "bytes": 2026,
+      "mode": "0600",
+      "sha256": "f523ec44b7000b34f28d9a81256f6c7a05edf148fc0a8b8a987f7f80a83df940"
+    },
+    "attempts/native-01/create-python-userbase/lib/python/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": "0644",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "attempts/native-01/create-python-userbase/lib/python3.13/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": "0644",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "attempts/native-01/create-result.json": {
+      "bytes": 1908,
+      "mode": "0644",
+      "sha256": "ab574267275c17aece9d13fe1670146b721cda2aadf0809dada3c5ea3b86d7f7"
+    },
+    "attempts/native-01/create.log": {
+      "bytes": 176,
+      "mode": "0644",
+      "sha256": "c726e82d0813a19614e4746a9cf51d4fd8aded236951c70ca106fc0274e3f639"
+    },
+    "attempts/native-01/execution-source/benchmarks/assembly/native-api-erratum.json.txt": {
+      "bytes": 1397,
+      "mode": "0644",
+      "sha256": "5666162a6ccf6bfeca2842c8316dab60a0e2c4ef2b317e190ec6cffca514788a"
+    },
+    "attempts/native-01/execution-source/benchmarks/assembly/native-view-restore-erratum.json.txt": {
+      "bytes": 1384,
+      "mode": "0644",
+      "sha256": "e3f826ed49fc5a60884ca317be9acac98e8056f1bac44bbfef8a769820878e7c"
+    },
+    "attempts/native-01/execution-source/benchmarks/assembly/selection.json.txt": {
+      "bytes": 4890,
+      "mode": "0644",
+      "sha256": "bcb9822db558396feb84e7edef17fe98cffe5e390f5561fc96aaa7bed89db7d8"
+    },
+    "attempts/native-01/execution-source/benchmarks/assembly/view-restore/actual-xml-readonly.json.txt": {
+      "bytes": 9799,
+      "mode": "0644",
+      "sha256": "1154bf4a6724c33cbd55987c42b5a704c4b9f46bbd8b074435c06464d6871693"
+    },
+    "attempts/native-01/execution-source/benchmarks/assembly/view-restore/assembly-view-restore-proof.json.txt": {
+      "bytes": 9315,
+      "mode": "0644",
+      "sha256": "e7250dccf8c75325d86149071ce49f8fd296de64fb8156068c3d70747ba2923c"
+    },
+    "attempts/native-01/execution-source/benchmarks/assembly/view-restore/source-excerpts.json.txt": {
+      "bytes": 10227,
+      "mode": "0644",
+      "sha256": "2c946aef7f1593c83bd84a7152411bb397cd6d01c035b6e8b767a6baf83d046d"
+    },
+    "attempts/native-01/execution-source/benchmarks/engine-display/api-integration-review.json.txt": {
+      "bytes": 8774,
+      "mode": "0644",
+      "sha256": "709976aa12d940f6b97a3dd7a26e956a3490e1952fca8925d6966a5c6508de20"
+    },
+    "attempts/native-01/execution-source/benchmarks/engine-display/selection.json.txt": {
+      "bytes": 4073,
+      "mode": "0644",
+      "sha256": "78a98e96bd4990106abfd448bfa1aab531c8ec7cffec3f74bb6f741e676acbbc"
+    },
+    "attempts/native-01/execution-source/benchmarks/engine-display/source-receipts.json.txt": {
+      "bytes": 1714,
+      "mode": "0644",
+      "sha256": "ce566c93b87efeecab3cd772f787693ce8ed3f0346c647e12c6c257a51985125"
+    },
+    "attempts/native-01/execution-source/scripts/check_assemblies.py.txt": {
+      "bytes": 18566,
+      "mode": "0644",
+      "sha256": "8d6824c698e781658d9258bfd3e2773fce2020d546e8bc0b52457603de86443e"
+    },
+    "attempts/native-01/execution-source/scripts/check_engine_display.py.txt": {
+      "bytes": 1702,
+      "mode": "0644",
+      "sha256": "46635f5ff066e35b9d20cdceb982c5d9eb05ebce26d98db1fdcdca4d53fb01df"
+    },
+    "attempts/native-01/execution-source/scripts/check_structural_beam.py.txt": {
+      "bytes": 36522,
+      "mode": "0644",
+      "sha256": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+    },
+    "attempts/native-01/execution-source/scripts/freecad_ui_profile.py.txt": {
+      "bytes": 6103,
+      "mode": "0644",
+      "sha256": "2a445dc8891df6203a99f3f84a68fd81e16195445f70dbbd4d93966e49bdcb97"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/assembly_demo.py.txt": {
+      "bytes": 790,
+      "mode": "0644",
+      "sha256": "8eb13db833283457a23275d576250f464f5caf574fdb4cca7ac89d85f684925f"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/assembly_store.py.txt": {
+      "bytes": 3355,
+      "mode": "0644",
+      "sha256": "a89420b1ad3b2dfc760db995d000934d12574ba31ef4372ce6aec6feb5108dcf"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/export_files.py.txt": {
+      "bytes": 2760,
+      "mode": "0644",
+      "sha256": "0aa6c4e5efe0db0d54d83aa3346054845f12d1215495e58792a8a4b7db154978"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/freecad/assembly.py.txt": {
+      "bytes": 34400,
+      "mode": "0644",
+      "sha256": "0d7947875ae620d60186842ef81889aea7f9e08a882d79e36ffcaee529b6a7bc"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/freecad/assembly_panel.py.txt": {
+      "bytes": 14626,
+      "mode": "0644",
+      "sha256": "e5a769881dc2b7f0befd997490123aff05ccfb8c93b5d5a8ffd9a8be29974265"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/freecad/engine_display.py.txt": {
+      "bytes": 15648,
+      "mode": "0644",
+      "sha256": "dad8f532e3d944b165f9f4448d3a309f1b278677a47a9d76b3437efed54a7f31"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/freecad/engine_display_panel.py.txt": {
+      "bytes": 8287,
+      "mode": "0644",
+      "sha256": "e13e74dc62f400cb282eeb79ca4dd0844aabd945614b92461d292bb937039e54"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/freecad/exporting.py.txt": {
+      "bytes": 8281,
+      "mode": "0644",
+      "sha256": "1e8906146793ec4b6b4a71148995b55a3c627bd8b4d14c0ece645e26d2481b3a"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/freecad/host.py.txt": {
+      "bytes": 4823,
+      "mode": "0644",
+      "sha256": "d71eaa6d116ddb4130f7677c731bb6377ee7e51e596e675d2eacf2959e2e3ab8"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/freecad/recipes.py.txt": {
+      "bytes": 18784,
+      "mode": "0644",
+      "sha256": "9a57ea9123ee27ed758c8363261d1f5e6bbe518de904dac2bbba0645f84c5787"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/freecad/service.py.txt": {
+      "bytes": 3690,
+      "mode": "0644",
+      "sha256": "18ee4f1750bc2a7621064c0c7c41c49bf69ca57838ee470d9f8aa2d1c39cb931"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/freecad/workbench.py.txt": {
+      "bytes": 13278,
+      "mode": "0644",
+      "sha256": "18c3ef31fde8d4f7eccbb77af580eed9f051f9bdc53bcde2983d125ca75ec011"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/process_metrics.py.txt": {
+      "bytes": 2322,
+      "mode": "0644",
+      "sha256": "362f715c13ac7f375e9b85c8fd86dfe69f1cd2bc3c1506c7f4f6392b1294f90d"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/resources/aircraft_demo.json.txt": {
+      "bytes": 7763,
+      "mode": "0644",
+      "sha256": "67c2c95ff087bf9f9c5f94372c6c825ace7bc3a8ca9f7109056367417f1da1f8"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/runtime_state.py.txt": {
+      "bytes": 5210,
+      "mode": "0644",
+      "sha256": "ea0ca3090da7ff3ab4b38fabc5b0472d20c46859995db1d9743f502400528178"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/sidecar.py.txt": {
+      "bytes": 2877,
+      "mode": "0644",
+      "sha256": "8df2a5c8931636e21128306450d6d3f8a61f99720281ed36ad8f39f52d3511a3"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/adapters/simulation_process.py.txt": {
+      "bytes": 7970,
+      "mode": "0644",
+      "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/commands/assembly.py.txt": {
+      "bytes": 2713,
+      "mode": "0644",
+      "sha256": "deedb6723edea6c76b20510bc79adeee6dbff67c668005e9e273838c6798b97d"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/commands/engine_display.py.txt": {
+      "bytes": 2002,
+      "mode": "0644",
+      "sha256": "a95d136ce4d2f9bef0a0ca566e53b9284ea3c6cb64f4f43080ab55d3273b9fb3"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/commands/exporting.py.txt": {
+      "bytes": 3416,
+      "mode": "0644",
+      "sha256": "b17d863d92149d8d454e35899e0691f9fcd9058297ed4292ab79e243cdbbc6c3"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/commands/inspection.py.txt": {
+      "bytes": 8430,
+      "mode": "0644",
+      "sha256": "5380d6897d0f201137cc1c7bb5c0c21222a460ff27546fbd5cfeccb7fdfbc3ee"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/domain/assembly.py.txt": {
+      "bytes": 20973,
+      "mode": "0644",
+      "sha256": "d680cc1e3ff165366db4c1c5cb7b2c8ecd0d593b21673d8cd20ecb04ec13d7e2"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/domain/engine_display.py.txt": {
+      "bytes": 6609,
+      "mode": "0644",
+      "sha256": "02783f2e9f4f455557bc330ca6a5cefec51855d7d4175bce945ff8f586dd2c7d"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/domain/export_validation.py.txt": {
+      "bytes": 11900,
+      "mode": "0644",
+      "sha256": "335980e1543f99058a5a8254d66ca528479238bc9ddb0b0f9a615b9a37592a2e"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/domain/frames.py.txt": {
+      "bytes": 2869,
+      "mode": "0644",
+      "sha256": "594c749597b75b315521452852b8a00116b144b7482e0a13cea5d6b7cfa3ad98"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/domain/printing.py.txt": {
+      "bytes": 6265,
+      "mode": "0644",
+      "sha256": "32d59ff7f8fddfeb12e711ff8ee19aea21394db8c32f9d6936257f72d5faeb5d"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/domain/recipes.py.txt": {
+      "bytes": 5717,
+      "mode": "0644",
+      "sha256": "155af1662a68736d47dd4a8d94ec75ed2ec2ef86bfa4b3f660d3816e295004f6"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/domain/units.py.txt": {
+      "bytes": 1536,
+      "mode": "0644",
+      "sha256": "9a4bc525d9f6378e523fd3f6cec4a93a033b32c5e5f1d040789c2d868a55aa5d"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/domain/validation.py.txt": {
+      "bytes": 2820,
+      "mode": "0644",
+      "sha256": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+    },
+    "attempts/native-01/execution-source/src/aeroworkbench/workers/resources.py.txt": {
+      "bytes": 5438,
+      "mode": "0644",
+      "sha256": "cfd86cb04630cc87379252c741cb9aebe13f07400b65538ec19ecc8e54aba41d"
+    },
+    "attempts/native-01/execution-source/tests/freecad/assembly.FCMacro.txt": {
+      "bytes": 15905,
+      "mode": "0644",
+      "sha256": "c1d5f269410b9324448040452113c1b1eb2339445fa0de5f008f2aa6fe8eefc7"
+    },
+    "attempts/native-01/execution-source/tests/freecad/engine_display.FCMacro.txt": {
+      "bytes": 15446,
+      "mode": "0644",
+      "sha256": "eb9e27cf13630c5d04de9440cf1d26ca2baad1a5539bd24d5d01ccc0aace62d0"
+    },
+    "attempts/native-01/run.json": {
+      "bytes": 15589,
+      "mode": "0600",
+      "sha256": "10b96311bff6a44fb48d8259fab69d51b09a5dff95048bcf36682d50c35bb5e7"
+    },
+    "attempts/native-02/bootstrap-monitor.json": {
+      "bytes": 2235,
+      "mode": "0600",
+      "sha256": "2692b049aa49200e04a39a7c3c6f741388a13b300b758ea143f933da4257cef4"
+    },
+    "attempts/native-02/bootstrap-python-userbase/lib/python/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": "0644",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "attempts/native-02/bootstrap-python-userbase/lib/python3.13/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": "0644",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "attempts/native-02/bootstrap-result.json": {
+      "bytes": 1292,
+      "mode": "0644",
+      "sha256": "67d71bc964aa6559f41ed67115bd136d0c566c130d79fd735e3e378459a49717"
+    },
+    "attempts/native-02/bootstrap.log": {
+      "bytes": 176,
+      "mode": "0644",
+      "sha256": "c726e82d0813a19614e4746a9cf51d4fd8aded236951c70ca106fc0274e3f639"
+    },
+    "attempts/native-02/create-monitor.json": {
+      "bytes": 2026,
+      "mode": "0600",
+      "sha256": "ce0e0d8fb8cdb4b076ef03341eab4363831c009f9e604c8ac1642c748a483d17"
+    },
+    "attempts/native-02/create-python-userbase/lib/python/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": "0644",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "attempts/native-02/create-python-userbase/lib/python3.13/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": "0644",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "attempts/native-02/create-result.json": {
+      "bytes": 3657,
+      "mode": "0644",
+      "sha256": "62d35e36db9d390c6c78458bb0705a75b87857914097ea9b39ad8e123b64274e"
+    },
+    "attempts/native-02/create.log": {
+      "bytes": 176,
+      "mode": "0644",
+      "sha256": "c726e82d0813a19614e4746a9cf51d4fd8aded236951c70ca106fc0274e3f639"
+    },
+    "attempts/native-02/execution-source/benchmarks/assembly/native-api-erratum.json.txt": {
+      "bytes": 1397,
+      "mode": "0644",
+      "sha256": "5666162a6ccf6bfeca2842c8316dab60a0e2c4ef2b317e190ec6cffca514788a"
+    },
+    "attempts/native-02/execution-source/benchmarks/assembly/native-view-restore-erratum.json.txt": {
+      "bytes": 1384,
+      "mode": "0644",
+      "sha256": "e3f826ed49fc5a60884ca317be9acac98e8056f1bac44bbfef8a769820878e7c"
+    },
+    "attempts/native-02/execution-source/benchmarks/assembly/selection.json.txt": {
+      "bytes": 4890,
+      "mode": "0644",
+      "sha256": "bcb9822db558396feb84e7edef17fe98cffe5e390f5561fc96aaa7bed89db7d8"
+    },
+    "attempts/native-02/execution-source/benchmarks/assembly/view-restore/actual-xml-readonly.json.txt": {
+      "bytes": 9799,
+      "mode": "0644",
+      "sha256": "1154bf4a6724c33cbd55987c42b5a704c4b9f46bbd8b074435c06464d6871693"
+    },
+    "attempts/native-02/execution-source/benchmarks/assembly/view-restore/assembly-view-restore-proof.json.txt": {
+      "bytes": 9315,
+      "mode": "0644",
+      "sha256": "e7250dccf8c75325d86149071ce49f8fd296de64fb8156068c3d70747ba2923c"
+    },
+    "attempts/native-02/execution-source/benchmarks/assembly/view-restore/source-excerpts.json.txt": {
+      "bytes": 10227,
+      "mode": "0644",
+      "sha256": "2c946aef7f1593c83bd84a7152411bb397cd6d01c035b6e8b767a6baf83d046d"
+    },
+    "attempts/native-02/execution-source/benchmarks/engine-display/api-integration-review.json.txt": {
+      "bytes": 8774,
+      "mode": "0644",
+      "sha256": "709976aa12d940f6b97a3dd7a26e956a3490e1952fca8925d6966a5c6508de20"
+    },
+    "attempts/native-02/execution-source/benchmarks/engine-display/selection.json.txt": {
+      "bytes": 4073,
+      "mode": "0644",
+      "sha256": "78a98e96bd4990106abfd448bfa1aab531c8ec7cffec3f74bb6f741e676acbbc"
+    },
+    "attempts/native-02/execution-source/benchmarks/engine-display/source-receipts.json.txt": {
+      "bytes": 1714,
+      "mode": "0644",
+      "sha256": "ce566c93b87efeecab3cd772f787693ce8ed3f0346c647e12c6c257a51985125"
+    },
+    "attempts/native-02/execution-source/scripts/check_assemblies.py.txt": {
+      "bytes": 18566,
+      "mode": "0644",
+      "sha256": "8d6824c698e781658d9258bfd3e2773fce2020d546e8bc0b52457603de86443e"
+    },
+    "attempts/native-02/execution-source/scripts/check_engine_display.py.txt": {
+      "bytes": 1702,
+      "mode": "0644",
+      "sha256": "46635f5ff066e35b9d20cdceb982c5d9eb05ebce26d98db1fdcdca4d53fb01df"
+    },
+    "attempts/native-02/execution-source/scripts/check_structural_beam.py.txt": {
+      "bytes": 36522,
+      "mode": "0644",
+      "sha256": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+    },
+    "attempts/native-02/execution-source/scripts/freecad_ui_profile.py.txt": {
+      "bytes": 6103,
+      "mode": "0644",
+      "sha256": "2a445dc8891df6203a99f3f84a68fd81e16195445f70dbbd4d93966e49bdcb97"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/assembly_demo.py.txt": {
+      "bytes": 790,
+      "mode": "0644",
+      "sha256": "8eb13db833283457a23275d576250f464f5caf574fdb4cca7ac89d85f684925f"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/assembly_store.py.txt": {
+      "bytes": 3355,
+      "mode": "0644",
+      "sha256": "a89420b1ad3b2dfc760db995d000934d12574ba31ef4372ce6aec6feb5108dcf"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/export_files.py.txt": {
+      "bytes": 2760,
+      "mode": "0644",
+      "sha256": "0aa6c4e5efe0db0d54d83aa3346054845f12d1215495e58792a8a4b7db154978"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/freecad/assembly.py.txt": {
+      "bytes": 34400,
+      "mode": "0644",
+      "sha256": "0d7947875ae620d60186842ef81889aea7f9e08a882d79e36ffcaee529b6a7bc"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/freecad/assembly_panel.py.txt": {
+      "bytes": 14626,
+      "mode": "0644",
+      "sha256": "e5a769881dc2b7f0befd997490123aff05ccfb8c93b5d5a8ffd9a8be29974265"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/freecad/engine_display.py.txt": {
+      "bytes": 15648,
+      "mode": "0644",
+      "sha256": "dad8f532e3d944b165f9f4448d3a309f1b278677a47a9d76b3437efed54a7f31"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/freecad/engine_display_panel.py.txt": {
+      "bytes": 8287,
+      "mode": "0644",
+      "sha256": "e13e74dc62f400cb282eeb79ca4dd0844aabd945614b92461d292bb937039e54"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/freecad/exporting.py.txt": {
+      "bytes": 8281,
+      "mode": "0644",
+      "sha256": "1e8906146793ec4b6b4a71148995b55a3c627bd8b4d14c0ece645e26d2481b3a"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/freecad/host.py.txt": {
+      "bytes": 4823,
+      "mode": "0644",
+      "sha256": "d71eaa6d116ddb4130f7677c731bb6377ee7e51e596e675d2eacf2959e2e3ab8"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/freecad/recipes.py.txt": {
+      "bytes": 18784,
+      "mode": "0644",
+      "sha256": "9a57ea9123ee27ed758c8363261d1f5e6bbe518de904dac2bbba0645f84c5787"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/freecad/service.py.txt": {
+      "bytes": 3690,
+      "mode": "0644",
+      "sha256": "18ee4f1750bc2a7621064c0c7c41c49bf69ca57838ee470d9f8aa2d1c39cb931"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/freecad/workbench.py.txt": {
+      "bytes": 13278,
+      "mode": "0644",
+      "sha256": "18c3ef31fde8d4f7eccbb77af580eed9f051f9bdc53bcde2983d125ca75ec011"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/process_metrics.py.txt": {
+      "bytes": 2322,
+      "mode": "0644",
+      "sha256": "362f715c13ac7f375e9b85c8fd86dfe69f1cd2bc3c1506c7f4f6392b1294f90d"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/resources/aircraft_demo.json.txt": {
+      "bytes": 7763,
+      "mode": "0644",
+      "sha256": "67c2c95ff087bf9f9c5f94372c6c825ace7bc3a8ca9f7109056367417f1da1f8"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/runtime_state.py.txt": {
+      "bytes": 5210,
+      "mode": "0644",
+      "sha256": "ea0ca3090da7ff3ab4b38fabc5b0472d20c46859995db1d9743f502400528178"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/sidecar.py.txt": {
+      "bytes": 2877,
+      "mode": "0644",
+      "sha256": "8df2a5c8931636e21128306450d6d3f8a61f99720281ed36ad8f39f52d3511a3"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/adapters/simulation_process.py.txt": {
+      "bytes": 7970,
+      "mode": "0644",
+      "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/commands/assembly.py.txt": {
+      "bytes": 2713,
+      "mode": "0644",
+      "sha256": "deedb6723edea6c76b20510bc79adeee6dbff67c668005e9e273838c6798b97d"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/commands/engine_display.py.txt": {
+      "bytes": 2002,
+      "mode": "0644",
+      "sha256": "a95d136ce4d2f9bef0a0ca566e53b9284ea3c6cb64f4f43080ab55d3273b9fb3"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/commands/exporting.py.txt": {
+      "bytes": 3416,
+      "mode": "0644",
+      "sha256": "b17d863d92149d8d454e35899e0691f9fcd9058297ed4292ab79e243cdbbc6c3"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/commands/inspection.py.txt": {
+      "bytes": 8430,
+      "mode": "0644",
+      "sha256": "5380d6897d0f201137cc1c7bb5c0c21222a460ff27546fbd5cfeccb7fdfbc3ee"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/domain/assembly.py.txt": {
+      "bytes": 20973,
+      "mode": "0644",
+      "sha256": "d680cc1e3ff165366db4c1c5cb7b2c8ecd0d593b21673d8cd20ecb04ec13d7e2"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/domain/engine_display.py.txt": {
+      "bytes": 6609,
+      "mode": "0644",
+      "sha256": "02783f2e9f4f455557bc330ca6a5cefec51855d7d4175bce945ff8f586dd2c7d"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/domain/export_validation.py.txt": {
+      "bytes": 11900,
+      "mode": "0644",
+      "sha256": "335980e1543f99058a5a8254d66ca528479238bc9ddb0b0f9a615b9a37592a2e"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/domain/frames.py.txt": {
+      "bytes": 2869,
+      "mode": "0644",
+      "sha256": "594c749597b75b315521452852b8a00116b144b7482e0a13cea5d6b7cfa3ad98"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/domain/printing.py.txt": {
+      "bytes": 6265,
+      "mode": "0644",
+      "sha256": "32d59ff7f8fddfeb12e711ff8ee19aea21394db8c32f9d6936257f72d5faeb5d"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/domain/recipes.py.txt": {
+      "bytes": 5717,
+      "mode": "0644",
+      "sha256": "155af1662a68736d47dd4a8d94ec75ed2ec2ef86bfa4b3f660d3816e295004f6"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/domain/units.py.txt": {
+      "bytes": 1536,
+      "mode": "0644",
+      "sha256": "9a4bc525d9f6378e523fd3f6cec4a93a033b32c5e5f1d040789c2d868a55aa5d"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/domain/validation.py.txt": {
+      "bytes": 2820,
+      "mode": "0644",
+      "sha256": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+    },
+    "attempts/native-02/execution-source/src/aeroworkbench/workers/resources.py.txt": {
+      "bytes": 5438,
+      "mode": "0644",
+      "sha256": "cfd86cb04630cc87379252c741cb9aebe13f07400b65538ec19ecc8e54aba41d"
+    },
+    "attempts/native-02/execution-source/tests/freecad/assembly.FCMacro.txt": {
+      "bytes": 15905,
+      "mode": "0644",
+      "sha256": "c1d5f269410b9324448040452113c1b1eb2339445fa0de5f008f2aa6fe8eefc7"
+    },
+    "attempts/native-02/execution-source/tests/freecad/engine_display.FCMacro.txt": {
+      "bytes": 16191,
+      "mode": "0644",
+      "sha256": "934d708e394adf84e7f3f217d99fd50490cddc8e36964dd960c3e0a0f9f21254"
+    },
+    "attempts/native-02/run.json": {
+      "bytes": 15405,
+      "mode": "0600",
+      "sha256": "d5d9adf960b070751c077e12d9fac63073a7ec7d6a957db5e78430488b3af95f"
+    },
+    "attempts/native-03/bootstrap-monitor.json": {
+      "bytes": 1289,
+      "mode": "0600",
+      "sha256": "37527b270a5c5b2faac37010648e243360e9a0f58dee0ce992a40e39f575a7ae"
+    },
+    "attempts/native-03/bootstrap-python-userbase/lib/python/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": "0644",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "attempts/native-03/bootstrap-python-userbase/lib/python3.13/site-packages/00_awb_bytecode.pth": {
+      "bytes": 90,
+      "mode": "0644",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    "attempts/native-03/bootstrap.log": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempts/native-03/execution-source/benchmarks/assembly/native-api-erratum.json.txt": {
+      "bytes": 1397,
+      "mode": "0644",
+      "sha256": "5666162a6ccf6bfeca2842c8316dab60a0e2c4ef2b317e190ec6cffca514788a"
+    },
+    "attempts/native-03/execution-source/benchmarks/assembly/native-view-restore-erratum.json.txt": {
+      "bytes": 1384,
+      "mode": "0644",
+      "sha256": "e3f826ed49fc5a60884ca317be9acac98e8056f1bac44bbfef8a769820878e7c"
+    },
+    "attempts/native-03/execution-source/benchmarks/assembly/selection.json.txt": {
+      "bytes": 4890,
+      "mode": "0644",
+      "sha256": "bcb9822db558396feb84e7edef17fe98cffe5e390f5561fc96aaa7bed89db7d8"
+    },
+    "attempts/native-03/execution-source/benchmarks/assembly/view-restore/actual-xml-readonly.json.txt": {
+      "bytes": 9799,
+      "mode": "0644",
+      "sha256": "1154bf4a6724c33cbd55987c42b5a704c4b9f46bbd8b074435c06464d6871693"
+    },
+    "attempts/native-03/execution-source/benchmarks/assembly/view-restore/assembly-view-restore-proof.json.txt": {
+      "bytes": 9315,
+      "mode": "0644",
+      "sha256": "e7250dccf8c75325d86149071ce49f8fd296de64fb8156068c3d70747ba2923c"
+    },
+    "attempts/native-03/execution-source/benchmarks/assembly/view-restore/source-excerpts.json.txt": {
+      "bytes": 10227,
+      "mode": "0644",
+      "sha256": "2c946aef7f1593c83bd84a7152411bb397cd6d01c035b6e8b767a6baf83d046d"
+    },
+    "attempts/native-03/execution-source/benchmarks/engine-display/angle-api-observation.json.txt": {
+      "bytes": 992,
+      "mode": "0644",
+      "sha256": "bc96c20e199adfd8debbe8c24726e2af47128df31cc8ac31ae6d7713c26086d6"
+    },
+    "attempts/native-03/execution-source/benchmarks/engine-display/api-integration-review.json.txt": {
+      "bytes": 8774,
+      "mode": "0644",
+      "sha256": "709976aa12d940f6b97a3dd7a26e956a3490e1952fca8925d6966a5c6508de20"
+    },
+    "attempts/native-03/execution-source/benchmarks/engine-display/selection.json.txt": {
+      "bytes": 4073,
+      "mode": "0644",
+      "sha256": "78a98e96bd4990106abfd448bfa1aab531c8ec7cffec3f74bb6f741e676acbbc"
+    },
+    "attempts/native-03/execution-source/benchmarks/engine-display/source-receipts.json.txt": {
+      "bytes": 1714,
+      "mode": "0644",
+      "sha256": "ce566c93b87efeecab3cd772f787693ce8ed3f0346c647e12c6c257a51985125"
+    },
+    "attempts/native-03/execution-source/scripts/check_assemblies.py.txt": {
+      "bytes": 18566,
+      "mode": "0644",
+      "sha256": "8d6824c698e781658d9258bfd3e2773fce2020d546e8bc0b52457603de86443e"
+    },
+    "attempts/native-03/execution-source/scripts/check_engine_display.py.txt": {
+      "bytes": 1762,
+      "mode": "0644",
+      "sha256": "78c2508736fb4586370b7c4da49bf3376e6621401a7bd00db5f59736922f74c6"
+    },
+    "attempts/native-03/execution-source/scripts/check_structural_beam.py.txt": {
+      "bytes": 36522,
+      "mode": "0644",
+      "sha256": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34"
+    },
+    "attempts/native-03/execution-source/scripts/freecad_ui_profile.py.txt": {
+      "bytes": 6103,
+      "mode": "0644",
+      "sha256": "2a445dc8891df6203a99f3f84a68fd81e16195445f70dbbd4d93966e49bdcb97"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/assembly_demo.py.txt": {
+      "bytes": 790,
+      "mode": "0644",
+      "sha256": "8eb13db833283457a23275d576250f464f5caf574fdb4cca7ac89d85f684925f"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/assembly_store.py.txt": {
+      "bytes": 3355,
+      "mode": "0644",
+      "sha256": "a89420b1ad3b2dfc760db995d000934d12574ba31ef4372ce6aec6feb5108dcf"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/export_files.py.txt": {
+      "bytes": 2760,
+      "mode": "0644",
+      "sha256": "0aa6c4e5efe0db0d54d83aa3346054845f12d1215495e58792a8a4b7db154978"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/freecad/assembly.py.txt": {
+      "bytes": 34394,
+      "mode": "0644",
+      "sha256": "2a4301bc02019dc69eef1560ed2df20b57bf36d84fab931eae871f22143620a0"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/freecad/assembly_panel.py.txt": {
+      "bytes": 14626,
+      "mode": "0644",
+      "sha256": "e5a769881dc2b7f0befd997490123aff05ccfb8c93b5d5a8ffd9a8be29974265"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/freecad/engine_display.py.txt": {
+      "bytes": 15648,
+      "mode": "0644",
+      "sha256": "dad8f532e3d944b165f9f4448d3a309f1b278677a47a9d76b3437efed54a7f31"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/freecad/engine_display_panel.py.txt": {
+      "bytes": 8287,
+      "mode": "0644",
+      "sha256": "e13e74dc62f400cb282eeb79ca4dd0844aabd945614b92461d292bb937039e54"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/freecad/exporting.py.txt": {
+      "bytes": 8281,
+      "mode": "0644",
+      "sha256": "1e8906146793ec4b6b4a71148995b55a3c627bd8b4d14c0ece645e26d2481b3a"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/freecad/host.py.txt": {
+      "bytes": 4823,
+      "mode": "0644",
+      "sha256": "d71eaa6d116ddb4130f7677c731bb6377ee7e51e596e675d2eacf2959e2e3ab8"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/freecad/recipes.py.txt": {
+      "bytes": 18784,
+      "mode": "0644",
+      "sha256": "9a57ea9123ee27ed758c8363261d1f5e6bbe518de904dac2bbba0645f84c5787"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/freecad/service.py.txt": {
+      "bytes": 3690,
+      "mode": "0644",
+      "sha256": "18ee4f1750bc2a7621064c0c7c41c49bf69ca57838ee470d9f8aa2d1c39cb931"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/freecad/workbench.py.txt": {
+      "bytes": 13278,
+      "mode": "0644",
+      "sha256": "18c3ef31fde8d4f7eccbb77af580eed9f051f9bdc53bcde2983d125ca75ec011"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/process_metrics.py.txt": {
+      "bytes": 2322,
+      "mode": "0644",
+      "sha256": "362f715c13ac7f375e9b85c8fd86dfe69f1cd2bc3c1506c7f4f6392b1294f90d"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/resources/aircraft_demo.json.txt": {
+      "bytes": 7763,
+      "mode": "0644",
+      "sha256": "67c2c95ff087bf9f9c5f94372c6c825ace7bc3a8ca9f7109056367417f1da1f8"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/runtime_state.py.txt": {
+      "bytes": 5210,
+      "mode": "0644",
+      "sha256": "ea0ca3090da7ff3ab4b38fabc5b0472d20c46859995db1d9743f502400528178"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/sidecar.py.txt": {
+      "bytes": 2877,
+      "mode": "0644",
+      "sha256": "8df2a5c8931636e21128306450d6d3f8a61f99720281ed36ad8f39f52d3511a3"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/adapters/simulation_process.py.txt": {
+      "bytes": 7970,
+      "mode": "0644",
+      "sha256": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/commands/assembly.py.txt": {
+      "bytes": 2713,
+      "mode": "0644",
+      "sha256": "deedb6723edea6c76b20510bc79adeee6dbff67c668005e9e273838c6798b97d"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/commands/engine_display.py.txt": {
+      "bytes": 2002,
+      "mode": "0644",
+      "sha256": "a95d136ce4d2f9bef0a0ca566e53b9284ea3c6cb64f4f43080ab55d3273b9fb3"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/commands/exporting.py.txt": {
+      "bytes": 3416,
+      "mode": "0644",
+      "sha256": "b17d863d92149d8d454e35899e0691f9fcd9058297ed4292ab79e243cdbbc6c3"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/commands/inspection.py.txt": {
+      "bytes": 8430,
+      "mode": "0644",
+      "sha256": "5380d6897d0f201137cc1c7bb5c0c21222a460ff27546fbd5cfeccb7fdfbc3ee"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/domain/assembly.py.txt": {
+      "bytes": 20973,
+      "mode": "0644",
+      "sha256": "d680cc1e3ff165366db4c1c5cb7b2c8ecd0d593b21673d8cd20ecb04ec13d7e2"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/domain/engine_display.py.txt": {
+      "bytes": 6609,
+      "mode": "0644",
+      "sha256": "02783f2e9f4f455557bc330ca6a5cefec51855d7d4175bce945ff8f586dd2c7d"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/domain/export_validation.py.txt": {
+      "bytes": 11900,
+      "mode": "0644",
+      "sha256": "335980e1543f99058a5a8254d66ca528479238bc9ddb0b0f9a615b9a37592a2e"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/domain/frames.py.txt": {
+      "bytes": 2869,
+      "mode": "0644",
+      "sha256": "594c749597b75b315521452852b8a00116b144b7482e0a13cea5d6b7cfa3ad98"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/domain/printing.py.txt": {
+      "bytes": 6265,
+      "mode": "0644",
+      "sha256": "32d59ff7f8fddfeb12e711ff8ee19aea21394db8c32f9d6936257f72d5faeb5d"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/domain/recipes.py.txt": {
+      "bytes": 5717,
+      "mode": "0644",
+      "sha256": "155af1662a68736d47dd4a8d94ec75ed2ec2ef86bfa4b3f660d3816e295004f6"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/domain/units.py.txt": {
+      "bytes": 1536,
+      "mode": "0644",
+      "sha256": "9a4bc525d9f6378e523fd3f6cec4a93a033b32c5e5f1d040789c2d868a55aa5d"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/domain/validation.py.txt": {
+      "bytes": 2820,
+      "mode": "0644",
+      "sha256": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+    },
+    "attempts/native-03/execution-source/src/aeroworkbench/workers/resources.py.txt": {
+      "bytes": 5438,
+      "mode": "0644",
+      "sha256": "cfd86cb04630cc87379252c741cb9aebe13f07400b65538ec19ecc8e54aba41d"
+    },
+    "attempts/native-03/execution-source/tests/freecad/assembly.FCMacro.txt": {
+      "bytes": 15905,
+      "mode": "0644",
+      "sha256": "c1d5f269410b9324448040452113c1b1eb2339445fa0de5f008f2aa6fe8eefc7"
+    },
+    "attempts/native-03/execution-source/tests/freecad/engine_display.FCMacro.txt": {
+      "bytes": 16391,
+      "mode": "0644",
+      "sha256": "257f586a0e1b7f895bbfb76cd873479999adcc1b8b20cab76587d31bc9439fa3"
+    },
+    "attempts/native-03/run.json": {
+      "bytes": 12494,
+      "mode": "0600",
+      "sha256": "e4e2614925edf1919fdb92318a095c7e641eb7f6b55d544f7550f4323712e2dd"
+    },
+    "evidence/prompt37-native03-resource-stop.json": {
+      "bytes": 607,
+      "mode": "0644",
+      "sha256": "1e0ccac85080508cb607cbaded1b610793a5ba8a2133ffa6802b7202ce9b1bff"
+    },
+    "plans/execution-01/execution-plan.json": {
+      "bytes": 6110,
+      "mode": "0600",
+      "sha256": "7e6b79ab5a58a57617c1b753218f724ab184265c8b396870bf1798ce17111853"
+    },
+    "plans/execution-02/execution-plan.json": {
+      "bytes": 6110,
+      "mode": "0600",
+      "sha256": "442c63ee36d8f7507a4f2043b5c640c6c931ee36d560568f510c667e8e8666d2"
+    },
+    "plans/execution-03/execution-plan.json": {
+      "bytes": 6232,
+      "mode": "0600",
+      "sha256": "73e60deb5a6985487b0e32bc9834038553d0eff2b9dd7ec88032c438c8549b6f"
+    },
+    "provenance/initial-copy-proof.json": {
+      "bytes": 218093,
+      "mode": "0644",
+      "sha256": "d4f0f4049e76276c39e9506ec26f4d6a7ef2298b2a62ecab0b9d45f85c10c5a8"
+    },
+    "provenance/initial-packaging.py.txt": {
+      "bytes": 13910,
+      "mode": "0644",
+      "sha256": "71e09b9beb3a3aba285b88990db81e005d2d16e6474ff5745cf857e355065959"
+    },
+    "reference/README.md": {
+      "bytes": 909,
+      "mode": "0644",
+      "sha256": "af0158c6f446b69a70d8d1727ee0f9267ad40f4cb818ec2d6ed2c306cce5bdac"
+    },
+    "reference/angle-api-observation.json": {
+      "bytes": 992,
+      "mode": "0644",
+      "sha256": "bc96c20e199adfd8debbe8c24726e2af47128df31cc8ac31ae6d7713c26086d6"
+    },
+    "reference/api-integration-review.json": {
+      "bytes": 8774,
+      "mode": "0644",
+      "sha256": "709976aa12d940f6b97a3dd7a26e956a3490e1952fca8925d6966a5c6508de20"
+    },
+    "reference/playbook-page42.txt": {
+      "bytes": 1466,
+      "mode": "0644",
+      "sha256": "9b5f38641919c7c55733e9fc5278c2dfe9cf7a735c4c0adb6f8c104adf4f29dd"
+    },
+    "reference/selection.json": {
+      "bytes": 4073,
+      "mode": "0644",
+      "sha256": "78a98e96bd4990106abfd448bfa1aab531c8ec7cffec3f74bb6f741e676acbbc"
+    },
+    "reference/source-receipts.json": {
+      "bytes": 1714,
+      "mode": "0644",
+      "sha256": "ce566c93b87efeecab3cd772f787693ce8ed3f0346c647e12c6c257a51985125"
+    }
+  },
+  "listed_bytes": 1481884,
+  "listed_files": 176,
+  "schema_version": 1,
+  "self_excluded": "inventory.json"
+}

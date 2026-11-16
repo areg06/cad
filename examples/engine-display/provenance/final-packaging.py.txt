@@ -1,0 +1,228 @@
+"""Final bounded display archive; I/O-only, no replay/native/GUI/process actions."""
+
+import importlib.util
+import json
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "examples/engine-display"
+CURRENT = ROOT / "docs/evidence/prompt37-artifacts-current.json"
+INITIAL = ROOT / "docs/evidence/prompt37-artifacts-initial.json"
+spec = importlib.util.spec_from_file_location("display_final_io", ROOT / "tmp/prompt37/package_native09_stage.py")
+helpers = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(helpers)
+info, ordinary, walk, write = helpers.info, helpers.ordinary, helpers.walk, helpers.write
+
+
+def lines_for(path):
+    return path.read_bytes().splitlines(keepends=True)
+
+
+def scoped(path, kind):
+    lines = lines_for(path)
+    if kind == "full":
+        start, end = 0, len(lines)
+    elif kind == "last37":
+        start = next(i for i, line in enumerate(lines) if line.startswith(b"##") and b"37" in line)
+        end = len(lines)
+    elif kind == "assembly_model":
+        start = next(i for i, line in enumerate(lines) if line.startswith(b"## Model, identities"))
+        end = next(i for i in range(start + 1, len(lines)) if lines[i].startswith(b"## "))
+    else:
+        start = next(i for i, line in enumerate(lines) if b"[static engine display]" in line)
+        end = next(i for i in range(start + 1, len(lines)) if lines[i].startswith(b"See [scope]"))
+    return b"".join(lines[start:end]), start + 1, end
+
+
+def main():
+    history = OUT / "history/pre-final-553"
+    if CURRENT.exists() or history.exists():
+        raise ValueError("Fresh final closure paths required")
+    previous = {p.relative_to(OUT).as_posix(): ordinary(info(p)) for p in walk(OUT)}
+    if len(previous) != 553 or sum(r["bytes"] for r in previous.values()) != 5340308:
+        raise ValueError("Prior553-file archive baseline changed")
+    initial_info = ordinary(info(INITIAL))
+    if initial_info["sha256"] != "61ca4a4c5747880336bfc4c270ef9a539e7b9163459827ecafe3444be8f2d29d":
+        raise ValueError("Immutable initial receipt changed")
+    native09 = json.loads((OUT / "attempts/native-09/run.json").read_text())
+    current_before = {name: ordinary(info(ROOT / name)) for name in native09["source_before"]}
+    if len(current_before) != 50 or any(current_before[n]["sha256"] != digest for n, digest in native09["source_before"].items()):
+        raise ValueError("Final50-file native source fence differs")
+    docs = (
+        ("docs/engine-display.md", "guide/engine-display.md.txt", "full"),
+        ("docs/environment.md", "guide/environment-prompt37.md.txt", "last37"),
+        ("docs/assemblies.md", "guide/assemblies-model-prompt37.md.txt", "assembly_model"),
+        ("docs/progress.md", "guide/progress-prompt37.md.txt", "last37"),
+        ("docs/decisions.md", "guide/decisions-prompt37.md.txt", "last37"),
+        ("README.md", "guide/README-engine-display.md.txt", "readme"),
+    )
+    sources_before = {name: ordinary(info(ROOT / name)) for name, _, _ in docs}
+    evidence_sources = sorted(p for p in (ROOT / "docs/evidence").glob("prompt37-*.json") if not p.name.startswith("prompt37-artifacts"))
+    sources_before.update({str(p.relative_to(ROOT)): ordinary(info(p)) for p in evidence_sources})
+    seal = ROOT / "tmp/prompt37/final-vendor-seal.txt"
+    sources_before[str(seal.relative_to(ROOT))] = ordinary(info(seal))
+    acceptance = json.loads((ROOT / "docs/evidence/prompt37-acceptance.json").read_text())
+    preservation = json.loads((ROOT / "docs/evidence/prompt37-final-preservation.json").read_text())
+    if acceptance["status"] != "PASS" or preservation["status"] != "PASS" or preservation["strict_deep_vendor_seal_exit_code"] != 0 or preservation["source_files_unchanged"] != 50:
+        raise ValueError("Final acceptance/preservation not ready")
+    for name, digest in acceptance["evidence_sha256"].items():
+        if ordinary(info(ROOT / name))["sha256"] != digest:
+            raise ValueError("Acceptance evidence hash differs")
+    working_pairs = []
+    for row in preservation["working_pairs"]:
+        rel = row["file"]
+        archive_rel = "attempts/" + rel.removeprefix("tmp/prompt37/") if "/native-09/" in rel else "gui/" + rel.removeprefix("tmp/prompt37/")
+        expected = {"bytes": row["bytes"], "sha256": row["sha256"], "mode": format(row["mode"], "04o")}
+        if ordinary(info(ROOT / rel)) != expected or ordinary(info(OUT / archive_rel)) != expected:
+            raise ValueError("Final native/GUI saved pair differs from preservation")
+        sources_before[rel] = expected
+        working_pairs.append({"source": rel, "archive": archive_rel, **expected})
+    history.mkdir(parents=True, exist_ok=False)
+    for name in ("README.md", "inventory.json"):
+        shutil.copy2(OUT / name, history / name)
+    shutil.copy2(INITIAL, history / "prompt37-artifacts-initial.json")
+    write(history / "staged553-inventory.json", {"schema_version": 1, "kind": "Exact pre-final553-file baseline; excludes files added after this capture", "files": previous, "listed_files": len(previous), "listed_bytes": sum(e["bytes"] for e in previous.values())})
+    copies = []
+    document_snapshots = []
+    for name, target_name, selection in docs:
+        source, target = ROOT / name, OUT / target_name
+        raw, first, last = scoped(source, selection)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as stream:
+            stream.write(raw)
+        target.chmod(int(sources_before[name]["mode"], 8))
+        if target.read_bytes() != b"".join(lines_for(source)[first - 1:last]):
+            raise ValueError("Scoped document byte-line snapshot mismatch")
+        document_snapshots.append({"source": name, "source_full_file": sources_before[name], "destination": target_name, "kind": "Exact full-file snapshot" if selection == "full" else "Verbatim prompt37-relevant byte-line excerpt, not a full-file copy", "first_line_inclusive": first, "last_line_inclusive": last, "snapshot": ordinary(info(target))})
+    evidence_index = {}
+    archive_files = list(walk(OUT))
+    for source in evidence_sources:
+        expected = ordinary(info(source))
+        existing = next((p for p in archive_files if p.name == source.name and ordinary(info(p)) == expected), None)
+        if existing is None:
+            target = OUT / "evidence/final" / source.name
+            if target.exists():
+                raise ValueError("Final evidence destination already exists")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+            copies.append({"source": str(source.relative_to(ROOT)), "destination": str(target.relative_to(OUT)), **expected})
+        else:
+            target = existing
+        evidence_index[source.name] = {"archive_path": str(target.relative_to(OUT)), **expected}
+    target_seal = OUT / "evidence/final-vendor-seal.txt"
+    shutil.copy2(seal, target_seal)
+    copies.append({"source": str(seal.relative_to(ROOT)), "destination": str(target_seal.relative_to(OUT)), **ordinary(info(seal))})
+    write(OUT / "provenance/final-evidence-index.json", {"schema_version": 1, "current_final_evidence": evidence_index, "document_snapshots": document_snapshots, "recorded_final_vendor_seal": {"archive_path": str(target_seal.relative_to(OUT)), **ordinary(info(target_seal))}, "note": "Earlier partial GUI/native summaries,444 matrices and failed portable05 remain historical; final acceptance and preservation establish current gate. Existing exact copies are referenced instead of duplicated."})
+    exclusions = []
+    for name in ("initial-copy-proof.json", "native09-stage-copy-proof.json", "gui01-stage-copy-proof.json", "gui02-stage-copy-proof.json"):
+        data = json.loads((OUT / "provenance" / name).read_text())
+        exclusions.extend(data["excluded_metadata_only"])
+    sources_after = {name: ordinary(info(ROOT / name)) for name in sources_before}
+    current_after = {name: ordinary(info(ROOT / name)) for name in current_before}
+    if sources_after != sources_before or current_before != current_after or ordinary(info(INITIAL)) != initial_info:
+        raise ValueError("Final source/document/evidence/initial receipt changed")
+    write(OUT / "provenance/final-copy-proof.json", {"schema_version": 1, "status": "PASS_ARCHIVE_COPY_ONLY", "gate_status_from_root_acceptance": "PASS", "previous553files_before": previous, "previous553files_retained_bytes_modes": "All unchanged in place except intended topREADME/inventory replacements, whose exact preceding bytes/modes are in history/pre-final-553", "initial177_history_preserved": True, "initial_receipt_unchanged": initial_info, "source_before": sources_before, "source_after": sources_after, "current50sources_before": current_before, "current50sources_after": current_after, "new_full_file_copies": copies, "scoped_document_snapshots": document_snapshots, "saved_working_pair_hash_bindings": working_pairs, "excluded_metadata_only": exclusions, "quarantined_bytecode_payloads_copied": False, "private_configuration_contents_copied": False, "screenshots_saved_in_archive": False, "packaging_tests": 0, "packaging_replays": 0, "packaging_calculations": 0, "packaging_native_actions": 0, "packaging_apps": 0, "packaging_process_queries": 0, "packaging_process_signals": 0})
+    shutil.copy2(__file__, OUT / "provenance/final-packaging.py.txt")
+    acceptance_path = evidence_index["prompt37-acceptance.json"]["archive_path"]
+    preservation_path = evidence_index["prompt37-final-preservation.json"]["archive_path"]
+    readme = f"""# Static engine display — PASS
+
+Prompt37 passes its bounded illustrative display and digital-export gate. Engine
+family remains **UNRESOLVED**. This is not an operating engine or a physically
+validated manufacturing design; default component masses remain unavailable.
+
+See [final acceptance]({acceptance_path}), [preservation]({preservation_path}),
+the [exact display guide snapshot](guide/engine-display.md.txt), and the
+[final evidence/document index](provenance/final-evidence-index.json).
+
+- [Final native09 model](attempts/native-09/static-display.FCStd) and
+  [sidecar](attempts/native-09/static-display.awb-assembly.json) preserve the
+  edited10-vane display and50-source registered console/API cohort. All three
+  fresh phases pass: legacyZ/X sleeve graphs, independent solid/mass/CG/tensor
+  checks, seven representative clearances, stable count IDs, stale/pose/invalid-
+  child refusals, transaction recovery, derived copies, save/reopen and3MF.
+- [GUI01 edited model](gui/gui-01/gui-edited.FCStd) and
+  [sidecar](gui/gui-01/gui-edited.awb-assembly.json) preserve actual visible
+  count10→8, casingL44→42 and rotor20→19 edits, revision7, SaveAs/close/publicOpen.
+  Its exploded click remained UNVERIFIED after pressure2; that history is intact.
+- [GUI02 fresh model](gui/gui-02/fresh-display.FCStd) and
+  [sidecar](gui/gui-02/fresh-display.awb-assembly.json) preserve public fresh
+  creation. Actual manual UI observations also establish static export and a
+  separate visibly exploded document with the source tab retained. The actual
+  [GUI export](gui/gui-02/exports/static-display/STATIC_DISPLAY_CASING-ecf987db-aa63-4c0c-b1a4-14d83da313b9.3mf)
+  is6794B/576facets/64×64×40mm and matches its recorded SHA256
+  500b1d7844d3b22ac224e2951f2421dc9ef9801380153815a3753ba952dcfc63.
+
+Native09 used committed ba8eb77/plan07
+081a2672392805960b826e379703c27352fcd0b849eb9f92ff65ffd7bf67c27c;
+source50 stayed exact. Pressure was normal1 during accepted work, with model
+actions paused at2. Native maximum sampled RSS157,663,232B and phase times
+.759/1.480/.651s describe these modest samples, not lifetime/system capacity.
+Recorded owned absence, original preferences/release pair and source models
+remain exact. Packaging performs no fresh process query or native validation.
+
+All447 portable tests pass in each developer/embedded/worker runtime, with
+258Python/38macros static checks and18focused portable checks. These are separate
+from native CAD and manual GUI evidence. Historical444 matrices and the failed
+portable05 path-alias assertion remain distinct from corrected portable06 PASS.
+
+Both GUI closures initially FAIL their strict vendor seal on one unlisted2780B
+ASCII bytecode addition. The creator is UNKNOWN. Root preserved each exact
+addition outside the bundle, removed only that reported unlisted file after
+closure/membership checks, and verified unchanged CodeResources and restored
+strict seal0. Raw original/recovered logs and both restoration records remain
+here. This does not establish a general no-write or pre-site suppression claim.
+CUA screenshots were inspected during manual verification but were **not saved**;
+this archive contains observations, not saved screenshot evidence.
+
+All native01–09 attempts are retained: early Angle.Value and leading-dot getter
+failures, no-host pressure stops, wrong caller-SHA refusal, historical49-source
+native08 PASS and final50-source native09 PASS. Their raw statuses and exact
+historical frozen sources are immutable. `plans/` and `reference/` retain the
+matching protocols and observed API corrections. No failure is rewritten as
+success. `.py.txt` copies are historical bytes, not current importable modules.
+
+The original177-file inventory/README/receipt remain under `history/pre-final`;
+the exact preceding553-file baseline and top metadata are also retained under
+`history/pre-final-553`. All other preceding files remain in place byte/mode
+exact. `inventory.json` lists every other final archive file and excludes itself.
+The [current archive receipt](../../docs/evidence/prompt37-artifacts-current.json)
+is external to avoid a receipt/inventory hash cycle; the original initial receipt
+is unchanged. Scoped verbatim project-document excerpts record original full-file
+hashes and line ranges in the evidence index/copy proof.
+
+All configuration/private preference contents, caches, quarantined bytecode,
+runtime-generated logs, locks and links are excluded; only allowed exclusion
+size/hash/mode metadata is retained. Known90B scoped hook sources are preserved.
+Final packaging adds zero tests, replays, calculations, native/app launches or
+process queries/signals. It adds no physical fit/printing, material allowables,
+RPM, pressure/thermal ratings, fatigue, operating performance or engine-family
+selection claim. Prompt38 still requires family and intended-use inputs.
+"""
+    (OUT / "README.md").write_text(readme)
+    for name, expected in previous.items():
+        retained = history / name if name in ("README.md", "inventory.json") else OUT / name
+        if ordinary(info(retained)) != expected:
+            raise ValueError("Previous553-file byte/mode preservation failed")
+    final_entries = {p.relative_to(OUT).as_posix(): ordinary(info(p)) for p in walk(OUT) if p != OUT / "inventory.json"}
+    if any(Path(name).suffix.lower() in (".cfg", ".pyc", ".pyo") for name in final_entries):
+        raise ValueError("Excluded payload entered archive")
+    raw_inventory = {"schema_version": 1, "self_excluded": "inventory.json", "files": final_entries, "listed_files": len(final_entries), "listed_bytes": sum(r["bytes"] for r in final_entries.values())}
+    (OUT / "inventory.json").write_text(json.dumps(raw_inventory, indent=2, sort_keys=True, allow_nan=False) + "\n")
+    inv = ordinary(info(OUT / "inventory.json"))
+    count, total = len(final_entries) + 1, sum(r["bytes"] for r in final_entries.values()) + inv["bytes"]
+    if count > 2048 or total > 64 * 1024 * 1024:
+        raise ValueError("Final64MiB/2048-file bound exceeded")
+    for name, expected in final_entries.items():
+        if ordinary(info(OUT / name)) != expected:
+            raise ValueError("Final inventory verification failed")
+    if sources_after != {name: ordinary(info(ROOT / name)) for name in sources_after} or current_after != {name: ordinary(info(ROOT / name)) for name in current_after} or ordinary(info(INITIAL)) != initial_info:
+        raise ValueError("Source or original receipt changed before final publication")
+    exclusion_summary = {"files_metadata_only": len(exclusions), "configuration_files": sum(Path(r["source"]).suffix.lower() == ".cfg" for r in exclusions), "quarantined_bytecode_files": sum(Path(r["source"]).suffix.lower() == ".pyc" for r in exclusions), "other_excluded_files": sum(Path(r["source"]).suffix.lower() not in (".cfg", ".pyc") for r in exclusions)}
+    write(CURRENT, {"schema_version": 1, "status": "PASS", "kind": "Final bounded prompt37 archive; I/O-only packaging", "archive": "examples/engine-display", "archive_files_including_inventory": count, "archive_bytes_including_inventory": total, "inventory": {"path": "examples/engine-display/inventory.json", **inv}, "all_inventory_entries_verified_bytes_modes": True, "initial177_preserved": True, "previous553_preserved_bytes_modes": True, "prior_metadata": "history/pre-final and history/pre-final-553", "initial_receipt_unchanged": {"path": str(INITIAL.relative_to(ROOT)), **initial_info}, "source50_fence_unchanged_before_after": True, "source_code_commit": "ba8eb77", "source_plan_sha256": preservation["source_plan_sha256"], "native09": "Actual three-phase console/API PASS", "manual_GUI": acceptance["manual_GUI"], "portable_matrix": acceptance["portable_matrix"], "focused_tests_recorded": 18, "static": acceptance["static"], "vendor_seal_qualification": acceptance["vendor_seal_qualification"], "final_vendor_seal_record": {"archive_path": str(target_seal.relative_to(OUT)), **ordinary(info(target_seal))}, "final_evidence_index": ordinary(info(OUT / "provenance/final-evidence-index.json")), "final_copy_proof": ordinary(info(OUT / "provenance/final-copy-proof.json")), "exclusions": exclusion_summary, "known90B_hook_sources": sum(Path(name).suffix == ".pth" for name in final_entries), "saved_screenshots": False, "physical_validation": "not_validated", "engine_family": None, "packaging_tests": 0, "packaging_replays": 0, "packaging_calculations": 0, "packaging_native_actions": 0, "packaging_apps": 0, "packaging_process_queries": 0, "packaging_process_signals": 0})
+    print(json.dumps({"status": "PASS", "files": count, "bytes": total, "inventory_sha256": inv["sha256"], "receipt_sha256": ordinary(info(CURRENT))["sha256"], "previous553_preserved": True, "source50_unchanged": True, "exclusions": exclusion_summary, "new_native_actions": 0, "tests": 0}))
+
+
+if __name__ == "__main__":
+    main()

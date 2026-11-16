@@ -1,0 +1,33 @@
+{
+  "correction": "Expect canonical local target keys with leading dot exactly as observed; retain exact named targets/parameter expressions, reject extra/duplicate rows. No approximate or permissive expression comparison.",
+  "display_acceptance": "FAIL, no accepted display from this attempt",
+  "native_record": "tmp/prompt37/native-06/create-result.json",
+  "native_record_sha256": "d5a2ec9cdd437d3b7f33ad97fee8f6e0d9e8e5adfabc9556ee6627242322c00a",
+  "numerical_targets_unchanged": true,
+  "observed": {
+    "actual_expression_rows": [
+      [
+        ".Constraints.Length",
+        "AssemblySleeveParameters.OuterRadius - AssemblySleeveParameters.InnerRadius"
+      ],
+      [
+        ".Constraints.StartX",
+        "AssemblySleeveParameters.InnerRadius"
+      ],
+      [
+        ".Constraints.Width",
+        "AssemblySleeveParameters.Length"
+      ]
+    ],
+    "angle_deg": 360.0,
+    "angle_python_type": "float",
+    "expected_named_bindings": {
+      "Constraints.Length": "AssemblySleeveParameters.OuterRadius - AssemblySleeveParameters.InnerRadius",
+      "Constraints.StartX": "AssemblySleeveParameters.InnerRadius",
+      "Constraints.Width": "AssemblySleeveParameters.Length"
+    }
+  },
+  "schema_version": 1,
+  "source_commit": "51b054a",
+  "status": "OBSERVED_API_REPRESENTATION_NOT_DISPLAY_ACCEPTANCE"
+}

@@ -1,0 +1,197 @@
+## Prompt37 - Build engine display components
+
+Status: **PENDING** implementation/acceptance. Prerequisite36 PASS committed
+c9f6ab6. Read current progress/decisions/scope/environment and exact rendered
+playbook page42. Actual engine family remains **UNRESOLVED**; no operating RPM,
+thermal/pressure/material-allowable/fatigue or operational rotor claims.
+
+Plan a bounded illustrative display assembly using existing common assembly
+commands/instances, mechanical sleeve sketch/revolution recipes for hollow casing
+and hub, cylinder shaft and patterned box display vanes. Extend the existing
+submodel with a sleeve and independent analytic volume/CG/inertia; preserve
+legacy shape/schema behavior. Build native dependencies outside Proxy.execute.
+Dimensions/count/axial placement get a typed command/panel; stable indexed pattern
+identities survive edits. Keep missing masses explicit and test complete sourced
+mathematical density separately. Validate solids/transforms and actual clearances.
+
+Add a derived exploded inspection without changing source placements/mass. Reuse
+verified mesh export/publication and print-profile checks for a small static
+display component. Check parameter/count edits, stale rejection, save/reopen,
+pattern identities, independent native geometry/mass and actual exported mesh.
+Native/UI work is UNRUN, requires normal pressure1/oneheavyworker/registered
+source fence/scoped launch hook and preservation. Terra handles actual UI.
+Next eligible37.
+
+37 implementation checkpoint: typed display parameters/generation and commands,
+existing sleeve graph extended with an explicit X orientation, annular assembly
+volume/CG/inertia and owned-child graph validation; shared links/ordinal IDs,
+transactional preset edits, mass/pose editor, derived exploded inspection and
+existing verified-mesh/static-profile export path. New named display panel/menu.
+DefaultZ recipe behavior is explicitly included in prospective native checks.
+
+15focused portable checks PASS (11domain/child-error and4SYNTHETIC orchestration).
+Full current444 developer tests PASS42.514s; scoped258Python/38macros grammar and
+Ruff lint/format PASS. Native37 and actualGUI remain UNRUN. Read-only review
+identified/fixed child dependency Invalid/Error rejection to prevent stale cached
+geometry admission. Shared harness now retains PID/native-launch state immediately,
+guards absence/final source/pressure/monitor-write errors, preserves the primary
+failure and independently attempts vendor preservation; synthetic negatives pass.
+
+Prospective selection fixes initial and edited volume/CG formulas, seven canonical
+native clearance pairs/tolerances, count/pose/stale/save/reopen/negative graph/
+3MF checks and512MiB/120s/normal1 resource guards before any native output.
+Register source fence/plan and commit before launch. Next eligible37.
+
+37 native01 **FAIL** retained under tmp/prompt37/native-01. Registered45sources
+in5f33e8d remain exact. Bootstrap PASS, create phase passes legacyZ recipe/edit
+then create_engine_display returns the production-sanitized host_error. No new
+display accepted and no reopen phase. Both owned processes/groups freshly absent,
+pressure normal1, sampledRSS≤113,115,136B, prefs exact and vendor seal0 before/
+after. Preserve native01; fixture-only transparent handler observation now records
+the underlying exception without repeating a command inside an attempt. No
+geometry target/tolerance/resource policy changes. Register02 before diagnostic
+retry; overall37 remains PENDING acceptance.
+
+37 diagnostic native02 **FAIL** retained, same preserved source/preferences/seal0
+and fresh owned absence. Exact handler traceback identifies an API mistake in
+_validate_sleeve: installed Part::Revolution.Angle is float, not a Quantity with
+.Value. Correct direct degree comparison; add actual type/value observation to
+the next fixture and retain factual angle-api-observation.json. No geometry,
+numeric tolerance or resource limit changes. Register03 before another native
+attempt. Overall37 acceptance remains PENDING.
+
+37 native03 **BLOCKED by resource admission**, raw harness FAIL retained. No
+FreeCAD process launched: pressure was1 at driver preflight, then2 immediately
+before bootstrap. Empty samples/no PID/no signals in bootstrap-monitor.json;
+source46-file fence remains exact. The angle correction is not yet exercised by
+native03. Keep the registered512MiB/normal1 policy; continue independent records/
+portable checks and use a fresh directory under the same unchanged plan only
+when actual pressure returns1. No GUI launch is authorized by this resource stop.
+
+37 initial failure-history archive PASS (preservation only):177files/1,520,331B,
+self-excluding inventorySHA256
+739996547f94fd729c79643852c3659ad07e4ebd1cdd4d594e00ab3093dc7b5a.
+Native01/02failures, native03no-launch resource stop,45/45/46 frozen execution
+files,3plans and exact startup hooks retained.12configuration files excluded;
+only their size/hash/mode metadata retained, no private contents. Packaging adds
+no native/test/replay/process activity. See evidence/prompt37-artifacts-initial.json.
+Current task37 status **BLOCKED** on actual normal-pressure admission and later
+native/UI verification; implementation is distinct from acceptance. The user was
+asked to free remaining unused apps/windows while independent checks continue.
+
+After the user freed memory again, actual pressure returns1 and the full current
+444-test matrix passes in developer/embedded/worker. Native04 (same registered03
+source/policy) passes startup and legacyZ, then fails a sketch-expression binding
+comparison after the corrected direct angle check. Owned processes/groups absent,
+source46 exact, prefs exact, strict seal0. Preserve04. Add fixture-only structured
+actual/expected binding observation to the validation exception, still masked by
+production dispatch, to inspect host canonical syntax before changing validation.
+No geometry/tolerance/policy changes; register another diagnostic plan before
+launch.37 remains unaccepted; former resource block is resolved at this observation.
+
+37 diagnostic05 again has **no host launch**: actual1→2 between driver and phase
+admission, exact source/prefs preserved. The binding form remains unobserved.
+Keep this raw record; avoid another immediate resource retry. Add a bounded idle
+admission deferral (driver and phase, maximum30s each) that repeatedly reads the
+actual flag and can start only at1; elapsed time never authorizes work at2.
+Native512MiB/120s/serial/disk limits and all numerical targets stay unchanged;
+phase wait consumes phase elapsed/deadline. Warning/no-start classifiesBLOCKED.
+New SYNTHETIC tests prove2→2→1 precedes Popen and elapsed expiry at2 never launches.
+17focused portable tests PASS. Primary constraint API facts recorded, but do not
+change binding validation until the actual host representation is captured.
+
+Native06 reaches actual model creation at normal1 and **FAILS** the same strict
+binding comparison, now with exact observed data: native target keys are
+.Constraints.StartX/.Length/.Width, while the setter accepts the unprefixed
+spelling. Parameter expression values already match exactly. Angle is now
+observed float360degrees. Source48/prefs/seal0/fresh owned absence PASS; no
+accepted display from06. Retain actual expression-api-observation.json and fix
+only the expected leading-dot canonical target keys, additionally reject extra/
+duplicate rows by exact count. No expression-value relaxation, geometry/clearance
+target or native cap changes.17focused portable checks PASS; register49-source
+plan before07. Overall37 FAIL/fix in progress, next eligible37.
+
+Native07 refuses before host launch because the caller supplied an incorrect
+registered-plan SHA; raw failure preserved. No source/geometry action occurs.
+Native08 with the actual registered SHA **PASS** all3fresh phases: legacyZ/X
+recipes, actual seven-pair clearances, cached-invalid child negative+abort recovery,
+parameter/count/mass/pose/stale tests, derived inspection, save/reopen exact pattern
+and actual static3MF topology/scale. All49sources unchanged, owned groups absent,
+prefs exact and strict seal0. Getter Angle observedfloat360; exact named target
+paths now match. Expected negative request errors are retained, not new failures.
+
+Before final visual testing, static review restores the existing export-root
+symlink check on the base exports directory before making its new display child.
+Add portable and owned-native negative boundary checks; no user external path.
+Focused05 records one test assertion FAIL from macOS /var→/private/var alias;
+correct expected successful path to its canonical resolved form. Focused06 then
+18checks PASS. No geometry/tolerance/resource target change; register50-source
+plan and rerun the small native cohort before Terra actualUI. Overall37 pending
+final native/UI acceptance; next eligible37.
+
+Native09 **PASS** on final50-file source fence/codeba8eb77, registered plan07 SHA
+081a2672392805960b826e379703c27352fcd0b849eb9f92ff65ffd7bf67c27c.
+All3fresh processes pass, including actual exports symlink refusal with unchanged
+owned target followed by valid3MF export and fresh-process reopen/export. Existing
+geometry/clearance/identity/mass/negative-dependency/source-copy gates remain PASS.
+Normal1 throughout, sampledRSS max157,663,232B; phases.759/1.480/.651s. These
+samples are not whole-system capacity or lifetime peaks. Source50/prefs exact,
+strict seal0 before/after, fresh owned PID/group absence. See native-summary.json.
+
+Preserve historical444-test matrices under prompt37-444-* names. Current final
+447-test matrix is running on the final source after18focused checks PASS; no
+source edits planned. Terra read-only preflight observes unlocked session,
+normal1/no weeklyGUI and prepares disposable GUI01pair/startup/profile plan,
+not launched. Root reviewed its plan/startup/ownership/zero-doc gate; actualUI
+waits for the portable matrix. Overall37 **PENDING actualGUI acceptance**, not
+blocked by prior corrected failures. Next eligible37.
+
+Final447 tests PASS in all3runtimes (developer41.755s, embedded40.719s,
+worker41.924s), zero errors/failures/skips; scoped258Python/38macros staticPASS,
+source50 exact. GUI01 starts registeredPID96605 with verifiedhook/zero docs/normal1.
+ActualCUA observes headless sample transparentcasing/shaft/hub/pattern and changes
+count10/L44/rotor20 to8/L42/rotor19, revision7. FreshSaveAs/close/publicOpen
+preserves these values. Exploded click has no observed derived document; later
+read-only App.listDocuments shows onlygui_edited, completion UNVERIFIED. Pressure2
+blocks furthermodel/create/export actions. Hostresponsive/idle and closesnormally,
+launcher0/PIDabsent, prefs/sourcepair exact. No freshGUIcreation/exportUI pass yet.
+
+GUI01 closure strictseal **FAIL** on one added encodings/ascii.cpython-313.pyc,
+creatorunknown. Preserve rawfailure and exact2780B/SHA
+5c53dcc31625a85273641de6bea940e23803bb4206e419a6575a7b09c09fcc16 outsidebundle
+after provingunlistedinCodeResources/copyexact; removeonlythataddition. Manifest
+bytes unchanged, strictdeepseal0 afterwards. This is not a no-write/pre-site
+guarantee. See gui01-observation/vendor-restoration records. Normalpressure1
+returnsafterownedhostclosure. Terra retriesremainingGUI02usingreviewedtemplate,
+one model/view, freshcreation/staticexport first, optionalexplodedlast. No source
+edits or otherheavyjobs; overall37 stillPENDINGactualGUIacceptance.
+
+37 final acceptance **PASS**,2026-11-17 local. After the user frees more memory,
+GUI02 fresh public Create visibly renders the default8-vane display with family
+UNRESOLVED and massUNAVAILABLE. At pressure2 no new model/export actions run;
+actualnormal1 later permits public SaveAs/static3MF export and exploded inspection.
+The export is6794B,576facets,64×64×40mm, SHA256
+500b1d7844d3b22ac224e2951f2421dc9ef9801380153815a3753ba952dcfc63,
+matching the panel receipt. Separate derived document visibly separates casing,
+shaft and rotor with source tab retained. These are actual manual observations;
+CUA screenshots were inspected but not saved. GUI01's earlier unverified click
+and resource stop remain historical, not retroactively passed.
+
+GUI02 closes its owned documents/host normally, launcher0/PIDabsent. Its strict
+seal initially FAILS on the same one unlisted2780B ASCII cache; creator unknown.
+After fresh owned-host absence and manifest-membership checks, preserve exact
+bytes/mode outside the bundle and remove only this reported addition. Manifest
+SHA remains b3663e32842063661592b4838321a2c112fb66af4aff58df31e9e3112188e817;
+strict deep seal0 is restored. No pre-site/no-write guarantee is inferred.
+
+Final read-only preservation PASS: all50 implementation/reference files exact,
+original preferences/release pair bytes/modes exact, native09 and GUI01 model
+pairs unchanged, final strict vendor seal0. Native09 actual console/API gates,
+447tests in each of3runtimes and258Python/38macros static checks PASS. Independent
+read-only acceptance review finds the prompt37 gate supported. See
+evidence/prompt37-acceptance.json, native-summary, matrix-summary, gui01/gui02
+observations/restorations and final-preservation. Earlier failures/no-launch
+blocks remain retained; physical printing/fit, operating behavior and materials
+are unvalidated. Changed implementation is registered through ba8eb77; final
+changes are guide/environment/assembly/README, evidence and bounded archive.
+Next eligible prompt38: required engine family and intended use remain unresolved.

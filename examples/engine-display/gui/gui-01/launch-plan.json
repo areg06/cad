@@ -1,0 +1,35 @@
+{
+  "status": "PREPARED_NOT_LAUNCHED",
+  "command": [
+    "/usr/bin/open",
+    "-W",
+    "-n",
+    "--env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "--env",
+    "PYTHONUSERBASE=/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/gui-01/python-userbase",
+    "--env",
+    "AWB_SOURCE_ROOT=/Users/aregkhachatryan/Desktop/CAD",
+    "--env",
+    "AWB_WORK_DIR=/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/gui-01",
+    "-a",
+    "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app",
+    "--args",
+    "--user-cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/gui-01/user.cfg",
+    "--system-cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/gui-01/system.cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt37/gui-01/start.FCMacro"
+  ],
+  "native_prerequisite": "native-09 PASS, source ba8eb77",
+  "source_plan_sha256": "081a2672392805960b826e379703c27352fcd0b849eb9f92ff65ffd7bf67c27c",
+  "working_pair": {
+    "static-display.FCStd": "6415ae3968c5875fd32a7535301e9a4e52a114701743de712b551678cdccca73",
+    "static-display.awb-assembly.json": "5cf6a11b69878b40f123e2d079e0a55dd5294b73b8a9ac5eb8ac897f98df0f6c"
+  },
+  "macro_sha256": "301ab187eedc54dcf4154adcdabdd9ebca4fa0090ffac02cf8315ebcb98ad168",
+  "profile_sha256": "eb0459dd68037fa85b500d10c3bc08edf41fd80dbbdbc2728a514a5a8fae2980",
+  "preflight": "normal pressure 1, no FreeCAD GUI, original preferences hash/mode and strict seal, source fence",
+  "postlaunch": "verify bootstrap PID, flag, marker, zero docs, registered bundle and inventory, process set and safe no itemviews before CUA binding; pressure 1 before model",
+  "closure": "normal UI quit, process absence, preference hash/mode and strict vendor seal; preserve failures"
+}

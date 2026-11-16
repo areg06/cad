@@ -1755,3 +1755,27 @@ exact observed named targets and exact existing parameter expressions; require
 exactly three rows so duplicate/extra rows cannot be silently discarded. Do not
 add speculative indexed-path normalization. Preserve the failed observation and
 the independently verified source API facts. Geometry/tolerance gates are unchanged.
+
+
+## 2026-11-17 - Accept37 as a static display and digital export
+
+Accept the editable recipe-based display after final native09, all447 tests in
+three runtimes, static checks and actual Terra UI creation/edit/save/reopen/export/
+exploded observations pass. Preserve the earlier failed attempts and GUI01's
+unverified exploded click. Manual screenshots were inspected but not retained;
+do not present them as saved-image evidence. The final fresh GUI export receipt
+matches its actual3MF SHA and has576facets/64×64×40mm bounds.
+
+Pause model actions at actualpressure2; the user's memory cleanup is not itself
+admission, and work resumes only after observed1. Each closed GUI session reports
+one unlisted ASCII cache addition. Preserve exact bytes/mode outside the bundle,
+remove only the reported addition after membership/host-absence checks, and verify
+unchanged manifest plus strict seal0. Creator is unknown; observed startup flag
+does not establish general/pre-site cache suppression. Preferences/release/source
+preservation are separate checks and pass.
+
+Engine family remains UNRESOLVED and default mass remains unavailable. This
+acceptance establishes no operating RPM, ratings, material allowables, fatigue
+life, physical fit or manufacturing validity. Prompt38 must obtain the user's
+family/intended use; only independent requirements/interface work may proceed
+while that dependent branch is blocked. No family is selected implicitly.

@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "status": "PINNED_PRIMARY_SOURCE_FACTS_NEW_NATIVE_QUERY_UNRUN",
+  "researched_utc": "2026-11-16T20:19:53.608207+00:00",
+  "source_commit": "e140bd89c38a1822d5584348355489cb5515e33a",
+  "sources": [
+    {
+      "file": "tmp/prompt37/reference/constraint-source/SketchObjectPyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Sketcher/App/SketchObjectPyImp.cpp",
+      "bytes": 91125,
+      "sha256": "d8fa71b1f857a3bc2ef9091f0d6c43c2530bb2a90ce9ba6d6e37c7b01f64d35f"
+    },
+    {
+      "file": "tmp/prompt37/reference/constraint-source/SketchObject.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Sketcher/App/SketchObject.cpp",
+      "bytes": 82221,
+      "sha256": "1190e76cca7093ae6fa894631bd1c12862186d60545f9865e36aba067e16d343"
+    },
+    {
+      "file": "tmp/prompt37/reference/constraint-source/PropertyConstraintList.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Sketcher/App/PropertyConstraintList.cpp",
+      "bytes": 20720,
+      "sha256": "3f1b689d2d12d0ce8130efcddcb6d7eba08da838a7d8109fd855e2d3963a7dd5"
+    },
+    {
+      "file": "tmp/prompt37/reference/constraint-source/DocumentObjectPyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/DocumentObjectPyImp.cpp",
+      "bytes": 35415,
+      "sha256": "d404b202ec3d9035f9e1657ac39b8b2f13b2d5fb5eac9e77b47f05dadb1b6e6b"
+    },
+    {
+      "file": "tmp/prompt37/reference/constraint-source/PropertyExpressionEngine.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/PropertyExpressionEngine.cpp",
+      "bytes": 41775,
+      "sha256": "cd944659bbfaae1a077c52e8dbe1a12c04b0cc12277e559b2b8d3a9ad54c2ea2"
+    },
+    {
+      "file": "tmp/prompt37/reference/constraint-source/PropertyContainerPyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/PropertyContainerPyImp.cpp",
+      "bytes": 22681,
+      "sha256": "119a5c4976f3a176db8edf8b43022e634d9c3b205cee908e16b2ce8dcea4fe07"
+    },
+    {
+      "file": "tmp/prompt37/reference/constraint-source/SketchObject.pyi",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Sketcher/App/SketchObject.pyi",
+      "bytes": 32481,
+      "sha256": "9313049bd8df0bdee59f5c9b1e48d01f04f129084a525e9554cc2a4a019c0ffa"
+    },
+    {
+      "file": "tmp/prompt37/reference/constraint-source/SketchObjectSF.pyi",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Sketcher/App/SketchObjectSF.pyi",
+      "bytes": 411,
+      "sha256": "1279fc2dbf6caf3f594ce1ece579e2af87b292182241de0e2b41bdb080760ec2"
+    },
+    {
+      "file": "tmp/prompt37/reference/constraint-source/DocumentObject.pyi",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/DocumentObject.pyi",
+      "bytes": 11624,
+      "sha256": "08a0f58399868c007179f5fe8dca5d912bca4186378b70776e7a0c90d3522155"
+    },
+    {
+      "file": "tmp/prompt37/reference/constraint-source/PropertyContainer.pyi",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/PropertyContainer.pyi",
+      "bytes": 5604,
+      "sha256": "11e06a8fb1636284d0d3c3a2bccc2ae46bcf36c8674db7ca9f2838ab9c59cd15"
+    },
+    {
+      "file": "tmp/prompt37/reference/constraint-source/Constraint.pyi",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Sketcher/App/Constraint.pyi",
+      "bytes": 3382,
+      "sha256": "2cc56483a7f03c290c4a0f0a98c4f5991be787f24cdba5a60674deeba18f633b"
+    },
+    {
+      "file": "tmp/prompt37/reference/constraint-source/ConstraintPyImp.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Sketcher/App/ConstraintPyImp.cpp",
+      "bytes": 43748,
+      "sha256": "bc3be742d655aca5f8a44ec257579ba430c54d79c90935a5780542d6255a771f"
+    }
+  ],
+  "exact_supported_python_API": [
+    {
+      "call": "sketch.getIndexByName(name)",
+      "returns": "0-based int constraint index",
+      "proof": [
+        {
+          "file": "SketchObject.pyi",
+          "lines": [
+            278,
+            287
+          ]
+        },
+        {
+          "file": "SketchObjectPyImp.cpp",
+          "lines": [
+            553,
+            581
+          ]
+        }
+      ],
+      "exceptions": "ValueError for empty name; LookupError if no constraint.Name equals name. No hardcoded constraint indices needed."
+    },
+    {
+      "call": "sketch.Constraints[index].Name",
+      "returns": "str constraint name",
+      "proof": [
+        {
+          "file": "Constraint.pyi",
+          "lines": [
+            122,
+            123
+          ]
+        },
+        {
+          "file": "ConstraintPyImp.cpp",
+          "lines": [
+            1189,
+            1196
+          ]
+        }
+      ],
+      "notes": "Check returned index bounds and expected Name; names are exposed on Constraint objects."
+    },
+    {
+      "call": "sketch.renameConstraint(index,name)",
+      "returns": "None",
+      "proof": [
+        {
+          "file": "SketchObjectPyImp.cpp",
+          "lines": [
+            511,
+            550
+          ]
+        }
+      ],
+      "notes": "Checks valid name and refuses duplicate named constraints. Reader should still reject a malformed duplicate-name graph rather than assume it cannot exist."
+    },
+    {
+      "call": "sketch.getDatum(index_or_name)",
+      "returns": "Quantity",
+      "proof": [
+        {
+          "file": "SketchObject.pyi",
+          "lines": [
+            412,
+            420
+          ]
+        },
+        {
+          "file": "SketchObjectPyImp.cpp",
+          "lines": [
+            951,
+            1015
+          ]
+        }
+      ],
+      "notes": "Reads dimensional datum value; not its expression binding. Does not substitute for expression graph validation."
+    },
+    {
+      "call": "list(sketch.ExpressionEngine)",
+      "returns": "list of 2-tuples (path:str,expression:str or None)",
+      "proof": [
+        {
+          "file": "PropertyExpressionEngine.cpp",
+          "lines": [
+            932,
+            944
+          ]
+        }
+      ],
+      "notes": "Getter serializes ObjectIdentifier.toString and Expression.toString. This is a supported binding inventory, not guaranteed byte identity to the original setExpression argument spelling."
+    }
+  ],
+  "not_verified_or_not_exposed": {
+    "getIndexOfConstraint": "Not in pinned SketchObject.pyi or SketchObjectPyImp; do not invent this method.",
+    "getConstraintName": "Not a verified SketchObject Python method; C++ helper exists on PropertyConstraintList, which does not establish a Python binding. Use Constraints[i].Name.",
+    "getExpression(path)": "No method found in pinned DocumentObject.pyi/PropertyContainer.pyi/SketchObject.pyi or corresponding PyImp. C++ DocumentObject::getExpression exists, but this review does not establish a Python callable or return format; do not use it without actual support."
+  },
+  "canonical_path_source": [
+    {
+      "file": "PropertyExpressionEngine.cpp",
+      "lines": [
+        488,
+        515
+      ],
+      "fact": "Engine canonicalization resolves the target property then delegates to ObjectIdentifier/property canonicalPath."
+    },
+    {
+      "file": "PropertyExpressionEngine.cpp",
+      "lines": [
+        577,
+        594
+      ],
+      "fact": "getPathValue and setValue canonicalize before expression-map lookup/storage."
+    },
+    {
+      "file": "PropertyConstraintList.cpp",
+      "lines": [
+        583,
+        605
+      ],
+      "fact": "Constraint target lookup accepts both an indexed array component and a simple component matching Constraint.Name."
+    },
+    {
+      "file": "PropertyConstraintList.cpp",
+      "lines": [
+        613,
+        641
+      ],
+      "fact": "canonicalPath converts indexed Constraints[i] to named Constraints.Name when the in-range constraint has a nonempty Name. A simple named component is returned unchanged."
+    }
+  ],
+  "bounded_semantic_reader_recommendation": [
+    "Keep the actual new attempt binding inventory and names/indices verbatim as observation before changing the validator.",
+    "Resolve expected StartX/Length/Width via getIndexByName; verify corresponding Constraints[index].Name and datum type/value.",
+    "If observed inventory uses indexed paths, normalize only the exact supported Constraints[index] grammar to that actual Constraint.Name; validate bounds and exact name. Named Constraints.Name can be checked against the same actual index/name relation.",
+    "Require one binding per expected constraint and no missing, duplicate, unnamed-target, invalid-index or extraneous binding. Do not use dict before duplicate checks.",
+    "Compare the expression graph against the expected parameter references without evaluating arbitrary input or accepting only matching final dimensions. Source Expression.toString can normalize lexical formatting, so distinguish path normalization from a possible RHS rendering mismatch.",
+    "Do not hardcode indices or call an unverified getExpression method."
+  ],
+  "causality_qualification": "The failed native04 actual mapping was not provided to this researcher. Indexed-versus-named path rendering remains a hypothesis, not the established cause. The parent will observe attempt05 actual mapping before selecting a correction.",
+  "preservation": "No repository implementation/docs, native output, criteria, geometry, tolerance or source proposal changed. No app, native solver, test or process query was run."
+}

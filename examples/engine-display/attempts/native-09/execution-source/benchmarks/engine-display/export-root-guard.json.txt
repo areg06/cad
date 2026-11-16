@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Portable owned symlink cannot create any external child/output",
+    "Actual native export fixture uses an owned temporary symlink and verifies target unchanged before normal export"
+  ],
+  "correction": "Call prepare_root on the existing export_root first, then on its static-display child, matching the established verified-workflow boundary",
+  "external_user_paths_used": false,
+  "finding": "Static review: checking only exports/static-display could miss a symlink at the existing exports directory",
+  "kind": "Preserve shared verified-export root guard before adding display subfolder",
+  "native08": "Geometry/commands/save-reopen/static3MF pass; new root-negative still unrun",
+  "numerical_targets_or_resource_caps_changed": false,
+  "schema_version": 1
+}

@@ -1,0 +1,330 @@
+{
+  "GUI": "UNRUN at this snapshot; Terra plan prepared separately",
+  "cached_dependency_negative": {
+    "owned_states": {
+      "AssemblySleeveParameters": [
+        "Up-to-date"
+      ],
+      "SleeveProfile": [
+        "Touched",
+        "Invalid"
+      ],
+      "SleeveRevolution": [
+        "Up-to-date"
+      ]
+    },
+    "validator_rejection": "Sleeve dependency reports an invalid recompute state"
+  },
+  "checks": [
+    "Legacy default-Z sleeve creation/edit via common command path remains valid",
+    "Actual X-axis sleeve recipe graph, closed solids, analytic properties, seven independent canonical clearances and missing masses",
+    "Count8->10->6->10 keeps logical ordinal identities; dimensions/placement edit, stale refusal and independent-pose preservation use common commands",
+    "Derived exploded copies preserve source; static casing 3MF validated through existing mesh/publication and explicit print-profile checks",
+    "Fresh process restores exact parameter/pattern/mass/recipe graph, source native bytes and independently checked static mesh"
+  ],
+  "clearances_edited": {
+    "pairs": [
+      {
+        "analytic_distance_mm": 27.0,
+        "distance_mm": 27.000000000000007,
+        "first": "casing",
+        "intersection_mm3": 0.0,
+        "second": "shaft"
+      },
+      {
+        "analytic_distance_mm": 22.0,
+        "distance_mm": 22.000000000000014,
+        "first": "casing",
+        "intersection_mm3": 0.0,
+        "second": "hub"
+      },
+      {
+        "analytic_distance_mm": 3.9567667137891647,
+        "distance_mm": 3.956766713789183,
+        "first": "casing",
+        "intersection_mm3": 0.0,
+        "second": "vane 01"
+      },
+      {
+        "analytic_distance_mm": 0.5,
+        "distance_mm": 0.5000000000000009,
+        "first": "hub",
+        "intersection_mm3": 0.0,
+        "second": "shaft"
+      },
+      {
+        "analytic_distance_mm": 1.0,
+        "distance_mm": 0.9999999999999982,
+        "first": "hub",
+        "intersection_mm3": 0.0,
+        "second": "vane 01"
+      },
+      {
+        "analytic_distance_mm": 6.0,
+        "distance_mm": 6.0,
+        "first": "shaft",
+        "intersection_mm3": 0.0,
+        "second": "vane 01"
+      },
+      {
+        "analytic_distance_mm": null,
+        "distance_mm": 2.7091363498635928,
+        "first": "vane 01",
+        "intersection_mm3": 0.0,
+        "second": "vane 02"
+      }
+    ],
+    "scope": "Seven canonical representative pairs after exact pattern/pose verification; not arbitrary-assembly collision certification",
+    "status": "PASS"
+  },
+  "clearances_initial": {
+    "pairs": [
+      {
+        "analytic_distance_mm": 27.0,
+        "distance_mm": 27.000000000000007,
+        "first": "casing",
+        "intersection_mm3": 0.0,
+        "second": "shaft"
+      },
+      {
+        "analytic_distance_mm": 22.0,
+        "distance_mm": 22.000000000000007,
+        "first": "casing",
+        "intersection_mm3": 0.0,
+        "second": "hub"
+      },
+      {
+        "analytic_distance_mm": 3.9567667137891647,
+        "distance_mm": 3.9567667137891793,
+        "first": "casing",
+        "intersection_mm3": 0.0,
+        "second": "vane 01"
+      },
+      {
+        "analytic_distance_mm": 0.5,
+        "distance_mm": 0.5000000000000009,
+        "first": "hub",
+        "intersection_mm3": 0.0,
+        "second": "shaft"
+      },
+      {
+        "analytic_distance_mm": 1.0,
+        "distance_mm": 0.9999999999999982,
+        "first": "hub",
+        "intersection_mm3": 0.0,
+        "second": "vane 01"
+      },
+      {
+        "analytic_distance_mm": 6.0,
+        "distance_mm": 6.0,
+        "first": "shaft",
+        "intersection_mm3": 0.0,
+        "second": "vane 01"
+      },
+      {
+        "analytic_distance_mm": null,
+        "distance_mm": 4.116663185037756,
+        "first": "vane 01",
+        "intersection_mm3": 0.0,
+        "second": "vane 02"
+      }
+    ],
+    "scope": "Seven canonical representative pairs after exact pattern/pose verification; not arbitrary-assembly collision certification",
+    "status": "PASS"
+  },
+  "engine_family": null,
+  "expected_negative_qualification": "Explicit stale/pattern-drift/export-symlink/profile refusals checked by fixture; retained exceptions are expected negatives",
+  "expected_negative_request_exceptions": 5,
+  "exports": [
+    {
+      "bytes": 6807,
+      "manufacturing_validated": false,
+      "path": "STATIC_DISPLAY_CASING-55f273b7-72fd-4da5-8f19-a14804a04512.3mf",
+      "physical_fit_status": "PENDING",
+      "sha256": "e5dea3fb5ba01151329f02908496459285dc808a2bb72bb4cf265fc68a703a05",
+      "verification": {
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            1.57772e-30
+          ],
+          [
+            64.0,
+            64.0,
+            44.0
+          ]
+        ],
+        "bounds_tolerance_mm": 0.2,
+        "components": 1,
+        "degenerate_triangles": 0,
+        "dimensions_mm": [
+          64.0,
+          64.0,
+          44.0
+        ],
+        "duplicate_triangles": 0,
+        "exact_coordinate_welding": true,
+        "expected_components": 1,
+        "facets": 576,
+        "inconsistent_edges": 0,
+        "nonmanifold_edges": 0,
+        "open_edges": 0,
+        "passed": true,
+        "self_intersection_checked": false,
+        "signed_volumes_mm3": [
+          17118.771173662408
+        ],
+        "vertices": 288,
+        "volume_error_mm3": -21.758344323458005
+      }
+    },
+    {
+      "bytes": 6794,
+      "manufacturing_validated": false,
+      "path": "STATIC_DISPLAY_CASING-f6cecd27-3d62-488d-9ee7-49c5211f20d5.3mf",
+      "physical_fit_status": "PENDING",
+      "sha256": "71935c3e34d2f705c39fc6984ca9147ece783464d4cffecc8c1b2a3f75c4c17c",
+      "verification": {
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            64.0,
+            64.0,
+            44.0
+          ]
+        ],
+        "bounds_tolerance_mm": 0.2,
+        "components": 1,
+        "degenerate_triangles": 0,
+        "dimensions_mm": [
+          64.0,
+          64.0,
+          44.0
+        ],
+        "duplicate_triangles": 0,
+        "exact_coordinate_welding": true,
+        "expected_components": 1,
+        "facets": 576,
+        "inconsistent_edges": 0,
+        "nonmanifold_edges": 0,
+        "open_edges": 0,
+        "passed": true,
+        "self_intersection_checked": false,
+        "signed_volumes_mm3": [
+          17118.771173662408
+        ],
+        "vertices": 288,
+        "volume_error_mm3": -21.758344323443453
+      }
+    }
+  ],
+  "independent_mass_checks": [
+    {
+      "domain_mass_kg": 0.01984381261286003,
+      "expected_volume_mm3": 19843.81261286003,
+      "native_CG_CAD_mm": [
+        19.999999999999982,
+        -3.681830615412281e-15,
+        -2.9462253860869606e-15
+      ],
+      "source": "Chosen uniform1000kg/m3 numerical verification density, not a measured material",
+      "volume_mm3": 19843.812612859998
+    },
+    {
+      "domain_mass_kg": 0.021810042569040566,
+      "expected_volume_mm3": 21810.04256904057,
+      "native_CG_CAD_mm": [
+        21.99999999999999,
+        -5.211288132629528e-15,
+        2.4277643888694198e-15
+      ],
+      "source": "Chosen uniform1000kg/m3 numerical verification density, not a measured material",
+      "volume_mm3": 21810.04256904051
+    },
+    {
+      "domain_mass_kg": 0.021810042569040566,
+      "expected_volume_mm3": 21810.04256904057,
+      "native_CG_CAD_mm": [
+        21.99999999999999,
+        -2.2309890680324458e-15,
+        4.14987423314797e-15
+      ],
+      "source": "Chosen uniform1000kg/m3 numerical verification density, not a measured material",
+      "volume_mm3": 21810.04256904051
+    }
+  ],
+  "kind": "Actual native CAD console/API; no solver/operational/physical claim",
+  "native_export_root_negative": "PASS: owned exports symlink refused, target unchanged",
+  "phases": [
+    {
+      "effective_hook": "assembly_launch_v1",
+      "elapsed_s": 0.7592372091021389,
+      "initial_no_bytecode": true,
+      "max_sampled_RSS_bytes": 78757888,
+      "max_sampled_footprint_bytes": 39125664,
+      "owned_absence": "PASS",
+      "phase": "bootstrap",
+      "pid_historical_only": 95502,
+      "pressure_flags": [
+        1
+      ],
+      "status": "PASS"
+    },
+    {
+      "effective_hook": "assembly_launch_v1",
+      "elapsed_s": 1.48012479103636,
+      "initial_no_bytecode": true,
+      "max_sampled_RSS_bytes": 157663232,
+      "max_sampled_footprint_bytes": 78627704,
+      "owned_absence": "PASS",
+      "phase": "create",
+      "pid_historical_only": 95505,
+      "pressure_flags": [
+        1
+      ],
+      "status": "PASS"
+    },
+    {
+      "effective_hook": "assembly_launch_v1",
+      "elapsed_s": 0.6505512499716133,
+      "initial_no_bytecode": true,
+      "max_sampled_RSS_bytes": 129990656,
+      "max_sampled_footprint_bytes": 64095072,
+      "owned_absence": "PASS",
+      "phase": "reopen",
+      "pid_historical_only": 95508,
+      "pressure_flags": [
+        1
+      ],
+      "status": "PASS"
+    }
+  ],
+  "physical_validation": "not_validated",
+  "plan_sha256": "081a2672392805960b826e379703c27352fcd0b849eb9f92ff65ffd7bf67c27c",
+  "preferences_exact": true,
+  "raw_run_sha256": "28e091d50351fa76ea12384cb8113efeef58f307cc1ba37591c9ef150228ccb5",
+  "resource_qualification": "RSS/footprint maxima from actual rss_bytes/footprint_bytes sample fields, not lifetime peaks or OS hard caps",
+  "revolution_API": {
+    "angle_deg": 360.0,
+    "angle_type": "float",
+    "axis": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "source_code_commit": "ba8eb77",
+  "source_files_unchanged": 50,
+  "status": "PASS_NATIVE_GUI_PENDING",
+  "strict_vendor_seal_after": 0,
+  "strict_vendor_seal_before": 0,
+  "working_pair": {
+    "tmp/prompt37/native-09/static-display.FCStd": "6415ae3968c5875fd32a7535301e9a4e52a114701743de712b551678cdccca73",
+    "tmp/prompt37/native-09/static-display.awb-assembly.json": "5cf6a11b69878b40f123e2d079e0a55dd5294b73b8a9ac5eb8ac897f98df0f6c"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "accepted_display_examples": 0,
+  "archive": "examples/engine-display",
+  "archive_bytes_including_inventory": 1520331,
+  "archive_files_including_inventory": 177,
+  "attempts": [
+    {
+      "accepted_display": false,
+      "angle_correction_exercised": false,
+      "attempt": "native-01",
+      "interpretation": "FAIL_NATIVE_CREATE_NOT_ACCEPTED",
+      "native_launched": true,
+      "phase_statuses": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "owned_process_and_group_absent": true,
+          "phase": "bootstrap",
+          "pid": 93890,
+          "status": "PASS"
+        },
+        {
+          "error": "Native assembly phase did not complete its checks",
+          "exit_code": 0,
+          "owned_process_and_group_absent": true,
+          "phase": "create",
+          "pid": 93893,
+          "status": "FAIL"
+        }
+      ],
+      "plan": {
+        "bytes": 6110,
+        "mode": "0600",
+        "sha256": "7e6b79ab5a58a57617c1b753218f724ab184265c8b396870bf1798ce17111853",
+        "source": "benchmarks/engine-display-execution-01/execution-plan.json"
+      },
+      "preferences_exact_recorded": true,
+      "raw_driver_status": "FAIL",
+      "source_files": 45,
+      "source_unchanged_recorded": true,
+      "vendor_seal_after_exit": 0,
+      "vendor_seal_before_exit": 0
+    },
+    {
+      "accepted_display": false,
+      "angle_correction_exercised": false,
+      "attempt": "native-02",
+      "interpretation": "FAIL_NATIVE_CREATE_NOT_ACCEPTED",
+      "native_launched": true,
+      "phase_statuses": [
+        {
+          "error": null,
+          "exit_code": 0,
+          "owned_process_and_group_absent": true,
+          "phase": "bootstrap",
+          "pid": 93930,
+          "status": "PASS"
+        },
+        {
+          "error": "Native assembly phase did not complete its checks",
+          "exit_code": 0,
+          "owned_process_and_group_absent": true,
+          "phase": "create",
+          "pid": 93933,
+          "status": "FAIL"
+        }
+      ],
+      "plan": {
+        "bytes": 6110,
+        "mode": "0600",
+        "sha256": "442c63ee36d8f7507a4f2043b5c640c6c931ee36d560568f510c667e8e8666d2",
+        "source": "benchmarks/engine-display-execution-02/execution-plan.json"
+      },
+      "preferences_exact_recorded": true,
+      "raw_driver_status": "FAIL",
+      "source_files": 45,
+      "source_unchanged_recorded": true,
+      "vendor_seal_after_exit": 0,
+      "vendor_seal_before_exit": 0
+    },
+    {
+      "accepted_display": false,
+      "angle_correction_exercised": false,
+      "attempt": "native-03",
+      "interpretation": "BLOCKED_RESOURCE_NO_HOST_LAUNCH",
+      "native_launched": false,
+      "phase_statuses": [
+        {
+          "error": "Warning pressure; native phase not launched",
+          "exit_code": null,
+          "owned_process_and_group_absent": null,
+          "phase": "bootstrap",
+          "pid": null,
+          "status": "FAIL"
+        }
+      ],
+      "plan": {
+        "bytes": 6232,
+        "mode": "0600",
+        "sha256": "73e60deb5a6985487b0e32bc9834038553d0eff2b9dd7ec88032c438c8549b6f",
+        "source": "benchmarks/engine-display-execution-03/execution-plan.json"
+      },
+      "preferences_exact_recorded": true,
+      "raw_driver_status": "FAIL",
+      "source_files": 46,
+      "source_unchanged_recorded": true,
+      "vendor_seal_after_exit": null,
+      "vendor_seal_before_exit": 0
+    }
+  ],
+  "copied_source_files": 173,
+  "copy_proof": {
+    "bytes": 218093,
+    "mode": "0644",
+    "sha256": "d4f0f4049e76276c39e9506ec26f4d6a7ef2298b2a62ecab0b9d45f85c10c5a8"
+  },
+  "engine_family": null,
+  "excluded_metadata_only_files": 12,
+  "gate_status": "PENDING",
+  "hook_sources_copied": 10,
+  "inventory": {
+    "bytes": 38447,
+    "mode": "0644",
+    "path": "examples/engine-display/inventory.json",
+    "sha256": "739996547f94fd729c79643852c3659ad07e4ebd1cdd4d594e00ab3093dc7b5a"
+  },
+  "packaging_apps": 0,
+  "packaging_calculations": 0,
+  "packaging_native_actions": 0,
+  "packaging_process_queries": 0,
+  "packaging_process_signals": 0,
+  "packaging_replays": 0,
+  "packaging_tests": 0,
+  "physical_validation": "not_validated",
+  "privacy_exclusions": [
+    {
+      "bytes": 1100,
+      "destination": "attempts/native-01/bootstrap.system.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "c4fe07e61aeb9b5d1816ef2c043c9401368ed3f3e28de6eca9c6e775d0941bf6",
+      "source": "tmp/prompt37/native-01/bootstrap.system.cfg"
+    },
+    {
+      "bytes": 2323,
+      "destination": "attempts/native-01/bootstrap.user.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "79d5efedfde5fa469da61254b243a63cbd8e257e67fd773d6b92657218f58a8a",
+      "source": "tmp/prompt37/native-01/bootstrap.user.cfg"
+    },
+    {
+      "bytes": 1100,
+      "destination": "attempts/native-01/create.system.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "c4fe07e61aeb9b5d1816ef2c043c9401368ed3f3e28de6eca9c6e775d0941bf6",
+      "source": "tmp/prompt37/native-01/create.system.cfg"
+    },
+    {
+      "bytes": 2795,
+      "destination": "attempts/native-01/create.user.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "7088501b93dd8c43ee5feb10f88ffd9a67ab182cf81f957bbafa62459f2aa1f4",
+      "source": "tmp/prompt37/native-01/create.user.cfg"
+    },
+    {
+      "bytes": 17287,
+      "destination": "attempts/native-01/private-global-preferences.before.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+      "source": "tmp/prompt37/native-01/private-global-preferences.before.cfg"
+    },
+    {
+      "bytes": 1100,
+      "destination": "attempts/native-02/bootstrap.system.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "c4fe07e61aeb9b5d1816ef2c043c9401368ed3f3e28de6eca9c6e775d0941bf6",
+      "source": "tmp/prompt37/native-02/bootstrap.system.cfg"
+    },
+    {
+      "bytes": 2323,
+      "destination": "attempts/native-02/bootstrap.user.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "79d5efedfde5fa469da61254b243a63cbd8e257e67fd773d6b92657218f58a8a",
+      "source": "tmp/prompt37/native-02/bootstrap.user.cfg"
+    },
+    {
+      "bytes": 1100,
+      "destination": "attempts/native-02/create.system.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "c4fe07e61aeb9b5d1816ef2c043c9401368ed3f3e28de6eca9c6e775d0941bf6",
+      "source": "tmp/prompt37/native-02/create.system.cfg"
+    },
+    {
+      "bytes": 2795,
+      "destination": "attempts/native-02/create.user.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "7088501b93dd8c43ee5feb10f88ffd9a67ab182cf81f957bbafa62459f2aa1f4",
+      "source": "tmp/prompt37/native-02/create.user.cfg"
+    },
+    {
+      "bytes": 17287,
+      "destination": "attempts/native-02/private-global-preferences.before.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+      "source": "tmp/prompt37/native-02/private-global-preferences.before.cfg"
+    },
+    {
+      "bytes": 1835,
+      "destination": "attempts/native-03/bootstrap.user.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "fae275e5533c59ef4bada54c422fc1090e52c522cb4987dd2b47835a9d14ad14",
+      "source": "tmp/prompt37/native-03/bootstrap.user.cfg"
+    },
+    {
+      "bytes": 17287,
+      "destination": "attempts/native-03/private-global-preferences.before.cfg",
+      "exclusion": "All configuration/private preference contents excluded; digest/mode metadata only",
+      "mode": "0644",
+      "sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+      "source": "tmp/prompt37/native-03/private-global-preferences.before.cfg"
+    }
+  ],
+  "registered46source_fence_unchanged": true,
+  "schema_version": 1,
+  "source_bytes_modes_before_after_and_copy_checks": "PASS",
+  "status": "PASS_ARCHIVE_COPY_ONLY"
+}
