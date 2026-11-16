@@ -2933,3 +2933,15 @@ hidden-instance preservation to the prior publicpanel/memory/closure checks.
 Initial GUI02visualFAIL remains the current observed visual result until this
 fresh attempt runs. Require fresh normal1/zerohost/preferences/seal beforelaunch.
 Next eligible34.
+
+34 GUI03 startup verified at normal1 but postlaunch pressure immediately became2;
+no model opened. Known empty host closed normally, preferences exact. Single
+added ASCII bytecode cache again retained outside bundle and strict seal0 after
+recovery; creating process unknown. This attempt is BLOCKED on resources, not
+a visual rerun or a failed numerical fixture. User reports freeing more memory.
+Prepare GUI04 with the same source/native04 copies, final planSHA
+da97089814bda64e6c058f27814f74dbdd6fb02af932a1ca8e2bdb0db60cc1d0.
+If startup pressure changes2, retain the known-empty host idle, do no model work,
+and wait for actualnormal1 rather than repeat startup allocations. Freshnormal1
+remains required before launch and model work. Native source remains unchanged;
+current full portable regression deferred until GUI closure. Next eligible34.

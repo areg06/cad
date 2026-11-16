@@ -1,0 +1,111 @@
+{
+  "GUI_view_acceptance": [
+    "PublicOpenheadlessbaseline: visibleillustrativeaircraft,10physicalviewsTrue,7definitionviewsFalse; inspectactualscreenshot andAPI separately",
+    "Repeatmissing-sensor .015kg panelApply mass/CG andpanelSaveAs/reopen",
+    "ExplicitlyhideonephysicalinstanceusingnativeGUIcontrol/consoleonGUIthread; saveGUIstate,close/reopenpublicpanel; hiddenvalueretainedwithmassunchanged,other9visible",
+    "CreateillustrativeaircraftusingpublicGUIbuttontoverifynewFeaturePythondefaultVPgeometryvisible; preservealloriginalworkingpairs",
+    "ActualGUImemorysnapshotsandnormalclosure/prefs/vendorseal; retainallinitialfailuresandprecisebytecodeattributionlimits"
+  ],
+  "app_launcher_sha256": "61df87ef8c6d50ea922899c38a8fc6bda28d8fd9a5c4e27b6999ff211616ce37",
+  "app_resource_executable_sha256": "7cc3d0f988b9056a92a0c795eda225110b5c514d8a43b541a0664d665bedfd64",
+  "closure": "Preserve unknown work; safe normal Quit, fresh absence, exact preference restoration if necessary and strict vendor seal. Retain failed checks; no vendor changes unless individually justified additions are preserved outside bundle.",
+  "command": [
+    "/usr/bin/open",
+    "-W",
+    "-n",
+    "--env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "--env",
+    "PYTHONUSERBASE=/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/gui-04/python-userbase",
+    "--env",
+    "AWB_SOURCE_ROOT=/Users/aregkhachatryan/Desktop/CAD",
+    "--env",
+    "AWB_WORK_DIR=/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/gui-04",
+    "-a",
+    "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app",
+    "--args",
+    "--user-cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/gui-04/user.cfg",
+    "--system-cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/gui-04/system.cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/gui-04/start.FCMacro"
+  ],
+  "isolated_user_profile_sha256": "fae275e5533c59ef4bada54c422fc1090e52c522cb4987dd2b47835a9d14ad14",
+  "launch_gate": {
+    "heavy_workers": 1,
+    "note": "Warning2 blocks launch; elapsed time or user app-closure report is not a normal-pressure measurement",
+    "original_global_preferences_sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+    "required_matching_FreeCAD_hosts_before": 0,
+    "required_memory_pressure_level": 1,
+    "strict_deep_vendor_seal_before_required": 0
+  },
+  "launcher_documentation": "Installed /usr/bin/open -h advertises -W/-n/--env/-a/--args; --env uses NAME=value. Help exit1 is documentation output.",
+  "launcher_help_exit_code": 1,
+  "macro_sha256": "301ab187eedc54dcf4154adcdabdd9ebca4fa0090ffac02cf8315ebcb98ad168",
+  "memory_scope": "Measure actual host RSS/footprint at empty registered startup, opened demo and after edits; no whole-application/large-capacity inference",
+  "new_native_host_launches": 0,
+  "new_tests": 0,
+  "ownership": "open -W owns launcher lifetime, GUI belongs to LaunchServices; do not claim GUI as Popen child/group. Fresh PID+starttime+argv+bootstrap identity for normal GUI Quit only, no persisted-PID kill",
+  "postlaunch_gate": [
+    "Read bootstrap actualPID/GUI_up/initial flag/marker/site/env and startup document count",
+    "Verify actualPID fresh identity, expected config/macro and NSRunningApplication bundleID org.freecad.FreeCAD",
+    "Read-only CUA inventory must show intended registered app before getApp; compare process set before/after binding, no automatic default-host relaunch",
+    "Confirm safe UI profile hides tree/property views before accessibility traversal",
+    "Fresh normal1 before opening working model; preserve any unexpected documents or prompts"
+  ],
+  "prerequisite_native": "native04 PASS under e2967b6/plan432641afe876eb20b1966e3f3ccde575800405464b2a7bbd96a94990cd708fd7",
+  "rationale": "Direct raw process lacks bundleID and CUA surface; use registered application launch, then verify actual scoped startup before opening a model",
+  "schema_version": 1,
+  "scoped_hooks": [
+    {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/gui-04/python-userbase/lib/python3.13/site-packages/00_awb_bytecode.pth",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    },
+    {
+      "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt34/gui-04/python-userbase/lib/python/site-packages/00_awb_bytecode.pth",
+      "sha256": "fb7d7e6c0a33fddf152b44aa1686b91f2efacac7a2b691770532271a4bcb1b59"
+    }
+  ],
+  "source_sha256": {
+    "benchmarks/assembly/native-api-erratum.json": "5666162a6ccf6bfeca2842c8316dab60a0e2c4ef2b317e190ec6cffca514788a",
+    "benchmarks/assembly/native-view-restore-erratum.json": "e3f826ed49fc5a60884ca317be9acac98e8056f1bac44bbfef8a769820878e7c",
+    "benchmarks/assembly/selection.json": "bcb9822db558396feb84e7edef17fe98cffe5e390f5561fc96aaa7bed89db7d8",
+    "benchmarks/assembly/view-restore/actual-xml-readonly.json": "1154bf4a6724c33cbd55987c42b5a704c4b9f46bbd8b074435c06464d6871693",
+    "benchmarks/assembly/view-restore/assembly-view-restore-proof.json": "e7250dccf8c75325d86149071ce49f8fd296de64fb8156068c3d70747ba2923c",
+    "benchmarks/assembly/view-restore/source-excerpts.json": "2c946aef7f1593c83bd84a7152411bb397cd6d01c035b6e8b767a6baf83d046d",
+    "scripts/check_assemblies.py": "3cc5138d8e5c99c23e210f9fd846a074be7a5749d6a06f4626b5d43e611af3de",
+    "scripts/check_structural_beam.py": "d1f18237afcf15642c34ee7a81f900e2c867ba647f015c82118aa6801637fd34",
+    "scripts/freecad_ui_profile.py": "2a445dc8891df6203a99f3f84a68fd81e16195445f70dbbd4d93966e49bdcb97",
+    "src/aeroworkbench/adapters/assembly_demo.py": "8eb13db833283457a23275d576250f464f5caf574fdb4cca7ac89d85f684925f",
+    "src/aeroworkbench/adapters/assembly_store.py": "a89420b1ad3b2dfc760db995d000934d12574ba31ef4372ce6aec6feb5108dcf",
+    "src/aeroworkbench/adapters/freecad/assembly.py": "3687c510c90ffe745f1a7d896c4d4630e29e016e119255f91c8063612956a31a",
+    "src/aeroworkbench/adapters/freecad/assembly_panel.py": "c44732f37fe0503aa1c196195d1f60465499e9e820c7ef7685b18fb67480a1f7",
+    "src/aeroworkbench/adapters/freecad/host.py": "d71eaa6d116ddb4130f7677c731bb6377ee7e51e596e675d2eacf2959e2e3ab8",
+    "src/aeroworkbench/adapters/freecad/service.py": "dc4cd2bf6b2a83ed7107976d4cff53870f4d2dd09ae07471f3e5fad3843c063e",
+    "src/aeroworkbench/adapters/freecad/workbench.py": "603265a29313305d22f4b86e80bcdfb8450a6cc8371f3b1a23735dd75119f928",
+    "src/aeroworkbench/adapters/process_metrics.py": "362f715c13ac7f375e9b85c8fd86dfe69f1cd2bc3c1506c7f4f6392b1294f90d",
+    "src/aeroworkbench/adapters/resources/aircraft_demo.json": "67c2c95ff087bf9f9c5f94372c6c825ace7bc3a8ca9f7109056367417f1da1f8",
+    "src/aeroworkbench/adapters/sidecar.py": "8df2a5c8931636e21128306450d6d3f8a61f99720281ed36ad8f39f52d3511a3",
+    "src/aeroworkbench/adapters/simulation_process.py": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b",
+    "src/aeroworkbench/commands/assembly.py": "deedb6723edea6c76b20510bc79adeee6dbff67c668005e9e273838c6798b97d",
+    "src/aeroworkbench/commands/inspection.py": "5380d6897d0f201137cc1c7bb5c0c21222a460ff27546fbd5cfeccb7fdfbc3ee",
+    "src/aeroworkbench/domain/assembly.py": "3e6729a3f716db7f7998dbc46418c9fe26ef8a8dbe6dbf450b8b5074b4c6daac",
+    "src/aeroworkbench/domain/frames.py": "594c749597b75b315521452852b8a00116b144b7482e0a13cea5d6b7cfa3ad98",
+    "src/aeroworkbench/domain/units.py": "9a4bc525d9f6378e523fd3f6cec4a93a033b32c5e5f1d040789c2d868a55aa5d",
+    "src/aeroworkbench/domain/validation.py": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8",
+    "src/aeroworkbench/workers/resources.py": "cfd86cb04630cc87379252c741cb9aebe13f07400b65538ec19ecc8e54aba41d",
+    "tests/freecad/assembly.FCMacro": "c1d5f269410b9324448040452113c1b1eb2339445fa0de5f008f2aa6fe8eefc7"
+  },
+  "status": "PREPARED_NOT_LAUNCHED",
+  "warning_after_empty_start": "If pressure rises2, retain known-empty owned host idle without model work and wait for freshnormal1; no restart loop or expansion atwarning",
+  "working_pair": [
+    {
+      "filename": "illustrative-aircraft.FCStd",
+      "sha256": "3abf22f8dfecbe13a57e8b55f5cb0e03d86852e2bea06656b1e2017a01e0ead0"
+    },
+    {
+      "filename": "illustrative-aircraft.awb-assembly.json",
+      "sha256": "d7a320d15aecd8758d896b751811e9731b317755c80492c8e1e91c2ad4b99db0"
+    }
+  ]
+}
