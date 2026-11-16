@@ -1477,3 +1477,15 @@ pairs, noting internal kernel threads. Register independent fixtures/tolerances
 and normal1/one-process/120s/1GiB sampled stops/512MiB reserve before native data.
 Measure the10-instance demo, verify fresh-process save/reopen, and use Terra for
 actual visual controls. No flight-ready or hypothetical large-capacity claim.
+
+
+## 2026-11-16 - Distinguish FreeCAD flag application from environment delivery
+
+The first34 native macro stops before geometry on a false no-bytecode flag.
+Do not conclude environment delivery failed from that flag alone. Pinned source
+uses isolated Python initialization without enabling environment-option parsing.
+Preserve the attempt; record actual env/flag/site/marker in a controlled probe.
+Use an owned per-launch PYTHONUSERBASE/.pth hook, never global user-site or bundle
+edits; establish actual framework path and vendor integrity rather than assume
+zero earlier writes. A macro first-line flag protects its later imports. New
+bootstrap registration precedes any native geometry retry; physics/limits unchanged.

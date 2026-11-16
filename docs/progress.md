@@ -2704,3 +2704,24 @@ common-density compound fixture additionally checks M5kg/CG(.4,1.2,0)m and
 ICG diagonal(4.8+1/120,1.2+1/30,6+1/30),Ixy2.4kgm² against independent
 kernel integration. Actual native plan/source registration precedes the next
 preflight. Native/API and Terra GUI checks remain UNRUN at this checkpoint.
+
+
+34 native attempt01 (981638d/plan2deeec0b…393eaf) launched actual console
+PID76919 at normal1, but the macro guard stopped before any Part/addon import
+or CAD geometry: sys.dont_write_bytecode wasFalse. Nativeexit0 does not pass
+macro acceptance. Original attempt/log/source are preserved; all owned PID/group
+queries show absence, source/prefs unchanged and strict vendor seal exit0.
+The old guard wording inferred undelivered env from an unapplied Python flag;
+those are distinct, and the next probe will record actual child env separately.
+
+Pinned FreeCAD Interpreter.cpp uses PyConfig_InitIsolatedConfig and does not
+enable environment-option processing, so an envflag can be delivered yet ignored.
+Source-matched Python site.py offers a launch-only PYTHONUSERBASE user-site hook.
+Prepare two possible framework/nonframework site layouts in an owned temporary
+base, containing only a fixed .pth line to enable sys.dont_write_bytecode and a
+marker before later startup imports. No vendor/default user-site file is edited.
+A new bootstrap-only phase must observe the marker/effective flag/actual user-site
+before any model work, and strict seal checks remain required. This hook remains
+UNTESTED at this checkpoint; macro first-line flag separately protects later
+imports. Geometry, mass conditions, expected answers and numerical limits unchanged.
+New source/runner/native plan is registered before retry. Next eligible34.

@@ -30,6 +30,14 @@ POLICY = {
     "log_stop_bytes": 2 * 1024 * 1024,
     "heavy_jobs": 1,
 }
+BOOTSTRAP = {
+    "scope": "Fresh launch-only PYTHONUSERBASE; no bundle or global site edits",
+    "layouts": ["lib/python3.13/site-packages", "lib/python/site-packages"],
+    "pth_line": "import sys; sys.dont_write_bytecode = True; "
+    "sys._awb_bytecode_hook = 'assembly_launch_v1'\n",
+    "verification": "Require actual hook marker and effective flag in bootstrap probe; "
+    "strict vendor seal before/after, no guarantee inferred for pre-site imports",
+}
 SOURCES = (
     "src/aeroworkbench/domain/assembly.py",
     "src/aeroworkbench/domain/frames.py",
@@ -74,7 +82,8 @@ def plan(host):
         "host_sha256": digest(host),
         "source_sha256": hashes(),
         "policy": POLICY,
-        "phases": ["create", "reopen"],
+        "phases": ["bootstrap", "create", "reopen"],
+        "bootstrap": BOOTSTRAP,
         "manual_GUI": "Separate, not claimed by console/API",
         "prepared_git_head": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
@@ -119,6 +128,20 @@ def vendor_signature(host):
     }
 
 
+def prepare_scoped_userbase(userbase):
+    """Owned launch-only site hook; never modify default user or vendor paths."""
+    userbase = Path(userbase)
+    userbase.mkdir(parents=True, exist_ok=False)
+    hook_files = []
+    for layout in BOOTSTRAP["layouts"]:
+        site_directory = userbase / layout
+        site_directory.mkdir(parents=True, exist_ok=False)
+        hook = site_directory / "00_awb_bytecode.pth"
+        hook.write_text(BOOTSTRAP["pth_line"])
+        hook_files.append({"path": str(hook), "sha256": digest(hook)})
+    return userbase, hook_files
+
+
 def run_phase(host, phase, work, output):
     cfg = work / (phase + ".user.cfg")
     cfg.write_bytes(
@@ -127,12 +150,13 @@ def run_phase(host, phase, work, output):
         )
     )
     log_path = work / (phase + ".log")
+    userbase, hook_files = prepare_scoped_userbase(work / (phase + "-python-userbase"))
     env = {
         "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
         "HOME": str(Path.home()),
         "LC_ALL": "C",
         "PYTHONDONTWRITEBYTECODE": "1",
-        "PYTHONNOUSERSITE": "1",
+        "PYTHONUSERBASE": str(userbase),
         "AWB_SOURCE_ROOT": str(ROOT),
         "AWB_WORK_DIR": str(work),
         "AWB_PHASE": phase,
@@ -156,6 +180,7 @@ def run_phase(host, phase, work, output):
         "policy": POLICY,
         "samples": [],
         "signals": [],
+        "scoped_bootstrap": {"userbase": str(userbase), "hook_files": hook_files},
     }
     process = None
     started = time.monotonic()
@@ -318,7 +343,7 @@ def run(args):
                 shutil.copyfile(ROOT / name, target)
                 if digest(target) != h:
                     raise ValueError("Source changed while freezing")
-            for phase in ("create", "reopen"):
+            for phase in ("bootstrap", "create", "reopen"):
                 monitor = run_phase(host, phase, work, work / (phase + "-result.json"))
                 report["runs"].append(monitor)
                 report["native_launched"] = any("pid" in run for run in report["runs"])
@@ -331,7 +356,7 @@ def run(args):
                         work / "baseline-model.json",
                         read_json(work / "create-result.json")["baseline_model"],
                     )
-            if report["runs"][0]["pid"] == report["runs"][1]["pid"]:
+            if len({run["pid"] for run in report["runs"]}) != 3:
                 raise ValueError("Fresh-process reopen required")
             report["status"] = "PASS"
     except BaseException as exc:

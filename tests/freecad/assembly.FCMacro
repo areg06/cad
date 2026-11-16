@@ -1,10 +1,15 @@
 """Actual native assembly integration. GUI observation is a separate check."""
 
+import sys
+
+initial_dont_write_bytecode = sys.dont_write_bytecode
+sys.dont_write_bytecode = True  # Embedded FreeCAD did not apply the launch flag.
+
 import json
 import math
 import os
-import sys
 import traceback
+import site
 from dataclasses import replace
 from pathlib import Path
 
@@ -14,11 +19,17 @@ output = Path(os.environ["AWB_EVIDENCE_FILE"])
 work = Path(os.environ["AWB_WORK_DIR"])
 phase = os.environ["AWB_PHASE"]
 report = {"status": "FAIL", "kind": "actual native FreeCAD console/API; no manual GUI observation",
-    "phase": phase, "pid": os.getpid(), "dont_write_bytecode": sys.dont_write_bytecode, "checks": []}
+    "phase": phase, "pid": os.getpid(), "dont_write_bytecode": sys.dont_write_bytecode,
+    "initial_dont_write_bytecode": initial_dont_write_bytecode,
+    "launch_env_no_bytecode_value": os.environ.get("PYTHONDONTWRITEBYTECODE"),
+    "launch_userbase": os.environ.get("PYTHONUSERBASE"), "actual_user_site": site.USER_SITE,
+    "scoped_hook_marker": getattr(sys,"_awb_bytecode_hook",None),
+    "sys_no_user_site": sys.flags.no_user_site, "checks": []}
 owned = []
 
 try:
-    assert sys.dont_write_bytecode, "Direct no-bytecode environment not delivered"
+    assert sys.dont_write_bytecode, "Effective no-bytecode policy must precede imports"
+    assert initial_dont_write_bytecode and report["scoped_hook_marker"] == "assembly_launch_v1", "Scoped startup hook was not observed"
     import Part
     import FreeCAD as App
     assert not App.GuiUp, "This phase is console/API; GUI is separately observed by Terra"
@@ -56,7 +67,13 @@ try:
         outcome = execute(CreateAssembly(candidate));owned.append(App.ActiveDocument.Name);return outcome
 
     baseline = work / "illustrative-aircraft.FCStd"
-    if phase == "create":
+    if phase == "bootstrap":
+        assert report["launch_env_no_bytecode_value"] == "1"
+        assert str(site.USER_SITE).startswith(report["launch_userbase"] + os.sep)
+        report["checks"].append("Launch-scoped user-site hook observed before macro imports; delivered env and effective flag recorded separately")
+        report["document_count"] = len(App.listDocuments())
+        assert report["document_count"] == 0
+    elif phase == "create":
         # Native volume integration of a heterogeneous-size, common-density
         # compound is independent of the domain mass aggregation implementation.
         p1 = PartDefinition(new_id(), "2kg density box", PrimitiveSubmodel("box", (200,100,100)), MassInput("density",1000,"mathematical common density kg/m^3"))

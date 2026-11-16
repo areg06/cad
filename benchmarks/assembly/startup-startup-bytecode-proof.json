@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "scope": "Source-only explanation/prospective bootstrap options after first34 bootstrap-guard refusal; no app/process launch",
+  "observed_input": "Primary reported Native34 attempt01 sys.dont_write_bytecodeFalse despite constructed driver environment1; actual child environment had not yet been recorded. This report does not assert environment delivery without that evidence.",
+  "FreeCAD_source_commit": "e140bd89c38a1822d5584348355489cb5515e33a",
+  "Python_version": "3.13.18",
+  "root_cause": {
+    "FreeCAD_source": "src/Base/Interpreter.cpp654\u2013664",
+    "behavior": "Starts with PyConfig_InitIsolatedConfig, then overrides only isolated0/user_site_directory1 and initializes. It does not override use_environment or write_bytecode.",
+    "CPython_source": "v3.13.18 Python/initconfig.c822,866,872,896\u2013908",
+    "defaults": "parse_argv0; site_import1; write_bytecode1; use_environment0 in isolated config. Overriding isolated alone does not switch configuration defaults.",
+    "conclusion": "C-level PYTHONDONTWRITEBYTECODE option can be delivered in os.environ and remain unapplied. sys.dont_write_bytecode=False is consistent with these sources.",
+    "no_invented_flag": "Passing Python -B to the native FreeCAD application is not established as a supported FreeCAD option; embedded config.parse_argv0 does not parse regular Python CLI options."
+  },
+  "startup_order": {
+    "interpreter": "Py_InitializeFromConfig runs site before FreeCAD App scripts.",
+    "App_init": "Application.cpp3079\u20133080 executes CMakeVariables then FreeCADInit.",
+    "before_addons": "FreeCADInit.py50\u201367 imports standard-library modules;1491\u20131493 scans standard modules before new user modules;1312\u20131353 preserves discovery insertion order;1544\u20131548 loads directory modules in that order.",
+    "GUI_init": "FreeCADGuiInit.py42\u201350 imports Python/FreeCADGui modules before InitGui execution. Its499ff loops the App ModCache.",
+    "macro": "A user macro runs after this application initialization, so a first-line flag cannot retroactively suppress previous startup writes."
+  },
+  "macro_fix": {
+    "source_only_recommendation": "import sys; sys.dont_write_bytecode=True before all further macro imports.",
+    "evidence_to_record": [
+      "before/after sys.dont_write_bytecode",
+      "actual child os.environ.get(\"PYTHONDONTWRITEBYTECODE\") only, not an environment dump",
+      "sys.flags.ignore_environment/no_user_site/isolated",
+      "exact macro source SHA and all vendor/source/preferences before-after identities"
+    ],
+    "qualification": "Protects subsequent imports only. Does not prove all GUI startup144 bytecode files prevented."
+  },
+  "earlier_launch_scoped_hook_PROSPECTIVE": {
+    "mechanism": "Owned fresh task-local user site .pth file before application initialization; no bundle or default global/user site edits.",
+    "launch_environment": "PYTHONUSERBASE=<owned fresh ignored bootstrap base>",
+    "source_basis": "Installed site.py is byte-identical to official CPython v3.13.18 (sha below). It directly reads os.environ.PYTHONUSERBASE at290\u2013294, despite C-level use_environment0; site.main700\u2013711 adds/processes user site before global site directories and customization hooks. FreeCAD explicitly enables user_site_directory1.",
+    "nonframework_path": "<base>/lib/python3.13/site-packages/00_awb_bytecode.pth",
+    "mac_framework_path": "<base>/lib/python/site-packages/00_awb_bytecode.pth",
+    "path_caution": "site.py314\u2013333 selects layout from sys._framework; record actual site.USER_SITE. Preparing both tiny owned layouts is possible but not yet tested.",
+    "file_content": "import sys; sys.dont_write_bytecode = True\n",
+    "pth_source": "site.py201\u2013207 executes import-prefixed lines in .pth; no imported source module is needed to set sys flag.",
+    "must_verify_before_claim": [
+      "Actual bootstrap-only child observes flagTrue before FreeCAD/add-on macro imports and exact scoped base/site path.",
+      "Owned hook SHA/source and before-after original vendor inventory/seal/preferences unchanged.",
+      "No unrelated user-site files were changed.",
+      "Later general GUI run preserves all original vendor files; no invented CLI/support claim."
+    ],
+    "limitations": "site/encoding/stdlib code executed before .pth can still precede the flag. This is not a source-only guarantee of zero total pre-hook writes; actual vendor inventory is decisive. Hook might be skipped if site disabled/user-site security checks fail. No hook was created or executed in this research."
+  },
+  "addon_Init_answer": "No general guarantee. A normal newly added user Init.py is after standard App Init modules, so it cannot prevent all vendor startup caches; it can protect later imports. An InitGui.py is later still.",
+  "source_receipts": {
+    "commit": "e140bd89c38a1822d5584348355489cb5515e33a",
+    "files": [
+      {
+        "path": "src/Base/Interpreter.cpp",
+        "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Base/Interpreter.cpp",
+        "bytes": 31908,
+        "sha256": "2699be5f97605958e3e81077c10f213faeb2eef77dd6845f0049dcdda56b372e"
+      },
+      {
+        "path": "src/App/Application.cpp",
+        "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/Application.cpp",
+        "bytes": 145559,
+        "sha256": "fbb5576352c4e92ac6d6f1ce0ec85fd5680fc6513e0f0346434e12cfde00288b"
+      },
+      {
+        "path": "src/App/FreeCADInit.py",
+        "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/FreeCADInit.py",
+        "bytes": 59103,
+        "sha256": "ed092c0970e6435ab584e5f5f487cfbb48026c93de7b0944f5f23d5a06781dae"
+      },
+      {
+        "path": "src/Gui/Application.cpp",
+        "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Gui/Application.cpp",
+        "bytes": 106899,
+        "sha256": "c9010f5dee0fcce723d704f696e393d980eb141d7d08564b6ad482e5f8542b4f"
+      },
+      {
+        "path": "src/Gui/FreeCADGuiInit.py",
+        "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Gui/FreeCADGuiInit.py",
+        "bytes": 21051,
+        "sha256": "660a5063e7f3dc2e1dce179d9bc5cde47074e045e8b8e4f2ae3bdbe6b0ca0f10"
+      },
+      {
+        "path": "src/Main/MainCmd.cpp",
+        "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Main/MainCmd.cpp",
+        "bytes": 6702,
+        "sha256": "049b18a4d412870fb0d0f626ee33b8af774eef9e4a45ec1df0dc4510d1981f72"
+      },
+      {
+        "path": "src/Main/MainGui.cpp",
+        "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Main/MainGui.cpp",
+        "bytes": 14286,
+        "sha256": "2f133f6c027426352f83dcd075b58423595e4f27214201a3706bce45b8453546"
+      }
+    ]
+  },
+  "python_receipts": [
+    {
+      "path": "tmp/prompt34/startup-research/cpython/Python/initconfig.c",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.18/Python/initconfig.c",
+      "bytes": 94818,
+      "sha256": "b8fd5d6420741d603cbf4edcab64d954acdcf9cf97ba466fc456f456ffc6bf1b"
+    },
+    {
+      "path": "tmp/prompt34/startup-research/cpython/Lib/site.py",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.18/Lib/site.py",
+      "bytes": 25556,
+      "sha256": "ea80b1f9fd676ec6d0c3ce8219d1ecfd103992e93e927c5d0a95a18443059f66"
+    },
+    {
+      "installed_path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/lib/python3.13/site.py",
+      "saved_path": "installed-site.py.txt",
+      "bytes": 25556,
+      "sha256": "ea80b1f9fd676ec6d0c3ce8219d1ecfd103992e93e927c5d0a95a18443059f66"
+    }
+  ],
+  "primary_docs": [
+    "https://docs.python.org/3.13/c-api/init_config.html#isolated-configuration",
+    "https://docs.python.org/3.13/library/site.html"
+  ],
+  "changes": "Ignored source/proof files only; no installed-bundle/user-configuration/repository implementation changes."
+}
