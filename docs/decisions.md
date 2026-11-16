@@ -1803,3 +1803,27 @@ Eight focused checks pass in all3runtimes, the import-boundary check and3-file
 static checks pass, and original preferences/release/source preservation plus
 strict seal0 pass. These independent checks do not complete prompt38's selection
 gate. Keep38 BLOCKED and39 pending until required inputs arrive.
+
+
+## 2026-11-17 - Record the actual gas-turbine family without choosing its use
+
+The user explicitly selects gas turbine. Preserve that choice/provenance and the
+earlier unresolved snapshots; clear only the family selection blocker. Intended
+use remains missing and is asked separately. Do not infer aircraft engine type,
+design point, reference/learning use or existing-engine identity from the family.
+
+Prepare independent primary-source requirements research and one conditional
+ideal Brayton power-cycle reference proposal. Its constructed mathematical
+constants/expected arithmetic are not published measurements, operating conditions
+or material/engine limits. Separate power-cycle expansion from an aircraft nozzle
+and shaft-turbine balance. Keep the proposed method/numerical contract/pilot
+unselected and unrun until intended use establishes the applicable first question.
+No engine worker/model is implemented or installed by this continuation.
+
+Keep later map-based performance, component flow, thermal loading, structural life
+and rotor dynamics separate with method-specific data/reference gates. Do not
+require those advanced inputs for unrelated ideal algebra, or invent them to
+enable a real-engine model. Current accepted adapters remain outside engine
+physics validation. Update present project summaries, leaving historical display
+acceptance/models/archives exact. Prompt38 remains BLOCKED only on its remaining
+required selection and subsequent scope;39 remains pending.

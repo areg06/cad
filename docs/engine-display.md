@@ -1,7 +1,9 @@
 # Static engine display prototype
 
-Prompt37 status: **PASS — native and actual UI checks complete**. Engine family is
-**UNRESOLVED**. The sample is deliberately illustrative, with no operating RPM,
+Prompt37 status: **PASS — native and actual UI checks complete**. Engine family was
+**UNRESOLVED at prompt37 acceptance**. The user subsequently selected gas turbine
+for prompt38's requirements branch; the saved display stays generic. The sample
+is deliberately illustrative, with no operating RPM,
 temperature/pressure ratings, material allowables or fatigue life. Separate
 display vanes and a printable casing establish no operational hardware.
 
@@ -127,5 +129,5 @@ no-write guarantee. See [GUI01](evidence/prompt37-gui01-observation.json),
 [GUI02](evidence/prompt37-gui02-observation.json),
 [preservation](evidence/prompt37-final-preservation.json) and
 [acceptance](evidence/prompt37-acceptance.json). Physical fit, operation and
-material performance remain unvalidated. Prompt38 requires the user's engine
-family and intended use before dependent physics work.
+material performance remain unvalidated. Prompt38 has the gas-turbine family
+selection and still requires intended use before dependent physics work.

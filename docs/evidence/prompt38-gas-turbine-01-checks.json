@@ -1,0 +1,113 @@
+{
+  "blocked_on": [
+    "Required user intended use",
+    "Selected first-method applicability and final numerical contract/reference gate"
+  ],
+  "engine_family": "gas_turbine",
+  "first_analysis": "PROPOSED_ONLY; ideal Brayton single-point reference, not selected without intended use",
+  "focused_runner_qualification": "Raw check_core reports retain generic job_test_qualifications boilerplate; lifecycle tests not run by these focused patterns. Actual child processes here only bounded requirements CLI/import probes.",
+  "import_boundary_evidence": "prompt38-gas-turbine-01-imports.json",
+  "independent_requirements_status": "PASS",
+  "intended_use": null,
+  "kind": "Independent requirements/selection-boundary checks; no engine model/native CAD/solver or physical integration",
+  "matrix": [
+    {
+      "elapsed_s": 0.2645523330429569,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "developer",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 8
+    },
+    {
+      "elapsed_s": 0.3368348330259323,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.18",
+      "runtime": "embedded",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 8
+    },
+    {
+      "elapsed_s": 0.26280929206404835,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "worker",
+      "skipped": 0,
+      "status": "PASS",
+      "tests_run": 8
+    }
+  ],
+  "model_execution": "NOT_RUN",
+  "numerical_prediction": null,
+  "physical_validation": "not_validated",
+  "preservation": {
+    "old_unresolved_selection_preserved": true,
+    "original_preferences_release_saved_pairs_exact": true,
+    "prompt37_source50_exact": true,
+    "strict_deep_vendor_seal_exit_code": 0
+  },
+  "prompt": 38,
+  "public_CLI": {
+    "command": [
+      "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+      "-B",
+      "scripts/check_engine_requirements.py",
+      "--selection",
+      "benchmarks/engine-analysis/selection.json"
+    ],
+    "exit_code": 2,
+    "meaning": "Valid partial user choice; advanced physics remains BLOCKED",
+    "missing_selection": [
+      "intended_use"
+    ],
+    "report": "prompt38-gas-turbine-01-selection-report.json"
+  },
+  "recorded_at_utc": "2026-11-16T21:39:16.581400+00:00",
+  "reference_qualification": "Constructed mathematical fixture checks are prospective and unrun; no published experimental values claimed",
+  "source_sha256": {
+    "scripts/check_engine_requirements.py": "3270d53241c93d81e02f769f9c72cc58c00d9e00a6801ccc5f41ea21dd5da96d",
+    "src/aeroworkbench/domain/engine_requirements.py": "25833bc0b6e0963a089009dd3c77332c12ad447dab2f2c9d63c0b22b50c99b16",
+    "tests/test_engine_requirements.py": "5479d6b4a1c0383b7a066b10d71abadc83201193e7b5a2ab1f3862d4de0ecc94"
+  },
+  "static": {
+    "checks": [
+      {
+        "command": [
+          "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+          "-B",
+          "-m",
+          "ruff",
+          "check",
+          "src/aeroworkbench/domain/engine_requirements.py",
+          "scripts/check_engine_requirements.py",
+          "tests/test_engine_requirements.py"
+        ],
+        "exit_code": 0,
+        "output": "All checks passed!\n"
+      },
+      {
+        "command": [
+          "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+          "-B",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "src/aeroworkbench/domain/engine_requirements.py",
+          "scripts/check_engine_requirements.py",
+          "tests/test_engine_requirements.py"
+        ],
+        "exit_code": 0,
+        "output": "3 files already formatted\n"
+      }
+    ],
+    "grammar": "Python3.10",
+    "python_files": 3
+  },
+  "status": "BLOCKED"
+}

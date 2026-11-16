@@ -130,9 +130,10 @@ The [static engine display](docs/engine-display.md) reuses sleeve recipes and
 assembly links for editable illustrative casing, shaft, hub and patterned vanes,
 with passing native persistence, clearance and static3MF checks, plus actual UI
 creation/edit/save/reopen/export and exploded inspection. Engine family
-is unresolved; operating performance is not specified.
+was unresolved at display acceptance; the user subsequently selected gas turbine
+for the requirements branch. Operating performance is not specified.
 The [engine-analysis requirements gate](docs/engine-analysis-requirements.md)
-keeps dependent physics blocked until the user selects a family and intended use;
+keeps dependent physics blocked on the remaining intended-use input;
 its independent input interface produces no engine predictions.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

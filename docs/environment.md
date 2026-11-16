@@ -375,3 +375,12 @@ Original preferences/release/saved pairs and prompt37 source50 remain exact;
 strict deep vendor seal exits0. Family/use/method are still missing, so no engine
 resource/capacity or numerical/physical-validity result follows. See
 [requirements](engine-analysis-requirements.md).
+
+The later explicit gas-turbine choice clears the family input only. The intended
+use and selected numerical method remain missing. Primary MIT/NASA requirements
+sources are captured with hashes; no engine runtime/API is selected or installed.
+The conditional ideal-Brayton pilot budget is prospective, not a measurement.
+Eight focused checks pass again in each selected Python runtime, one import check
+and3-file grammar/Ruff checks pass, and final exact source/preferences/release/
+saved-pair checks plus strict vendor seal0 pass. No engine calculation or native
+host/solver runs. See [gas-turbine requirements](gas-turbine-requirements.md).

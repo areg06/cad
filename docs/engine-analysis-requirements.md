@@ -1,16 +1,18 @@
 # Engine analysis requirements gate
 
-Prompt38: **BLOCKED on the user's engine family and intended use**. Prompt37's
+Prompt38: **BLOCKED on the user's intended use**. The user selected **gas turbine**
+on2026-11-17. Prompt37's
 editable static display and digital print export pass. They supply no operating
-engine data. No engine family, first analysis or validated reference case has
-been selected. The focused selection/use questions are pending; silence does not
-select an option. Only independent requirements/interface work proceeds.
+engine data. No first analysis or validated reference case has been selected.
+The focused intended-use question is pending; silence does not select an option.
+Only independent requirements/interface work proceeds. The gas-turbine reference
+proposal and ordered data gates are in [branch requirements](gas-turbine-requirements.md).
 
-The three available family choices are electric propulsion, piston engine and
-gas turbine. An intended use must also state the question the first analysis
-should answer. Preserve the user's actual selection reference in
-[selection.json](../benchmarks/engine-analysis/selection.json); no illustrative
-geometry, existing solver installation or source-level feature chooses for them.
+The actual family/use/provenance record is
+[selection.json](../benchmarks/engine-analysis/selection.json). The earlier all-null
+snapshot remains under history. Intended use must also state the question the
+first analysis should answer. The gas-turbine choice supplies no particular
+architecture, operating point or measured component data.
 
 ## Current capability and interface
 
@@ -87,8 +89,9 @@ Keep these future tasks separate; the actual backlog depends on the family:
 | Rotor dynamics | Rotor/support/bearing model, speed/loading definitions, damping/gyroscopic assumptions and modal/response reference evidence |
 
 These rows are requirements categories, not selected analysis implementations.
-Family-specific numerical contracts, primary reference selection and acceptance
-backlog are deferred until the required answer. Physical testing, engine design
+The gas-turbine-specific backlog and primary reference candidates are documented;
+selection of the numerical module/reference and implementation of its contract
+remain deferred until the required intended-use answer. Physical testing, engine design
 ratings and operational approval remain unestablished.
 
 ## Independent verification
@@ -105,3 +108,9 @@ pass separate preservation checks. See
 These checks support only the independent requirements interface. Prompt38's
 family/method/reference/data gate remains BLOCKED; no full regression matrix,
 native engine integration or physical check is claimed by this task.
+
+After the actual gas-turbine choice, eight focused tests pass again per runtime
+and the public report lists only intended_use as missing. The field-specific
+reason preserves partial answers instead of requesting the family again. See
+[continuation checks](evidence/prompt38-gas-turbine-01-checks.json). Primary-source
+research and the proposed numerical reference have not run an engine model.

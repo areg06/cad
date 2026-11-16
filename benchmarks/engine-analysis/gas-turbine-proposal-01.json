@@ -1,0 +1,54 @@
+{
+  "blocked_on": [
+    "Actual intended use",
+    "First method applicability and final contract/protocol selection"
+  ],
+  "contract_implementation": "NOT_IMPLEMENTED; independent selection/report interface only",
+  "engine_family": "gas_turbine",
+  "expected_mathematical_values": {
+    "compressed_temperature_K": 600,
+    "compression_temperature_ratio": 2,
+    "compressor_work_input_J_kg": 300000,
+    "exhaust_temperature_K": 600,
+    "heat_added_J_kg": 600000,
+    "heat_rejected_J_kg": 300000,
+    "net_work_output_J_kg": 300000,
+    "thermal_efficiency": 0.5,
+    "turbine_work_output_J_kg": 600000
+  },
+  "fixture_inputs": {
+    "cold_temperature_K": 300,
+    "cp_J_kg_K": 1000,
+    "gamma": 1.4,
+    "gamma_exact_description": "7/5",
+    "hot_temperature_K": 1200,
+    "low_pressure_Pa": 100000,
+    "pressure_ratio": 11.313708498984761,
+    "pressure_ratio_exact_description": "2 raised to7/2; no expression evaluation in an adapter",
+    "qualification": "All chosen mathematical fixture values, not a user operating point or material/hardware limit"
+  },
+  "intended_use": null,
+  "method_candidate": "Ideal constant-specific-heat Brayton power cycle, single point",
+  "method_source": "https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node27.html, equations3.8\u20133.10",
+  "model_execution": "NOT_RUN",
+  "physical_validation": "not_validated",
+  "prospective_arithmetic_tolerances": {
+    "dimensional_absolute_in_declared_units": 1e-06,
+    "dimensional_relative": 1e-10,
+    "efficiency_absolute": 1e-12,
+    "qualification": "Prospective mathematical consistency, not physical accuracy or validated operating range"
+  },
+  "prospective_pilot_budget": {
+    "cases": 1,
+    "concurrency": 1,
+    "disk_reserve_bytes": 536870912,
+    "elapsed_stop_s": 30,
+    "pressure_required": 1,
+    "qualification": "Proposed limits only; no pilot or capacity measurement",
+    "runtime": "Python standard library, no selected engine runtime/API",
+    "sampled_RSS_stop_bytes": 268435456,
+    "workspace_bytes": 8388608
+  },
+  "reference_kind": "constructed_analytic_verification_of_primary_equations_not_experimental_data",
+  "status": "PROPOSED_ONLY_PENDING_INTENDED_USE"
+}

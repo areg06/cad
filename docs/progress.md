@@ -3421,3 +3421,47 @@ answer and remain unselected. No component map/material/operating value is inven
 Next eligible prompt remains38. Continue its dependent scoping after the user
 provides electric propulsion/piston/gas turbine and intended use. Do not advance39
 or implement engine physics while this required selection gate remains incomplete.
+
+### 38 continuation - Gas turbine selected; intended use remains required
+
+2026-11-17. The user's actual reply is **gas turbine**. Record gas_turbine in
+benchmarks/engine-analysis/selection.json with the message reference; retain null
+intended_use. Preserve the exact previous all-null selection and requirement-status
+bytes in history. Prompt37 artifacts/reports retain their historical unresolved
+family; no saved CAD model or display geometry is reinterpreted as an engine.
+
+Status: **BLOCKED on intended use**. A focused question offers learning/reference,
+aircraft propulsion sizing, or an existing engine; no option has been answered.
+Continue only independent documentation/interface work while waiting. Correct the
+selection-report reason to name only missing fields, so the recorded gas-turbine
+choice is not requested again. Partial-choice checks verify that behavior.
+
+Independent requirements research captures three primary MIT/NASA sources with
+retrieval hashes. docs/gas-turbine-requirements.md and gas-turbine-proposal-01.json
+propose one ideal constant-specific-heat Brayton power-cycle reference, its typed
+input/output boundary, constructed exact arithmetic fixture and prospective serial
+pilot budget. These are **proposals, not selected/executed engine analysis**.
+The fixture's numerical inputs/expected values are deliberately constructed from
+documented equations, not experimental data, hardware ratings or user operating
+conditions. No numerical module is implemented while intended use is missing.
+
+The ordered branch backlog separates system design/off-design performance,
+component flow, thermal loading, structural life and rotor dynamics, with actual
+data and acceptance evidence required for each. Missing maps/material data block
+only models that depend on them. No installed upstream solver feature is promoted
+to an accepted engine adapter. Specific engine architecture remains unknown.
+
+Focused checks PASS:8tests in each developer3.13.0/embedded3.13.18/worker3.13.0,
+one host-forbidden import-boundary check,3-file Python3.10 grammar/Ruff checks.
+Actual public CLI returns expected2, family gas_turbine, missing_selection only
+intended_use, and no numerical prediction. Original preferences/release/saved
+pairs and prompt37 source50 remain exact; strict vendor seal0. No CAD GUI, solver,
+engine-model calculation, installation or physical check occurs in this continuation.
+See evidence/prompt38-gas-turbine-01-checks.json and its linked focused reports.
+
+Changed files: selection/history, primary-source receipts/reference proposal,
+gas-turbine requirements guide, field-specific report reason/tests, current scope/
+README/display-guide/environment/progress/decisions and current status evidence.
+Limitations: proposed numerical contract and reference have not been executed;
+there is no real-engine performance, operating limit or physical validation.
+Next eligible prompt remains38, pending intended use and final first-method scope.

@@ -26,7 +26,8 @@ flight or engine capability.
 - User: experienced programmer.
 - Printer build dimensions/material/process: unresolved; an explicit configurable
   demonstration profile supports digital checks, with physical fit pending.
-- Engine family and intended use: unresolved; do not choose implicitly.
+- Engine family: gas turbine, selected by the user2026-11-17. Intended use and
+  specific architecture remain unresolved; do not choose implicitly.
 - Developer runtime: adopted/pinned FreeCAD weekly2026.11.11, observed27.1.0dev,
   Python3.13.18/Qt6.11.3 arm64; audited actual machine is M2/8GiB. See environment.
 

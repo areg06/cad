@@ -1,0 +1,46 @@
+{
+  "engine_family": "gas_turbine",
+  "first_analysis_status": "PROPOSED_ONLY_PENDING_INTENDED_USE",
+  "intended_use": null,
+  "kind": "Primary-source requirements research; no engine API integration or numerical model execution",
+  "source_preservation": "Selected full source bytes retained only in ignored tmp; repository stores receipts and brief facts, not full publications",
+  "sources": [
+    {
+      "bytes": 41295,
+      "content_type": "text/html",
+      "fact": "Equations3.8\u20133.10: constant-specific-heat ideal cycle, heat/work balance and pressure-ratio efficiency. Numerical case below is separately constructed, not published test data.",
+      "id": "mit-brayton",
+      "raw_source_ignored_path": "tmp/prompt38/gas-turbine-references-01/mit-brayton.html",
+      "requested_url": "https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node27.html",
+      "retrieved_at_utc": "2026-11-16T21:37:22.551633+00:00",
+      "retrieved_url": "https://web.mit.edu/16.unified/www/SPRING/propulsion/notes/node27.html",
+      "sha256": "61559b77fcd79c49d5fd9a28afc7a626fa1f209ff0bebbc6c9a76009dff1c50c",
+      "title": "MIT Unified Engineering, Thermodynamics and Propulsion, section3.7"
+    },
+    {
+      "bytes": 12975,
+      "content_type": "text/html; charset=UTF-8",
+      "fact": "Aircraft gas-turbine stations distinguish compressor, burner, compressor-driving turbine and nozzle. Do not equate a complete ideal power-cycle expansion with a turbojet shaft turbine alone.",
+      "id": "nasa-brayton",
+      "raw_source_ignored_path": "tmp/prompt38/gas-turbine-references-01/nasa-brayton.html",
+      "requested_url": "https://www.grc.nasa.gov/www/k-12/airplane/brayton.html",
+      "retrieved_at_utc": "2026-11-16T21:37:23.441752+00:00",
+      "retrieved_url": "https://www.grc.nasa.gov/www/k-12/airplane/brayton.html",
+      "sha256": "c6a4fce9e926ecfea47f0aa2c87f8c19bfdc99adfdc3da3b0cc2a4ef62478b05",
+      "title": "NASA Glenn, Turbine Engine Thermodynamic Cycle \u2014 Brayton Cycle"
+    },
+    {
+      "bytes": 96837,
+      "content_type": "text/html; charset=utf-8",
+      "fact": "Primary report describes component maps, map scaling and design-point criteria for an educational turbojet model; not selected/installed as a current adapter.",
+      "id": "nasa-engine-modeling",
+      "raw_source_ignored_path": "tmp/prompt38/gas-turbine-references-01/nasa-engine-modeling.html",
+      "requested_url": "https://ntrs.nasa.gov/citations/20160012485",
+      "retrieved_at_utc": "2026-11-16T21:37:26.470062+00:00",
+      "retrieved_url": "https://ntrs.nasa.gov/citations/20160012485",
+      "sha256": "1b78736664f238f12c880d9352160a6b0edca2a832d27d22d7c5b921e094fce0",
+      "title": "NASA/TM-2016-219147, Practical Techniques for Modeling Gas Turbine Engine Performance,2016"
+    }
+  ],
+  "unselected_candidate_note": "Northwestern CyclePad page was inspected but not selected as a numerical oracle: prose labels an exhaust15C while its state table distinguishes exhaust386C and minimum15C; no inferred correction is adopted."
+}

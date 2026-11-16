@@ -46,6 +46,13 @@ class EngineRequirementsTests(unittest.TestCase):
             self.assertEqual(
                 EngineSelectionReport(selection).missing_selection, (remaining,)
             )
+            reason = EngineSelectionReport(selection).to_dict()["reason"]
+            if remaining == "intended_use":
+                self.assertIn("intended use", reason)
+                self.assertNotIn("engine family", reason)
+            else:
+                self.assertIn("engine family", reason)
+                self.assertNotIn("intended use", reason)
 
     def test_all_three_choices_remain_blocked_pending_actual_analysis_scope(self):
         for family in EngineFamily:

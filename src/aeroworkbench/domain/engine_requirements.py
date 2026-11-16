@@ -84,6 +84,7 @@ class EngineSelectionReport:
 
     def to_dict(self):
         missing = self.missing_selection
+        labels = {"family": "engine family", "intended_use": "intended use"}
         return {
             "schema_version": 1,
             "kind": "engine_selection_requirements_only",
@@ -91,7 +92,8 @@ class EngineSelectionReport:
             "selection_status": "INCOMPLETE" if missing else "SELECTED",
             "missing_selection": list(missing),
             "advanced_physics_status": "BLOCKED",
-            "reason": "User engine family and intended use required"
+            "reason": "Required user selection missing: "
+            + ", ".join(labels[name] for name in missing)
             if missing
             else "First analysis, primary reference, data and validation gate required",
             "first_analysis": None,
