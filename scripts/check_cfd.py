@@ -18,6 +18,7 @@ from aeroworkbench.adapters.cfd_quality_report import load_cfd_study
 from aeroworkbench.adapters.job_store import read_json, write_json
 from aeroworkbench.adapters.simulation_process import memory_pressure_flag
 from aeroworkbench.adapters.su2 import Su2Binary
+from aeroworkbench.adapters.su2 import capture_case as capture_euler2d
 from aeroworkbench.adapters.su2_bump import adapter_for as bump_adapter
 from aeroworkbench.adapters.su2_bump import capture_case as capture_bump
 from aeroworkbench.adapters.su2_bump_data import parse_quad_mesh
@@ -43,6 +44,12 @@ BUMP_SOURCES = (
     "adapters/su2_data.py",
     "adapters/su2.py",
 )
+EULER2D_SOURCES = (
+    "adapters/su2.py",
+    "adapters/su2_data.py",
+    "adapters/simulation_process.py",
+    "workers/su2.py",
+)
 
 
 def binary():
@@ -60,11 +67,17 @@ def source_hashes(family):
         name: hashlib.sha256(
             (ROOT / "src/aeroworkbench" / name).read_bytes()
         ).hexdigest()
-        for name in (SOURCE_FILES if family == "wing" else BUMP_SOURCES)
+        for name in (
+            SOURCE_FILES
+            if family == "wing"
+            else EULER2D_SOURCES
+            if family == "euler2d"
+            else BUMP_SOURCES
+        )
     }
 
 
-def run_case(directory, family, *, mode=None, stride=None, extended=False):
+def run_case(directory, family, *, mode=None, stride=None, extended=False, engine=None):
     directory.mkdir(parents=True, exist_ok=False)
     before = source_hashes(family)
     provenance = directory / "execution-source"
@@ -97,12 +110,17 @@ def run_case(directory, family, *, mode=None, stride=None, extended=False):
             raise ValueError(
                 "Normal pressure and512MiB free disk required before launch"
             )
-        engine = binary()
+        engine = engine or binary()
         if family == "wing":
             spec, sources = capture_wing(
                 directory / "capture", engine, ROOT / "benchmarks/cfd-wing", mode
             )
             adapter = wing_adapter(engine)
+        elif family == "euler2d":
+            spec, sources = capture_euler2d(
+                directory / "capture", engine, ROOT / "benchmarks/su2-reference", mode
+            )
+            adapter = engine.adapter
         else:
             spec, sources = capture_bump(
                 directory / "capture",
@@ -198,7 +216,7 @@ def run_case(directory, family, *, mode=None, stride=None, extended=False):
     return report, data
 
 
-def controlled_study(directory):
+def controlled_study(directory, *, engine=None):
     directory.mkdir(parents=True, exist_ok=False)
     plan_raw = (
         ROOT / "benchmarks/su2-bump-reference/assessment-plan.json"
@@ -225,7 +243,11 @@ def controlled_study(directory):
         ):
             name = f"stride-{stride}" + ("-extended" if extended else "")
             observed, data = run_case(
-                directory / name, "bump", stride=stride, extended=extended
+                directory / name,
+                "bump",
+                stride=stride,
+                extended=extended,
+                engine=engine,
             )
             cases.append({"name": name, "execution": observed, "data": data})
             if data is None:
@@ -380,9 +402,25 @@ ASSESSMENT_PLAN_SHA256 = (
 )
 
 
+def selected_binary(args):
+    values = (args.binary, args.binary_sha256, args.receipt, args.receipt_sha256)
+    if all(value is None for value in values):
+        return binary()
+    if any(value is None for value in values):
+        raise ValueError("Explicit runtime requires both paths and both SHA256 pins")
+    engine = Su2Binary(
+        str(args.binary.expanduser().absolute()),
+        args.binary_sha256,
+        str(args.receipt.expanduser().absolute()),
+        args.receipt_sha256,
+    )
+    engine.verify_file()
+    return engine
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("wing", "bump", "bump-study"))
+    parser.add_argument("action", choices=("euler2d", "wing", "bump", "bump-study"))
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument(
         "--mode",
@@ -391,9 +429,14 @@ def main():
     )
     parser.add_argument("--stride", type=int, choices=(16, 8, 4, 2), default=16)
     parser.add_argument("--extended", action="store_true")
+    parser.add_argument("--binary", type=Path)
+    parser.add_argument("--binary-sha256")
+    parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--receipt-sha256")
     args = parser.parse_args()
+    engine = selected_binary(args)
     if args.action == "bump-study":
-        report = controlled_study(args.directory.resolve())
+        report = controlled_study(args.directory.resolve(), engine=engine)
     else:
         report, _ = run_case(
             args.directory.resolve(),
@@ -401,6 +444,7 @@ def main():
             mode=args.mode,
             stride=args.stride,
             extended=args.extended,
+            engine=engine,
         )
     if report["status"] not in ("PASS", "RECORDED"):
         raise SystemExit(1)

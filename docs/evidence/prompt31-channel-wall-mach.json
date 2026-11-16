@@ -1,0 +1,38 @@
+{
+  "status": "RECORDED",
+  "kind": "read-only actual boundary-driven flow observation",
+  "initial_reference_Mach": 0.5,
+  "cases": [
+    {
+      "case": "stride-16",
+      "data_source": "accepted final lower-wall CSV; no volume/whole-domain Mach claim",
+      "lower_wall_nodal_Mach_min": 0.07204967291611893,
+      "lower_wall_nodal_Mach_max": 0.1138705878691134
+    },
+    {
+      "case": "stride-8",
+      "data_source": "accepted final lower-wall CSV; no volume/whole-domain Mach claim",
+      "lower_wall_nodal_Mach_min": 0.06964467567260624,
+      "lower_wall_nodal_Mach_max": 0.1239093036989775
+    },
+    {
+      "case": "stride-4",
+      "data_source": "accepted final lower-wall CSV; no volume/whole-domain Mach claim",
+      "lower_wall_nodal_Mach_min": 0.06386842423366723,
+      "lower_wall_nodal_Mach_max": 0.126927550901555
+    },
+    {
+      "case": "stride-2",
+      "data_source": "accepted final lower-wall CSV; no volume/whole-domain Mach claim",
+      "lower_wall_nodal_Mach_min": 0.05910905174921048,
+      "lower_wall_nodal_Mach_max": 0.1279481061777488
+    },
+    {
+      "case": "stride-2-extended",
+      "data_source": "accepted final lower-wall CSV; no volume/whole-domain Mach claim",
+      "lower_wall_nodal_Mach_min": 0.05910063378986225,
+      "lower_wall_nodal_Mach_max": 0.1279475275331041
+    }
+  ],
+  "physical_validation": "not_validated"
+}

@@ -2281,3 +2281,24 @@ regression targets. Six portable/SYNTHETIC preparation checks and static checks
 PASS; no new configure/compiler/native run yet. One-heavy-worker rule keeps
 this build gated until the channel cohort and all descendants exit. Original
 O2 evidence/runtime remain unchanged. Overall task31PENDING; nexteligible31.
+
+Prompt31 channel cohort02 is nowRECORDED: all five cases executed2000 rows;
+numericalFAIL/FAIL/PASS/PASS/PASS on128/512/2048/8192/11520cells. Fine baseline
+native146.965s/58,753,024B sampledRSS; extended205.376s/76,087,296B; pressure1.
+Common controls verified, and8385nearfield points/8192cells match under explicit
+index mapping. Domain apexCp normalized change6.4182013e-6<=1e-5 PASS. This
+single-QoI/two-domain screen establishes no universal domain independence.
+RefinementFAIL/unconverged_level correctly refuses order/extrapolation/GCI.
+All189 original-cohort files still match; all new native/adapter/supervisor PIDs
+and groups freshly absent after terminal states. Actual final lower-wall Mach
+range for the fine case.059109-.127948 distinguishes boundary-driven flow from
+source initialization/referenceMach.5. No volume Mach range is claimed.
+
+Read-only quality guide added. PublicCFD runner now accepts an explicitly pinned
+alternative runtime and unchanged2D reference action; default remains original
+O2. Both paths and both SHA256pins are required; verification precedes launch.
+Two focused portable/SYNTHETIC runner tests PASS. These changes introduce no
+new native case yet. Isolated O3 configure/monitor proof/105option and307command
+comparisons PASS; only registered optimization/path changes observed. Native
+compilation is ongoing under original guards, not yet a verified runtime.
+Overall31PENDING; nexteligible31.

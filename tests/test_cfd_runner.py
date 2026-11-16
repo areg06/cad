@@ -3,7 +3,9 @@
 import importlib.util
 import tempfile
 import unittest
+from argparse import Namespace
 from pathlib import Path
+from unittest.mock import patch
 
 from aeroworkbench.adapters.su2_bump_data import derive_mesh
 
@@ -16,6 +18,29 @@ SPEC.loader.exec_module(RUNNER)
 
 
 class CFDRunnerTests(unittest.TestCase):
+    def test_explicit_runtime_requires_all_pins_and_verifies_before_launch(self):
+        args = Namespace(
+            binary=None, binary_sha256=None, receipt=None, receipt_sha256=None
+        )
+        self.assertEqual(RUNNER.selected_binary(args), RUNNER.binary())
+        args.binary = Path("SYNTHETIC-runtime/bin/SU2_CFD")
+        with self.assertRaisesRegex(ValueError, "both paths and both"):
+            RUNNER.selected_binary(args)
+        args.binary_sha256 = "1" * 64
+        args.receipt = Path("SYNTHETIC-runtime/build.json")
+        args.receipt_sha256 = "2" * 64
+        with patch.object(RUNNER.Su2Binary, "verify_file") as verify:
+            engine = RUNNER.selected_binary(args)
+        verify.assert_called_once()
+        self.assertEqual(engine.sha256, "1" * 64)
+        self.assertEqual(engine.receipt_sha256, "2" * 64)
+        self.assertTrue(Path(engine.path).is_absolute())
+        with patch.object(
+            RUNNER.Su2Binary, "verify_file", side_effect=ValueError("changed binary")
+        ):
+            with self.assertRaisesRegex(ValueError, "changed binary"):
+                RUNNER.selected_binary(args)
+
     def test_exact_domain_control_audit_detects_one_moved_nearfield_node(self):
         source = (
             ROOT / "benchmarks/su2-bump-reference/mesh_channel_256x128.su2"
