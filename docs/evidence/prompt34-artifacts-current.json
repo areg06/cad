@@ -1,6 +1,6 @@
 {
-  "GUI": "PENDING registered retry; latest actual pressure1; first host closed and baseline restored after retained closure failure",
-  "acceptance_sha256": "533bbf028e101d6da6f8fd3be43d217e3a7247cb25e7c0115aeddf790e7824e3",
+  "GUI": "GUI02mass/save/reopenPASS, visualFAIL; headlessrestorefiximplemented/native04+GUI03pending",
+  "acceptance_sha256": "dc142f89632e90e2461cad25f78e6d03f4a651ce8bbf850d6f14571af77fc377",
   "archive": "examples/aircraft-assembly",
   "archive_kind": "Historical blocked GUI checkpoint unchanged; latest continuation evidence is separately retained in docs/evidence/prompt34-gui-01 and -02",
   "current_execution_source_unchanged": true,
@@ -11,7 +11,8 @@
   },
   "later_GUI_continuation": {
     "current_memory_pressure_level": 1,
-    "current_native_execution_source_unchanged": true,
+    "current_native_execution_source_unchanged": false,
+    "new_source_replay_plan": "benchmarks/assembly-execution-04/execution-plan.json",
     "observed_at_utc": "2026-11-16T16:28:02.024614+00:00",
     "preceding_artifact_receipt": "docs/evidence/prompt34-gui-01/preceding-artifact-receipt.json",
     "recovery": "docs/evidence/prompt34-gui-01/baseline-recovery.json",
@@ -48,7 +49,7 @@
   "schema_version": 1,
   "signals_sent": 0,
   "status": "PASS_RETENTION_AND_RECORDED_EVIDENCE_REPLAY",
-  "task34_status": "PENDING",
+  "task34_status": "FAIL",
   "total_bytes": 1293826,
   "total_files": 145
 }

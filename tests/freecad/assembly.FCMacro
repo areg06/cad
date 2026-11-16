@@ -145,6 +145,8 @@ try:
         nearly(outcome.mass_balance["known_mass_kg"],1.55)
         assert [m["name"] for m in outcome.mass_balance["missing"]]==["sensor-missing-mass"]
         assert outcome.details["explicit_mesh_builds"]==0
+        assert all(o.Visibility for o in doc.AeroAssembly.Instances)
+        report["baseline_app_visibility"]={o.InstanceId:bool(o.Visibility) for o in doc.AeroAssembly.Instances}
         execute(SaveAssembly(str(baseline),current.revision_id))
         report["baseline_native_sha256"]=native_digest(baseline)
         report["baseline_model"]=current.to_dict()
@@ -162,11 +164,19 @@ try:
         outcome=execute(OpenAssembly(str(baseline)));doc=App.ActiveDocument;owned.append(doc.Name)
         saved=AircraftAssembly.from_json(Path(os.environ["AWB_BASELINE_MODEL"]).read_text())
         current=AircraftAssembly.from_dict(outcome.assembly);assert current==saved
+        assert not outcome.details["saved_gui_state_present"]
+        assert outcome.details["restored_headless_link_views"]==0, "Console has no GUI view providers"
+        assert all(o.Visibility for o in doc.AeroAssembly.Instances)
+        hidden_link=doc.AeroAssembly.Instances[0];hidden_id=hidden_link.InstanceId
+        doc.openTransaction("Native display-only hidden instance fixture")
+        hidden_link.Visibility=False
+        doc.commitTransaction()
         assert outcome.details["explicit_mesh_builds"]==0 and outcome.details["explicit_mesh_cache_entries"]==0
         source_ids={i.name:(i.id,i.part_id) for i in current.instances}
         sensor=next(i for i in current.instances if i.name=="sensor-missing-mass")
         filled=current.revise(parts=tuple(replace(p,mass=MassInput("explicit_mass",.015,"ILLUSTRATIVE sensor assumption; no measurement")) if p.id==sensor.part_id else p for p in current.parts))
         outcome=execute(UpdateAssembly(filled,current.revision_id));current=filled
+        assert not hidden_link.Visibility, "Mass update must preserve user-hidden display state"
         nearly(outcome.mass_balance["total_mass_kg"],1.565)
         for a,b in zip(outcome.mass_balance["center_of_gravity_m"],(.0255/1.565,0,-.0116/1.565)):nearly(a,b)
         report["filled_sensor_mass_balance"]=outcome.mass_balance
@@ -190,10 +200,13 @@ try:
         close(doc);outcome=execute(OpenAssembly(str(target)));doc=App.ActiveDocument;owned.append(doc.Name)
         assert AircraftAssembly.from_dict(outcome.assembly)==current
         assert outcome.mass_balance==report["independent_engine_mass_balance"]
+        assert all(bool(o.Visibility)==(o.InstanceId!=hidden_id) for o in doc.AeroAssembly.Instances)
+        report["edited_app_visibility"]={o.InstanceId:bool(o.Visibility) for o in doc.AeroAssembly.Instances}
         assert native_digest(baseline)==before_hash and sidecar_path(baseline).read_bytes()==before_record
         report["checks"].append("fresh-process baseline reopen preserves UUIDs/editable submodels/placements; source pair unchanged")
         report["checks"].append("missing mass assignment, shared mass edit, independent clone and CG changes match independent expected answers")
         report["checks"].append("edited SaveAs/close/reopen preserves complete assembly and mass report")
+        report["checks"].append("headless native visibility persists and a hidden physical instance remains in mass totals through update/save/reopen")
         report["edited_native_sha256"]=native_digest(target);report["final_validation"]=validate_native(doc,current)
         close(doc)
     else:raise ValueError("Unknown native assembly phase")

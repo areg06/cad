@@ -12,6 +12,7 @@ from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
+from zipfile import ZipFile
 
 from aeroworkbench.adapters.assembly_demo import illustrative_aircraft
 from aeroworkbench.adapters.assembly_store import (
@@ -107,6 +108,29 @@ class DemoAndFrameTests(unittest.TestCase):
 
 
 class AssemblyStoreTests(unittest.TestCase):
+    def test_native_archive_distinguishes_headless_from_explicit_gui_state(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "view-state.FCStd"
+            with ZipFile(path, "w") as archive:
+                archive.writestr("Document.xml", "SYNTHETIC archive metadata only")
+            self.assertFalse(native._has_gui_state(path))
+            with ZipFile(path, "a") as archive:
+                archive.writestr("GuiDocument.xml", "SYNTHETIC saved GUI state")
+            self.assertTrue(native._has_gui_state(path))
+
+    def test_invalid_or_unsupported_native_archive_inventory_refuses(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "invalid.FCStd"
+            path.write_bytes(b"SYNTHETIC invalid ZIP")
+            with self.assertRaises(CommandFailure) as caught:
+                native._has_gui_state(path)
+            self.assertEqual(caught.exception.error.code, ErrorCode.INVALID_PROJECT)
+            with ZipFile(path, "w") as archive:
+                for index in range(1025):
+                    archive.writestr(str(index), b"")
+            with self.assertRaises(CommandFailure):
+                native._has_gui_state(path)
+
     def test_synthetic_native_bytes_pair_roundtrip_backup_and_tamper_refusal(self):
         with tempfile.TemporaryDirectory() as temp:
             p = Path(temp) / "assembly.FCStd"

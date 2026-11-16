@@ -1,0 +1,202 @@
+{
+  "cause": "GUI restore lifecycle under investigation; no code fix inferred from these XML flags alone",
+  "kind": "Read-only recorded native ZIP XML inspection; no native execution",
+  "observation": "Original console file has all App.Visibility true and no GUI XML; GUI edited file keeps links App.Visibility true while GUI Visibility false",
+  "rejected_hypothesis": "App.Visibility defaults false or console native file already hid the links",
+  "snapshots": [
+    {
+      "GuiDocument_xml_present": false,
+      "bytes": 13598,
+      "file": "tmp/prompt34/native-03/illustrative-aircraft.FCStd",
+      "mode": 420,
+      "objects": {
+        "AeroAssembly": {
+          "app_visibility": "true"
+        },
+        "AircraftInstance": {
+          "app_visibility": "true"
+        },
+        "AircraftInstance001": {
+          "app_visibility": "true"
+        },
+        "AircraftInstance002": {
+          "app_visibility": "true"
+        },
+        "AircraftInstance003": {
+          "app_visibility": "true"
+        },
+        "AircraftInstance004": {
+          "app_visibility": "true"
+        },
+        "AircraftInstance005": {
+          "app_visibility": "true"
+        },
+        "AircraftInstance006": {
+          "app_visibility": "true"
+        },
+        "AircraftInstance007": {
+          "app_visibility": "true"
+        },
+        "AircraftInstance008": {
+          "app_visibility": "true"
+        },
+        "AircraftInstance009": {
+          "app_visibility": "true"
+        },
+        "AssemblyPrototype": {
+          "app_visibility": "true"
+        },
+        "AssemblyPrototype001": {
+          "app_visibility": "true"
+        },
+        "AssemblyPrototype002": {
+          "app_visibility": "true"
+        },
+        "AssemblyPrototype003": {
+          "app_visibility": "true"
+        },
+        "AssemblyPrototype004": {
+          "app_visibility": "true"
+        },
+        "AssemblyPrototype005": {
+          "app_visibility": "true"
+        },
+        "AssemblyPrototype006": {
+          "app_visibility": "true"
+        }
+      },
+      "sha256": "dfb692f5c4729dcb54096ee295d1873febd59e6b844214e30f0a73aae739fd3e"
+    },
+    {
+      "GuiDocument_xml_present": true,
+      "bytes": 19856,
+      "file": "tmp/prompt34/gui-02/gui-edited.FCStd",
+      "mode": 420,
+      "objects": {
+        "AeroAssembly": {
+          "GUI_proxy_serialized": {
+            "encoded": "yes",
+            "json": "yes",
+            "value": "MQ=="
+          },
+          "GUI_visibility": "true",
+          "app_visibility": "true"
+        },
+        "AircraftInstance": {
+          "GUI_proxy_serialized": null,
+          "GUI_visibility": "false",
+          "app_visibility": "true"
+        },
+        "AircraftInstance001": {
+          "GUI_proxy_serialized": null,
+          "GUI_visibility": "false",
+          "app_visibility": "true"
+        },
+        "AircraftInstance002": {
+          "GUI_proxy_serialized": null,
+          "GUI_visibility": "false",
+          "app_visibility": "true"
+        },
+        "AircraftInstance003": {
+          "GUI_proxy_serialized": null,
+          "GUI_visibility": "false",
+          "app_visibility": "true"
+        },
+        "AircraftInstance004": {
+          "GUI_proxy_serialized": null,
+          "GUI_visibility": "false",
+          "app_visibility": "true"
+        },
+        "AircraftInstance005": {
+          "GUI_proxy_serialized": null,
+          "GUI_visibility": "false",
+          "app_visibility": "true"
+        },
+        "AircraftInstance006": {
+          "GUI_proxy_serialized": null,
+          "GUI_visibility": "false",
+          "app_visibility": "true"
+        },
+        "AircraftInstance007": {
+          "GUI_proxy_serialized": null,
+          "GUI_visibility": "false",
+          "app_visibility": "true"
+        },
+        "AircraftInstance008": {
+          "GUI_proxy_serialized": null,
+          "GUI_visibility": "false",
+          "app_visibility": "true"
+        },
+        "AircraftInstance009": {
+          "GUI_proxy_serialized": null,
+          "GUI_visibility": "false",
+          "app_visibility": "true"
+        },
+        "AssemblyPrototype": {
+          "GUI_proxy_serialized": {
+            "encoded": "yes",
+            "json": "yes",
+            "value": "MQ=="
+          },
+          "GUI_visibility": "false",
+          "app_visibility": "false"
+        },
+        "AssemblyPrototype001": {
+          "GUI_proxy_serialized": {
+            "encoded": "yes",
+            "json": "yes",
+            "value": "MQ=="
+          },
+          "GUI_visibility": "false",
+          "app_visibility": "false"
+        },
+        "AssemblyPrototype002": {
+          "GUI_proxy_serialized": {
+            "encoded": "yes",
+            "json": "yes",
+            "value": "MQ=="
+          },
+          "GUI_visibility": "false",
+          "app_visibility": "false"
+        },
+        "AssemblyPrototype003": {
+          "GUI_proxy_serialized": {
+            "encoded": "yes",
+            "json": "yes",
+            "value": "MQ=="
+          },
+          "GUI_visibility": "false",
+          "app_visibility": "false"
+        },
+        "AssemblyPrototype004": {
+          "GUI_proxy_serialized": {
+            "encoded": "yes",
+            "json": "yes",
+            "value": "MQ=="
+          },
+          "GUI_visibility": "false",
+          "app_visibility": "false"
+        },
+        "AssemblyPrototype005": {
+          "GUI_proxy_serialized": {
+            "encoded": "yes",
+            "json": "yes",
+            "value": "MQ=="
+          },
+          "GUI_visibility": "false",
+          "app_visibility": "false"
+        },
+        "AssemblyPrototype006": {
+          "GUI_proxy_serialized": {
+            "encoded": "yes",
+            "json": "yes",
+            "value": "MQ=="
+          },
+          "GUI_visibility": "false",
+          "app_visibility": "false"
+        }
+      },
+      "sha256": "2a3f9d256355ab11d58935e0655485f5db215784e945ac3e97338fd6783bb300"
+    }
+  ]
+}

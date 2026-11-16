@@ -14,6 +14,7 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 from uuid import UUID, uuid5
+from zipfile import BadZipFile, ZipFile
 
 from aeroworkbench.adapters.assembly_demo import illustrative_aircraft
 from aeroworkbench.adapters.assembly_store import (
@@ -145,6 +146,38 @@ class AssemblyRecordProxy:
             obj.setEditorMode(name, 1)
 
 
+def _has_gui_state(path):
+    # read_record has already bounded and authenticated the native file. Only
+    # inspect ZIP metadata; never decompress GUI or geometry content here.
+    try:
+        with ZipFile(path) as archive:
+            entries = archive.infolist()
+            if len(entries) > 1024:
+                raise ValueError("Unsupported assembly archive inventory")
+            return any(entry.filename == "GuiDocument.xml" for entry in entries)
+    except (BadZipFile, OSError, ValueError) as exc:
+        raise CommandFailure(
+            ErrorCode.INVALID_PROJECT, "Invalid native assembly archive"
+        ) from exc
+
+
+def _restore_headless_views(doc):
+    # This is only for native files with no GuiDocument.xml. In the pinned host,
+    # Link.finishRestoring skips the base App.Visibility -> GUI visibility sync.
+    # Never apply this to a GUI save: its explicit hidden views take precedence.
+    restored = 0
+    for obj in doc.AeroAssembly.Definitions:
+        if obj.ViewObject is not None:
+            if obj.ViewObject.Proxy is None:
+                obj.ViewObject.Proxy = 0  # Activate default Part view provider.
+            obj.ViewObject.Visibility = False
+    for obj in doc.AeroAssembly.Instances:
+        if obj.ViewObject is not None:
+            obj.ViewObject.Visibility = bool(obj.Visibility)
+            restored += 1
+    return restored
+
+
 def _property(obj, name, value, kind="App::PropertyString"):
     obj.addProperty(kind, name, "AeroWorkbench assembly")
     setattr(obj, name, value)
@@ -183,6 +216,7 @@ def _sync(doc, assembly):
             obj.Proxy = PartPrototypeProxy()
             definitions[part.id] = obj
             if obj.ViewObject is not None:
+                obj.ViewObject.Proxy = 0  # New FeaturePython needs a view provider.
                 role = next(
                     (i.role for i in assembly.instances if i.part_id == part.id),
                     "other",
@@ -556,6 +590,7 @@ class FreeCADAssembly:
                     ErrorCode.INVALID_REQUEST, "Choose a matched .FCStd assembly"
                 )
             _, saved = read_record(sidecar_path(path), native=path)
+            has_gui_state = _has_gui_state(path)
             if any(
                 d.FileName and Path(d.FileName).resolve() == path
                 for d in App.listDocuments().values()
@@ -575,12 +610,15 @@ class FreeCADAssembly:
                 if restored != saved:
                     raise ValidationError("Native assembly and sidecar disagree")
                 validation = validate_native(doc, restored)
+                restored_views = 0 if has_gui_state else _restore_headless_views(doc)
                 return self._outcome(
                     doc,
                     restored,
                     validation=validation,
                     memory_before=before,
                     memory_after=own_process_memory(),
+                    saved_gui_state_present=has_gui_state,
+                    restored_headless_link_views=restored_views,
                 )
             except Exception:
                 if doc is not None:

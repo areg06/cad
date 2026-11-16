@@ -1,6 +1,6 @@
 # Aircraft assemblies, mass and balance (prompt34)
 
-Status: **PENDING the registered GUI retry; latest pressure is normal1**.
+Status: **FAIL visual gate; view-restore correction awaiting native/GUI replay**.
 Prerequisite33 PASS is committed804ac8a. Native independent fixtures, native
 save/reopen and console demo memory checks pass. All382 portable tests pass in
 three environments. The visual controls, GUI demo memory and post-quit
@@ -153,3 +153,14 @@ The final preparation check subsequently observes normal pressure1. The next
 registered attempt is eligible after its fresh launch preflight; it remains
 unrun at this checkpoint. A prior warning measurement or this normal snapshot
 must not substitute for the actual prelaunch check.
+
+Registered GUI02 successfully verified panel editing and SaveAs/reopen, but its
+viewport remained blank: link App.Visibility was true while GUI visibility was
+false. Pinned source identifies the link restore path skipping the generic
+visibility resync when no `GuiDocument.xml` exists. The adapter now distinguishes
+that case and restores each physical link view from its saved app visibility.
+Normal GUI saves retain their explicit view state; hidden instances still carry
+mass. New GUI-created FeaturePython prototypes also initialize the supported
+default view provider. Original GUI02 failure and its XML evidence remain intact.
+See the [registered erratum](../benchmarks/assembly/native-view-restore-erratum.json).
+Native04 and a new actual visual check must pass before task34 advances.

@@ -8,16 +8,18 @@
     "IOConsoleLocked": false,
     "binding_observation": "Owned raw host lacks bundleID/CUA surface. Binder selected default Start window; Quit before independent ownership validation, Save disabled/no prompt observed, full document inventory not queried.",
     "complete_document_inventory_queried": false,
-    "demo_GUI_viewport_memory": "UNRUN",
+    "demo_GUI_viewport_memory": "MeasuredGUI02 RSS snapshots; geometryvisibilityFAIL",
     "evidence": "docs/evidence/prompt34-gui-01/baseline-recovery.json",
     "first_closure": {
       "global_preferences": "CHANGED",
       "original_observation_retained": "docs/evidence/prompt34-gui-01/owned-host-closure.json",
       "vendor_seal": "FAIL244added_pyc"
     },
+    "latest_observation": "docs/evidence/prompt34-gui-02/manual-observation.json",
+    "latest_recovery": "docs/evidence/prompt34-gui-02/baseline-recovery.json",
     "launch_scoped_startup_hook": "PASS_ACTUAL_GUI_STARTUP_ONLY",
     "lock_observation": "Desktop unlocked at16:17:19UTC; separate pressure-followup.json preserves exact time, not remeasured by this file update",
-    "manual_assembly_controls": "UNRUN",
+    "manual_assembly_controls": "ActualGUI02massedit/save/reopenPASS; visualFAIL",
     "memory_pressure_level": 1,
     "next_launch": {
       "plan": "docs/evidence/prompt34-gui-02/launch-plan.json",
@@ -27,7 +29,7 @@
     },
     "observation_utc": "2026-11-16T16:28:02.024614+00:00",
     "owned_host_disposition": "Closed normally after fresh identity validation, owned session exit0 and matching hosts absent",
-    "post_quit_preferences_and_vendor_integrity": "PASS_AFTER_RECORDED_FAILURE_AND_BASELINE_RECOVERY",
+    "post_quit_preferences_and_vendor_integrity": "GUI02strictsealinitialFAIL1addedcache; PASS_AFTER_RECORDED_RECOVERY",
     "recovery": {
       "added_pyc_preserved_outside_bundle": 244,
       "evidence": "docs/evidence/prompt34-gui-01/baseline-recovery.json",
@@ -43,7 +45,7 @@
       "Safe normal closure and exact prefs/vendor checks for the new attempt"
     ],
     "startup_macro_opened_document": false,
-    "status": "PENDING_REGISTERED_GUI_RETRY"
+    "status": "FAIL_VISUAL_CORRECTION_AWAITING_REPLAY"
   },
   "independent_fixture_gate": "PASS_PORTABLE_AND_ACTUAL_NATIVE",
   "initial_archive_inventory": {
@@ -61,7 +63,7 @@
     "No visual GUI acceptance or current post-quit preservation is inferred from console evidence"
   ],
   "native_console": {
-    "current_execution_source_sha256_unchanged": true,
+    "current_execution_source_sha256_unchanged": false,
     "earlier_native_attempts": {
       "native-01": "FAIL",
       "native-02": "FAIL",
@@ -78,6 +80,7 @@
       "Edited SaveAs/close/reopen agrees; original native/record pair unchanged",
       "Explicit prototype tessellation lazy; shared instance cache reuse"
     ],
+    "next_execution_plan": "benchmarks/assembly-execution-04/execution-plan.json",
     "phases": [
       {
         "elapsed_s": 0.7959182909689844,
@@ -104,7 +107,7 @@
     "plan_sha256": "a20497e3252e722eb68f2045edaa76227d02d899212c79e013da92b97a730924",
     "recorded_source_preferences_and_vendor_integrity": "PASS",
     "source_file_count": 24,
-    "status": "PASS"
+    "status": "PASS_HISTORICAL_NATIVE03_CURRENT_SOURCE_REPLAY_PENDING"
   },
   "next_eligible_prompt": 34,
   "physical_validation": "not_validated",
@@ -152,7 +155,7 @@
     "status": "PASS"
   },
   "prompt": 34,
-  "reason_not_advanced": "Latest actual pressure1 permits a fresh registered GUI retry after immediate preflight; required visual assembly controls and demo GUI memory remain unrun. First host baseline restored after recorded closure failure.",
+  "reason_not_advanced": "Actual registeredGUI02 visualFAIL on blankviewport; source-backed headless link-view correction implemented, native04/GUI03 and current full regression pending.",
   "schema_version": 1,
   "static": {
     "freecad_macro_files": 37,
@@ -160,5 +163,5 @@
     "status": "PASS",
     "syntax_target": "Python3.10 grammar"
   },
-  "status": "PENDING"
+  "status": "FAIL"
 }

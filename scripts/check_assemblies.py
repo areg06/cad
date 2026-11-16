@@ -63,6 +63,10 @@ SOURCES = (
     "scripts/freecad_ui_profile.py",
     "benchmarks/assembly/selection.json",
     "benchmarks/assembly/native-api-erratum.json",
+    "benchmarks/assembly/native-view-restore-erratum.json",
+    "benchmarks/assembly/view-restore/assembly-view-restore-proof.json",
+    "benchmarks/assembly/view-restore/source-excerpts.json",
+    "benchmarks/assembly/view-restore/actual-xml-readonly.json",
 )
 PREFS = Path.home() / "Library/Preferences/FreeCAD/v27-1/user.cfg"
 

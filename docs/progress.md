@@ -2668,7 +2668,7 @@ balance. Continue independent implementation; no new heavy job at pressure2.
 
 ## Prompt34 - Implement assemblies, mass and balance
 
-Status: **PENDING** the registered GUI retry after latest pressure returns1;
+Status: **FAIL** visual gate; correction/native04/actual GUI replay pending;
 native/API save/reopen and console memory checks PASS. Initial registration: read
 progress/decisions/scope/contracts and exact playbook page39 after33 PASS
 804ac8a. Optional33 PNG previews remain separately PENDING; no renderer ran.
@@ -2872,3 +2872,48 @@ normal1/zero-host/preferences/seal preflight immediately before actual launch.
 Current task state returns **PENDING** while the registered GUI retry proceeds;
 no assembly GUI pass is claimed. Macro Python3.10 syntax-only parse PASS and
 all24 native execution source hashes still match native03. Next eligible34.
+
+
+34 registered GUI02 actual launch PASS at normal1, launcher84712/GUI84713,
+real bundleID org.freecad.FreeCAD, effective scoped hook and zero startup docs.
+CUA sees the intended app and isolated safe profile. Public panel opens copy,
+shows ILLUSTRATIVE/not flight-ready, shared wing2, missing sensor/known1.55kg.
+Actual sensor.015kg Apply yields1.565kg and expectedCG(.01629392971246007,0,
+−.007412140575079861)m, revision1. Panel SaveAs/reopen preserves those values.
+Actual GUI RSS startup/opened/edited237904/305568/260688KiB (point snapshots).
+
+Visual **FAIL**: blank viewport persists after panel Fit/native isometric/FitAll.
+Read-only native console finds all10link viewVisibilityFalse, all7definitions
+hidden, nonzero link/definition shapes and correct targets. Saved native03
+Document.xml has allApp.Visibilitytrue/noGuiDocument.xml; GUI02edited has
+AppLink.Visibilitytrue but savedGUI.Visibilityfalse. Default-false explanation
+is rejected: source proves App.Visibility defaultsTRUE. No mass result changes.
+
+Pinned source identifies Restore calling startRestoring (hidesVP), generic
+finishRestoring resyncing App.Visibility for files without GUI XML, but Link's
+override omits that basecall. Register view-restore erratum and actual XML proof.
+Fix only headless-file opening: after native restore apply App.Visibility to
+physical link views; leave explicit saved GUI visibility untouched. Initialize
+new GUI-created Part::FeaturePython default view provider via supported Proxy0;
+actual GUI02restoredprototypeProxy1 means that was not its observed cause.
+
+GUI02normal Quit/launcherexit0, exact global prefs and unchanged sourceworking
+pair PASS. Strict vendor seal initially FAILS on one added ascii bytecode cache;
+creating process unknown, thumbnail extension remained. Preserve only that
+individually listed regular addition outside the bundle; strict seal nowPASS0,
+prefs still exact. Do not claim no pre-site cache writes or blame the extension
+without attribution. All original FAIL output retained separately.
+
+Current34 **FAIL** in-scope visual gate, correction implemented/native+GUI retry
+PENDING. Focused20portable checks PASS including SYNTHETIC ZIP state/invalid
+metadata boundaries. Register/commit source-pinned native04 plan before replay;
+physics/expected values/tolerances unchanged, add headless visible/hidden-state
+persistence and mass-inclusion assertions. Next eligible34.
+
+Native04 prospective planSHA
+432641afe876eb20b1966e3f3ccde575800405464b2a7bbd96a94990cd708fd7
+pins28 source/proof files and unchanged resource/physics limits. Focused20tests,
+Python3.10 scoped source/macro syntax and Ruff lint/format PASS before execution;
+native04 and GUI03 remainUNRUN at registration. Native03 remains historicalPASS,
+not a source-current pass for this newly corrected adapter. Preserve full382
+prior matrices separately; final current-source regression is pending.

@@ -1559,3 +1559,25 @@ The subsequent final preparation snapshot observes normal1; the warning blocker
 has cleared. Proceed with registered GUI02 only after another actual normal1
 launch preflight. Mark current34 PENDING during that retry, preserving earlier
 BLOCKED/failure/recovery observations. No observed future startup is assumed.
+
+
+## 2026-11-16 - Repair headless App::Link GUI restoration without resetting users
+
+Actual registered GUI02 proves panel mass/edit/reopen but fails visible geometry.
+All links haveApp.Visibilitytrue yet GUIVisibilityfalse; original console file
+has noGUI XML, while its GUI-edited copy persists the false views. Reject the
+tentative default-false hypothesis: pinned DocumentObject source defaultsTRUE.
+Pinned Link.finishRestoring omits the base visibility resync for missingGUI XML.
+Use source-supported conditional adapter repair only for headless native files,
+copying per-link App visibility after restore, keeping prototype definitions
+hidden. Preserve normal saved GUI visibility and user-hidden physical instances;
+hidden display never removes physical mass. Bound metadata inventory and do not
+decompress GUI/geometry XML in the production detection helper.
+
+New GUI FeaturePython prototypes independently need Proxy nonNone to initialize
+the default view provider; setProxy0 at creation. Restored GUI02Proxy1 shows this
+is not its blank-view cause. Register proof/erratum before new native and actual
+GUI checks, preserving original GUI02FAIL. No numerical expected values change.
+One new ASCII bytecode addition after GUI02 is retained outside bundle, with
+strict seal0 and prefs exact after recovery. Creating process is unknown;
+effective late-startup hook does not prove protection before site imports.
