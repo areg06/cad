@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "kind": "Bumpcontract2 and study preflight only; no nativeBump run",
+  "source_proposal_sha256": "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5",
+  "observation_erratum_sha256": "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c",
+  "assessment_plan_sha256": "80190c9a43da1bf028580e9e69016dec5330e6f646ca89cf6997ee06ee1525c0",
+  "core": [
+    {
+      "environment": "developer",
+      "python": "3.13.0",
+      "tests": 274,
+      "status": "PASS",
+      "evidence": "docs/evidence/prompt31-study-preflight-core-developer.json"
+    },
+    {
+      "environment": "embedded",
+      "python": "3.13.18",
+      "tests": 274,
+      "status": "PASS",
+      "evidence": "docs/evidence/prompt31-study-preflight-core-embedded.json"
+    },
+    {
+      "environment": "worker",
+      "python": "3.13.0",
+      "tests": 274,
+      "status": "PASS",
+      "evidence": "docs/evidence/prompt31-study-preflight-core-worker.json"
+    }
+  ],
+  "SDK_tests": 3,
+  "Ruff_format_python_files": 204,
+  "fixed_observation_rows": 2000,
+  "native_Bump_runs": 0,
+  "M6_numerical_failures_preserved": true,
+  "GUI_status": "BLOCKEDlockedMac, notpassed"
+}

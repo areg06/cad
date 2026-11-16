@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "prospective_NASA_pressure_comparison_controls",
+  "created_utc": "2026-11-16T02:57:01.966557+00:00",
+  "selection_state": "APPROVED by primary before any new CFD pressure outputs; fixed numeric controls derive only from original mesh coordinates and experimental tap coordinates, never calculated CFD Cp.",
+  "frozen_reference_proposal_sha256": "0b7253d81c717dd1c26311c81e9f18e03752a8cf550ffbba1031e50ea5a9d3b8",
+  "mesh_sha256": "059f0cb979e2426cc64f8bbc320129e16cd49fb291744499b0545bbd4f68bcf4",
+  "experimental_canonical_sha256": "78973d9179294e7e84204f14647ad0a99b083abb589deb163e9e0c02b92479ad",
+  "experimental_signed_TEC_sha256": "1e99e2ba5b70c2988c3a12b3daeaf1d31ebeed5a4241f15a77af5f95d49ba0ea",
+  "geometry_only_probe": {
+    "path": "tmp/prompt31/reference/pressure-geometry-only-probe.json",
+    "sha256": "efbed401178d1b0cbab69979cd4a1467c05a39ef2ac6a92092fcb26d38271074",
+    "qualification": "Pure coordinate/topology/tap-location arithmetic. No solver run, native CFD pressure or interpolated CFD Cp accessed. Existing experimental Cp loaded as source data but not used to select geometric tolerances.",
+    "observed_maximum_LE_discrepancy_m": 3.123346026256968e-11,
+    "observed_maximum_chord_discrepancy_m": 0.0001595880000000438,
+    "observed_maximum_tap_z_over_chord_discrepancy": 0.0008273009723546373,
+    "cut_topology": "All6 included cuts each one connected degree2closedcycle; no coplanar triangles or duplicate segments."
+  },
+  "coordinates": {
+    "frame": "cfd_aft_right_up",
+    "length_unit": "m",
+    "nominal_semispan_m": 1.1963,
+    "nominal_root_chord_m": 0.8059,
+    "nominal_taper_ratio": 0.562,
+    "nominal_LE_sweep_deg": 30.0,
+    "span_normalization": "eta=y/1.1963; never use rounded-tip maximumY1.2175752m",
+    "chordwise_normalization": "At exact section plane derive actual source cut xLE and xTE; localx/c=(x\u2212xLE)/(xTE\u2212xLE), after nominal geometry checks. Full TEC Z/L chooses physical branch."
+  },
+  "tolerances": {
+    "plane_snap_m": 1e-10,
+    "x_coverage_roundoff_m": 1e-10,
+    "branch_x_monotonic_m": 1e-10,
+    "nominal_LE_m": 0.0015,
+    "nominal_chord_m": 0.0005,
+    "root_chord_m": 5e-05,
+    "tap_z_over_chord_max_mismatch": 0.002,
+    "branch_z_over_chord_tie": 1e-06
+  },
+  "tolerance_rationale": {
+    "plane_x_monotonic": "Far above source/writer floating roundoff while below minimum observed intervertexx spacing; only endpoint roundoff snapping, not extrapolation.",
+    "nominal_LE": "NASA30.0degree rounding by\u00b1.05deg gives approximately1.4mm tip LE variation; selected1.5mm bound. Actual pinned mesh agrees much more closely.",
+    "nominal_chord": "Rounded .562taper/root chord precision permits approximately0.45mm tip chord variation; selected0.5mm bound.",
+    "root_chord": "NASA0.8059m precision, half-last-decimal0.00005m.",
+    "tap_z": "Project geometry-correspondence screen0.2%localchord, exceeding coordinate-only observedmax0.082731%; not measurement-location uncertainty or Cp accuracy.",
+    "branch_tie": "Use closest full-TEC-Z/L branch; if error difference<=1e-6 in Z/L, point unavailable unless both candidates are the exact same topological LE/TE endpoint."
+  },
+  "algorithm": "Plane intersect original source WING triangles; edge-linear Cp from native PointIDs; nodes keyed by original vertex/edge IDs with no proximity merging. Require one degree2closedgraph; split connected paths at actualLE/TE into upper/lower by branchmeanZ. Reject coplanar patches, disconnected/branched graphs or x reversals. Interpolate only inside supported branch x interval; no nearest-span windows/RBF/extrapolation.",
+  "included_sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+  ],
+  "excluded_section6": {
+    "reason": "OriginalAGARDfigure/NASAHTMLeta.95 versus NASA TECeta.96; exclude metrics prospectively, retain45rawpoints and conflict."
+  },
+  "section1_tap1_group_override": {
+    "EX_file_group": "lower",
+    "TEC_X_over_L": 0.00034,
+    "TEC_Z_over_L": 0.00292,
+    "physical_branch": "upper from full geometric location",
+    "reason": "NASA EX-file grouping is not authoritative physical side near nose; originalfigure23upper/11lower whereas EXsplit22upper/12lower. Keep raw label and explicit override."
+  },
+  "section4_tap1": "TEC x/L=0,z/L=0 coincides with exact shared LE endpoint, one topological pressure value; no arbitrary upper/lower tie-break.",
+  "metrics": [
+    "perstation and aggregate covered count/missingcoverage",
+    "MAE",
+    "RMSE",
+    "maximum_absolute_Cp_error",
+    "fraction of covered taps within \u00b1.02 Cp"
+  ],
+  "measurement_Cp_accuracy": 0.02,
+  "metric_scope": "NASA Test2308 finite-Reynolds pressure measurements vs selected Euler/slip reference. No promise within\u00b1.02, no experimentalagreementPASS or physicalvalidationPASS. Source native steady-assessment failure labels comparison unconvergeddiagnostic; it cannot become numericalPASS.",
+  "report_binding": [
+    "source JobSpec fingerprint",
+    "source geometry canonical hash",
+    "native surfaceCSV sha256",
+    "experimental canonical sha256",
+    "pressure comparison plan sha256",
+    "implementation code sha256"
+  ],
+  "statuses": "RECORDED for honest available comparison, UNAVAILABLE for missing/applicability geometry coverage, FAIL for invalid provenance/data; never experimentalPASS. Accepted job files read-only; separate study folder outputs."
+}

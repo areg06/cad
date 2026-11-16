@@ -1,10 +1,11 @@
 """Read-only accepted CFD studies with independent scientific status fields."""
 
+import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from aeroworkbench.domain.cfd_quality import quality_summary
-from aeroworkbench.domain.jobs import JobSpec
+from aeroworkbench.domain.jobs import JobSpec, canonical
 from aeroworkbench.domain.manifest import portable_path
 from aeroworkbench.workers.contracts import validate_accepted
 
@@ -49,6 +50,8 @@ class CFDStudy:
     receipt: dict | None = None
     data: dict | None = None
     error: str = ""
+    comparison: dict | None = None
+    comparison_error: str = ""
 
 
 def load_cfd_study(directory):
@@ -170,4 +173,58 @@ def describe_cfd(study):
         "source": "Supplied external reference geometry; no current-CAD association",
         "raw_csv": {"history": "history.csv", "surface": "surface_flow.csv"},
         "fingerprint": study.spec.fingerprint,
+        "comparison": study.comparison,
+        "comparison_error": study.comparison_error,
     }
+
+
+def attach_pressure_comparison(study, path):
+    """Recompute the bounded comparison before displaying an external report.
+
+    Matching hashes alone do not authenticate a report's calculated metrics.
+    Frozen reference inputs must be available; otherwise comparison is unverified.
+    """
+    study.comparison, study.comparison_error = None, ""
+    try:
+        if study.data is None or study.spec.adapter_id != "su2.supplied_euler3d":
+            raise ValueError("Accepted3D release case required for this comparison")
+        from .cfd_pressure_comparison import compare_pressure
+        from .su2_wing_data import MESH_NAME
+
+        report = _json(Path(path))
+        inventory = {item["name"]: item for item in study.receipt["artifacts"]}
+        expected = {
+            "source_job_id": study.spec.id,
+            "source_job_fingerprint": study.spec.fingerprint,
+            "source_geometry_sha256": study.spec.geometry.sha256,
+            "source_mesh_sha256": study.spec.mesh.sha256,
+            "accepted_result_sha256": study.record["result_sha256"],
+            "surface_csv_sha256": inventory["surface_flow.csv"]["sha256"],
+            "history_csv_sha256": inventory["history.csv"]["sha256"],
+            "data_class": "analysis",
+            "physical_validation": "not_validated",
+        }
+        if any(report.get(key) != value for key, value in expected.items()):
+            raise ValueError("Comparison differs from the selected accepted CFD job")
+        reference = Path(__file__).resolve().parents[3] / "benchmarks/cfd-wing"
+        fresh = compare_pressure(
+            (study.directory / "inputs" / MESH_NAME).read_bytes(),
+            (study.directory / "artifacts/surface_flow.csv").read_bytes(),
+            (reference / "reference/nasa-cp-canonical.json").read_bytes(),
+            (reference / "pressure-comparison-plan.json").read_bytes(),
+            source_job_fingerprint=study.spec.fingerprint,
+            steady_status=assessment_state(study.data["steady_assessment"]),
+            source_data_class="analysis",
+        )
+        # compare_job adds the accepted-envelope qualification; JSON turns
+        # internal topology-key tuples into lists without changing their values.
+        fresh["source_provenance"] = (
+            "Accepted JobSpec/result/artifact hashes and CSV verified read-only."
+        )
+        fresh = json.loads(canonical(fresh))
+        if any(report.get(key) != value for key, value in fresh.items()):
+            raise ValueError("Comparison metrics differ from independent recomputation")
+        study.comparison = report
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        study.comparison_error = "UNVERIFIED COMPARISON: " + str(exc)
+    return study

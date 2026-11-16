@@ -1,0 +1,154 @@
+{
+  "kind": "streamed read-only source-format/geometry metadata; NOT full topology/Jacobian/mesh-quality validation",
+  "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt31/runtime/testcases-mesh/mesh_ONERAM6_inv_ffd.su2",
+  "bytes": 8240939,
+  "dimension": 3,
+  "cells": 140244,
+  "volume_types": {
+    "10": 104141,
+    "13": 34201,
+    "14": 1902
+  },
+  "volume_row_token_widths": {
+    "6": 104141,
+    "8": 34201,
+    "7": 1902
+  },
+  "points": 38810,
+  "npoin_header_values": [
+    "38810"
+  ],
+  "point_row_token_widths": {
+    "4": 38810
+  },
+  "coordinate_bounds_raw": [
+    -10.798525,
+    0.0,
+    -10.9938572043987,
+    11.201475,
+    11.0,
+    10.99385720442779
+  ],
+  "markers": {
+    "FARFIELD": {
+      "candidate_sphere_nodal_radius_check": {
+        "candidate_center": [
+          0.201475,
+          0,
+          0
+        ],
+        "min_radius": 10.999999999999993,
+        "max_radius": 11.000000000000007,
+        "max_abs_deviation_from_11": 7.105427357601002e-15
+      },
+      "faces": 4506,
+      "unique_nodes": 2301,
+      "types": {
+        "5": 4506
+      },
+      "bounds_xyz_raw": [
+        -10.798525,
+        1.077437048617404e-07,
+        -10.9938572043987,
+        11.201475,
+        11.0,
+        10.99385720442779
+      ],
+      "triangle_area_raw_squared": 759.7231355360017,
+      "raw_nodal_normal_z_positive_sum": 189.78498902722606,
+      "raw_nodal_normal_z_negative_abs_sum": 189.78498902722606,
+      "projection_qualification": "raw oriented triangleZ/3 accumulated per marker/node then clipped; geometric estimate only, not authoritative native REF_AREA"
+    },
+    "SYMMETRY": {
+      "candidate_sphere_nodal_radius_check": null,
+      "faces": 4145,
+      "unique_nodes": 2368,
+      "types": {
+        "5": 3748,
+        "9": 397
+      },
+      "bounds_xyz_raw": [
+        -10.798525,
+        0.0,
+        -10.9938572043987,
+        11.201475,
+        1.077437048617404e-07,
+        10.99385720442779
+      ],
+      "triangle_area_raw_squared": 379.71197963978904,
+      "raw_nodal_normal_z_positive_sum": 1.1312740124835222e-06,
+      "raw_nodal_normal_z_negative_abs_sum": 1.131280129057949e-06,
+      "projection_qualification": "raw oriented triangleZ/3 accumulated per marker/node then clipped; geometric estimate only, not authoritative native REF_AREA"
+    },
+    "WING": {
+      "candidate_sphere_nodal_radius_check": null,
+      "faces": 5640,
+      "unique_nodes": 2871,
+      "types": {
+        "5": 5640
+      },
+      "bounds_xyz_raw": [
+        0.0,
+        0.0,
+        -0.03939962487959255,
+        1.143761127,
+        1.217575200654092,
+        0.03939962488001002
+      ],
+      "triangle_area_raw_squared": 1.5560442886257135,
+      "raw_nodal_normal_z_positive_sum": 0.7571877051006073,
+      "raw_nodal_normal_z_negative_abs_sum": 0.7571877051006073,
+      "projection_qualification": "raw oriented triangleZ/3 accumulated per marker/node then clipped; geometric estimate only, not authoritative native REF_AREA"
+    }
+  },
+  "boundary_types": {
+    "5": 13894,
+    "9": 397
+  },
+  "boundary_row_token_widths": {
+    "4": 13894,
+    "5": 397
+  },
+  "wall_marker_names": [
+    "WING"
+  ],
+  "wall_bounds_raw": [
+    0.0,
+    0.0,
+    -0.03939962487959255,
+    1.143761127,
+    1.217575200654092,
+    0.03939962488001002
+  ],
+  "wall_root_tip_stations": {
+    "root": {
+      "y_raw": 0.0,
+      "vertices_on_plane": 100,
+      "x_min_raw": 0.0,
+      "x_max_raw": 0.8059,
+      "chord_x_extent_raw": 0.8059
+    },
+    "nominal_tip": {
+      "y_raw": 1.1963,
+      "vertices_on_plane": 54,
+      "x_min_raw": 0.690684127,
+      "x_max_raw": 1.143761127,
+      "chord_x_extent_raw": 0.45307700000000006
+    },
+    "tip": {
+      "y_raw": 1.217575200654092,
+      "vertices_on_plane": 1,
+      "x_min_raw": 0.8497323192467785,
+      "x_max_raw": 0.8497323192467785,
+      "chord_x_extent_raw": 0.0
+    }
+  },
+  "mesh_section_bytes": 8017273,
+  "mesh_section_sha256": "a5c4459ba7cee14c36060c3c2cb1260e8013ac40af20daa606c79d08348788e4",
+  "trailer_bytes": 223666,
+  "trailer_sha256": "a8001187ccc156435d10f07aeab4cd24496b74c19c864d2f7189b6380efa5ed2",
+  "trailer_noncomment_start": "NPERIODIC= 1",
+  "coordinate_units": "Not encoded by SU2 mesh; retain supplied configuration/official geometry interpretation",
+  "elapsed_s": 0.2635665410198271,
+  "solver_or_mesher_run": false
+}

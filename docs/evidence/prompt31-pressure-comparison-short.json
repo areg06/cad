@@ -1,0 +1,680 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-11-16T03:15:35.091904+00:00",
+  "status": "RECORDED_UNCONVERGED_DIAGNOSTIC",
+  "gate_scope": "Actual accepted short-run pressure comparison and scientific plotting only; no new solver/mesher, numerical acceptance or physical validation",
+  "source_job": "tmp/prompt31/m6-regression-02/jobs/9fe3cc8a-d333-44c8-965e-1c505856f96a",
+  "source_job_id": "9fe3cc8a-d333-44c8-965e-1c505856f96a",
+  "source_job_fingerprint": "7bfa409fc80e70d7b3c9e36432af28dde59a58ecf3e457e61ef02f517fa83f3a",
+  "accepted_result_sha256": "3d457fb6a185df760c1395bf9eeebdf452073ca7ca85ddfbf6f1920fe59ced01",
+  "source_native_execution": {
+    "exit_code": 0,
+    "status": "executed_not_yet_numerically_validated",
+    "history_rows": 11,
+    "steady_assessment_status": "FAIL",
+    "official_regression_status": "FAIL",
+    "density_log10_RMS_final": -4.820124841,
+    "density_required_max": -12.0,
+    "minimum_force_window_rows": 101,
+    "qualification": "11 observed rows; source density criterion fails and100-difference stability window unavailable. Original regression goldens/tolerance unchanged and FAIL retained."
+  },
+  "prospective_controls": {
+    "plan_path": "benchmarks/cfd-wing/pressure-comparison-plan.json",
+    "plan_sha256": "7dddc9615e8f4d2346e6bcae37b81dc08d54ed4838db086b57054ef1445478a5",
+    "fixed_before_any_new_CFD": true,
+    "no_post_data_retuning": true
+  },
+  "comparison": {
+    "status": "RECORDED",
+    "interpretation": "UNCONVERGED_DIAGNOSTIC",
+    "data_class": "analysis",
+    "included_sections": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "excluded_section6": {
+      "AGARD_page38_Figure_B1_1_Y_over_b": 0.95,
+      "NASA_HTML_Y_over_b": 0.95,
+      "raw_TEC_Y_over_b": 0.96,
+      "resolution": "UNRESOLVED. Raw bytes and coordinates retained. Section6 excluded from proposed quantitative comparison."
+    },
+    "aggregate": {
+      "MAE": 0.10481712707573153,
+      "RMSE": 0.13902277617161,
+      "agreement_status": "NOT_ASSESSED_AS_PASS_FAIL",
+      "covered": 226,
+      "fraction_within_0_02": 0.16371681415929204,
+      "maximum_absolute_Cp_error": 0.49383550307301705,
+      "measurement_Cp_accuracy": 0.02,
+      "missing": 0,
+      "requested": 226
+    },
+    "station_metrics": [
+      {
+        "section": 1,
+        "eta": 0.2,
+        "metrics": {
+          "MAE": 0.08872617165653275,
+          "RMSE": 0.11526968193364893,
+          "agreement_status": "NOT_ASSESSED_AS_PASS_FAIL",
+          "covered": 34,
+          "fraction_within_0_02": 0.20588235294117646,
+          "maximum_absolute_Cp_error": 0.3468523872496994,
+          "measurement_Cp_accuracy": 0.02,
+          "missing": 0,
+          "requested": 34
+        }
+      },
+      {
+        "section": 2,
+        "eta": 0.44,
+        "metrics": {
+          "MAE": 0.08978816559367252,
+          "RMSE": 0.11378973107767955,
+          "agreement_status": "NOT_ASSESSED_AS_PASS_FAIL",
+          "covered": 34,
+          "fraction_within_0_02": 0.23529411764705882,
+          "maximum_absolute_Cp_error": 0.3159376396097847,
+          "measurement_Cp_accuracy": 0.02,
+          "missing": 0,
+          "requested": 34
+        }
+      },
+      {
+        "section": 3,
+        "eta": 0.65,
+        "metrics": {
+          "MAE": 0.0957382575453688,
+          "RMSE": 0.12259722447426466,
+          "agreement_status": "NOT_ASSESSED_AS_PASS_FAIL",
+          "covered": 34,
+          "fraction_within_0_02": 0.14705882352941177,
+          "maximum_absolute_Cp_error": 0.3030663081416888,
+          "measurement_Cp_accuracy": 0.02,
+          "missing": 0,
+          "requested": 34
+        }
+      },
+      {
+        "section": 4,
+        "eta": 0.8,
+        "metrics": {
+          "MAE": 0.1076340880443426,
+          "RMSE": 0.14279953481820049,
+          "agreement_status": "NOT_ASSESSED_AS_PASS_FAIL",
+          "covered": 34,
+          "fraction_within_0_02": 0.17647058823529413,
+          "maximum_absolute_Cp_error": 0.3604728395629419,
+          "measurement_Cp_accuracy": 0.02,
+          "missing": 0,
+          "requested": 34
+        }
+      },
+      {
+        "section": 5,
+        "eta": 0.9,
+        "metrics": {
+          "MAE": 0.12071124292453603,
+          "RMSE": 0.16177345422919928,
+          "agreement_status": "NOT_ASSESSED_AS_PASS_FAIL",
+          "covered": 45,
+          "fraction_within_0_02": 0.13333333333333333,
+          "maximum_absolute_Cp_error": 0.4646130265318386,
+          "measurement_Cp_accuracy": 0.02,
+          "missing": 0,
+          "requested": 45
+        }
+      },
+      {
+        "section": 7,
+        "eta": 0.99,
+        "metrics": {
+          "MAE": 0.11716705713231193,
+          "RMSE": 0.15591737114720644,
+          "agreement_status": "NOT_ASSESSED_AS_PASS_FAIL",
+          "covered": 45,
+          "fraction_within_0_02": 0.1111111111111111,
+          "maximum_absolute_Cp_error": 0.49383550307301705,
+          "measurement_Cp_accuracy": 0.02,
+          "missing": 0,
+          "requested": 45
+        }
+      }
+    ],
+    "physical_validation": "not_validated",
+    "experimental_agreement": "NO_PASS_FAIL_CLAIM",
+    "scope": "NASA Test2308 finite-Reynolds Cp vs Euler/slip; unconverged short-run comparison, no matched viscous model or experimental force validation."
+  },
+  "source_bindings": {
+    "source_mesh_sha256": "059f0cb979e2426cc64f8bbc320129e16cd49fb291744499b0545bbd4f68bcf4",
+    "source_geometry_sha256": "205ae92c84b3c5f08687117ad4f0bc0875c7544fff6d03c8a0430aee4834e2d5",
+    "surface_csv_sha256": "baac8699bdc64f38fbeb82679a7b253aa35e0cfca32346b39add99f2e7d419d2",
+    "history_csv_sha256": "97740504b77085a1d7062146977ae6fea132579d80111ab79b91b1559bc47ed3",
+    "experimental_canonical_sha256": "78973d9179294e7e84204f14647ad0a99b083abb589deb163e9e0c02b92479ad",
+    "implementation_sha256": {
+      "comparison": "6300f19d6a00e1b6aad1beb0a674f804c14d09f66069f08f1284174cb55174fc",
+      "native_surface_parser": "1f9b385ba83d332099105051ca6672340ff3c2bead1ff809cd5e85d6230d476c"
+    },
+    "plot_script_sha256": "470ceb652a22bc3c15adf362796b6e8a29cbf65e5631cc64a403e10f1c8c15e9"
+  },
+  "plot_runtime": {
+    "python": "3.13.18",
+    "matplotlib": "3.11.2",
+    "executable": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/bin/python",
+    "elapsed_s": 13.636185458977707,
+    "plot_child_reaped": true,
+    "heavy_slot_released": true,
+    "stderr": "Matplotlib is building the font cache; this may take a moment.\n",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "backend": "Agg",
+    "font_cache": "Isolated task-owned MPLCONFIGDIR; first-use cache notice only."
+  },
+  "attempts": [
+    {
+      "path": "tmp/prompt31/m6-regression-comparison-01/attempt.json",
+      "exit_code": 0,
+      "status": "PASS_PROCESS_AND_ARTIFACTS",
+      "scientific_result": "Unconverged diagnostic; not numerical/physical PASS",
+      "failed_attempts": 0
+    }
+  ],
+  "visual_review": [
+    {
+      "path": "tmp/prompt31/m6-regression-comparison-01/wing-cp-comparison.png",
+      "sha256": "1ee16400fc17095bc42d24dcd2210a67ced69b967eb1e828a56ab1812bb4de60",
+      "status": "PASS",
+      "method": "Actual local view_image inspection of final PNG bytes",
+      "observations": "Readable uncropped titles/axes/legends; six spanwise Cp panels and source-conflict/finite-Re/measurement-accuracy caption visible."
+    },
+    {
+      "path": "tmp/prompt31/m6-regression-comparison-01/wing-native-history.png",
+      "sha256": "d8f73f0b903cf7c030968a3c95c328c7d62ec78cf5f33673058f2a917f952d56",
+      "status": "PASS",
+      "method": "Actual local view_image inspection of final PNG bytes",
+      "observations": "Readable residual/force/pitch panels; steady FAIL title, native iterations0..10 and density−12 reference visibly retained."
+    }
+  ],
+  "preservation": {
+    "regular_files": 36,
+    "total_bytes": 18992693,
+    "all_source_hashes_sizes_modes_mtimes_unchanged": true,
+    "before": {
+      "artifacts/history.csv": {
+        "bytes": 4104,
+        "sha256": "97740504b77085a1d7062146977ae6fea132579d80111ab79b91b1559bc47ed3",
+        "mode": 420,
+        "mtime_ns": 1794798532705126427
+      },
+      "artifacts/mesh-check-monitor.json": {
+        "bytes": 494,
+        "sha256": "f8418ae9bd3d1f977b19b6cf20fd449bfc60e3e2b76c7c293c80255d7350f748",
+        "mode": 420,
+        "mtime_ns": 1794798532711027830
+      },
+      "artifacts/mesh-check-process.json": {
+        "bytes": 46,
+        "sha256": "7b559739a2e5fc3ee368b0f52c3a9c9daf69f33fb3420480245965e297ecf360",
+        "mode": 420,
+        "mtime_ns": 1794798532711775323
+      },
+      "artifacts/mesh-check.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420,
+        "mtime_ns": 1794798532710108755
+      },
+      "artifacts/mesh-diagnostics.json": {
+        "bytes": 4453,
+        "sha256": "514782aaec607b1a731815430d0b10d15429347651eda76d87d391767b2b7f4f",
+        "mode": 420,
+        "mtime_ns": 1794798532709421678
+      },
+      "artifacts/run.cfg": {
+        "bytes": 12368,
+        "sha256": "27c8e133f49c321268fc3ae6a3f72e2e22ea1271cc32a53b31f7622154b50b99",
+        "mode": 420,
+        "mtime_ns": 1794798532701458670
+      },
+      "artifacts/simulation-monitor.json": {
+        "bytes": 556,
+        "sha256": "c281c38548b7f2fae065c6724714fe770ca4c4765715927ad82b663c185b1ad1",
+        "mode": 420,
+        "mtime_ns": 1794798532703551067
+      },
+      "artifacts/solver-process.json": {
+        "bytes": 46,
+        "sha256": "c5617b88e5bb73fad8ad8b13f63f125a2c9be032b6f5a21e926d1e8c62f0ea0c",
+        "mode": 420,
+        "mtime_ns": 1794798532704376351
+      },
+      "artifacts/solver.log": {
+        "bytes": 16291,
+        "sha256": "537270a72fc7055bbd606080f3a9dca9c381a4030adc152e51469ce0e62ad71e",
+        "mode": 420,
+        "mtime_ns": 1794798532702594493
+      },
+      "artifacts/su2-wing-results.json": {
+        "bytes": 13187,
+        "sha256": "0439f7fd99a1beeb07315e5bc6948ce991ebba86ab66382fc9dfedbc223f72a3",
+        "mode": 420,
+        "mtime_ns": 1794798532708738435
+      },
+      "artifacts/surface_flow.csv": {
+        "bytes": 1011574,
+        "sha256": "baac8699bdc64f38fbeb82679a7b253aa35e0cfca32346b39add99f2e7d419d2",
+        "mode": 420,
+        "mtime_ns": 1794798532707710695
+      },
+      "inputs/build-receipt.json": {
+        "bytes": 27509,
+        "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc",
+        "mode": 256,
+        "mtime_ns": 1794798518512846771
+      },
+      "inputs/execution-plan.json": {
+        "bytes": 4421,
+        "sha256": "6d87377d48b5f6c0d59e8f6a349e80738db537634ba83dba86398d64b6ea8ef0",
+        "mode": 256,
+        "mtime_ns": 1794798518511790031
+      },
+      "inputs/geometry.json": {
+        "bytes": 272801,
+        "sha256": "205ae92c84b3c5f08687117ad4f0bc0875c7544fff6d03c8a0430aee4834e2d5",
+        "mode": 256,
+        "mtime_ns": 1794798518480694200
+      },
+      "inputs/mesh-ordering-erratum.json": {
+        "bytes": 15285,
+        "sha256": "7bfb9ec98cdafd4c58f0367e6df4d4cf17052f26aaab25f5dfc24640fc588dce",
+        "mode": 256,
+        "mtime_ns": 1794798518512040070
+      },
+      "inputs/mesh_ONERAM6_inv_ffd.su2": {
+        "bytes": 8240939,
+        "sha256": "059f0cb979e2426cc64f8bbc320129e16cd49fb291744499b0545bbd4f68bcf4",
+        "mode": 256,
+        "mtime_ns": 1794798518486999599
+      },
+      "inputs/proposal.json": {
+        "bytes": 17770,
+        "sha256": "0b7253d81c717dd1c26311c81e9f18e03752a8cf550ffbba1031e50ea5a9d3b8",
+        "mode": 256,
+        "mtime_ns": 1794798518511451409
+      },
+      "inputs/run.cfg": {
+        "bytes": 12368,
+        "sha256": "27c8e133f49c321268fc3ae6a3f72e2e22ea1271cc32a53b31f7622154b50b99",
+        "mode": 256,
+        "mtime_ns": 1794798518491867344
+      },
+      "inputs/source.cfg": {
+        "bytes": 12146,
+        "sha256": "f0f81240d05730b51c36575991c864733ed2243e7a69008b07203ebe119d9f58",
+        "mode": 256,
+        "mtime_ns": 1794798518491634096
+      },
+      "record.json": {
+        "bytes": 6455,
+        "sha256": "492b67ea84fb571db1e5649796ab3314b137b13226f8e6428c464f6429ce650f",
+        "mode": 384,
+        "mtime_ns": 1794798532716386113
+      },
+      "result.json": {
+        "bytes": 7593,
+        "sha256": "3d457fb6a185df760c1395bf9eeebdf452073ca7ca85ddfbf6f1920fe59ced01",
+        "mode": 384,
+        "mtime_ns": 1794798532715260040
+      },
+      "spec.json": {
+        "bytes": 5363,
+        "sha256": "8fd93aefd933082c52684e39b9e2d38f6b8fec62f49ddeb52ecb394c80a572e2",
+        "mode": 384,
+        "mtime_ns": 1794798518513198976
+      },
+      "work/history.csv": {
+        "bytes": 4104,
+        "sha256": "97740504b77085a1d7062146977ae6fea132579d80111ab79b91b1559bc47ed3",
+        "mode": 420,
+        "mtime_ns": 1794798532146542955
+      },
+      "work/mesh-check-monitor.json": {
+        "bytes": 494,
+        "sha256": "f8418ae9bd3d1f977b19b6cf20fd449bfc60e3e2b76c7c293c80255d7350f748",
+        "mode": 384,
+        "mtime_ns": 1794798528052918008
+      },
+      "work/mesh-check-process.json": {
+        "bytes": 46,
+        "sha256": "7b559739a2e5fc3ee368b0f52c3a9c9daf69f33fb3420480245965e297ecf360",
+        "mode": 384,
+        "mtime_ns": 1794798518872146334
+      },
+      "work/mesh-check.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420,
+        "mtime_ns": 1794798518872376749
+      },
+      "work/mesh-diagnostics.json": {
+        "bytes": 4453,
+        "sha256": "514782aaec607b1a731815430d0b10d15429347651eda76d87d391767b2b7f4f",
+        "mode": 384,
+        "mtime_ns": 1794798528029210065
+      },
+      "work/mesh_ONERAM6_inv_ffd.su2": {
+        "bytes": 8240939,
+        "sha256": "059f0cb979e2426cc64f8bbc320129e16cd49fb291744499b0545bbd4f68bcf4",
+        "mode": 420,
+        "mtime_ns": 1794798528057906753
+      },
+      "work/run.cfg": {
+        "bytes": 12368,
+        "sha256": "27c8e133f49c321268fc3ae6a3f72e2e22ea1271cc32a53b31f7622154b50b99",
+        "mode": 420,
+        "mtime_ns": 1794798528055657649
+      },
+      "work/simulation-monitor.json": {
+        "bytes": 556,
+        "sha256": "c281c38548b7f2fae065c6724714fe770ca4c4765715927ad82b663c185b1ad1",
+        "mode": 384,
+        "mtime_ns": 1794798532189839796
+      },
+      "work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "c5617b88e5bb73fad8ad8b13f63f125a2c9be032b6f5a21e926d1e8c62f0ea0c",
+        "mode": 384,
+        "mtime_ns": 1794798528066150675
+      },
+      "work/solver.log": {
+        "bytes": 16291,
+        "sha256": "537270a72fc7055bbd606080f3a9dca9c381a4030adc152e51469ce0e62ad71e",
+        "mode": 420,
+        "mtime_ns": 1794798532189310468
+      },
+      "work/su2-wing-results.json": {
+        "bytes": 13187,
+        "sha256": "0439f7fd99a1beeb07315e5bc6948ce991ebba86ab66382fc9dfedbc223f72a3",
+        "mode": 384,
+        "mtime_ns": 1794798532309228293
+      },
+      "work/surface_flow.csv": {
+        "bytes": 1011574,
+        "sha256": "baac8699bdc64f38fbeb82679a7b253aa35e0cfca32346b39add99f2e7d419d2",
+        "mode": 420,
+        "mtime_ns": 1794798532169071034
+      },
+      "work/worker-result.json": {
+        "bytes": 2144,
+        "sha256": "d2edb0540f588f8429c8ad9b9c0056c5fc4df76fbb918ea073a331a9754787db",
+        "mode": 384,
+        "mtime_ns": 1794798532310879777
+      },
+      "worker.log": {
+        "bytes": 722,
+        "sha256": "b45660d0b1cebb7295c6dbe8ba554a0f65ebc26cc8a129ac4b3e19a1aa1da417",
+        "mode": 420,
+        "mtime_ns": 1794798532690570648
+      }
+    },
+    "after": {
+      "artifacts/history.csv": {
+        "bytes": 4104,
+        "sha256": "97740504b77085a1d7062146977ae6fea132579d80111ab79b91b1559bc47ed3",
+        "mode": 420,
+        "mtime_ns": 1794798532705126427
+      },
+      "artifacts/mesh-check-monitor.json": {
+        "bytes": 494,
+        "sha256": "f8418ae9bd3d1f977b19b6cf20fd449bfc60e3e2b76c7c293c80255d7350f748",
+        "mode": 420,
+        "mtime_ns": 1794798532711027830
+      },
+      "artifacts/mesh-check-process.json": {
+        "bytes": 46,
+        "sha256": "7b559739a2e5fc3ee368b0f52c3a9c9daf69f33fb3420480245965e297ecf360",
+        "mode": 420,
+        "mtime_ns": 1794798532711775323
+      },
+      "artifacts/mesh-check.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420,
+        "mtime_ns": 1794798532710108755
+      },
+      "artifacts/mesh-diagnostics.json": {
+        "bytes": 4453,
+        "sha256": "514782aaec607b1a731815430d0b10d15429347651eda76d87d391767b2b7f4f",
+        "mode": 420,
+        "mtime_ns": 1794798532709421678
+      },
+      "artifacts/run.cfg": {
+        "bytes": 12368,
+        "sha256": "27c8e133f49c321268fc3ae6a3f72e2e22ea1271cc32a53b31f7622154b50b99",
+        "mode": 420,
+        "mtime_ns": 1794798532701458670
+      },
+      "artifacts/simulation-monitor.json": {
+        "bytes": 556,
+        "sha256": "c281c38548b7f2fae065c6724714fe770ca4c4765715927ad82b663c185b1ad1",
+        "mode": 420,
+        "mtime_ns": 1794798532703551067
+      },
+      "artifacts/solver-process.json": {
+        "bytes": 46,
+        "sha256": "c5617b88e5bb73fad8ad8b13f63f125a2c9be032b6f5a21e926d1e8c62f0ea0c",
+        "mode": 420,
+        "mtime_ns": 1794798532704376351
+      },
+      "artifacts/solver.log": {
+        "bytes": 16291,
+        "sha256": "537270a72fc7055bbd606080f3a9dca9c381a4030adc152e51469ce0e62ad71e",
+        "mode": 420,
+        "mtime_ns": 1794798532702594493
+      },
+      "artifacts/su2-wing-results.json": {
+        "bytes": 13187,
+        "sha256": "0439f7fd99a1beeb07315e5bc6948ce991ebba86ab66382fc9dfedbc223f72a3",
+        "mode": 420,
+        "mtime_ns": 1794798532708738435
+      },
+      "artifacts/surface_flow.csv": {
+        "bytes": 1011574,
+        "sha256": "baac8699bdc64f38fbeb82679a7b253aa35e0cfca32346b39add99f2e7d419d2",
+        "mode": 420,
+        "mtime_ns": 1794798532707710695
+      },
+      "inputs/build-receipt.json": {
+        "bytes": 27509,
+        "sha256": "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc",
+        "mode": 256,
+        "mtime_ns": 1794798518512846771
+      },
+      "inputs/execution-plan.json": {
+        "bytes": 4421,
+        "sha256": "6d87377d48b5f6c0d59e8f6a349e80738db537634ba83dba86398d64b6ea8ef0",
+        "mode": 256,
+        "mtime_ns": 1794798518511790031
+      },
+      "inputs/geometry.json": {
+        "bytes": 272801,
+        "sha256": "205ae92c84b3c5f08687117ad4f0bc0875c7544fff6d03c8a0430aee4834e2d5",
+        "mode": 256,
+        "mtime_ns": 1794798518480694200
+      },
+      "inputs/mesh-ordering-erratum.json": {
+        "bytes": 15285,
+        "sha256": "7bfb9ec98cdafd4c58f0367e6df4d4cf17052f26aaab25f5dfc24640fc588dce",
+        "mode": 256,
+        "mtime_ns": 1794798518512040070
+      },
+      "inputs/mesh_ONERAM6_inv_ffd.su2": {
+        "bytes": 8240939,
+        "sha256": "059f0cb979e2426cc64f8bbc320129e16cd49fb291744499b0545bbd4f68bcf4",
+        "mode": 256,
+        "mtime_ns": 1794798518486999599
+      },
+      "inputs/proposal.json": {
+        "bytes": 17770,
+        "sha256": "0b7253d81c717dd1c26311c81e9f18e03752a8cf550ffbba1031e50ea5a9d3b8",
+        "mode": 256,
+        "mtime_ns": 1794798518511451409
+      },
+      "inputs/run.cfg": {
+        "bytes": 12368,
+        "sha256": "27c8e133f49c321268fc3ae6a3f72e2e22ea1271cc32a53b31f7622154b50b99",
+        "mode": 256,
+        "mtime_ns": 1794798518491867344
+      },
+      "inputs/source.cfg": {
+        "bytes": 12146,
+        "sha256": "f0f81240d05730b51c36575991c864733ed2243e7a69008b07203ebe119d9f58",
+        "mode": 256,
+        "mtime_ns": 1794798518491634096
+      },
+      "record.json": {
+        "bytes": 6455,
+        "sha256": "492b67ea84fb571db1e5649796ab3314b137b13226f8e6428c464f6429ce650f",
+        "mode": 384,
+        "mtime_ns": 1794798532716386113
+      },
+      "result.json": {
+        "bytes": 7593,
+        "sha256": "3d457fb6a185df760c1395bf9eeebdf452073ca7ca85ddfbf6f1920fe59ced01",
+        "mode": 384,
+        "mtime_ns": 1794798532715260040
+      },
+      "spec.json": {
+        "bytes": 5363,
+        "sha256": "8fd93aefd933082c52684e39b9e2d38f6b8fec62f49ddeb52ecb394c80a572e2",
+        "mode": 384,
+        "mtime_ns": 1794798518513198976
+      },
+      "work/history.csv": {
+        "bytes": 4104,
+        "sha256": "97740504b77085a1d7062146977ae6fea132579d80111ab79b91b1559bc47ed3",
+        "mode": 420,
+        "mtime_ns": 1794798532146542955
+      },
+      "work/mesh-check-monitor.json": {
+        "bytes": 494,
+        "sha256": "f8418ae9bd3d1f977b19b6cf20fd449bfc60e3e2b76c7c293c80255d7350f748",
+        "mode": 384,
+        "mtime_ns": 1794798528052918008
+      },
+      "work/mesh-check-process.json": {
+        "bytes": 46,
+        "sha256": "7b559739a2e5fc3ee368b0f52c3a9c9daf69f33fb3420480245965e297ecf360",
+        "mode": 384,
+        "mtime_ns": 1794798518872146334
+      },
+      "work/mesh-check.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": 420,
+        "mtime_ns": 1794798518872376749
+      },
+      "work/mesh-diagnostics.json": {
+        "bytes": 4453,
+        "sha256": "514782aaec607b1a731815430d0b10d15429347651eda76d87d391767b2b7f4f",
+        "mode": 384,
+        "mtime_ns": 1794798528029210065
+      },
+      "work/mesh_ONERAM6_inv_ffd.su2": {
+        "bytes": 8240939,
+        "sha256": "059f0cb979e2426cc64f8bbc320129e16cd49fb291744499b0545bbd4f68bcf4",
+        "mode": 420,
+        "mtime_ns": 1794798528057906753
+      },
+      "work/run.cfg": {
+        "bytes": 12368,
+        "sha256": "27c8e133f49c321268fc3ae6a3f72e2e22ea1271cc32a53b31f7622154b50b99",
+        "mode": 420,
+        "mtime_ns": 1794798528055657649
+      },
+      "work/simulation-monitor.json": {
+        "bytes": 556,
+        "sha256": "c281c38548b7f2fae065c6724714fe770ca4c4765715927ad82b663c185b1ad1",
+        "mode": 384,
+        "mtime_ns": 1794798532189839796
+      },
+      "work/solver-process.json": {
+        "bytes": 46,
+        "sha256": "c5617b88e5bb73fad8ad8b13f63f125a2c9be032b6f5a21e926d1e8c62f0ea0c",
+        "mode": 384,
+        "mtime_ns": 1794798528066150675
+      },
+      "work/solver.log": {
+        "bytes": 16291,
+        "sha256": "537270a72fc7055bbd606080f3a9dca9c381a4030adc152e51469ce0e62ad71e",
+        "mode": 420,
+        "mtime_ns": 1794798532189310468
+      },
+      "work/su2-wing-results.json": {
+        "bytes": 13187,
+        "sha256": "0439f7fd99a1beeb07315e5bc6948ce991ebba86ab66382fc9dfedbc223f72a3",
+        "mode": 384,
+        "mtime_ns": 1794798532309228293
+      },
+      "work/surface_flow.csv": {
+        "bytes": 1011574,
+        "sha256": "baac8699bdc64f38fbeb82679a7b253aa35e0cfca32346b39add99f2e7d419d2",
+        "mode": 420,
+        "mtime_ns": 1794798532169071034
+      },
+      "work/worker-result.json": {
+        "bytes": 2144,
+        "sha256": "d2edb0540f588f8429c8ad9b9c0056c5fc4df76fbb918ea073a331a9754787db",
+        "mode": 384,
+        "mtime_ns": 1794798532310879777
+      },
+      "worker.log": {
+        "bytes": 722,
+        "sha256": "b45660d0b1cebb7295c6dbe8ba554a0f65ebc26cc8a129ac4b3e19a1aa1da417",
+        "mode": 420,
+        "mtime_ns": 1794798532690570648
+      }
+    }
+  },
+  "artifacts": {
+    "tmp/prompt31/m6-regression-comparison-01/attempt.json": {
+      "bytes": 15926,
+      "sha256": "f8ed4f969c5fdfa1d6a9089fe178b1e4e06563167ac72104601bec95d32a3ca2"
+    },
+    "tmp/prompt31/m6-regression-comparison-01/plot-provenance.json": {
+      "bytes": 1511,
+      "sha256": "689488d8c6a52465bfc1f9a5369d64eb8cf1620757dab628872caf6be006ea3d"
+    },
+    "tmp/prompt31/m6-regression-comparison-01/pressure-comparison.json": {
+      "bytes": 266922,
+      "sha256": "5ed1579fc16201bac2a2b07c3833c33839bdfd92de7264298c1a9d2d890e2918"
+    },
+    "tmp/prompt31/m6-regression-comparison-01/wing-cp-comparison.png": {
+      "bytes": 422044,
+      "sha256": "1ee16400fc17095bc42d24dcd2210a67ced69b967eb1e828a56ab1812bb4de60",
+      "dimensions_px": [
+        2400,
+        1440
+      ]
+    },
+    "tmp/prompt31/m6-regression-comparison-01/wing-native-history.png": {
+      "bytes": 123548,
+      "sha256": "d8f73f0b903cf7c030968a3c95c328c7d62ec78cf5f33673058f2a917f952d56",
+      "dimensions_px": [
+        2400,
+        752
+      ]
+    }
+  },
+  "limitations": [
+    "Only11nativeiterations, no convergence or pressure-field stability established",
+    "Official numerical regression and sourceRho criterion remainFAIL",
+    "Section6 excluded due primary-source eta.95/.96 conflict; all45rawpoints retained",
+    "FullTEC coordinates selectphysicalbranches; section1NP1EXgroup override and section4sharedLE recorded",
+    "No experimentalagreementPASS or physicalvalidation; no new CFD/mesher run",
+    "Plot resource peak was not measured; elapsed process time only"
+  ]
+}

@@ -3,14 +3,17 @@
 No executable solver, native mesher, FreeCAD, GUI or physical check is run.
 """
 
+import contextlib
 import csv
 import io
 import json
+import re
 import shutil
 import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from unittest.mock import patch
 
 from aeroworkbench.adapters.job_store import read_json, write_json
 from aeroworkbench.adapters.simulation_process import SimulationStopped
@@ -21,6 +24,7 @@ from aeroworkbench.adapters.su2 import (
     file_hash,
 )
 from aeroworkbench.adapters.su2_bump import (
+    OBSERVATION_ERRATUM_SHA256,
     OVERRIDES,
     PROPOSAL_SHA256,
     WORK_LIMIT_BYTES,
@@ -37,6 +41,7 @@ from aeroworkbench.adapters.su2_bump_data import (
     parse_quad_mesh,
     parse_surface,
     reference_scales,
+    steady_policy,
 )
 from aeroworkbench.adapters.su2_data import SURFACE_HEADERS, parse_config
 from aeroworkbench.domain.jobs import canonical, digest
@@ -46,6 +51,7 @@ from aeroworkbench.workers.su2_bump import (
     parse_screen,
     process_results,
 )
+from aeroworkbench.workers.su2_bump import main as worker_main
 
 REFERENCE = Path(__file__).resolve().parents[1] / "benchmarks/su2-bump-reference"
 SYNTHETIC_SQUARE = b"""NDIME=2
@@ -135,7 +141,7 @@ def synthetic_surface(mesh):
     ]
 
 
-def synthetic_history(count=101, residual=-11):
+def synthetic_history(count=2000, residual=-11):
     return [
         {
             "Inner_Iter": i,
@@ -151,7 +157,7 @@ def synthetic_history(count=101, residual=-11):
     ]
 
 
-def synthetic_outputs(work, sources, mesh, *, count=101, residual=-11):
+def synthetic_outputs(work, sources, mesh, *, count=2000, residual=-11):
     work.mkdir()
     for name in ("run.cfg", "mesh_channel.su2"):
         shutil.copyfile(sources[name], work / name)
@@ -277,7 +283,7 @@ class BumpSourceTests(unittest.TestCase):
         source, run = parse_config(original), parse_config(run_configuration(original))
         self.assertEqual(run, {**source, **OVERRIDES})
         self.assertEqual(source["CONV_STARTITER"], "10")
-        self.assertEqual(run["CONV_STARTITER"], "100")
+        self.assertEqual(run["CONV_STARTITER"], "2000")
         self.assertEqual(run["MARKER_INLET"], source["MARKER_INLET"])
         self.assertEqual(run["MACH_NUMBER"], "0.5")
         self.assertNotIn("REF_DIMENSIONALIZATION", run)
@@ -285,6 +291,46 @@ class BumpSourceTests(unittest.TestCase):
         self.assertEqual(reference_scales()["dynamic_pressure_Pa"], 17727.5)
         self.assertEqual(
             file_hash((REFERENCE / "proposal.json").read_bytes()), PROPOSAL_SHA256
+        )
+
+    def test_v2_only_solver_delta_from_frozen_v1_is_observation_start(self):
+        original = parse_config((REFERENCE / "inv_channel.cfg").read_bytes())
+        proposal = read_json(REFERENCE / "proposal.json")
+        changes = proposal["registered_changes"]
+        v1 = {
+            **original,
+            **{
+                key: str(changes[key])
+                for key in ("ITER", "CONV_STARTITER", "MESH_FILENAME")
+            },
+            **changes["output_only"],
+        }
+        v2 = parse_config(
+            run_configuration((REFERENCE / "inv_channel.cfg").read_bytes())
+        )
+
+        def normalized(values):
+            return {key: re.sub(r"\s+", "", value) for key, value in values.items()}
+
+        a, b = normalized(v1), normalized(v2)
+        self.assertEqual(
+            {
+                key: (a.get(key), b.get(key))
+                for key in a.keys() | b.keys()
+                if a.get(key) != b.get(key)
+            },
+            {"CONV_STARTITER": ("100", "2000")},
+        )
+        policy = steady_policy()
+        self.assertEqual(policy.residual_limits, (("rms[Rho]", -10.0),))
+        self.assertEqual(
+            policy.coefficient_limits,
+            tuple((key, 1e-6, 1e-4) for key in ("CL", "CD", "CMz")),
+        )
+        self.assertEqual((policy.window, policy.normalization_floor), (100, 0.1))
+        self.assertEqual(
+            file_hash((REFERENCE / "observation-budget-erratum.json").read_bytes()),
+            OBSERVATION_ERRATUM_SHA256,
         )
 
 
@@ -301,9 +347,18 @@ class BumpCaptureOutputTests(unittest.TestCase):
 
     def test_capture_has_distinct_adapter_and_immutable_physics_policy(self):
         self.assertEqual(adapter_for(self.binary).id, "su2.supplied_bump2d")
+        self.assertEqual(adapter_for(self.binary).version, "2")
+        self.assertEqual(self.spec.adapter_version, "2")
         self.assertEqual(self.binary.adapter.id, "su2.supplied_euler2d")
         changed = json.loads(self.spec.settings_json)
         changed["steady_policy"]["coefficient_limits"][0][1] = 0.1
+        with self.assertRaisesRegex(ValueError, "controls"):
+            verify_case(
+                replace(self.spec, settings_json=canonical(changed)),
+                self.root / "inputs",
+            )
+        changed = json.loads(self.spec.settings_json)
+        changed["implementation_sha256"]["worker"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "controls"):
             verify_case(
                 replace(self.spec, settings_json=canonical(changed)),
@@ -317,6 +372,71 @@ class BumpCaptureOutputTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "input changed"):
             verify_case(self.spec, self.root / "inputs")
+
+    def test_failure_preserves_traceback_without_breaking_worker_protocol(self):
+        work = self.root / "work"
+        work.mkdir()
+        write_json(self.root / "spec.json", self.spec.to_dict())
+        output = io.StringIO()
+        with (
+            patch("sys.argv", ["su2_bump", "--job", str(self.root)]),
+            patch(
+                "aeroworkbench.workers.su2_bump.verify_case",
+                side_effect=ValueError("SYNTHETIC prelaunch rejection"),
+            ),
+            patch("aeroworkbench.workers.su2_bump.run_monitored") as native,
+            contextlib.redirect_stdout(output),
+            self.assertRaises(SystemExit) as stopped,
+        ):
+            worker_main()
+        self.assertEqual(stopped.exception.code, 1)
+        native.assert_not_called()
+        event = json.loads(output.getvalue())
+        self.assertEqual(event["type"], "log")
+        error = read_json(work / "worker-error.json")
+        self.assertEqual(error["stage"], "validate_inputs")
+        self.assertIn("SYNTHETIC prelaunch rejection", error["traceback"])
+        self.assertFalse((work / "worker-result.json").exists())
+
+    def test_v1_missing_or_rehashed_observation_erratum_cannot_be_accepted(self):
+        name = "observation-budget-erratum.json"
+        settings = json.loads(self.spec.settings_json)
+        self.assertEqual(
+            settings["observation_budget_erratum_sha256"], OBSERVATION_ERRATUM_SHA256
+        )
+        self.assertEqual(settings["observation_policy"]["required_history_rows"], 2000)
+        with self.assertRaisesRegex(ValueError, "version"):
+            verify_case(replace(self.spec, adapter_version="1"), self.root / "inputs")
+        without = replace(
+            self.spec,
+            inputs=tuple(item for item in self.spec.inputs if item.name != name),
+        )
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            verify_case(without, self.root / "inputs")
+        changed = dict(settings)
+        changed["observation_budget_erratum_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "controls"):
+            verify_case(
+                replace(self.spec, settings_json=canonical(changed)),
+                self.root / "inputs",
+            )
+        path = self.sources[name]
+        path.write_bytes(path.read_bytes() + b"\n")
+        with self.assertRaisesRegex(ValueError, "input changed"):
+            verify_case(self.spec, self.root / "inputs")
+        forged = replace(
+            self.spec,
+            inputs=tuple(
+                replace(
+                    item, bytes=path.stat().st_size, sha256=file_hash(path.read_bytes())
+                )
+                if item.name == name
+                else item
+                for item in self.spec.inputs
+            ),
+        )
+        with self.assertRaisesRegex(ValueError, "identity differs"):
+            verify_case(forged, self.root / "inputs")
 
     def test_surface_uses_SI_pressure_signed_Cp_and_exact_native_node_coverage(self):
         rows = synthetic_surface(self.mesh)
@@ -340,6 +460,14 @@ class BumpCaptureOutputTests(unittest.TestCase):
             self.spec, self.binary, self.mesh, self.controls, work, execution
         )
         self.assertEqual(result["steady_assessment"]["status"], "PASS")
+        budget = result["observation_budget"]
+        self.assertEqual(budget["observed_history_rows"], 2000)
+        self.assertEqual(budget["observed_screen_rows"], 2000)
+        self.assertEqual(budget["completion"], "COMPLETE_FIXED_BUDGET")
+        self.assertEqual(
+            budget["postprocessing_force_window_iteration_ids"], [1899, 1999]
+        )
+        self.assertEqual(result["final_values"]["Inner_Iter"], 1999)
         self.assertEqual(result["physical_validation"], "not_validated")
         self.assertEqual(result["quality_summary"]["experimental"], "UNAVAILABLE")
         self.assertIn("SYNTHETIC", result["native_solver_execution"]["test_only"])
@@ -359,20 +487,49 @@ class BumpCaptureOutputTests(unittest.TestCase):
                     {**execution, "exit_code": invalid},
                 )
 
-    def test_exit_zero_unconverged_or_short_injected_fixture_never_green(self):
-        for count, residual, expected in ((101, -4, "FAIL"), (41, -11, "UNAVAILABLE")):
+    def test_exit_zero_full_budget_unconverged_fixture_never_green(self):
+        work = self.root / "work"
+        execution = synthetic_outputs(work, self.sources, self.mesh, residual=-4)
+        result = process_results(
+            self.spec, self.binary, self.mesh, self.controls, work, execution
+        )
+        self.assertEqual(result["steady_assessment"]["status"], "FAIL")
+        self.assertEqual(
+            result["observation_budget"]["completion"], "COMPLETE_FIXED_BUDGET"
+        )
+        receipt = read_json(work / "worker-result.json")
+        self.assertEqual(receipt["numerical_checks"]["status"], "failed")
+        validate_result(self.spec, receipt)
+
+    def test_exit_zero_incomplete_or_extra_observation_history_is_refused(self):
+        for count in (41, 101, 1999, 2001):
             with self.subTest(count=count):
                 work = self.root / f"work{count}"
                 execution = synthetic_outputs(
-                    work, self.sources, self.mesh, count=count, residual=residual
+                    work, self.sources, self.mesh, count=count
                 )
-                result = process_results(
-                    self.spec, self.binary, self.mesh, self.controls, work, execution
-                )
-                self.assertEqual(result["steady_assessment"]["status"], expected)
-                receipt = read_json(work / "worker-result.json")
-                self.assertEqual(receipt["numerical_checks"]["status"], "failed")
-                validate_result(self.spec, receipt)
+                with self.assertRaisesRegex(ValueError, "exactly2000 history"):
+                    process_results(
+                        self.spec,
+                        self.binary,
+                        self.mesh,
+                        self.controls,
+                        work,
+                        execution,
+                    )
+                self.assertFalse((work / "worker-result.json").exists())
+                self.assertFalse((work / "su2-bump-results.json").exists())
+
+    def test_incomplete_screen_with_complete_history_is_refused(self):
+        work = self.root / "work"
+        execution = synthetic_outputs(work, self.sources, self.mesh)
+        log = work / "solver.log"
+        log.write_bytes(b"\n".join(log.read_bytes().splitlines()[:-1]) + b"\n")
+        with self.assertRaisesRegex(ValueError, "exactly2000 screen"):
+            process_results(
+                self.spec, self.binary, self.mesh, self.controls, work, execution
+            )
+        self.assertFalse((work / "worker-result.json").exists())
 
     def test_screen_history_disagreement_and_nonfinite_outputs_rejected(self):
         work = self.root / "work"

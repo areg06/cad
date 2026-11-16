@@ -1,0 +1,91 @@
+"""One pre-registered M6 job, never imported by application code."""
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import time
+from contextlib import closing
+from datetime import datetime, timezone
+from pathlib import Path
+
+from aeroworkbench.adapters.job_store import read_json, write_json
+from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+from aeroworkbench.adapters.su2 import Su2Binary, file_hash
+from aeroworkbench.adapters.su2_wing import adapter_for, capture_case
+from aeroworkbench.workers.manager import JobManager
+from aeroworkbench.workers.su2_wing import SOURCE_FILES, execution_sources
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument("--mode", choices=("release_regression", "convergence"), required=True)
+    args = parser.parse_args()
+    directory = args.directory.resolve()
+    directory.mkdir(parents=True, exist_ok=False)
+    prefix = ROOT / ".deps/su2-8.6.0-arm64/prefix"
+    binary = Su2Binary(
+        str(prefix / "bin/SU2_CFD"),
+        "2686b8064c02a4de21f67fe23f9a4b11a71cfb3d02a6801943bb809a370291b8",
+        str(prefix / "build.json"),
+        "1c8595c249a14cd8c25fc36ccac39f5211863899ca03a581cb6ab3b3d81800fc",
+    )
+    provenance = directory / "execution-source"
+    provenance.mkdir()
+    for name in SOURCE_FILES:
+        target = provenance / (name.replace("/", "--") + ".txt")
+        shutil.copyfile(ROOT / "src/aeroworkbench" / name, target)
+    shutil.copyfile(Path(__file__), provenance / "runner.py.txt")
+    report = {
+        "schema_version": 1, "status": "starting", "mode": args.mode,
+        "started_utc": datetime.now(timezone.utc).isoformat(),
+        "git_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        "execution_sources_before": execution_sources(),
+        "runner_sha256": file_hash(Path(__file__).read_bytes()),
+        "pressure_before": memory_pressure_flag(),
+        "disk_free_before": shutil.disk_usage(ROOT).free,
+    }
+    try:
+        if report["pressure_before"] != 1 or report["disk_free_before"] < 536870912:
+            raise ValueError("Normal pressure/512MiB disk reserve unavailable; no job launched")
+        spec, sources = capture_case(directory / "capture", binary,
+                                     ROOT / "benchmarks/cfd-wing", args.mode)
+        report.update(job_id=spec.id, fingerprint=spec.fingerprint)
+        write_json(directory / "run.json", report)
+        with closing(JobManager(directory / "jobs", adapters=(adapter_for(binary),),
+                                worker_python=sys.executable)) as manager:
+            manager.note_geometry(spec.geometry)
+            manager.note_settings(spec.case_id, spec.settings_digest)
+            identifier, created = manager.submit(spec, sources)
+            if not created:
+                raise ValueError("Fresh owned job required")
+            print(json.dumps({"event": "started", "job_id": identifier,
+                              "path": str(directory / "jobs" / identifier)}), flush=True)
+            started = time.monotonic()
+            record = manager.wait(identifier, timeout=spec.timeout_s + 15)
+            report.update(state=record["state"], record=record,
+                          result=manager.store.result(identifier),
+                          elapsed_s=time.monotonic() - started)
+            report["status"] = "COMPLETED" if record["state"] == "completed" else "FAILED"
+            if record["state"] == "completed":
+                report["analysis"] = read_json(directory / "jobs" / identifier / "work/su2-wing-results.json")
+    except BaseException as exc:
+        report.update(status="FAILED", error_type=type(exc).__name__, error=str(exc))
+        raise
+    finally:
+        report.update(pressure_after=memory_pressure_flag(),
+                      disk_free_after=shutil.disk_usage(ROOT).free,
+                      execution_sources_after=execution_sources(),
+                      finished_utc=datetime.now(timezone.utc).isoformat())
+        write_json(directory / "run.json", report)
+        print(json.dumps({k: v for k, v in report.items()
+                          if k not in ("record", "result", "analysis",
+                                       "execution_sources_before", "execution_sources_after")}), flush=True)
+
+
+if __name__ == "__main__":
+    main()

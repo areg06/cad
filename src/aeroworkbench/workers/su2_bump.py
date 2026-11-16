@@ -5,6 +5,7 @@ import json
 import math
 import platform
 import shutil
+import traceback
 from pathlib import Path
 
 from aeroworkbench.adapters.job_store import read_json, write_json
@@ -13,8 +14,11 @@ from aeroworkbench.adapters.su2 import file_hash
 from aeroworkbench.adapters.su2_bump import (
     ITERATIONS,
     MEMORY_STOP_BYTES,
+    OBSERVATION_ERRATUM_SHA256,
     WORK_LIMIT_BYTES,
+    adapter_for,
     implementation_hashes,
+    observation_policy,
     resource_policy,
     verify_case,
 )
@@ -84,6 +88,8 @@ def parse_screen(raw):
         result.append(tuple(_finite(v, "screen number") for v in fields[1:]))
     if not started or not result:
         raise ValueError("Missing actual channel solver screen")
+    if len(result) != ITERATIONS:
+        raise ValueError("Fixed observation budget requires exactly2000 screen rows")
     return tuple(result)
 
 
@@ -91,6 +97,7 @@ def process_results(spec, binary, mesh, controls, work, execution):
     """Parse complete real outputs; injectable only for explicitly SYN tests."""
     work = Path(work)
     check_work_bound(work)
+    adapter_for(binary).validate_spec(spec)
     if (
         type(execution.get("exit_code")) is not int
         or execution["exit_code"] != 0
@@ -100,8 +107,8 @@ def process_results(spec, binary, mesh, controls, work, execution):
     history_raw = (work / "history.csv").read_bytes()
     surface_raw = (work / "surface_flow.csv").read_bytes()
     history = parse_history(history_raw)
-    if not 1 <= len(history) <= ITERATIONS:
-        raise ValueError("Channel history exceeds registered iteration bound")
+    if len(history) != ITERATIONS:
+        raise ValueError("Fixed observation budget requires exactly2000 history rows")
     surface = parse_surface(surface_raw, mesh)
     screen = parse_screen((work / "solver.log").read_bytes())
     if len(screen) != len(history):
@@ -131,6 +138,19 @@ def process_results(spec, binary, mesh, controls, work, execution):
         "solver": {"name": "SU2", "version": binary.version},
         "controls": controls,
         "resource_policy": resource_policy(),
+        "observation_budget": {
+            **observation_policy(),
+            "erratum_sha256": OBSERVATION_ERRATUM_SHA256,
+            "observed_history_rows": len(history),
+            "observed_screen_rows": len(screen),
+            "completion": "COMPLETE_FIXED_BUDGET",
+            "native_stop_qualification": (
+                "Early-stop monitoring is disabled inside the fixed budget. "
+                "A native maximum-iteration exit is expected; numerical "
+                "criteria are assessed separately, without a native "
+                "all-convergence or physical-validation claim."
+            ),
+        },
         "native_solver_execution": execution,
         "worker_environment": {
             "python": platform.python_version(),
@@ -195,8 +215,11 @@ def process_results(spec, binary, mesh, controls, work, execution):
                 "target supplied."
             ),
             "observation_window": (
-                "CONV_STARTITER 10->100 registered before CFD for at least "
-                "101 force samples; physical/update settings preserved."
+                "Contract2 preregisters CONV_STARTITER2000/ITER2000 for all "
+                "five cases; v1 start100 is superseded by a separate "
+                "observation-budget erratum. Original source start10 is "
+                "archived unchanged. Physical/update equations and "
+                "postprocessed density/force criteria are unchanged."
             ),
         },
     }
@@ -264,36 +287,65 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job", required=True, type=Path)
     job = parser.parse_args().job.resolve()
-    spec = JobSpec.from_dict(read_json(job / "spec.json"))
-    binary, mesh, controls = verify_case(spec, job / "inputs")
-    binary.verify_file()
     work = job / "work"
-    for name in ("run.cfg", "mesh_channel.su2"):
-        shutil.copyfile(job / "inputs" / name, work / name)
-    check_work_bound(work)
-    emit(0, "Starting registered supplied-source serial Euler channel case")
-    execution = run_monitored(
-        [binary.path, "run.cfg", "-t", "1"],
-        work,
-        spec.timeout_s,
-        MEMORY_STOP_BYTES,
-        output_check=OutputGuard(work),
-    )
-    check_work_bound(work)
-    # Recheck original inputs/code/binary and actual staged solver inputs.
-    verify_case(spec, job / "inputs")
-    binary.verify_file()
-    for name in ("run.cfg", "mesh_channel.su2"):
-        if (work / name).read_bytes() != (job / "inputs" / name).read_bytes():
-            raise ValueError("Native execution changed a staged input")
-    emit(0.85, "Assessing finite dimensional pressure and independent history")
-    result = process_results(spec, binary, mesh, controls, work, execution)
-    emit(
-        1,
-        "Numerical assessment "
-        + result["steady_assessment"]["status"]
-        + "; physical validation not established",
-    )
+    stage, sources = "validate_inputs", {}
+    try:
+        sources = implementation_hashes()
+        spec = JobSpec.from_dict(read_json(job / "spec.json"))
+        binary, mesh, controls = verify_case(spec, job / "inputs")
+        binary.verify_file()
+        for name in ("run.cfg", "mesh_channel.su2"):
+            shutil.copyfile(job / "inputs" / name, work / name)
+        check_work_bound(work)
+        stage = "native_SU2"
+        emit(0, "Starting registered supplied-source serial Euler channel case")
+        execution = run_monitored(
+            [binary.path, "run.cfg", "-t", "1"],
+            work,
+            spec.timeout_s,
+            MEMORY_STOP_BYTES,
+            output_check=OutputGuard(work),
+        )
+        check_work_bound(work)
+        stage = "verify_after_execution"
+        # Recheck original inputs/code/binary and actual staged solver inputs.
+        verify_case(spec, job / "inputs")
+        binary.verify_file()
+        for name in ("run.cfg", "mesh_channel.su2"):
+            if (work / name).read_bytes() != (job / "inputs" / name).read_bytes():
+                raise ValueError("Native execution changed a staged input")
+        stage = "bounded_postprocessing"
+        emit(0.85, "Assessing finite dimensional pressure and independent history")
+        result = process_results(spec, binary, mesh, controls, work, execution)
+        emit(
+            1,
+            "Numerical assessment "
+            + result["steady_assessment"]["status"]
+            + "; physical validation not established",
+        )
+    except BaseException as exc:
+        if work.is_dir():
+            write_json(
+                work / "worker-error.json",
+                {
+                    "schema_version": 1,
+                    "stage": stage,
+                    "error_type": type(exc).__name__,
+                    "error": str(exc)[:2000],
+                    "traceback": traceback.format_exc()[-8000:],
+                    "execution_sources_before": sources,
+                    "execution_sources_after": implementation_hashes(),
+                },
+            )
+        # The host merges stderr into its JSON stream. Preserve the traceback
+        # in the bounded work artifact and emit only a valid protocol event.
+        print(
+            json.dumps(
+                {"type": "log", "message": stage + " failed: " + str(exc)[:500]}
+            ),
+            flush=True,
+        )
+        raise SystemExit(1) from None
 
 
 if __name__ == "__main__":

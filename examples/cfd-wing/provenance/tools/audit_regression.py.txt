@@ -1,0 +1,85 @@
+"""Read-only harness/config audit; adjust a disposable CFG, never run_test."""
+
+import importlib.util
+import shutil
+from pathlib import Path
+
+from aeroworkbench.adapters.job_store import read_json, write_json
+from aeroworkbench.adapters.su2 import file_hash
+from aeroworkbench.adapters.su2_data import parse_config
+from aeroworkbench.adapters.su2_wing import CAPTURE_OVERRIDES, run_configuration
+from aeroworkbench.adapters.su2_wing_data import CONFIG_SHA256, MESH_NAME, MESH_SHA256
+
+ROOT = Path(__file__).resolve().parents[3]
+SOURCE = ROOT / ".deps/su2-8.6.0-arm64/source"
+OUT = ROOT / "tmp/prompt31/runtime/regression-audit-01"
+OUT.mkdir(exist_ok=False)
+module_spec = importlib.util.spec_from_file_location("PinnedTestCase", SOURCE / "TestCases/TestCase.py")
+module = importlib.util.module_from_spec(module_spec)
+module_spec.loader.exec_module(module)
+test = module.TestCase("oneram6")
+test.cfg_dir = str(OUT)
+test.cfg_file = "inv_ONERAM6.cfg"
+test.test_iter = 10
+test.test_vals = [-4.825509, -4.205271, .277086, .006619]
+test.timeout = 9600
+test.command = module.TestCase.Command(exec="SU2_CFD")
+test.tol = 1e-5
+shutil.copyfile(SOURCE / "TestCases/euler/oneram6/inv_ONERAM6.cfg", OUT / test.cfg_file)
+test.adjust_iter()
+test.adjust_test_data()
+run = read_json(ROOT / "tmp/prompt31/m6-regression-02/run.json")
+job = ROOT / "tmp/prompt31/m6-regression-02/jobs" / run["job_id"]
+original = parse_config((job / "inputs/source.cfg").read_bytes())
+harness = parse_config((OUT / test.cfg_file).read_bytes())
+captured = parse_config((job / "inputs/run.cfg").read_bytes())
+
+
+def differences(a, b):
+    return {key: {"before": a.get(key), "after": b.get(key)}
+            for key in sorted(set(a) | set(b)) if a.get(key) != b.get(key)}
+
+
+receipt = read_json(ROOT / ".deps/su2-8.6.0-arm64/prefix/build.json")
+source_files = [
+    ("TestCases/serial_regression.py", [[125, 132], [1338, 1354]]),
+    ("TestCases/TestCase.py", [[89, 137], [139, 189], [216, 260], [938, 980], [1030, 1066]]),
+    ("SU2_CFD/src/SU2_CFD.cpp", [[37, 59]]),
+    ("Common/include/parallelization/omp_structure.hpp", [[63, 82]]),
+    ("meson.build", [[89, 103]]),
+]
+evidence = {
+    "schema_version": 1, "kind": "read_only_regression_integration_audit",
+    "new_solver_or_full_mesh_runs": 0, "harness_run_test_invoked": False,
+    "harness_cfg_generation": "Actual pinned TestCase.adjust_iter on disposable exact config copy",
+    "harness_assembled_command": test.command.assemble() + " " + test.cfg_file + " > inv_ONERAM6.cfg.log 2>&1",
+    "adapter_native_arguments": [receipt["binary_path"], "run.cfg", "-t", "1"],
+    "thread_flag_equivalence": "No-OpenMP compiled stubs: omp_get_max_threads returns1; omp_set_num_threads does nothing",
+    "harness_ITER": harness["ITER"], "captured_ITER": captured["ITER"],
+    "source_to_harness_active_key_differences": differences(original, harness),
+    "harness_to_captured_active_key_differences": differences(harness, captured),
+    "all_capture_differences_exact_registered_output_overrides": captured == {**harness, **CAPTURE_OVERRIDES},
+    "captured_run_matches_adapter_bytes": (job / "inputs/run.cfg").read_bytes() == run_configuration((job / "inputs/source.cfg").read_bytes(), "release_regression"),
+    "original_config_sha256": file_hash((job / "inputs/source.cfg").read_bytes()),
+    "expected_original_config_sha256": CONFIG_SHA256,
+    "source_tree_cfg_exact": (SOURCE / "TestCases/euler/oneram6/inv_ONERAM6.cfg").read_bytes() == (job / "inputs/source.cfg").read_bytes(),
+    "native_rawmesh_work_sha256": file_hash((job / "work" / MESH_NAME).read_bytes()),
+    "expected_native_rawmesh_sha256": MESH_SHA256,
+    "harness_cpu_arch": test.cpu_arch, "harness_enabled_architectures": test.enabled_on_cpu_arch,
+    "harness_enabled_regular": test.is_enabled(), "arm_specific_values": test.test_vals_aarch64,
+    "arm_specific_tolerance": test.tol_aarch64, "effective_targets": test.test_vals,
+    "effective_tolerance": test.tol, "screen_field_comparison": "Same Begin Solver/0based index10/last4 printed fields as actual TestCase.run_test",
+    "build_identity": {key: receipt[key] for key in ("source_version", "source_commit", "source_archive_sha256", "binary_sha256", "architecture", "features")},
+    "build_options": {key: receipt["build_options"][key] for key in ("optimization", "with-mpi", "with-omp", "cpu-arch", "enable-mixedprec", "enable-singleprec", "enable-cgns", "enable-tecio", "cpp_args")},
+    "compiler": receipt["compiler_introspection"]["host"]["cpp"],
+    "original_regression": run["analysis"]["official_regression"],
+    "integration_mismatch_found": False,
+    "cause": "UNRESOLVED: no definite integration/configuration/iteration/mesh/field-selection mismatch found by this audit",
+    "platform_explanation": "Not established. ARM eligibility is explicit and this case has no ARM-specific golden/tolerance. Compiler/CPU/backend effects are possible variables, not a demonstrated cause; no flags/tolerances/physics changed.",
+    "native_geometry_observation": "Actual log says all volume and surface elements correctly oriented; native input remained unchanged",
+    "source_evidence": [{"path": name, "sha256": file_hash((SOURCE / name).read_bytes()),
+                         "line_ranges": ranges, "excerpts": ["\n".join((SOURCE / name).read_text().splitlines()[a-1:b]) for a, b in ranges]}
+                        for name, ranges in source_files],
+}
+write_json(OUT / "audit.json", evidence)
+print({key: evidence[key] for key in ("integration_mismatch_found", "cause", "all_capture_differences_exact_registered_output_overrides", "harness_cpu_arch", "harness_enabled_regular")})

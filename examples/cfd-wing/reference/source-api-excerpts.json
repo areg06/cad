@@ -1,0 +1,173 @@
+{
+  "su2_commit": "7048fd35f56d4bf52e586429d6746a36a10255f8",
+  "excerpts": [
+    {
+      "path": "Common/src/geometry/CPhysicalGeometry.cpp",
+      "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/Common/src/geometry/CPhysicalGeometry.cpp",
+      "full_source_sha256": "07f35c1fb0813e722dd1802bd692115f3a96198cd2e0da3790559452bb0a429f",
+      "excerpts": [
+        {
+          "first_line": 4295,
+          "last_line": 4386,
+          "text": "  unsigned short iMarker, Boundary, Monitoring;\n  unsigned long iVertex, iPoint;\n  su2double *Normal, PositiveXArea, PositiveYArea, PositiveZArea, WettedArea,\n      CoordX = 0.0, CoordY = 0.0, CoordZ = 0.0, MinCoordX = 1E10, MinCoordY = 1E10, MinCoordZ = 1E10, MaxCoordX = -1E10,\n      MaxCoordY = -1E10, MaxCoordZ = -1E10, TotalMinCoordX = 1E10, TotalMinCoordY = 1E10, TotalMinCoordZ = 1E10,\n      TotalMaxCoordX = -1E10, TotalMaxCoordY = -1E10, TotalMaxCoordZ = -1E10;\n  su2double TotalPositiveXArea = 0.0, TotalPositiveYArea = 0.0, TotalPositiveZArea = 0.0, TotalWettedArea = 0.0,\n            AxiFactor;\n\n  const bool axisymmetric = config->GetAxisymmetric();\n  const bool fea = config->GetStructuralProblem();\n\n  PositiveXArea = 0.0;\n  PositiveYArea = 0.0;\n  PositiveZArea = 0.0;\n  WettedArea = 0.0;\n\n  for (iMarker = 0; iMarker < nMarker; iMarker++) {\n    Boundary = config->GetMarker_All_KindBC(iMarker);\n    Monitoring = config->GetMarker_All_Monitoring(iMarker);\n\n    if (((config->GetSolid_Wall(iMarker) || Boundary == LOAD_BOUNDARY || Boundary == DISPLACEMENT_BOUNDARY) &&\n         Monitoring == YES) ||\n        fea) {\n      for (iVertex = 0; iVertex < nVertex[iMarker]; iVertex++) {\n        iPoint = vertex[iMarker][iVertex]->GetNode();\n\n        if (nodes->GetDomain(iPoint)) {\n          Normal = vertex[iMarker][iVertex]->GetNormal();\n          CoordX = nodes->GetCoord(iPoint, 0);\n          CoordY = nodes->GetCoord(iPoint, 1);\n          if (nDim == 3) CoordZ = nodes->GetCoord(iPoint, 2);\n\n          if (axisymmetric)\n            AxiFactor = 2.0 * PI_NUMBER * nodes->GetCoord(iPoint, 1);\n          else\n            AxiFactor = 1.0;\n\n          WettedArea += AxiFactor * GeometryToolbox::Norm(nDim, Normal);\n\n          if (Normal[0] < 0) PositiveXArea -= Normal[0];\n          if (Normal[1] < 0) PositiveYArea -= Normal[1];\n          if ((nDim == 3) && (Normal[2] < 0)) PositiveZArea -= Normal[2];\n\n          if (CoordX < MinCoordX) MinCoordX = CoordX;\n          if (CoordX > MaxCoordX) MaxCoordX = CoordX;\n\n          if (CoordY < MinCoordY) MinCoordY = CoordY;\n          if (CoordY > MaxCoordY) MaxCoordY = CoordY;\n\n          if (nDim == 3) {\n            if (CoordZ < MinCoordZ) MinCoordZ = CoordZ;\n            if (CoordZ > MaxCoordZ) MaxCoordZ = CoordZ;\n          }\n        }\n      }\n    }\n  }\n\n  SU2_MPI::Allreduce(&PositiveXArea, &TotalPositiveXArea, 1, MPI_DOUBLE, MPI_SUM, SU2_MPI::GetComm());\n  SU2_MPI::Allreduce(&PositiveYArea, &TotalPositiveYArea, 1, MPI_DOUBLE, MPI_SUM, SU2_MPI::GetComm());\n  SU2_MPI::Allreduce(&PositiveZArea, &TotalPositiveZArea, 1, MPI_DOUBLE, MPI_SUM, SU2_MPI::GetComm());\n\n  SU2_MPI::Allreduce(&MinCoordX, &TotalMinCoordX, 1, MPI_DOUBLE, MPI_MIN, SU2_MPI::GetComm());\n  SU2_MPI::Allreduce(&MinCoordY, &TotalMinCoordY, 1, MPI_DOUBLE, MPI_MIN, SU2_MPI::GetComm());\n  SU2_MPI::Allreduce(&MinCoordZ, &TotalMinCoordZ, 1, MPI_DOUBLE, MPI_MIN, SU2_MPI::GetComm());\n\n  SU2_MPI::Allreduce(&MaxCoordX, &TotalMaxCoordX, 1, MPI_DOUBLE, MPI_MAX, SU2_MPI::GetComm());\n  SU2_MPI::Allreduce(&MaxCoordY, &TotalMaxCoordY, 1, MPI_DOUBLE, MPI_MAX, SU2_MPI::GetComm());\n  SU2_MPI::Allreduce(&MaxCoordZ, &TotalMaxCoordZ, 1, MPI_DOUBLE, MPI_MAX, SU2_MPI::GetComm());\n\n  SU2_MPI::Allreduce(&WettedArea, &TotalWettedArea, 1, MPI_DOUBLE, MPI_SUM, SU2_MPI::GetComm());\n\n  /*--- Set a reference area if no value is provided ---*/\n\n  const string L = (config->GetSystemMeasurements() == SI) ? \" m\" : \" ft\";\n  const string A = (config->GetSystemMeasurements() == SI) ? \" m^2\" : \" ft^2\";\n  const bool D3 = (nDim == 3);\n\n  if (config->GetRefArea() == 0.0) {\n    if (D3)\n      config->SetRefArea(TotalPositiveZArea);\n    else\n      config->SetRefArea(TotalPositiveYArea);\n\n    if (rank == MASTER_NODE) {\n      if (D3)\n        cout << \"Reference area = \" << TotalPositiveZArea << A << \".\\n\";\n      else\n        cout << \"Reference length = \" << TotalPositiveYArea << L << \".\\n\";\n    }\n  }"
+        },
+        {
+          "first_line": 6901,
+          "last_line": 6987,
+          "text": "void CPhysicalGeometry::SetBoundControlVolume(const CConfig* config, unsigned short action) {\n  /*--- Clear normals ---*/\n\n  if (action != ALLOCATE) {\n    SU2_OMP_FOR_DYN(1)\n    for (unsigned short iMarker = 0; iMarker < nMarker; iMarker++)\n      for (unsigned long iVertex = 0; iVertex < nVertex[iMarker]; iVertex++) vertex[iMarker][iVertex]->SetZeroValues();\n    END_SU2_OMP_FOR\n  }\n\n  /*--- Loop over all the boundary elements ---*/\n\n  SU2_OMP_FOR_DYN(1)\n  for (unsigned short iMarker = 0; iMarker < nMarker; iMarker++) {\n    for (unsigned long iElem = 0; iElem < nElem_Bound[iMarker]; iElem++) {\n      const auto nNodes = bound[iMarker][iElem]->GetnNodes();\n\n      /*--- Cannot preaccumulate if hybrid parallel due to shared reading. ---*/\n      if (omp_get_num_threads() == 1) AD::StartPreacc();\n\n      /*--- Get pointers to the coordinates of all the element nodes ---*/\n      array<const su2double*, N_POINTS_MAXIMUM> Coord;\n\n      for (unsigned short iNode = 0; iNode < nNodes; iNode++) {\n        const auto iPoint = bound[iMarker][iElem]->GetNode(iNode);\n        const auto iVertex = nodes->GetVertex(iPoint, iMarker);\n        Coord[iNode] = nodes->GetCoord(iPoint);\n        AD::SetPreaccIn(vertex[iMarker][iVertex]->GetNormal(), nDim);\n      }\n      AD::SetPreaccIn(Coord, nNodes, nDim);\n\n      /*--- Compute the element CG coordinates ---*/\n      auto Coord_Elem_CG = bound[iMarker][iElem]->SetCoord_CG(nDim, Coord);\n      AD::SetPreaccOut(Coord_Elem_CG, nDim);\n\n      /*--- Loop over all the nodes of the boundary element ---*/\n\n      for (unsigned short iNode = 0; iNode < nNodes; iNode++) {\n        const auto iPoint = bound[iMarker][iElem]->GetNode(iNode);\n        const auto iVertex = nodes->GetVertex(iPoint, iMarker);\n        auto Coord_Vertex = Coord[iNode];\n\n        /*--- Loop over the neighbor nodes, there is a face for each one ---*/\n\n        for (unsigned short iNeighbor = 0; iNeighbor < bound[iMarker][iElem]->GetnNeighbor_Nodes(iNode); iNeighbor++) {\n          if (nDim == 2) {\n            /*--- Store the 2D face ---*/\n            if (iNode == 0) vertex[iMarker][iVertex]->SetNodes_Coord(Coord_Elem_CG, Coord_Vertex);\n            if (iNode == 1) vertex[iMarker][iVertex]->SetNodes_Coord(Coord_Vertex, Coord_Elem_CG);\n          } else {\n            const auto Neighbor_Node = bound[iMarker][iElem]->GetNeighbor_Nodes(iNode, iNeighbor);\n            auto Neighbor_Coord = Coord[Neighbor_Node];\n\n            /*--- Store the 3D face ---*/\n            su2double Coord_Edge_CG[MAXNDIM] = {0.0};\n            for (unsigned short iDim = 0; iDim < nDim; iDim++)\n              Coord_Edge_CG[iDim] = 0.5 * (Coord_Vertex[iDim] + Neighbor_Coord[iDim]);\n\n            if (iNeighbor == 0) vertex[iMarker][iVertex]->SetNodes_Coord(Coord_Elem_CG, Coord_Edge_CG, Coord_Vertex);\n            if (iNeighbor == 1) vertex[iMarker][iVertex]->SetNodes_Coord(Coord_Edge_CG, Coord_Elem_CG, Coord_Vertex);\n          }\n        }\n      }\n\n      for (unsigned short iNode = 0; iNode < nNodes; iNode++) {\n        const auto iPoint = bound[iMarker][iElem]->GetNode(iNode);\n        const auto iVertex = nodes->GetVertex(iPoint, iMarker);\n        AD::SetPreaccOut(vertex[iMarker][iVertex]->GetNormal(), nDim);\n      }\n      AD::EndPreacc();\n    }\n  }\n  END_SU2_OMP_FOR\n\n  /*--- Check if there is a normal with null area ---*/\n\n  SU2_OMP_FOR_DYN(1)\n  for (unsigned short iMarker = 0; iMarker < nMarker; iMarker++) {\n    for (unsigned long iVertex = 0; iVertex < nVertex[iMarker]; iVertex++) {\n      auto Area2 = GeometryToolbox::SquaredNorm(nDim, vertex[iMarker][iVertex]->GetNormal());\n      su2double DefaultArea[MAXNDIM] = {EPS * EPS};\n      if (Area2 == 0.0) vertex[iMarker][iVertex]->SetNormal(DefaultArea);\n    }\n  }\n  END_SU2_OMP_FOR\n\n  SU2_OMP_SAFE_GLOBAL_ACCESS(ComputeModifiedSymmetryNormals(config);)"
+        }
+      ]
+    },
+    {
+      "path": "SU2_CFD/src/solvers/CEulerSolver.cpp",
+      "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/solvers/CEulerSolver.cpp",
+      "full_source_sha256": "a02047d187aeb4dcd5dffadbce9c21243ace41df79f806e58091b99b3465dc20",
+      "excerpts": [
+        {
+          "first_line": 868,
+          "last_line": 880,
+          "text": "\n  switch (config->GetKind_FluidModel()) {\n\n    case STANDARD_AIR:\n\n      switch (config->GetSystemMeasurements()) {\n        case SI: config->SetGas_Constant(287.058); break;\n        case US: config->SetGas_Constant(1716.49); break;\n      }\n\n      auxFluidModel = new CIdealGas(1.4, config->GetGas_Constant());\n\n      if (free_stream_temp && aeroelastic) {"
+        },
+        {
+          "first_line": 1035,
+          "last_line": 1062,
+          "text": "    Pressure_Ref      = Pressure_FreeStream;     // Pressure_FreeStream = 1.0\n    Density_Ref       = Density_FreeStream;      // Density_FreeStream = 1.0\n    Temperature_Ref   = Temperature_FreeStream;  // Temperature_FreeStream = 1.0\n  }\n  else if (config->GetRef_NonDim() == FREESTREAM_VEL_EQ_MACH) {\n    Pressure_Ref      = Gamma*Pressure_FreeStream; // Pressure_FreeStream = 1.0/Gamma\n    Density_Ref       = Density_FreeStream;        // Density_FreeStream = 1.0\n    Temperature_Ref   = Temperature_FreeStream;    // Temp_FreeStream = 1.0\n  }\n  else if (config->GetRef_NonDim() == FREESTREAM_VEL_EQ_ONE) {\n    Pressure_Ref      = Mach*Mach*Gamma*Pressure_FreeStream; // Pressure_FreeStream = 1.0/(Gamma*(M_inf)^2)\n    Density_Ref       = Density_FreeStream;        // Density_FreeStream = 1.0\n    Temperature_Ref   = Temperature_FreeStream;    // Temp_FreeStream = 1.0\n  }\n  config->SetPressure_Ref(Pressure_Ref);\n  config->SetDensity_Ref(Density_Ref);\n  config->SetTemperature_Ref(Temperature_Ref);\n\n  Length_Ref        = 1.0;                                                         config->SetLength_Ref(Length_Ref);\n  Velocity_Ref      = sqrt(config->GetPressure_Ref()/config->GetDensity_Ref());    config->SetVelocity_Ref(Velocity_Ref);\n  Time_Ref          = Length_Ref/Velocity_Ref;                                     config->SetTime_Ref(Time_Ref);\n  Omega_Ref         = Velocity_Ref/Length_Ref;                                     config->SetOmega_Ref(Omega_Ref);\n  Force_Ref         = config->GetDensity_Ref()*Velocity_Ref*Velocity_Ref*Length_Ref*Length_Ref; config->SetForce_Ref(Force_Ref);\n  Heat_Flux_Ref     = Density_Ref*Velocity_Ref*Velocity_Ref*Velocity_Ref;           config->SetHeat_Flux_Ref(Heat_Flux_Ref);\n  Gas_Constant_Ref  = Velocity_Ref*Velocity_Ref/config->GetTemperature_Ref();      config->SetGas_Constant_Ref(Gas_Constant_Ref);\n  Viscosity_Ref     = config->GetDensity_Ref()*Velocity_Ref*Length_Ref;            config->SetViscosity_Ref(Viscosity_Ref);\n  Conductivity_Ref  = Viscosity_Ref*Gas_Constant_Ref;                              config->SetConductivity_Ref(Conductivity_Ref);\n  Froude            = ModVel_FreeStream/sqrt(STANDARD_GRAVITY*Length_Ref);         config->SetFroude(Froude);"
+        }
+      ]
+    },
+    {
+      "path": "SU2_CFD/include/solvers/CFVMFlowSolverBase.inl",
+      "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/include/solvers/CFVMFlowSolverBase.inl",
+      "full_source_sha256": "ef228099073057584c196405b674ff8dbf246a3fa325e636e36eff2a423c4e68",
+      "excerpts": [
+        {
+          "first_line": 1956,
+          "last_line": 1984,
+          "text": "AeroCoeffsT ComputeAeroCoeffsFromForceMoment(unsigned short nDim, su2double CosAlpha, su2double SinAlpha,\n                                              su2double CosBeta, su2double SinBeta, const su2double* Force,\n                                              const su2double* Moment, const su2double* MomentX_Force,\n                                              const su2double* MomentY_Force, const su2double* MomentZ_Force) {\n  AeroCoeffsT c;\n\n  if (nDim == 2) {\n    c.CD = Force[0] * CosAlpha + Force[1] * SinAlpha;\n    c.CL = -Force[0] * SinAlpha + Force[1] * CosAlpha;\n    c.CMz = Moment[2];\n    c.CoPx = MomentZ_Force[1];\n    c.CoPy = -MomentZ_Force[0];\n    c.CFx = Force[0];\n    c.CFy = Force[1];\n    c.CT = -c.CFx;\n    c.CQ = -c.CMz;\n  }\n  if (nDim == 3) {\n    c.CD = Force[0] * CosAlpha * CosBeta + Force[1] * SinBeta + Force[2] * SinAlpha * CosBeta;\n    c.CL = -Force[0] * SinAlpha + Force[2] * CosAlpha;\n    c.CSF = -Force[0] * SinBeta * CosAlpha + Force[1] * CosBeta - Force[2] * SinBeta * SinAlpha;\n    c.CMx = Moment[0];\n    c.CMy = Moment[1];\n    c.CMz = Moment[2];\n    c.CoPx = -MomentY_Force[0];\n    c.CoPz = MomentY_Force[2];\n    c.CFx = Force[0];\n    c.CFy = Force[1];\n    c.CFz = Force[2];"
+        },
+        {
+          "first_line": 2145,
+          "last_line": 2158,
+          "text": "void AccumulateMoment(unsigned short nDim, su2double RefLength, const su2double* Force,\n                      const su2double* MomentDist, const su2double* Coord, su2double* Moment,\n                      su2double* MomentX_Force, su2double* MomentY_Force, su2double* MomentZ_Force) {\n  if (nDim == 3) {\n    Moment[0] += (Force[2] * MomentDist[1] - Force[1] * MomentDist[2]) / RefLength;\n    MomentX_Force[1] += (-Force[1] * Coord[2]);\n    MomentX_Force[2] += (Force[2] * Coord[1]);\n\n    Moment[1] += (Force[0] * MomentDist[2] - Force[2] * MomentDist[0]) / RefLength;\n    MomentY_Force[2] += (-Force[2] * Coord[0]);\n    MomentY_Force[0] += (Force[0] * Coord[2]);\n  }\n  Moment[2] += (Force[1] * MomentDist[0] - Force[0] * MomentDist[1]) / RefLength;\n  MomentZ_Force[0] += (-Force[0] * Coord[1]);"
+        },
+        {
+          "first_line": 2248,
+          "last_line": 2268,
+          "text": "\n          NFPressOF += 0.5 * (Pressure - Pressure_Inf) * (Pressure - Pressure_Inf) * Normal[nDim - 1];\n\n          su2double MomentDist[MAXNDIM] = {0.0};\n          GeometryToolbox::Distance(nDim, Coord, Origin.data(), MomentDist);\n\n          /*--- Axisymmetric simulations ---*/\n\n          const su2double AxiFactor = axisymmetric ? su2double(2.0 * PI_NUMBER * geometry->nodes->GetCoord(iPoint, 1)) : su2double(1.0);\n\n          /*--- Force computation, note the minus sign due to the\n           orientation of the normal (outward) ---*/\n\n          su2double Force[MAXNDIM] = {0.0};\n          for (unsigned short iDim = 0; iDim < nDim; iDim++) {\n            Force[iDim] = -(Pressure - Pressure_Inf) * Normal[iDim] * factor * AxiFactor;\n            ForceInviscid[iDim] += Force[iDim];\n          }\n\n          /*--- Moment with respect to the reference axis ---*/\n"
+        }
+      ]
+    },
+    {
+      "path": "SU2_CFD/src/output/CFlowCompOutput.cpp",
+      "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/output/CFlowCompOutput.cpp",
+      "full_source_sha256": "4b8bc323df943d2aab441a561777ac3f8a8e57d994a6c17a91c9d68eb94c7b29",
+      "excerpts": [
+        {
+          "first_line": 70,
+          "last_line": 87,
+          "text": "  multiZoneHeaderString = ss.str();\n\n  /*--- Set the volume filename --- */\n\n  volumeFilename = config->GetVolume_FileName();\n\n  /*--- Set the surface filename --- */\n\n  surfaceFilename = config->GetSurfCoeff_FileName();\n\n  /*--- Set the restart filename --- */\n\n  restartFilename = config->GetRestart_FileName();\n\n  /*--- Set the default convergence field --- */\n\n  if (convFields.empty() ) convFields.emplace_back(\"RMS_DENSITY\");\n"
+        },
+        {
+          "first_line": 105,
+          "last_line": 113,
+          "text": "  /// DESCRIPTION: Root-mean square residual of the momentum x-component.\n  AddHistoryOutput(\"RMS_MOMENTUM-X\", \"rms[RhoU]\", ScreenOutputFormat::FIXED, \"RMS_RES\", \"Root-mean square residual of the momentum x-component.\", HistoryFieldType::RESIDUAL);\n  /// DESCRIPTION: Root-mean square residual of the momentum y-component.\n  AddHistoryOutput(\"RMS_MOMENTUM-Y\", \"rms[RhoV]\", ScreenOutputFormat::FIXED, \"RMS_RES\", \"Root-mean square residual of the momentum y-component.\", HistoryFieldType::RESIDUAL);\n  /// DESCRIPTION: Root-mean square residual of the momentum z-component.\n  if (nDim == 3) AddHistoryOutput(\"RMS_MOMENTUM-Z\", \"rms[RhoW]\", ScreenOutputFormat::FIXED, \"RMS_RES\", \"Root-mean square residual of the momentum z-component.\", HistoryFieldType::RESIDUAL);\n  /// DESCRIPTION: Root-mean square residual of the energy.\n  AddHistoryOutput(\"RMS_ENERGY\",     \"rms[RhoE]\", ScreenOutputFormat::FIXED, \"RMS_RES\", \"Root-mean square residual of the energy.\", HistoryFieldType::RESIDUAL);\n"
+        },
+        {
+          "first_line": 215,
+          "last_line": 248,
+          "text": "  // Grid coordinates\n  AddCoordinates();\n\n  // Solution variables\n  AddVolumeOutput(\"DENSITY\",    \"Density\",    \"SOLUTION\", \"Density\");\n  AddVolumeOutput(\"MOMENTUM-X\", \"Momentum_x\", \"SOLUTION\", \"x-component of the momentum vector\");\n  AddVolumeOutput(\"MOMENTUM-Y\", \"Momentum_y\", \"SOLUTION\", \"y-component of the momentum vector\");\n\n  if (nDim == 3)\n    AddVolumeOutput(\"MOMENTUM-Z\", \"Momentum_z\", \"SOLUTION\", \"z-component of the momentum vector\");\n  AddVolumeOutput(\"ENERGY\",     \"Energy\",     \"SOLUTION\", \"Energy\");\n\n  SetVolumeOutputFieldsScalarSolution(config);\n\n  // Grid velocity\n  if (gridMovement){\n    AddVolumeOutput(\"GRID_VELOCITY-X\", \"Grid_Velocity_x\", \"GRID_VELOCITY\", \"x-component of the grid velocity vector\");\n    AddVolumeOutput(\"GRID_VELOCITY-Y\", \"Grid_Velocity_y\", \"GRID_VELOCITY\", \"y-component of the grid velocity vector\");\n    if (nDim == 3 )\n      AddVolumeOutput(\"GRID_VELOCITY-Z\", \"Grid_Velocity_z\", \"GRID_VELOCITY\", \"z-component of the grid velocity vector\");\n  }\n\n  // Primitive variables\n  AddVolumeOutput(\"PRESSURE\",    \"Pressure\",                \"PRIMITIVE\", \"Pressure\");\n  AddVolumeOutput(\"TEMPERATURE\", \"Temperature\",             \"PRIMITIVE\", \"Temperature\");\n  AddVolumeOutput(\"MACH\",        \"Mach\",                    \"PRIMITIVE\", \"Mach number\");\n  AddVolumeOutput(\"PRESSURE_COEFF\", \"Pressure_Coefficient\", \"PRIMITIVE\", \"Pressure coefficient\");\n  AddVolumeOutput(\"VELOCITY-X\", \"Velocity_x\", \"PRIMITIVE\", \"x-component of the velocity vector\");\n  AddVolumeOutput(\"VELOCITY-Y\", \"Velocity_y\", \"PRIMITIVE\", \"y-component of the velocity vector\");\n\n  if (nDim == 3)\n    AddVolumeOutput(\"VELOCITY-Z\", \"Velocity_z\", \"PRIMITIVE\", \"z-component of the velocity vector\");\n\n  // Datadriven fluid model"
+        },
+        {
+          "first_line": 314,
+          "last_line": 352,
+          "text": "\nvoid CFlowCompOutput::LoadVolumeData(CConfig *config, CGeometry *geometry, CSolver **solver, unsigned long iPoint){\n\n  const auto* Node_Flow = solver[FLOW_SOL]->GetNodes();\n  const CVariable* Node_Turb = nullptr;\n  if (config->GetKind_Turb_Model() != TURB_MODEL::NONE) Node_Turb = solver[TURB_SOL]->GetNodes();\n  auto* Node_Geo  = geometry->nodes;\n\n  LoadCoordinates(Node_Geo->GetCoord(iPoint), iPoint);\n\n  SetVolumeOutputValue(\"DENSITY\",    iPoint, Node_Flow->GetSolution(iPoint, 0));\n  SetVolumeOutputValue(\"MOMENTUM-X\", iPoint, Node_Flow->GetSolution(iPoint, 1));\n  SetVolumeOutputValue(\"MOMENTUM-Y\", iPoint, Node_Flow->GetSolution(iPoint, 2));\n  if (nDim == 3){\n    SetVolumeOutputValue(\"MOMENTUM-Z\", iPoint, Node_Flow->GetSolution(iPoint, 3));\n    SetVolumeOutputValue(\"ENERGY\",     iPoint, Node_Flow->GetSolution(iPoint, 4));\n  } else {\n    SetVolumeOutputValue(\"ENERGY\",     iPoint, Node_Flow->GetSolution(iPoint, 3));\n  }\n\n  if (gridMovement){\n    SetVolumeOutputValue(\"GRID_VELOCITY-X\", iPoint, Node_Geo->GetGridVel(iPoint)[0]);\n    SetVolumeOutputValue(\"GRID_VELOCITY-Y\", iPoint, Node_Geo->GetGridVel(iPoint)[1]);\n    if (nDim == 3)\n      SetVolumeOutputValue(\"GRID_VELOCITY-Z\", iPoint, Node_Geo->GetGridVel(iPoint)[2]);\n  }\n\n  SetVolumeOutputValue(\"PRESSURE\", iPoint, Node_Flow->GetPressure(iPoint));\n  SetVolumeOutputValue(\"TEMPERATURE\", iPoint, Node_Flow->GetTemperature(iPoint));\n  SetVolumeOutputValue(\"MACH\", iPoint, sqrt(Node_Flow->GetVelocity2(iPoint))/Node_Flow->GetSoundSpeed(iPoint));\n\n  const su2double factor = solver[FLOW_SOL]->GetReferenceDynamicPressure();\n  SetVolumeOutputValue(\"PRESSURE_COEFF\", iPoint, (Node_Flow->GetPressure(iPoint) - solver[FLOW_SOL]->GetPressure_Inf())/factor);\n  SetVolumeOutputValue(\"VELOCITY-X\", iPoint, Node_Flow->GetVelocity(iPoint, 0));\n  SetVolumeOutputValue(\"VELOCITY-Y\", iPoint, Node_Flow->GetVelocity(iPoint, 1));\n  if (nDim == 3){\n    SetVolumeOutputValue(\"VELOCITY-Z\", iPoint, Node_Flow->GetVelocity(iPoint, 2));\n  }\n"
+        }
+      ]
+    },
+    {
+      "path": "SU2_CFD/src/output/filewriter/CSU2FileWriter.cpp",
+      "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/output/filewriter/CSU2FileWriter.cpp",
+      "full_source_sha256": "36567a98be312c2a4af8bc25a5d9e8152bdba5c936dd892ccf15f08c6d47b8b0",
+      "excerpts": [
+        {
+          "first_line": 35,
+          "last_line": 74,
+          "text": "void CSU2FileWriter::WriteData(string val_filename){\n\n  const vector<string> fieldNames = dataSorter->GetRequiredFieldNames();\n\n  OpenMPIFile(val_filename);\n\n  /*--- Write the header. ---*/\n\n  string header = \"\\\"PointID\\\"\";\n  for (auto& field : fieldNames) header += \",\\\"\" + field + \"\\\"\";\n  header += \"\\n\";\n\n  WriteMPIString(header, MASTER_NODE);\n\n  /*--- Each rank formats the data of its own points into a string, and all ranks then write their strings\n   to the file at the same time, one after the other in rank order. ---*/\n\n  ostringstream data;\n  data.precision(15);\n\n  for (auto iPoint = 0ul; iPoint < dataSorter->GetnPoints(); iPoint++) {\n\n    /*--- Write global index of the current point. ---*/\n\n    data << dataSorter->GetGlobalIndex(iPoint);\n\n    /*--- Loop over the variables and write the values to file. ---*/\n\n    for (size_t iVar = 0; iVar < fieldNames.size(); iVar++)\n      data << \", \" << scientific << dataSorter->GetData(iVar, iPoint);\n    data << \"\\n\";\n  }\n\n  WriteMPIStringAll(data.str());\n\n  CloseMPIFile();\n}"
+        }
+      ]
+    },
+    {
+      "path": "SU2_CFD/src/output/COutput.cpp",
+      "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/SU2_CFD/src/output/COutput.cpp",
+      "full_source_sha256": "adb4ab29db8cc72f9263721499de28511ca8cd827d3c847afb54efb439ef9053",
+      "excerpts": [
+        {
+          "first_line": 400,
+          "last_line": 432,
+          "text": "  /*--- Write files depending on the format --- */\n\n  switch (format) {\n\n    case OUTPUT_TYPE::SURFACE_CSV:\n\n      extension = CSU2FileWriter::fileExt;\n\n      if (fileName.empty())\n        fileName = config->GetFilename(surfaceFilename, \"\", curTimeIter);\n\n      if (!config->GetWrt_Surface_Overwrite())\n        filename_iter = config->GetFilename_Iter(fileName, curInnerIter, curOuterIter);\n\n      /*--- If we have compact restarts, we use only the required fields. ---*/\n      if (config->GetWrt_Restart_Compact())\n        surfaceDataSorter->SetRequiredFieldNames(requiredVolumeFieldNames);\n\n      surfaceDataSorter->SortConnectivity(config, geometry);\n      surfaceDataSorter->SortOutputData();\n\n      LogOutputFiles(\"CSV file\");\n      fileWriter = new CSU2FileWriter(surfaceDataSorter);\n\n      break;\n\n    case OUTPUT_TYPE::RESTART_ASCII: case OUTPUT_TYPE::CSV:\n\n      extension = CSU2FileWriter::fileExt;\n\n      if (fileName.empty())\n        fileName = config->GetFilename(restartFilename, \"\", curTimeIter);\n"
+        }
+      ]
+    },
+    {
+      "path": "TestCases/serial_regression.py",
+      "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/TestCases/serial_regression.py",
+      "full_source_sha256": "475d377b1b720707f249244734c60bff0c07faf04f51831430cb32dcdf897fb5",
+      "excerpts": [
+        {
+          "first_line": 125,
+          "last_line": 132,
+          "text": "    # ONERA M6 Wing\n    oneram6           = TestCase('oneram6')\n    oneram6.cfg_dir   = \"euler/oneram6\"\n    oneram6.cfg_file  = \"inv_ONERAM6.cfg\"\n    oneram6.test_iter = 10\n    oneram6.test_vals = [-4.825509, -4.205271, 0.277086, 0.006619]\n    oneram6.timeout   = 9600\n    test_list.append(oneram6)"
+        },
+        {
+          "first_line": 1337,
+          "last_line": 1350,
+          "text": "\n    # set suitable defaults unless something else has been specified\n    # command: \"SU2_CFD\"\n    # timeout: 1600\n    # tol:     0.00001\n    for test in test_list:\n        if test.command.empty():\n            test.command = TestCase.Command(exec = \"SU2_CFD\")\n        if test.timeout == 0:\n            test.timeout = 1600\n        if test.tol == 0.0:\n            test.tol = 0.00001\n\n    pass_list = [ test.run_test(args.tsan, args.asan) for test in test_list ]"
+        }
+      ]
+    },
+    {
+      "path": "TestCases/TestCase.py",
+      "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/TestCases/TestCase.py",
+      "full_source_sha256": "1ff385025f9a0e6971c1ff9479bef5e2fbfa49f9aa833e25268511c75a7746fc",
+      "excerpts": [
+        {
+          "first_line": 114,
+          "last_line": 131,
+          "text": "        # The test condition. These must be set after initialization\n        self.test_iter = 1\n        self.ntest_vals = 4\n        self.test_vals = []\n        self.tapetest_vals = []\n        self.test_vals_aarch64 = []\n        self.cpu_arch = platform.machine().casefold()\n        self.enabled_on_cpu_arch = [\"x86_64\",\"amd64\",\"aarch64\",\"arm64\"]\n        self.enabled_with_tsan = True\n        self.enabled_with_asan = True\n        self.enabled_with_regular = True # Set to False for a case that should only run under a sanitizer,\n                                          # e.g. one added purely to exercise a sanitizer-only finding.\n        self.command = self.Command()\n        self.timeout = 0\n        self.tol = 0.0\n        self.tol_aarch64 = 0.0\n        self.tapetest_tol = 0\n        self.tol_file_percent = 0.0"
+        },
+        {
+          "first_line": 217,
+          "last_line": 257,
+          "text": "                for line in output:\n                    if not start_solver: # Don't bother parsing anything before --Start solver ---\n                        if line.find('Begin Solver') > -1:\n                            start_solver=True\n                    else:   # Found the --Begin solver --- line; parse the input\n                        if self.new_output or self.multizone:\n                            raw_data = line.strip() # Strip removes whitespaces head-tail\n                            raw_data = raw_data[1:-1].split('|') # Remove heat-tail bars before splitting\n                        else:\n                            raw_data = line.split()\n                        try:\n                            iter_number = int(raw_data[0])\n                            if self.unsteady and not self.multizone and not self.new_output:\n                                iter_number = int(raw_data[1])\n                            data = raw_data[len(raw_data) - len(self.test_vals):]\n                        except ValueError:\n                            continue\n                        except IndexError:\n                            continue\n\n                        if iter_number == self.test_iter:  # Found the iteration number we're checking for\n                            iter_missing = False\n                            if not len(self.test_vals)==len(data):   # something went wrong... probably bad input\n                                print(\"Error in test_vals!\")\n                                passed = False\n                                break\n                            for j in range(len(data)):\n                                sim_vals.append( float(data[j]) )\n                                delta_vals.append( abs(float(data[j])-self.test_vals[j]) )\n                                if isinstance(self.tol, list):\n                                    if delta_vals[j] > self.tol[j]:\n                                        exceed_tol = True\n                                        passed     = False\n                                else:\n                                    if delta_vals[j] > self.tol:\n                                        exceed_tol = True\n                                        passed     = False\n                            break\n                        else:\n                            iter_missing = True\n"
+        },
+        {
+          "first_line": 939,
+          "last_line": 985,
+          "text": "\n        # Read the cfg file\n        workdir = os.getcwd()\n        os.chdir(self.cfg_dir)\n        file_in = open(self.cfg_file, 'r')\n        lines   = file_in.readlines()\n        file_in.close()\n\n        new_iter = self.test_iter + 1\n\n        if with_tsan or with_asan:\n\n          # detect restart\n          restart_iter = 0\n          for line in lines:\n              if line.strip().split(\"=\")[0].strip() == \"RESTART_ITER\":\n                  restart_iter = int(line.strip().split(\"=\")[1].strip())\n                  break\n\n          if  new_iter > restart_iter + 2:\n            new_iter = restart_iter + 2\n\n        # Rewrite the file with a .autotest extension\n        self.cfg_file = \"%s.autotest\"%self.cfg_file\n        file_out = open(self.cfg_file,'w')\n        file_out.write('% This file automatically generated by the regression script\\n')\n        file_out.write('%% Number of iterations changed to %d\\n'%(new_iter))\n        if (self.multizone or self.new_output) and self.unsteady:\n            adjust_string = \"TIME_ITER\"\n        elif self.multizone:\n            adjust_string = \"OUTER_ITER\"\n        else:\n            adjust_string = \"ITER\"\n        for line in lines:\n            if not line.strip().split(\"=\")[0].strip() == adjust_string:\n                file_out.write(line)\n            else:\n                file_out.write(adjust_string+\"=%d\\n\"%(new_iter))\n        file_out.close()\n        os.chdir(workdir)\n\n        return\n\n    def adjust_opt_iter(self):\n\n        # Read the cfg file\n        workdir = os.getcwd()"
+        },
+        {
+          "first_line": 1054,
+          "last_line": 1067,
+          "text": "        return is_enabled_on_arch and tsan_compatible and asan_compatible and tapetests_compatible and regular_compatible\n\n    def adjust_test_data(self):\n\n        if self.cpu_arch == 'aarch64' or self.cpu_arch == 'arm64':\n            if len(self.test_vals_aarch64) != 0:\n                self.test_vals = self.test_vals_aarch64\n\n            if len(self.reference_file_aarch64) != 0:\n                self.reference_file = self.reference_file_aarch64\n\n            if self.tol_aarch64 != 0:\n                self.tol = self.tol_aarch64"
+        }
+      ]
+    },
+    {
+      "path": "Common/src/CConfig.cpp",
+      "source_url": "https://github.com/su2code/SU2/blob/7048fd35f56d4bf52e586429d6746a36a10255f8/Common/src/CConfig.cpp",
+      "full_source_sha256": "17cbab1350fe9d5f24cb61e8084d9a21fd7f749b5c1cc6776f148a17bf4ad1bf",
+      "excerpts": [
+        {
+          "first_line": 1275,
+          "last_line": 1287,
+          "text": "  /*!\\brief WRT_SURFACE_OVERWRITE \\n DESCRIPTION: overwrite visualisation files or append iteration number. \\n Options: YES, NO \\ingroup Config */\n  addBoolOption(\"WRT_SURFACE_OVERWRITE\", Wrt_Surface_Overwrite, true);\n  /*!\\brief WRT_VOLUME_OVERWRITE \\n DESCRIPTION: overwrite visualisation files or append iteration number. \\n Options: YES, NO \\ingroup Config */\n  addBoolOption(\"WRT_VOLUME_OVERWRITE\", Wrt_Volume_Overwrite, true);\n  /*!\\brief SYSTEM_MEASUREMENTS \\n DESCRIPTION: System of measurements \\n OPTIONS: see \\link Measurements_Map \\endlink \\n DEFAULT: SI \\ingroup Config*/\n  addEnumOption(\"SYSTEM_MEASUREMENTS\", SystemMeasurements, Measurements_Map, SI);\n  /*!\\brief MULTIZONE_ADAPT_FILENAME \\n DESCRIPTION: Append zone number to restart and solution filenames. \\ingroup Config*/\n  addBoolOption(\"MULTIZONE_ADAPT_FILENAME\", Multizone_Adapt_FileName, YES);\n\n  /*!\\par CONFIG_CATEGORY: FluidModel \\ingroup Config*/\n  /*!\\brief FLUID_MODEL \\n DESCRIPTION: Fluid model \\n OPTIONS: See \\link FluidModel_Map \\endlink \\n DEFAULT: STANDARD_AIR \\ingroup Config*/\n  addEnumOption(\"FLUID_MODEL\", Kind_FluidModel, FluidModel_Map, STANDARD_AIR);\n  /*!\\brief FLUID_NAME \\n DESCRIPTION: Fluid name \\n OPTIONS: see coolprop homepage \\n DEFAULT: nitrogen \\ingroup Config*/"
+        },
+        {
+          "first_line": 1326,
+          "last_line": 1333,
+          "text": "  /*!\\brief GAS_CONSTANT \\n DESCRIPTION: Specific gas constant (287.058 J/kg*K (air), only for compressible flows) \\ingroup Config*/\n  addDoubleOption(\"GAS_CONSTANT\", Gas_Constant, 287.058);\n  /*!\\brief GAMMA_VALUE  \\n DESCRIPTION: Ratio of specific heats (1.4 (air), only for compressible flows) \\ingroup Config*/\n  addDoubleOption(\"GAMMA_VALUE\", Gamma, 1.4);\n  /*!\\brief THERMODYNAMIC_PRESSURE  \\n DESCRIPTION: Thermodynamics(operating) Pressure (101325 Pa), only for incompressible flows) \\ingroup Config*/\n  addDoubleOption(\"THERMODYNAMIC_PRESSURE\", Pressure_Thermodynamic, 101325.0);\n  /*!\\brief CP_VALUE  \\n DESCRIPTION: Specific heat at constant pressure, Cp (1004.703 J/kg*K (air), constant density incompressible fluids only) \\ingroup Config*/\n  addDoubleListOption(\"SPECIFIC_HEAT_CP\", nSpecific_Heat_Cp, Specific_Heat_Cp);"
+        }
+      ]
+    }
+  ]
+}

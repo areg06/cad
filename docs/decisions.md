@@ -1161,3 +1161,35 @@ for its required input/profile. Original scientific/resource plans, regression
 targets, steady policy and raw mesh remain unchanged. Fix the independent parent
 worker's traceback-on-JSON-channel error with structured retained diagnostic,
 valid log event and exit1; preserve the original protocol failure evidence too.
+
+## 2026-11-16 - Keep31's observed CFD failures separate from execution
+
+Retain actual short official-regressionFAIL and long density-screenFAIL under
+unchanged source inputs/targets/criteria. Execution and mesh validation pass;
+neither overrides those numerical failures. Source/harness audit finds no
+definite integration mismatch, so do not assign the short mismatch to ARM64 or
+claim it resolved. Long force-window stability at CSV precision does not satisfy
+the separate density-12 criterion. Do not extend its2000/600s run or relax the
+criterion after observing the plateau. Native autoAref comes from NDRefForce
+(.5*Aref), then SIq converts loads; no whole-wing doubling or validated load claim.
+
+Record NASA finite-Re pressure metrics as unconvergedEuler diagnostics, without
+agreement pass/fail or physical validation. Recompute separately supplied
+comparison reports against accepted raw inputs and frozen reference data before
+displaying their metrics. Keep comparison availability distinct from experimental
+agreement. A corrupted metric cannot inherit trust solely from source hashes.
+
+Before any Bump native run, replace its initial101-sample availability guard
+with a separately registered common2000-iteration observation budget. Native
+start2000 prevents early stop withinITER2000; numerical update equations,
+source physical conditions, postprocessedRho-10/force criteria and resource
+caps remain unchanged. Require every expected history/screen row, retain the
+normal fixed-budget max-iteration banner and judge numerical quality separately.
+Archive originalv1implementation and keep proposal2e32daee… unchanged.
+
+The independent channel study uses a declared nominal-area cell-count h proxy,
+measured changing wall polylines and nonuniform terminal gaps, not an asserted
+homothetic mesh family. Freeze its extrapolation/order/difference and domain
+thresholds before Bump outputs. Audit nearfield coordinates/connectivity under
+the known26-column index translation for the domain variant. Never extrapolate
+unconverged/unresolved/oscillatory or inconsistent-order data into an accuracy claim.

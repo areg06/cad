@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from aeroworkbench.adapters.cfd_quality_report import (
+    attach_pressure_comparison,
     describe_cfd,
     load_cfd_study,
 )
@@ -59,6 +60,13 @@ class CFDQualityPanel:
         self.path.setObjectName("AeroCFDJobFolder")
         self.path.setAccessibleName("Saved CFD job folder")
         layout.addWidget(self.path)
+        self.comparison_path = QtWidgets.QLineEdit()
+        self.comparison_path.setObjectName("AeroCFDComparisonReport")
+        self.comparison_path.setAccessibleName("Pressure comparison report (optional)")
+        self.comparison_path.setPlaceholderText(
+            "Optional pressure-comparison.json report"
+        )
+        layout.addWidget(self.comparison_path)
         load = QtWidgets.QPushButton("Load CFD quality")
         load.setObjectName("AeroLoadCFDQuality")
         load.clicked.connect(self.load)
@@ -73,7 +81,7 @@ class CFDQualityPanel:
             ("setup", "Setup validity"),
             ("execution", "Execution completion"),
             ("numerical", "Steady numerical quality"),
-            ("experimental", "Experimental comparison"),
+            ("experimental", "Experimental agreement"),
         ):
             widget = QtWidgets.QLabel("UNAVAILABLE")
             widget.setObjectName("AeroCFDState_" + name)
@@ -81,6 +89,10 @@ class CFDQualityPanel:
             form.addRow(label, widget)
             self.states[name] = widget
         layout.addLayout(form)
+        self.comparison_notice = QtWidgets.QLabel("Pressure comparison: UNAVAILABLE")
+        self.comparison_notice.setObjectName("AeroCFDComparisonAvailability")
+        self.comparison_notice.setWordWrap(True)
+        layout.addWidget(self.comparison_notice)
         self.notice = QtWidgets.QLabel("No verified CFD values loaded")
         self.notice.setObjectName("AeroCFDQualityNotice")
         self.notice.setWordWrap(True)
@@ -97,6 +109,8 @@ class CFDQualityPanel:
     def load(self):
         ensure_main_thread()
         study = load_cfd_study(self.path.text())
+        if self.comparison_path.text().strip():
+            attach_pressure_comparison(study, self.comparison_path.text().strip())
         view = describe_cfd(study)
         self.method.setText(view["method"])
         for name, widget in self.states.items():
@@ -105,6 +119,18 @@ class CFDQualityPanel:
             # A process/regression pass never paints a global green result.
             widget.setStyleSheet("color: #a12828" if state == "FAIL" else "")
         self.notice.setText(view["message"])
+        comparison = view.get("comparison")
+        self.comparison_notice.setText(
+            view.get("comparison_error")
+            or (
+                "Pressure comparison: "
+                + comparison["status"]
+                + " / "
+                + comparison["interpretation"]
+                if comparison
+                else "Pressure comparison: UNAVAILABLE"
+            )
+        )
         lines = [_steady_text(view.get("steady_assessment"))]
         regression = view.get("official_regression")
         if regression:
@@ -122,6 +148,18 @@ class CFDQualityPanel:
                 "Mesh/domain sensitivity and experimental comparisons "
                 "have separate study reports.",
                 "These benchmarks do not establish flight or viscous-flow validity.",
+            ]
+        if comparison:
+            metrics = comparison.get("aggregate", {})
+            lines += [
+                "",
+                "Pressure comparison against finite-Re experiment:",
+                f"Covered taps: {metrics.get('covered')}/{metrics.get('requested')}",
+                f"Cp RMSE: {metrics.get('RMSE')}; MAE: {metrics.get('MAE')}",
+                "Fraction within reported ±0.02 Cp accuracy: "
+                + str(metrics.get("fraction_within_0_02")),
+                "Agreement has no pass/fail claim. "
+                "Section6 station conflict is excluded.",
             ]
         self.details.setPlainText("\n".join(lines))
 

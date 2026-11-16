@@ -1,0 +1,77 @@
+"""Single read-only saved-data Matplotlib process with source preservation receipt."""
+
+import os
+import subprocess
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+from aeroworkbench.adapters.job_store import write_json
+from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+from aeroworkbench.adapters.su2 import file_hash
+from aeroworkbench.workers.su2_wing import execution_sources
+
+ROOT = Path(__file__).resolve().parents[3]
+JOB = ROOT / "tmp/prompt31/m6-convergence-01/jobs/b94d0f9a-ff86-451e-957c-c7b8a7bb95de"
+OUT = ROOT / "tmp/prompt31/m6-convergence-comparison-01"
+PYTHON = Path("/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/bin/python")
+
+
+def snapshot():
+    result = {}
+    for path in sorted(JOB.rglob("*")):
+        if path.is_file() and not path.is_symlink():
+            stat = path.stat()
+            result[str(path.relative_to(JOB))] = {
+                "bytes": stat.st_size, "sha256": file_hash(path.read_bytes()),
+                "mode": stat.st_mode & 0o777, "mtime_ns": stat.st_mtime_ns}
+    return result
+
+
+if OUT.exists():
+    raise ValueError("Fresh comparison directory required")
+if memory_pressure_flag() != 1:
+    raise ValueError("Normal pressure required before plot process")
+before, sources = snapshot(), execution_sources()
+arguments = [str(PYTHON), "-B", "scripts/plot_cfd_wing.py", "--job", str(JOB),
+             "--output-dir", str(OUT)]
+started = time.monotonic()
+process = subprocess.Popen(arguments, cwd=ROOT, stdin=subprocess.DEVNULL,
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                           env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1",
+                                    MPLCONFIGDIR=str(OUT) + "-mplcache"))
+timed_out = False
+try:
+    stdout, stderr = process.communicate(timeout=90)
+except subprocess.TimeoutExpired:
+    timed_out = True
+    process.kill()
+    stdout, stderr = process.communicate(timeout=5)
+after = snapshot()
+report = {
+    "schema_version": 1, "observed_utc": datetime.now(timezone.utc).isoformat(),
+    "scope": "Read-only actual accepted long-run comparison/plot; no solver or mesher",
+    "source_job": str(JOB), "output_dir": str(OUT), "python_executable": str(PYTHON),
+    "arguments": arguments, "plot_child_pid": process.pid,
+    "plot_child_reaped": process.returncode is not None,
+    "exit_code": process.returncode, "timed_out": timed_out,
+    "elapsed_s": time.monotonic() - started,
+    "stdout": stdout.decode("utf-8", errors="replace")[:16000],
+    "stderr": stderr.decode("utf-8", errors="replace")[:16000],
+    "source_job_before": before, "source_job_after": after,
+    "all_source_files_hash_size_mode_mtime_unchanged": before == after,
+    "execution_sources_before": sources, "execution_sources_after": execution_sources(),
+    "all9_execution_sources_unchanged": sources == execution_sources(),
+    "pressure_after": memory_pressure_flag(),
+    "plot_resource_peak": "Not measured; process elapsed time only",
+}
+if OUT.exists():
+    write_json(OUT / "attempt.json", report)
+else:
+    write_json(ROOT / "tmp/prompt31/runtime/long-plot-failure.json", report)
+print({key: report[key] for key in ("exit_code", "elapsed_s", "plot_child_pid",
+                                    "plot_child_reaped", "timed_out",
+                                    "all_source_files_hash_size_mode_mtime_unchanged",
+                                    "all9_execution_sources_unchanged")})
+if process.returncode or before != after or sources != execution_sources():
+    raise SystemExit(1)

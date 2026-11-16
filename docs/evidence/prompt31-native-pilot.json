@@ -1,0 +1,281 @@
+{
+  "status": "FAIL",
+  "kind": "actual native3D executioncompleted; officialregressionFAIL retained separately from meshPASS",
+  "pilot": {
+    "accepted_result_sha256": "3d457fb6a185df760c1395bf9eeebdf452073ca7ca85ddfbf6f1920fe59ced01",
+    "adapter_version": "2",
+    "all9_execution_sources_unchanged": true,
+    "cleanup": {
+      "all_absent": true,
+      "group": 59859,
+      "pgrep_returncode": 1,
+      "pgrep_stdout": "",
+      "pids": [
+        59859,
+        59860,
+        59861,
+        59870
+      ],
+      "ps_returncode": 1,
+      "ps_stdout": "",
+      "record_exit_code_note": "Not present in completed record; accepted completion and fresh process absence recorded separately",
+      "record_supervisor_exit_code": null,
+      "utc": "2026-11-16T03:10:12.642692+00:00"
+    },
+    "execution": "PASS",
+    "execution_sources_after": {
+      "adapters/fluid_mesh.py": "911e3a15cc65242e5c4f0b51d2ef0ba9674498ee9f6c0585a571a43197bbafae",
+      "adapters/simulation_process.py": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b",
+      "adapters/su2.py": "ce9df285b78261c0a497a7fc83d39ae99e433fd13caa3f4e4d917644488a85f3",
+      "adapters/su2_data.py": "e2b907f6d664e3edf496215292aa2dc3d4c7fe29db8e607650b11e35709d157b",
+      "adapters/su2_wing.py": "83dcb22b3fe6caca81d0a686120982c3e07fd1c76cbfd67bd82ff96012fec732",
+      "adapters/su2_wing_data.py": "1f9b385ba83d332099105051ca6672340ff3c2bead1ff809cd5e85d6230d476c",
+      "domain/cfd_quality.py": "7ff2d3ead51e599da8e29a92b9b15df205a8ddb70dae396f1e45e25201dccb9c",
+      "workers/su2.py": "c3b5c0082b3bd701019d2d1b4cf739617f6393f104f3c5e7acb6a78bd1b4fbc1",
+      "workers/su2_wing.py": "4c3898d3c204a202332d0789eddddd89680d6121f59b4fe8a09909309772f785"
+    },
+    "execution_sources_before": {
+      "adapters/fluid_mesh.py": "911e3a15cc65242e5c4f0b51d2ef0ba9674498ee9f6c0585a571a43197bbafae",
+      "adapters/simulation_process.py": "4bec89b7a80d8098d6ab5edd62e30d5307667a9c60b85b805098d49b49511d7b",
+      "adapters/su2.py": "ce9df285b78261c0a497a7fc83d39ae99e433fd13caa3f4e4d917644488a85f3",
+      "adapters/su2_data.py": "e2b907f6d664e3edf496215292aa2dc3d4c7fe29db8e607650b11e35709d157b",
+      "adapters/su2_wing.py": "83dcb22b3fe6caca81d0a686120982c3e07fd1c76cbfd67bd82ff96012fec732",
+      "adapters/su2_wing_data.py": "1f9b385ba83d332099105051ca6672340ff3c2bead1ff809cd5e85d6230d476c",
+      "domain/cfd_quality.py": "7ff2d3ead51e599da8e29a92b9b15df205a8ddb70dae396f1e45e25201dccb9c",
+      "workers/su2.py": "c3b5c0082b3bd701019d2d1b4cf739617f6393f104f3c5e7acb6a78bd1b4fbc1",
+      "workers/su2_wing.py": "4c3898d3c204a202332d0789eddddd89680d6121f59b4fe8a09909309772f785"
+    },
+    "fingerprint": "7bfa409fc80e70d7b3c9e36432af28dde59a58ecf3e457e61ef02f517fa83f3a",
+    "history": {
+      "all_fields_finite": true,
+      "columns": [
+        "Time_Iter",
+        "Outer_Iter",
+        "Inner_Iter",
+        "rms[Rho]",
+        "rms[RhoU]",
+        "rms[RhoV]",
+        "rms[RhoW]",
+        "rms[RhoE]",
+        "RefForce",
+        "CD",
+        "CL",
+        "CSF",
+        "CMx",
+        "CMy",
+        "CMz",
+        "CFx",
+        "CFy",
+        "CFz",
+        "CEff"
+      ],
+      "last_iteration": 10,
+      "rows": 11
+    },
+    "independent_mesh": "PASS",
+    "job_id": "9fe3cc8a-d333-44c8-965e-1c505856f96a",
+    "main_report_bytes": 13187,
+    "mesh_verifier_execution": {
+      "elapsed_s": 9.182105332962237,
+      "exit_code": 0,
+      "group": "inherits worker supervisor group",
+      "log_bytes": 0,
+      "max_sampled_footprint_bytes": 345801376,
+      "max_sampled_rss_bytes": 354713600,
+      "memory_hard_cap": false,
+      "memory_stop_threshold_bytes": 536870912,
+      "peak_basis": "process-wide child maximum: verifier is first child",
+      "pid": 59861,
+      "pressure_flags_seen": [
+        1
+      ],
+      "pressure_monitor": "Darwin sysctl dispatch flag",
+      "process_child_lifetime_max_rss_bytes": 354713600,
+      "status": "executed_not_yet_numerically_validated"
+    },
+    "native_execution": {
+      "elapsed_s": 4.125455332919955,
+      "exit_code": 0,
+      "group": "inherits worker supervisor group",
+      "log_bytes": 16291,
+      "max_sampled_footprint_bytes": 302875296,
+      "max_sampled_rss_bytes": 365608960,
+      "memory_hard_cap": false,
+      "memory_stop_threshold_bytes": 536870912,
+      "peak_basis": "process-wide child maximum across earlier verifier and native; sampled native RSS/footprint is stage-specific",
+      "pid": 59870,
+      "pressure_flags_seen": [
+        1
+      ],
+      "pressure_monitor": "Darwin sysctl dispatch flag",
+      "process_child_lifetime_max_rss_bytes": 365608960,
+      "status": "executed_not_yet_numerically_validated"
+    },
+    "official_regression": {
+      "absolute_errors": [
+        0.0053840000000002775,
+        0.005396000000000178,
+        0.00024000000000001798,
+        0.0001349999999999997
+      ],
+      "absolute_tolerance_inclusive": 1e-05,
+      "convergence_claim": false,
+      "expected": [
+        -4.825509,
+        -4.205271,
+        0.277086,
+        0.006619
+      ],
+      "fields": [
+        "rms[Rho]",
+        "rms[RhoE]",
+        "CL",
+        "CD"
+      ],
+      "iteration": 10,
+      "iteration_count": 11,
+      "kind": "official_serial_release_regression",
+      "observed": [
+        -4.820125,
+        -4.199875,
+        0.277326,
+        0.006484
+      ],
+      "physical_validation": "not_validated",
+      "source": "SU2 7048fd35 TestCases/serial_regression.py:125-132",
+      "status": "FAIL"
+    },
+    "physical_validation": "not_validated",
+    "raw_mesh_sha256_by_location": {
+      "inputs": "059f0cb979e2426cc64f8bbc320129e16cd49fb291744499b0545bbd4f68bcf4",
+      "work": "059f0cb979e2426cc64f8bbc320129e16cd49fb291744499b0545bbd4f68bcf4"
+    },
+    "scales": {
+      "CMy_convention": "positive +Y pitch/nose-up; q_inf*Aref*REF_LENGTH",
+      "angle_of_attack_deg": 3.06,
+      "density_kg_m3": 1.2249781262066513,
+      "dynamic_pressure_Pa": 49986.882631875,
+      "dynamic_pressure_nondimensional": 0.5,
+      "energy_density_J_m3": 99973.76526375,
+      "frame": "cfd_aft_right_up",
+      "freestream_pressure_Pa": 101325.0,
+      "freestream_pressure_nondimensional": 1.0135158932214385,
+      "freestream_temperature_K": 288.15,
+      "gamma": 1.4,
+      "gas_constant_J_kg_K": 287.058,
+      "load_basis": "q_inf_SI*Aref; half-wing, no implicit doubling",
+      "mach": 0.8395,
+      "moment_origin_m": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "momentum_kg_m2_s": 349.950961768377,
+      "native_RefForce": 0.3785938526,
+      "native_area_print_quantum_m2": 1e-06,
+      "native_printed_reference_area_m2": 0.757188,
+      "pressure_Pa": 99973.76526375,
+      "reference_area_formula": "Aref=RefForce/qND=2*RefForce (qND=.5)",
+      "reference_area_input": "0: native automatic, pending actual history/log",
+      "reference_area_m2": 0.7571877052,
+      "reference_length_m": 1.0,
+      "source_proof": {
+        "area_algorithm": "negative inward dual vertex normal z, clipped per vertex",
+        "automatic_area": "Common/src/geometry/CPhysicalGeometry.cpp:4368-4383",
+        "commit": "7048fd35f56d4bf52e586429d6746a36a10255f8",
+        "force_reference": "SU2_CFD/src/solvers/CEulerSolver.cpp:1452-1477"
+      },
+      "temperature_K": 288.15,
+      "velocity_m_s": 285.6793556404623
+    },
+    "schema_version": 1,
+    "steady_assessment": {
+      "checks": [
+        {
+          "name": "execution_completed",
+          "observed": true,
+          "status": "PASS"
+        },
+        {
+          "name": "coefficient_window_available",
+          "observed": 11,
+          "required_samples": 101,
+          "status": "UNAVAILABLE"
+        },
+        {
+          "name": "rms[Rho]_final",
+          "status": "FAIL"
+        },
+        {
+          "name": "CL_stability",
+          "status": "UNAVAILABLE"
+        },
+        {
+          "name": "CD_stability",
+          "status": "UNAVAILABLE"
+        },
+        {
+          "name": "CMy_stability",
+          "status": "UNAVAILABLE"
+        }
+      ],
+      "coefficient_normalization_floor": 0.1,
+      "coefficients": {
+        "CD": {
+          "status": "UNAVAILABLE"
+        },
+        "CL": {
+          "status": "UNAVAILABLE"
+        },
+        "CMy": {
+          "status": "UNAVAILABLE"
+        }
+      },
+      "physical_validation": "not_validated",
+      "residuals": {
+        "rms[Rho]": {
+          "divergence_limit_log10": 20.0,
+          "drop_from_max_orders": 0.20156834099999976,
+          "final_limit_log10": -12.0,
+          "final_log10": -4.820124841,
+          "max_log10": -4.6185565,
+          "status": "FAIL"
+        }
+      },
+      "rows": 11,
+      "status": "FAIL",
+      "window_differences": 100
+    },
+    "surface": {
+      "Cp_pressure_scale_consistent": true,
+      "columns": [
+        "x",
+        "y",
+        "z",
+        "Density",
+        "Momentum_x",
+        "Momentum_y",
+        "Momentum_z",
+        "Energy",
+        "Pressure",
+        "Temperature",
+        "Mach",
+        "Pressure_Coefficient",
+        "Velocity_x",
+        "Velocity_y",
+        "Velocity_z",
+        "PointID"
+      ],
+      "complete_WING_PointID_coverage": true,
+      "native_primitives": "nondimensional; explicit scales provided",
+      "raw_source_coordinates_match": true,
+      "rows": 2871,
+      "y_plus": "NOT_APPLICABLE: Euler/slip"
+    },
+    "work_total_bytes": 9306202
+  },
+  "reference_mismatch_audit": "tmp/prompt31/runtime/regression-audit-01/audit.json",
+  "cause": "UNRESOLVED; no definite integrationmismatch found; notassignedtoarchitecture",
+  "criteria_changed": false,
+  "longer_assessment": "independent originallyregisteredcase running; no finaloutcome inferred"
+}

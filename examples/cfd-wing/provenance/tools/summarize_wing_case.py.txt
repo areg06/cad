@@ -1,0 +1,47 @@
+"""Read saved M6 evidence and observe fresh owned-process absence; no engines."""
+
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from aeroworkbench.adapters.job_store import read_json, write_json
+from aeroworkbench.adapters.su2 import file_hash
+
+directory = Path(sys.argv[1])
+run = read_json(directory / "run.json")
+job = directory / "jobs" / run["job_id"]
+data, record = run["analysis"], run["record"]
+work = job / "work"
+pids = [record["owner"]["supervisor_pid"], record["owner"]["adapter_pid"],
+        data["mesh_verifier_execution"]["pid"], data["native_execution"]["pid"]]
+ps = subprocess.run(["ps", "-p", ",".join(map(str, pids)), "-o",
+                     "pid=,ppid=,pgid=,stat=,command="], capture_output=True, text=True)
+group = record["owner"]["supervisor_pid"]
+pgrep = subprocess.run(["pgrep", "-g", str(group)], capture_output=True, text=True)
+summary = {k: data[k] for k in ("official_regression", "steady_assessment",
+                                "mesh_verifier_execution", "native_execution",
+                                "history", "surface", "scales")}
+summary.update({
+    "schema_version": 1, "job_id": run["job_id"], "fingerprint": run["fingerprint"],
+    "adapter_version": record["spec"]["adapter_version"],
+    "execution": "PASS", "independent_mesh": "PASS", "physical_validation": "not_validated",
+    "work_total_bytes": sum(p.stat().st_size for p in work.rglob("*") if p.is_file()),
+    "main_report_bytes": (work / "su2-wing-results.json").stat().st_size,
+    "accepted_result_sha256": file_hash((job / "result.json").read_bytes()),
+    "raw_mesh_sha256_by_location": {
+        name: file_hash((job / name / "mesh_ONERAM6_inv_ffd.su2").read_bytes())
+        for name in ("inputs", "work")},
+    "all9_execution_sources_unchanged": run["execution_sources_before"] == run["execution_sources_after"],
+    "execution_sources_before": run["execution_sources_before"],
+    "execution_sources_after": run["execution_sources_after"],
+    "cleanup": {"utc": datetime.now(timezone.utc).isoformat(), "pids": pids,
+                "ps_returncode": ps.returncode, "ps_stdout": ps.stdout, "group": group,
+                "pgrep_returncode": pgrep.returncode, "pgrep_stdout": pgrep.stdout,
+                "all_absent": ps.returncode == 1 and not ps.stdout.strip()
+                and pgrep.returncode == 1 and not pgrep.stdout.strip(),
+                "record_supervisor_exit_code": record.get("supervisor_exit_code"),
+                "record_exit_code_note": "Not present in completed record; accepted completion and fresh process absence recorded separately"},
+})
+write_json(directory / "pilot-summary.json", summary)
+print({k: summary[k] for k in ("cleanup", "work_total_bytes", "main_report_bytes", "accepted_result_sha256")})

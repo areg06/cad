@@ -1,0 +1,35 @@
+ PHASE 6 / CFD
+
+
+ 31 / Add CFD quality checks and a 3D benchmark
+ Prerequisite: 30; do not proceed through an unresolved mesh blocker.
+
+
+ COPY INTO CODEX
+ Implement prompt 31. Add CFD acceptance tooling for residual history, force/moment stability, mesh
+ diagnostics, near-wall metrics where available and domain-size sensitivity. Use at least three mesh
+ levels for a selected small case where feasible; identify cases not in an asymptotic range before
+ attempting extrapolation.
+
+ Then reproduce one documented 3D wing example such as the SU2 ONERA M6 case using its supplied
+ conditions and mesh. Use a remote worker if the actual local capacity is insufficient. Do not silently
+ substitute a different Mach/Reynolds regime to make the benchmark cheaper and call it the same case.
+
+ Keep setup validity, execution completion, numerical checks and experimental comparison distinct in UI
+ and reports. Report unavailable checks clearly. Add a failed/diverging-case fixture and ensure it cannot
+ generate a green success summary. Record resource use and identify the supported local mesh budget
+ from observations. Do not promise accurate stall prediction or all-aircraft validation from these
+ benchmarks.
+
+
+
+  COMPLETION GATE
+  Numerical-quality evidence and a documented 3D comparison are recorded without overstating
+  scope.
+ Record PASS / BLOCKED / FAIL with evidence in docs/progress.md before choosing the next eligible prompt.
+
+
+
+
+AEROWORKBENCH / CODEX PROMPT PLAYBOOK / M2 - 8 GB                                                           36
+

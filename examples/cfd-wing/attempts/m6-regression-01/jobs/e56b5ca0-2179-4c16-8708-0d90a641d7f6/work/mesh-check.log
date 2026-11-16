@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/workers/su2_wing.py", line 421, in <module>
+    main()
+    ~~~~^^
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/workers/su2_wing.py", line 325, in main
+    mesh_check(job)
+    ~~~~~~~~~~^^^^^
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/workers/su2_wing.py", line 99, in mesh_check
+    mesh = parse_fluid_mesh(section, MARKERS, wall_marker="WING")
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/fluid_mesh.py", line 592, in parse_fluid_mesh
+    volume, minimum, quality = _cell_geometry(kind, nodes, points)
+                               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/fluid_mesh.py", line 198, in _cell_geometry
+    raise ValueError("Prism has a nonpositive linear-wedge Jacobian")
+ValueError: Prism has a nonpositive linear-wedge Jacobian

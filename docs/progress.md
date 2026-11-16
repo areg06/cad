@@ -2209,3 +2209,48 @@ adaptercontractv2 before any CFD, keeping original targets/tolerances/caps.
 Legacy reader default remains standard_wedge; no adaptive inversion repair.
 24SYNTHETIC reader/import tests PASS, including wrong-profile rejection. Native
 retry remains gated on completed source review/tests and committed erratum.
+
+Prompt31 actual3D checkpoint (overall task stillPENDING): contract2/source
+erratum committed487a757. Full hybrid verification nowPASS before both native
+runs, about9.2s/354.7-357.5MB sampledRSS. Exact original raw mesh, canonical
+WING and all9 execution-source hashes preserved. Two native3D CFD runs occurred:
+
+- Short11rows/index10 executionPASS4.125s/365,608,960B sampledRSS, pressure1.
+  Official serial regressionFAIL: observed[-4.820125,-4.199875,.277326,.006484]
+  differs from original[-4.825509,-4.205271,.277086,.006619] beyond1e-5 for all4.
+  Read-only exactharness/config/mesh/source/ARM-eligibility audit finds no definite
+  integration mismatch; causeUNRESOLVED, not assigned toarchitecture. No target,
+  tolerance, physics or compiler adjustment was made tohide it.
+- Long2000rows/index1999 executionPASS533.454s/361,644,032B sampledRSS,
+  pressure1; overall543.687s<740s. SteadyassessmentFAIL solely density
+  -11.87599835 misses-12. CL/CD/CMy100-difference windows PASS, last101values
+  constant at capturedCSVprecision. FinalCL.280799751/CD.008622877011/
+  CMy-.06220767527 remain unconverged benchmark diagnostics. NativeautoAref
+  .757188m2print and .7571877052m2 from2RefForce agree. No extra iterations,
+  restart or threshold relaxation. All owned processes/group exited.
+
+Both actual pressure comparisons RECORDED asUNCONVERGED_DIAGNOSTIC:226/226taps
+at six included stations,45section6points retained/excluded. ShortMAE.1048171/
+RMSE.1390228/max.4938355,37/226within±.02. LongMAE.06785524/RMSE.10374976/
+max.45627573,74/226within±.02. These are metrics, not agreementPASS or physical
+validation. Four actual PNGs visually reviewed; rawjobs unchanged by inspection.
+[Saved3D evidence](../examples/cfd-wing/README.md) archives original failures,
+exact source bytes/runners, diagnostics/audit and qualified comparisons.
+
+Bump protocol corrected prospectively BEFORE any BumpCDF: originalstart100
+guarantees101samples but does not guarantee that window excludes startup.
+Separate observationerratum2a225143…b6305c registers contract2 with fixed2000
+iterations/start2000, exact2000history+screen rows, unchanged originalRho-10/
+force screens/caps. Four originalv1source/test files archived and hash-verified;
+no Bump data informed this stop-control choice. Separate assessmentplan
+80190c9a…525c0 freezes order2±.5, resolvedCp difference>1e-8 and domain-change
+limit1e-5 with normalizationfloor.1. These project screens establish no physical
+uncertainty. Geometric nested-refinement and exact mapped-domain controls are
+verified independently, not inferred from matching counts/labels.
+
+274core tests PASS in all3runtimes,3SDK tests;204Python Ruff/format PASS.
+Read-only actual3D viewer model verifies accepted bytes/recomputes comparison,
+retains numericalFAIL and refuses a privately tamperedCp metric. GUI observation
+stillBLOCKED by locked session, original host preferences restored. Native Bump
+runs remainUNRUN at this checkpoint. Next action: commit/reviewed serial4level
+and domain study, final checks and precise acceptance review. Nexteligible31.

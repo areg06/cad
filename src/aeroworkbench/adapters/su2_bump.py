@@ -30,6 +30,9 @@ from .su2_bump_data import (
 from .su2_data import parse_config
 
 PROPOSAL_SHA256 = "2e32daeeb87eb9620c12cbba265702c65216f13b9fac0e2a4c1add5e5f85a9a5"
+OBSERVATION_ERRATUM_SHA256 = (
+    "2a225143e429740f972b275f041a193c7e760aa50a37dc43ff4ad0c656b6305c"
+)
 ITERATIONS = 2000
 MEMORY_STOP_BYTES = 512 * 1024 * 1024
 WORK_LIMIT_BYTES = 8 * 1024 * 1024
@@ -40,7 +43,7 @@ MATERIAL = (
 )
 OVERRIDES = {
     "ITER": "2000",
-    "CONV_STARTITER": "100",
+    "CONV_STARTITER": "2000",
     "MESH_FILENAME": "mesh_channel.su2",
     "HISTORY_OUTPUT": "(ITER, RMS_RES, AERO_COEFF)",
     "HISTORY_WRT_FREQ_INNER": "1",
@@ -61,7 +64,7 @@ def adapter_for(binary):
         raise ValueError("Pinned serial SU2 identity required")
     return Adapter(
         "su2.supplied_bump2d",
-        "1",
+        "2",
         "SU2",
         binary.version,
         "analysis",
@@ -81,6 +84,20 @@ def resource_policy():
         "poll_interval_s": 0.05,
         "hard_os_cap": False,
         "one_heavy_worker": True,
+    }
+
+
+def observation_policy():
+    """Fixed observation duration; numerical thresholds remain independent."""
+    return {
+        "stop_mode": "fixed_iteration_observation_budget",
+        "requested_iterations": ITERATIONS,
+        "CONV_STARTITER": ITERATIONS,
+        "required_history_rows": ITERATIONS,
+        "required_screen_rows": ITERATIONS,
+        "first_iteration": 0,
+        "last_iteration": ITERATIONS - 1,
+        "postprocessing_force_window_iteration_ids": [ITERATIONS - 101, ITERATIONS - 1],
     }
 
 
@@ -175,8 +192,11 @@ def capture_case(
     source = _read(reference / "inv_channel.cfg", 64 * 1024)
     original_mesh = _read(reference / "mesh_channel_256x128.su2")
     proposal = _read(reference / "proposal.json", 256 * 1024)
+    erratum = _read(reference / "observation-budget-erratum.json", 256 * 1024)
     if file_hash(proposal) != PROPOSAL_SHA256:
         raise ValueError("Frozen channel proposal changed")
+    if file_hash(erratum) != OBSERVATION_ERRATUM_SHA256:
+        raise ValueError("Frozen channel observation-budget erratum changed")
     mesh_raw, controls = derive_mesh(
         original_mesh, stride, domain_extension=domain_extension
     )
@@ -188,6 +208,7 @@ def capture_case(
         "mesh_channel.su2": (mesh_raw, "mesh"),
         "run.cfg": (run_configuration(source), "configuration"),
         "proposal.json": (proposal, "reference"),
+        "observation-budget-erratum.json": (erratum, "reference"),
         "build-receipt.json": (_read(binary.receipt_path, 256 * 1024), "reference"),
     }
     operating, references = quantities()
@@ -222,6 +243,8 @@ def capture_case(
                 "binary": asdict(binary),
                 "controls": controls,
                 "proposal_sha256": PROPOSAL_SHA256,
+                "observation_budget_erratum_sha256": OBSERVATION_ERRATUM_SHA256,
+                "observation_policy": observation_policy(),
                 "resource_policy": resource_policy(),
                 "scales": reference_scales(),
                 "steady_policy": _policy_data(),
@@ -249,6 +272,8 @@ def verify_case(spec, directory):
             "binary",
             "controls",
             "proposal_sha256",
+            "observation_budget_erratum_sha256",
+            "observation_policy",
             "resource_policy",
             "scales",
             "steady_policy",
@@ -262,6 +287,8 @@ def verify_case(spec, directory):
     adapter_for(binary).validate_spec(spec)
     if (
         settings["proposal_sha256"] != PROPOSAL_SHA256
+        or settings["observation_budget_erratum_sha256"] != OBSERVATION_ERRATUM_SHA256
+        or settings["observation_policy"] != observation_policy()
         or settings["resource_policy"] != resource_policy()
         or settings["scales"] != reference_scales()
         or settings["steady_policy"] != _policy_data()
@@ -281,6 +308,7 @@ def verify_case(spec, directory):
         "mesh_channel.su2": "mesh",
         "run.cfg": "configuration",
         "proposal.json": "reference",
+        "observation-budget-erratum.json": "reference",
         "build-receipt.json": "reference",
     }
     if {item.name: item.role for item in spec.inputs} != inventory:
@@ -305,6 +333,8 @@ def verify_case(spec, directory):
         or raw["mesh_channel.su2"] != derived
         or raw["run.cfg"] != run_configuration(raw["source.cfg"])
         or file_hash(raw["proposal.json"]) != PROPOSAL_SHA256
+        or file_hash(raw["observation-budget-erratum.json"])
+        != OBSERVATION_ERRATUM_SHA256
         or file_hash(raw["source_mesh.su2"]) != SOURCE_MESH_SHA256
         or file_hash(raw["source.cfg"]) != SOURCE_CONFIG_SHA256
         or file_hash(raw["build-receipt.json"]) != binary.receipt_sha256
