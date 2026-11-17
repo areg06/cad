@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "kind": "actual installed mathematical CLI, no native physics",
+  "case": "gas",
+  "command": [
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/gui-02/user-data/v27-1/Mod/AeroWorkbench/scripts/check_gas_turbine.py",
+    "--inputs",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/gui-02/user-data/v27-1/Mod/AeroWorkbench/examples/ideal-brayton.json"
+  ],
+  "module": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/gui-02/user-data/v27-1/Mod/AeroWorkbench/src/aeroworkbench/__init__.py",
+  "monitor": {
+    "status": "executed_not_yet_numerically_validated",
+    "pid": 8064,
+    "exit_code": 0,
+    "max_sampled_rss_bytes": 24690688,
+    "max_sampled_footprint_bytes": 13353392,
+    "pressure_flags_seen": [
+      1
+    ],
+    "memory_stop_threshold_bytes": 268435456,
+    "memory_hard_cap": false,
+    "pressure_monitor": "Darwin sysctl dispatch flag",
+    "group": "inherits worker supervisor group",
+    "process_child_lifetime_max_rss_bytes": 24788992,
+    "peak_basis": "process-wide child maximum; one solver child per production worker",
+    "elapsed_s": 0.062051374930888414,
+    "log_bytes": 1444
+  },
+  "workspace_bytes": 1998,
+  "workspace_limit_bytes": 8388608,
+  "result": {
+    "compressor_work_input_J_kg": 299999.9999999999,
+    "heat_added_J_kg": 600000.0000000001,
+    "heat_rejected_J_kg": 300000.0000000001,
+    "input_sha256": "8f894769255d493c3358dcfa8ab21f1c6d3873d4ea3a507944fbfac92e21cf00",
+    "kind": "ideal_cycle_mathematical_prediction",
+    "limitations": [
+      "Calorically perfect ideal power cycle; no real-engine qualification.",
+      "Abstract states; no aircraft station/static-to-total mapping.",
+      "No component maps, combustion, losses, cooling, nozzle or thrust.",
+      "No material ratings, life, rotor dynamics or hardware limits."
+    ],
+    "method": "gas_turbine.ideal_brayton_constant_cp/1",
+    "net_work_output_J_kg": 300000.0,
+    "operating_limits_established": false,
+    "physical_validation": "not_validated",
+    "schema_version": 1,
+    "states": [
+      {
+        "pressure_Pa": 100000,
+        "station": 1,
+        "temperature_K": 300
+      },
+      {
+        "pressure_Pa": 1131370.8498984762,
+        "station": 2,
+        "temperature_K": 599.9999999999999
+      },
+      {
+        "pressure_Pa": 1131370.8498984762,
+        "station": 3,
+        "temperature_K": 1200
+      },
+      {
+        "pressure_Pa": 100000,
+        "station": 4,
+        "temperature_K": 600.0000000000001
+      }
+    ],
+    "thermal_efficiency": 0.4999999999999999,
+    "turbine_work_output_J_kg": 599999.9999999999,
+    "units": {
+      "pressure": "Pa",
+      "ratio": "1",
+      "specific_energy": "J/kg",
+      "specific_heat": "J/(kg*K)",
+      "temperature": "K"
+    }
+  },
+  "process_absent": true,
+  "runner_sha256": "443eb8360cc06fa956cca9b1552caae15ae7ec5ef77405f1dc2e740ca213630f",
+  "qualification": "Only sampled direct CLI memory; reaped-child maximum is not combined process-family/OS capacity. Constructed/assigned reference assumptions remain; no real engine, new native candidate BREP or physical qualification."
+}

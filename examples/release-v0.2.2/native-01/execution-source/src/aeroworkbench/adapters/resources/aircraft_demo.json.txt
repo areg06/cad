@@ -1,0 +1,323 @@
+{
+  "frame": "aircraft_frd",
+  "id": "1de517f6-d725-5c75-aba6-b7736bb49434",
+  "instances": [
+    {
+      "id": "356224c7-046c-59a0-a388-e996cef2c1e1",
+      "mass_override": null,
+      "name": "wing-left",
+      "part_id": "4f103f76-b9bf-5b5f-a963-6a53b8690a32",
+      "role": "wing",
+      "transform": {
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "translation_mm": [
+          -25.0,
+          -900.0,
+          -12.5
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    {
+      "id": "fea033ba-0a53-5a73-a1b1-1c60861ca42f",
+      "mass_override": null,
+      "name": "wing-right",
+      "part_id": "4f103f76-b9bf-5b5f-a963-6a53b8690a32",
+      "role": "wing",
+      "transform": {
+        "pitch_deg": 0.0,
+        "roll_deg": 180.0,
+        "translation_mm": [
+          -25.0,
+          900.0,
+          12.5
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    {
+      "id": "88b377e7-5e99-5b26-9d83-0bce5038cae9",
+      "mass_override": null,
+      "name": "tail-left",
+      "part_id": "02d72937-916c-516b-9055-53c68eb0fbf8",
+      "role": "tail",
+      "transform": {
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "translation_mm": [
+          -760.0,
+          -360.0,
+          -57.5
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    {
+      "id": "41dc947e-6731-5449-91b3-eeefc26a1146",
+      "mass_override": null,
+      "name": "tail-right",
+      "part_id": "02d72937-916c-516b-9055-53c68eb0fbf8",
+      "role": "tail",
+      "transform": {
+        "pitch_deg": 0.0,
+        "roll_deg": 180.0,
+        "translation_mm": [
+          -760.0,
+          360.0,
+          -42.5
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    {
+      "id": "3fa6708b-1f06-51ed-a3eb-464f0412f2aa",
+      "mass_override": null,
+      "name": "fuselage",
+      "part_id": "64bd70af-6183-5718-94da-3d4b196707bd",
+      "role": "fuselage",
+      "transform": {
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "translation_mm": [
+          -375.0,
+          -40.0,
+          -50.0
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    {
+      "id": "ad0c3e75-1e87-5f66-996a-755f7fc4230b",
+      "mass_override": null,
+      "name": "engine-left",
+      "part_id": "31b0c2d7-fc94-5cc4-9309-f9b914ac3e40",
+      "role": "propulsion",
+      "transform": {
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "translation_mm": [
+          400.0,
+          -160.0,
+          0.0
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    {
+      "id": "bed97389-3618-5efc-b363-adc8899cb65a",
+      "mass_override": null,
+      "name": "engine-right",
+      "part_id": "31b0c2d7-fc94-5cc4-9309-f9b914ac3e40",
+      "role": "propulsion",
+      "transform": {
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "translation_mm": [
+          400.0,
+          160.0,
+          0.0
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    {
+      "id": "54e3c626-3183-5f98-a225-d104ea42a83e",
+      "mass_override": null,
+      "name": "payload",
+      "part_id": "43d5a5f4-e6ed-5341-96a8-3abcd9ca884f",
+      "role": "payload",
+      "transform": {
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "translation_mm": [
+          -100.0,
+          -30.0,
+          -40.0
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    {
+      "id": "79b0f06d-8ea1-5133-a34d-44746b89de55",
+      "mass_override": null,
+      "name": "payload-light-clone",
+      "part_id": "ae5adfb3-3146-59b5-8b8e-90be118e93e2",
+      "role": "payload",
+      "transform": {
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "translation_mm": [
+          -300.0,
+          -30.0,
+          -40.0
+        ],
+        "yaw_deg": 0.0
+      }
+    },
+    {
+      "id": "259db508-1231-5743-ba36-ea3e8a926289",
+      "mass_override": null,
+      "name": "sensor-missing-mass",
+      "part_id": "ead17f9b-69b0-5a7b-802f-be03e951aae9",
+      "role": "payload",
+      "transform": {
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "translation_mm": [
+          -620.0,
+          -20.0,
+          -50.0
+        ],
+        "yaw_deg": 0.0
+      }
+    }
+  ],
+  "length_unit": "mm",
+  "name": "ILLUSTRATIVE aircraft \u2014 assumed dimensions and masses",
+  "note": "ILLUSTRATIVE supported primitives and uniform mass assumptions; sensor mass missing; not a flight-ready design",
+  "parts": [
+    {
+      "id": "4f103f76-b9bf-5b5f-a963-6a53b8690a32",
+      "mass": {
+        "mode": "explicit_mass",
+        "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware",
+        "unit": "kg",
+        "value": 0.3
+      },
+      "name": "wing-shared",
+      "submodel": {
+        "dimensions_mm": [
+          250.0,
+          900.0,
+          25.0
+        ],
+        "frame": "aircraft_frd",
+        "kind": "box",
+        "origin": "corner"
+      }
+    },
+    {
+      "id": "02d72937-916c-516b-9055-53c68eb0fbf8",
+      "mass": {
+        "mode": "explicit_mass",
+        "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware",
+        "unit": "kg",
+        "value": 0.06
+      },
+      "name": "tail-shared",
+      "submodel": {
+        "dimensions_mm": [
+          120.0,
+          360.0,
+          15.0
+        ],
+        "frame": "aircraft_frd",
+        "kind": "box",
+        "origin": "corner"
+      }
+    },
+    {
+      "id": "64bd70af-6183-5718-94da-3d4b196707bd",
+      "mass": {
+        "mode": "explicit_mass",
+        "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware",
+        "unit": "kg",
+        "value": 0.4
+      },
+      "name": "fuselage-independent",
+      "submodel": {
+        "dimensions_mm": [
+          750.0,
+          80.0,
+          100.0
+        ],
+        "frame": "aircraft_frd",
+        "kind": "box",
+        "origin": "corner"
+      }
+    },
+    {
+      "id": "31b0c2d7-fc94-5cc4-9309-f9b914ac3e40",
+      "mass": {
+        "mode": "explicit_mass",
+        "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware",
+        "unit": "kg",
+        "value": 0.09
+      },
+      "name": "engine-shared",
+      "submodel": {
+        "dimensions_mm": [
+          100.0,
+          30.0
+        ],
+        "frame": "aircraft_frd",
+        "kind": "cylinder",
+        "origin": "axis_start"
+      }
+    },
+    {
+      "id": "43d5a5f4-e6ed-5341-96a8-3abcd9ca884f",
+      "mass": {
+        "mode": "explicit_mass",
+        "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware",
+        "unit": "kg",
+        "value": 0.2
+      },
+      "name": "payload-original",
+      "submodel": {
+        "dimensions_mm": [
+          100.0,
+          60.0,
+          40.0
+        ],
+        "frame": "aircraft_frd",
+        "kind": "box",
+        "origin": "corner"
+      }
+    },
+    {
+      "id": "ae5adfb3-3146-59b5-8b8e-90be118e93e2",
+      "mass": {
+        "mode": "explicit_mass",
+        "source": "ILLUSTRATIVE mathematical demo value, not measured aircraft hardware",
+        "unit": "kg",
+        "value": 0.05
+      },
+      "name": "payload-clone-independent",
+      "submodel": {
+        "dimensions_mm": [
+          100.0,
+          60.0,
+          40.0
+        ],
+        "frame": "aircraft_frd",
+        "kind": "box",
+        "origin": "corner"
+      }
+    },
+    {
+      "id": "ead17f9b-69b0-5a7b-802f-be03e951aae9",
+      "mass": {
+        "mode": "missing",
+        "source": "Not supplied",
+        "unit": null,
+        "value": null
+      },
+      "name": "sensor-unassigned",
+      "submodel": {
+        "dimensions_mm": [
+          40.0,
+          40.0,
+          20.0
+        ],
+        "frame": "aircraft_frd",
+        "kind": "box",
+        "origin": "corner"
+      }
+    }
+  ],
+  "revision_id": "bb000d1a-dc34-5098-bac8-678567fe2552",
+  "revision_number": 0,
+  "schema_version": 1
+}

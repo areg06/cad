@@ -1949,3 +1949,18 @@ render freshness defect and version0.2.2. Continue observing canonical revision
 metadata after completion, without repeated tessellation/image loading or CAD
 mutations. A fresh GUI continuation must prove the actual completed-preview label
 changes after an edit; historical mocked freshness checks cannot supply that pass.
+
+## 2026-11-17 - Accept bounded final local0.2.2 checkpoint
+
+Accept42 after actual installed workflow, independently read native/export
+outputs, rollback/history/recovery/reopen, real terminal/model-list connection,
+completed render stale warning and separate actual renderer cancellation pass.
+Preserve the manual Stop timing attempt, pruned-cache preflight, native-plan
+commit timing note and both GUI raw statuses. Local release is not publication.
+
+The fresh monitored educational CLI clears38's formerly unrun modest reference
+pilot only. Advanced real-engine physics stays data-blocked; actual3D CFD steady/
+golden failures remain FAIL. Numerical references/assigned-coefficient sweeps and
+structural patch tests establish no physical qualification. Explicitly defer
+printer/material/fit, flight/engine qualification, public licensing/signing and
+second-Mac testing. No further numbered playbook prompt exists.

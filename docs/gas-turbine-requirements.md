@@ -73,11 +73,18 @@ admission,30s elapsed stop,256MiB sampled RSS stop,8MiB workspace, and512MiB fre
 disk reserve. These are prospective modest execution limits, not measured engine
 runtime/capacity or operating limits. Register the exact implementation/reference
 and monitor protocol before any live model run; do not expand a workload from an
-estimate alone. The separate monitored pilot is unrun at observed warning2;
+estimate alone. At prompt38 the separate monitored pilot was unrun at warning2;
 lightweight portable mathematical/CLI checks do not establish that pilot's memory
 or elapsed capacity. Prompt38 is a requirements/contract gate and does not require
 a live engine worker. Reference inputs, source receipts, numerical protocol and
 deferred-engine data gates are explicit.
+
+Prompt42 later completes the modest installed0.2.2 reference CLI at normal1:
+0.062051s,24788992B reaped-child lifetime max RSS,300000J/kg net work and0.5
+efficiency. See [actual installed math](evidence/prompt42-installed-math.json).
+This clears the ideal-reference CLI pilot only; no production engine worker,
+persistent engine-study manager or real-engine capacity/limits are established.
+Earlier prospective/unrun selection snapshots remain unchanged as history.
 
 ## Data prerequisites and separate future tasks
 
@@ -89,7 +96,7 @@ fill missing maps. Its illustrative engine data must not become the user's data.
 | Order / discipline | Remaining inputs and acceptance evidence |
 | --- | --- |
 | 1. Requirements | PASS: delegated learning/reference use, ideal power-cycle question, primary equations, explicit constructed case and assumptions. |
-| 2. Ideal system reference | Contract/arithmetic/public CLI checks PASS. Monitored pilot/persistent study execution remains unrun; any larger execution needs measured cost. Verification establishes only the ideal equations. |
+| 2. Ideal system reference | Contract/arithmetic/public CLI and prompt42 monitored ideal-reference CLI pilot PASS. Persistent engine-study/operating worker remains absent; larger execution needs measured cost. Verification establishes ideal equations only. |
 | 3. Real design-point performance | Actual architecture/spool arrangement, station definitions, inlet conditions/flight point, gas/fuel properties, component efficiencies/losses, bleed/cooling and shaft/nozzle balances; sourced design data and a matching documented reference comparison. Missing. |
 | 4. Off-design system performance | Sourced compressor/turbine maps with corrected-speed/flow definitions, reference conditions, interpolation/scaling validity, operating-line matching and reference data; convergence and no-extrapolation evidence. Missing. |
 | 5. Component flow | Actual passage/rotating geometry, frame/speed, fluid/turbulence/compressibility model and inlet/outlet/wall conditions; rotating-interface, mesh/convergence and experimental/reference checks. Existing supplied Euler cases do not validate this branch. |

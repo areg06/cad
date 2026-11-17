@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_AND_READ_ONLY_METADATA_PROOF; NO_NEW_GUI_VALIDATION",
+  "commit": "e140bd89c38a1822d5584348355489cb5515e33a",
+  "reported_observation": "Primary/Terra report GUI02blank despite nonzero Shapes, valid targets, fit/isometric; all10link ViewVisibilityFalse, all7prototype ViewVisibilityFalse. PrototypeProxy default1 restored.",
+  "XML_evidence": {
+    "file": "actual-xml-readonly.json",
+    "bytes": 9799,
+    "sha256": "1154bf4a6724c33cbd55987c42b5a704c4b9f46bbd8b074435c06464d6871693"
+  },
+  "actual_metadata_facts": [
+    "Native03baseline and GUI02input are identical bytes (SHA dfb692f5c4729dcb54096ee295d1873febd59e6b844214e30f0a73aae739fd3e), all18App.Visibilitytrue, noGuiDocument.xml.",
+    "GUI02savededited file has10AppLink Visibilitytrue inDocument.xml but ten corresponding view Visibilityfalse inGuiDocument.xml; prototypesfalse."
+  ],
+  "source_mechanism": [
+    {
+      "file": "src/App/DocumentObject.cpp",
+      "lines": [
+        67,
+        83
+      ],
+      "fact": "App.DocumentObject.Visibility default isTrue, hidden/output/no-modify status. Defaultfalse explanation is contradicted."
+    },
+    {
+      "file": "src/Gui/Document.cpp",
+      "lines": [
+        1950,
+        1962
+      ],
+      "fact": "Restore hides every view provider via startRestoring before GuiDocument.xml restoration."
+    },
+    {
+      "file": "src/Gui/ViewProviderDocumentObject.cpp",
+      "lines": [
+        135,
+        158
+      ],
+      "fact": "startRestoring hidesVP underUser1 guard preserving App.Visibility. Generic finishRestoring syncs VPVisibility from App.Visibility (explicit noGUIXML comment)."
+    },
+    {
+      "file": "src/Gui/ViewProviderLink.cpp",
+      "lines": [
+        2554,
+        2587
+      ],
+      "fact": "Link override finishRestoring rebuilds link geometry/materials and childVP but omits base ViewProviderDocumentObject.finishRestoring. Thus generic visibility resync is skipped."
+    },
+    {
+      "file": "src/Gui/Document.cpp",
+      "lines": [
+        2068,
+        2077
+      ],
+      "fact": "Restore-finish dispatch is virtual vpd.finishRestoring, selecting Link override."
+    }
+  ],
+  "causal_qualification": "The source path predicts precisely the observed Apptrue/VPfalse divergence for noGUIXML headless-created files. Actual corrective GUI retry remainsUNRUN by this agent. No universal/defaultfalse claim.",
+  "minimal_supported_fix_PROSPECTIVE": {
+    "headless_new_objects": "Use obj.Visibility=False for hidden prototypes and obj.Visibility=True on NEW physical links independent of ViewObject existence. Writable appVisibility is declared in installed FreeCAD-stubs709\u2013713. This makes intent explicit but alone cannot fix the identified restore override.",
+    "headless_to_GUI_open": "Before opening record whether native ZIP hasGuiDocument.xml. Only ifabsent, after App.openDocument returns and views exist, sync eachphysicalLink.ViewObject.Visibility=bool(link.Visibility); retain definition prototypeshidden. Snapshot appflags first if other code might change them.",
+    "preserve_saved_GUI_state": "Do not force visibility on ordinary updates/open whenGuiDocument.xml exists. Explicit user-hidden links remain hidden. A separate explicit ShowAll physicalinstances action can reveal an old alreadyGUI-savedhidden file.",
+    "do_not_patch_bundle": "No vendor C++/Python source edits; bounded host adapter bridge only, with failed originalGUI/source snapshots retained.",
+    "direct_GUI_creation": "For newly created Part::FeaturePython prototypes, initialize ViewObject.Proxy to nonNone (0default or minimalPythonVP) if currentlyNone, then restore intended hidden state; source attach is deferred untilProxy notification. Existing restoredProxy1 is not reset and was not the observedGUI02cause."
+  },
+  "prototype_view_provider_facts": {
+    "getViewProviderName": "PartFeature.cpp2124\u20132127 returnsPartGui::ViewProviderPython. ViewProviderPython.h57 aliases ViewProviderFeaturePythonT<ViewProviderPart>.",
+    "deferred_attach": "ViewProviderFeaturePython.h357\u2013363 defers actual base attach;609\u2013623 nonNoneProxy change performsattach,DisplayMode.touch,updateView.",
+    "restore_default": "ViewProviderFeaturePython.cpp777\u2013792 setsProxy1 whenNone, supporting why GUI02prototypeProxy1 is present.",
+    "primary_documentation": [
+      "https://freecad.github.io/Addon-Academy/Guides/Code/Document-Objects/",
+      "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Scripted_objects.md"
+    ]
+  },
+  "installed_native_fixture_source": {
+    "path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/Mod/Test/TestViewProviderLink.py",
+    "bytes": 18791,
+    "sha256": "ed51eb614e0e0d6aabe0cff5e4fe4b349b38e5e5c4ff71838c24a947cc920289",
+    "matches_pinned_upstream": true,
+    "lines": [
+      337,
+      364
+    ],
+    "fact": "Official nativeGUI test creates Part.Box + App.Link, hides originalBox, savesviewportPNG and asserts visible green linked face. Hiding sourceprototype is supported. These tests were read, not run here."
+  },
+  "view_provider_names": {
+    "App_Link": "Link.h1002\u20131005 returnsGui::ViewProviderLink.",
+    "Part_FeaturePython": "PartFeature.cpp2124\u20132127 returnsPartGui::ViewProviderPython."
+  },
+  "input_source_snapshot": {
+    "path": "src/aeroworkbench/adapters/freecad/assembly.py",
+    "bytes": 26677,
+    "sha256": "c28396ef688e84e80f2acc7e548fb39454fe4c210e17555b5700f98d921292c8"
+  },
+  "source_receipts": [
+    {
+      "path": "src/Gui/ViewProviderPythonFeature.cpp",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "src/Gui/ViewProviderPythonFeature.h",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "src/Mod/Part/Gui/ViewProviderPython.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/Gui/ViewProviderPython.cpp",
+      "bytes": 4161,
+      "sha256": "ea0ec25426bdafc887bc33ffb9c3ae0aad679f82d8e527b8ab54ec80add30bfd"
+    },
+    {
+      "path": "src/Mod/Part/Gui/ViewProviderPython.h",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/Gui/ViewProviderPython.h",
+      "bytes": 2492,
+      "sha256": "e6c04860fe9215b9142127f12058927546e8920a4257af4f53c042803414de10"
+    },
+    {
+      "path": "src/Mod/Part/App/PartFeature.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/App/PartFeature.cpp",
+      "bytes": 84935,
+      "sha256": "e824dbde7a0d011c87c82f21ed1f5310b8814135623089fd7eec1388edf848c3"
+    },
+    {
+      "path": "src/Mod/TemplatePyMod/FeaturePython.py",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/TemplatePyMod/FeaturePython.py",
+      "bytes": 25514,
+      "sha256": "78a0d38aee39fddef2f90c0bd8803d9ecc1378663e255786c655c9a748648762"
+    },
+    {
+      "path": "src/Gui/ViewProviderFeaturePython.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Gui/ViewProviderFeaturePython.cpp",
+      "bytes": 45514,
+      "sha256": "578bb2d5c359a0ce5b57e3a9561b8e56d1419f5cc922c6474cee7f215c5a9e0f"
+    },
+    {
+      "path": "src/Gui/ViewProviderFeaturePython.h",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Gui/ViewProviderFeaturePython.h",
+      "bytes": 27636,
+      "sha256": "09010e07d88119da67efa2c9e467844d6d72aff06943cf72236913855c9d67d9"
+    },
+    {
+      "path": "src/Mod/Test/TestViewProviderLink.py",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Test/TestViewProviderLink.py",
+      "bytes": 18791,
+      "sha256": "ed51eb614e0e0d6aabe0cff5e4fe4b349b38e5e5c4ff71838c24a947cc920289"
+    },
+    {
+      "path": "src/App/DocumentObject.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/DocumentObject.cpp",
+      "bytes": 65298,
+      "sha256": "c5952938af681e47b40241a9792d3deb2a747aae5f93014afcc73815da62b217"
+    },
+    {
+      "path": "src/App/DocumentObject.h",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/App/DocumentObject.h",
+      "bytes": 57518,
+      "sha256": "12b7b5260b1a40e60817e7c02546a56e9132cdb94a1196080c39aaf1e5282b33"
+    },
+    {
+      "path": "src/Gui/ViewProviderDocumentObject.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Gui/ViewProviderDocumentObject.cpp",
+      "bytes": 30568,
+      "sha256": "3eff7831e828f4ccb97027b21f22264864cbf79978aac054fbc592c8643ab3b8"
+    },
+    {
+      "path": "src/Gui/Document.cpp",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/e140bd89c38a1822d5584348355489cb5515e33a/src/Gui/Document.cpp",
+      "bytes": 111690,
+      "sha256": "46cbafb45f21a82bea479eb7ccbcf0d90de1bf8d73881b1477ac7b62803dd6e5"
+    }
+  ],
+  "activity": "Read-only source/public primary fetch and ZIP/XML parsing only; no product source/docs edits, no GUI/nativejob/solver/pressurequery."
+}

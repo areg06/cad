@@ -106,8 +106,8 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 38 | Select and scope the engine physics | PASS |
 | 39 | Add bounded parameter sweeps | PASS |
 | 40 | Implement constrained design optimization | PASS |
-| 41 | Package for macOS and document upgrades | PENDING |
-| 42 | Audit the integrated application | PENDING |
+| 41 | Package for macOS and document upgrades | PASS |
+| 42 | Audit the integrated application | PASS |
 
 ## Prompt 01 - Bootstrap scope and repository
 
@@ -3703,3 +3703,43 @@ Preserve0.2.1 and prepare0.2.2; fresh final matrix and a registered GUI continua
 will test exports/real rendering/stale/cancel/terminal/assistant. New independent
 native checker will read actual UI pair/STEP and exercise rollback/history/
 checkpoint/recovery/fresh reopen without overwriting UI originals.
+
+42 final **PASS for the bounded local digital/research release gate**. Terra's
+actual installed0.2.2 GUI continuation completed open/fresh SaveAs, STEP/mm,
+binarySTL/3MF exports, visible CPU renders, real terminal marker/cwd/End and
+Codex model-list connection/close without a prompt/design upload. A completed
+preview stayed open across1080mm/revision3 edit and displayed the earlier-revision
+warning; Undo/save restored1040. The redo_pending refusal was an expected guard.
+
+Fresh installed native01 bootstrap/create/reopen PASS: partial-batch rollback,
+Undo/Redo, checkpoint/recovery, fresh SaveAs and subsequent-process reopen;
+independent native and STEP volumes/dimensions agree, UI originals unchanged.
+Actual worker/API renderer cancellation PASS with live owned PID observation,
+fresh absence/no partial accepted result and successful source render unchanged.
+GUI Stop timing attempt remains UNVERIFIED. First cancellation preflight launched
+nothing because normal cache retention had pruned the first render; two retained
+successes are archived. Native plan/hash existed prospectively; a syntax error
+prevented its prelaunch commit, so unchanged plan was committed after execution.
+No source/criteria changed. Raw failures/partial statuses remain preserved.
+
+Final497 tests PASS each runtime44.688/43.902/44.598s;278Python/41macros static
+PASS.3SDK in-process/injected tests and separate actual installed stdio discovery/
+offline errors PASS. Installed ideal-cycle/performance/optimization CLI pilots
+PASS normal1 at0.062/0.055/1.150s; saved replay exact,15analysis optimizer repeats
+1000mm/39.53125000000001W. Ideal-reference pilot clears only that earlier unrun
+check, not a production engine worker. CFD numerical failures remain FAIL.
+
+Original preferences/release, installed193file inventory/source336 exact;
+14recorded owned PIDs freshly absent, strict vendor seal0 after exact unsealed
+single-cache preservation/restoration. Creator UNKNOWN. GUI edit0.726s, retained
+render5.036s; console bootstrap1.137s, cold GUI launch latency unmeasured. Actual
+resource definitions/limits and full evidence are in final acceptance.
+
+Changed: installed runtime paths/source inventory/version metadata, render
+freshness, test classification/contracts, observer/native tooling, local0.2.2
+package/guides, actual tests/manual/native/math/cancel records,338file generated
+archive and final acceptance/scope records. See docs/releases/final-acceptance.md
+and evidence/prompt42-acceptance.json. Advanced engine/aircraft/material/physical
+print data, second-Mac and public licensing/signing remain unresolved. No
+publication/purchase/design upload/manufacturing. Local checkpoint v0.2.2-local.
+**Next eligible number: none;42 is the final playbook prompt.**

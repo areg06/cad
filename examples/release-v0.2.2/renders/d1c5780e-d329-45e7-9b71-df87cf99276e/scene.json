@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "kind": "AeroWorkbench derived render",
+  "job_id": "d1c5780e-d329-45e7-9b71-df87cf99276e",
+  "project_id": "71ae37e7-02c9-4275-9dad-0131853b3ee2",
+  "geometry_revision_id": "7ad4dc7f-2b75-4440-a0f4-f6e7318d134a",
+  "revision_number": 2,
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": true
+  },
+  "format": "glTF2 GLB; meters, right-handed Y-up",
+  "cad_to_gltf": "(X,Z,-Y)*0.001; proper rotation, no mirror",
+  "glb_sha256": "458012085370934dbbbba1dcfee1ca120f20671c78e411fa0938817469e5199a",
+  "parts": [
+    {
+      "id": "a772e684-6a7e-4c20-801d-a8d9702cd71d",
+      "label": "Wing",
+      "native_bounds_mm": [
+        [
+          -200.0000001,
+          -520.0000001,
+          -11.997686796253598
+        ],
+        [
+          1.0000000002301561e-07,
+          520.0000001,
+          11.997686796253598
+        ]
+      ],
+      "mesh_bounds_mm": [
+        [
+          -200.0,
+          -520.0,
+          -11.997686386108398
+        ],
+        [
+          0.0,
+          520.0,
+          11.997686386108398
+        ]
+      ],
+      "mesh_volume_mm3": 2218377.960835518,
+      "native_volume_mm3": 2218377.968726422,
+      "native_to_mesh_maximum_bound_error_mm": 4.1014519958082474e-07,
+      "native_to_mesh_bound_tolerance_mm": 0.2,
+      "native_to_mesh_volume_relative_tolerance": 0.02,
+      "facets": 1088,
+      "node_translation_m": [
+        -0.1,
+        0.0,
+        -0.0
+      ],
+      "rotation_determinant": 1,
+      "appearance": {
+        "rgba": [
+          0.08,
+          0.32,
+          0.7,
+          1.0
+        ],
+        "metallic": 0.15,
+        "roughness": 0.35
+      },
+      "source_brep_sha256": "0c0762a2ccd7a5118d66ae82c6efb900b0b56f169424c4d4122dd8521db218f9"
+    }
+  ],
+  "camera": {
+    "eye_cad_mm": [
+      1200.0,
+      -1800.0,
+      1100.0
+    ],
+    "target_cad_mm": [
+      -80.0,
+      0.0,
+      0.0
+    ],
+    "vertical_fov_deg": 40.0
+  },
+  "settings": {
+    "width": 640,
+    "height": 480,
+    "samples": 16,
+    "seed": 21
+  },
+  "render_device": "CPU",
+  "render_threads": 1,
+  "appearance_is_engineering_material": false,
+  "state": "prepared"
+}

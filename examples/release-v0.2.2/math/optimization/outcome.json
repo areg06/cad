@@ -1,0 +1,464 @@
+{
+  "status": "PASS",
+  "kind": "actual installed mathematical CLI, no native physics",
+  "case": "optimization",
+  "command": [
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/gui-02/user-data/v27-1/Mod/AeroWorkbench/scripts/check_optimization.py",
+    "--directory",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/math/optimization/study",
+    "--manifest",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/gui-02/user-data/v27-1/Mod/AeroWorkbench/examples/release.awb.json",
+    "--template",
+    "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/gui-02/user-data/v27-1/Mod/AeroWorkbench/examples/analytic-aircraft.json"
+  ],
+  "module": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/gui-02/user-data/v27-1/Mod/AeroWorkbench/src/aeroworkbench/__init__.py",
+  "monitor": {
+    "status": "executed_not_yet_numerically_validated",
+    "pid": 8069,
+    "exit_code": 0,
+    "max_sampled_rss_bytes": 28196864,
+    "max_sampled_footprint_bytes": 16335280,
+    "pressure_flags_seen": [
+      1
+    ],
+    "memory_stop_threshold_bytes": 268435456,
+    "memory_hard_cap": false,
+    "pressure_monitor": "Darwin sysctl dispatch flag",
+    "group": "inherits worker supervisor group",
+    "process_child_lifetime_max_rss_bytes": 28295168,
+    "peak_basis": "process-wide child maximum; one solver child per production worker",
+    "elapsed_s": 1.1495084170019254,
+    "log_bytes": 13105
+  },
+  "workspace_bytes": 688683,
+  "workspace_limit_bytes": 16777216,
+  "result": {
+    "actual_analysis_attempts": 15,
+    "actual_elapsed_s": 1.0491847079247236,
+    "assumption": "Assigned analytic coefficients; no new aero polar/native BREP",
+    "claim": "best feasible evaluated candidate only",
+    "continuous_or_global_optimum_established": false,
+    "design_variable": {
+      "candidates": [
+        800,
+        850,
+        900,
+        950,
+        1000,
+        1050,
+        1100,
+        1150,
+        1200,
+        1250,
+        1300
+      ],
+      "lower": 800,
+      "name": "span",
+      "unit": "mm",
+      "upper": 1300
+    },
+    "elapsed_s": 0.0021496249828487635,
+    "evaluations": 11,
+    "implementation_sha256": {
+      "scripts/check_optimization.py": "fc852a3ade758b0dd685c0c7ab6c8c891e60047902fc5794a6cb4385b3d517b8",
+      "scripts/check_performance.py": "38b747a9a78abb392844491df9adcde17719b788e54e055e07b87282e827e230",
+      "scripts/check_span_sweep.py": "ce973e9d584148e8786bd5b5a2a98b257cad4a56969db704ebcd7d5ca73919c1",
+      "src/aeroworkbench/adapters/design_optimization.py": "61321407583fa3a289017ded8e4640af6ac985416da6f31374370c5f94046bfb",
+      "src/aeroworkbench/adapters/job_store.py": "4a1ab914078a7a98d12863f85dbf75581cc581b96d8d62be8926f32d1cc19957",
+      "src/aeroworkbench/adapters/preliminary_study.py": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c",
+      "src/aeroworkbench/adapters/sidecar.py": "8df2a5c8931636e21128306450d6d3f8a61f99720281ed36ad8f39f52d3511a3",
+      "src/aeroworkbench/adapters/span_sweep.py": "aa17617c1492d1bcc2c9b53f47d606646f7ca097b20265201462d65a00948078",
+      "src/aeroworkbench/domain/aerodynamics.py": "1023ddae2c935148f664be2334952b7c946cae95502e4cb2896ea8c4f78374c5",
+      "src/aeroworkbench/domain/frames.py": "594c749597b75b315521452852b8a00116b144b7482e0a13cea5d6b7cfa3ad98",
+      "src/aeroworkbench/domain/jobs.py": "3d8d8da0388e6dec8ae6210d79d4317dc76ca321c971ee394dad90e559070005",
+      "src/aeroworkbench/domain/manifest.py": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d",
+      "src/aeroworkbench/domain/model.py": "ed51050da0c02a4a23664390d062293daa5fa09c68452bb0bbcd79fd7f4f262d",
+      "src/aeroworkbench/domain/optimization.py": "4359c21b9d3b13fb1bc31d59dcfdd5cd7c69b834154544755c7104ec4c3045ca",
+      "src/aeroworkbench/domain/performance.py": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1",
+      "src/aeroworkbench/domain/sweeps.py": "f12b7c11966e902d43aba4efbffb1db2bf267554be8856dbbddfed75ea04b2a3",
+      "src/aeroworkbench/domain/units.py": "9a4bc525d9f6378e523fd3f6cec4a93a033b32c5e5f1d040789c2d868a55aa5d",
+      "src/aeroworkbench/domain/validation.py": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8",
+      "src/aeroworkbench/domain/wing.py": "b87848f5e17816410fffea416ac02dbe19735a43d1d27b39fe1bdc7b10704d54"
+    },
+    "independent_evaluation": {
+      "analytic_continuous_area_comparison_m2": "0.15811388300841896659994467722163592668597775696626",
+      "comparison_passed": true,
+      "decimal50_power_W": "39.53125",
+      "shaft_power_W": 39.53125000000001
+    },
+    "method": "stdlib.constrained_discrete_enumeration/1",
+    "objective_direction": "minimize",
+    "objective_unit": "W",
+    "physical_validation": "not_validated",
+    "points": [
+      {
+        "feasible": false,
+        "margins": {
+          "available_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 59.5859375
+          },
+          "propulsion_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 259.5859375
+          },
+          "required_lift": {
+            "arithmetic_tolerance": 1e-09,
+            "unit": "N",
+            "value": 0.0
+          },
+          "wing_loading": {
+            "arithmetic_tolerance": 0,
+            "unit": "N/m^2",
+            "value": -25.3125
+          }
+        },
+        "objective": 40.4140625,
+        "objective_unit": "W",
+        "provenance": "95c8c651a90ca0bf09eb296f96a817b7b4c3f0d6d94bce5d1caba6accbca0a53",
+        "status": "EVALUATED",
+        "value": 800
+      },
+      {
+        "feasible": false,
+        "margins": {
+          "available_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 60.022058823529406
+          },
+          "propulsion_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 260.0220588235294
+          },
+          "required_lift": {
+            "arithmetic_tolerance": 1e-09,
+            "unit": "N",
+            "value": 0.0
+          },
+          "wing_loading": {
+            "arithmetic_tolerance": 0,
+            "unit": "N/m^2",
+            "value": -13.823529411764696
+          }
+        },
+        "objective": 39.977941176470594,
+        "objective_unit": "W",
+        "provenance": "8f95b066aefe7cfbc2f09bf58b16b50d383d1a4d6e5cae2c7ea4f32039d853c8",
+        "status": "EVALUATED",
+        "value": 850
+      },
+      {
+        "feasible": false,
+        "margins": {
+          "available_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 60.298611111111114
+          },
+          "propulsion_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 260.2986111111111
+          },
+          "required_lift": {
+            "arithmetic_tolerance": 1e-09,
+            "unit": "N",
+            "value": 0.0
+          },
+          "wing_loading": {
+            "arithmetic_tolerance": 0,
+            "unit": "N/m^2",
+            "value": -3.6111111111111143
+          }
+        },
+        "objective": 39.701388888888886,
+        "objective_unit": "W",
+        "provenance": "11e4c547527bb9bdf042fff026b8d36f1893c7c5f1729ce399f5987a793fc091",
+        "status": "EVALUATED",
+        "value": 900
+      },
+      {
+        "feasible": true,
+        "margins": {
+          "available_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 60.440789473684205
+          },
+          "propulsion_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 260.4407894736842
+          },
+          "required_lift": {
+            "arithmetic_tolerance": 1e-09,
+            "unit": "N",
+            "value": 0.0
+          },
+          "wing_loading": {
+            "arithmetic_tolerance": 0,
+            "unit": "N/m^2",
+            "value": 5.526315789473671
+          }
+        },
+        "objective": 39.559210526315795,
+        "objective_unit": "W",
+        "provenance": "fceb95279a0616ff6cf0013d577bf4ebc6d2bf0d75913685b65fff111d85243f",
+        "status": "EVALUATED",
+        "value": 950
+      },
+      {
+        "feasible": true,
+        "margins": {
+          "available_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 60.46874999999999
+          },
+          "propulsion_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 260.46875
+          },
+          "required_lift": {
+            "arithmetic_tolerance": 1e-09,
+            "unit": "N",
+            "value": 0.0
+          },
+          "wing_loading": {
+            "arithmetic_tolerance": 0,
+            "unit": "N/m^2",
+            "value": 13.75
+          }
+        },
+        "objective": 39.53125000000001,
+        "objective_unit": "W",
+        "provenance": "1013b3229c993833f23004618a2bb8ab089e87cec97605af4c8faf71a79d649d",
+        "status": "EVALUATED",
+        "value": 1000
+      },
+      {
+        "feasible": true,
+        "margins": {
+          "available_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 60.398809523809526
+          },
+          "propulsion_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 260.3988095238095
+          },
+          "required_lift": {
+            "arithmetic_tolerance": 1e-09,
+            "unit": "N",
+            "value": 0.0
+          },
+          "wing_loading": {
+            "arithmetic_tolerance": 0,
+            "unit": "N/m^2",
+            "value": 21.190476190476204
+          }
+        },
+        "objective": 39.601190476190474,
+        "objective_unit": "W",
+        "provenance": "bf48e8309c4b886430ff8e64408d856ac367a3a2ba1880b908da004231048e65",
+        "status": "EVALUATED",
+        "value": 1050
+      },
+      {
+        "feasible": true,
+        "margins": {
+          "available_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 60.24431818181819
+          },
+          "propulsion_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 260.2443181818182
+          },
+          "required_lift": {
+            "arithmetic_tolerance": 1e-09,
+            "unit": "N",
+            "value": 3.552713678800501e-15
+          },
+          "wing_loading": {
+            "arithmetic_tolerance": 0,
+            "unit": "N/m^2",
+            "value": 27.95454545454544
+          }
+        },
+        "objective": 39.75568181818181,
+        "objective_unit": "W",
+        "provenance": "abb8e127ef0f49454a7795a6f9e9b6ef2ef2b61d1f92f7e3b831138c70ddfda6",
+        "status": "EVALUATED",
+        "value": 1100
+      },
+      {
+        "feasible": true,
+        "margins": {
+          "available_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 60.016304347826086
+          },
+          "propulsion_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 260.01630434782606
+          },
+          "required_lift": {
+            "arithmetic_tolerance": 1e-09,
+            "unit": "N",
+            "value": 0.0
+          },
+          "wing_loading": {
+            "arithmetic_tolerance": 0,
+            "unit": "N/m^2",
+            "value": 34.13043478260869
+          }
+        },
+        "objective": 39.983695652173914,
+        "objective_unit": "W",
+        "provenance": "77d42655ee84a35cf8508afd68780e0b6d9000ce53bd76fabbb943e01ff0b5c9",
+        "status": "EVALUATED",
+        "value": 1150
+      },
+      {
+        "feasible": true,
+        "margins": {
+          "available_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 59.723958333333336
+          },
+          "propulsion_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 259.7239583333333
+          },
+          "required_lift": {
+            "arithmetic_tolerance": 1e-09,
+            "unit": "N",
+            "value": 0.0
+          },
+          "wing_loading": {
+            "arithmetic_tolerance": 0,
+            "unit": "N/m^2",
+            "value": 39.79166666666666
+          }
+        },
+        "objective": 40.276041666666664,
+        "objective_unit": "W",
+        "provenance": "9faa6d0d68a1874d1b2451e3e29dc703d7cb0bdf1f1c0c97e6252dabaf211372",
+        "status": "EVALUATED",
+        "value": 1200
+      },
+      {
+        "feasible": true,
+        "margins": {
+          "available_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 59.375
+          },
+          "propulsion_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 259.375
+          },
+          "required_lift": {
+            "arithmetic_tolerance": 1e-09,
+            "unit": "N",
+            "value": 0.0
+          },
+          "wing_loading": {
+            "arithmetic_tolerance": 0,
+            "unit": "N/m^2",
+            "value": 45.0
+          }
+        },
+        "objective": 40.625,
+        "objective_unit": "W",
+        "provenance": "aecb8947eb7db31d0b05c718467cd4fc051258ff5861348b672b727cfc83bc1f",
+        "status": "EVALUATED",
+        "value": 1250
+      },
+      {
+        "feasible": true,
+        "margins": {
+          "available_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 58.97596153846154
+          },
+          "propulsion_power": {
+            "arithmetic_tolerance": 0,
+            "unit": "W",
+            "value": 258.97596153846155
+          },
+          "required_lift": {
+            "arithmetic_tolerance": 1e-09,
+            "unit": "N",
+            "value": 0.0
+          },
+          "wing_loading": {
+            "arithmetic_tolerance": 0,
+            "unit": "N/m^2",
+            "value": 49.80769230769231
+          }
+        },
+        "objective": 41.02403846153846,
+        "objective_unit": "W",
+        "provenance": "5bd176f294166aa501033dad672a301a6d74c357d344eb5d92fc00e20226bf5f",
+        "status": "EVALUATED",
+        "value": 1300
+      }
+    ],
+    "selected": {
+      "feasible": true,
+      "margins": {
+        "available_power": {
+          "arithmetic_tolerance": 0,
+          "unit": "W",
+          "value": 60.46874999999999
+        },
+        "propulsion_power": {
+          "arithmetic_tolerance": 0,
+          "unit": "W",
+          "value": 260.46875
+        },
+        "required_lift": {
+          "arithmetic_tolerance": 1e-09,
+          "unit": "N",
+          "value": 0.0
+        },
+        "wing_loading": {
+          "arithmetic_tolerance": 0,
+          "unit": "N/m^2",
+          "value": 13.75
+        }
+      },
+      "objective": 39.53125000000001,
+      "objective_unit": "W",
+      "provenance": "1013b3229c993833f23004618a2bb8ab089e87cec97605af4c8faf71a79d649d",
+      "status": "EVALUATED",
+      "value": 1000
+    },
+    "selected_candidate_project": "grid/cases/1013b3229c993833f23004618a2bb8ab089e87cec97605af4c8faf71a79d649d/candidate-project.json",
+    "source_geometry_replaced": false,
+    "source_manifest_sha256": "197d1dc4be3ed6abfc0a81a170b9d0c3208662d0754c9d1961d87e9188a3efa3",
+    "status": "GRID_COMPLETE",
+    "verified_grid_context": "0683a579ac284ebe9d24c82ad9b920cb9d752ef814abee459aab65c6a2236c10"
+  },
+  "process_absent": true,
+  "runner_sha256": "443eb8360cc06fa956cca9b1552caae15ae7ec5ef77405f1dc2e740ca213630f",
+  "qualification": "Only sampled direct CLI memory; reaped-child maximum is not combined process-family/OS capacity. Constructed/assigned reference assumptions remain; no real engine, new native candidate BREP or physical qualification."
+}

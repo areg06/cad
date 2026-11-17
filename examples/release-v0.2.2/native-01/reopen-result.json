@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "pid": 8014,
+  "phase": "reopen",
+  "kind": "actual installed native console/API; independent UI-output reads",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "imported_module": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/native-01/user-data/v27-1/Mod/AeroWorkbench/src/aeroworkbench/__init__.py",
+  "startup_memory": {
+    "rss_bytes": 93929472,
+    "physical_footprint_bytes": 42435256,
+    "lifetime_peak_rss_bytes": 93896704,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "fresh_verified_pair_reopen": true,
+  "geometry": {
+    "volume_mm3": 2218377.968726422,
+    "independent_polygon_loft_volume_mm3": 2218377.9687264245,
+    "dimensions_mm": [
+      200.0000002,
+      1040.0000002,
+      23.995373592507196
+    ],
+    "revision": "7ad4dc7f-2b75-4440-a0f4-f6e7318d134a",
+    "component": "a772e684-6a7e-4c20-801d-a8d9702cd71d"
+  },
+  "baseline_memory": {
+    "rss_bytes": 125468672,
+    "physical_footprint_bytes": 68666088,
+    "lifetime_peak_rss_bytes": 125468672,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  }
+}

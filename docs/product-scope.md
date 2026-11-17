@@ -1,5 +1,14 @@
 # Product scope
 
+## Current local checkpoint
+
+Local0.2.2 completes the numbered reviewable-release gates for the bounded digital/
+research capabilities in [final acceptance](releases/final-acceptance.md). It
+preserves individual numerical failures, missing engine/aircraft/material inputs
+and unmeasured physical printing/fit. The external native terminal/MCP runtimes
+are explicit optional installations. No public license, clean second-Mac claim,
+flight/engine qualification or publication is established.
+
 ## First release: playbook prompts 00-22
 
 Create a parameterized wing, edit it manually or through Codex using one command

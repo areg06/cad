@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "kind": "Actual installed0.2.2 mathematical processes, independent saved-study replay and constructed known-answer checks",
+  "cases": {
+    "gas": {
+      "elapsed_s": 0.062051374930888414,
+      "child_lifetime_peak_bytes": 24788992,
+      "workspace_bytes": 1998,
+      "result_sha256": "1662ed0d402610283627d2598957978326697e43d9a0d585337828e1c91b99a4",
+      "source_outcome": "tmp/prompt42/math/gas/outcome.json",
+      "thermal_efficiency": 0.4999999999999999,
+      "net_work_J_kg": 300000.0,
+      "monitored_reference_pilot": "PASS, no engine operating worker"
+    },
+    "performance": {
+      "elapsed_s": 0.054854166926816106,
+      "child_lifetime_peak_bytes": 25640960,
+      "workspace_bytes": 45891,
+      "result_sha256": "1f0631832b85571dbe533c58f32baa640f15b211b12ac84335083d335a3e7aa0",
+      "source_outcome": "tmp/prompt42/math/performance/outcome.json",
+      "saved_replay_exact": true,
+      "independent_reference_power_W": [
+        81.25,
+        275
+      ]
+    },
+    "optimization": {
+      "elapsed_s": 1.1495084170019254,
+      "child_lifetime_peak_bytes": 28295168,
+      "workspace_bytes": 688683,
+      "result_sha256": "968158295f5f5c10fb4cc1b74817db87a97007a5e9d29765cc942ebe25d8710d",
+      "source_outcome": "tmp/prompt42/math/optimization/outcome.json",
+      "span_mm": 1000,
+      "shaft_power_W": 39.53125000000001,
+      "fresh_independent_evaluation": {
+        "analytic_continuous_area_comparison_m2": "0.15811388300841896659994467722163592668597775696626",
+        "comparison_passed": true,
+        "decimal50_power_W": "39.53125",
+        "shaft_power_W": 39.53125000000001
+      },
+      "actual_attempts": 15
+    }
+  },
+  "limitations": [
+    "Constructed ideal reference and assigned analytic coefficients only",
+    "No production engine worker, new native candidate geometry/polars, trim/stall/global optimum or physical validation"
+  ],
+  "memory_qualification": "Direct mathematical process observations/reaped child maxima, not combined-family/whole-system capacity."
+}

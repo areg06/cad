@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "prompt": 42,
+  "status": "PASS",
+  "gate_scope": "Reviewable bounded local digital/research release, explicit failed/unrun/data-blocked branches retained",
+  "recorded_at_utc": "2026-11-17T04:30:55.069761+00:00",
+  "version": "0.2.2",
+  "local_checkpoint_tag": "v0.2.2-local",
+  "production_source_commit": "ed8f59b",
+  "package": {
+    "file": "releases/0.2.2/AeroWorkbench-0.2.2-local.zip",
+    "bytes": 612091,
+    "sha256": "77e1e1564899b4b7f2dd061529e002861cc626bb33ea14d5fe2adbb2def9006c",
+    "payload_files": 193,
+    "reproducible_final_build": true,
+    "license": "UNLICENSED local evaluation, no public redistribution grant"
+  },
+  "tests": {
+    "developer": {
+      "python": "3.13.0",
+      "tests_run": 497,
+      "elapsed_s": 44.68751704192255,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "embedded": {
+      "python": "3.13.18",
+      "tests_run": 497,
+      "elapsed_s": 43.902246625046246,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "worker": {
+      "python": "3.13.0",
+      "tests_run": 497,
+      "elapsed_s": 44.5980896250112,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "static": {
+    "status": "PASS",
+    "kind": "Actual syntax/lint/format/reproducible0.2.2 build/source fence",
+    "python_files": 278,
+    "macros": 41,
+    "grammar": "Python3.10",
+    "source_fence_files": 336,
+    "source_fence": "PASS",
+    "ruff_lint": "PASS",
+    "ruff_format": "PASS",
+    "reproducible_archive_sha256": "77e1e1564899b4b7f2dd061529e002861cc626bb33ea14d5fe2adbb2def9006c",
+    "scope": "src, scripts, tests, freecad; integrations/mcp/server.py additionally Ruff checked"
+  },
+  "manual_GUI": {
+    "01": "Partial actual new wing/edit/undo/redo/save/reopen PASS; pressure2/binding interruption, raw observerCAPTURING retained",
+    "02": "Installed0.2.2 publicOpen/freshSaveAs/3exports/visibleCPUrender/postcompletionstale/Undo-save/terminal/model-list PASS; normalquit captured",
+    "actual_new_remote_model_turn": false,
+    "GUI_Stop": "UNVERIFIED; actual render finished first"
+  },
+  "independent_native": {
+    "status": "PASS",
+    "phases": 3,
+    "fresh_processes": 3,
+    "geometry": {
+      "volume_mm3": 2218377.968726422,
+      "independent_polygon_loft_volume_mm3": 2218377.9687264245,
+      "dimensions_mm": [
+        200.0000002,
+        1040.0000002,
+        23.995373592507196
+      ],
+      "revision": "7ad4dc7f-2b75-4440-a0f4-f6e7318d134a",
+      "component": "a772e684-6a7e-4c20-801d-a8d9702cd71d"
+    },
+    "rollback": true,
+    "undo_redo": true,
+    "checkpoint_recovery": true,
+    "STEP": [
+      {
+        "file": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/gui-02/generated-project/exports/Wing.step",
+        "sha256": "f361590d9172afb1d68201d0370f758a613338afc20d5ca3d883bf680f15615a",
+        "volume_mm3": 2218377.96872591
+      }
+    ],
+    "UI_originals_unchanged": true,
+    "source_unchanged": true,
+    "pressure_seen": [
+      1
+    ]
+  },
+  "installed_math": {
+    "status": "PASS",
+    "kind": "Actual installed0.2.2 mathematical processes, independent saved-study replay and constructed known-answer checks",
+    "cases": {
+      "gas": {
+        "elapsed_s": 0.062051374930888414,
+        "child_lifetime_peak_bytes": 24788992,
+        "workspace_bytes": 1998,
+        "result_sha256": "1662ed0d402610283627d2598957978326697e43d9a0d585337828e1c91b99a4",
+        "source_outcome": "tmp/prompt42/math/gas/outcome.json",
+        "thermal_efficiency": 0.4999999999999999,
+        "net_work_J_kg": 300000.0,
+        "monitored_reference_pilot": "PASS, no engine operating worker"
+      },
+      "performance": {
+        "elapsed_s": 0.054854166926816106,
+        "child_lifetime_peak_bytes": 25640960,
+        "workspace_bytes": 45891,
+        "result_sha256": "1f0631832b85571dbe533c58f32baa640f15b211b12ac84335083d335a3e7aa0",
+        "source_outcome": "tmp/prompt42/math/performance/outcome.json",
+        "saved_replay_exact": true,
+        "independent_reference_power_W": [
+          81.25,
+          275
+        ]
+      },
+      "optimization": {
+        "elapsed_s": 1.1495084170019254,
+        "child_lifetime_peak_bytes": 28295168,
+        "workspace_bytes": 688683,
+        "result_sha256": "968158295f5f5c10fb4cc1b74817db87a97007a5e9d29765cc942ebe25d8710d",
+        "source_outcome": "tmp/prompt42/math/optimization/outcome.json",
+        "span_mm": 1000,
+        "shaft_power_W": 39.53125000000001,
+        "fresh_independent_evaluation": {
+          "analytic_continuous_area_comparison_m2": "0.15811388300841896659994467722163592668597775696626",
+          "comparison_passed": true,
+          "decimal50_power_W": "39.53125",
+          "shaft_power_W": 39.53125000000001
+        },
+        "actual_attempts": 15
+      }
+    },
+    "limitations": [
+      "Constructed ideal reference and assigned analytic coefficients only",
+      "No production engine worker, new native candidate geometry/polars, trim/stall/global optimum or physical validation"
+    ],
+    "memory_qualification": "Direct mathematical process observations/reaped child maxima, not combined-family/whole-system capacity."
+  },
+  "actual_worker_cancellation": "PASS, prompt42-actual-render-cancellation.json; separate from GUI Stop",
+  "historical_inventory_audit": "PASS bytes/sizes, no new solver execution",
+  "retained_actual_failures": [
+    "Reference SU2 longer convergence FAIL",
+    "M6 all four goldens FAIL and long steady residual target FAIL",
+    "Asymptotic CFD refinement estimate refused",
+    "Physical/experimental agreement not established"
+  ],
+  "data_blocked_deferred": [
+    "Real-engine architecture/maps/operating/component/material/life/rotordynamics",
+    "Actual aircraft coefficients/loads/material/qualification",
+    "Actual printer/material/process/physical fit"
+  ],
+  "unrun_limits": [
+    "Clean second Mac",
+    "Cold LaunchServices GUI startup latency",
+    "Public signing/notarization/distribution license",
+    "New42 model-mediated design edit/remote deployment",
+    "General default Qt accessibility stability"
+  ],
+  "resources": {
+    "actual_machine": "Apple M2/8GiB/arm64/macOS26.5",
+    "console_bootstrap_total_s": 1.1365194999380037,
+    "GUI_ready_from_macro_including_deliberate_delay_s": 0.5264909999677911,
+    "GUI_startup_memory": {
+      "rss_bytes": 345653248,
+      "physical_footprint_bytes": 385303752,
+      "lifetime_peak_rss_bytes": 345653248,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": false
+    },
+    "GUI_observed_max_rss_bytes": 747290624,
+    "GUI_lifetime_peak_rss_bytes": 755990528,
+    "GUI_last_point_footprint_bytes": 833586928,
+    "qualification": "No combined-family/OS cap, large model capacity or leak-free-session guarantee; native/worker cohorts normal1, GUI01 warning2 stopped model work"
+  },
+  "artifact_archive": {
+    "path": "examples/release-v0.2.2",
+    "files_including_inventory": 338,
+    "bytes_excluding_inventory": 6145562,
+    "inventory_sha256": "f68152f24d1e0ecddd46d49f2c36fb8bdfe96bbdea2c977544884e5e35694110",
+    "private_configs_auth_vendor_bytecode_excluded": true,
+    "first_render_cache": "Pruned normally before archive; two retained successful jobs preserved"
+  },
+  "preservation": {
+    "owned_pids_absent": 14,
+    "preferences_release_exact": true,
+    "installed_inventory_exact": true,
+    "source_fence_files_exact": 336,
+    "strict_vendor_seal": 0,
+    "restoration": "Only precisely listed unsealed ASCII additions preserved outside closed host and removed, creatorUNKNOWN"
+  },
+  "physical_validation": "not_validated",
+  "external_publication_purchase_design_upload_manufacturing": false,
+  "evidence_sha256": {
+    "docs/evidence/prompt42-actual-render-cancellation.json": "d13a7bfb9542cadf5d933dcc18257b2c5cd265d2c22c48636c090a32413140fd",
+    "docs/evidence/prompt42-cancellation-preflight-initial.json": "3d41b4507445b054985af3f1531e4ca0abe31791ad666486765e5c3b20da4d1e",
+    "docs/evidence/prompt42-code-audit-final.json": "fb2f986c1c2ef83f731629fa6d0aa68a64342bd5cb68bb48fb3bb2b558663388",
+    "docs/evidence/prompt42-code-audit-initial.json": "89703d57de56bc01813d18befe695c2a70cac4a0e2b8278e5fd561d00e1af822",
+    "docs/evidence/prompt42-core-developer.json": "6f667d2435d3d69f52eacfb0ac457aaf477af47a595ab3f970039175e7ef0b25",
+    "docs/evidence/prompt42-core-embedded.json": "058c496016fea2e538f2b21a2e213817ee13436f212f743c92c05be9cec629e6",
+    "docs/evidence/prompt42-core-worker.json": "d5d5e7e26b276c13dc6c237e3b813d979a43502faf5d520d27dad7acfa287f13",
+    "docs/evidence/prompt42-final-core-developer.json": "4a58fb1a6c30350082c50361f4585ef2dc84ceac94cc2dd1ebea82332792e09b",
+    "docs/evidence/prompt42-final-core-embedded.json": "7033e2dc94af3cade381bc6ea9d48fc0130fbf87d178089c0e8fbc816a679145",
+    "docs/evidence/prompt42-final-core-worker.json": "3547a00853b4425c8c387120d05ed2fc7b754b9397594aff3344282ad15cf280",
+    "docs/evidence/prompt42-final-preservation.json": "0f226dcf8bf05849f85a741e0c5894d2aa096f37d4126aadc8b4b59eca991779",
+    "docs/evidence/prompt42-final-static.json": "7141c2f3b1e201940442495690f133ca2942a71d7502d84d6d3cde2fb4955c29",
+    "docs/evidence/prompt42-gui01-vendor-restoration.json": "a5c68b4b041827547a8398a8f96f32a84bd8fe358723804043f5caa8f0e82961",
+    "docs/evidence/prompt42-gui02-vendor-restoration.json": "8ef47e5b2a421a3a73b056f3b6563f1c28f272cc25cfb3152bcb37a5a983512f",
+    "docs/evidence/prompt42-historical-inventory-audit.json": "91ae336fc7c4e161956c297369a6348b8ceb65d627e77586125a07b96aab2744",
+    "docs/evidence/prompt42-independent-exports.json": "835258f8d08ed727cedd8dad32c547a444f9936a8f7cdf257c490df5463c1c8a",
+    "docs/evidence/prompt42-installed-MCP-stdio.json": "8d4ca30ae32be13b9ea740ca2c2e6286ccf7ac04abf1a4dfd5228d513bd65bb6",
+    "docs/evidence/prompt42-installed-math.json": "afe6d0733e3cdf7dc9301bdd4475c1bf2fe6e79e7856f7ba84f2e994b711a65a",
+    "docs/evidence/prompt42-manual-controls-02.json": "a9f229769450126742f31301568c0f24c3249eebe7e18d8c2d16b75a60f8ee96",
+    "docs/evidence/prompt42-manual-controls.json": "d7bf6946c05198f1dcbcc54d3ae6b191187764a3c7cfb50ab491c19f5dce14ef",
+    "docs/evidence/prompt42-pre-GUI-initial.json": "9b385f00aa815acbf7385e6904e16e8923632710f8153fcbc8ffa8ca64ce8c7e",
+    "docs/evidence/prompt42-pre-GUI.json": "dca859b4c492c5869e7f0bee9441bff5a5e6e967fccc91280b8da56b6d11358c",
+    "docs/evidence/prompt42-runtime-identity.json": "7a08613ac36f7596d4c5daca856cceeca876ef2b2524eaeb945df58a2d6250e7",
+    "docs/releases/final-acceptance.md": "a6e64a993eac7e5adb04617f4178768b130a563185520c235aa8c6622ad2130b",
+    "docs/assets/prompt42-render.png": "d0708ffb4b26cf8dbe79ac07e2e152a48d5d7a4f62146c35f3e6d1b93745090e",
+    "benchmarks/final-release/gui-plan-01.json": "74d78016476771f51d590c272619ff40766fb0de8bb0727ae9377b3de61e7705",
+    "benchmarks/final-release/gui-plan-02.json": "eb5cfcb628851ae4a94bd45a39a46531e9051d7afbcaffc4e9dd053547115037",
+    "benchmarks/final-release/native-plan-01/execution-plan.json": "63a110a456a07ae8bb9ce10d27512493fc8cb47c24207baaacfbf8e2a73d988f",
+    "benchmarks/final-release/worker-protocol.json": "a3ef3782b36361b9edddb831873b692cd493b6e07953d79dc117c93e36157643",
+    "releases/0.2.2/AeroWorkbench-0.2.2-local.zip": "77e1e1564899b4b7f2dd061529e002861cc626bb33ea14d5fe2adbb2def9006c",
+    "releases/0.2.2/payload-inventory.json": "1435f59c95fe7ca493db36b91fb4b9ca16261e1a60d3270b3cb9152427c02a5d",
+    "examples/release-v0.2.2/inventory.json": "f68152f24d1e0ecddd46d49f2c36fb8bdfe96bbdea2c977544884e5e35694110"
+  },
+  "next_eligible_prompt": null
+}

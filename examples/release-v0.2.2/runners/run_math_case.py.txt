@@ -1,0 +1,68 @@
+"""Actual installed mathematical CLI, one monitored case per fresh parent."""
+import fcntl
+import hashlib
+import json
+import math
+import os
+import resource
+import shutil
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[2]
+addon = root / "tmp/prompt42/gui-02/user-data/v27-1/Mod/AeroWorkbench"
+sys.path.insert(0, str(addon / "src"))
+import aeroworkbench
+from aeroworkbench.adapters.simulation_process import memory_pressure_flag, run_monitored
+
+assert Path(aeroworkbench.__file__).resolve().is_relative_to(addon)
+assert aeroworkbench.__version__ == "0.2.2"
+name = sys.argv[1]
+work = root / "tmp/prompt42/math" / name
+study = work / "study"
+commands = {
+    "gas": ["check_gas_turbine.py", "--inputs", str(addon / "examples/ideal-brayton.json")],
+    "performance": ["check_performance.py", "evaluate", "--inputs",
+                    str(addon / "examples/analytic-aircraft.json"), "--directory", str(study)],
+    "optimization": ["check_optimization.py", "--directory", str(study), "--manifest",
+                     str(addon / "examples/release.awb.json"), "--template",
+                     str(addon / "examples/analytic-aircraft.json")],
+}
+args = commands[name]
+args[0] = str(addon / "scripts" / args[0])
+work.mkdir(parents=True, exist_ok=False)
+with (root / "tmp/prompt32/native-heavy.lock").open("a+b") as lease:
+    fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    assert memory_pressure_flag() == 1 and shutil.disk_usage(work).free > 512 * 1024**2
+    assert resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss == 0
+    metrics = run_monitored([sys.executable, "-I", "-B", *args], work, 30, 256 * 1024**2)
+    result = json.loads((work / "solver.log").read_text())
+    if name == "gas":
+        assert math.isclose(result["thermal_efficiency"], .5, abs_tol=1e-12)
+        assert math.isclose(result["net_work_output_J_kg"], 300000, rel_tol=1e-10, abs_tol=1e-6)
+        assert not result["operating_limits_established"]
+    if name == "optimization":
+        assert result["status"] == "GRID_COMPLETE"
+        assert result["selected"]["value"] == 1000
+        assert abs(result["selected"]["objective"] - 39.53125) < 1e-12
+        assert not result["source_geometry_replaced"]
+    size = sum(p.stat().st_size for p in work.rglob("*") if p.is_file())
+    limit = (16 if name == "optimization" else 8) * 1024**2
+    assert size < limit and memory_pressure_flag() == 1
+    # Reaped mathematical CLI cannot own a lingering direct process.
+    try:
+        os.kill(metrics["pid"], 0)
+    except ProcessLookupError:
+        pass
+    else:
+        raise AssertionError("Owned mathematical process still exists")
+    report = {"status": "PASS", "kind": "actual installed mathematical CLI, no native physics",
+              "case": name, "command": args, "module": aeroworkbench.__file__,
+              "monitor": metrics, "workspace_bytes": size, "workspace_limit_bytes": limit,
+              "result": result, "process_absent": True,
+              "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              "qualification": "Only sampled direct CLI memory; reaped-child maximum is not combined process-family/OS capacity. Constructed/assigned reference assumptions remain; no real engine, new native candidate BREP or physical qualification."}
+    (work / "outcome.json").write_text(json.dumps(report, indent=2)+"\n")
+    print(json.dumps({"case": name, "status": "PASS", "elapsed_s": metrics["elapsed_s"],
+                      "child_peak_bytes": metrics["process_child_lifetime_max_rss_bytes"],
+                      "workspace_bytes": size}))

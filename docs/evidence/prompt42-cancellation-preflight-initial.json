@@ -1,0 +1,7 @@
+{
+  "status": "FAIL_BEFORE_LAUNCH",
+  "native_launched": false,
+  "error": "FileNotFoundError for first GUI render source pruned by normal two-job render retention before this check",
+  "correction": "Use retained actual5.0358s successful job d1c5780e-d329-45e7-9b71-df87cf99276e; preserve its input/output hashes before cancellation",
+  "qualification": "No cancellation/process attempt occurred; first displayed PNG was visually reviewed earlier but no longer retained by cache. No original source CAD lost."
+}

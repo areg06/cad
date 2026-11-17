@@ -1,0 +1,226 @@
+"""Observe actual installed-addon UI actions without generating their geometry."""
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import json
+import os
+import subprocess
+import time
+import traceback
+from collections import deque
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+import FreeCAD as App
+
+work = Path(os.environ["AWB_WORK_DIR"])
+installed = Path(os.environ["AWB_INSTALLED_ROOT"]).resolve()
+import aeroworkbench
+
+assert aeroworkbench.__version__ == "0.2.1"
+assert Path(aeroworkbench.__file__).resolve().is_relative_to(installed)
+assert Path(App.getUserAppDataDir()).resolve() == installed.parent.parent
+assert sys._awb_bytecode_hook == "assembly_launch_v1" and sys.dont_write_bytecode
+from aeroworkbench.adapters.freecad import (
+    assistant_panel,
+    bridge,
+    execution,
+    print_panel,
+    render_panel,
+    terminal_panel,
+)
+from aeroworkbench.adapters.freecad.host import diagnostics
+from aeroworkbench.adapters.process_metrics import own_process_memory
+from aeroworkbench.commands.inspection import Dispatcher, GetProjectState
+
+started = time.monotonic()
+calls = deque(maxlen=256)
+states = deque(maxlen=64)
+children = {}
+report = {
+    "status": "CAPTURING",
+    "kind": "actual installed0.2.1 UI observation; no geometry-generation observer",
+    "version": aeroworkbench.__version__,
+    "imported_module": aeroworkbench.__file__,
+    "user_data": App.getUserAppDataDir(),
+    "terminal_shell_pids": [],
+    "terminal_marker_seen": False,
+    "pid": os.getpid(),
+    "host": diagnostics(),
+    "memory": [],
+    "completed_turns": [],
+}
+original_execute = Dispatcher.execute
+last_revision = None
+polling = False
+timer = QtCore.QTimer(Gui.getMainWindow())
+timer.setInterval(500)
+
+
+def audit(self, request):
+    command_started = time.monotonic()
+    result = original_execute(self, request)
+    name = type(request).__name__
+    if name not in ("GetProjectState", "InspectSelection"):
+        calls.append(
+            {
+                "elapsed_s": time.monotonic() - started,
+                "request": name,
+                "command_elapsed_s": time.monotonic() - command_started,
+                "expected_revision": getattr(request, "expected_revision", None),
+                "result": result.to_dict(),
+            }
+        )
+    return result
+
+
+Dispatcher.execute = audit
+
+
+def descendants():
+    output = subprocess.run(
+        ["ps", "-axo", "pid=,ppid=,comm="], capture_output=True, text=True, check=True
+    ).stdout
+    table = {}
+    for line in output.splitlines():
+        parts = line.split(None, 2)
+        if len(parts) == 3:
+            table[int(parts[0])] = (int(parts[1]), Path(parts[2]).name)
+    pending = {os.getpid()}
+    while pending:
+        new = {
+            pid
+            for pid, (parent, name) in table.items()
+            if parent in pending and pid != os.getpid()
+        }
+        for pid in new:
+            if table[pid][1] != "ps":
+                children[str(pid)] = {"pid": pid, "executable": table[pid][1]}
+        pending = new
+
+
+def write():
+    report["commands"] = list(calls)
+    report["states"] = list(states)
+    report["owned_descendants_seen"] = list(children.values())
+    report["documents_now"] = list(App.listDocuments())
+    (work / "ui-result.json").write_text(
+        json.dumps(report, indent=2, allow_nan=False) + "\n"
+    )
+
+
+def poll():
+    global polling, last_revision
+    if (
+        polling
+        or execution._COMMANDS.locked()
+        or (bridge._controller is not None and bridge._controller.pumping)
+    ):
+        return
+    polling = True
+    try:
+        # Inspect through the original command path; don't fill the audit with its own polling.
+        from aeroworkbench.adapters.freecad.service import create_dispatcher
+
+        state = original_execute(create_dispatcher(), GetProjectState())
+        if state.status == "ok":
+            key = (
+                id(App.ActiveDocument),
+                state.data.revision.id,
+                App.ActiveDocument.FileName,
+            )
+            if key != last_revision:
+                last_revision = key
+                states.append(
+                    {
+                        "elapsed_s": time.monotonic() - started,
+                        "state": state.to_dict(),
+                        "filename": App.ActiveDocument.FileName,
+                    }
+                )
+        panel = assistant_panel._panel
+        if panel is not None:
+            report["actual_assistant_tool_results"] = list(panel.live_tools)
+            if (
+                panel.turn_id
+                and not panel.running
+                and not any(
+                    t["turn_id"] == panel.turn_id for t in report["completed_turns"]
+                )
+            ):
+                report["completed_turns"].append(
+                    {"turn_id": panel.turn_id, "outcome": panel.last_outcome}
+                )
+            report["assistant_running"] = panel.running
+            report["assistant_connected"] = panel.connected
+        terminal = terminal_panel._panel
+        if terminal is not None:
+            report["terminal"] = {
+                "directory": str(terminal.directory),
+                "pid": terminal.terminal.value("pid")
+                if terminal.terminal is not None
+                else None,
+                "status": terminal.status.text(),
+            }
+        if terminal is not None and terminal.terminal is not None:
+            pid = terminal.terminal.value("pid")
+            if pid > 0 and pid not in report["terminal_shell_pids"]:
+                report["terminal_shell_pids"].append(pid)
+            if pid > 0:
+                report["terminal_marker_seen"] = report["terminal_marker_seen"] or (
+                    "AWB42_TERMINAL_OK" in terminal.terminal.history()
+                )
+        if panel is not None and panel.connected:
+            report["assistant_connected_observed"] = True
+        if print_panel.last_result is not None:
+            report["print_set"] = print_panel.last_result.to_dict()
+        if render_panel.last_scene is not None:
+            report["render_scene"] = render_panel.last_scene.to_dict()
+        if render_panel.last_render is not None:
+            report["render"] = render_panel.last_render
+        memory = {"elapsed_s": time.monotonic() - started, **own_process_memory()}
+        report["last_memory"] = memory
+        report["observed_max_rss_bytes"] = max(
+            report.get("observed_max_rss_bytes", 0), memory["rss_bytes"]
+        )
+        if len(report["memory"]) < 400:
+            report["memory"].append(memory)
+        descendants()
+        write()
+    except Exception:
+        report["capture_error"] = traceback.format_exc()
+        write()
+    finally:
+        polling = False
+
+
+def ending():
+    timer.stop()
+    report["native_about_to_quit_observed"] = True
+    report["bridge_endpoint_present_at_quit"] = (
+        Path(App.getUserAppDataDir()) / "AeroWorkbench/bridge/endpoint.json"
+    ).exists()
+    report["status"] = "CAPTURED"
+    write()
+
+
+def begin():
+    Gui.activateWorkbench("AeroWorkbench")
+    report["workbench_ready_elapsed_s"] = time.monotonic() - started
+    assert not App.listDocuments(), "Release audit must begin without a document"
+    (work / "generated-project").mkdir()
+    report["startup_memory"] = own_process_memory()
+    report["startup_document_count"] = 0
+    timer.start()
+    (work / "ready").write_text(
+        "Terra must create the baseline wing through the actual UI"
+    )
+
+
+timer.timeout.connect(poll)
+QtCore.QCoreApplication.instance().aboutToQuit.connect(ending)
+QtCore.QTimer.singleShot(500, begin)

@@ -1,0 +1,66 @@
+{
+  "native_filename": "final.FCStd",
+  "native_sha256": "d1ca6897df1ef907365a04bdef91b16e10f23a834d3f1e05bf0a817482bd6826",
+  "objects": [
+    {
+      "dimensions_mm": [
+        200.0000002,
+        1040.0000002,
+        23.995373592507196
+      ],
+      "id": "a772e684-6a7e-4c20-801d-a8d9702cd71d",
+      "native_name": "Wing",
+      "native_type": "Part::FeaturePython",
+      "volume_mm3": 2218377.968726422
+    }
+  ],
+  "project": {
+    "analyses": [],
+    "frames": {
+      "aircraft": "aircraft_frd",
+      "cad": "cad_flu"
+    },
+    "geometry": {
+      "components": [
+        {
+          "id": "a772e684-6a7e-4c20-801d-a8d9702cd71d",
+          "name": "Wing",
+          "parameters": {
+            "airfoil": "0012",
+            "dihedral_deg": 0.0,
+            "root_chord_mm": 200.0,
+            "sweep_deg": 0.0,
+            "tip_chord_mm": 120.0,
+            "total_span_mm": 1040.0,
+            "twist_deg": 0.0
+          },
+          "transform": {
+            "pitch_deg": 0.0,
+            "roll_deg": 0.0,
+            "translation_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_deg": 0.0
+          }
+        }
+      ],
+      "id": "7ad4dc7f-2b75-4440-a0f4-f6e7318d134a",
+      "number": 2
+    },
+    "id": "71ae37e7-02c9-4275-9dad-0131853b3ee2",
+    "name": "AeroWorkbenchWing",
+    "schema_version": 2,
+    "units": {
+      "angle": "deg",
+      "length": "mm"
+    },
+    "view": {
+      "display_mode": "shaded",
+      "zoom": 1.0
+    }
+  },
+  "references": [],
+  "schema_version": 1
+}

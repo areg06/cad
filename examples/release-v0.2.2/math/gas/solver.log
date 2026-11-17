@@ -1,0 +1,49 @@
+{
+  "compressor_work_input_J_kg": 299999.9999999999,
+  "heat_added_J_kg": 600000.0000000001,
+  "heat_rejected_J_kg": 300000.0000000001,
+  "input_sha256": "8f894769255d493c3358dcfa8ab21f1c6d3873d4ea3a507944fbfac92e21cf00",
+  "kind": "ideal_cycle_mathematical_prediction",
+  "limitations": [
+    "Calorically perfect ideal power cycle; no real-engine qualification.",
+    "Abstract states; no aircraft station/static-to-total mapping.",
+    "No component maps, combustion, losses, cooling, nozzle or thrust.",
+    "No material ratings, life, rotor dynamics or hardware limits."
+  ],
+  "method": "gas_turbine.ideal_brayton_constant_cp/1",
+  "net_work_output_J_kg": 300000.0,
+  "operating_limits_established": false,
+  "physical_validation": "not_validated",
+  "schema_version": 1,
+  "states": [
+    {
+      "pressure_Pa": 100000,
+      "station": 1,
+      "temperature_K": 300
+    },
+    {
+      "pressure_Pa": 1131370.8498984762,
+      "station": 2,
+      "temperature_K": 599.9999999999999
+    },
+    {
+      "pressure_Pa": 1131370.8498984762,
+      "station": 3,
+      "temperature_K": 1200
+    },
+    {
+      "pressure_Pa": 100000,
+      "station": 4,
+      "temperature_K": 600.0000000000001
+    }
+  ],
+  "thermal_efficiency": 0.4999999999999999,
+  "turbine_work_output_J_kg": 599999.9999999999,
+  "units": {
+    "pressure": "Pa",
+    "ratio": "1",
+    "specific_energy": "J/kg",
+    "specific_heat": "J/(kg*K)",
+    "temperature": "K"
+  }
+}

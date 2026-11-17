@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "kind": "actual installed production Blender worker/API cancellation",
+  "directory": "tmp/prompt42/cancellation/4548253d-e70f-44d1-bb8b-4311c3d831ae",
+  "phase": {
+    "phase": "rendering",
+    "pid": 8107
+  },
+  "owned_process_live_at_cancel": true,
+  "process_parent_is_caller": true,
+  "sample_before_cancel": {
+    "rss_bytes": 211402752,
+    "footprint_bytes": 114115544
+  },
+  "elapsed_s": 1.770229542045854,
+  "reply": {
+    "error": "Blender check cancelled"
+  },
+  "fresh_process_and_group_absent": [
+    {
+      "command": [
+        "/bin/ps",
+        "-p",
+        "8107",
+        "-o",
+        "pid="
+      ],
+      "exit_code": 1
+    },
+    {
+      "command": [
+        "/usr/bin/pgrep",
+        "-g",
+        "8107"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "partial_image_and_accepted_worker_result_absent": true,
+  "original_successful_render_unchanged": {
+    "preview.png": "d0708ffb4b26cf8dbe79ac07e2e152a48d5d7a4f62146c35f3e6d1b93745090e",
+    "studio.blend": "3818385bc88506018a6ba82e80eeafd5a12455e031cd9146e6f4bec0c225868f",
+    "worker.log": "3f348a0d1c521f23fd92d70e8c19b4a1546763afd8a325bdff285c97ee054248",
+    "worker-result.json": "0c8efaa1f04b78bce19bf1d73354e7ed6e01fac4fd812b1d0cf4d1c29568661a",
+    "scene.glb": "458012085370934dbbbba1dcfee1ca120f20671c78e411fa0938817469e5199a",
+    "scene.json": "727c0de00752c44a1ab84332de7397f6acf92ce54f02fbef78cdc7defbd01ddb",
+    "render-result.json": "2f5a3f59d7e625ea5c1fcddcbdcf095dd417a275b85c5c27360ab80894eb96f5",
+    "render-phase.json": "7d1b088473243ff93759f820f674bbf1df7f8331419176c265944a6e6e5013cc"
+  },
+  "runner_sha256": "e08195c66027f785bbdaef5d69a24298769c906b1d79c6c7dc75004bbfca3744",
+  "qualification": "Actual event cancellation at observed native render phase; GUI Stop attempt finished first and remains unverified. One point memory sample, no combined peak/OS cap."
+}

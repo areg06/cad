@@ -393,3 +393,25 @@ inside the portable tests, not an accepted monitored engine job. The separately
 registered normal1 pilot remains unrun at actualwarning2. Final exact original
 preferences/release/saved-pair checks and strict vendor seal0 pass. No production
 engine-worker capacity or physical/operating validity is inferred.
+
+## Local0.2.2 final observations
+
+Fresh42 identity still reports M2/8589934592B/arm64, macOS26.5(25F71), developer
+Python3.13.0 and Codex0.169.0. Installed addon uses pinned FreeCAD27.1.0devR20261110/
+Python3.13.18/Qt6.11.3. Terminal native library, MCP2.3 Python and Blender4.5.16
+CPU are explicit external runtimes, excluded from the193-file local package.
+
+Final497 tests pass per runtime. Console bootstrap1.137s includes launch/check/
+exit; GUI callback-ready0.526s includes500ms deliberate delay after macro start,
+not cold LaunchServices latency. GUI startup RSS345653248B/footprint385303752B;
+sampledmax RSS747290624B/lifetimepeak755990528B. Actual GUI edit0.726s, retained
+CPU render5.036s. These establish no combined/OS cap, leak freedom or larger model
+capacity. Ideal/performance/optimization CLI pilots observe0.062/0.055/1.150s at
+normal1; the first clears the modest reference pilot only, not an engine worker.
+
+GUI01 stopped model work at warning2/window-binding loss; GUI02 later completed
+at normal1. Exact single unsealed ASCII cache additions were preserved outside
+the closed host, then only those additions removed after manifest/hash/mode proof;
+strict seal0 restored, creator unknown. Final14recorded owned PIDs absent and
+original preferences/release exact. Full raw resource definitions and limits:
+[final acceptance](releases/final-acceptance.md).

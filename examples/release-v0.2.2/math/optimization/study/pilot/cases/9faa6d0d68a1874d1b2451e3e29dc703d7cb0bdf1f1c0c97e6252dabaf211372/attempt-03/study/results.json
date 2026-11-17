@@ -1,0 +1,67 @@
+{
+  "input_sha256": "1b2e2bbace4142140d8167fc8d81713a8899e26f965b83260690e74bce81822b",
+  "limitations": [
+    "Declared preliminary inputs; physical validation not established.",
+    "Steady wings-level force/power feasibility is not pitch trim or flight approval.",
+    "Local fixed-control longitudinal static derivatives only; no dynamic response, lateral stability, controls, aeroelasticity or flutter clearance.",
+    "No automatic aircraft polar or CLmax inference from wing/airfoil/CFD results.",
+    "No extrapolated numerical predictions outside the declared envelope."
+  ],
+  "method": "preliminary.linear_parabolic/1",
+  "physical_validation": "not_validated",
+  "schema_version": 1,
+  "studies": {
+    "cg_sensitivity": {
+      "missing": [
+        "stability"
+      ],
+      "prediction": null,
+      "status": "MISSING_INPUTS"
+    },
+    "level_balance": {
+      "points": [
+        {
+          "Mach": 0.2,
+          "Re": 326666.66666666657,
+          "extrapolation": false,
+          "prediction": {
+            "CD": 0.033563368055555556,
+            "drag_N": 1.6110416666666667,
+            "dynamic_pressure_Pa": 250.0,
+            "excess_propulsive_power_W": 207.77916666666667,
+            "force_power_feasible": true,
+            "pitch_trim": "NOT_ASSESSED",
+            "propeller_efficiency": 0.8,
+            "propulsive_power_available_W": 240.0,
+            "propulsive_power_required_W": 32.22083333333333,
+            "required_CL": 0.5208333333333334,
+            "required_alpha_rad": 0.13020833333333334,
+            "shaft_power_available_W": 300.0,
+            "shaft_power_required_W": 40.276041666666664,
+            "stall_assessment": "NOT_ASSESSED_NO_CLMAX"
+          },
+          "speed_m_s": 20,
+          "status": "CALCULATED"
+        }
+      ],
+      "status": "CALCULATED"
+    },
+    "stall_speed": {
+      "missing": [
+        "cl_max"
+      ],
+      "prediction": null,
+      "status": "MISSING_INPUTS"
+    },
+    "wing_loading": {
+      "status": "CALCULATED",
+      "wing_loading_N_m2": 130.20833333333334
+    }
+  },
+  "study_fingerprints": {
+    "cg_sensitivity": "fb2423c34982155387e8501549c0b8b71059c22dd01f5aebdaebedde2f641801",
+    "level_balance": "e5c5cb313b7ef2937ee45afc0a40d616413d73b09aa8f485441ae9893ccaebec",
+    "stall_speed": "7afd7091af0baa91577a668c3f89b611d2ef4eb5e88845c155661216d43e4b9f",
+    "wing_loading": "c9f276c78c4447f64698954fbf36cb3c165d4552f21c849c565fa52e71073a87"
+  }
+}

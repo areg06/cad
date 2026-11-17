@@ -1,0 +1,136 @@
+"""Fresh installed-package independent geometry, rollback, history and recovery."""
+
+import hashlib
+import json
+import math
+import os
+import sys
+import traceback
+from dataclasses import replace
+from pathlib import Path
+
+import FreeCAD as App
+
+work = Path(os.environ["AWB_WORK_DIR"])
+installed = Path(os.environ["AWB_INSTALLED_ROOT"]).resolve()
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+phase = os.environ["AWB_PHASE"]
+report = {"status": "FAIL", "pid": os.getpid(), "phase": phase,
+          "kind": "actual installed native console/API; independent UI-output reads"}
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+try:
+    import aeroworkbench
+    import Part
+    from aeroworkbench.adapters.freecad.host import diagnostics
+    from aeroworkbench.adapters.freecad.service import create_dispatcher
+    from aeroworkbench.adapters.process_metrics import own_process_memory
+    from aeroworkbench.adapters.runtime_state import RuntimeSession
+    from aeroworkbench.commands.editing import ApplyEdits, DeleteObject, EditWing, Redo, Undo
+    from aeroworkbench.commands.inspection import GetProjectState
+    from aeroworkbench.commands.persistence import OpenProject, SaveProject
+    from aeroworkbench.commands.runtime import CreateCheckpoint, RecoverCheckpoint
+    from aeroworkbench.domain.airfoil import naca4
+    from aeroworkbench.domain.validation import new_id
+
+    assert aeroworkbench.__version__ == "0.2.2"
+    assert Path(aeroworkbench.__file__).resolve().is_relative_to(installed)
+    assert sys.dont_write_bytecode and sys._awb_bytecode_hook == "assembly_launch_v1"
+    assert Path(App.getUserAppDataDir()).resolve() == installed.parent.parent
+    assert not App.listDocuments()
+    report.update(host=diagnostics(), imported_module=aeroworkbench.__file__,
+                  startup_memory=own_process_memory())
+    service = create_dispatcher(runtime=RuntimeSession(work / "runtime"))
+
+    def execute(request):
+        result = service.execute(request)
+        assert result.status == "ok", result.to_dict()
+        return result.data
+
+    def state():
+        return execute(GetProjectState())
+
+    def geometry():
+        current = state()
+        assert len(current.components) == len(current.objects) == 1
+        component = current.components[0]
+        params = component.parameters
+        assert params.total_span_mm == 1040
+        obj = next(o for o in App.ActiveDocument.Objects
+                   if getattr(o, "StableId", None) == component.id)
+        shape = obj.Shape
+        assert shape.isValid() and shape.isClosed() and len(shape.Solids) == 1
+        expected = (naca4("0012").area * params.total_span_mm *
+                    (params.root_chord_mm**2 + params.root_chord_mm*params.tip_chord_mm
+                     + params.tip_chord_mm**2) / 3)
+        assert math.isclose(shape.Volume, expected, rel_tol=1e-9, abs_tol=1e-4)
+        bounds = shape.optimalBoundingBox(False, False)
+        assert abs(bounds.YLength-1040) < 1e-4
+        return {"volume_mm3": shape.Volume, "independent_polygon_loft_volume_mm3": expected,
+                "dimensions_mm": [bounds.XLength, bounds.YLength, bounds.ZLength],
+                "revision": current.revision.id, "component": component.id}
+
+    if phase == "create":
+        original = root / "tmp/prompt42/gui-01/generated-project/final.FCStd"
+        pair = [original, original.with_suffix(".awb.json")]
+        original_hashes = [sha(p) for p in pair]
+        execute(OpenProject(str(original)))
+        before_geometry = geometry()
+        component = state().components[0]
+        revision = state().revision.id
+        before = (App.ActiveDocument.AeroProject.ProjectJSON,
+                  list(App.ActiveDocument.UndoNames), list(App.ActiveDocument.RedoNames))
+        edited = replace(component, parameters=replace(component.parameters, total_span_mm=1060))
+        failed = service.execute(ApplyEdits((EditWing(edited), DeleteObject(new_id())),
+                                           expected_revision=revision))
+        assert failed.status == "error" and failed.error.code.value == "missing_object", failed.to_dict()
+        after = (App.ActiveDocument.AeroProject.ProjectJSON,
+                 list(App.ActiveDocument.UndoNames), list(App.ActiveDocument.RedoNames))
+        assert before == after and geometry()["revision"] == revision
+        checkpoint = execute(CreateCheckpoint(revision))
+        edit = execute(ApplyEdits((EditWing(edited),), expected_revision=revision))
+        execute(Undo(expected_revision=edit.revision.id))
+        assert geometry()["revision"] == revision
+        execute(Redo(expected_revision=revision))
+        assert state().components[0].parameters.total_span_mm == 1060
+        App.closeDocument(App.ActiveDocument.Name)
+        recovered = execute(RecoverCheckpoint(checkpoint.record_path))
+        assert not App.ActiveDocument.FileName and recovered.geometry_revision_id == revision
+        assert geometry()["revision"] == revision
+        execute(SaveProject(str(work / "verified.FCStd"), revision))
+        exports = root / "tmp/prompt42/gui-02/generated-project/exports"
+        steps = list(exports.glob("*.step"))
+        assert steps, "Actual GUI STEP export required"
+        step_results = []
+        for path in steps:
+            shape = Part.read(str(path))
+            assert shape.isValid() and shape.isClosed() and len(shape.Solids) == 1
+            assert math.isclose(shape.Volume, before_geometry["volume_mm3"], rel_tol=1e-7, abs_tol=1e-3)
+            bounds = shape.optimalBoundingBox(False, False)
+            assert abs(bounds.YLength-1040) < 1e-4
+            step_results.append({"file": str(path), "sha256": sha(path), "volume_mm3": shape.Volume})
+        assert original_hashes == [sha(p) for p in pair]
+        report.update(geometry=before_geometry, native_rollback=True, native_undo_redo=True,
+                      actual_checkpoint_recovery=True, original_UI_pair_unchanged=True,
+                      independent_STEP_reads=step_results,
+                      baseline_model={"revision": revision, "component": component.id},
+                      baseline_memory=own_process_memory())
+    elif phase == "reopen":
+        expected = json.loads((work / "baseline-model.json").read_text())
+        execute(OpenProject(str(work / "verified.FCStd")))
+        actual = geometry()
+        assert all(actual[k] == expected[k] for k in expected)
+        report.update(fresh_verified_pair_reopen=True, geometry=actual,
+                      baseline_memory=own_process_memory())
+    report["status"] = "PASS"
+except Exception:
+    report["error"] = traceback.format_exc()
+finally:
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    Path(os.environ["AWB_EVIDENCE_FILE"]).write_text(json.dumps(report, indent=2)+"\n")
+    print("FINAL_NATIVE", phase, report["status"], flush=True)

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>AeroWorkbench</name>
+  <version>0.2.2</version>
+  <date>2026-11-17</date>
+  <description>Local aviation CAD and bounded preliminary analysis workbench.</description>
+  <maintainer email="no-one@freecad.org">No public maintainer assigned</maintainer>
+  <license file="LICENSE.local.txt">UNLICENSED</license>
+  <icon>src/aeroworkbench/adapters/freecad/resources/workbench.svg</icon>
+  <pythonmin>3.10</pythonmin>
+  <content>
+    <workbench>
+      <name>AeroWorkbench</name>
+      <classname>AeroWorkbench</classname>
+      <subdirectory>./</subdirectory>
+      <icon>src/aeroworkbench/adapters/freecad/resources/workbench.svg</icon>
+    </workbench>
+  </content>
+</package>

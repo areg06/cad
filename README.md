@@ -1,7 +1,11 @@
 # AeroWorkbench
 
-Local v0.1 digital checkpoint: [acceptance and open cases](docs/releases/v0.1-acceptance.md).
-Physical print/fit remains pending. No package has been published.
+Local0.2.2 checkpoint: [final acceptance and limits](docs/releases/final-acceptance.md),
+[package](releases/0.2.2/AeroWorkbench-0.2.2-local.zip),
+[installation](docs/install-macos.md) and [user guide](docs/user-guide.md).
+All numbered playbook gates are recorded; advanced data-dependent branches,
+unresolved CFD numerical checks and physical qualification remain explicit.
+The package is UNLICENSED for local evaluation; nothing has been published.
 
 An aviation CAD application built first as a FreeCAD workbench, with an
 independent Python domain/command layer, an embedded Codex assistant and a real

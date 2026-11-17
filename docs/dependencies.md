@@ -1,5 +1,13 @@
 # Dependency register
 
+Current local0.2.2 [payload inventory](../releases/0.2.2/payload-inventory.json)
+and [notices](../packaging/NOTICES.md) cover193project source/resource/example
+files, including project C++/MCP adapter/build sources. No external host/library/
+SDK/solver binary or research dataset is bundled. Dated observations below remain
+historical records of separately installed dependencies, without a blanket
+redistribution review. Public project licensing remains unresolved; this local
+artifact is UNLICENSED for evaluation.
+
 Audit date: 2026-11-14. This records tools actually used or selected. Nothing is
 bundled for redistribution yet; a later package audit must inspect all bundled
 notices and dependencies separately.
