@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "pid": 9081,
+  "kind": "actual native GUI model open/styling; manual observation separate",
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/projects/cfm56-7b/view_model.FCMacro\", line 27, in begin\n    style_restored(doc)\n    ~~~~~~~~~~~~~~^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/projects/cfm56-7b/cfm56_build.py\", line 323, in style_restored\n    _style(obj, obj.ModelRole)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/projects/cfm56-7b/cfm56_build.py\", line 91, in _style\n    obj.ViewObject.ShapeColor = COLORS[role]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Gui.ViewProviderLink' object has no attribute 'ShapeColor'\n"
+}

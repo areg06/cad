@@ -88,6 +88,8 @@ def _style(obj, role):
     obj.Visibility = True
     if obj.ViewObject is not None:
         obj.ViewObject.Visibility = True
+        if obj.TypeId == "App::Link":
+            return  # Native links inherit appearance from their Part prototype.
         obj.ViewObject.ShapeColor = COLORS[role]
         obj.ViewObject.LineColor = (0.13, 0.15, 0.19)
         obj.ViewObject.DisplayMode = "Flat Lines"
@@ -320,4 +322,7 @@ def style_restored(doc):
         if obj.ViewObject is not None and hasattr(obj, "Shape"):
             _hide(obj)
     for obj in doc.Parameters.PhysicalParts:
+        if obj.TypeId == "App::Link":
+            _style(obj.LinkedObject, obj.ModelRole)
+            _hide(obj.LinkedObject)
         _style(obj, obj.ModelRole)
