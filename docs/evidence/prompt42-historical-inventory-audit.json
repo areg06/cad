@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "kind": "Actual read-only archived byte/size audit; no numerical re-execution or new physical validation",
+  "archives": [
+    {
+      "archive": "examples/engine-display",
+      "inventory_sha256": "b8446aa44d460c3b6e04b5225993d9ee90333588220657af2fd6a92a4efcbbf2",
+      "files_listed": 572,
+      "hash_size_mismatches": []
+    },
+    {
+      "archive": "examples/span-sweep",
+      "inventory_sha256": "7fce060beccf19e2709e97f51db6506e06160436b77d8ea3dc4417fa8d40631c",
+      "files_listed": 73,
+      "hash_size_mismatches": []
+    },
+    {
+      "archive": "examples/optimization",
+      "inventory_sha256": "ef168d53909031bfd2c403c815464e7302a0293c2b87e1e07ce90299467cf48b",
+      "files_listed": 214,
+      "hash_size_mismatches": []
+    },
+    {
+      "archive": "examples/local-package",
+      "inventory_sha256": "82950bef532cc4dbc960ff616e9866ef91c4fca5ed4c63c8b428fda3a54e69a1",
+      "files_listed": 21,
+      "hash_size_mismatches": []
+    }
+  ]
+}

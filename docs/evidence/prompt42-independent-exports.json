@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "kind": "Actual host-free installed0.2.2 independent GUI-export bytes/receipts/unit/mesh parses; STEP solid read follows in fresh native process",
+  "module": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/gui-02/user-data/v27-1/Mod/AeroWorkbench/src/aeroworkbench/__init__.py",
+  "source_UI_span_mm": 1040,
+  "exports": [
+    {
+      "file": "tmp/prompt42/gui-02/generated-project/exports/Wing.3mf",
+      "sha256": "860e0172445bab3f2729532c93d1e8e2b02a16bac2f357ea3c4a94d6de692abf",
+      "bytes": 11398,
+      "format": "3mf",
+      "receipt": "tmp/prompt42/gui-02/generated-project/exports/.awb-export-records/a4227fa9-c6be-49cb-9768-99df16bce2d7.json",
+      "receipt_sha256": "cf52bd350c66969043e64071209e501b4f3d1e27af1e56bd9a9f4c0fad705f82",
+      "revision": "7ad4dc7f-2b75-4440-a0f4-f6e7318d134a",
+      "receipt_hash_size_revision_match": true,
+      "independent_mesh_parse": {
+        "facets": 1080,
+        "vertices": 542,
+        "bounds_mm": [
+          [
+            -200.0,
+            -520.0,
+            -11.9977
+          ],
+          [
+            0.0,
+            520.0,
+            11.9977
+          ]
+        ],
+        "dimensions_mm": [
+          200.0,
+          1040.0,
+          23.9954
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          2218378.400481711
+        ],
+        "expected_components": 1
+      }
+    },
+    {
+      "file": "tmp/prompt42/gui-02/generated-project/exports/Wing.step",
+      "sha256": "f361590d9172afb1d68201d0370f758a613338afc20d5ca3d883bf680f15615a",
+      "bytes": 474220,
+      "format": "step",
+      "receipt": "tmp/prompt42/gui-02/generated-project/exports/.awb-export-records/fd49ca1e-c182-477c-b1b2-904137a62b56.json",
+      "receipt_sha256": "b327e25a17942bc467bff946537f196f2b18231fc3055ac316193a48bcc5d681",
+      "revision": "7ad4dc7f-2b75-4440-a0f4-f6e7318d134a",
+      "receipt_hash_size_revision_match": true,
+      "independent_declared_unit": "mm"
+    },
+    {
+      "file": "tmp/prompt42/gui-02/generated-project/exports/Wing.stl",
+      "sha256": "ec6f88c9e38d8dc0de6829d9285938285bfe13ce1ca3b85f53d770c0f3848d3f",
+      "bytes": 54084,
+      "format": "stl",
+      "receipt": "tmp/prompt42/gui-02/generated-project/exports/.awb-export-records/ffb83a33-ddf1-40c0-b8ed-dd81a9728d7c.json",
+      "receipt_sha256": "be371aaa61a4050ea5a38676b4b418ea28c7498f1392a10428e4437e0644d08f",
+      "revision": "7ad4dc7f-2b75-4440-a0f4-f6e7318d134a",
+      "receipt_hash_size_revision_match": true,
+      "independent_mesh_parse": {
+        "facets": 1080,
+        "vertices": 542,
+        "bounds_mm": [
+          [
+            -200.0,
+            -520.0,
+            -11.997686386108398
+          ],
+          [
+            0.0,
+            520.0,
+            11.997686386108398
+          ]
+        ],
+        "dimensions_mm": [
+          200.0,
+          1040.0,
+          23.995372772216797
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          2218377.960932115
+        ],
+        "expected_components": 1
+      }
+    }
+  ],
+  "limits": "General self-intersection, physical printing/material/supports/fit are unverified; digital topology/scale checks only"
+}
