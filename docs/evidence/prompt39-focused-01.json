@@ -1,0 +1,72 @@
+{
+  "status": "FAIL",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.021113250055350363,
+  "tests_run": 11,
+  "failures": 1,
+  "errors": 8,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_candidates_are_distinct_stable_and_preserve_source_geometry",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_missing_explicit_model_assumption_or_lift_constraint_refuses",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_larger_studies_require_compatible_observed_cost",
+      "status": "FAIL",
+      "detail": "ValueError: Source manifest/native pair does not match study\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 171, in test_larger_studies_require_compatible_observed_cost\n    with self.assertRaisesRegex(ValueError, \"Measure\"):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"Measure\" does not match \"Source manifest/native pair does not match study\"\n"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_actual_results_duplicates_failures_and_exact_resume_cache",
+      "status": "ERROR",
+      "detail": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 79, in test_actual_results_duplicates_failures_and_exact_resume_cache\n    path = self.create(self.spec((900, 900, 0), cases=3))\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 63, in create\n    create_sweep(path, spec or self.spec(), self.manifest, prior)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/span_sweep.py\", line 120, in create_sweep\n    raise ValueError(\"Source manifest/native pair does not match study\")\nValueError: Source manifest/native pair does not match study\n"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_case_budget_stops_later_points_and_cannot_reset_on_resume",
+      "status": "ERROR",
+      "detail": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 130, in test_case_budget_stops_later_points_and_cannot_reset_on_resume\n    path = self.create(self.spec((900, 1100), cases=1))\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 63, in create\n    create_sweep(path, spec or self.spec(), self.manifest, prior)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/span_sweep.py\", line 120, in create_sweep\n    raise ValueError(\"Source manifest/native pair does not match study\")\nValueError: Source manifest/native pair does not match study\n"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_modified_result_or_geometry_is_not_a_cache_hit",
+      "status": "ERROR",
+      "detail": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 160, in test_modified_result_or_geometry_is_not_a_cache_hit\n    path = self.create(self.spec((900,), cases=1))\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 63, in create\n    create_sweep(path, spec or self.spec(), self.manifest, prior)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/span_sweep.py\", line 120, in create_sweep\n    raise ValueError(\"Source manifest/native pair does not match study\")\nValueError: Source manifest/native pair does not match study\n"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_ownership_lock_and_descendant_symlink_refuse",
+      "status": "ERROR",
+      "detail": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 179, in test_ownership_lock_and_descendant_symlink_refuse\n    path = self.create(self.spec((900,), cases=1))\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 63, in create\n    create_sweep(path, spec or self.spec(), self.manifest, prior)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/span_sweep.py\", line 120, in create_sweep\n    raise ValueError(\"Source manifest/native pair does not match study\")\nValueError: Source manifest/native pair does not match study\n"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_prestart_cancellation_and_public_resume",
+      "status": "ERROR",
+      "detail": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 108, in test_prestart_cancellation_and_public_resume\n    path = self.create(self.spec((900,), cases=1))\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 63, in create\n    create_sweep(path, spec or self.spec(), self.manifest, prior)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/span_sweep.py\", line 120, in create_sweep\n    raise ValueError(\"Source manifest/native pair does not match study\")\nValueError: Source manifest/native pair does not match study\n"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_stale_original_source_blocks_execution_preserving_outputs",
+      "status": "ERROR",
+      "detail": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 152, in test_stale_original_source_blocks_execution_preserving_outputs\n    path = self.create(self.spec((900,), cases=1))\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 63, in create\n    create_sweep(path, spec or self.spec(), self.manifest, prior)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/span_sweep.py\", line 120, in create_sweep\n    raise ValueError(\"Source manifest/native pair does not match study\")\nValueError: Source manifest/native pair does not match study\n"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_synthetic_expired_active_time_prevents_child_launch",
+      "status": "ERROR",
+      "detail": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 139, in test_synthetic_expired_active_time_prevents_child_launch\n    path = self.create(self.spec((900,), cases=1))\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 63, in create\n    create_sweep(path, spec or self.spec(), self.manifest, prior)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/span_sweep.py\", line 120, in create_sweep\n    raise ValueError(\"Source manifest/native pair does not match study\")\nValueError: Source manifest/native pair does not match study\n"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_synthetic_midcase_cancel_counts_against_cumulative_attempt_budget",
+      "status": "ERROR",
+      "detail": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 118, in test_synthetic_midcase_cancel_counts_against_cumulative_attempt_budget\n    path = self.create(self.spec((900,), cases=1))\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/test_span_sweep.py\", line 63, in create\n    create_sweep(path, spec or self.spec(), self.manifest, prior)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/span_sweep.py\", line 120, in create_sweep\n    raise ValueError(\"Source manifest/native pair does not match study\")\nValueError: Source manifest/native pair does not match study\n"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

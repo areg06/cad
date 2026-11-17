@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.725335791008547,
+  "tests_run": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_actual_results_duplicates_failures_and_exact_resume_cache",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_candidates_are_distinct_stable_and_preserve_source_geometry",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_case_budget_stops_later_points_and_cannot_reset_on_resume",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_job_revision_metadata_is_bound_to_the_candidate",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_larger_studies_require_compatible_observed_cost",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_missing_explicit_model_assumption_or_lift_constraint_refuses",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_modified_result_or_geometry_is_not_a_cache_hit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_ownership_lock_and_descendant_symlink_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_prestart_cancellation_and_public_resume",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_stale_original_source_blocks_execution_preserving_outputs",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_synthetic_expired_active_time_prevents_child_launch",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_synthetic_midcase_cancel_counts_against_cumulative_attempt_budget",
+      "status": "PASS"
+    },
+    {
+      "test": "test_span_sweep.SpanSweepTests.test_tampered_saved_output_is_rejected_before_cache_reuse",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

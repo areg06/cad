@@ -1847,3 +1847,22 @@ Page44 explicitly makes39 independent of38, with36 as prerequisite. Earlier
 blanket wording holding39 was an overly restrictive interpretation; correct the
 current dependency without rewriting historical observations. Continue39 after
 this bounded gate, and resolve future routine choices autonomously within scope.
+
+
+## 2026-11-17 - Scope39 to actual conditional preliminary calculations
+
+Use existing release-wing parameters and the benchmarked36 algebra for a modest
+span-only study. Explicitly assign the same analytic coefficient model per
+configuration; do not imply it predicts aerodynamic coefficient changes or that
+the illustrative weight/atmosphere are measured aircraft data. New native BREP
+rebuilds, pitch trim, CLmax/physical stall and flight validity remain outside this
+profile. Every actual mathematical output binds a distinct candidate geometry
+revision and complete fixed-input/source context.
+
+Use serial lightweight standard-library child processes with retained manifests,
+outputs and independent saved-case replay. Count invalid/cancelled attempts and
+cumulative active time against user-set budgets; resume cannot reset them. Bound
+cleanup separately and retain failed/unavailable points. Larger studies need
+compatible observed cost first, with a hard16case ceiling. No remote policy or
+automatic active-design replacement exists. Cache only exact compatible inputs
+and implementation; refuse stale sources and tampered output/geometry/job records.

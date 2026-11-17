@@ -3503,3 +3503,34 @@ environment/progress/decisions. Next eligible39. Correction: page44 explicitly
 makes39 independent of unresolved38; the prior blanket instruction to hold39 was
 too restrictive. Its prerequisite is36, already PASS. Preserve the old record as
 history and apply the actual playbook dependency going forward.
+
+## Prompt39 - Bounded preliminary span sweeps
+
+Status PENDING acceptance. Prerequisite36 PASS; this task is independent of the
+optional advanced engine data branch. Choose the existing validated release wing
+as source and the existing36 analytic force/power calculator, with an explicit
+assigned-coefficient assumption across listed span candidates. No new polar or
+physical vehicle data is claimed. Default study uses25N chosen weight,20m/s,
+spans900/1100/1300mm plus a visible duplicate,4attempt/10s budgets and explicit
+lift/power/wing-loading constraints. Preserve the source CAD pair/active design.
+
+Implemented immutable span-study/candidate contracts, actual private project/job/
+input/result snapshots, serial owned mathematical children, cumulative budgets,
+cancel/resume, exact cache binding/replay, failure retention, stale-source refusal,
+ownership/link guards and a measured-cost prerequisite before larger studies.
+The CLI prints estimates/counts/budgets/metrics and exposes candidate inspection.
+New native candidate BREP rebuilding is unrun; geometry is domain-validated only.
+
+Initial focused01 FAILS before any candidate child: manifest object dimensions
+serialize as tuple in Python versus list in JSON. Compare their strict canonical
+JSON digests rather than unequal Python container types; no numerical tolerance
+is relaxed. Focused02 then11PASS; stronger job/result-tamper checks bring focused03
+to13PASS. These raw reports remain distinct. Final developer full regression is
+running after the last summary/settings test; actual public cohorts remain unrun
+at this entry. Protocol: benchmarks/span-sweep/selection.json (16source hashes).
+Next eligible prompt remains39 until acceptance evidence is complete.
+
+Final39 source has14focused sweep checks, including changed-setting and tampered
+job/output refusals. Full developer479tests PASS42.837s, zero failures/errors/skips;
+268Python/38macros static/source16 fence PASS. The other runtime matrices and
+registered public cohorts are still pending at this implementation checkpoint.

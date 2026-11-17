@@ -1,0 +1,28 @@
+PHASE 10 / OPTIMIZATION
+
+39 / Add bounded parameter sweeps
+Prerequisite: 36; independent of unresolved engine branch 38.
+
+COPY INTO CODEX
+Implement prompt 39. Add a small reproducible parameter-sweep runner over existing validated wing
+geometry and preliminary analysis. Start with a user-visible list of span or twist candidates, explicit
+operating conditions and fixed analysis settings.
+Create a revision/job manifest for each candidate, reuse only exact compatible cached cases and
+preserve failed points. Queue one heavy job at a time on my Mac. Estimate work, show the configured
+case count and enforce a user-set case/time budget. Do not trigger paid remote execution without an
+explicit configured policy and instruction.
+Compare results using named metrics and clear constraints. Preserve source geometry and let me
+inspect a candidate before replacing the active design. Test cancellation/resume, duplicate cases and
+stale dependencies. Verify the summary by independently reading candidate outputs. Mark preliminary
+aerodynamic ranking as method-dependent, not a global optimum or proof of aircraft safety. Record
+measured sweep cost before allowing larger studies.
+
+COMPLETION GATE
+A bounded sweep is reproducible, resumable and tied to real candidate results.
+Record PASS / BLOCKED / FAIL with evidence in docs/progress.md before choosing the next eligible prompt.
+
+AEROWORKBENCH / CODEX PROMPT PLAYBOOK / M2 - 8 GB
+
+44
+
+
