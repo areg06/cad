@@ -20,6 +20,13 @@ EXTRA = {
     "packaging/NOTICES.md": "NOTICES.md",
     "docs/install-macos.md": "docs/install-macos.md",
     "docs/user-guide.md": "docs/user-guide.md",
+    "docs/cad-tool-guide.md": "docs/cad-tool-guide.md",
+    "integrations/mcp/server.py": "integrations/mcp/server.py",
+    "integrations/mcp/requirements.lock": "integrations/mcp/requirements.lock",
+    "integrations/terminal_native/shim.cpp": "integrations/terminal_native/shim.cpp",
+    "integrations/terminal_native/CMakeLists.txt": (
+        "integrations/terminal_native/CMakeLists.txt"
+    ),
     "examples/release-v0.1/project/release.FCStd": "examples/release.FCStd",
     "examples/release-v0.1/project/release.awb.json": "examples/release.awb.json",
     "examples/durable-wing/wing.FCStd": "examples/legacy-wing/wing.FCStd",
@@ -35,6 +42,7 @@ COMPANIONS = (
     "check_span_sweep.py",
     "check_optimization.py",
     "aeroworkbench_package.py",
+    "build_terminal.py",
 )
 
 

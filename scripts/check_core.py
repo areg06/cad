@@ -43,7 +43,10 @@ def main():
         )
     report = {
         "status": "PASS" if result.wasSuccessful() and result.testsRun else "FAIL",
-        "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+        "kind": (
+            "automated portable contracts, filesystem, lifecycle and mathematical "
+            "process tests; no live native solver claim"
+        ),
         "python": platform.python_version(),
         "architecture": platform.machine(),
         "elapsed_s": time.monotonic() - started,
@@ -57,6 +60,8 @@ def main():
             "Context write failure is injected with unittest.mock.patch",
             "Publication cancellation injects a deterministic scheduling boundary",
             "Controller death and adapter crash use actual os._exit",
+            "Sweep/optimization tests use actual preliminary mathematical children",
+            "Native CAD, solvers, GUI and physical tests require separate evidence",
         ],
     }
     args.evidence.parent.mkdir(parents=True, exist_ok=True)

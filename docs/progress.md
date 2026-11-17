@@ -3658,3 +3658,23 @@ Latest Terra preflight was locked; user now reports Unlocked and42 receives actu
 GUI follow-up. Changed files: package/startup/version metadata, diagnostics/
 migration, helpers/tests/fixture, localZIP/inventory/notices/guides, prospective
 plans and actual acceptance records. Next eligible42.
+
+## Prompt42 - Integrated release audit
+
+Status **PENDING**. Read actual page47, scope, current progress/decisions and41
+acceptance; inspect production code/fixtures rather than relying on summaries.
+Audit found in-scope installed-addon defects: terminal required checkout-local
+native library/shim, assistant required checkout-local MCP interpreter/server/
+tool guide, and MCP version metadata stayed0.1. Correct explicit external native
+directory/MCP interpreter selection and include project adapter/build sources and
+tool guide, without bundling external libraries/SDKs. Preserve accepted0.2.0 and
+create local0.2.1 for the fixes. External runtimes stay optional at startup.
+
+Correct the portable runner's obsolete blanket SYNTHETIC-only classification:
+current suites also run actual preliminary mathematical children. Old reports
+remain unchanged and qualified by their acceptance records. Add invalid external
+interpreter refusal and packaged-path tests, plus payload assertions for runtime
+entrypoints. New full regression is running; final native/GUI/workflow evidence
+is not yet accepted. User reports Unlocked; Terra freshly confirms actual unlock,
+pressure1 and weekly-host absence. Prepare a fresh installed-addon observer and
+prospective plan before any launch; freeze source while actual UI runs.

@@ -1,6 +1,6 @@
 # Local macOS installation and upgrades
 
-This unsigned local0.2.0 workbench ZIP is separate from the developer symlink.
+This unsigned local0.2.1 workbench ZIP is separate from the developer symlink.
 The tested target is Apple Silicon/macOS26.5 with FreeCAD weekly2026.11.11
 (27.1.0devR20261110), embedded Python3.13.18 and Qt6.11.3. Other host builds are
 untested. Core source uses Python3.10+; OpenVSP's optional native ABI specifically
@@ -20,8 +20,9 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B scripts/aeroworkbench_package.py b
   --output <fresh-package.zip>
 ```
 
-The builder includes only explicit project source/resources, five companion CLI
-scripts, local guides and generated sample CAD/JSON. It excludes downloaded
+The builder includes only explicit project source/resources, companion command
+and build scripts, project C++/MCP sources, guides and generated sample CAD/JSON.
+It excludes downloaded
 runtimes, credentials, preferences, logs, cache and third-party publications/data.
 Repeated builds with identical payload and Python/zlib toolchain are byte-identical.
 awb-package.json lists every payload file except itself. package.xml uses the
@@ -54,6 +55,24 @@ Optional tools are lazy: PATH/module diagnostics report discoverability only,
 not correct ABI/API, authentication or a functioning integration. Configure and
 verify each solver/worker separately using its documented adapter/runtime setup.
 No package startup launches solvers, purchases services or sends designs remotely.
+
+The terminal and assistant require external runtimes. Before starting FreeCAD,
+set AWB_TERMINAL_DIRECTORY to the absolute directory containing your locally
+built terminal manifest.json, libawb_terminal.dylib and widget resources. Its
+binary and bundled project shim hashes must match; Qt6.11.3/arm64 is mandatory.
+Alternatively build it locally using the included scripts/build_terminal.py and
+integrations/terminal_native sources, with separately installed CMake/zstandard
+and the pinned downloads described in that script. No downloaded widget/SDK or
+compiled library is included in this ZIP or installed automatically.
+
+Set AWB_MCP_PYTHON to an absolute executable Python in your separately prepared
+MCP2.3 environment (requirements are in integrations/mcp/requirements.lock).
+The package supplies its own integrations/mcp/server.py and cad-tool-guide.md;
+the configured environment supplies the SDK. The developer defaults remain
+.deps/terminal-native and .venv-mcp under the checkout. Missing native terminal
+or MCP dependencies produce explicit unavailable/error states. Codex CLI0.169.0
+and its existing authentication are external; never copy auth into the addon.
+Environment settings select trusted local executable code and must be deliberate.
 
 Before an upgrade, archive the exact installed addon, its inventory and your
 native project/sidecar pairs outside that addon. Inspect/remove only an unchanged

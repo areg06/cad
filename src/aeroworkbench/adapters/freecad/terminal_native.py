@@ -10,7 +10,9 @@ from pathlib import Path
 from .host import ensure_main_thread
 
 ROOT = Path(__file__).resolve().parents[4]
-INSTALL = ROOT / ".deps/terminal-native"
+INSTALL = Path(
+    os.environ.get("AWB_TERMINAL_DIRECTORY", str(ROOT / ".deps/terminal-native"))
+).expanduser()
 _library = None
 
 
@@ -21,6 +23,10 @@ def load_library():
 
     if _library is not None:
         return _library
+    if not INSTALL.is_absolute() or not INSTALL.is_dir():
+        raise ValueError(
+            "Set AWB_TERMINAL_DIRECTORY to the absolute native terminal directory"
+        )
     manifest = json.loads((INSTALL / "manifest.json").read_text())
     if (
         platform.system() != "Darwin"

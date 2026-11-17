@@ -124,6 +124,24 @@ class AppServerProtocolTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cad_only_config(Path("/synthetic"), Path("/synthetic/endpoint"))
 
+    def test_explicit_external_mcp_python_preserves_packaged_server_location(self):
+        with patch.dict("os.environ", {"AWB_MCP_PYTHON": sys.executable}):
+            with patch("subprocess.run") as run:
+                run.return_value.stdout = "[]"
+                config = cad_only_config(Path("/installed"), Path("/owned/endpoint"))
+        self.assertEqual(config["mcp_servers.aeroworkbench.command"], sys.executable)
+        self.assertEqual(
+            config["mcp_servers.aeroworkbench.args"][0],
+            "/installed/integrations/mcp/server.py",
+        )
+
+    def test_invalid_external_mcp_python_refuses_before_any_child(self):
+        with patch.dict("os.environ", {"AWB_MCP_PYTHON": "relative/python"}):
+            with patch("subprocess.run") as run:
+                with self.assertRaisesRegex(ValueError, "absolute executable"):
+                    cad_only_config(Path("/installed"), Path("/owned/endpoint"))
+                run.assert_not_called()
+
 
 class SyntheticChildTests(unittest.TestCase):
     def setUp(self):

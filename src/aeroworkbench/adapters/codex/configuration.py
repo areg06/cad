@@ -1,13 +1,27 @@
 """Per-child CAD-only overrides; no persistent config/auth writes."""
 
 import json
+import os
 import re
 import subprocess
+from pathlib import Path
 
 
 def cad_only_config(
     root, endpoint, executable="codex", *, approve_tools=False, turn_context=None
 ):
+    configured = os.environ.get("AWB_MCP_PYTHON")
+    python = (
+        Path(configured).expanduser() if configured else root / ".venv-mcp/bin/python"
+    )
+    if configured and (
+        not python.is_absolute()
+        or not python.is_file()
+        or not os.access(python, os.X_OK)
+    ):
+        raise ValueError(
+            "AWB_MCP_PYTHON must name an absolute executable Python with MCP2.3"
+        )
     # app-server0.169 has no exec --ignore-user-config. An empty root map merges
     # inherited entries, so explicitly disable every discovered other server.
     result = subprocess.run(
@@ -47,7 +61,7 @@ def cad_only_config(
             "features.multi_agent_v2": False,
             "web_search": "disabled",
             "mcp_servers.aeroworkbench.enabled": True,
-            "mcp_servers.aeroworkbench.command": str(root / ".venv-mcp/bin/python"),
+            "mcp_servers.aeroworkbench.command": str(python),
             "mcp_servers.aeroworkbench.args": [
                 str(root / "integrations/mcp/server.py"),
                 "--endpoint",

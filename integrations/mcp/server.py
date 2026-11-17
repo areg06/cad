@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+from aeroworkbench import __version__  # noqa: E402
 from aeroworkbench.adapters.local_bridge import (  # noqa: E402
     PROTOCOL_VERSION,
     call_local,
@@ -64,7 +65,7 @@ class ExportInput(BaseModel):
 def build_server(endpoint, turn_context=None):
     server = MCPServer(
         "AeroWorkbench",
-        version="0.1.0",
+        version=__version__,
         log_level="CRITICAL",
         instructions=(
             "Inspect get_project_state first. Use its live document_session_id and "

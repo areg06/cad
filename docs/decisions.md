@@ -1929,3 +1929,15 @@ the1GiB prospective retry is distinct. Neither a second Mac nor manual GUI is
 inferred from console tests. Carry the locked-then-user-unlocked desktop to42's
 actual visual follow-up; retain unresolved public redistribution/signing and
 physical qualification as explicit limits rather than inventing permission/data.
+
+## 2026-11-17 - Fix installed runtime entrypoints during42 audit
+
+The41 core package gate did not prove its optional panels could locate external
+native/MCP runtimes. Actual code review identifies absent checkout-relative
+entrypoints; treat them as in-scope defects. Ship project-owned terminal build/shim
+and MCP server/guide sources, and accept explicit absolute AWB_TERMINAL_DIRECTORY
+and AWB_MCP_PYTHON settings. Preserve hash/Qt/architecture checks and use the
+installed server/code, not a source-checkout replacement. No external runtime or
+SDK is redistributed or silently built. Bump local patch version0.2.1 while
+retaining accepted0.2.0 bytes and historical records. Verify with actual installed
+panels under Terra after portable checks and source freeze.

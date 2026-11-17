@@ -1,7 +1,8 @@
 # Local package notices
 
 The actual payload is project Python source, project SVG/HTML/JSON resources,
-companion command scripts, generated CAD fixtures and local documentation.
+companion command/build scripts, project C++ shim/CMake and MCP adapter sources,
+generated CAD fixtures and local documentation.
 Every payload file is listed with size/hash in awb-package.json. No executable,
 Python distribution, Qt binding, solver, Codex binary, fonts, third-party library,
 downloaded research paper, reference mesh or solver test suite is bundled.

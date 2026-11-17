@@ -11,6 +11,7 @@ import warnings
 import zipfile
 from pathlib import Path
 
+from aeroworkbench import __version__
 from aeroworkbench.adapters.distribution import (
     ROOT,
     build_package,
@@ -36,9 +37,16 @@ class DistributionTests(unittest.TestCase):
         build_package(other)
         self.assertEqual(self.archive.read_bytes(), other.read_bytes())
         manifest, files = read_package(self.archive)
-        self.assertEqual(manifest["version"], "0.2.0")
+        self.assertEqual(manifest["version"], __version__)
         self.assertIn("InitGui.py", files)
         self.assertIn("scripts/check_span_sweep.py", files)
+        for name in (
+            "integrations/mcp/server.py",
+            "docs/cad-tool-guide.md",
+            "integrations/terminal_native/shim.cpp",
+            "scripts/build_terminal.py",
+        ):
+            self.assertIn(name, files)
         self.assertFalse(
             any(
                 name.endswith((".pyc", ".dylib", ".exe", ".cfg", ".pem", ".key"))
@@ -125,7 +133,7 @@ class DistributionTests(unittest.TestCase):
         )
         self.assertEqual(run.returncode, 0, run.stderr)
         report = json.loads(run.stdout)
-        self.assertEqual(report["package_version"], "0.2.0")
+        self.assertEqual(report["package_version"], __version__)
         self.assertTrue(
             Path(report["package_module_file"]).is_relative_to(target.resolve())
         )
