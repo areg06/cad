@@ -1,0 +1,20 @@
+{
+  "kind": "Prospective Terra native CFM56 reference model viewing",
+  "source_sha256": {
+    "projects/cfm56-7b/cfm56_layout.py": "431addac1a2d0ea0d9a65c1631dbe09bf51d1e96e39d45ca9ad2f1a22e15153b",
+    "projects/cfm56-7b/cfm56_build.py": "b0bef5a50e276cdf144effc339f41fca11e937d77d4f6d9454eb54a89eb0ae46",
+    "projects/cfm56-7b/view_model.FCMacro": "9cc2eabf85344688445542368a42f9d49e63ab34c4b0f9cb9985e3e0c2f7e476",
+    "projects/cfm56-7b/sources.json": "f755b6b35ea54a3b96372a8c12e16fbe885844c34efc18d07dfa448067ae19fc",
+    "projects/cfm56-7b/model/CFM56-7B-reference.FCStd": "0316f7292d8026d87a9b4d0a85ecd2352132d5502d60540b637e4bad225a3996"
+  },
+  "work_directory": "/Users/aregkhachatryan/Desktop/CAD/tmp/cfm56-model/gui-01",
+  "policy": {
+    "pressure_required": 1,
+    "one_heavy": true,
+    "sampled_native_stop_bytes": 1610612736,
+    "session_bound_s": 600
+  },
+  "source_model_sha256": "0316f7292d8026d87a9b4d0a85ecd2352132d5502d60540b637e4bad225a3996",
+  "manual": "Open actual owned model, inspect cutaway/fan/core, improve view with native controls if useful, save native image; keep model visible for user",
+  "preservation": "No code/source changes while live; leave actual source reference unchanged; exact prefs/signature checks after eventual closure"
+}

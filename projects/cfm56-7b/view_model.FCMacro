@@ -1,0 +1,43 @@
+"""Open/style only the owned reference model; save a portable GUI view and PNG."""
+
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore
+
+root=Path(os.environ["AWB_SOURCE_ROOT"])
+work=Path(os.environ["AWB_WORK_DIR"])
+sys.path[:0]=[str(root/"src"),str(root/"projects/cfm56-7b")]
+from cfm56_build import style_restored,validate
+from aeroworkbench.adapters.process_metrics import own_process_memory
+
+
+def begin():
+    report={"status":"FAIL","pid":os.getpid(),"kind":"actual native GUI model open/styling; manual observation separate"}
+    try:
+        assert not App.listDocuments()
+        assert sys.dont_write_bytecode and sys._awb_bytecode_hook=="assembly_launch_v1"
+        doc=App.openDocument(str(root/"projects/cfm56-7b/model/CFM56-7B-reference.FCStd"))
+        Gui.activateWorkbench("PartWorkbench")
+        style_restored(doc)
+        report["geometry"]=validate(doc)
+        view=Gui.activeDocument().activeView()
+        view.viewAxonometric()
+        view.fitAll()
+        Gui.updateGui()
+        # This is a new GUI-saved native file, preserving the validated original.
+        doc.saveAs(str(root/"projects/cfm56-7b/model/CFM56-7B-cutaway.FCStd"))
+        view.saveImage(str(root/"projects/cfm56-7b/model/cutaway-preview.png"),1400,900,"White")
+        report.update(status="OPENED",memory=own_process_memory(),document=doc.Name)
+        (work/"ready").write_text("Owned CFM56-7B document open, native model and image saved")
+    except Exception:
+        report["error"]=traceback.format_exc()
+    (work/"gui-result.json").write_text(json.dumps(report,indent=2)+"\n")
+
+
+QtCore.QTimer.singleShot(500,begin)

@@ -1,0 +1,842 @@
+{
+  "schema_version": 1,
+  "kind": "CFM56-7B schematic reference model; not AeroWorkbench Project2",
+  "native_sha256": "0316f7292d8026d87a9b4d0a85ecd2352132d5502d60540b637e4bad225a3996",
+  "reference": {
+    "kind": "Public primary facts, raw references not redistributed",
+    "sources": [
+      {
+        "id": "easa",
+        "url": "https://www.easa.europa.eu/en/downloads/7795/en",
+        "page": 13,
+        "bytes": 401600,
+        "sha256": "34b207437bd3303ca2032320aed0bef6aae5ef88d2bc2a4f6c8c5903441975db",
+        "facts": "2508mm length;2118mm width;1829mm height are overall envelopes, not case diameters. Architecture1fan/3LPC/9HPC/annular combustor/1HPT/4LPT."
+      },
+      {
+        "id": "dgca",
+        "url": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=vzb6M37FKURp%2FbrgRTzOZg%3D%3D&flag=iframeAttachView",
+        "page": 7,
+        "facts": "Nominal61in fan diameter; exact unit conversion1549.4mm is not measurement precision.",
+        "verification": "Official PDF parsed by web tool. Direct urllib response was non-PDF; not saved as PDF."
+      },
+      {
+        "id": "cfm-faa",
+        "url": "https://downloads.regulations.gov/FAA-2017-0313-0019/attachment_2.pdf",
+        "page": 22,
+        "facts": "24fan blades; no production profile or repair dimensions used.",
+        "verification": "Public CFM bulletin in FAA docket parsed by web tool; direct urllib returnedHTTP403, no local PDF hash claimed."
+      }
+    ],
+    "other_geometry": "All profiles, stations, chords, twist, walls, gaps and non-fan repeat counts are original schematic estimates.",
+    "native_API": "Pinned FreeCAD weekly2026.11.11 patterns verified in actual recipes/assembly code: Sketcher dimensional constraints+expressions, Part::Revolution/Loft/Cone and App::Link; no custom persistent proxy."
+  },
+  "geometry": {
+    "physical_parts": 158,
+    "parts": [
+      {
+        "name": "FanCase",
+        "type": "Part::Revolution",
+        "volume_mm3": 66391369.09529345
+      },
+      {
+        "name": "BypassDuct",
+        "type": "Part::Revolution",
+        "volume_mm3": 42601128.502813004
+      },
+      {
+        "name": "CompressorCase",
+        "type": "Part::Revolution",
+        "volume_mm3": 15826468.193789817
+      },
+      {
+        "name": "CombustorOuter",
+        "type": "Part::Revolution",
+        "volume_mm3": 11570611.200501822
+      },
+      {
+        "name": "CombustorInner",
+        "type": "Part::Revolution",
+        "volume_mm3": 5502468.43757197
+      },
+      {
+        "name": "TurbineCase",
+        "type": "Part::Revolution",
+        "volume_mm3": 23134572.62445155
+      },
+      {
+        "name": "LPShaft",
+        "type": "Part::Revolution",
+        "volume_mm3": 4900075.523822013
+      },
+      {
+        "name": "HPShaft",
+        "type": "Part::Revolution",
+        "volume_mm3": 5759593.130916459
+      },
+      {
+        "name": "FanHub",
+        "type": "Part::Revolution",
+        "volume_mm3": 16814039.80908232
+      },
+      {
+        "name": "LPC01",
+        "type": "Part::Revolution",
+        "volume_mm3": 7472518.825954983
+      },
+      {
+        "name": "LPC02",
+        "type": "Part::Revolution",
+        "volume_mm3": 7472518.825954975
+      },
+      {
+        "name": "LPC03",
+        "type": "Part::Revolution",
+        "volume_mm3": 7472518.825954993
+      },
+      {
+        "name": "HPC01",
+        "type": "Part::Revolution",
+        "volume_mm3": 12664550.86824653
+      },
+      {
+        "name": "HPC02",
+        "type": "Part::Revolution",
+        "volume_mm3": 12081971.33316536
+      },
+      {
+        "name": "HPC03",
+        "type": "Part::Revolution",
+        "volume_mm3": 11512632.242063273
+      },
+      {
+        "name": "HPC04",
+        "type": "Part::Revolution",
+        "volume_mm3": 10956533.594940307
+      },
+      {
+        "name": "HPC05",
+        "type": "Part::Revolution",
+        "volume_mm3": 10413675.391796453
+      },
+      {
+        "name": "HPC06",
+        "type": "Part::Revolution",
+        "volume_mm3": 9884057.632631656
+      },
+      {
+        "name": "HPC07",
+        "type": "Part::Revolution",
+        "volume_mm3": 9367680.317446107
+      },
+      {
+        "name": "HPC08",
+        "type": "Part::Revolution",
+        "volume_mm3": 8864543.446239611
+      },
+      {
+        "name": "HPC09",
+        "type": "Part::Revolution",
+        "volume_mm3": 8374647.019012232
+      },
+      {
+        "name": "HPT01",
+        "type": "Part::Revolution",
+        "volume_mm3": 7238815.53226358
+      },
+      {
+        "name": "LPT01",
+        "type": "Part::Revolution",
+        "volume_mm3": 8237523.306688505
+      },
+      {
+        "name": "LPT02",
+        "type": "Part::Revolution",
+        "volume_mm3": 10130906.795702431
+      },
+      {
+        "name": "LPT03",
+        "type": "Part::Revolution",
+        "volume_mm3": 12209656.500423873
+      },
+      {
+        "name": "LPT04",
+        "type": "Part::Revolution",
+        "volume_mm3": 14473772.420853252
+      },
+      {
+        "name": "FanBlade01",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777717
+      },
+      {
+        "name": "FanBlade02",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777717
+      },
+      {
+        "name": "FanBlade03",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "FanBlade04",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "FanBlade05",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777718
+      },
+      {
+        "name": "FanBlade06",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "FanBlade07",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "FanBlade08",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777717
+      },
+      {
+        "name": "FanBlade09",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "FanBlade10",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777717
+      },
+      {
+        "name": "FanBlade11",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777717
+      },
+      {
+        "name": "FanBlade12",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "FanBlade13",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777717
+      },
+      {
+        "name": "FanBlade14",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "FanBlade15",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777722
+      },
+      {
+        "name": "FanBlade16",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777723
+      },
+      {
+        "name": "FanBlade17",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777715
+      },
+      {
+        "name": "FanBlade18",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "FanBlade19",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "FanBlade20",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777717
+      },
+      {
+        "name": "FanBlade21",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "FanBlade22",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "FanBlade23",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777717
+      },
+      {
+        "name": "FanBlade24",
+        "type": "App::Link",
+        "volume_mm3": 624092.2337777716
+      },
+      {
+        "name": "LPC1Blade01",
+        "type": "App::Link",
+        "volume_mm3": 27880.90040579889
+      },
+      {
+        "name": "LPC1Blade02",
+        "type": "App::Link",
+        "volume_mm3": 27880.90040579889
+      },
+      {
+        "name": "LPC1Blade03",
+        "type": "App::Link",
+        "volume_mm3": 27880.90040579889
+      },
+      {
+        "name": "LPC1Blade04",
+        "type": "App::Link",
+        "volume_mm3": 27880.90040579889
+      },
+      {
+        "name": "LPC1Blade05",
+        "type": "App::Link",
+        "volume_mm3": 27880.90040579889
+      },
+      {
+        "name": "LPC1Blade06",
+        "type": "App::Link",
+        "volume_mm3": 27880.900405798893
+      },
+      {
+        "name": "LPC1Blade07",
+        "type": "App::Link",
+        "volume_mm3": 27880.900405798893
+      },
+      {
+        "name": "LPC1Blade08",
+        "type": "App::Link",
+        "volume_mm3": 27880.900405798915
+      },
+      {
+        "name": "LPC1Blade09",
+        "type": "App::Link",
+        "volume_mm3": 27880.90040579887
+      },
+      {
+        "name": "LPC1Blade10",
+        "type": "App::Link",
+        "volume_mm3": 27880.90040579889
+      },
+      {
+        "name": "LPC1Blade11",
+        "type": "App::Link",
+        "volume_mm3": 27880.90040579889
+      },
+      {
+        "name": "LPC1Blade12",
+        "type": "App::Link",
+        "volume_mm3": 27880.900405798886
+      },
+      {
+        "name": "LPC2Blade01",
+        "type": "App::Link",
+        "volume_mm3": 24127.70227424911
+      },
+      {
+        "name": "LPC2Blade02",
+        "type": "App::Link",
+        "volume_mm3": 24127.702274249117
+      },
+      {
+        "name": "LPC2Blade03",
+        "type": "App::Link",
+        "volume_mm3": 24127.70227424911
+      },
+      {
+        "name": "LPC2Blade04",
+        "type": "App::Link",
+        "volume_mm3": 24127.70227424911
+      },
+      {
+        "name": "LPC2Blade05",
+        "type": "App::Link",
+        "volume_mm3": 24127.702274249103
+      },
+      {
+        "name": "LPC2Blade06",
+        "type": "App::Link",
+        "volume_mm3": 24127.702274249106
+      },
+      {
+        "name": "LPC2Blade07",
+        "type": "App::Link",
+        "volume_mm3": 24127.70227424911
+      },
+      {
+        "name": "LPC2Blade08",
+        "type": "App::Link",
+        "volume_mm3": 24127.702274249128
+      },
+      {
+        "name": "LPC2Blade09",
+        "type": "App::Link",
+        "volume_mm3": 24127.702274249103
+      },
+      {
+        "name": "LPC2Blade10",
+        "type": "App::Link",
+        "volume_mm3": 24127.70227424911
+      },
+      {
+        "name": "LPC2Blade11",
+        "type": "App::Link",
+        "volume_mm3": 24127.702274249114
+      },
+      {
+        "name": "LPC2Blade12",
+        "type": "App::Link",
+        "volume_mm3": 24127.702274249103
+      },
+      {
+        "name": "LPC3Blade01",
+        "type": "App::Link",
+        "volume_mm3": 20374.5041426992
+      },
+      {
+        "name": "LPC3Blade02",
+        "type": "App::Link",
+        "volume_mm3": 20374.504142699203
+      },
+      {
+        "name": "LPC3Blade03",
+        "type": "App::Link",
+        "volume_mm3": 20374.5041426992
+      },
+      {
+        "name": "LPC3Blade04",
+        "type": "App::Link",
+        "volume_mm3": 20374.504142699203
+      },
+      {
+        "name": "LPC3Blade05",
+        "type": "App::Link",
+        "volume_mm3": 20374.504142699203
+      },
+      {
+        "name": "LPC3Blade06",
+        "type": "App::Link",
+        "volume_mm3": 20374.504142699207
+      },
+      {
+        "name": "LPC3Blade07",
+        "type": "App::Link",
+        "volume_mm3": 20374.504142699203
+      },
+      {
+        "name": "LPC3Blade08",
+        "type": "App::Link",
+        "volume_mm3": 20374.504142699214
+      },
+      {
+        "name": "LPC3Blade09",
+        "type": "App::Link",
+        "volume_mm3": 20374.504142699196
+      },
+      {
+        "name": "LPC3Blade10",
+        "type": "App::Link",
+        "volume_mm3": 20374.504142699203
+      },
+      {
+        "name": "LPC3Blade11",
+        "type": "App::Link",
+        "volume_mm3": 20374.504142699203
+      },
+      {
+        "name": "LPC3Blade12",
+        "type": "App::Link",
+        "volume_mm3": 20374.5041426992
+      },
+      {
+        "name": "HPTBlade01",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680384
+      },
+      {
+        "name": "HPTBlade02",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680383
+      },
+      {
+        "name": "HPTBlade03",
+        "type": "App::Link",
+        "volume_mm3": 7795.1038116803875
+      },
+      {
+        "name": "HPTBlade04",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680388
+      },
+      {
+        "name": "HPTBlade05",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680386
+      },
+      {
+        "name": "HPTBlade06",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680388
+      },
+      {
+        "name": "HPTBlade07",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680389
+      },
+      {
+        "name": "HPTBlade08",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680384
+      },
+      {
+        "name": "HPTBlade09",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680385
+      },
+      {
+        "name": "HPTBlade10",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680387
+      },
+      {
+        "name": "HPTBlade11",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680386
+      },
+      {
+        "name": "HPTBlade12",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680387
+      },
+      {
+        "name": "HPTBlade13",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680388
+      },
+      {
+        "name": "HPTBlade14",
+        "type": "App::Link",
+        "volume_mm3": 7795.103811680385
+      },
+      {
+        "name": "LPT1Blade01",
+        "type": "App::Link",
+        "volume_mm3": 12868.107879599436
+      },
+      {
+        "name": "LPT1Blade02",
+        "type": "App::Link",
+        "volume_mm3": 12868.107879599444
+      },
+      {
+        "name": "LPT1Blade03",
+        "type": "App::Link",
+        "volume_mm3": 12868.107879599442
+      },
+      {
+        "name": "LPT1Blade04",
+        "type": "App::Link",
+        "volume_mm3": 12868.10787959945
+      },
+      {
+        "name": "LPT1Blade05",
+        "type": "App::Link",
+        "volume_mm3": 12868.10787959944
+      },
+      {
+        "name": "LPT1Blade06",
+        "type": "App::Link",
+        "volume_mm3": 12868.107879599444
+      },
+      {
+        "name": "LPT1Blade07",
+        "type": "App::Link",
+        "volume_mm3": 12868.10787959945
+      },
+      {
+        "name": "LPT1Blade08",
+        "type": "App::Link",
+        "volume_mm3": 12868.107879599436
+      },
+      {
+        "name": "LPT1Blade09",
+        "type": "App::Link",
+        "volume_mm3": 12868.107879599438
+      },
+      {
+        "name": "LPT1Blade10",
+        "type": "App::Link",
+        "volume_mm3": 12868.107879599444
+      },
+      {
+        "name": "LPT1Blade11",
+        "type": "App::Link",
+        "volume_mm3": 12868.107879599442
+      },
+      {
+        "name": "LPT1Blade12",
+        "type": "App::Link",
+        "volume_mm3": 12868.107879599442
+      },
+      {
+        "name": "LPT1Blade13",
+        "type": "App::Link",
+        "volume_mm3": 12868.107879599444
+      },
+      {
+        "name": "LPT1Blade14",
+        "type": "App::Link",
+        "volume_mm3": 12868.10787959944
+      },
+      {
+        "name": "LPT2Blade01",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589462
+      },
+      {
+        "name": "LPT2Blade02",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589462
+      },
+      {
+        "name": "LPT2Blade03",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589463
+      },
+      {
+        "name": "LPT2Blade04",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589472
+      },
+      {
+        "name": "LPT2Blade05",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589463
+      },
+      {
+        "name": "LPT2Blade06",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589462
+      },
+      {
+        "name": "LPT2Blade07",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589465
+      },
+      {
+        "name": "LPT2Blade08",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589462
+      },
+      {
+        "name": "LPT2Blade09",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589462
+      },
+      {
+        "name": "LPT2Blade10",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589462
+      },
+      {
+        "name": "LPT2Blade11",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589465
+      },
+      {
+        "name": "LPT2Blade12",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589463
+      },
+      {
+        "name": "LPT2Blade13",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589465
+      },
+      {
+        "name": "LPT2Blade14",
+        "type": "App::Link",
+        "volume_mm3": 13189.810576589462
+      },
+      {
+        "name": "LPT3Blade01",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578972
+      },
+      {
+        "name": "LPT3Blade02",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578974
+      },
+      {
+        "name": "LPT3Blade03",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578972
+      },
+      {
+        "name": "LPT3Blade04",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578987
+      },
+      {
+        "name": "LPT3Blade05",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578978
+      },
+      {
+        "name": "LPT3Blade06",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578978
+      },
+      {
+        "name": "LPT3Blade07",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578981
+      },
+      {
+        "name": "LPT3Blade08",
+        "type": "App::Link",
+        "volume_mm3": 13511.51327357897
+      },
+      {
+        "name": "LPT3Blade09",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578974
+      },
+      {
+        "name": "LPT3Blade10",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578972
+      },
+      {
+        "name": "LPT3Blade11",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578974
+      },
+      {
+        "name": "LPT3Blade12",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578974
+      },
+      {
+        "name": "LPT3Blade13",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578972
+      },
+      {
+        "name": "LPT3Blade14",
+        "type": "App::Link",
+        "volume_mm3": 13511.513273578974
+      },
+      {
+        "name": "LPT4Blade01",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568946
+      },
+      {
+        "name": "LPT4Blade02",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568943
+      },
+      {
+        "name": "LPT4Blade03",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568943
+      },
+      {
+        "name": "LPT4Blade04",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568957
+      },
+      {
+        "name": "LPT4Blade05",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568946
+      },
+      {
+        "name": "LPT4Blade06",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568943
+      },
+      {
+        "name": "LPT4Blade07",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568954
+      },
+      {
+        "name": "LPT4Blade08",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568945
+      },
+      {
+        "name": "LPT4Blade09",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568945
+      },
+      {
+        "name": "LPT4Blade10",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568945
+      },
+      {
+        "name": "LPT4Blade11",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568948
+      },
+      {
+        "name": "LPT4Blade12",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568946
+      },
+      {
+        "name": "LPT4Blade13",
+        "type": "App::Link",
+        "volume_mm3": 13833.21597056895
+      },
+      {
+        "name": "LPT4Blade14",
+        "type": "App::Link",
+        "volume_mm3": 13833.215970568945
+      },
+      {
+        "name": "Spinner",
+        "type": "Part::Cone",
+        "volume_mm3": 19477875.27578114
+      },
+      {
+        "name": "ExhaustCone",
+        "type": "Part::Cone",
+        "volume_mm3": 15647856.180754855
+      }
+    ],
+    "layout": {
+      "fan": 1,
+      "LPC": 3,
+      "HPC": 9,
+      "HPT": 1,
+      "LPT": 4
+    },
+    "parameters": {
+      "length_mm": 2508.0,
+      "fan_diameter_mm": 1549.3999999999999,
+      "shell_sweep_deg": 270.0
+    },
+    "notice": "CFM56-7B family reference study. Published envelope/stage counts; all internal profiles, stations, walls and clearances are schematic estimates. No operating analysis, production drawing, mass/material rating or manufacturing qualification."
+  }
+}
