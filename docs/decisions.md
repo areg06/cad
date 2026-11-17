@@ -1915,3 +1915,10 @@ the standalone JSON migration never edits an FCStd sidecar alone. Preserve all
 original fixture bytes and unsupported-newer-schema refusal. Measure baseline
 memory while its native document is open. Manual GUI and physical validation stay
 separate from native console/API and portable tests.
+
+The41 first native wing attempt exceeds the selected512MiB engine-sized stop
+while actual system pressure remains1. Retain that failed resource attempt and
+prospectively restore the shared native harness's1GiB limit for a fresh run,
+consistent with previous ordinary-wing measurements. This changes a measurement
+budget, not geometry, physical acceptance, normal-pressure admission or package
+bytes; larger workloads remain unsupported and monitored termination remains.

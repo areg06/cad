@@ -65,7 +65,7 @@ def harness():
     module.CASE_KIND = "prospective clean-profile installed-package console validation"
     module.POLICY = {
         **module.POLICY,
-        "sampled_memory_stop_bytes": 512 * 1024**2,
+        "sampled_memory_stop_bytes": 1024 * 1024**2,
         "prelaunch_wait_s": 30,
     }
     module.subprocess = ScopedProcesses()

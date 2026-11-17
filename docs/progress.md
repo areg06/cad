@@ -3627,3 +3627,13 @@ and pinned host/source/archive hashes. Native and manual GUI remain UNRUN at thi
 checkpoint; read-only Terra preflight found locked desktop. Unlock request pending;
 no GUI launch or model mutation was attempted. A second clean Mac is UNRUN.
 Next eligible remains41 until its actual feasible acceptance checks finish.
+
+Native01 bootstrap PASS: actual installed module/version/user-data/hook and
+FreeCAD metadata discovery confirmed. Create was stopped at the deliberately
+conservative512MiB sampled stop (RSS574603264B, footprint515228704B, pressure1).
+Its owned process/group exited on SIGTERM; source/preferences exact and strict
+seal0. This is a retained resource-stop FAIL, not a geometry or migration pass.
+Use the shared native harness's existing1GiB ceiling in a fresh registered plan02,
+retaining normal-pressure1,120s and one-heavy gates. Prior baseline wing history
+already records ordinary edits near1GiB; do not infer engine-display512MiB sizing
+fits the native wing. Archive01 remains intact; no package payload change.
