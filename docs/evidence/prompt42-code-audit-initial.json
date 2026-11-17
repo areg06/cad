@@ -1,0 +1,146 @@
+{
+  "status": "AUDIT_IN_PROGRESS",
+  "kind": "Read-only actual code/record review; no new native or physical result",
+  "production_python_AST_scan": {
+    "files": 159,
+    "empty_function_stubs": 0,
+    "NotImplementedError_calls": 0,
+    "qualification": "An empty-function scan is not a feature-completeness or semantic proof. Empty inherited DTO/exception classes and guarded cleanup handlers are intentional."
+  },
+  "reviewed_source_sha256": {
+    "src/aeroworkbench/adapters/freecad/editing.py": "5608db1a14354eb269ea0fa93cbdd1b19c23fb6f030edbfa2b563c5214a5d0e1",
+    "src/aeroworkbench/adapters/freecad/persistence.py": "f052741db2c255db1b0d90da494bea49e1abd42df7a09e4592271df6912b3fcf",
+    "src/aeroworkbench/adapters/freecad/runtime.py": "6be9fd6fc16ce1676ae5c7105488a8dd8031ea19f0f5e640e361aa3dad011934",
+    "src/aeroworkbench/adapters/freecad/render_panel.py": "f7376a4b0edc62eb208c03cb881eef4860837e5b07680872d2ef7ce326e18059",
+    "src/aeroworkbench/adapters/freecad/terminal_native.py": "22ea8eedbee276d00ef5792101307e9d84793d9a602b338f426a96f45b92f672",
+    "src/aeroworkbench/adapters/codex/configuration.py": "266b8333681153636b8d4ef381970ce03878c64ecc85a4f6901f66dbe8442585",
+    "src/aeroworkbench/adapters/codex/assistant.py": "f473d034ec6de223dba8a1cec9da3ed149b0d458960b90615599d7f40c59c3e0",
+    "integrations/mcp/server.py": "c68f372657a804f5861a32d6a767b913d549ee9b6b3a810f6f021cfc4ea7fa1e",
+    "src/aeroworkbench/adapters/owned_process.py": "ffddb9f1e23d3917f7a705f023f32e4ad501ba9ea15406968f81432b82e7573a",
+    "src/aeroworkbench/workers/manager.py": "f313cd624b98f733c543803daa365edae3ce49c5f620052211d74a685d215a44",
+    "src/aeroworkbench/workers/contracts.py": "a1123ef5031a7215e3179af8578824d96cc9b4f1ee09b5fa86aa7e8869870dca",
+    "src/aeroworkbench/workers/synthetic.py": "f97e16d4e78a260c43cf2ba97f8a93420193fce11c65559be439270f4642df40",
+    "src/aeroworkbench/domain/performance.py": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1",
+    "src/aeroworkbench/domain/gas_turbine.py": "ea69231b789ca19ebc806af188296f150c5f137bfdf75af1e4a64b941689f712",
+    "src/aeroworkbench/domain/recipes.py": "155af1662a68736d47dd4a8d94ec75ed2ec2ef86bfa4b3f660d3816e295004f6",
+    "src/aeroworkbench/adapters/blender.py": "6e2c3f56552973b745bef7495cfd7c91d9c56ba764da4546dc8ca8dd3aedd57d",
+    "src/aeroworkbench/adapters/distribution.py": "e47c7f80fca6531c66ffbef23d68cee744b2d9c908e9f51d995698b619a55280"
+  },
+  "findings": [
+    {
+      "id": "installed-optional-runtime-paths",
+      "result": "FIXED in candidate0.2.1; actual installed optional panel test still pending",
+      "evidence": "d4ef014"
+    },
+    {
+      "id": "MCP-version-and-absent-guide",
+      "result": "FIXED in candidate0.2.1; no remote model turn inferred"
+    },
+    {
+      "id": "obsolete-portable-test-classification",
+      "result": "FIXED; old raw reports retained and qualified"
+    },
+    {
+      "id": "render-postcompletion-freshness",
+      "result": "OPEN: poll stops timer after completion and writes current label; later geometry edits have no refresh path. Await host closure before source fix and live verification."
+    },
+    {
+      "id": "CFD-numerical-regression",
+      "result": "UNRESOLVED FAIL, openly retained; benchmark execution/comparison gate does not establish convergence or experimental agreement"
+    },
+    {
+      "id": "external-worker-source-continuity",
+      "result": "27 mathematical/solver sources match except analysis_results and manager;29 solver sources match except manager. Later shared result/supervisor changes separately regressed; historical native runs are not fresh42 executions."
+    }
+  ],
+  "scope_limits": [
+    "No arbitrary aircraft CAD or manufacturing qualification",
+    "MCP eight wing-oriented typed tools; recipes/assembly do not silently expand assistant contract",
+    "Native solvers external/optional, research fixtures excluded from local package",
+    "Synthetic lifecycle workers are explicitly named/labeled and cannot publish physical validation",
+    "Assigned analytic sweeps and optimization are actual math/domain revisions, no new native BREP or recomputed polar",
+    "Ideal Brayton is constructed learning/reference algebra, not engine operating prediction",
+    "Physical printer/material/process, real-engine maps/material/life/rotordynamics inputs absent",
+    "Pinned Qt host needs safe CUA profile; general accessibility stability unestablished"
+  ],
+  "historical_records_read": {
+    "docs/evidence/prompt27-benchmarks.json": {
+      "sha256": "1d7de6b81f96ac4120c1a74cf4a26a42ebcadf4d8210d18de43631c13be844a5",
+      "status": "PASS",
+      "kind": "actual local numerical regression; other evidence categories separate",
+      "physical_validation": "not_validated"
+    },
+    "docs/evidence/prompt29-reference-adapter.json": {
+      "sha256": "971d66df38c65585c83e21997408a89d06b630429b377081a82f35116d7a15a7",
+      "status": "PASS",
+      "kind": "playbook29 reference-adapter execution/traceability/comparison gate",
+      "physical_validation": "not_validated"
+    },
+    "docs/evidence/prompt30-feasibility.json": {
+      "sha256": "ccbc9c7a0a5c8a74a7902358a27af1195c307a1f3552a16f37ad2589e7a1a1bc",
+      "status": "PASS",
+      "kind": "prompt30 original completion gate; one actual usable labeled bounded Euler mesh demonstrated",
+      "physical_validation": "not_validated"
+    },
+    "docs/evidence/prompt31-acceptance.json": {
+      "sha256": "87653bd2e430bc8c2923b36bd0006df45eddbd45e8d7c0407c62081a74ceb23f",
+      "status": "PASS",
+      "kind": "Originalprompt31page36evidence/toolingcompletiongateonly;doesnotpromotefailednumericalchecksornativeGUIunrun",
+      "physical_validation": "See scope/limitations; no inferred validation"
+    },
+    "docs/evidence/prompt32-acceptance.json": {
+      "sha256": "d19fd213ec34374a3014e98e81cbd93e984eb1d2f9898225d5e490d5e34d5518",
+      "status": "PASS",
+      "kind": "actual native CalculiX verification with separate portable/SYNTHETIC tests and manual plot review",
+      "physical_validation": "See scope/limitations; no inferred validation"
+    },
+    "docs/evidence/prompt33-acceptance.json": {
+      "sha256": "fa1d7fa9429ccbf3ca698fa104ef18cea77bc0531551f9a371b4da22a7dd06f0",
+      "status": "PASS",
+      "kind": null,
+      "physical_validation": "See scope/limitations; no inferred validation"
+    },
+    "docs/evidence/prompt34-acceptance.json": {
+      "sha256": "964629aaab8080b4e0b9f65561270db947566c2d14917a4f04191847a58e3ca1",
+      "status": "PASS",
+      "kind": null,
+      "physical_validation": "not_validated"
+    },
+    "docs/evidence/prompt35-acceptance.json": {
+      "sha256": "74a7eab431425b948acdbcea299f302101f396ade82450e08fb494a60b28ee47",
+      "status": "PASS",
+      "kind": "Mapped force/moment conservation and matching native corrected structural reactions; source/transferred-load figures reviewed",
+      "physical_validation": "not_validated"
+    },
+    "docs/evidence/prompt36-acceptance.json": {
+      "sha256": "65053b6fb976e6aba8ed7008bcbf210fe7aea7047966b45061fcddce3bb58ae1",
+      "status": "PASS",
+      "kind": "Bounded analytic preliminary calculations; no native solver/UI/physical integration",
+      "physical_validation": "not_validated"
+    },
+    "docs/evidence/prompt37-acceptance.json": {
+      "sha256": "70c022a1af8b1b579b061470579a07a781d18b2950400587334bd1996ad98d9c",
+      "status": "PASS",
+      "kind": "Actual native CAD console/API, separate actual manual GUI observations, portable/SYNTHETIC regression and read-only preservation",
+      "physical_validation": "not_validated"
+    },
+    "docs/evidence/prompt38-acceptance.json": {
+      "sha256": "97dfa61ace6d5c94d23418d664fdbc8a60a1c9e41568e78f994501127cb2c678",
+      "status": "PASS",
+      "kind": "Family, delegated use, first mathematical reference, typed contracts/validation and data/resource prerequisites explicit",
+      "physical_validation": "not_validated"
+    },
+    "docs/evidence/prompt39-acceptance.json": {
+      "sha256": "db48c847935edbdf280038902484f558f8f3b623da4366fbc9c64fa06db2cb38",
+      "status": "PASS",
+      "kind": "Actual saved preliminary mathematical candidates, portable/SYNTHETIC boundary tests; no new native CAD/CFD or physical check",
+      "physical_validation": "not_validated"
+    },
+    "docs/evidence/prompt40-acceptance.json": {
+      "sha256": "b13e3baf0515fc0d1b5e7068ffa39b4d7f41ed1750280e1e48edfa880de0f280",
+      "status": "PASS",
+      "kind": "Actual preliminary mathematical candidates; separate constructed known-answer proof; no new native CAD/CFD/physical test",
+      "physical_validation": "not_validated"
+    }
+  }
+}

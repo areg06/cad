@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "kind": "Actual installed0.2.2 external MCP2.3 stdio process and protocol, offline native bridge",
+  "server": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt42/gui-02/user-data/v27-1/Mod/AeroWorkbench/integrations/mcp/server.py",
+  "tools": [
+    "create_wing",
+    "export_part",
+    "get_project_state",
+    "inspect_selection",
+    "measure_object",
+    "set_parameter",
+    "undo_transaction",
+    "validate_geometry"
+  ],
+  "offline_error": "bridge_offline",
+  "qualification": "No native CAD/remote model call; separate SDK tests use in-process server and some patched bridge calls"
+}

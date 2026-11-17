@@ -8,6 +8,7 @@ from aeroworkbench.adapters.process_metrics import admission_bytes, own_process_
 from aeroworkbench.adapters.runtime_state import get_runtime
 from aeroworkbench.commands.inspection import GetProjectState
 from aeroworkbench.commands.rendering import PrepareRender
+from aeroworkbench.domain.model import Project
 from aeroworkbench.domain.rendering import RenderSettings, SavedCamera
 
 from .host import ensure_main_thread
@@ -144,6 +145,7 @@ def show_render():
     timer = QtCore.QTimer(dialog)
     timer.setInterval(100)
     pending = [None]
+    displayed = [False]
 
     def render():
         global _worker, last_scene, last_render
@@ -197,6 +199,8 @@ def show_render():
 
             thread = threading.Thread(target=run, name="AeroCPUStill", daemon=True)
             pending[0] = _worker = (thread, cancel, reply)
+            displayed[0] = False
+            timer.setInterval(100)
             stop.setEnabled(True)
             thread.start()
             timer.start()
@@ -209,27 +213,36 @@ def show_render():
         thread, _, reply = pending[0]
         if thread.is_alive():
             return
-        timer.stop()
         stop.setEnabled(False)
         start.setEnabled(True)
         last_render = reply
         if "error" in reply:
+            timer.stop()
             status.setText(reply["error"])
             preview.clear()
             return
         data = reply["data"]
-        current = dispatcher.execute(GetProjectState())
-        matching = (
-            App.ActiveDocument is doc
-            and current.status == "ok"
-            and current.data.revision.id == revision.id
-        )
-        image = QtGui.QPixmap(data["image_path"])
-        preview.setPixmap(
-            image.scaled(
-                680, 380, QtCore.Qt.KeepAspectRatio, QtCore.Qt.SmoothTransformation
+        if not displayed[0]:
+            image = QtGui.QPixmap(data["image_path"])
+            preview.setPixmap(
+                image.scaled(
+                    680, 380, QtCore.Qt.KeepAspectRatio, QtCore.Qt.SmoothTransformation
+                )
             )
-        )
+            displayed[0] = True
+            timer.setInterval(500)
+        # Keep the completed preview's provenance current after later edits or
+        # document switches. Reading canonical metadata avoids rebuilding or
+        # inspecting CAD while another main-thread command is in progress.
+        matching = False
+        if App.ActiveDocument is doc:
+            try:
+                matching = (
+                    Project.from_json(doc.AeroProject.ProjectJSON).geometry.id
+                    == revision.id
+                )
+            except (AttributeError, RuntimeError, ValueError):
+                pass
         suffix = (
             "Source revision still current."
             if matching

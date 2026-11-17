@@ -21,7 +21,7 @@ work = Path(os.environ["AWB_WORK_DIR"])
 installed = Path(os.environ["AWB_INSTALLED_ROOT"]).resolve()
 import aeroworkbench
 
-assert aeroworkbench.__version__ == "0.2.1"
+assert aeroworkbench.__version__ == "0.2.2"
 assert Path(aeroworkbench.__file__).resolve().is_relative_to(installed)
 assert Path(App.getUserAppDataDir()).resolve() == installed.parent.parent
 assert sys._awb_bytecode_hook == "assembly_launch_v1" and sys.dont_write_bytecode
@@ -43,7 +43,7 @@ states = deque(maxlen=64)
 children = {}
 report = {
     "status": "CAPTURING",
-    "kind": "actual installed0.2.1 UI observation; no geometry-generation observer",
+    "kind": "actual installed0.2.2 UI observation; no geometry-generation observer",
     "version": aeroworkbench.__version__,
     "imported_module": aeroworkbench.__file__,
     "user_data": App.getUserAppDataDir(),

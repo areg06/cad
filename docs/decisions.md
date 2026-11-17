@@ -1941,3 +1941,11 @@ installed server/code, not a source-checkout replacement. No external runtime or
 SDK is redistributed or silently built. Bump local patch version0.2.1 while
 retaining accepted0.2.0 bytes and historical records. Verify with actual installed
 panels under Terra after portable checks and source freeze.
+
+Retain the0.2.1 partial manual workflow as observed PASS for its individual steps,
+with unrun later steps and real resource/binding interruption visible. It is not
+evidence of a CAD crash. After verified closure, fix the code-proven completed-
+render freshness defect and version0.2.2. Continue observing canonical revision
+metadata after completion, without repeated tessellation/image loading or CAD
+mutations. A fresh GUI continuation must prove the actual completed-preview label
+changes after an edit; historical mocked freshness checks cannot supply that pass.

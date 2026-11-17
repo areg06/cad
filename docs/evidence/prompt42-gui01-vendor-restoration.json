@@ -1,0 +1,55 @@
+{
+  "status": "PASS_AFTER_TARGETED_RESTORATION",
+  "kind": "Actual absence/signature proof then preserve and remove only listed added unsealed cache",
+  "owned_pid_and_group_absent": [
+    {
+      "command": [
+        "/bin/ps",
+        "-p",
+        "5278",
+        "-o",
+        "pid=,ppid=,pgid="
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pgrep",
+        "-g",
+        "5278"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "initial_attempt": "ASSERTION before mutation: nonverbose signature output did not list filename; fresh verbose signature supplies exact single-file proof",
+  "before": {
+    "exit_code": 1,
+    "output": "file added: /Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/lib/python3.13/encodings/__pycache__/ascii.cpython-313.pyc\n--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADThumbnailExtension.appex\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADThumbnailExtension.appex\n--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADPreviewExtension.appex\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/PlugIns/FreeCADPreviewExtension.appex\n--prepared:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/packages.txt\n--validated:/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/packages.txt\n/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app: a sealed resource is missing or invalid\n"
+  },
+  "added_cache": {
+    "relative_file": "Resources/lib/python3.13/encodings/__pycache__/ascii.cpython-313.pyc",
+    "bytes": 2780,
+    "mode": 420,
+    "sha256": "5c53dcc31625a85273641de6bea940e23803bb4206e419a6575a7b09c09fcc16",
+    "preserved": "tmp/prompt42/gui-01/vendor-added-cache/ascii.cpython-313.pyc",
+    "listed_in_signed_resources": false,
+    "creator": "UNKNOWN; no pre-site suppression guarantee"
+  },
+  "signed_resource_manifest_sha256_unchanged": "b3663e32842063661592b4838321a2c112fb66af4aff58df31e9e3112188e817",
+  "after": {
+    "command": [
+      "/usr/bin/codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  "pressure_after": 1
+}

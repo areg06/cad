@@ -3678,3 +3678,28 @@ entrypoints. New full regression is running; final native/GUI/workflow evidence
 is not yet accepted. User reports Unlocked; Terra freshly confirms actual unlock,
 pressure1 and weekly-host absence. Prepare a fresh installed-addon observer and
 prospective plan before any launch; freeze source while actual UI runs.
+
+Candidate0.2.1/commitd4ef014:497 tests PASS all3runtimes,3actual MCP SDK tests
+PASS; reproducible193file ZIP. Actual Terra GUI01 loaded the installed addon,
+zero docs, created a wing, edited1040mm, Undo/Redo, SaveAs and public reopen at
+revision2. Export/render/terminal/assistant remained UNRUN when CUA lost window
+binding and actual pressure rose2. Owned host stayed alive with no recent crash
+report; normal NSRunningApplication terminate completed, launcher0 and fresh
+PID/group absence. Original preferences/source334 unchanged. Preserve partial
+manual-controls evidence; do not call this a complete release workflow.
+
+Postclosure strict seal identified only the known2780B ASCII cache addition.
+After closed-host/absence/CodeResources-unlisted/hash/mode proof, preserve bytes
+outside bundle and remove only that addition; strict seal0 and manifest unchanged.
+Creator UNKNOWN. First nonverbose proof assertion stopped before mutation; fresh
+verbose exact filename proof supplied the required evidence. See gui01-vendor-
+restoration.json. Actual pressure returned1 after host closure.
+
+Additional actual code review found completed render poll stopped its timer, so
+a later edit could leave a false current label. Correct ongoing500ms lightweight
+canonical-revision freshness updates, with image loaded once and no CAD rebuild
+or mutation from the poll. Live postcompletion stale verification remains UNRUN.
+Preserve0.2.1 and prepare0.2.2; fresh final matrix and a registered GUI continuation
+will test exports/real rendering/stale/cancel/terminal/assistant. New independent
+native checker will read actual UI pair/STEP and exercise rollback/history/
+checkpoint/recovery/fresh reopen without overwriting UI originals.

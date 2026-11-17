@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "kind": "Actual0.2.1 package build/install/inspect/removal and SDK stdio checks",
+  "archive_sha256": "8fca117ce002de0d333efaf3a050946531368b7b5419bea62702792114a151a0",
+  "byte_identical_builds": true,
+  "payload_files": 193,
+  "other_addon_preserved": true,
+  "owned_removed": {
+    "removed_owned_files": 193,
+    "version": "0.2.1"
+  },
+  "MCP_SDK_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv-mcp/bin/python -B integrations/mcp/test_server.py",
+    "observed_tests": 3,
+    "observed_errors": 0,
+    "observed_failures": 0,
+    "scope": "Actual MCP2.3 SDK/server startup/list/schema/offline errors; no live native bridge or remote model turn"
+  },
+  "source_fence_files": 334,
+  "source_fence": "PASS before GUI handoff"
+}

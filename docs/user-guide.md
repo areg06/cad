@@ -1,4 +1,4 @@
-# AeroWorkbench local0.2.1 user guide
+# AeroWorkbench local0.2.2 user guide
 
 Install the local workbench into a compatible FreeCAD profile and select
 AeroWorkbench. Create a wing, plate, sleeve or fuselage section from its menu.

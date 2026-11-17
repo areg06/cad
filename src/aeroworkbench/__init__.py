@@ -1,3 +1,3 @@
 """AeroWorkbench core; importing this package never starts host integrations."""
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
