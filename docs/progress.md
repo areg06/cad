@@ -3790,3 +3790,113 @@ scripts/model_reference_jet.py and project records. Evidence/model-first-pass.js
 within that project records exact artifacts/limits. Internal stations/profiles/
 wall/gap/downstream repeats remain schematic, no production or operating physics.
 Next eligible work is refinement of this model on request; no numbered prompt.
+
+
+## Post-playbook UI01 - Complete workspace redesign
+
+User authorized replacing the whole interface and removing unused UI. Status
+**PENDING native/visual acceptance**. Replace the flat24-command toolbar and raw
+host/JSON diagnostics panel with a light native workspace: compact header,
+component navigator/search/visibility, measured selection inspector, context
+parameter forms, command palette and on-demand assistant/terminal. Move research,
+recovery and diagnostics out of the primary flow into Advanced. Preserve working
+backend commands, all projects and historical0.2.2 release artifacts. Source
+version0.3.0; package acceptance is still pending.
+
+Host-free/domain boundaries and new reference dimension validation/grouping are
+covered by **502 portable checks PASS** on developer Python3.13.0; source Ruff
+PASS. These do not establish native UI acceptance. GUI01 admitted at normal1,
+then pressure2 at3.608s with sampled RSS328253440B. No UI check or screenshot
+completed. Owned PID10650 was normally requested to close; after >30s with no
+response Terra verified ownership and sent SIGTERM. Fresh PID absence, exact
+profile restoration and source fence PASS; pressure returned1. Preserve raw
+monitor/logs under tmp/ui-redesign/gui-01. Strict seal identified only the known
+added ASCII bytecode cache; creator UNKNOWN, no inference of compromised code.
+
+Defer chrome replacement until the FreeCAD activation callback returns; retain
+macOS native menu ownership. Add bootstrap breadcrumbs and a prospectively bounded
+30s startup idle window; all model operations still require observed normal1.
+A warning after model work starts or critical pressure stops the attempt. New
+source-frozen native/UI attempt and Terra CUA review remain required. Desktop
+unlock request is pending; independent implementation/documentation continues.
+No numbered43 exists; next work is UI01 acceptance.
+
+
+UI01 continuation: GUI02 exposed an isolated-profile import failure (no addon
+module); GUI03 records actual FREECAD_USER_DATA as the supplied directory itself,
+without an appended version directory. Install the private profile's source link
+in its actual Mod directory and explicitly bootstrap the pinned source for the
+regression. GUI03 native browser/search/selection/bounds/isolation PASS; its exact
+float baseline assertion failed. GUI05 records the actual cause: native saved
+1549.3999999999999mm versus displayed/reapplied1549.4mm. Use an explicit1e-7mm/deg
+absolute comparison for restoration; stale-edit identity remains exact.
+
+GUI05 actual native groups PASS: component browsing; reference Apply/stale/Undo/
+Redo/branch guard/section; native SaveAs/fresh reopen/158-solid STEP independent
+reimport and exclusive-publication refusal. Wing create/edit/Undo succeeded, then
+SaveAs correctly refused changing the native manifest link with redo pending;
+retain that guard and test explicit Redo before saving. GUI05 visual inspection
+by Terra and root found legible light fields but native Tasks overlay proxies and
+MDI document tabs still covering/duplicating the workspace. Fix using the exact
+installed e140bd89c primary source: OverlayLeft/Right/Top/Bottom and their Proxy
+containers require reversible size/visibility handling; mdiAreaTabBar is the
+actual tab identifier. These corrections require fresh visual acceptance.
+
+GUI01/02/03 needed verified owned SIGTERM after a broken test-only AppDocument.
+Modified assignment prevented close polling. Correct to the previously verified
+GuiDocument.Modified property; subsequent request-close runs end normally.
+GUI04/06: startup warning2 persisted30s with model gate held; no model checks or
+screenshot, BLOCKED resource. Profiles restored exactly, source fences exact,
+owned PIDs absent. Known single cache preserved/restored only after verified
+closure; raw failures remain. The candidate0.3.0 archive builds/installs with all
+new resources and guide, five UI-boundary and nine distribution tests PASS.
+
+For the next prospective attempt, allow up to90s idle startup at warning2 so the
+OS can reclaim startup memory. Critical pressure,1GiB sampledRSS and600s session
+bounds remain; model work still waits for observed normal1. Keep only one owned
+CAD model open at a time in this8GB regression. No unrelated project runner was
+found, no user apps were terminated. Native suite completion, final clean viewport
+capture and the real user launcher remain PENDING; Mac unlock is still pending.
+
+
+### UI01 restart checkpoint - requested by user
+
+The user needs to restart the Mac. Stop new native launches and preserve the
+current implementation. **UI01 remains PENDING final native/visual acceptance**;
+this checkpoint does not mark the redesign fully accepted.
+
+GUI07 observed all six native groups PASS (browser; reference edits/history;
+reference save/reopen/STEP; managed wing edit/history/save; palette and optional
+panels; workbench lifecycle), then final preview setup failed on stale cached
+component names after switching documents. Fix binds row actions to document
+identity and reads current components for bulk visibility. GUI08 was BLOCKED at
+its90s normal-memory gate with no model checks. After resetting only our CUA REPL
+and restoring the exact known cache, independent GUI09 preview PASS for current
+navigator interaction and stale-document rejection/bulk visibility. Its actual
+viewport was light/clean, with neither Tasks proxies nor duplicate document tabs.
+Terra and root keep visual acceptance incomplete: reference spin fields painted
+blank, and long component names clipped. Desktop was locked; manual CUA UNRUN.
+GUI09 closed normally, preferences restored exactly and source fence exact.
+
+Latest source replaces the three reference spin boxes with plain numeric line
+edits, explicit unit labels and domain validation; adds nonfinite/range/text
+rejection checks without geometry/history mutation. Component buttons now elide
+long labels and retain full accessible names/tooltips. **Ruff PASS; fresh native
+regression/preview for these latest changes UNRUN.** Earlier502 portable tests
+PASS, plus five workspace and nine distribution checks separately PASS. The old
+candidate ZIP under tmp is provisional/outdated; no0.3 release acceptance/tag.
+The accepted0.2.2 archive/tag and original engine files remain preserved.
+
+Restart continuation: read this entry and decisions, confirm actual normal1 and
+an unlocked desktop, prepare a NEW source-pinned plan with
+scripts/check_workspace_ui.py. Run --mode regression and --mode preview in fresh
+work directories, sequentially, using the plan/hash. Preserve each result; the
+regression closes automatically and preview closes by request-close after QA.
+Before launches require strict vendor seal0; after closed-host checks preserve
+and remove ONLY the exact known added ASCII cache using the recorded routine,
+with manifest/hash verification. Latest cleanup receipt is
+ tmp/ui-redesign/vendor-after-gui09/result.json. No vendor cache may be touched
+while a host is live. User-facing launcher is AeroWorkbench.command; its own
+startup still needs verification after the native suite. It has no test timeout
+or automatic close. Finish final image/package/evidence/docs after real QA.
+No numbered prompt remains after42; next eligible work is UI01 completion.

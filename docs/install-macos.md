@@ -1,6 +1,6 @@
 # Local macOS installation and upgrades
 
-This unsigned local0.2.2 workbench ZIP is separate from the developer symlink.
+The local0.3.0 workbench ZIP is separate from the developer symlink.
 The tested target is Apple Silicon/macOS26.5 with FreeCAD weekly2026.11.11
 (27.1.0devR20261110), embedded Python3.13.18 and Qt6.11.3. Other host builds are
 untested. Core source uses Python3.10+; OpenVSP's optional native ABI specifically

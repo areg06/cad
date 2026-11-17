@@ -203,8 +203,19 @@ class AssistantPanel:
         self.transcript.ensureCursorVisible()
 
     def _controls(self):
+        import FreeCAD as App
+
+        doc = App.ActiveDocument
+        supported = doc is not None and doc.getObject("AeroProject") is not None
         closing = self.worker is not None and self.worker.closing.is_set()
-        self.send_button.setEnabled(self.connected and not self.running and not closing)
+        self.send_button.setEnabled(
+            supported and self.connected and not self.running and not closing
+        )
+        self.prompt.setPlaceholderText(
+            "Ask about this project…  Ctrl+Enter to send"
+            if supported
+            else "Assistant tools are available for AeroWorkbench projects."
+        )
         self.stop_button.setEnabled(self.running)
         self.model.setEnabled(self.connected and not self.running)
         self.connect_button.setEnabled(not self.running and not closing)
@@ -257,6 +268,12 @@ class AssistantPanel:
             f"Active document: {doc.Label if doc else 'none'}\n"
             f"Revision: {info['revision']} · {info['status']}"
         )
+        if doc is not None and doc.getObject("AeroProject") is None:
+            self.context.setText(
+                f"{doc.Label}\nUse the inspector to edit this native model. "
+                "Assistant tools currently support AeroWorkbench projects."
+            )
+        self._controls()
         controller = self.controller()
         if controller is not None and controller.pumping:
             self.context.setText(
@@ -715,6 +732,11 @@ def show_assistant():
 
         QtCore.QCoreApplication.instance().aboutToQuit.connect(_panel.shutdown)
     _panel.dock.show()
+    from .workspace import current_workspace
+
+    workspace = current_workspace()
+    if workspace is not None:
+        Gui.getMainWindow().tabifyDockWidget(workspace.inspector, _panel.dock)
     _panel.timer.start()
     _panel.dock.raise_()
     _panel.prompt.setFocus()

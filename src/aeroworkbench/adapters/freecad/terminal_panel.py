@@ -190,6 +190,12 @@ def show_terminal():
         _panel = TerminalPanel(Gui.getMainWindow())
         QtCore.QCoreApplication.instance().aboutToQuit.connect(_panel.end)
     _panel.dock.show()
+    from .workspace import current_workspace
+
+    if current_workspace() is not None:
+        window = Gui.getMainWindow()
+        window.addDockWidget(QtCore.Qt.BottomDockWidgetArea, _panel.dock)
+        window.resizeDocks([_panel.dock], [210], QtCore.Qt.Vertical)
     _panel.dock.raise_()
     return _panel.dock
 

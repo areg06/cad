@@ -21,6 +21,7 @@ EXTRA = {
     "docs/install-macos.md": "docs/install-macos.md",
     "docs/user-guide.md": "docs/user-guide.md",
     "docs/cad-tool-guide.md": "docs/cad-tool-guide.md",
+    "docs/modern-workspace.md": "docs/modern-workspace.md",
     "integrations/mcp/server.py": "integrations/mcp/server.py",
     "integrations/mcp/requirements.lock": "integrations/mcp/requirements.lock",
     "integrations/terminal_native/shim.cpp": "integrations/terminal_native/shim.cpp",
@@ -94,7 +95,7 @@ def build_package(destination):
     files = {}
     paths = sorted((ROOT / "src/aeroworkbench").rglob("*"))
     for path in paths:
-        if path.is_file() and path.suffix in (".py", ".json", ".svg", ".html"):
+        if path.is_file() and path.suffix in (".py", ".json", ".svg", ".html", ".qss"):
             files[str(path.relative_to(ROOT))] = _raw(path)
     for name in COMPANIONS:
         files["scripts/" + name] = _raw(ROOT / "scripts" / name)

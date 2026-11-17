@@ -258,8 +258,8 @@ def register_commands():
             True,
         ),
         _Command(
-            "Project panel",
-            "Open the project panel and host diagnostics",
+            "Design workspace",
+            "Open the model navigator and inspector",
             "panel.svg",
             show_panel,
         ),
@@ -416,21 +416,45 @@ def register_workbench():
             if getattr(self, "_initialized", False):
                 return
             register_commands()
-            self.appendToolbar("AeroWorkbench", list(COMMANDS))
-            self.appendMenu("AeroWorkbench", list(COMMANDS))
+            self.appendMenu(
+                "AeroWorkbench",
+                [
+                    "Aero_ShowProject",
+                    "Aero_CreateWing",
+                    "Aero_CreatePlate",
+                    "Aero_CreateFuselage",
+                    "Aero_CreateSleeve",
+                    "Aero_SaveProject",
+                    "Aero_OpenProject",
+                    "Aero_ShowAssistant",
+                    "Aero_ShowTerminal",
+                ],
+            )
             self._initialized = True
 
         def Activated(self):
-            from .panel import show_panel
+            from PySide import QtCore
 
-            show_panel()
+            # FreeCAD is still rebuilding its menus/toolbars in this callback.
+            # Let that native activation finish before replacing window chrome.
+            self._aero_active = True
+            QtCore.QTimer.singleShot(0, self._show_workspace)
+
+        def _show_workspace(self):
+            if getattr(self, "_aero_active", False):
+                from .panel import show_panel
+
+                show_panel()
 
         def Deactivated(self):
+            self._aero_active = False
             from .assistant_panel import hide_assistant
             from .bridge import stop_bridge
             from .panel import hide_panel
+            from .terminal_panel import hide_terminal
 
             hide_assistant()
+            hide_terminal()
             stop_bridge()
             hide_panel()
 

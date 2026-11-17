@@ -17,14 +17,15 @@ FIELDS = (
 
 
 class WingParameterForm:
-    def __init__(self, parent):
+    def __init__(self, parent, *, compact=False):
         ensure_main_thread()
         from PySide import QtCore, QtWidgets
 
+        self.compact = compact
         self.session = WingEditSession()
         self.widget = QtWidgets.QGroupBox("Wing parameters", parent)
         self.widget.setObjectName("AeroWingParameterForm")
-        self.widget.setMinimumWidth(300)
+        self.widget.setMinimumWidth(250 if compact else 300)
         layout = QtWidgets.QVBoxLayout(self.widget)
         self.info = QtWidgets.QLabel(
             "Select a wing and load its parameters.", self.widget
@@ -54,18 +55,25 @@ class WingParameterForm:
             self.widget,
         )
         ranges.setWordWrap(True)
+        ranges.setVisible(not compact)
         layout.addWidget(ranges)
         self.discard_redo = QtWidgets.QCheckBox(
             "Discard redo to start a new branch", self.widget
         )
         self.discard_redo.setObjectName("AeroWingDiscardRedo")
+        if compact:
+            self.discard_redo.setText("Replace redo history")
         self.discard_redo.setEnabled(False)
         layout.addWidget(self.discard_redo)
         buttons = QtWidgets.QHBoxLayout()
         self.load_button = QtWidgets.QPushButton("Load selected wing", self.widget)
         self.load_button.setObjectName("AeroWingLoad")
+        if compact:
+            self.load_button.setText("Reload")
         self.apply_button = QtWidgets.QPushButton("Apply", self.widget)
         self.apply_button.setObjectName("AeroWingApply")
+        if compact:
+            self.apply_button.setProperty("primary", True)
         self.apply_button.setEnabled(False)
         buttons.addWidget(self.load_button)
         buttons.addWidget(self.apply_button)
@@ -105,6 +113,14 @@ class WingParameterForm:
             self.status.setText(
                 f"{loaded.result_summary}\nTransaction: {loaded.transaction_id}"
             )
+        if self.compact:
+            self.info.setText(
+                f"{loaded.component.name} · revision {loaded.revision.number}"
+            )
+            self.status.setText(
+                "Dimensions updated" if loaded.transaction_id else "Ready to edit"
+            )
+            self.discard_redo.setVisible(loaded.redo_count > 0)
 
     def load(self):
         try:

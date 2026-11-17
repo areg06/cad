@@ -45,6 +45,7 @@ class DistributionTests(unittest.TestCase):
             "docs/cad-tool-guide.md",
             "integrations/terminal_native/shim.cpp",
             "scripts/build_terminal.py",
+            "src/aeroworkbench/adapters/freecad/resources/workspace.qss",
         ):
             self.assertIn(name, files)
         self.assertFalse(

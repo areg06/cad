@@ -1,10 +1,15 @@
-# AeroWorkbench local0.2.2 user guide
+# AeroWorkbench local0.3.0 user guide
 
 Install the local workbench into a compatible FreeCAD profile and select
-AeroWorkbench. Create a wing, plate, sleeve or fuselage section from its menu.
-Edit through the common parameter panel or command service; use Undo/Redo and
+AeroWorkbench. The modern workspace has a component navigator, focused inspector
+and compact header. Create a wing, plate, sleeve or fuselage section with Create.
+Select a component to edit its dimensions; use Undo/Redo and
 Save As to keep recoverable native/sidecar pairs. Open the supplied legacy fixture
 to check compatibility without overwriting it.
+
+Use⌘K for command search, the left-hand Assistant/Terminal buttons for optional
+panels, and the overflow menu for Advanced tools. See modern-workspace.md for
+navigation, the standalone engine editor and validated STEP export.
 
 The assistant and terminal are explicit optional panels. Configure your external
 Codex installation/authentication and any worker paths before using them. Their

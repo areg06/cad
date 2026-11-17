@@ -1982,3 +1982,58 @@ do not promote a tool-interrupted camera/manual check. Respect the user's possib
 live interaction by leaving the displayed model open and ending app automation.
 Do not restore/delete vendor-generated cache files while any host is live; no
 final closed-host integrity claim is made for the handed-off viewing session.
+
+
+## 2026-11-17 - Replace the primary AeroWorkbench interface
+
+The user's complete UI redesign request authorizes changing the default workbench
+layout and removing old presentation code. Choose a light white/slate workspace
+with a blue action accent, compact top bar, grouped components left and inspector
+right. Keep creation, edit, history, save/open and export direct; assistant and
+terminal open on demand. Research/recovery tools remain available under Advanced.
+Remove debug/version/raw-command-result content from the default panel, retaining
+backend APIs and historical evidence. Native component navigation uses regular
+widgets, not the host item-view classes affected by the recorded accessibility
+issue. Keep host lifecycle, transactions and typed wing sessions intact.
+
+Add bounded native editing and independently reimported STEP export for the
+standalone CFM56 schematic reference. The assistant remains limited to managed
+AeroWorkbench projects, with that context limit visible; no invented engine
+assistant tool. No qualification or production-geometry claim is added. Use0.3.0
+for this interface revision and preserve accepted0.2.2 artifacts/tag unchanged.
+
+GUI01's startup resource stop is observed, not a UI pass. For continuation, delay
+workspace chrome replacement until host activation returns and leave native
+macOS menu ownership unchanged. Permit up to30s idle startup at warning2 only,
+with no model work until a fresh normal1 measurement. Retain one-heavy/1GiB sampled
+RSS/600s session bounds and stop non-normal pressure during model work. This is a
+new prospective UI-run policy, not a retrospective change to old acceptance.
+
+
+UI continuation uses exact installed e140bd89c source for viewer background/camera,
+overlay proxies and mdiAreaTabBar. Apply the light viewport locally and restore
+preference-derived native backgrounds on workbench exit without persisting new
+view preferences. Restore native palettes, chrome visibility, overlay bounds,
+shortcuts and layout too. Native model geometry is unaffected by these choices.
+A dedicated persistent checkout launcher opens the modern workspace without test
+polling/timeouts, global preference replacement or automatic project saves.
+
+Retain the existing managed SaveAs/redo metadata guard and explain its recovery
+in the UI; do not erase history to make a test pass. The reference restoration
+check uses measured1e-7mm/deg absolute tolerance after the observed2e-13mm native
+quantity round trip. It does not relax stale-input equality or geometric checks.
+GUI04/06 could not leave warning2 within30s; prospectively allow90s idle startup
+at warning2 only, bounded by the same1GiB/600s limits. Fresh normal1 remains
+required before any model work. This does not relabel earlier blocked runs.
+
+
+## 2026-11-17 - Preserve UI01 for user restart
+
+The user is restarting the Mac, so stop native launches and save a source
+checkpoint. Keep UI01 acceptance pending. GUI09 proved the clean viewport and
+new navigator context guards, while actual images still exposed blank spin
+fields and clipped names. Use plain line edits with explicit units/shared strict
+domain validation and elided component labels with full tooltips/accessibility
+names. These latest presentation corrections require fresh native verification;
+never promote them from implementation/Ruff to an observed visual pass. Preserve
+all intermediate failures/resource blocks and the accepted0.2.2 release.

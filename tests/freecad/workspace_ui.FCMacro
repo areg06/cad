@@ -1,0 +1,545 @@
+"""Actual native API/UI regression; Terra's manual CUA evidence is separate."""
+# ruff: noqa: E402 -- native macro bootstrap precedes project imports
+
+import json
+import math
+import os
+import shutil
+import sys
+import time
+import traceback
+from pathlib import Path
+
+work = Path(os.environ["AWB_WORK_DIR"])
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+(work / "host.pid").write_text(str(os.getpid()))
+sys.dont_write_bytecode = True
+
+
+def phase(name):
+    with (work / "bootstrap.log").open("a") as stream:
+        stream.write(name + "\n")
+
+
+phase("native imports")
+
+# Record the host's actual profile interpretation, rather than guessing its
+# platform/version suffix. Native-only bootstrap must work before addon import.
+import FreeCADGui as BootstrapGui
+from PySide import QtCore as BootstrapQtCore
+
+import FreeCAD as BootstrapApp
+
+userdata = Path(BootstrapApp.getUserAppDataDir()).resolve()
+(work / "bootstrap-native.json").write_text(
+    json.dumps(
+        {
+            "user_data": str(userdata),
+            "version": list(BootstrapApp.Version()),
+            "workbenches": list(BootstrapGui.listWorkbenches()),
+        },
+        indent=2,
+    )
+    + "\n"
+)
+assert userdata.is_relative_to(work), "The actual profile must be owned by this test"
+
+
+def bootstrap_close():
+    if (work / "request-close").exists():
+        for item in list(BootstrapApp.listDocuments().values()):
+            BootstrapGui.getDocument(item.Name).Modified = False
+            BootstrapApp.closeDocument(item.Name)
+        BootstrapGui.getMainWindow().close()
+
+
+bootstrap_timer = BootstrapQtCore.QTimer(BootstrapGui.getMainWindow())
+bootstrap_timer.setInterval(500)
+bootstrap_timer.timeout.connect(bootstrap_close)
+bootstrap_timer.start()
+sys.path.insert(0, str(root / "src"))
+try:
+    import FreeCADGui as Gui
+    from PySide import QtCore, QtWidgets
+
+    import FreeCAD as App
+    from aeroworkbench.adapters.freecad import assistant_panel, terminal_panel
+    from aeroworkbench.adapters.freecad.host import diagnostics
+    from aeroworkbench.adapters.freecad.workspace import (
+        current_workspace,
+        show_workspace,
+    )
+    from aeroworkbench.adapters.freecad.workspace_document import (
+        components,
+        document_kind,
+        edit_reference,
+        open_document,
+        read_dimensions,
+        save_document,
+    )
+    from aeroworkbench.adapters.freecad.workspace_export import export_reference
+    from aeroworkbench.adapters.process_metrics import own_process_memory
+    from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+    from aeroworkbench.domain.reference_editor import ReferenceDimensions
+except Exception:
+    (work / "ui-result.json").write_text(
+        json.dumps(
+            {
+                "status": "FAIL",
+                "phase": "bootstrap imports",
+                "error": traceback.format_exc(),
+            },
+            indent=2,
+        )
+    )
+    raise
+
+phase("native and workspace imports complete")
+
+report = {
+    "status": "RUNNING",
+    "kind": "actual native GUI/API regression; no manual CUA claim",
+    "pid": os.getpid(),
+    "host": diagnostics(),
+    "checks": [],
+}
+started = time.monotonic()
+MODE = os.environ.get("AWB_WORKSPACE_MODE", "regression")
+report["mode"] = MODE
+
+
+def save_report():
+    report["elapsed_s"] = time.monotonic() - started
+    report["memory"] = own_process_memory()
+    (work / "ui-result.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
+def check(name, callback):
+    before = time.monotonic()
+    callback()
+    report["checks"].append(
+        {"name": name, "status": "PASS", "elapsed_s": time.monotonic() - before}
+    )
+    save_report()
+
+
+def require(value, message):
+    if not value:
+        raise AssertionError(message)
+
+
+def begin():
+    if memory_pressure_flag() != 1:
+        report["status"] = "WAITING_NORMAL_PRESSURE"
+        save_report()
+        QtCore.QTimer.singleShot(500, begin)
+        return
+    (work / "model-work-started").write_text("Normal1 observed before model work")
+    try:
+        phase("begin UI activation")
+        assert not App.listDocuments(), "Use an empty owned test session"
+        assert (
+            sys._awb_bytecode_hook == "assembly_launch_v1" and sys.dont_write_bytecode
+        )
+        window = Gui.getMainWindow()
+        from aeroworkbench.adapters.freecad.workbench import register_workbench
+
+        register_workbench()
+        geometry = QtWidgets.QApplication.primaryScreen().availableGeometry()
+        window.resize(
+            min(1480, geometry.width() - 40), min(960, geometry.height() - 55)
+        )
+        Gui.activateWorkbench("AeroWorkbench")
+        show_workspace()
+        phase("workspace activated")
+        ws = current_workspace()
+        require(ws is not None, "Workspace did not activate")
+        model = work / "engine.FCStd"
+        shutil.copy2(root / "projects/cfm56-7b/model/CFM56-7B-cutaway.FCStd", model)
+        doc = open_document(model)
+        phase("engine opened")
+        doc.Label = "CFM56-7B reference"
+        ws.view("viewAxonometric")
+        ws.refresh()
+
+        def navigation():
+            require(
+                document_kind(doc) == "reference", "Reference schema not recognized"
+            )
+            require(len(ws.items) == 158, "Missing engine components")
+            require(
+                ws.header.isVisible()
+                and ws.navigator.isVisible()
+                and ws.inspector.isVisible(),
+                "Workspace chrome missing",
+            )
+            ws.filter.setText("FanCase")
+            buttons = ws.component_scroll.findChildren(
+                QtWidgets.QPushButton, "AeroComponent"
+            )
+            require(len(buttons) == 1, "Component search did not isolate FanCase")
+            buttons[0].click()
+            require(
+                Gui.Selection.getSelection()[0].Name == "FanCase",
+                "Row selection rejected current context",
+            )
+            visible = ws.component_scroll.findChild(QtWidgets.QCheckBox)
+            visible.setChecked(False)
+            require(
+                not doc.FanCase.ViewObject.Visibility,
+                "Current checkbox context rejected",
+            )
+            visible.setChecked(True)
+            require(doc.FanCase.ViewObject.Visibility, "Visibility restore failed")
+            ws.filter.clear()
+            ws.select("FanHub")
+            require(
+                Gui.Selection.getSelection()[0].Name == "FanHub",
+                "Navigator selection failed",
+            )
+            require(
+                all(f.text() != "—" for f in ws.metric_values),
+                "Measured bounds unavailable",
+            )
+            ws.isolate()
+            require(sum(i.visible for i in components(doc)) == 1, "Isolate failed")
+            ws.show_all()
+            require(all(i.visible for i in components(doc)), "Show all failed")
+            Gui.Selection.clearSelection()
+            ws.refresh()
+
+        check(
+            "native component browser/search/selection/measured bounds/isolation",
+            navigation,
+        )
+
+        if MODE == "preview":
+
+            def switched_context():
+                previous = doc
+                other = App.newDocument("OtherWorkspaceDocument")
+                for callback in (
+                    lambda: ws.select("FanHub", expected_doc=previous),
+                    lambda: ws.visibility("FanHub", False, expected_doc=previous),
+                ):
+                    try:
+                        callback()
+                    except ValueError:
+                        pass
+                    else:
+                        raise AssertionError("Stale navigator action accepted")
+                ws.show_all()  # Intentionally before the coalesced UI refresh.
+                require(
+                    previous.FanHub.ViewObject.Visibility, "Wrong-document mutation"
+                )
+                Gui.getDocument(other.Name).Modified = False
+                App.closeDocument(other.Name)
+                App.setActiveDocument(previous.Name)
+                ws.show_all()
+
+            check(
+                "switched-document navigator rejection and fresh bulk visibility",
+                switched_context,
+            )
+            prepare_preview(ws)
+            report["status"] = "PASS"
+            save_report()
+            (work / "ready").write_text("PASS")
+            QtCore.QTimer.singleShot(500, capture)
+            return
+
+        def edits():
+            baseline = read_dimensions(doc)
+            report["reference_trace"] = [{"phase": "baseline", **baseline.__dict__}]
+            count = doc.UndoCount
+            for invalid in ("nan", "1999", "not a number"):
+                ws.reference_fields["length_mm"].setText(invalid)
+                ws.reference_apply.click()
+                require(
+                    read_dimensions(doc) == baseline and doc.UndoCount == count,
+                    "Invalid text changed model or native history",
+                )
+            ws.reference_fields["length_mm"].setText(str(baseline.length_mm + 25))
+            ws.reference_apply.click()
+            require(
+                read_dimensions(doc).length_mm == baseline.length_mm + 25,
+                "Dimension Apply failed",
+            )
+            ws.refresh()
+            try:
+                edit_reference(doc, baseline, ReferenceDimensions(2550, 1549.4, 270))
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Stale edit accepted")
+            ws.undo_button.setFocus()
+            ws.undo_button.click()
+            require(read_dimensions(doc) == baseline, "Native Undo failed")
+            ws.refresh()
+            require(doc.RedoCount > 0, "Redo history not retained")
+            try:
+                edit_reference(doc, baseline, ReferenceDimensions(2550, 1549.4, 270))
+            except ValueError as error:
+                require("redo" in str(error).lower(), "Wrong new-branch failure")
+            else:
+                raise AssertionError("New branch erased redo without explicit choice")
+            ws.redo_button.click()
+            require(
+                read_dimensions(doc).length_mm == baseline.length_mm + 25,
+                "Native Redo failed",
+            )
+            ws.reference_dirty = False
+            ws.refresh()
+            ws.reference_fields["length_mm"].setText(str(baseline.length_mm))
+            ws.reference_apply.click()
+            restored = read_dimensions(doc)
+            report["reference_trace"].append({"phase": "restored", **restored.__dict__})
+            require(
+                all(
+                    math.isclose(
+                        getattr(restored, k),
+                        getattr(baseline, k),
+                        rel_tol=0,
+                        abs_tol=1e-7,
+                    )
+                    for k in baseline.__dict__
+                ),
+                "Baseline restore failed",
+            )
+            ws.section_button.click()
+            require(read_dimensions(doc).shell_sweep_deg == 360, "Close casing failed")
+            ws.section_button.click()
+            require(read_dimensions(doc).shell_sweep_deg == 270, "Cutaway failed")
+
+        check("reference Apply/stale/Undo/Redo/branch guard/section", edits)
+
+        def persistence():
+            save_document(doc, work / "saved-engine.FCStd")
+            step, receipt = export_reference(doc, work / "engine.step")
+            require(step.is_file() and receipt.is_file(), "STEP export missing")
+            metadata = json.loads(receipt.read_text())
+            require(
+                metadata["solid_count"] == 158
+                and metadata["verification"]["file_unit_verified"],
+                "STEP independent validation missing",
+            )
+            try:
+                export_reference(doc, step)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("STEP overwrite was not refused")
+            old = doc.Name
+            App.closeDocument(old)
+            reopened = open_document(work / "saved-engine.FCStd")
+            require(len(components(reopened)) == 158, "Native engine did not reopen")
+            # Keep this 8GB regression to one owned model at a time.
+            Gui.getDocument(reopened.Name).Modified = False
+            App.closeDocument(reopened.Name)
+
+        check(
+            "reference Save As/fresh reopen/verified STEP/exclusive publication",
+            persistence,
+        )
+
+        def wing():
+            ws.command("Aero_CreateWing")
+            managed = App.ActiveDocument
+            require(document_kind(managed) == "project", "Managed wing creation failed")
+            wing_object = next(o for o in managed.Objects if hasattr(o, "TotalSpan"))
+            ws.select(wing_object.Name)
+            require(ws.wing_form.session.loaded is not None, "Wing editor did not bind")
+            ws.wing_form.fields["total_span_mm"].setText("1120")
+            ws.wing_form.apply_button.click()
+            require(
+                abs(wing_object.TotalSpan.Value - 1120) < 1e-8, "Typed wing edit failed"
+            )
+            ws.undo_button.setFocus()
+            ws.undo_button.click()
+            require(
+                abs(wing_object.TotalSpan.Value - 1000) < 1e-8,
+                "Managed wing Undo failed",
+            )
+            # Existing persistence deliberately refuses changing the manifest
+            # link while a redo branch still contains its preceding metadata.
+            try:
+                save_document(managed, work / "refused-wing.FCStd")
+            except ValueError as error:
+                require("redo" in str(error).lower(), "Wrong save/history refusal")
+            else:
+                raise AssertionError("Save As erased a pending metadata redo branch")
+            require(
+                not (work / "refused-wing.FCStd").exists(), "Refused save wrote data"
+            )
+            ws.refresh()
+            ws.redo_button.setFocus()
+            ws.redo_button.click()
+            require(
+                abs(wing_object.TotalSpan.Value - 1120) < 1e-8, "Managed Redo failed"
+            )
+            save_document(managed, work / "wing.FCStd")
+            require((work / "wing.awb.json").is_file(), "Managed manifest missing")
+
+        check(
+            "managed wing create/select/parameter Apply/Undo/native+manifest save", wing
+        )
+
+        def palette_and_panels():
+            ws.command_palette()
+            palette = ws.palette_dialog
+            search = palette.findChild(QtWidgets.QLineEdit)
+            search.setText("fit model")
+            search.returnPressed.emit()
+            require(
+                ws.palette_dialog is None, "Command palette did not dispatch and close"
+            )
+            ws.assistant()
+            require(
+                assistant_panel._panel.dock in window.tabifiedDockWidgets(ws.inspector),
+                "Assistant is not in inspector tabs",
+            )
+            assistant_panel.hide_assistant()
+            ws.terminal()
+            require(
+                window.dockWidgetArea(terminal_panel._panel.dock)
+                == QtCore.Qt.BottomDockWidgetArea,
+                "Terminal is not in bottom drawer",
+            )
+            terminal_panel.hide_terminal()
+            ws.inspector.raise_()
+
+        check(
+            "command palette and on-demand assistant/terminal placement",
+            palette_and_panels,
+        )
+
+        def lifecycle():
+            prior_css = ws.original_css
+            prior_actions = [(a, tuple(a.shortcuts())) for a, _ in ws.saved_shortcuts]
+            Gui.activateWorkbench("PartWorkbench")
+            require(
+                current_workspace() is None, "Workspace stayed attached after switch"
+            )
+            require(window.styleSheet() == prior_css, "Host stylesheet not restored")
+            require(not ws.timer.isActive(), "Refresh timer stayed active")
+            Gui.activateWorkbench("AeroWorkbench")
+            Gui.updateGui()
+            require(current_workspace() is ws, "Deferred workspace activation failed")
+            Gui.activateWorkbench("PartWorkbench")
+            Gui.activateWorkbench("AeroWorkbench")
+            Gui.updateGui()
+            require(current_workspace() is ws, "Repeated workspace activation failed")
+            require(
+                len(
+                    window.findChildren(QtWidgets.QDockWidget, "AeroWorkspaceNavigator")
+                )
+                == 1,
+                "Duplicate navigator",
+            )
+            require(
+                len(window.findChildren(QtWidgets.QToolBar, "AeroWorkspaceHeader"))
+                == 1,
+                "Duplicate header",
+            )
+            report["native_shortcut_actions"] = len(prior_actions)
+
+        check(
+            "repeated workbench switch/stylesheet restoration/no duplicate chrome",
+            lifecycle,
+        )
+
+        report["window_size"] = [window.width(), window.height()]
+        report["status"] = "PASS"
+        save_report()
+        (work / "ready").write_text("PASS")
+        (work / "request-close").write_text(
+            "Native regression finished; fresh preview is separate"
+        )
+        return
+    except Exception:
+        report["status"] = "FAIL"
+        report["error"] = traceback.format_exc()
+        try:
+            report["failure_context"] = {
+                "feedback": ws.status.text(),
+                "reference_expected": ws.reference_values.__dict__
+                if ws.reference_values
+                else None,
+                "form_values": {k: v.text() for k, v in ws.reference_fields.items()},
+                "reference_actual": read_dimensions(App.ActiveDocument).__dict__
+                if document_kind(App.ActiveDocument) == "reference"
+                else None,
+                "undo": App.ActiveDocument.UndoCount,
+                "redo": App.ActiveDocument.RedoCount,
+            }
+        except Exception:
+            pass
+    save_report()
+    (work / "ready").write_text(report["status"])
+    QtCore.QTimer.singleShot(500, capture)
+
+
+def prepare_preview(ws):
+    ws.filter.clear()
+    ws.expanded = {"fan"}
+    ws.refresh()
+    ws.show_all()
+    ws.view("viewAxonometric")
+    Gui.Selection.clearSelection()
+    ws.feedback("Ready · CFM56-7B schematic reference")
+    ws.refresh()
+    Gui.updateGui()
+    ws._hide_late_chrome()
+
+
+def capture():
+    try:
+        report["view_api"] = [
+            n
+            for n in dir(Gui.activeDocument().activeView())
+            if "background" in n.lower() or n == "getViewer"
+        ]
+        report["docks"] = [
+            {
+                "name": d.objectName(),
+                "title": d.windowTitle(),
+                "visible": d.isVisible(),
+                "class": d.metaObject().className(),
+            }
+            for d in Gui.getMainWindow().findChildren(QtWidgets.QDockWidget)
+        ]
+        report["overlays"] = [
+            {
+                "name": w.objectName(),
+                "visible": w.isVisible(),
+                "max_size": [w.maximumWidth(), w.maximumHeight()],
+            }
+            for w in Gui.getMainWindow().findChildren(QtWidgets.QWidget)
+            if w.objectName()
+            in ("OverlayRight", "OverlayRightProxy", "OverlayLeft", "OverlayLeftProxy")
+        ]
+        Gui.getMainWindow().grab().save(str(work / "workspace-window.png"))
+        Gui.activeDocument().activeView().saveImage(
+            str(work / "engine-viewport.png"), 1400, 900, "Current"
+        )
+    except Exception:
+        report["capture_error"] = traceback.format_exc()
+    save_report()
+
+
+def poll():
+    if (work / "request-capture").exists():
+        (work / "request-capture").unlink()
+        capture()
+    if (work / "request-close").exists():
+        for doc in list(App.listDocuments().values()):
+            Gui.getDocument(doc.Name).Modified = False
+            App.closeDocument(doc.Name)
+        Gui.getMainWindow().close()
+
+
+timer = QtCore.QTimer(Gui.getMainWindow())
+timer.setInterval(500)
+timer.timeout.connect(poll)
+timer.start()
+QtCore.QTimer.singleShot(750, begin)

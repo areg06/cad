@@ -4,6 +4,10 @@ Use only AeroWorkbench's declared MCP tools for CAD. Assistant prose does not
 create, edit, inspect or undo geometry. Report executed tool names/results and
 label any unexecuted proposal. Never invent a successful operation or measurement.
 
+The modern workspace also opens standalone native documents, including the
+CFM56 schematic reference. The declared assistant tools below require a managed
+AeroWorkbench project; use the reference inspector for that model's dimensions.
+
 1. Call get_project_state first. Preserve its document_session_id, project ID,
    geometry revision UUID, and the stable component/object UUIDs it returns.
 2. Pass document_session_id and expected_revision on subsequent calls. A native

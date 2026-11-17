@@ -1,0 +1,50 @@
+"""User-facing workspace startup; no test driver, timeout or automatic close."""
+
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+profile = Path(os.environ["AWB_WORKSPACE_PROFILE"])
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(root / "src"))
+
+
+def start():
+    try:
+        from aeroworkbench.adapters.freecad.workbench import register_workbench
+        from aeroworkbench.adapters.freecad.workspace import (
+            current_workspace,
+            show_workspace,
+        )
+        from aeroworkbench.adapters.freecad.workspace_document import open_document
+
+        register_workbench()
+        Gui.activateWorkbench("AeroWorkbench")
+        show_workspace()
+        path = Path(os.environ["AWB_OPEN_MODEL"])
+        if path.is_file():
+            open_document(path)
+        window = Gui.getMainWindow()
+        available = QtWidgets.QApplication.primaryScreen().availableGeometry()
+        window.resize(
+            min(1480, available.width() - 40), min(960, available.height() - 55)
+        )
+        workspace = current_workspace()
+        workspace.expanded = {"fan"}
+        workspace.refresh()
+        workspace.view("viewAxonometric")
+        window.raise_()
+        (profile / "ready.json").write_text(
+            json.dumps({"status": "OPENED", "pid": os.getpid()}, indent=2) + "\n"
+        )
+    except Exception:
+        (profile / "startup-error.txt").write_text(traceback.format_exc())
+
+
+QtCore.QTimer.singleShot(500, start)

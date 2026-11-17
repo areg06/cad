@@ -1,0 +1,54 @@
+QMainWindow { background: #eef1f6; }
+QWidget { font-family: ".AppleSystemUIFont", "SF Pro Text", "Helvetica Neue", sans-serif; font-size: 13px; color: #202b3d; }
+QDockWidget { border: none; background: #f8fafc; }
+QDockWidget::title { background: #f4f6fa; padding: 9px 12px; color: #64748b; font-weight: 600; border-bottom: 1px solid #e2e7ef; }
+QMainWindow::separator { background: #e3e8ef; width: 1px; height: 1px; }
+QToolBar#AeroWorkspaceHeader { background: #ffffff; border: none; border-bottom: 1px solid #dfe5ed; spacing: 5px; padding: 8px 12px; }
+QWidget#AeroHeaderContent { background: #ffffff; }
+QLabel#AeroBrand { color: #132039; font-size: 18px; font-weight: 700; padding-right: 15px; }
+QLabel#AeroSectionTitle { color: #929eae; font-size: 10px; font-weight: 700; padding-top: 14px; padding-bottom: 7px; }
+QLabel#AeroDocumentTitle { font-size: 15px; font-weight: 600; color: #18253a; }
+QLabel#AeroQuietText { color: #8591a3; font-size: 12px; }
+QLabel#AeroInspectorTitle { color: #17253c; font-size: 19px; font-weight: 600; padding-top: 5px; }
+QLabel#AeroBadge { color: #216947; background: #e9f6ee; border-radius: 5px; padding: 4px 8px; font-size: 11px; }
+QLabel#AeroFeedback { color: #6d7a8d; font-size: 12px; }
+QWidget#AeroNavigator { background: #f8fafc; }
+QWidget#AeroInspector { background: #ffffff; }
+QWidget#AeroComponentList, QScrollArea#AeroComponentScroll { background: #f8fafc; }
+QFrame#AeroMetricCard { background: #f5f7fb; border: 1px solid #e9edf4; border-radius: 9px; }
+QPushButton, QToolButton { border: 1px solid transparent; border-radius: 7px; padding: 8px 11px; background: transparent; color: #344258; }
+QPushButton:hover, QToolButton:hover { background: #edf2f9; }
+QPushButton:pressed, QToolButton:pressed { background: #e0e9f8; }
+QPushButton:disabled, QToolButton:disabled { color: #a4aebb; background: transparent; }
+QPushButton#AeroPrimary, QToolButton#AeroPrimary, QPushButton[primary="true"] { background: #2469ee; color: white; font-weight: 600; padding: 9px 15px; }
+QPushButton#AeroPrimary:hover, QToolButton#AeroPrimary:hover { background: #1559db; }
+QPushButton#AeroPrimary:disabled { background: #d7e4fc; color: #99b6e8; }
+QPushButton#AeroOutline { background: white; border: 1px solid #dce3ed; }
+QPushButton#AeroComponent { text-align: left; padding: 7px 7px; border-radius: 6px; }
+QPushButton#AeroComponent[chosen="true"] { background: #e5eefe; color: #1d5dca; }
+QPushButton#AeroGroup { font-weight: 600; text-align: left; padding-left: 2px; }
+QPushButton#AeroSearchButton { background: #f2f5f9; color: #8793a5; text-align: left; border: 1px solid #e9edf3; min-width: 210px; }
+QLineEdit, QDoubleSpinBox, QSpinBox, QComboBox { background: #f5f7fb; border: 1px solid #e4e9f1; border-radius: 7px; padding: 8px 10px; selection-background-color: #c7dcff; color: #1c2b42; }
+QLineEdit:focus, QDoubleSpinBox:focus, QSpinBox:focus { border: 1px solid #7fa7f8; background: #ffffff; }
+QLineEdit:disabled { color: #9aa6b7; }
+QAbstractSpinBox QLineEdit { padding: 0; border: none; background: transparent; }
+QComboBox::drop-down { border: none; width: 20px; }
+QGroupBox { border: none; background: transparent; margin-top: 18px; padding-top: 15px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 0; top: 0; color: #68788e; }
+QPlainTextEdit, QTextEdit { background: #f7f9fc; border: 1px solid #e4eaf3; border-radius: 8px; padding: 8px; color: #35445b; }
+QCheckBox { color: #738095; spacing: 7px; }
+QCheckBox::indicator { width: 13px; height: 13px; border: 1px solid #c4cedd; border-radius: 4px; background: #ffffff; }
+QCheckBox::indicator:checked { background: #2469ee; border-color: #2469ee; }
+QScrollArea { background: transparent; border: none; }
+QScrollBar:vertical { background: transparent; width: 7px; margin: 0; }
+QScrollBar::handle:vertical { background: #c7cfda; border-radius: 3px; min-height: 28px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }
+QMenu { background: #ffffff; border: 1px solid #dce3ed; border-radius: 8px; padding: 6px; }
+QMenu::item { padding: 8px 24px 8px 12px; border-radius: 5px; }
+QMenu::item:selected { background: #e9f0fd; color: #1b59c4; }
+QMenu::separator { height: 1px; background: #e8ecf3; margin: 5px; }
+QDialog { background: #ffffff; }
+QTabBar::tab { background: #f1f4f8; color: #8190a6; border: none; padding: 9px 18px; }
+QTabBar::tab:selected { background: white; color: #235fc9; border-bottom: 2px solid #2469ee; }
+QStatusBar { background: #f9fbfd; color: #8b97a7; border-top: 1px solid #e4e9f1; }
