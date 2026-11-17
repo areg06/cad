@@ -104,7 +104,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 36 | Add bounded performance and stability studies | PASS |
 | 37 | Build engine display components | PASS |
 | 38 | Select and scope the engine physics | PASS |
-| 39 | Add bounded parameter sweeps | PENDING |
+| 39 | Add bounded parameter sweeps | PASS |
 | 40 | Implement constrained design optimization | PENDING |
 | 41 | Package for macOS and document upgrades | PENDING |
 | 42 | Audit the integrated application | PENDING |
@@ -3534,3 +3534,23 @@ Final39 source has14focused sweep checks, including changed-setting and tampered
 job/output refusals. Full developer479tests PASS42.837s, zero failures/errors/skips;
 268Python/38macros static/source16 fence PASS. The other runtime matrices and
 registered public cohorts are still pending at this implementation checkpoint.
+
+39 final **PASS**. Source16/commit1cd40fc remains exact. Full479tests PASS in all
+3runtimes (42.837/42.176/42.517s), zero failures/errors/skips; static268Python/
+38macros PASS. Actual public cancellation after observing an owned mathematical
+child, normal reaping and explicit resume complete3unique spans plus a duplicate
+in4attempts and0.192642s cumulative active time. Cached repeat changes no case
+bytes and adds no evaluations. Actual zero-span failure/job metadata is retained.
+
+Independent saved input/project/job/result reads verify all3points:900/1100/1300mm
+require39.7013888889/39.7556818182/41.0240384615W under the assigned model, each
+with25N lift. Revision/input/hash/ranking checks agree; owned children are freshly
+absent. Original preferences/source release bytes/modes remain exact; vendor
+seal0. See evidence/prompt39-acceptance.json and examples/span-sweep (74files).
+The wrapper's final tool output was lost by undefined session-id storage after
+completion; saved assertion-complete PASS/raw outputs were read independently
+without rerunning/replacing the cohort. No native CAD/CFD or physical test is
+claimed. Limits remain assigned coefficients/domain-only candidate geometry and
+method-dependent ranking, with no global optimum, trim/stall or safety claim.
+Changed: domain/controller/CLI/tests, protocol/guide, actual mathematical case
+archive, source/cache/job checks and evidence/records. Next eligible40.

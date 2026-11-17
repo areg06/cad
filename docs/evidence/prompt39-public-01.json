@@ -1,0 +1,454 @@
+{
+  "cached": {
+    "active_design_replaced": false,
+    "attempts_used": 4,
+    "candidate_geometry": "domain snapshots; new native CAD rebuild not performed",
+    "case_budget": 4,
+    "completed_unique": 3,
+    "configured_candidates": [
+      900.0,
+      1100.0,
+      1300.0,
+      1100.0
+    ],
+    "configured_entries": 4,
+    "constraints": {
+      "max_shaft_power_W": 100,
+      "max_wing_loading_N_m2": 200,
+      "required_lift_N": 25
+    },
+    "context": "7e47dcd1457469ff7713ff52c56990900f060f4be811280e922520bbe4df3e11",
+    "elapsed_active_s": 0.20108658308163285,
+    "estimate_basis": "Unmeasured initial2s/case estimate",
+    "estimated_work_s": 6,
+    "failed_unique": 0,
+    "freshness": "current_source_files",
+    "limitation": "Conditional preliminary coefficient-model ranking; coefficients are assigned to each configuration, not recomputed aerodynamics, global optimality or safety.",
+    "max_concurrent_children": 1,
+    "objective": "minimum shaft_power_required_W subject to explicit constraints",
+    "physical_validation": "not_validated",
+    "points": [
+      {
+        "attempt": "attempt-01",
+        "fingerprint": "a490fb41ab489c72bfa0e1a0c45d87be1290e198aa3184c37740f5c19284d32a",
+        "input_sha256": "74810836d8ffb6c7f79dc2836dad119512b151cdaf8e8bddf81439ccd7453996",
+        "metrics": {
+          "feasible": true,
+          "lift_N": 25.0,
+          "lift_condition": "CL solved from fixed W/(qS); pitch trim not assessed",
+          "required_lift_N": 25,
+          "shaft_power_required_W": 39.701388888888886,
+          "wing_loading_N_m2": 173.61111111111111
+        },
+        "span_mm": 900.0,
+        "status": "completed"
+      },
+      {
+        "attempt": "attempt-03",
+        "fingerprint": "12d384d51e7fed272c196ff752b8447ddeff9027dc245a0fb305e1989ee74dc0",
+        "input_sha256": "6cfbf2d16887e50244654f0f7e1a6f1fc234212a335c8ad2d1f4032822e870a6",
+        "metrics": {
+          "feasible": true,
+          "lift_N": 25.000000000000004,
+          "lift_condition": "CL solved from fixed W/(qS); pitch trim not assessed",
+          "required_lift_N": 25,
+          "shaft_power_required_W": 39.75568181818181,
+          "wing_loading_N_m2": 142.04545454545456
+        },
+        "span_mm": 1100.0,
+        "status": "completed"
+      },
+      {
+        "attempt": "attempt-04",
+        "fingerprint": "3c4c9bd1ac3f8d0a366879024f4bb3a816dccf297c3c00236cb320606e5007f6",
+        "input_sha256": "dade7725531d6c8cf8dad6633e8ff647e5e734e57492465f0319dda6aa1eb4da",
+        "metrics": {
+          "feasible": true,
+          "lift_N": 25.0,
+          "lift_condition": "CL solved from fixed W/(qS); pitch trim not assessed",
+          "required_lift_N": 25,
+          "shaft_power_required_W": 41.02403846153846,
+          "wing_loading_N_m2": 120.1923076923077
+        },
+        "span_mm": 1300.0,
+        "status": "completed"
+      }
+    ],
+    "ranking": [
+      "a490fb41ab489c72bfa0e1a0c45d87be1290e198aa3184c37740f5c19284d32a",
+      "12d384d51e7fed272c196ff752b8447ddeff9027dc245a0fb305e1989ee74dc0",
+      "3c4c9bd1ac3f8d0a366879024f4bb3a816dccf297c3c00236cb320606e5007f6"
+    ],
+    "status": "complete",
+    "time_budget_s": 10.0,
+    "unique_candidates": 3
+  },
+  "cancelled": {
+    "active_design_replaced": false,
+    "attempts_used": 2,
+    "candidate_geometry": "domain snapshots; new native CAD rebuild not performed",
+    "case_budget": 4,
+    "completed_unique": 1,
+    "configured_candidates": [
+      900.0,
+      1100.0,
+      1300.0,
+      1100.0
+    ],
+    "configured_entries": 4,
+    "constraints": {
+      "max_shaft_power_W": 100,
+      "max_wing_loading_N_m2": 200,
+      "required_lift_N": 25
+    },
+    "context": "7e47dcd1457469ff7713ff52c56990900f060f4be811280e922520bbe4df3e11",
+    "elapsed_active_s": 0.06919504108373076,
+    "estimate_basis": "Unmeasured initial2s/case estimate",
+    "estimated_work_s": 6,
+    "failed_unique": 0,
+    "freshness": "current_source_files",
+    "limitation": "Conditional preliminary coefficient-model ranking; coefficients are assigned to each configuration, not recomputed aerodynamics, global optimality or safety.",
+    "max_concurrent_children": 1,
+    "objective": "minimum shaft_power_required_W subject to explicit constraints",
+    "physical_validation": "not_validated",
+    "points": [
+      {
+        "attempt": "attempt-01",
+        "fingerprint": "a490fb41ab489c72bfa0e1a0c45d87be1290e198aa3184c37740f5c19284d32a",
+        "input_sha256": "74810836d8ffb6c7f79dc2836dad119512b151cdaf8e8bddf81439ccd7453996",
+        "metrics": {
+          "feasible": true,
+          "lift_N": 25.0,
+          "lift_condition": "CL solved from fixed W/(qS); pitch trim not assessed",
+          "required_lift_N": 25,
+          "shaft_power_required_W": 39.701388888888886,
+          "wing_loading_N_m2": 173.61111111111111
+        },
+        "span_mm": 900.0,
+        "status": "completed"
+      },
+      {
+        "attempt": "attempt-02",
+        "fingerprint": "12d384d51e7fed272c196ff752b8447ddeff9027dc245a0fb305e1989ee74dc0",
+        "span_mm": 1100.0,
+        "status": "cancelled"
+      },
+      {
+        "fingerprint": "3c4c9bd1ac3f8d0a366879024f4bb3a816dccf297c3c00236cb320606e5007f6",
+        "span_mm": 1300.0,
+        "status": "pending"
+      }
+    ],
+    "ranking": [
+      "a490fb41ab489c72bfa0e1a0c45d87be1290e198aa3184c37740f5c19284d32a"
+    ],
+    "status": "cancelled",
+    "time_budget_s": 10.0,
+    "unique_candidates": 3
+  },
+  "case_output_bytes_unchanged_on_cached_resume": true,
+  "commands": [
+    {
+      "arguments": [
+        "create",
+        "--directory",
+        "/Users/aregkhachatryan/Desktop/CAD/examples/span-sweep/main",
+        "--manifest",
+        "/Users/aregkhachatryan/Desktop/CAD/examples/release-v0.1/project/release.awb.json",
+        "--template",
+        "/Users/aregkhachatryan/Desktop/CAD/benchmarks/performance/analytic-aircraft.json",
+        "--spans-mm",
+        "900",
+        "1100",
+        "1300",
+        "1100",
+        "--case-budget",
+        "4",
+        "--time-budget-s",
+        "10"
+      ],
+      "exit_code": 0,
+      "name": "create-main"
+    },
+    {
+      "arguments": [
+        "cancel",
+        "--directory",
+        "/Users/aregkhachatryan/Desktop/CAD/examples/span-sweep/main"
+      ],
+      "exit_code": 0,
+      "name": "cancel-main"
+    },
+    {
+      "arguments": [
+        "run",
+        "--directory",
+        "/Users/aregkhachatryan/Desktop/CAD/examples/span-sweep/main",
+        "--resume"
+      ],
+      "exit_code": 0,
+      "name": "resume-main"
+    },
+    {
+      "arguments": [
+        "run",
+        "--directory",
+        "/Users/aregkhachatryan/Desktop/CAD/examples/span-sweep/main",
+        "--resume"
+      ],
+      "exit_code": 0,
+      "name": "cached-main"
+    },
+    {
+      "arguments": [
+        "create",
+        "--directory",
+        "/Users/aregkhachatryan/Desktop/CAD/examples/span-sweep/failed-point",
+        "--manifest",
+        "/Users/aregkhachatryan/Desktop/CAD/examples/release-v0.1/project/release.awb.json",
+        "--template",
+        "/Users/aregkhachatryan/Desktop/CAD/benchmarks/performance/analytic-aircraft.json",
+        "--spans-mm",
+        "0",
+        "900",
+        "--case-budget",
+        "2",
+        "--time-budget-s",
+        "10"
+      ],
+      "exit_code": 0,
+      "name": "create-failed-point"
+    },
+    {
+      "arguments": [
+        "run",
+        "--directory",
+        "/Users/aregkhachatryan/Desktop/CAD/examples/span-sweep/failed-point"
+      ],
+      "exit_code": 0,
+      "name": "run-failed-point"
+    }
+  ],
+  "execution_commit": "1cd40fc251c9297c07bb343605d111900a99b2d1",
+  "executions": [
+    {
+      "elapsed_s": 0.0033993329852819443,
+      "exit_code": -15,
+      "file": "examples/span-sweep/main/cases/12d384d51e7fed272c196ff752b8447ddeff9027dc245a0fb305e1989ee74dc0/attempt-02/execution.json",
+      "owned_child_reaped": true,
+      "pid_historical_only": 2408,
+      "reason": "cancelled"
+    },
+    {
+      "elapsed_s": 0.054751957999542356,
+      "exit_code": 0,
+      "file": "examples/span-sweep/main/cases/12d384d51e7fed272c196ff752b8447ddeff9027dc245a0fb305e1989ee74dc0/attempt-03/execution.json",
+      "owned_child_reaped": true,
+      "pid_historical_only": 2410,
+      "reason": null
+    },
+    {
+      "elapsed_s": 0.05447854194790125,
+      "exit_code": 0,
+      "file": "examples/span-sweep/main/cases/3c4c9bd1ac3f8d0a366879024f4bb3a816dccf297c3c00236cb320606e5007f6/attempt-04/execution.json",
+      "owned_child_reaped": true,
+      "pid_historical_only": 2411,
+      "reason": null
+    },
+    {
+      "elapsed_s": 0.054843459045514464,
+      "exit_code": 0,
+      "file": "examples/span-sweep/main/cases/a490fb41ab489c72bfa0e1a0c45d87be1290e198aa3184c37740f5c19284d32a/attempt-01/execution.json",
+      "owned_child_reaped": true,
+      "pid_historical_only": 2406,
+      "reason": null
+    },
+    {
+      "elapsed_s": 0.054654833977110684,
+      "exit_code": 0,
+      "file": "examples/span-sweep/failed-point/cases/a490fb41ab489c72bfa0e1a0c45d87be1290e198aa3184c37740f5c19284d32a/attempt-02/execution.json",
+      "owned_child_reaped": true,
+      "pid_historical_only": 2415,
+      "reason": null
+    }
+  ],
+  "failed_point_cohort": {
+    "active_design_replaced": false,
+    "attempts_used": 2,
+    "candidate_geometry": "domain snapshots; new native CAD rebuild not performed",
+    "case_budget": 2,
+    "completed_unique": 1,
+    "configured_candidates": [
+      0.0,
+      900.0
+    ],
+    "configured_entries": 2,
+    "constraints": {
+      "max_shaft_power_W": 100,
+      "max_wing_loading_N_m2": 200,
+      "required_lift_N": 25
+    },
+    "context": "7e47dcd1457469ff7713ff52c56990900f060f4be811280e922520bbe4df3e11",
+    "elapsed_active_s": 0.06321299995761365,
+    "estimate_basis": "Unmeasured initial2s/case estimate",
+    "estimated_work_s": 4,
+    "failed_unique": 1,
+    "freshness": "current_source_files",
+    "limitation": "Conditional preliminary coefficient-model ranking; coefficients are assigned to each configuration, not recomputed aerodynamics, global optimality or safety.",
+    "max_concurrent_children": 1,
+    "objective": "minimum shaft_power_required_W subject to explicit constraints",
+    "physical_validation": "not_validated",
+    "points": [
+      {
+        "attempt": "attempt-01",
+        "error": "total_span_mm must be >= 1",
+        "fingerprint": "3ea2b5a16fff71b1b689e162fa7d55ec515cbdec28fe89a860363ef711b39980",
+        "span_mm": 0.0,
+        "status": "failed"
+      },
+      {
+        "attempt": "attempt-02",
+        "fingerprint": "a490fb41ab489c72bfa0e1a0c45d87be1290e198aa3184c37740f5c19284d32a",
+        "input_sha256": "74810836d8ffb6c7f79dc2836dad119512b151cdaf8e8bddf81439ccd7453996",
+        "metrics": {
+          "feasible": true,
+          "lift_N": 25.0,
+          "lift_condition": "CL solved from fixed W/(qS); pitch trim not assessed",
+          "required_lift_N": 25,
+          "shaft_power_required_W": 39.701388888888886,
+          "wing_loading_N_m2": 173.61111111111111
+        },
+        "span_mm": 900.0,
+        "status": "completed"
+      }
+    ],
+    "ranking": [
+      "a490fb41ab489c72bfa0e1a0c45d87be1290e198aa3184c37740f5c19284d32a"
+    ],
+    "status": "complete",
+    "time_budget_s": 10.0,
+    "unique_candidates": 2
+  },
+  "independent_comparisons": [
+    {
+      "area_m2": 0.144,
+      "feasible": true,
+      "fingerprint": "a490fb41ab489c72bfa0e1a0c45d87be1290e198aa3184c37740f5c19284d32a",
+      "independent_power_W": 39.70138888888889,
+      "lift_N": 25.0,
+      "power_W": 39.701388888888886,
+      "span_mm": 900.0
+    },
+    {
+      "area_m2": 0.176,
+      "feasible": true,
+      "fingerprint": "12d384d51e7fed272c196ff752b8447ddeff9027dc245a0fb305e1989ee74dc0",
+      "independent_power_W": 39.75568181818181,
+      "lift_N": 25.000000000000004,
+      "power_W": 39.75568181818181,
+      "span_mm": 1100.0
+    },
+    {
+      "area_m2": 0.208,
+      "feasible": true,
+      "fingerprint": "3c4c9bd1ac3f8d0a366879024f4bb3a816dccf297c3c00236cb320606e5007f6",
+      "independent_power_W": 41.02403846153846,
+      "lift_N": 25.0,
+      "power_W": 41.02403846153846,
+      "span_mm": 1300.0
+    }
+  ],
+  "kind": "Actual public mathematical candidate creation/cancellation/resume and independent saved-output read; no native CAD/CFD",
+  "limitation": "Assigned fixed analytic coefficients; method-dependent preliminary ranking, not aircraft safety or global optimum",
+  "physical_validation": "not_validated",
+  "prompt": 39,
+  "protocol_sha256": "b53518d87a1643b1e96d4ac644e62a0e45167a3c86b4ff327385b4892d46cfd5",
+  "recorded_at_utc": "2026-11-17T01:55:00.355932+00:00",
+  "resumed": {
+    "active_design_replaced": false,
+    "attempts_used": 4,
+    "candidate_geometry": "domain snapshots; new native CAD rebuild not performed",
+    "case_budget": 4,
+    "completed_unique": 3,
+    "configured_candidates": [
+      900.0,
+      1100.0,
+      1300.0,
+      1100.0
+    ],
+    "configured_entries": 4,
+    "constraints": {
+      "max_shaft_power_W": 100,
+      "max_wing_loading_N_m2": 200,
+      "required_lift_N": 25
+    },
+    "context": "7e47dcd1457469ff7713ff52c56990900f060f4be811280e922520bbe4df3e11",
+    "elapsed_active_s": 0.19264208304230124,
+    "estimate_basis": "Unmeasured initial2s/case estimate",
+    "estimated_work_s": 6,
+    "failed_unique": 0,
+    "freshness": "current_source_files",
+    "limitation": "Conditional preliminary coefficient-model ranking; coefficients are assigned to each configuration, not recomputed aerodynamics, global optimality or safety.",
+    "max_concurrent_children": 1,
+    "objective": "minimum shaft_power_required_W subject to explicit constraints",
+    "physical_validation": "not_validated",
+    "points": [
+      {
+        "attempt": "attempt-01",
+        "fingerprint": "a490fb41ab489c72bfa0e1a0c45d87be1290e198aa3184c37740f5c19284d32a",
+        "input_sha256": "74810836d8ffb6c7f79dc2836dad119512b151cdaf8e8bddf81439ccd7453996",
+        "metrics": {
+          "feasible": true,
+          "lift_N": 25.0,
+          "lift_condition": "CL solved from fixed W/(qS); pitch trim not assessed",
+          "required_lift_N": 25,
+          "shaft_power_required_W": 39.701388888888886,
+          "wing_loading_N_m2": 173.61111111111111
+        },
+        "span_mm": 900.0,
+        "status": "completed"
+      },
+      {
+        "attempt": "attempt-03",
+        "fingerprint": "12d384d51e7fed272c196ff752b8447ddeff9027dc245a0fb305e1989ee74dc0",
+        "input_sha256": "6cfbf2d16887e50244654f0f7e1a6f1fc234212a335c8ad2d1f4032822e870a6",
+        "metrics": {
+          "feasible": true,
+          "lift_N": 25.000000000000004,
+          "lift_condition": "CL solved from fixed W/(qS); pitch trim not assessed",
+          "required_lift_N": 25,
+          "shaft_power_required_W": 39.75568181818181,
+          "wing_loading_N_m2": 142.04545454545456
+        },
+        "span_mm": 1100.0,
+        "status": "completed"
+      },
+      {
+        "attempt": "attempt-04",
+        "fingerprint": "3c4c9bd1ac3f8d0a366879024f4bb3a816dccf297c3c00236cb320606e5007f6",
+        "input_sha256": "dade7725531d6c8cf8dad6633e8ff647e5e734e57492465f0319dda6aa1eb4da",
+        "metrics": {
+          "feasible": true,
+          "lift_N": 25.0,
+          "lift_condition": "CL solved from fixed W/(qS); pitch trim not assessed",
+          "required_lift_N": 25,
+          "shaft_power_required_W": 41.02403846153846,
+          "wing_loading_N_m2": 120.1923076923077
+        },
+        "span_mm": 1300.0,
+        "status": "completed"
+      }
+    ],
+    "ranking": [
+      "a490fb41ab489c72bfa0e1a0c45d87be1290e198aa3184c37740f5c19284d32a",
+      "12d384d51e7fed272c196ff752b8447ddeff9027dc245a0fb305e1989ee74dc0",
+      "3c4c9bd1ac3f8d0a366879024f4bb3a816dccf297c3c00236cb320606e5007f6"
+    ],
+    "status": "complete",
+    "time_budget_s": 10.0,
+    "unique_candidates": 3
+  },
+  "source_files_unchanged": 16,
+  "source_geometry_unchanged": true,
+  "status": "PASS"
+}

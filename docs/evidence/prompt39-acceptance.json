@@ -1,0 +1,91 @@
+{
+  "actual_public": {
+    "active_time_after_resume_s": 0.19264208304230124,
+    "attempts_including_cancelled": 4,
+    "cached_case_bytes_unchanged": true,
+    "cancel_resume": "PASS",
+    "configured_entries": 4,
+    "independent_saved_output_comparisons": 3,
+    "main_completed_unique": 3,
+    "owned_children_freshly_absent": true,
+    "retained_invalid_geometry_points": 1
+  },
+  "archive": {
+    "bytes_excluding_transient_locks": 234945,
+    "files_excluding_transient_locks": 74,
+    "inventory": {
+      "bytes": 17505,
+      "mode": "0644",
+      "sha256": "7fce060beccf19e2709e97f51db6506e06160436b77d8ea3dc4417fa8d40631c"
+    },
+    "path": "examples/span-sweep"
+  },
+  "cache": "Exact source/native/manifest/model/conditions/constraints/implementation context plus candidate inputs/revision/job and saved-record replay",
+  "evidence_sha256": {
+    "benchmarks/span-sweep/selection.json": "b53518d87a1643b1e96d4ac644e62a0e45167a3c86b4ff327385b4892d46cfd5",
+    "docs/evidence/prompt39-final-core-developer.json": "9d51f48c43eaa7ea66b23c21e5cac54c019a9874d8f2df50a2c2b84bd269afda",
+    "docs/evidence/prompt39-final-core-embedded.json": "7a4f5045e5d04dc396b6704679148e2d8ebb686ce0a4d9aa1a8e8cf6f650cb81",
+    "docs/evidence/prompt39-final-core-worker.json": "4314ed00dcba1003d18806452f0a6f6e7a652a655d22fea491c3c44134a9c5c4",
+    "docs/evidence/prompt39-final-static.json": "2d9bc439454773c210ab40f49030d8f3e4d900c4b9ddcd13b1918f6f2f8086be",
+    "docs/evidence/prompt39-public-01.json": "df2795fb77c473d2860e6044c0bd2fff1883929afd672603bec16104e052a433"
+  },
+  "execution_commit": "1cd40fc251c9297c07bb343605d111900a99b2d1",
+  "kind": "Actual saved preliminary mathematical candidates, portable/SYNTHETIC boundary tests; no new native CAD/CFD or physical check",
+  "limitations": [
+    "Assigned same analytic coefficients per new configuration; no recomputed aerodynamics",
+    "Candidate domain geometry only; no new native BREP rebuild",
+    "Chosen atmosphere/weight not measured aircraft inputs",
+    "Method-dependent feasible-point ranking, no global optimum/pitch trim/stall/physical safety claim",
+    "No active-design replacement or remote execution"
+  ],
+  "matrix": [
+    {
+      "elapsed_s": 42.83652587502729,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "developer",
+      "skipped": 0,
+      "tests_run": 479
+    },
+    {
+      "elapsed_s": 42.17568891705014,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.18",
+      "runtime": "embedded",
+      "skipped": 0,
+      "tests_run": 479
+    },
+    {
+      "elapsed_s": 42.516872375039384,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "worker",
+      "skipped": 0,
+      "tests_run": 479
+    }
+  ],
+  "next_eligible_prompt": 40,
+  "original_preferences_release_exact": true,
+  "physical_validation": "not_validated",
+  "portable_report_qualification": "Generic check_core job_test_qualifications describe legacy SYNTHETIC lifecycle seams. New sweep child calculations are actual stdlib mathematical outputs on assigned analytic inputs, not native solver/physical tests. Raw injected failure lines are not observed native failures.",
+  "prerequisite": {
+    "prompt": 36,
+    "status": "PASS"
+  },
+  "prompt": 39,
+  "prototype_scaling_guard": "<=4initial attempts; <=16 only after compatible measured >=2completed cases",
+  "recorded_at_utc": "2026-11-17T01:57:14.031698+00:00",
+  "source_geometry_replaced": false,
+  "static": {
+    "grammar": "Python3.10",
+    "macros": 38,
+    "python_files": 268,
+    "ruff_format": "PASS",
+    "ruff_lint": "PASS"
+  },
+  "status": "PASS",
+  "strict_vendor_seal": 0
+}

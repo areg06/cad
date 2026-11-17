@@ -1866,3 +1866,9 @@ cleanup separately and retain failed/unavailable points. Larger studies need
 compatible observed cost first, with a hard16case ceiling. No remote policy or
 automatic active-design replacement exists. Cache only exact compatible inputs
 and implementation; refuse stale sources and tampered output/geometry/job records.
+
+Accept39 after actual public cancellation/resume, exact duplicate cache reuse,
+invalid-point retention and independent saved-output checks pass with the479-test
+three-runtime matrix and preservation/seal checks. Active time includes cancelled
+attempts, not whole-system/native solver capacity. Continue40 with direct discrete
+optimization; no actual multidisciplinary coupling justifies another dependency.

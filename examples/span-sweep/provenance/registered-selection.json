@@ -1,0 +1,68 @@
+{
+  "assigned_model": "Explicit same chosen analytic coefficients per candidate; no newly computed aerodynamic polar",
+  "checks": [
+    "Actual cancellation after an owned case child is recorded; normal reaping, then explicit resume",
+    "Three unique successful main points and duplicate reuse with no extra attempts on repeat",
+    "Actual invalid-span failure retained with job/failure metadata in separate cohort",
+    "Independently read each performance results/input/project/job and verify formulas, revision, input hash, bounds/constraints/ranking",
+    "Measured active/child wall time before admitting larger compatible studies",
+    "Source files and release preferences preserved"
+  ],
+  "constraints": {
+    "max_shaft_power_W": 100,
+    "max_wing_loading_N_m2": 200,
+    "required_lift_N": 25
+  },
+  "kind": "Prospective actual public mathematical sweep acceptance, no new native CAD/CFD",
+  "lightweight_execution": "One stdlib mathematical child at a time; no heavy/native/remote solver or paid policy",
+  "prerequisite": {
+    "prompt": 36,
+    "status": "PASS"
+  },
+  "public_cohorts": {
+    "cancel_resume": {
+      "case_budget": 4,
+      "spans_mm": [
+        900,
+        1100,
+        1300,
+        1100
+      ],
+      "speed_m_s": 20,
+      "time_budget_s": 10,
+      "weight_N": 25
+    },
+    "failed_geometry": {
+      "case_budget": 2,
+      "spans_mm": [
+        0,
+        900
+      ],
+      "time_budget_s": 10
+    }
+  },
+  "schema_version": 1,
+  "source_geometry_status": "Existing validated release wing; proposed candidate domain geometry only, no new OCCT rebuild",
+  "source_manifest": "examples/release-v0.1/project/release.awb.json",
+  "source_manifest_sha256": "197d1dc4be3ed6abfc0a81a170b9d0c3208662d0754c9d1961d87e9188a3efa3",
+  "source_native_sha256": "d8a79d2304f10fbbbf22ca4ff21bbfb6b01eb0b283d7990a4c1ea0a707fffe7c",
+  "source_sha256": {
+    "scripts/check_performance.py": "38b747a9a78abb392844491df9adcde17719b788e54e055e07b87282e827e230",
+    "scripts/check_span_sweep.py": "ce973e9d584148e8786bd5b5a2a98b257cad4a56969db704ebcd7d5ca73919c1",
+    "src/aeroworkbench/adapters/job_store.py": "4a1ab914078a7a98d12863f85dbf75581cc581b96d8d62be8926f32d1cc19957",
+    "src/aeroworkbench/adapters/preliminary_study.py": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c",
+    "src/aeroworkbench/adapters/sidecar.py": "8df2a5c8931636e21128306450d6d3f8a61f99720281ed36ad8f39f52d3511a3",
+    "src/aeroworkbench/adapters/span_sweep.py": "aa17617c1492d1bcc2c9b53f47d606646f7ca097b20265201462d65a00948078",
+    "src/aeroworkbench/domain/aerodynamics.py": "1023ddae2c935148f664be2334952b7c946cae95502e4cb2896ea8c4f78374c5",
+    "src/aeroworkbench/domain/frames.py": "594c749597b75b315521452852b8a00116b144b7482e0a13cea5d6b7cfa3ad98",
+    "src/aeroworkbench/domain/jobs.py": "3d8d8da0388e6dec8ae6210d79d4317dc76ca321c971ee394dad90e559070005",
+    "src/aeroworkbench/domain/manifest.py": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d",
+    "src/aeroworkbench/domain/model.py": "ed51050da0c02a4a23664390d062293daa5fa09c68452bb0bbcd79fd7f4f262d",
+    "src/aeroworkbench/domain/performance.py": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1",
+    "src/aeroworkbench/domain/sweeps.py": "f12b7c11966e902d43aba4efbffb1db2bf267554be8856dbbddfed75ea04b2a3",
+    "src/aeroworkbench/domain/units.py": "9a4bc525d9f6378e523fd3f6cec4a93a033b32c5e5f1d040789c2d868a55aa5d",
+    "src/aeroworkbench/domain/validation.py": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8",
+    "src/aeroworkbench/domain/wing.py": "b87848f5e17816410fffea416ac02dbe19735a43d1d27b39fe1bdc7b10704d54"
+  },
+  "template": "benchmarks/performance/analytic-aircraft.json"
+}

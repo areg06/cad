@@ -136,5 +136,8 @@ The [engine-analysis requirements gate](docs/engine-analysis-requirements.md)
 selects educational ideal-Brayton reference algebra under the user's delegation.
 Its typed mathematical model has passing reference/refusal checks; dependent
 real-engine physics remains blocked on actual component/operating/material data.
+The [bounded span sweep](docs/span-sweeps.md) preserves source CAD and saves actual
+conditional preliminary calculations, with verified cancellation/resume, exact
+cache reuse, failed points and independent comparison of candidate outputs.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

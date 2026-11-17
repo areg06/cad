@@ -1,0 +1,125 @@
+from pathlib import Path
+from datetime import datetime, timezone
+import hashlib
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+
+ROOT = Path.cwd()
+sys.path.insert(0, str(ROOT / 'src'))
+protocol_path = ROOT / 'benchmarks/span-sweep/selection.json'
+protocol = json.loads(protocol_path.read_text())
+OUT = ROOT / 'examples/span-sweep'
+LOG = ROOT / 'tmp/prompt39/public-01'
+OUT.mkdir(exist_ok=False)
+LOG.mkdir(parents=True, exist_ok=False)
+driver = [str(ROOT / '.venv/bin/python'), '-B', str(ROOT / 'scripts/check_span_sweep.py')]
+env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+commands = []
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def fence():
+    assert all(sha(ROOT/name) == value for name, value in protocol['source_sha256'].items())
+    assert sha(ROOT/protocol['source_manifest']) == protocol['source_manifest_sha256']
+    assert sha(ROOT/'examples/release-v0.1/project/release.FCStd') == protocol['source_native_sha256']
+
+def execute(name, arguments, code=0):
+    done = subprocess.run(driver + arguments, capture_output=True, text=True, env=env, timeout=15)
+    (LOG/(name+'.stdout.json')).write_text(done.stdout)
+    (LOG/(name+'.stderr.txt')).write_text(done.stderr)
+    commands.append({'name': name, 'arguments': arguments, 'exit_code': done.returncode})
+    assert done.returncode == code, (name, done.returncode, done.stderr)
+    return json.loads(done.stdout)
+
+def create(name, spans, budget):
+    directory = OUT/name
+    result = execute('create-'+name, ['create', '--directory', str(directory),
+        '--manifest', str(ROOT/protocol['source_manifest']),
+        '--template', str(ROOT/protocol['template']), '--spans-mm', *map(str,spans),
+        '--case-budget', str(budget), '--time-budget-s', '10'])
+    assert result['status'] == 'ready'
+    return directory
+
+fence()
+main = create('main', [900, 1100, 1300, 1100], 4)
+process = subprocess.Popen(driver + ['run', '--directory', str(main)],
+    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
+limit = time.monotonic()+10
+seen = []
+while time.monotonic() < limit and process.poll() is None:
+    seen = list((main/'cases').glob('*/attempt-*/child.json'))
+    if seen:
+        break
+    time.sleep(.001)
+assert seen, 'No owned mathematical child observed before cancellation'
+execute('cancel-main', ['cancel', '--directory', str(main)])
+stdout, stderr = process.communicate(timeout=10)
+(LOG/'cancelled-run.stdout.json').write_text(stdout)
+(LOG/'cancelled-run.stderr.txt').write_text(stderr)
+assert process.returncode == 2, (process.returncode, stderr, stdout)
+cancelled = json.loads(stdout)
+assert cancelled['status'] == 'cancelled'
+finished = execute('resume-main', ['run', '--directory', str(main), '--resume'])
+assert finished['status'] == 'complete' and finished['completed_unique'] == 3
+assert finished['configured_entries'] == 4 and finished['unique_candidates'] == 3
+assert finished['attempts_used'] <= 4
+before = {str(p.relative_to(main)): sha(p) for p in (main/'cases').rglob('*') if p.is_file()}
+cached = execute('cached-main', ['run', '--directory', str(main), '--resume'])
+assert cached['attempts_used'] == finished['attempts_used']
+assert before == {str(p.relative_to(main)):sha(p) for p in (main/'cases').rglob('*') if p.is_file()}
+negative = create('failed-point', [0,900], 2)
+failed = execute('run-failed-point', ['run', '--directory', str(negative)])
+assert failed['status'] == 'complete' and failed['failed_unique'] == 1 and failed['completed_unique'] == 1
+comparisons = []
+for point in cached['points']:
+    path = main/'cases'/point['fingerprint']
+    inp = json.loads((path/'performance-inputs.json').read_text())
+    project = json.loads((path/'candidate-project.json').read_text())
+    job = json.loads((path/point['attempt']/'job.json').read_text())
+    result = json.loads((path/point['attempt']/'study/results.json').read_text())
+    p = project['geometry']['components'][0]['parameters']
+    area = p['total_span_mm'] * (p['root_chord_mm']+p['tip_chord_mm']) / 2e6
+    speed, weight, rho = inp['speeds_m_s'][0], inp['weight']['weight_N'], inp['atmosphere']['density_kg_m3']
+    cl = weight/(.5*rho*speed**2*area)
+    aero = inp['aerodynamics']
+    drag = weight*(aero['CD0']/cl + aero['k']*cl)
+    eta = inp['propulsion']['points'][0]['efficiency']
+    independent_power = drag*speed/eta
+    actual = result['studies']['level_balance']['points'][0]['prediction']
+    assert math.isclose(independent_power, actual['shaft_power_required_W'], rel_tol=1e-12, abs_tol=1e-12)
+    assert math.isclose(point['metrics']['lift_N'], weight, abs_tol=1e-10)
+    assert project['geometry']['id'] == inp['geometry_revision_id'] == job['revision_id']
+    assert result['input_sha256'] == job['input_sha256'] == point['input_sha256']
+    assert math.isclose(area, inp['geometry']['area_m2'], abs_tol=1e-15)
+    comparisons.append({'span_mm':p['total_span_mm'],'area_m2':area,
+        'power_W':actual['shaft_power_required_W'],'independent_power_W':independent_power,
+        'lift_N':point['metrics']['lift_N'],'feasible':point['metrics']['feasible'],
+        'fingerprint':point['fingerprint']})
+ranked = sorted(comparisons,key=lambda row:(row['power_W'],row['fingerprint']))
+assert [r['fingerprint'] for r in ranked] == cached['ranking']
+executions=[]
+for path in OUT.glob('*/cases/*/attempt-*/execution.json'):
+    data=json.loads(path.read_text()); assert data['owned_child_reaped']
+    pid=data['pid_historical_only']
+    try: os.kill(pid,0)
+    except ProcessLookupError: pass
+    else: raise RuntimeError('Historical owned PID unexpectedly present; identity review required')
+    executions.append({'file':str(path.relative_to(ROOT)),**data})
+fence()
+record={'prompt':39,'recorded_at_utc':datetime.now(timezone.utc).isoformat(),
+    'status':'PASS','kind':'Actual public mathematical candidate creation/cancellation/resume and independent saved-output read; no native CAD/CFD',
+    'execution_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+    'protocol_sha256':sha(protocol_path),'source_files_unchanged':len(protocol['source_sha256']),
+    'cancelled':cancelled,'resumed':finished,'cached':cached,'failed_point_cohort':failed,
+    'independent_comparisons':comparisons,'executions':executions,'commands':commands,
+    'case_output_bytes_unchanged_on_cached_resume':True,'source_geometry_unchanged':True,
+    'physical_validation':'not_validated','limitation':'Assigned fixed analytic coefficients; method-dependent preliminary ranking, not aircraft safety or global optimum'}
+(ROOT/'docs/evidence/prompt39-public-01.json').write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
+print(json.dumps({'status':'PASS','completed':3,'duplicate_entries':1,'failed_geometry_points':1,
+    'main_attempts':finished['attempts_used'],'main_active_seconds':finished['elapsed_active_s'],
+    'independent_points':len(comparisons),'all_owned_children_absent':True}))
