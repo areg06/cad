@@ -1,0 +1,84 @@
+{
+  "choice": "Small direct search; no actual multidisciplinary coupling requiring OpenMDAO",
+  "claim": "Best feasible evaluated grid point; no continuous/global or physical claim",
+  "design": {
+    "actual_analysis_cases": 15,
+    "bounds": [
+      800,
+      1300
+    ],
+    "case_budget": 16,
+    "conditions": {
+      "speed_m_s": 20,
+      "weight_N": 25
+    },
+    "constraints": {
+      "lift_N": 25,
+      "max_shaft_power_W": 100,
+      "max_wing_loading_N_m2": 170
+    },
+    "grid": [
+      800,
+      850,
+      900,
+      950,
+      1000,
+      1050,
+      1100,
+      1150,
+      1200,
+      1250,
+      1300
+    ],
+    "objective": "min shaft_power_required_W",
+    "variable": "span_mm",
+    "wall_budget_s": 30
+  },
+  "gradient_method": false,
+  "independent_check": "Fresh selected-point public calculation plus Decimal50 D/W=CD/CL and propulsion interpolation,1e-12 relative/absolute power comparison",
+  "known_answer": {
+    "bounds": [
+      0,
+      1
+    ],
+    "constraint": "x>=.5",
+    "expected_x": 0.5,
+    "grid": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "must_run_before_design": true,
+    "objective": "(x-.3)^2"
+  },
+  "method": "stdlib.constrained_discrete_enumeration/1",
+  "prerequisite": {
+    "commit": "ca951a8",
+    "prompt": 39,
+    "status": "PASS"
+  },
+  "source_sha256": {
+    "scripts/check_optimization.py": "fc852a3ade758b0dd685c0c7ab6c8c891e60047902fc5794a6cb4385b3d517b8",
+    "scripts/check_performance.py": "38b747a9a78abb392844491df9adcde17719b788e54e055e07b87282e827e230",
+    "scripts/check_span_sweep.py": "ce973e9d584148e8786bd5b5a2a98b257cad4a56969db704ebcd7d5ca73919c1",
+    "src/aeroworkbench/adapters/design_optimization.py": "61321407583fa3a289017ded8e4640af6ac985416da6f31374370c5f94046bfb",
+    "src/aeroworkbench/adapters/job_store.py": "4a1ab914078a7a98d12863f85dbf75581cc581b96d8d62be8926f32d1cc19957",
+    "src/aeroworkbench/adapters/preliminary_study.py": "4d4d08b177d1f998c1bbd5fd73dd749c5ac589b25d9efc3375c21f2ab0c8566c",
+    "src/aeroworkbench/adapters/sidecar.py": "8df2a5c8931636e21128306450d6d3f8a61f99720281ed36ad8f39f52d3511a3",
+    "src/aeroworkbench/adapters/span_sweep.py": "aa17617c1492d1bcc2c9b53f47d606646f7ca097b20265201462d65a00948078",
+    "src/aeroworkbench/domain/aerodynamics.py": "1023ddae2c935148f664be2334952b7c946cae95502e4cb2896ea8c4f78374c5",
+    "src/aeroworkbench/domain/frames.py": "594c749597b75b315521452852b8a00116b144b7482e0a13cea5d6b7cfa3ad98",
+    "src/aeroworkbench/domain/jobs.py": "3d8d8da0388e6dec8ae6210d79d4317dc76ca321c971ee394dad90e559070005",
+    "src/aeroworkbench/domain/manifest.py": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d",
+    "src/aeroworkbench/domain/model.py": "ed51050da0c02a4a23664390d062293daa5fa09c68452bb0bbcd79fd7f4f262d",
+    "src/aeroworkbench/domain/optimization.py": "4359c21b9d3b13fb1bc31d59dcfdd5cd7c69b834154544755c7104ec4c3045ca",
+    "src/aeroworkbench/domain/performance.py": "fbbd156ed36036c8c4ddb4c4df5c1423caf50d51ef94f22bef92d195fa02b7b1",
+    "src/aeroworkbench/domain/sweeps.py": "f12b7c11966e902d43aba4efbffb1db2bf267554be8856dbbddfed75ea04b2a3",
+    "src/aeroworkbench/domain/units.py": "9a4bc525d9f6378e523fd3f6cec4a93a033b32c5e5f1d040789c2d868a55aa5d",
+    "src/aeroworkbench/domain/validation.py": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8",
+    "src/aeroworkbench/domain/wing.py": "b87848f5e17816410fffea416ac02dbe19735a43d1d27b39fe1bdc7b10704d54"
+  },
+  "versions": "Python>=3.10; selected installed3.13.0/3.13.18, no extra dependency"
+}

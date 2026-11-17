@@ -1872,3 +1872,15 @@ invalid-point retention and independent saved-output checks pass with the479-tes
 three-runtime matrix and preservation/seal checks. Active time includes cancelled
 attempts, not whole-system/native solver capacity. Continue40 with direct discrete
 optimization; no actual multidisciplinary coupling justifies another dependency.
+
+
+## 2026-11-17 - Use bounded discrete optimization for40
+
+The selected benchmark is deterministic declared preliminary algebra with one
+span variable, not a coupled multidisciplinary model. Choose standard-library
+constrained enumeration and no new optimization dependency. Save the independent
+active-constraint quadratic proof before actual design calculations. Preserve
+every pilot/grid point, explicitly fix required lift and enforce power/wing-loading
+and propulsion margins. No gradient/convergence assertion is needed for a small
+explicit grid. Re-evaluate the winner in a fresh study and compare a separate
+50digit Decimal formula; report only best feasible evaluated grid candidate.

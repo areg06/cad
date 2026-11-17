@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.18",
+  "architecture": "arm64",
+  "elapsed_s": 0.600160792004317,
+  "tests_run": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_optimization.OptimizationTests.test_actual_design_grid_survives_independent_high_precision_evaluation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_optimization.OptimizationTests.test_budget_exhaustion_is_not_grid_completion",
+      "status": "PASS"
+    },
+    {
+      "test": "test_optimization.OptimizationTests.test_duplicates_consume_only_unique_evaluations",
+      "status": "PASS"
+    },
+    {
+      "test": "test_optimization.OptimizationTests.test_failed_evaluation_is_retained_and_not_selected",
+      "status": "PASS"
+    },
+    {
+      "test": "test_optimization.OptimizationTests.test_independent_known_answer_with_active_constraint",
+      "status": "PASS"
+    },
+    {
+      "test": "test_optimization.OptimizationTests.test_invalid_or_out_of_bounds_variables_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_optimization.OptimizationTests.test_objective_units_and_explicit_margins_cannot_be_mixed",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

@@ -1,0 +1,29 @@
+PHASE 10 / OPTIMIZATION
+
+40 / Implement constrained design optimization
+Prerequisite: 39
+
+COPY INTO CODEX
+Implement prompt 40. Introduce optimization only around an already benchmarked analysis. Evaluate
+whether a small direct optimizer is sufficient; use OpenMDAO if actual multidisciplinary coupling justifies
+it. Record the choice and compatible versions.
+Define an explicit objective, design variables with bounds, operating points and constraints such as
+required lift, minimum thickness, mass or maximum deflection. Do not optimize drag alone by letting lift
+collapse. Define behavior for invalid geometry or failed solver evaluations. Use a small case/time budget
+and preserve every evaluated candidate and its provenance.
+Validate gradients against finite differences if a gradient method is used. If the analysis is noisy or
+discontinuous, document and select an appropriate approach. First prove the optimizer on an
+independent known-answer function, then run a modest real design example. Re-evaluate the chosen
+candidate independently, with tighter analysis checks where appropriate. Distinguish convergence to a
+local solution from evidence of a global optimum.
+
+COMPLETION GATE
+A constrained example runs within budget and its selected candidate survives independent
+re-evaluation.
+Record PASS / BLOCKED / FAIL with evidence in docs/progress.md before choosing the next eligible prompt.
+
+AEROWORKBENCH / CODEX PROMPT PLAYBOOK / M2 - 8 GB
+
+45
+
+

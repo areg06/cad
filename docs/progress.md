@@ -3554,3 +3554,22 @@ claimed. Limits remain assigned coefficients/domain-only candidate geometry and
 method-dependent ranking, with no global optimum, trim/stall or safety claim.
 Changed: domain/controller/CLI/tests, protocol/guide, actual mathematical case
 archive, source/cache/job checks and evidence/records. Next eligible40.
+
+## Prompt40 - Constrained preliminary design optimization
+
+PENDING acceptance. Read current progress/decisions and page45;39 PASS. Choose a
+small standard-library discrete optimizer, with no actual multidisciplinary
+coupling that warrants OpenMDAO. First prove the constrained quadratic known
+answer; then use the39 controller around36's benchmarked preliminary model.
+Grid spans800..1300mm at50mm increments, fixed25N lift/20m/s, objective minimum
+shaft power, constraints100W/170N/m² plus propulsion/envelope checks. No gradient
+method is used; the result can claim only best feasible evaluated grid candidate.
+
+Implemented typed variable/constraint units, failure retention, bounded scalar
+selection,3case measured pilot/11point grid/1fresh independent re-evaluation,
+50digit Decimal power comparison and19-file source fence. All7focused optimizer
+checks pass in the3selected runtimes; full486-test developer matrix is running.
+Static272Python lint/format PASS. No actual public design cohort accepted yet.
+Source: benchmarks/optimization/selection.json, docs/optimization.md. Source CAD
+remains untouched; assigned coefficients/domain-only new geometry and physical
+limitations are unchanged from39. Next eligible remains40 until public acceptance.
