@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.14503479097038507,
+  "tests_run": 10,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_child_isolation_disables_injected_servers_with_valid_transports",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_event_retention_bounds_and_redacts_named_credentials",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_generated_installed_schema_hashes_unchanged",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_new_cli_version_requires_revalidation_before_child_start",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_recorded_synthetic_frames_and_interrupted_completion",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.AppServerProtocolTests.test_reject_malformed_nonfinite_duplicate_or_oversized_frame",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_child_exit_unblocks_pending_request",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_invalid_stream_unblocks_pending_request",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_timeout_no_automatic_replay_and_transport_remains_usable",
+      "status": "PASS"
+    },
+    {
+      "test": "test_app_server.SyntheticChildTests.test_unhandled_interactive_request_fails_closed",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

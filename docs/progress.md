@@ -3590,3 +3590,40 @@ timings are in evidence/prompt40-acceptance.json and examples/optimization.
 Changed: optimizer contracts/driver/CLI/tests, protocol/guide, public candidate and
 independent-evaluation archive, evidence and records. The39 assigned-coefficient/
 domain-only geometry limits remain explicit. Next eligible41.
+
+## Prompt41 - Local macOS package and recovery
+
+Status **PENDING native acceptance**. Prerequisite40 PASS. Implemented local0.2.0
+deterministic ZIP, official FreeCAD metadata/layout, explicit payload inventory,
+exclusive install/inspection/owned-only removal, runtime/dependency diagnostics,
+copy-only snapshot migration, native migration fixture and installation/user guides.
+Source/dev symlink and flat package layouts coexist. Optional dependencies remain
+lazy/external. No project redistribution license/contact was supplied; preserve
+UNLICENSED local evaluation and explicitly unresolved future redistribution terms.
+No app signing, certificate purchase, registration, upload or publication occurred.
+
+Public package is releases/0.2.0/AeroWorkbench-0.2.0-local.zip (599185B,
+187files including self-excluded inventory; SHA256
+76267dab261fb39bd9d1a6f269a6aeb3729893a0a3bfbb350c0ff7ad051b7a8f).
+Second actual build is byte-identical. Actual fresh install/inspect/remove preserves
+another addon. Installed CLI runs outside checkout under isolated Python. Modified,
+unlisted, linked/traversal/duplicate entries and newer schemas refuse. Schema1
+snapshot copy preserves IDs/geometry. No third-party runtime/data/preferences/logs
+are bundled. See evidence/prompt41-package-io.json and payload-inventory.json.
+
+Final495 portable tests PASS in developer44.097s, embedded43.712s, worker43.729s;
+277Python/39macro static PASS. Initial focused01 path assertion failed because
+macOS resolves /var as /private/var; expected path now resolves identically without
+weakening isolation. Raw failure retained. Focused9package checks pass per runtime;
+final developer9 and app-server10 pass after central-directory preflight and
+client version metadata corrections. Portable process tests combine synthetic
+lifecycle/injected failures with actual mathematical children, not live physics.
+
+Registered native-plan-01 prospectively tests actual package discovery in an owned
+clean user-data/profile, actual native create/edit/save/reopen, schema1 native
+upgrade to2 with originals unchanged, future-domain-schema refusal, baseline-open
+memory and rebuild timing. All phases require normal pressure1/one heavy worker
+and pinned host/source/archive hashes. Native and manual GUI remain UNRUN at this
+checkpoint; read-only Terra preflight found locked desktop. Unlock request pending;
+no GUI launch or model mutation was attempted. A second clean Mac is UNRUN.
+Next eligible remains41 until its actual feasible acceptance checks finish.

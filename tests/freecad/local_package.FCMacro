@@ -1,0 +1,125 @@
+"""Actual installed-package native startup, editing, migration and fresh reopen."""
+
+import hashlib
+import json
+import os
+import sys
+import time
+import traceback
+from dataclasses import replace
+from pathlib import Path
+
+import FreeCAD as App
+
+work = Path(os.environ["AWB_WORK_DIR"])
+installed = Path(os.environ["AWB_INSTALLED_ROOT"]).resolve()
+phase = os.environ["AWB_PHASE"]
+output = Path(os.environ["AWB_EVIDENCE_FILE"])
+report = {"status": "FAIL", "pid": os.getpid(), "phase": phase,
+          "kind": "actual installed-package console/API; no visual GUI claim"}
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+try:
+    import aeroworkbench
+    from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+    from aeroworkbench.adapters.freecad.service import create_dispatcher
+    from aeroworkbench.adapters.process_metrics import own_process_memory
+    from aeroworkbench.commands.editing import ApplyEdits, CreateRecipe, CreateWing, EditWing
+    from aeroworkbench.commands.inspection import GetProjectState
+    from aeroworkbench.commands.persistence import OpenProject, SaveProject
+    from aeroworkbench.domain.model import Project, WingComponent, WingParameters
+    from aeroworkbench.domain.recipes import PlateRecipe, RecipeComponent
+    from aeroworkbench.domain.validation import UnsupportedSchema
+
+    assert Path(aeroworkbench.__file__).resolve().is_relative_to(installed)
+    assert aeroworkbench.__version__ == "0.2.0"
+    assert Path(App.getUserAppDataDir()).resolve() == installed.parent.parent
+    assert sys.dont_write_bytecode and sys._awb_bytecode_hook == "assembly_launch_v1"
+    assert not App.listDocuments()
+    metadata = App.Metadata(str(installed / "package.xml"))
+    assert metadata.Name == "AeroWorkbench" and "workbench" in metadata.Content
+    report.update(diagnostics=diagnostics(), imported_module=aeroworkbench.__file__,
+                  user_data=App.getUserAppDataDir(), initial_no_bytecode=True,
+                  effective_hook=sys._awb_bytecode_hook, startup_memory=own_process_memory())
+    service = create_dispatcher()
+
+    def execute(request):
+        result = service.execute(request)
+        assert result.status == "ok", result.to_dict()
+        return result.data
+
+    def state():
+        return execute(GetProjectState())
+
+    if phase == "create":
+        create_project_document("PackagedBaseline")
+        component = WingComponent(parameters=WingParameters(total_span_mm=1000))
+        started = time.monotonic()
+        execute(ApplyEdits((CreateWing(component),), expected_revision=state().revision.id))
+        report["create_elapsed_s"] = time.monotonic()-started
+        assert state().objects[0].kernel_valid
+        changed = replace(component, parameters=replace(component.parameters, total_span_mm=1200))
+        started = time.monotonic()
+        execute(ApplyEdits((EditWing(changed),), expected_revision=state().revision.id))
+        report["edit_rebuild_elapsed_s"] = time.monotonic()-started
+        assert state().components[0].parameters.total_span_mm == 1200
+        assert state().objects[0].kernel_valid
+        report["baseline_memory"] = own_process_memory()
+        report["baseline_memory_context"] = "One open native wing document immediately after 1200mm edit/rebuild"
+        baseline = {"revision": state().revision.id, "component": component.id}
+        execute(SaveProject(str(work / "packaged.FCStd"), state().revision.id))
+        App.closeDocument(App.ActiveDocument.Name)
+        legacy = installed / "examples/legacy-wing/wing.FCStd"
+        sidecar = legacy.with_suffix(".awb.json")
+        original = [sha(legacy), sha(sidecar)]
+        execute(OpenProject(str(legacy)))
+        old = Project.from_json(App.ActiveDocument.AeroProject.ProjectJSON)
+        assert old.schema_version == 1 and state().objects[0].kernel_valid
+        execute(ApplyEdits((CreateRecipe(RecipeComponent(name="Migration plate", recipe=PlateRecipe())),),
+                           expected_revision=state().revision.id))
+        upgraded = Project.from_json(App.ActiveDocument.AeroProject.ProjectJSON)
+        assert upgraded.schema_version == 2 and upgraded.id == old.id
+        assert upgraded.geometry.components[0].id == old.geometry.components[0].id
+        assert len(state().objects) == 2 and all(o.kernel_valid for o in state().objects)
+        execute(SaveProject(str(work / "migrated.FCStd"), state().revision.id))
+        baseline["migrated_revision"] = state().revision.id
+        App.closeDocument(App.ActiveDocument.Name)
+        assert original == [sha(legacy), sha(sidecar)]
+        report.update(legacy_schema1_open=True, native_schema2_upgrade=True,
+                      original_legacy_pair_unchanged=True, baseline_model=baseline,
+                      after_migration_closed_memory=own_process_memory())
+    elif phase == "reopen":
+        baseline = json.loads((work/"baseline-model.json").read_text())
+        execute(OpenProject(str(work/"packaged.FCStd")))
+        assert state().revision.id == baseline["revision"]
+        assert state().components[0].id == baseline["component"]
+        assert state().components[0].parameters.total_span_mm == 1200
+        assert state().objects[0].kernel_valid
+        App.closeDocument(App.ActiveDocument.Name)
+        execute(OpenProject(str(work/"migrated.FCStd")))
+        assert state().revision.id == baseline["migrated_revision"]
+        project = Project.from_json(App.ActiveDocument.AeroProject.ProjectJSON)
+        assert project.schema_version == 2 and len(state().objects) == 2
+        assert all(o.kernel_valid for o in state().objects)
+        future = project.to_dict()
+        future["schema_version"] = 999
+        try:
+            Project.from_dict(future)
+        except UnsupportedSchema:
+            report["packaged_domain_future_schema_refused"] = True
+        else:
+            raise AssertionError("Unsupported future project accepted")
+        report["fresh_process_reopen"] = True
+        report["reopened_memory"] = own_process_memory()
+    report["status"] = "PASS"
+except Exception:
+    report["error"] = traceback.format_exc()
+finally:
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    output.write_text(json.dumps(report, indent=2) + "\n")
+    print("PACKAGED_NATIVE", phase, report["status"], flush=True)

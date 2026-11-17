@@ -1,0 +1,28 @@
+PHASE 10 / DELIVERY
+
+41 / Package for macOS and document upgrades
+Prerequisite: 40; release scope may explicitly omit blocked optional branches.
+
+COPY INTO CODEX
+Implement prompt 41. Package the workbench and companion processes for reproducible installation
+on a compatible Apple Silicon Mac. Use current FreeCAD extension packaging conventions and
+document required host versions. Keep a source/dev install separate from a distributable package.
+Add dependency detection, version diagnostics, project-schema migration and a rollback/recovery
+procedure. Make optional solvers optional at startup. Produce license/notices inventory for what is
+actually bundled and identify unresolved redistribution requirements. Do not assume separate
+executables eliminate obligations or bundle tools whose terms have not been checked.
+Test installation into a clean user configuration where feasible, removal of owned files only, reopening
+an older fixture and a deliberately unsupported newer schema. Explain signing/notarization
+requirements if needed, but do not enroll accounts, purchase certificates or publish. Produce a local
+package and installation guide, record any untested clean-machine checks honestly and report runtime
+memory on the baseline project.
+
+COMPLETION GATE
+A local package, reproducible installation instructions and dependency/license inventory exist.
+Record PASS / BLOCKED / FAIL with evidence in docs/progress.md before choosing the next eligible prompt.
+
+AEROWORKBENCH / CODEX PROMPT PLAYBOOK / M2 - 8 GB
+
+46
+
+

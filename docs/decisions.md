@@ -1891,3 +1891,27 @@ Keep all infeasible points and all15analysis attempts; no source geometry is
 replaced. The continuous analytic comparison is not a new selected CAD design or
 evidence of a global aircraft optimum. Continue41 with optional advanced engine
 physics omitted from the release's operating capability claims.
+
+## 2026-11-17 - Package0.2 locally with explicit ownership and limits
+
+Choose a deterministic, allowlisted workbench ZIP with companion stdlib CLIs and
+generated examples; keep the native FreeCAD host and optional workers external.
+Support the existing development symlink and standalone addon layout. Version
+metadata comes from the project package rather than a stale assistant-client
+constant. Installation refuses existing targets, and removal verifies every owned
+file before deletion. No dependency starts merely because the addon imports.
+
+No project license or public contact is established. Use documented UNLICENSED
+metadata and official no-maintainer placeholder, explicitly identified as such;
+this private local artifact grants no external redistribution permission. Record
+the actual payload/notices and unresolved external terms rather than inventing a
+blanket license clearance. No app/installer signing or notarization is performed.
+
+Use an existing, versioned owned FREECAD_USER_DATA plus separate HOME, config and
+launch-only Python userbase for native package checks; verify actual imported
+module and data paths inside the host. The clean profile is not a clean second
+machine. Native older-project migration uses common commands and fresh Save As;
+the standalone JSON migration never edits an FCStd sidecar alone. Preserve all
+original fixture bytes and unsupported-newer-schema refusal. Measure baseline
+memory while its native document is open. Manual GUI and physical validation stay
+separate from native console/API and portable tests.

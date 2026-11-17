@@ -1,0 +1,34 @@
+{
+  "qualification": "Primary source receipts; full upstream text not bundled",
+  "retrieved_at_utc": "2026-11-17T02:29:58.602784+00:00",
+  "sources": [
+    {
+      "bytes": 21304,
+      "fact": "Format1 metadata/flat workbench content; UNLICENSED and no-maintainer placeholder documented",
+      "raw_ignored_file": "tmp/prompt41/references/package-metadata.txt",
+      "sha256": "d2289992482d429f01acef4a9780644af25150dd7dd437d5f683787fc5d2c563",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-documentation/main/wiki/Package_Metadata.md"
+    },
+    {
+      "bytes": 21916,
+      "fact": "User Mod/Addon directory with Init.py/InitGui.py",
+      "raw_ignored_file": "tmp/prompt41/references/workbench-creation.txt",
+      "sha256": "b4424d8de8ea64f2650ebe2eef355505e565257bb4265f68b7db0e83e035d15c",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-documentation/main/wiki/Workbench_creation.md"
+    },
+    {
+      "bytes": 59103,
+      "fact": "DirMod.process_metadata/run_init; pinned native startup code",
+      "raw_ignored_file": "tmp/prompt41/references/pinned-native-init.txt",
+      "sha256": "ed092c0970e6435ab584e5f5f487cfbb48026c93de7b0944f5f23d5a06781dae",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/weekly-2026.11.11/src/App/FreeCADInit.py"
+    },
+    {
+      "bytes": 31403,
+      "fact": "getCustomPaths validates existing FREECAD_USER_DATA; findPath preserves custom path; versionStringForPath v27-1",
+      "raw_ignored_file": "tmp/prompt41/references/pinned-directories.txt",
+      "sha256": "5cde64bbb6d90e396bc9828697d32881d90e5869c16a9f9f7569563aad04881c",
+      "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/weekly-2026.11.11/src/App/ApplicationDirectories.cpp"
+    }
+  ]
+}

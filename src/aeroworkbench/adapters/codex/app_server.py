@@ -11,6 +11,8 @@ from collections import deque
 from dataclasses import dataclass, field
 from time import monotonic
 
+from aeroworkbench import __version__
+
 from .protocol import (
     TESTED_VERSION,
     EventBuffer,
@@ -277,7 +279,7 @@ class AppServerClient:
                     "clientInfo": {
                         "name": "aeroworkbench",
                         "title": "AeroWorkbench",
-                        "version": "0.1.0",
+                        "version": __version__,
                     },
                     "capabilities": {"experimentalApi": False},
                 },
