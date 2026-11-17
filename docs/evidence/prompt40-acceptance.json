@@ -1,0 +1,74 @@
+{
+  "archive": {
+    "files_excluding_locks": 215,
+    "inventory": {
+      "bytes": 54109,
+      "mode": "0644",
+      "sha256": "ef168d53909031bfd2c403c815464e7302a0293c2b87e1e07ce90299467cf48b"
+    },
+    "path": "examples/optimization"
+  },
+  "child_evidence": {
+    "independent_subprocess": "completed/reaped with return0 before final record; PID not retained",
+    "supervised_analysis_children_freshly_absent": 14
+  },
+  "claim": "Best feasible evaluated grid point, no continuous/global/physical qualification",
+  "design": {
+    "actual_analysis_attempts": 15,
+    "actual_wall_s": 0.9633685409789905,
+    "case_budget": 16,
+    "decimal50_W": "39.53125",
+    "infeasible_points_retained": 3,
+    "max_wing_loading_N_m2": 170,
+    "observed_shaft_power_W": 39.53125000000001,
+    "required_lift_N": 25,
+    "span_mm": 1000,
+    "wall_budget_s": 30
+  },
+  "evidence_sha256": {
+    "benchmarks/optimization/selection.json": "13b20a46a1729d9e9db3759282a22e32c827b4bf09942d83476d81e39de0e722",
+    "docs/evidence/prompt40-final-core-developer.json": "f47f8e6d3281b1396600d06c3884e770a1a200448fa6de8febdf237d5d574d92",
+    "docs/evidence/prompt40-final-static.json": "a39401a81435a58f3c378466de0927e23f98ebb5f7c63a754ad76ba2bc4f6ecc",
+    "docs/evidence/prompt40-focused-01.json": "efd30b17995bd4060c3bff50e258d90f987234c3bd50845225bfac5e05bd17d8",
+    "docs/evidence/prompt40-focused-embedded.json": "46ea3ee8299a34dbe7fea935cf78987b18fb05fbff12abb51445a8e18238b0c9",
+    "docs/evidence/prompt40-focused-worker.json": "1f86debe22bb03d92a210e5295ed77b6d70e409726c202eae0919976fd67fba1",
+    "examples/optimization/design-01/known-answer.json": "27cd5da7117042a1f2649d822b861b929da4e977c4ee55317191b6bde098e580",
+    "examples/optimization/design-01/optimization.json": "cf368d2acc5617b58187bc72328b81649451caaf1115b4aadcabd1a273dc7e8d"
+  },
+  "execution_commit": "24dff12",
+  "gradient_method": false,
+  "independent_evaluation": {
+    "analytic_continuous_area_comparison_m2": "0.15811388300841896659994467722163592668597775696626",
+    "comparison_passed": true,
+    "decimal50_power_W": "39.53125",
+    "shaft_power_W": 39.53125000000001
+  },
+  "kind": "Actual preliminary mathematical candidates; separate constructed known-answer proof; no new native CAD/CFD/physical test",
+  "known_answer": {
+    "before_design": true,
+    "x": 0.5
+  },
+  "limitations": [
+    "Assigned analytic coefficients, no recomputed aero polar",
+    "New geometry domain-only, no native BREP rebuild",
+    "Illustrative weight/atmosphere, no trim/stall/flight/engine validity"
+  ],
+  "method": "stdlib.constrained_discrete_enumeration/1",
+  "next_eligible_prompt": 41,
+  "optimization_dependency": "Python standard library only; no actual multidisciplinary coupling requiring OpenMDAO",
+  "original_preferences_release_exact": true,
+  "physical_validation": "not_validated",
+  "prompt": 40,
+  "recorded_at_utc": "2026-11-17T02:07:12.960792+00:00",
+  "source_files_unchanged": 19,
+  "source_geometry_replaced": false,
+  "status": "PASS",
+  "strict_vendor_seal": 0,
+  "tests": {
+    "developer_full": 486,
+    "macros": 38,
+    "other_runtimes_focused_each": 7,
+    "runtimes": 3,
+    "static_python": 272
+  }
+}

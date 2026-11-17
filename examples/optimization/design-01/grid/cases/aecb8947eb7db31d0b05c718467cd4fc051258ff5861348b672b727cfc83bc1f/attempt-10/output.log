@@ -1,0 +1,67 @@
+{
+  "input_sha256": "4254ab9a577b03c3e0c5b8c2fe1af061cd6713783534a0d5f3babcc2ca98aea5",
+  "limitations": [
+    "Declared preliminary inputs; physical validation not established.",
+    "Steady wings-level force/power feasibility is not pitch trim or flight approval.",
+    "Local fixed-control longitudinal static derivatives only; no dynamic response, lateral stability, controls, aeroelasticity or flutter clearance.",
+    "No automatic aircraft polar or CLmax inference from wing/airfoil/CFD results.",
+    "No extrapolated numerical predictions outside the declared envelope."
+  ],
+  "method": "preliminary.linear_parabolic/1",
+  "physical_validation": "not_validated",
+  "schema_version": 1,
+  "studies": {
+    "cg_sensitivity": {
+      "missing": [
+        "stability"
+      ],
+      "prediction": null,
+      "status": "MISSING_INPUTS"
+    },
+    "level_balance": {
+      "points": [
+        {
+          "Mach": 0.2,
+          "Re": 326666.66666666657,
+          "extrapolation": false,
+          "prediction": {
+            "CD": 0.0325,
+            "drag_N": 1.625,
+            "dynamic_pressure_Pa": 250.0,
+            "excess_propulsive_power_W": 207.5,
+            "force_power_feasible": true,
+            "pitch_trim": "NOT_ASSESSED",
+            "propeller_efficiency": 0.8,
+            "propulsive_power_available_W": 240.0,
+            "propulsive_power_required_W": 32.5,
+            "required_CL": 0.5,
+            "required_alpha_rad": 0.125,
+            "shaft_power_available_W": 300.0,
+            "shaft_power_required_W": 40.625,
+            "stall_assessment": "NOT_ASSESSED_NO_CLMAX"
+          },
+          "speed_m_s": 20,
+          "status": "CALCULATED"
+        }
+      ],
+      "status": "CALCULATED"
+    },
+    "stall_speed": {
+      "missing": [
+        "cl_max"
+      ],
+      "prediction": null,
+      "status": "MISSING_INPUTS"
+    },
+    "wing_loading": {
+      "status": "CALCULATED",
+      "wing_loading_N_m2": 125.0
+    }
+  },
+  "study_fingerprints": {
+    "cg_sensitivity": "68372984daf4c49d6edbb1d3724e46d54b06134035ad0a32d77020f603eac3ea",
+    "level_balance": "d180e7272e80dcfe82668502cfce174fa5148666d1f7277807ab39a3c3c1d43b",
+    "stall_speed": "7bded32db42b331f4a67aeb689ec301ed757ce9ae441edbfbc55931dd5d2a986",
+    "wing_loading": "03038e94950e47b75f4feb44b8b10dd780c1a91bd1824bf125a095aa3582845a"
+  }
+}

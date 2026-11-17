@@ -1884,3 +1884,10 @@ every pilot/grid point, explicitly fix required lift and enforce power/wing-load
 and propulsion margins. No gradient/convergence assertion is needed for a small
 explicit grid. Re-evaluate the winner in a fresh study and compare a separate
 50digit Decimal formula; report only best feasible evaluated grid candidate.
+
+Accept40 after the known-answer proof precedes the actual wing example and its
+1000mm grid winner passes a fresh calculation plus independent Decimal comparison.
+Keep all infeasible points and all15analysis attempts; no source geometry is
+replaced. The continuous analytic comparison is not a new selected CAD design or
+evidence of a global aircraft optimum. Continue41 with optional advanced engine
+physics omitted from the release's operating capability claims.

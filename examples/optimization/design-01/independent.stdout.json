@@ -1,0 +1,67 @@
+{
+  "input_sha256": "e8799210da09b6a8dd75344068557dd72a069da5489dc58670d49747b4be4319",
+  "limitations": [
+    "Declared preliminary inputs; physical validation not established.",
+    "Steady wings-level force/power feasibility is not pitch trim or flight approval.",
+    "Local fixed-control longitudinal static derivatives only; no dynamic response, lateral stability, controls, aeroelasticity or flutter clearance.",
+    "No automatic aircraft polar or CLmax inference from wing/airfoil/CFD results.",
+    "No extrapolated numerical predictions outside the declared envelope."
+  ],
+  "method": "preliminary.linear_parabolic/1",
+  "physical_validation": "not_validated",
+  "schema_version": 1,
+  "studies": {
+    "cg_sensitivity": {
+      "missing": [
+        "stability"
+      ],
+      "prediction": null,
+      "status": "MISSING_INPUTS"
+    },
+    "level_balance": {
+      "points": [
+        {
+          "Mach": 0.2,
+          "Re": 326666.66666666657,
+          "extrapolation": false,
+          "prediction": {
+            "CD": 0.039531250000000004,
+            "drag_N": 1.5812500000000003,
+            "dynamic_pressure_Pa": 250.0,
+            "excess_propulsive_power_W": 208.375,
+            "force_power_feasible": true,
+            "pitch_trim": "NOT_ASSESSED",
+            "propeller_efficiency": 0.8,
+            "propulsive_power_available_W": 240.0,
+            "propulsive_power_required_W": 31.625000000000007,
+            "required_CL": 0.625,
+            "required_alpha_rad": 0.15625,
+            "shaft_power_available_W": 300.0,
+            "shaft_power_required_W": 39.53125000000001,
+            "stall_assessment": "NOT_ASSESSED_NO_CLMAX"
+          },
+          "speed_m_s": 20,
+          "status": "CALCULATED"
+        }
+      ],
+      "status": "CALCULATED"
+    },
+    "stall_speed": {
+      "missing": [
+        "cl_max"
+      ],
+      "prediction": null,
+      "status": "MISSING_INPUTS"
+    },
+    "wing_loading": {
+      "status": "CALCULATED",
+      "wing_loading_N_m2": 156.25
+    }
+  },
+  "study_fingerprints": {
+    "cg_sensitivity": "d180678a4b2b4c4df53ff4139daf93d9d4281eff71aec7b4d15443b0f78f7de9",
+    "level_balance": "461129bd4a2925a50e389f53ec251913567eadcd3b4b75129490f43a6f717adb",
+    "stall_speed": "dc4a92d2065fef4fd84d454fcca652ea45e3c3477ae32fbb6943d9e894a60a4f",
+    "wing_loading": "d9cb1575ff51da02312adccc9a9b4cfbfebea69dd16891be18e7074f8fd45c04"
+  }
+}

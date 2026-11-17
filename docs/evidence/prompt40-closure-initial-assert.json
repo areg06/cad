@@ -1,0 +1,8 @@
+{
+  "status": "FAIL_EVIDENCE_ASSERT_ONLY",
+  "cause": "Completion script used exact float equality instead of registered1e-12 tolerance",
+  "observed_float_W": 39.53125000000001,
+  "exact_decimal_W": "39.53125",
+  "recovery": "Apply existing registered comparison tolerance; no model/source/data rerun or change",
+  "actual_public_design_status": "Already passed its independent high-precision comparison; raw results retained"
+}

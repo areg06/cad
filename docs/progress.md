@@ -105,7 +105,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 37 | Build engine display components | PASS |
 | 38 | Select and scope the engine physics | PASS |
 | 39 | Add bounded parameter sweeps | PASS |
-| 40 | Implement constrained design optimization | PENDING |
+| 40 | Implement constrained design optimization | PASS |
 | 41 | Package for macOS and document upgrades | PENDING |
 | 42 | Audit the integrated application | PENDING |
 
@@ -3573,3 +3573,20 @@ Static272Python lint/format PASS. No actual public design cohort accepted yet.
 Source: benchmarks/optimization/selection.json, docs/optimization.md. Source CAD
 remains untouched; assigned coefficients/domain-only new geometry and physical
 limitations are unchanged from39. Next eligible remains40 until public acceptance.
+
+40 final **PASS**, registered19sources/commit24dff12 unchanged. Independent
+constrained-quadratic proof selects x=.5 before actual design work. Public design
+run evaluates3pilot+11grid+1fresh independent case within16case/30s budgets;
+selected span1000mm requires39.53125W at25N lift and satisfies170N/m²/100W limits.
+Three lower-span infeasible points remain. Fresh public study and independent
+50digit Decimal power calculation agree at1e−12. Best evaluated grid point only;
+no gradient/continuous convergence/global-aircraft or physical claim.
+
+Full486developer tests PASS43.579s;7focused optimizer checks PASS per runtime;
+272Python/38macros static PASS.14supervised child PIDs are freshly absent; the
+independent subprocess completed/reaped with no PID retained. Original preferences/
+release exact, strict seal0. All source/candidate/job/result records and actual
+timings are in evidence/prompt40-acceptance.json and examples/optimization.
+Changed: optimizer contracts/driver/CLI/tests, protocol/guide, public candidate and
+independent-evaluation archive, evidence and records. The39 assigned-coefficient/
+domain-only geometry limits remain explicit. Next eligible41.

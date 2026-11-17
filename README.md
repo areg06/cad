@@ -139,5 +139,8 @@ real-engine physics remains blocked on actual component/operating/material data.
 The [bounded span sweep](docs/span-sweeps.md) preserves source CAD and saves actual
 conditional preliminary calculations, with verified cancellation/resume, exact
 cache reuse, failed points and independent comparison of candidate outputs.
+The [constrained grid optimizer](docs/optimization.md) keeps required lift fixed,
+retains infeasible designs and independently re-evaluates its selected span under
+the same explicit preliminary-model limits.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).
