@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "pid": 4053,
+  "phase": "create",
+  "kind": "actual installed-package console/API; no visual GUI claim",
+  "diagnostics": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "imported_module": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt41/native-02/user-data/v27-1/Mod/AeroWorkbench/src/aeroworkbench/__init__.py",
+  "user_data": "/Users/aregkhachatryan/Desktop/CAD/tmp/prompt41/native-02/user-data/v27-1/",
+  "initial_no_bytecode": true,
+  "effective_hook": "assembly_launch_v1",
+  "startup_memory": {
+    "rss_bytes": 76267520,
+    "physical_footprint_bytes": 38339184,
+    "lifetime_peak_rss_bytes": 76234752,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "create_elapsed_s": 0.8280865420820192,
+  "edit_rebuild_elapsed_s": 0.6548854170832783,
+  "baseline_memory": {
+    "rss_bytes": 609697792,
+    "physical_footprint_bytes": 387499112,
+    "lifetime_peak_rss_bytes": 610484224,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "baseline_memory_context": "One open native wing document immediately after 1200mm edit/rebuild",
+  "legacy_schema1_open": true,
+  "native_schema2_upgrade": true,
+  "original_legacy_pair_unchanged": true,
+  "baseline_model": {
+    "revision": "0a8d751c-6654-4c8f-849a-6b7e59061d12",
+    "component": "5a4b1087-c1c4-4730-85d4-455002a3d5e8",
+    "migrated_revision": "a32da8bf-dea0-429f-90a5-08169e168072"
+  },
+  "after_migration_closed_memory": {
+    "rss_bytes": 610467840,
+    "physical_footprint_bytes": 404587624,
+    "lifetime_peak_rss_bytes": 616955904,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  }
+}

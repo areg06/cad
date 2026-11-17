@@ -3637,3 +3637,24 @@ Use the shared native harness's existing1GiB ceiling in a fresh registered plan0
 retaining normal-pressure1,120s and one-heavy gates. Prior baseline wing history
 already records ordinary edits near1GiB; do not infer engine-display512MiB sizing
 fits the native wing. Archive01 remains intact; no package payload change.
+
+41 final **PASS**. Registered native02/commit1d581d8 bootstrap/create/reopen all
+PASS in three distinct installed-package processes, pressure1 throughout. Actual
+flat-addon discovery/metadata and module path verified inside FreeCAD. Native
+wing create/edit/save/fresh reopen and schema1 legacy open/common recipe upgrade2/
+fresh SaveAs/reopen PASS; original legacy pair unchanged. Newer schemas refuse.
+Owned groups freshly absent; source38 hashes/preferences/original release exact;
+strict vendor seal0. No native fixture is counted as a manual GUI observation.
+
+Console bootstrap total0.735s, create0.828s, edit/rebuild0.655s. Actual open-wing
+RSS609697792B, footprint387499112B, lifetime peak610484224B at that point. These
+are console observations on M2/8GiB, not GUI startup or a total-machine cap.
+Full495 tests PASS per runtime; reproducible package/instructions/license inventory
+gate satisfied. Local archive examples/local-package retains both native attempts,
+logs/monitors/results and generated pairs, excluding private configs/user homes.
+Evidence: evidence/prompt41-acceptance.json. Clean second-Mac installation and
+signing/notarization UNRUN; project redistribution remains unresolved/UNLICENSED.
+Latest Terra preflight was locked; user now reports Unlocked and42 receives actual
+GUI follow-up. Changed files: package/startup/version metadata, diagnostics/
+migration, helpers/tests/fixture, localZIP/inventory/notices/guides, prospective
+plans and actual acceptance records. Next eligible42.

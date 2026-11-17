@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "prompt": 41,
+  "recorded_at_utc": "2026-11-17T03:53:38.839638+00:00",
+  "kind": "Actual package I/O and installed native console/API; visual GUI separate",
+  "execution_commit": "1d581d8",
+  "local_only": true,
+  "version": "0.2.0",
+  "archive_sha256": "76267dab261fb39bd9d1a6f269a6aeb3729893a0a3bfbb350c0ff7ad051b7a8f",
+  "reproducible_second_build": true,
+  "tests": {
+    "developer": {
+      "tests_run": 495,
+      "elapsed_s": 44.09722537500784,
+      "python": "3.13.0",
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "embedded": {
+      "tests_run": 495,
+      "elapsed_s": 43.711609167046845,
+      "python": "3.13.18",
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "worker": {
+      "tests_run": 495,
+      "elapsed_s": 43.728957665967755,
+      "python": "3.13.0",
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "native_phases": [
+    "bootstrap",
+    "create",
+    "reopen"
+  ],
+  "native_original_legacy_pair_unchanged": true,
+  "native_migration": "schema1 open; common recipe mutation upgrades2; fresh SaveAs and fresh-process reopen",
+  "unsupported_newer_schema": "standalone and installed domain refuse999; no future native-file fabrication claimed",
+  "baseline_open_memory": {
+    "rss_bytes": 609697792,
+    "physical_footprint_bytes": 387499112,
+    "lifetime_peak_rss_bytes": 610484224,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "create_elapsed_s": 0.8280865420820192,
+  "edit_rebuild_elapsed_s": 0.6548854170832783,
+  "bootstrap_phase_total_s": 0.7348750829696655,
+  "memory_qualification": "Actual console-only M2/8GiB observations; RSS/footprint points separate from lifetime peak, no GUI/whole-system cap guarantee",
+  "prior_failed_attempt": "examples/local-package/native-01:512MiB sampled resource-stop; retained, no geometry/migration completion",
+  "source_unchanged": true,
+  "owned_process_groups_absent": true,
+  "strict_vendor_seal": 0,
+  "preserved": [
+    {
+      "file": "/Users/aregkhachatryan/Library/Preferences/FreeCAD/v27-1/user.cfg",
+      "bytes": 17287,
+      "mode": 420,
+      "sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406"
+    },
+    {
+      "file": "examples/release-v0.1/project/release.FCStd",
+      "bytes": 63943,
+      "mode": 420,
+      "sha256": "d8a79d2304f10fbbbf22ca4ff21bbfb6b01eb0b283d7990a4c1ea0a707fffe7c"
+    },
+    {
+      "file": "examples/release-v0.1/project/release.awb.json",
+      "bytes": 1557,
+      "mode": 384,
+      "sha256": "197d1dc4be3ed6abfc0a81a170b9d0c3208662d0754c9d1961d87e9188a3efa3"
+    }
+  ],
+  "native_archive": {
+    "path": "examples/local-package",
+    "files_excluding_inventory": 21,
+    "inventory_sha256": "82950bef532cc4dbc960ff616e9866ef91c4fca5ed4c63c8b428fda3a54e69a1"
+  },
+  "licensing": "UNLICENSED private local evaluation; public project license/contact and external redistribution remain unresolved",
+  "manual_GUI": "UNRUN at41 gate; desktop locked on latest preflight, user now reports Unlocked; assigned42 Terra follow-up",
+  "clean_second_Mac": "UNRUN",
+  "signing_notarization_publication": "NOT PERFORMED",
+  "physical_validation": "not_validated",
+  "evidence_sha256": {
+    "releases/0.2.0/AeroWorkbench-0.2.0-local.zip": "76267dab261fb39bd9d1a6f269a6aeb3729893a0a3bfbb350c0ff7ad051b7a8f",
+    "releases/0.2.0/payload-inventory.json": "ffb352fb1b175caf782d2d4113da9fa98f3744080d4f8ba45e96042c0c576c21",
+    "docs/install-macos.md": "4b58cd943c370e0e71c1c0e63fdd3ab58905b13609785ae032c478037b18026b",
+    "docs/user-guide.md": "4635ca05262382c4cf26b87d73c4272d6e79f21186a6836960516014828076ff",
+    "packaging/NOTICES.md": "b2b0d649c6b7bc8300d214c82eba1304a1d4aff33730219001fd75582ca7ad70",
+    "packaging/LICENSE.local.txt": "f3727db804a70a98a107e40a4d051f293d1a882ece5788771064116a6015da10",
+    "docs/evidence/prompt41-package-io.json": "1938a022f21859a5c4b2317b0496fc7a437acd05fb77effafac814a0c4aeeba9",
+    "benchmarks/local-package/native-plan-02/execution-plan.json": "8d864c75e507b795584f489b03a6b7e38c479a92a70eea20790e0aab4c13689b",
+    "docs/evidence/prompt41-final-core-worker.json": "3f21cfc9f91c3076665ba06dea4a5efa1050d55b58fa1adb263c0143dfc4fc93",
+    "docs/evidence/prompt41-final-core-embedded.json": "d5399492947bad980ddf317a466e19448cd0bcbc5ad1acaf6ebb35aef751ddd1",
+    "docs/evidence/prompt41-final-core-developer.json": "6ef43132982416928c1798780c63de6c6c99c19badbf1a4b458d919b8a27c527",
+    "docs/evidence/prompt41-final-static.json": "46bee4296d043d8d1b6ff0e84fa3d5ad881819a4cbf82bb19eefc39a717db90e"
+  },
+  "next_eligible_prompt": 42
+}

@@ -1922,3 +1922,10 @@ prospectively restore the shared native harness's1GiB limit for a fresh run,
 consistent with previous ordinary-wing measurements. This changes a measurement
 budget, not geometry, physical acceptance, normal-pressure admission or package
 bytes; larger workloads remain unsupported and monitored termination remains.
+
+Accept41's specified local package/instructions/inventory gate after actual
+isolated installed-host checks pass. The first stopped attempt remains FAIL and
+the1GiB prospective retry is distinct. Neither a second Mac nor manual GUI is
+inferred from console tests. Carry the locked-then-user-unlocked desktop to42's
+actual visual follow-up; retain unresolved public redistribution/signing and
+physical qualification as explicit limits rather than inventing permission/data.

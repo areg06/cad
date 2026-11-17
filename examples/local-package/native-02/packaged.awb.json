@@ -1,0 +1,66 @@
+{
+  "native_filename": "packaged.FCStd",
+  "native_sha256": "dd22303cee565e1b88c4c1392918728022bc0b19bef498f8cca905d5204b1a62",
+  "objects": [
+    {
+      "dimensions_mm": [
+        200.0000002,
+        1200.0000002,
+        23.995373592507196
+      ],
+      "id": "5a4b1087-c1c4-4730-85d4-455002a3d5e8",
+      "native_name": "Wing",
+      "native_type": "Part::FeaturePython",
+      "volume_mm3": 2559666.8869920257
+    }
+  ],
+  "project": {
+    "analyses": [],
+    "frames": {
+      "aircraft": "aircraft_frd",
+      "cad": "cad_flu"
+    },
+    "geometry": {
+      "components": [
+        {
+          "id": "5a4b1087-c1c4-4730-85d4-455002a3d5e8",
+          "name": "Wing",
+          "parameters": {
+            "airfoil": "0012",
+            "dihedral_deg": 0.0,
+            "root_chord_mm": 200.0,
+            "sweep_deg": 0.0,
+            "tip_chord_mm": 120.0,
+            "total_span_mm": 1200.0,
+            "twist_deg": 0.0
+          },
+          "transform": {
+            "pitch_deg": 0.0,
+            "roll_deg": 0.0,
+            "translation_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_deg": 0.0
+          }
+        }
+      ],
+      "id": "0a8d751c-6654-4c8f-849a-6b7e59061d12",
+      "number": 2
+    },
+    "id": "5e289e53-6531-494f-a95e-81b62a3806b7",
+    "name": "PackagedBaseline",
+    "schema_version": 2,
+    "units": {
+      "angle": "deg",
+      "length": "mm"
+    },
+    "view": {
+      "display_mode": "shaded",
+      "zoom": 1.0
+    }
+  },
+  "references": [],
+  "schema_version": 1
+}

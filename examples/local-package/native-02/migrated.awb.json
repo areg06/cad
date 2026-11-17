@@ -1,0 +1,106 @@
+{
+  "native_filename": "migrated.FCStd",
+  "native_sha256": "3433d93a1a2618a1729409e8c608e23a56a46fc2da22e8b23920850d6bcc11d1",
+  "objects": [
+    {
+      "dimensions_mm": [
+        240.0000002,
+        1200.0000002,
+        28.794448271008633
+      ],
+      "id": "f10e8823-773e-4df9-8bef-909aa923b150",
+      "native_name": "Wing",
+      "native_type": "Part::FeaturePython",
+      "volume_mm3": 3617488.4066162845
+    },
+    {
+      "dimensions_mm": [
+        120.0,
+        80.0,
+        6.0
+      ],
+      "id": "7d4679be-d79d-43a1-acab-ff853c2dc3b9",
+      "native_name": "RecipePart",
+      "native_type": "Part::FeaturePython",
+      "volume_mm3": 56839.008881569236
+    }
+  ],
+  "project": {
+    "analyses": [
+      {
+        "geometry_revision_id": "bd013ffc-792b-47bd-9649-9a80263cdb22",
+        "id": "53fc4d74-8156-45bf-8439-a8bfd9f20727",
+        "method": "persistence-fixture-pointer-only-no-solver",
+        "project_id": "3f2ebcb5-1d0e-45e0-b8e0-1efd70528ad1",
+        "result_uri": "results/missing.json"
+      }
+    ],
+    "frames": {
+      "aircraft": "aircraft_frd",
+      "cad": "cad_flu"
+    },
+    "geometry": {
+      "components": [
+        {
+          "id": "f10e8823-773e-4df9-8bef-909aa923b150",
+          "name": "Wing",
+          "parameters": {
+            "airfoil": "0012",
+            "dihedral_deg": 0.0,
+            "root_chord_mm": 240.0,
+            "sweep_deg": 0.0,
+            "tip_chord_mm": 140.0,
+            "total_span_mm": 1200.0,
+            "twist_deg": 0.0
+          },
+          "transform": {
+            "pitch_deg": 0.0,
+            "roll_deg": 0.0,
+            "translation_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_deg": 0.0
+          }
+        },
+        {
+          "id": "7d4679be-d79d-43a1-acab-ff853c2dc3b9",
+          "kind": "recipe",
+          "name": "Migration plate",
+          "parameters": {
+            "corner_radius_mm": 4.0,
+            "edge_inset_mm": 15.0,
+            "hole_diameter_mm": 6.0,
+            "length_mm": 120.0,
+            "thickness_mm": 6.0,
+            "width_mm": 80.0
+          },
+          "recipe_type": "plate"
+        }
+      ],
+      "id": "a32da8bf-dea0-429f-90a5-08169e168072",
+      "number": 4
+    },
+    "id": "3f2ebcb5-1d0e-45e0-b8e0-1efd70528ad1",
+    "name": "DurableWing",
+    "schema_version": 2,
+    "units": {
+      "angle": "deg",
+      "length": "mm"
+    },
+    "view": {
+      "display_mode": "shaded",
+      "zoom": 1.0
+    }
+  },
+  "references": [
+    {
+      "chord_fraction": 0.25,
+      "component_id": "f10e8823-773e-4df9-8bef-909aa923b150",
+      "id": "b4b03c31-2abc-4e56-8f9e-57888f3d0281",
+      "station": "left_tip"
+    }
+  ],
+  "schema_version": 1
+}
