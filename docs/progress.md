@@ -3767,3 +3767,26 @@ parameter-edit/Undo/Abort and fresh reopen are still unrun. Prepare prospective
 one-heavy normal1/1GiB/120s-per-phase plan before native launch. Terra read-only
 preflight observed unlocked desktop/pressure1/no weekly host; no app mutation.
 Next eligible work is model01's actual CAD and visual checks, not a numbered43.
+
+Model01 **PASS for first native model and delivered viewport preview**. Actual
+native create/export/fresh native+STEP reopen PASS,158individual closed positive
+component solids,26independent revolution-volume checks; shell360/Undo and length
+edit/Abort PASS. Build0.678s, sampledmax RSS199245824B, pressure1 and source exact;
+initial native preferences/strict vendor seal0. Four focused arithmetic/layout
+checks PASS; application release source/packages were not changed.
+
+GUI01 actual failure: native Link view provider has no ShapeColor. After normal
+closure and exact known single-cache preservation/restoration, strict seal0;
+fixed styling applies to native prototypes and links inherit appearance. GUI02
+successfully opened/validated all158parts, saved standalone native cutaway and
+1400x900actual viewport PNG. Root visually inspected and showed that PNG to the
+user. Further CUA screenshot/orbit stopped on user-app-change indication; model
+session left open for the user's viewing, no finalclosed-host/seal cleanup claimed.
+Front-quarter/manual interactive check UNRUN. No source original was overwritten.
+
+Changed: standalone projects/cfm56-7b layout/native generator, primary source
+receipts, focused tests, build/view macros, model/STEP/preview, actual evidence;
+scripts/model_reference_jet.py and project records. Evidence/model-first-pass.json
+within that project records exact artifacts/limits. Internal stations/profiles/
+wall/gap/downstream repeats remain schematic, no production or operating physics.
+Next eligible work is refinement of this model on request; no numbered prompt.

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "kind": "Actual native model construction, parameter edit/history/abort, save/STEP and fresh-process reopen; manual GUI separate",
+  "source_commit": "6365ec1",
+  "plan_sha256": "0fb054fa343ae74ad6554f5bb4545f3f9a4fd580337faf055b0b2208d461eba3",
+  "build_elapsed_s": 0.6784448750549927,
+  "physical_solids": 158,
+  "independent_revolve_volumes": "PASS all26parts",
+  "full_casing_edit_undo": true,
+  "length_edit_abort": true,
+  "fresh_reopen": true,
+  "STEP_solid_count": 158,
+  "sampled_max_RSS_bytes": 199245824,
+  "pressure_flags_seen": [
+    1
+  ],
+  "source_unchanged": true,
+  "vendor_seal": {
+    "command": [
+      "/usr/bin/codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  "preferences_exact": true,
+  "limits": "Reference envelope and topology only; no operating physics/material/production detail or general collision validation"
+}

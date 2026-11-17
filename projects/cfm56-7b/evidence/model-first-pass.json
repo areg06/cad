@@ -1,0 +1,46 @@
+{
+  "status": "PASS_FIRST_MODEL_AND_PREVIEW",
+  "kind": "Actual native geometry/export/reopen and actual GUI-saved viewport artifact; CUA interaction limited",
+  "portable_checks": {
+    "tests": 4,
+    "status": "PASS",
+    "scope": "Independent annular/frustum volume arithmetic, stage layout, reference/schematic counts, invalid inputs"
+  },
+  "native": "PASS all158individual closedpositive solids;26independent revolution volume checks; shell360/Undo, length edit/Abort, nativeSave/export/freshnative+STEPread",
+  "native_evidence": "evidence/native-summary.json",
+  "GUI": {
+    "actual_macro_status": "OPENED",
+    "pid": 9313,
+    "native_model_and_preview_written": true,
+    "geometry_validation": 158,
+    "manual_cua": "Further screenshot/orbit interrupted by tool reporting user changed app; no completed manual inspection claimed",
+    "front_quarter_view": "UNRUN",
+    "session": "Left open for user; no closure or final bundle-seal restoration claimed while live",
+    "source_fence_unchanged": true
+  },
+  "initial_GUI_failure": "evidence/gui01-failed-result.json; unsupported Link ShapeColor fixed by prototype appearance; retained",
+  "files_at_recording": {
+    "model/CFM56-7B-reference.FCStd": {
+      "bytes": 349744,
+      "sha256": "0316f7292d8026d87a9b4d0a85ecd2352132d5502d60540b637e4bad225a3996"
+    },
+    "model/CFM56-7B-cutaway.FCStd": {
+      "bytes": 445039,
+      "sha256": "699150066fd174672e680c2af83ca33bc2d28304df2516735cf4d9fffd16b83a"
+    },
+    "model/CFM56-7B-reference.step": {
+      "bytes": 3064544,
+      "sha256": "5a3ea1999dde769ea3fc2510d73fa56316989e7accae265689b43b35dac74522"
+    },
+    "model/CFM56-7B-reference.reference.json": {
+      "bytes": 20979,
+      "sha256": "a806eae75516e1daf667d28e5e5c7aba1058459cfff62992b5a7b5434df3ff98"
+    },
+    "model/cutaway-preview.png": {
+      "bytes": 158211,
+      "sha256": "b27de838358dc29f91451d95b3a1325e4bbd029f385074ed07e7d03700d110bb"
+    }
+  },
+  "scope": "Schematic CFM56-7B family reference using sourced envelope/stage/fan-count anchors; unpublished internals original estimates; no operating/production/material/physical qualification",
+  "application_release": "Existing0.2.2 code/packages preserved; standalone native model, no custom proxy dependency"
+}

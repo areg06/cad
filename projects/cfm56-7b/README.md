@@ -1,5 +1,21 @@
 # CFM56-7B reference CAD - first modeling pass
 
+**First model and preview PASS.** Open the
+[editable cutaway](model/CFM56-7B-cutaway.FCStd),
+[STEP assembly](model/CFM56-7B-reference.step) or
+[actual viewport image](model/cutaway-preview.png).
+Native build0.678s,158individual valid closed component solids,26independent
+revolution volume checks and fresh native/STEP reopen pass. Shell360/Undo and
+length-edit/Abort propagate through native expressions. See
+[first-pass evidence](evidence/model-first-pass.json).
+
+The first GUI styling attempt failed on a linked object's unsupported color
+property; the fixed viewer styles its native prototype. The generated GUI view
+was visually inspected as a PNG. Further CUA camera manipulation stopped when the
+tool reported the user changed the app, leaving the model open for the user.
+No completed manual front-quarter check or closed-host cleanup is claimed for
+that live session. The earlier failed session's exact cache restoration is recorded.
+
 The selected engine family is CFM56-7B. This is an original, non-operating
 reference/cutaway model, not a production replica. It uses native FreeCAD named
 dimensional sketches, revolutions, lofted blade prototypes and linked repeats.

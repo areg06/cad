@@ -1975,3 +1975,10 @@ stations/walls/twist/clearances and non-fan repeat counts explicitly estimated.
 Use native persisted features/expressions with no custom proxy needed to reopen.
 This authorizes CAD creation/inspection/export only, with no physical manufacture,
 engine operating analysis, public upload or new qualification claim.
+
+Native model01 construction/reopen/export and first actual viewport artifact
+complete. Retain the initial GUI appearance API failure and its correction;
+do not promote a tool-interrupted camera/manual check. Respect the user's possible
+live interaction by leaving the displayed model open and ending app automation.
+Do not restore/delete vendor-generated cache files while any host is live; no
+final closed-host integrity claim is made for the handed-off viewing session.
