@@ -1964,3 +1964,14 @@ golden failures remain FAIL. Numerical references/assigned-coefficient sweeps an
 structural patch tests establish no physical qualification. Explicitly defer
 printer/material/fit, flight/engine qualification, public licensing/signing and
 second-Mac testing. No further numbered playbook prompt exists.
+
+## 2026-11-17 - Start CFM56-7B reference model under new user authorization
+
+Choose a commercial turbofan reference with public nominal envelope and stage
+architecture, using remaining-choice delegation. Build an original schematic
+cutaway as a standalone native project, rather than inventing inaccessible
+production blade geometry or changing accepted release artifacts. Keep profiles/
+stations/walls/twist/clearances and non-fan repeat counts explicitly estimated.
+Use native persisted features/expressions with no custom proxy needed to reopen.
+This authorizes CAD creation/inspection/export only, with no physical manufacture,
+engine operating analysis, public upload or new qualification claim.

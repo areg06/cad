@@ -1,0 +1,29 @@
+{
+  "kind": "Public primary facts, raw references not redistributed",
+  "sources": [
+    {
+      "id": "easa",
+      "url": "https://www.easa.europa.eu/en/downloads/7795/en",
+      "page": 13,
+      "bytes": 401600,
+      "sha256": "34b207437bd3303ca2032320aed0bef6aae5ef88d2bc2a4f6c8c5903441975db",
+      "facts": "2508mm length;2118mm width;1829mm height are overall envelopes, not case diameters. Architecture1fan/3LPC/9HPC/annular combustor/1HPT/4LPT."
+    },
+    {
+      "id": "dgca",
+      "url": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=vzb6M37FKURp%2FbrgRTzOZg%3D%3D&flag=iframeAttachView",
+      "page": 7,
+      "facts": "Nominal61in fan diameter; exact unit conversion1549.4mm is not measurement precision.",
+      "verification": "Official PDF parsed by web tool. Direct urllib response was non-PDF; not saved as PDF."
+    },
+    {
+      "id": "cfm-faa",
+      "url": "https://downloads.regulations.gov/FAA-2017-0313-0019/attachment_2.pdf",
+      "page": 22,
+      "facts": "24fan blades; no production profile or repair dimensions used.",
+      "verification": "Public CFM bulletin in FAA docket parsed by web tool; direct urllib returnedHTTP403, no local PDF hash claimed."
+    }
+  ],
+  "other_geometry": "All profiles, stations, chords, twist, walls, gaps and non-fan repeat counts are original schematic estimates.",
+  "native_API": "Pinned FreeCAD weekly2026.11.11 patterns verified in actual recipes/assembly code: Sketcher dimensional constraints+expressions, Part::Revolution/Loft/Cone and App::Link; no custom persistent proxy."
+}

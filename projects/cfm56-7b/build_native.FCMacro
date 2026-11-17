@@ -1,0 +1,81 @@
+"""Actual native create/export/edit/undo/fresh-reopen reference-model checks."""
+
+import hashlib
+import json
+import math
+import os
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import FreeCAD as App
+
+root=Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path[:0]=[str(root/"src"),str(root/"projects/cfm56-7b")]
+work=Path(os.environ["AWB_WORK_DIR"])
+phase=os.environ["AWB_PHASE"]
+report={"status":"FAIL","phase":phase,"pid":os.getpid(),"kind":"actual native reference CAD; no operating physics"}
+try:
+    import Part
+    from cfm56_build import build, validate
+    from aeroworkbench.adapters.freecad.host import diagnostics
+    from aeroworkbench.adapters.process_metrics import own_process_memory
+    assert sys.dont_write_bytecode and sys._awb_bytecode_hook=="assembly_launch_v1"
+    report.update(host=diagnostics(),startup_memory=own_process_memory())
+    if phase=="create":
+        started=time.monotonic()
+        doc=build()
+        report["build_elapsed_s"]=time.monotonic()-started
+        report["geometry"]=validate(doc)
+        initial=doc.FanCase.Shape.Volume
+        doc.openTransaction("Verify full casing parameter")
+        doc.Parameters.ShellSweepDeg=360
+        doc.recompute()
+        validate(doc)
+        assert math.isclose(doc.FanCase.Shape.Volume/initial,4/3,rel_tol=1e-9)
+        doc.commitTransaction()
+        doc.undo()
+        doc.recompute()
+        assert float(doc.Parameters.ShellSweepDeg)==270
+        assert math.isclose(doc.FanCase.Shape.Volume,initial,rel_tol=1e-9)
+        doc.openTransaction("Verify expression-driven length")
+        doc.Parameters.EngineLength=2608
+        doc.recompute()
+        validate(doc)
+        assert math.isclose(doc.ExhaustCone.Shape.BoundBox.XMax,2608,abs_tol=1e-4)
+        doc.abortTransaction()
+        doc.recompute()
+        assert math.isclose(doc.ExhaustCone.Shape.BoundBox.XMax,2508,abs_tol=1e-4)
+        report.update(full_casing_edit_undo=True,length_edit_abort=True)
+        path=work/"CFM56-7B-reference.FCStd"
+        doc.saveAs(str(path))
+        objects=list(doc.Parameters.PhysicalParts)
+        shape=Part.makeCompound([o.Shape for o in objects])
+        shape.exportStep(str(work/"CFM56-7B-reference.step"))
+        assert (work/"CFM56-7B-reference.step").stat().st_size<32*1024**2
+        sidecar={"schema_version":1,"kind":"CFM56-7B schematic reference model; not AeroWorkbench Project2", "native_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"reference":json.loads((root/"projects/cfm56-7b/sources.json").read_text()),"geometry":report["geometry"]}
+        (work/"CFM56-7B-reference.reference.json").write_text(json.dumps(sidecar,indent=2)+"\n")
+        report["baseline_model"]={"physical_parts":len(objects),"native_sha256":sidecar["native_sha256"]}
+        report["model_memory"]=own_process_memory()
+        App.closeDocument(doc.Name)
+    elif phase=="reopen":
+        expected=json.loads((work/"baseline-model.json").read_text())
+        path=work/"CFM56-7B-reference.FCStd"
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==expected["native_sha256"]
+        doc=App.openDocument(str(path))
+        doc.recompute()
+        result=validate(doc)
+        assert result["physical_parts"]==expected["physical_parts"]
+        step=Part.read(str(work/"CFM56-7B-reference.step"))
+        assert step.isValid() and len(step.Solids)==expected["physical_parts"]
+        assert math.isclose(step.BoundBox.XMax,2508,abs_tol=1e-3)
+        report.update(fresh_native_reopen=True,independent_STEP_solids=len(step.Solids),geometry=result,model_memory=own_process_memory())
+        App.closeDocument(doc.Name)
+    report["status"]="PASS"
+except Exception:
+    report["error"]=traceback.format_exc()
+finally:
+    for name in list(App.listDocuments()):App.closeDocument(name)
+    Path(os.environ["AWB_EVIDENCE_FILE"]).write_text(json.dumps(report,indent=2)+"\n")
+    print("REFERENCE_JET",phase,report["status"],flush=True)

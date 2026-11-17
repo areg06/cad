@@ -3743,3 +3743,27 @@ and evidence/prompt42-acceptance.json. Advanced engine/aircraft/material/physica
 print data, second-Mac and public licensing/signing remain unresolved. No
 publication/purchase/design upload/manufacturing. Local checkpoint v0.2.2-local.
 **Next eligible number: none;42 is the final playbook prompt.**
+
+## Post-playbook model01 - CFM56-7B reference CAD
+
+User authorized choosing any jet engine and starting actual modeling. Choose the
+commercial CFM56-7B family: public EASA E.004issue07 envelope/stage topology,
+DGCA nominal fan diameter and public CFM/FAA fan count. Read actual p13 table/
+architecture visually; record primary source URLs/hash where download succeeded.
+Direct DGCA/FAA downloads were non-PDF/403 respectively; web-parsed official PDF
+facts are verified without inventing local PDF hashes. Full references not bundled.
+
+Status **PENDING native build/acceptance**. Implement standalone project under
+projects/cfm56-7b, preserving accepted0.2.2 product/package. Native constrained
+profiles/revolutions/lofted blade prototypes/links and parameter expressions need
+no custom persisted proxy. Cutaway sections,24fan blades,3LPC rows,9HPC rings,
+annular combustor,1HPT/4LPT rows and concentric schematic shafts are planned.
+Published anchors stay distinct from all estimated internal geometry, sparse
+downstream repeats, walls/gaps and material colors. No operating or manufacturing
+qualification, material data or numerical engine results are inferred.
+
+Four independent portable geometry/arithmetic checks PASS; native create/export/
+parameter-edit/Undo/Abort and fresh reopen are still unrun. Prepare prospective
+one-heavy normal1/1GiB/120s-per-phase plan before native launch. Terra read-only
+preflight observed unlocked desktop/pressure1/no weekly host; no app mutation.
+Next eligible work is model01's actual CAD and visual checks, not a numbered43.
