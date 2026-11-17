@@ -1,0 +1,40 @@
+{
+  "advanced_engine_branches": "BLOCKED on architecture/operating/component/material/experimental data; ordered backlog in docs/gas-turbine-requirements.md",
+  "arithmetic_checks": {
+    "dimensional_absolute": 1e-06,
+    "dimensional_relative": 1e-10,
+    "efficiency_absolute": 1e-12
+  },
+  "engine_family": "gas_turbine",
+  "intended_use": "Learning/reference: verify ideal constant-cp Brayton power-cycle states, heat/work and thermal efficiency.",
+  "method": "gas_turbine.ideal_brayton_constant_cp/1",
+  "monitored_pilot_status": "UNRUN; normal1 required, latest actual flag 2",
+  "physical_validation": "not_validated",
+  "prerequisites_for_selected_math_case": "Explicit constructed constants and ideal assumptions supplied; no experimental maps/material limits required",
+  "prospective_monitored_pilot": {
+    "cases": 1,
+    "concurrency": 1,
+    "disk_reserve_bytes": 536870912,
+    "elapsed_stop_s": 30,
+    "pressure_required": 1,
+    "qualification": "Proposed limits only; no pilot or capacity measurement",
+    "runtime": "Python standard library, no selected engine runtime/API",
+    "sampled_RSS_stop_bytes": 268435456,
+    "workspace_bytes": 8388608
+  },
+  "reference_case": "benchmarks/engine-analysis/ideal-brayton-reference.json",
+  "reference_expected_source": "gas-turbine-proposal-01.json",
+  "reference_input_sha256": "51d28ba65c1271a54508e641a88d5fb9befb812801376791093984244186617f",
+  "reference_kind": "constructed analytic verification of MIT equations, not published experimental data",
+  "reference_math_and_public_CLI": "10focused tests PASS per runtime; lightweight mathematical tests, not monitored engine worker",
+  "schema_version": 1,
+  "selection_authority": "User delegated remaining choices; assistant-selected learning/reference scope",
+  "source_sha256": {
+    "scripts/check_gas_turbine.py": "ed122c3c2c264eea672556562e230bcdc4245c31b5620228f78e23ab7116bf9b",
+    "src/aeroworkbench/domain/engine_requirements.py": "25833bc0b6e0963a089009dd3c77332c12ad447dab2f2c9d63c0b22b50c99b16",
+    "src/aeroworkbench/domain/gas_turbine.py": "ea69231b789ca19ebc806af188296f150c5f137bfdf75af1e4a64b941689f712",
+    "src/aeroworkbench/domain/manifest.py": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d",
+    "src/aeroworkbench/domain/validation.py": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+  },
+  "status": "SELECTED_REQUIREMENTS_AND_CONTRACT"
+}

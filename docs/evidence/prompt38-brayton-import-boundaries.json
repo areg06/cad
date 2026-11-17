@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "kind": "automated portable tests; actual job processes are SYNTHETIC only",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.2807004589121789,
+  "tests_run": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_import_boundaries.ImportBoundaryTests.test_all_packages_import_when_host_modules_are_forbidden",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit"
+  ]
+}

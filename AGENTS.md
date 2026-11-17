@@ -20,6 +20,10 @@ audit; prompt 02 must record the actual installed hardware and software.
 - Inspect the current repository, applicable instructions and existing changes
   before editing. Preserve the user's work and merge project records without
   discarding existing content.
+- The user delegated unspecified routine scope choices on2026-11-17: "choose
+  this things yourself". Choose reasonable bounded defaults and record their
+  provenance without repeated preference questions. Preserve explicit user choices
+  and the restrictions on publication, purchases, uploads and manufacturing.
 - Read `docs/progress.md` and `docs/decisions.md` at the start of each task.
   Read the relevant scope, environment and acceptance records once they exist.
 - Keep the domain model, command contracts and worker interfaces independent of

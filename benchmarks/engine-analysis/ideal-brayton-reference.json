@@ -1,0 +1,30 @@
+{
+  "assumptions": "fixed_mass_calorically_perfect_reversible_isobaric_heat_cycle",
+  "case_id": "116e3d6f-0287-4d2d-a07e-9d46a35de6ad",
+  "cold_temperature_K": 300,
+  "cp_J_kg_K": 1000,
+  "gamma": 1.4,
+  "hot_temperature_K": 1200,
+  "low_pressure_Pa": 100000,
+  "method": "gas_turbine.ideal_brayton_constant_cp/1",
+  "pressure_ratio": 11.313708498984761,
+  "schema_version": 1,
+  "selection": {
+    "family": "gas_turbine",
+    "intended_use": "Learning/reference: verify ideal constant-cp Brayton power-cycle states, heat/work and thermal efficiency.",
+    "schema_version": 1,
+    "selection_reference": "User selected gas turbine, then delegated remaining choices: choose this things yourself (2026-11-17). Assistant selected the educational reference scope under that delegation."
+  },
+  "source": {
+    "kind": "constructed_analytic_verification",
+    "qualification": "Chosen mathematical constants, not published measurements, real engine operating conditions or material limits",
+    "reference": "MIT Unified Engineering section3.7 equations3.8\u20133.10; gas-turbine-proposal-01.json exact constructed fixture"
+  },
+  "units": {
+    "pressure": "Pa",
+    "ratio": "1",
+    "specific_energy": "J/kg",
+    "specific_heat": "J/(kg*K)",
+    "temperature": "K"
+  }
+}

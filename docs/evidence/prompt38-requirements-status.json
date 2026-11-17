@@ -1,64 +1,13 @@
 {
-  "allowed_independent_work_completed": [
-    "Preserved actual family selection and exact earlier snapshots",
-    "Primary MIT/NASA source research with receipts/hashes",
-    "Conditional ideal-cycle reference/input-output/pilot proposal",
-    "Ordered gas-turbine discipline/data/validation backlog",
-    "Field-specific missing-selection report reason and focused validation",
-    "Three-runtime focused checks/import boundary/static/preservation"
-  ],
+  "acceptance": "docs/evidence/prompt38-acceptance.json",
+  "advanced_real_engine_physics": "BLOCKED on method-specific actual data",
+  "choice_authority": "User selected gas turbine then explicitly delegated remaining choices",
   "engine_family": "gas_turbine",
-  "evidence_sha256": {
-    "benchmarks/engine-analysis/gas-turbine-proposal-01.json": "89abdb0370e1101c31307599f9945211d4aef62ef733ee472bfb4abfa2181388",
-    "benchmarks/engine-analysis/gas-turbine-sources-01.json": "f0148ebb72ed6e623d3a18b15683f219806cdd44f8b2a9aa4dc81f2dcd72104d",
-    "benchmarks/engine-analysis/history/selection-01-unresolved.json": "08737b32e8ad49e67bd9cc0d9f2e05abb9a6454d5f2473807e4dc27be1d754a2",
-    "benchmarks/engine-analysis/selection.json": "ad8eb0152463792ba65926edccf49c93444407178d268309f8ab620e4c4dc0fa",
-    "docs/evidence/prompt38-gas-turbine-01-checks.json": "aa0852ddb25c9b65ba8dd00a1f5966fd48dffa3f16c92ca0df2cc2ee202e3a6b",
-    "docs/evidence/prompt38-gas-turbine-01-core-developer.json": "1cb8efc16cb860972b2e02db62480b8276f72c81b14151858345ca05f039b2b8",
-    "docs/evidence/prompt38-gas-turbine-01-core-embedded.json": "0cb6d79b4b8f55b749ead436077ab7f3c1612c9aa7859447e3c6d3d2c67ae99f",
-    "docs/evidence/prompt38-gas-turbine-01-core-worker.json": "7bc340d2168c53e2e72990ea37b5c67fe1c524784787eeadf3bfb02ac799cfe6",
-    "docs/evidence/prompt38-gas-turbine-01-imports.json": "665d443d246976f4355201964616e32bba532ff173c3e9e7a3bc265a466091db",
-    "docs/evidence/prompt38-gas-turbine-01-selection-report.json": "48d174f2ca4c0737e6fac50cef92f5da8d51eafa40cb81be8efbd1edd2e3ced3",
-    "docs/evidence/prompt38-history/requirements-status-01-unresolved.json": "5891e399e0b24de1a2b666b2f0704b02152c9dac79f5e0096ab907acebff4ead"
-  },
-  "family_selection_evidence": "User message,2026-11-17: gas turbine",
-  "first_validated_analysis": null,
-  "history": {
-    "previous_selection": "benchmarks/engine-analysis/history/selection-01-unresolved.json",
-    "previous_status": "docs/evidence/prompt38-history/requirements-status-01-unresolved.json",
-    "qualification": "Exact earlier bytes retained; old selection-path hashes bind the historical snapshot, not the later mutable choice"
-  },
-  "independent_requirements_interface": "PASS",
-  "input_status": "Family answered; focused intended-use question pending",
-  "intended_use": null,
-  "limitations": [
-    "Intended use and architecture absent",
-    "No numerical engine module/worker implemented or registered",
-    "No engine output or experimental map/material/operating limit fabricated",
-    "Constructed fixture values are mathematical constants, not user operating conditions or published experimental results",
-    "Proposed numerical contract/reference/pilot remain unselected and unrun",
-    "No physical/operating validation"
-  ],
-  "model_execution": "NOT_RUN",
-  "next_eligible_prompt": 38,
-  "physical_validation": "not_validated",
-  "prerequisite": {
-    "commit": "4c78883",
-    "prompt": 37,
-    "status": "PASS"
-  },
+  "intended_use": "Learning/reference: verify ideal constant-cp Brayton power-cycle states, heat/work and thermal efficiency.",
+  "next_eligible_prompt": 39,
   "prompt": 38,
-  "prompt39_status": "PENDING; no skipping the incomplete38 gate",
-  "proposal": "benchmarks/engine-analysis/gas-turbine-proposal-01.json",
-  "proposed_contract_and_ordered_backlog": "docs/gas-turbine-requirements.md",
-  "proposed_first_analysis": "Ideal constant-specific-heat Brayton power-cycle single-point constructed mathematical reference; PROPOSED_ONLY_PENDING_INTENDED_USE",
-  "reason": "Dependent first-method scope requires actual intended use",
-  "recorded_at_utc": "2026-11-16T21:40:16.035380+00:00",
-  "required_user_inputs": [
-    "Intended use and the first question the analysis should answer"
-  ],
-  "resource_budget": "Prospective single-case serial30s/256MiB sampledRSS/8MiB workspace/512MiB disk reserve, not a measured pilot or selected operational limit",
-  "selected_module_numerical_contract": null,
-  "status": "BLOCKED",
-  "validation_reference_case": "Constructed analytic fixture proposed, not selected/executed or experimentally validated"
+  "reference_kind": "constructed analytic verification of MIT equations, not published experimental data",
+  "requirements_and_contract_gate": "PASS",
+  "selected_first_analysis": "gas_turbine.ideal_brayton_constant_cp/1",
+  "status": "PASS"
 }

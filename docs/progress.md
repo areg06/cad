@@ -103,7 +103,7 @@ The prompt 00 entry above is historical; later gates do not change its result.
 | 35 | Map aerodynamic loads to structures | PASS |
 | 36 | Add bounded performance and stability studies | PASS |
 | 37 | Build engine display components | PASS |
-| 38 | Select and scope the engine physics | BLOCKED |
+| 38 | Select and scope the engine physics | PASS |
 | 39 | Add bounded parameter sweeps | PENDING |
 | 40 | Implement constrained design optimization | PENDING |
 | 41 | Package for macOS and document upgrades | PENDING |
@@ -3465,3 +3465,41 @@ README/display-guide/environment/progress/decisions and current status evidence.
 Limitations: proposed numerical contract and reference have not been executed;
 there is no real-engine performance, operating limit or physical validation.
 Next eligible prompt remains38, pending intended use and final first-method scope.
+
+### 38 final - Delegated scope and implemented ideal-cycle contracts
+
+2026-11-17. User: **"choose this things yourself"**. This authorizes the remaining
+routine scope decisions. Select educational/reference ideal constant-cp Brayton
+power-cycle analysis; preserve the actual gas-turbine choice and prior missing-use
+snapshots. Record that the assistant chose this use under delegation, not that the
+user supplied an engine operating point. No further preference question is needed.
+
+Prompt38 **PASS** for its requirements/contract gate. Typed immutable input,
+ordered state/result contracts and mathematical validation are implemented in
+domain/gas_turbine.py, exposed through scripts/check_gas_turbine.py. Constructed
+MIT-equation fixture verifies temperatures600K/600K, net work300000J/kg and ideal
+efficiency0.5, plus independent heat/work balances. This is actual ideal algebra,
+not a stub or a measured/operating engine. Source/units/selection/assumptions,
+nonfinite/invalid-cycle and inconsistent-result refusals are checked.
+
+10focused tests PASS per selected runtime (developer/embedded/worker), one host-
+forbidden import check PASS;264Python/38macros grammar and Ruff checks PASS.
+An initial lint-only pass found long lines and was corrected before tests; the
+initial10-test pass and final strengthened output-state checks remain separate.
+No new full-suite run is claimed here. Original preferences/release/saved pairs
+remain exact and strict vendor seal0. See evidence/prompt38-acceptance.json and
+benchmarks/engine-analysis/selected-scope.json for source/ref hashes and evidence.
+
+The separately proposed monitored pilot remains UNRUN at actual warning2; no heavy
+engine worker is started, and no capacity measurement is inferred from lightweight
+unit/CLI math checks. Prompt38 requires explicit scope/contracts/reference/budget,
+not live real-engine implementation. Component-map, operating-condition, thermal/
+material/life and rotor-dynamics data gates remain explicit BLOCKED optional
+branches. Physical/operational validation is unestablished.
+
+Changed files: typed ideal-cycle domain, CLI and tests, selected fixture/scope and
+delegation/history records, AGENTS/scope/README/requirements guides, evidence,
+environment/progress/decisions. Next eligible39. Correction: page44 explicitly
+makes39 independent of unresolved38; the prior blanket instruction to hold39 was
+too restrictive. Its prerequisite is36, already PASS. Preserve the old record as
+history and apply the actual playbook dependency going forward.

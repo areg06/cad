@@ -1,0 +1,107 @@
+{
+  "evidence_sha256": {
+    "benchmarks/engine-analysis/gas-turbine-sources-01.json": "f0148ebb72ed6e623d3a18b15683f219806cdd44f8b2a9aa4dc81f2dcd72104d",
+    "benchmarks/engine-analysis/ideal-brayton-reference.json": "51d28ba65c1271a54508e641a88d5fb9befb812801376791093984244186617f",
+    "benchmarks/engine-analysis/selected-scope.json": "4ff64443756c6d7d037b1a2bb9882ac1fdf77c952a86142595719c4c10f64cb5",
+    "benchmarks/engine-analysis/selection.json": "34aa13b815194b0e64105e29a3572e455994b09d38d545867505f92dc2b2efe3",
+    "docs/evidence/prompt38-brayton-final-developer.json": "697d147697b313d6cd8ea6383f09fb3f59b4e8011dfe1bbac31f4bb29feb63ea",
+    "docs/evidence/prompt38-brayton-final-embedded.json": "0bbd454cdb2ca2d841d6651b506e16f41888783a4b818c43292af49f7cb99a95",
+    "docs/evidence/prompt38-brayton-final-worker.json": "e35d79dccd91a39d2b0daee266720a2c4d1979db6c59f77dcb0dff1c279a45e9",
+    "docs/evidence/prompt38-brayton-import-boundaries.json": "14f8218429eb6fc2fead74739f40b31dc58ef58b859ecbba4d685d44dc2ecee8",
+    "docs/evidence/prompt38-final-static.json": "9544127472c8181cbe010d21ca975df1e94c498bbf3a49c84255ca986af8d3ae"
+  },
+  "gate": "Family, delegated use, first mathematical reference, typed contracts/validation and data/resource prerequisites explicit",
+  "limitations": [
+    "Ideal constant-cp power-cycle algebra only; no real engine/aircraft performance",
+    "Constructed fixture not measured operating conditions or experimental validation",
+    "No component maps/combustion/losses/cooling/nozzle/thrust/material limits/life/rotor dynamics",
+    "Monitored pilot unrun under warning pressure; no measured production engine-worker capacity",
+    "No engine worker registered; generic worker specific-energy unit integration deferred"
+  ],
+  "matrix": [
+    {
+      "elapsed_s": 0.1102490839548409,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "developer",
+      "skipped": 0,
+      "tests_run": 10
+    },
+    {
+      "elapsed_s": 0.13220237498171628,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.18",
+      "runtime": "embedded",
+      "skipped": 0,
+      "tests_run": 10
+    },
+    {
+      "elapsed_s": 0.11475629196502268,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.13.0",
+      "runtime": "worker",
+      "skipped": 0,
+      "tests_run": 10
+    }
+  ],
+  "next_eligible_prompt": 39,
+  "physical_validation": "not_validated",
+  "preservation": {
+    "preferences_release_saved_pairs_exact": true,
+    "strict_vendor_seal": 0
+  },
+  "prompt": 38,
+  "recorded_at_utc": "2026-11-17T01:37:20.667053+00:00",
+  "scope": {
+    "advanced_engine_branches": "BLOCKED on architecture/operating/component/material/experimental data; ordered backlog in docs/gas-turbine-requirements.md",
+    "arithmetic_checks": {
+      "dimensional_absolute": 1e-06,
+      "dimensional_relative": 1e-10,
+      "efficiency_absolute": 1e-12
+    },
+    "engine_family": "gas_turbine",
+    "intended_use": "Learning/reference: verify ideal constant-cp Brayton power-cycle states, heat/work and thermal efficiency.",
+    "method": "gas_turbine.ideal_brayton_constant_cp/1",
+    "monitored_pilot_status": "UNRUN; normal1 required, latest actual flag 2",
+    "physical_validation": "not_validated",
+    "prerequisites_for_selected_math_case": "Explicit constructed constants and ideal assumptions supplied; no experimental maps/material limits required",
+    "prospective_monitored_pilot": {
+      "cases": 1,
+      "concurrency": 1,
+      "disk_reserve_bytes": 536870912,
+      "elapsed_stop_s": 30,
+      "pressure_required": 1,
+      "qualification": "Proposed limits only; no pilot or capacity measurement",
+      "runtime": "Python standard library, no selected engine runtime/API",
+      "sampled_RSS_stop_bytes": 268435456,
+      "workspace_bytes": 8388608
+    },
+    "reference_case": "benchmarks/engine-analysis/ideal-brayton-reference.json",
+    "reference_expected_source": "gas-turbine-proposal-01.json",
+    "reference_input_sha256": "51d28ba65c1271a54508e641a88d5fb9befb812801376791093984244186617f",
+    "reference_kind": "constructed analytic verification of MIT equations, not published experimental data",
+    "reference_math_and_public_CLI": "10focused tests PASS per runtime; lightweight mathematical tests, not monitored engine worker",
+    "schema_version": 1,
+    "selection_authority": "User delegated remaining choices; assistant-selected learning/reference scope",
+    "source_sha256": {
+      "scripts/check_gas_turbine.py": "ed122c3c2c264eea672556562e230bcdc4245c31b5620228f78e23ab7116bf9b",
+      "src/aeroworkbench/domain/engine_requirements.py": "25833bc0b6e0963a089009dd3c77332c12ad447dab2f2c9d63c0b22b50c99b16",
+      "src/aeroworkbench/domain/gas_turbine.py": "ea69231b789ca19ebc806af188296f150c5f137bfdf75af1e4a64b941689f712",
+      "src/aeroworkbench/domain/manifest.py": "decbe4a154f4e61c0211bd944b69f1a9d66192031661d9f5303259688b4c018d",
+      "src/aeroworkbench/domain/validation.py": "80681f05f6e1895f44b109cecaa09f6ce16757733fffeb3ed17bfe825e2adca8"
+    },
+    "status": "SELECTED_REQUIREMENTS_AND_CONTRACT"
+  },
+  "selection_authority": "User selected gas turbine then explicitly delegated remaining choices",
+  "static": {
+    "grammar": "Python3.10",
+    "macros": 38,
+    "python_files": 264,
+    "ruff_format": "PASS",
+    "ruff_lint": "PASS"
+  },
+  "status": "PASS"
+}

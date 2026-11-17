@@ -133,7 +133,8 @@ creation/edit/save/reopen/export and exploded inspection. Engine family
 was unresolved at display acceptance; the user subsequently selected gas turbine
 for the requirements branch. Operating performance is not specified.
 The [engine-analysis requirements gate](docs/engine-analysis-requirements.md)
-keeps dependent physics blocked on the remaining intended-use input;
-its independent input interface produces no engine predictions.
+selects educational ideal-Brayton reference algebra under the user's delegation.
+Its typed mathematical model has passing reference/refusal checks; dependent
+real-engine physics remains blocked on actual component/operating/material data.
 See [scope](docs/product-scope.md), [architecture](docs/adr/0001-host-boundaries.md),
 [decisions](docs/decisions.md) and [working rules](AGENTS.md).

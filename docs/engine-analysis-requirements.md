@@ -1,17 +1,17 @@
 # Engine analysis requirements gate
 
-Prompt38: **BLOCKED on the user's intended use**. The user selected **gas turbine**
-on2026-11-17. Prompt37's
+Prompt38: **PASS for the selected requirements/contract scope**. The user selected
+**gas turbine**, then delegated remaining choices on2026-11-17. Select an educational
+ideal constant-cp Brayton power-cycle reference. Prompt37's
 editable static display and digital print export pass. They supply no operating
-engine data. No first analysis or validated reference case has been selected.
-The focused intended-use question is pending; silence does not select an option.
-Only independent requirements/interface work proceeds. The gas-turbine reference
-proposal and ordered data gates are in [branch requirements](gas-turbine-requirements.md).
+engine data. The actual delegation, first analysis, constructed mathematical
+reference, typed contracts, prospective budget and ordered data gates are in
+[branch requirements](gas-turbine-requirements.md). Real-engine physics remains
+BLOCKED where required component/operating/material/validation data is absent.
 
-The actual family/use/provenance record is
+The actual family/use/delegation-provenance record is
 [selection.json](../benchmarks/engine-analysis/selection.json). The earlier all-null
-snapshot remains under history. Intended use must also state the question the
-first analysis should answer. The gas-turbine choice supplies no particular
+snapshots remain under history. The gas-turbine choice supplies no particular
 architecture, operating point or measured component data.
 
 ## Current capability and interface
@@ -105,9 +105,10 @@ pass separate preservation checks. See
 [actual requirement report](evidence/prompt38-selection-report.json) and
 [preservation](evidence/prompt38-independent-preservation.json).
 
-These checks support only the independent requirements interface. Prompt38's
-family/method/reference/data gate remains BLOCKED; no full regression matrix,
-native engine integration or physical check is claimed by this task.
+Those earlier checks supported only the independent selection interface; their
+then-BLOCKED status is historical. The later delegated scope adds the implemented
+ideal-cycle contract and10focused checks per runtime. No new full regression
+matrix, native engine integration or physical check is claimed by this task.
 
 After the actual gas-turbine choice, eight focused tests pass again per runtime
 and the public report lists only intended_use as missing. The field-specific

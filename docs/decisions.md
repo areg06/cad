@@ -1827,3 +1827,23 @@ enable a real-engine model. Current accepted adapters remain outside engine
 physics validation. Update present project summaries, leaving historical display
 acceptance/models/archives exact. Prompt38 remains BLOCKED only on its remaining
 required selection and subsequent scope;39 remains pending.
+
+
+## 2026-11-17 - Use delegated choices for the educational gas-turbine scope
+
+The user explicitly says "choose this things yourself". Choose learning/reference
+use and an ideal constant-cp Brayton power cycle under that delegation, preserving
+the original gas-turbine answer and earlier incomplete snapshots. This supplies
+the missing scope choice without inventing engine operating data or user words.
+
+Accept38's requirements/contract gate after typed mathematical input/output
+validation and the constructed exact-reference/public CLI checks pass. The model
+implements ideal algebra only. Its states are not aircraft engine stations and its
+synthetic constants are not material/hardware limits. Keep the resource pilot
+prospective/unrun at warning2, and advanced data-dependent engine branches BLOCKED.
+No real-engine worker or operating/physical qualification is established.
+
+Page44 explicitly makes39 independent of38, with36 as prerequisite. Earlier
+blanket wording holding39 was an overly restrictive interpretation; correct the
+current dependency without rewriting historical observations. Continue39 after
+this bounded gate, and resolve future routine choices autonomously within scope.

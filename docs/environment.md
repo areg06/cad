@@ -384,3 +384,12 @@ Eight focused checks pass again in each selected Python runtime, one import chec
 and3-file grammar/Ruff checks pass, and final exact source/preferences/release/
 saved-pair checks plus strict vendor seal0 pass. No engine calculation or native
 host/solver runs. See [gas-turbine requirements](gas-turbine-requirements.md).
+
+The user subsequently delegates scope choices. The selected educational ideal
+Brayton model uses only Python's standard library; no dependency/runtime change.
+Ten mathematical tests pass per developer/embedded/worker runtime, with one import
+boundary and264Python/38macros static checks. These include a bounded CLI child
+inside the portable tests, not an accepted monitored engine job. The separately
+registered normal1 pilot remains unrun at actualwarning2. Final exact original
+preferences/release/saved-pair checks and strict vendor seal0 pass. No production
+engine-worker capacity or physical/operating validity is inferred.
