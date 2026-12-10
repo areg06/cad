@@ -1,0 +1,64 @@
+{
+  "id": "05_INTERMEDIATE_WHEEL_156_LH",
+  "kind": "gear",
+  "valid": true,
+  "closed": true,
+  "solids": 1,
+  "volume_mm3": 394828.50119076273,
+  "dimensions_mm": [
+    163.6580550620752,
+    163.65805654336015,
+    70.95000010000004
+  ],
+  "print_pose": {
+    "origin": [
+      81.82902585050995,
+      81.82902757799876,
+      -20.99999989999996
+    ],
+    "quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "stl_sha256": "787d472f29cb01db8874e853d3774f4f20425bf794d7fd022d804d4f10606b7a",
+  "brep_sha256": "33d009080bd4843e4a5f10aab5cb68e8fb913e04b50e84f101ca0f5c698ffd21",
+  "mesh": {
+    "facets": 66836,
+    "vertices": 33410,
+    "bounds_mm": [
+      [
+        0.00011119381088064983,
+        0.00011297939636278898,
+        1.0000002248489182e-07
+      ],
+      [
+        163.65794372558594,
+        163.65794372558594,
+        70.94999694824219
+      ]
+    ],
+    "dimensions_mm": [
+      163.65783253177506,
+      163.65783074618957,
+      70.94999684824217
+    ],
+    "degenerate_triangles": 0,
+    "duplicate_triangles": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "components": 1,
+    "signed_volumes_mm3": [
+      394811.6155685894
+    ],
+    "expected_components": 1,
+    "passed": true,
+    "bounds_tolerance_mm": 0.16,
+    "exact_coordinate_welding": true,
+    "self_intersection_checked": false,
+    "volume_error_mm3": -16.88562217290746
+  }
+}

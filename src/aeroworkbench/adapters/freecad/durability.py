@@ -22,10 +22,11 @@ from .host import ensure_main_thread
 def register_proxy_types():
     """Load only this addon's known lightweight proxy modules before restore."""
     from .datum import DatumProxy
+    from .engine_schematic import EngineProxy
     from .recipes import RecipeProxy
     from .wing import WingProxy
 
-    return ProjectProxy, WingProxy, DatumProxy, RecipeProxy
+    return ProjectProxy, WingProxy, DatumProxy, RecipeProxy, EngineProxy
 
 
 class ProjectProxy:

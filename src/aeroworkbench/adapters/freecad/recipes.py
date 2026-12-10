@@ -294,8 +294,14 @@ def _sleeve(doc, owned, parameters, recipe, *, axis="z"):
     return result
 
 
-def create_recipe_object(doc, component):
+def create_recipe_object(doc, component, *, check_cancelled=lambda: None):
     ensure_main_thread()
+    from aeroworkbench.domain.cfm56 import CFM56Recipe
+
+    if isinstance(component.recipe, CFM56Recipe):
+        from .engine_schematic import create_engine_object
+
+        return create_engine_object(doc, component, check_cancelled)
     obj = doc.addObject("Part::FeaturePython", "RecipePart")
     for kind, name in (
         ("App::PropertyString", "StableId"),
@@ -336,6 +342,12 @@ def _hide(owned):
 
 def update_recipe_object(obj, component):
     ensure_main_thread()
+    from aeroworkbench.domain.cfm56 import CFM56Recipe
+
+    if isinstance(component.recipe, CFM56Recipe):
+        from .engine_schematic import update_engine_object
+
+        return update_engine_object(obj, component)
     if (
         not isinstance(getattr(obj, "Proxy", None), RecipeProxy)
         or obj.StableId != component.id
@@ -361,6 +373,12 @@ def update_recipe_object(obj, component):
 
 
 def validate_recipe(obj, component):
+    from aeroworkbench.domain.cfm56 import CFM56Recipe
+
+    if isinstance(component.recipe, CFM56Recipe):
+        from .engine_schematic import validate_engine
+
+        return validate_engine(obj, component)
     if (
         not isinstance(getattr(obj, "Proxy", None), RecipeProxy)
         or component_from_object(obj) != component

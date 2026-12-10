@@ -1,0 +1,39 @@
+"""Open with editable feature proxies available; no automatic model rebuilding."""
+
+import sys
+from pathlib import Path
+
+import FreeCADGui as Gui
+
+import FreeCAD as App
+
+project = Path(__file__).resolve().parent
+sources = project / "python"
+if not sources.is_dir():
+    sources = project.parents[1] / "src"
+sys.path.insert(0, str(sources))
+model = project / "model/Two-stage-gearbox.FCStd"
+if not model.is_file():
+    raise ValueError("Native build has not completed; see evidence and README")
+doc = App.openDocument(str(model))
+parts = doc.GearboxAssembly.PhysicalParts
+for obj in doc.Objects:
+    if hasattr(obj, "Shape") and obj.ViewObject is not None:
+        obj.ViewObject.Visibility = obj in parts
+for obj in parts:
+    obj.ViewObject.Proxy = 0
+    obj.ViewObject.ShapeColor = (
+        (0.76, 0.57, 0.22)
+        if obj.Name.startswith("G")
+        else (0.52, 0.62, 0.73)
+        if obj.Name.startswith("Shaft")
+        else (0.68, 0.74, 0.78)
+        if obj.Name.startswith("Bearing")
+        else (0.72, 0.40, 0.27)
+        if obj.Name.startswith("Internal")
+        else (0.36, 0.48, 0.54)
+    )
+doc.HousingFront.Visibility = False
+doc.HousingTop.Visibility = False
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()

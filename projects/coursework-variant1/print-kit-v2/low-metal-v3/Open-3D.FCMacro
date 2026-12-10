@@ -1,0 +1,9 @@
+"""Open the adjacent revision3 assembly in the established modern workspace."""
+import sys
+from pathlib import Path
+
+source = Path('/Users/aregkhachatryan/Desktop/CAD')
+sys.path.insert(0, str(source / 'src'))
+folder = Path(__file__).resolve().parent
+from aeroworkbench.adapters.freecad.coursework_motion import show
+mechanism_controls = show(folder / 'Variant1-assembly.FCStd')

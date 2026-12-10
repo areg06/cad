@@ -1,0 +1,14 @@
+{
+  "kind": "live CUA observation",
+  "host_pid": 31002,
+  "prelaunch": "Selected FreeCAD host absent; launcher enforces memory pressure level 1 and succeeded.",
+  "visual": "Actual CUA screenshots at 0 and 88.5 degrees show open purple V-shaped CDE without C-E bar. D pivot appears stationary between frames while both arms move together; visual observation is approximate.",
+  "controls": "Panel identifies 2 BC and 3 CDE and states fixed D and rigid 50-degree V. The model tree was not available in the inspected accessibility view.",
+  "animation": "Start changed to Pause; angle advanced from 0 to 8.8 degrees. Paused at 88.5 degrees with slider travel 15.95 mm. Reset returned angle and slider travel to 0, with Start animation available.",
+  "final_state": "Assembled, paused at 0; app left open, no save.",
+  "limitations": [
+    "Live screenshots appeared in tool output and were not archived.",
+    "Visual comparison is not a precise measurement of pivot motion or rigidity; native API mapping tests are separate evidence.",
+    "No physical printing or assembly was observed."
+  ]
+}

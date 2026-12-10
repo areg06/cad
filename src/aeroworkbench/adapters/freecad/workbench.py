@@ -30,6 +30,8 @@ COMMANDS = (
     "Aero_ShowCFDQuality",
     "Aero_ShowAssembly",
     "Aero_ShowEngineDisplay",
+    "Aero_NewProject",
+    "Aero_CreateCFM56",
 )
 RESOURCES = Path(__file__).with_name("resources")
 
@@ -86,8 +88,18 @@ def _create_recipe(kind):
     from aeroworkbench.commands.editing import CreateRecipe
     from aeroworkbench.domain.recipes import RECIPES, RecipeComponent
 
-    component = RecipeComponent(name=kind.title(), recipe=RECIPES[kind]())
+    component = RecipeComponent(
+        name="A320ceo CFM56-5B · schematic" if kind == "cfm56_5b" else kind.title(),
+        recipe=RECIPES[kind](),
+    )
     _create_geometry(CreateRecipe(component), "AeroWorkbench" + kind.title())
+
+
+def _new_project():
+    from .panel import show_panel
+
+    create_project_document("AeroWorkbenchProject")
+    show_panel("Ready. Open Assistant, connect and describe your model.")
 
 
 def _inspect_selection():
@@ -392,6 +404,18 @@ def register_commands():
             "Edit illustrative non-operating parts; engine family unresolved",
             "panel.svg",
             show_engine_display,
+        ),
+        _Command(
+            "New project",
+            "Start a blank assistant-ready project",
+            "create.svg",
+            _new_project,
+        ),
+        _Command(
+            "A320 engine schematic",
+            "Create an editable CFM56-5B schematic reference",
+            "create.svg",
+            lambda: _create_recipe("cfm56_5b"),
         ),
     )
     existing = set(Gui.listCommands())

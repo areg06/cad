@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "native_acceptance": "PASS native05 currentfix: restored-cache positive/displaced negative, full create/clone/edit/exactUndoRedo/rollback/save/freshreopen/STEP",
+  "live_prompt_create_clone": "PASS gui03: actualtools/visibleaxonometricmodel, exactstableIDsandtransactions recorded",
+  "live_edit_and_permission_undo": "PASS parts-ui-02: exactcloneedit1734.82\u21921700 thenonceapprovedUndo restored1734.82; sourcetransactionmatched",
+  "native_only_demo_file": "model/A320-CFM56-5B-demo.FCStd",
+  "native_file_has_manifest": false,
+  "managed_demo_pair": "model/A320-CFM56-5B-parts.FCStd +matching.awb.json, checksumverified",
+  "historical_preparation": "evidence/preparation.json retained unchanged as initialpreimplementation snapshot; supersededbycurrent native/liveevidence",
+  "evidence_directory": "../../docs/evidence/ui01-engine-assistant01",
+  "current_model": {
+    "source_id": "58d191eb-2c86-4b42-be32-ea7d1ae2de43",
+    "clone_id": "3aaaadc3-103f-49a3-aef5-49d7afd16abb",
+    "revision_number": 2,
+    "fan_diameter_mm": 1734.82
+  },
+  "next": "Requested UI demonstration complete; no numberedpromptafter42; acceptedreleasebytes unchanged",
+  "save_validation_fix": "OCCTV1 roundtrip compares complete geometry without Checked cache state; native05PASS",
+  "parts_navigation": "PASS 2engine roots/366physical parts, picking, visibility, isolate, freshprocessreopen",
+  "exploded_view": "PASS actualseparation, selection, visualReassemble/repeatoffon, active-mode managedSave;506native placements exactlyunchanged"
+}

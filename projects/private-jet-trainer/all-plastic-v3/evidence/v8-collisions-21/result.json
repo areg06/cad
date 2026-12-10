@@ -1,0 +1,40 @@
+{
+  "status": "FAIL",
+  "pid": 58600,
+  "phase": "collisions",
+  "physical_fit": "PENDING",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "batch": 21,
+  "batches": 32,
+  "exact_common_checks": 126,
+  "inherited_unchanged_blade_repeat_pairs": 6,
+  "collisions": [
+    {
+      "a": "TurbineCase-quarter 01",
+      "b": "Rear-display-strap-B",
+      "a_part": "TurbineCase-quarter",
+      "b_part": "Rear-display-strap-B",
+      "volume_mm3": 4.024588380302937
+    }
+  ],
+  "assembled_bounds_mm": [
+    [
+      46.875729360388256,
+      -139.19978798632968,
+      -145.0
+    ],
+    [
+      772.3820073163695,
+      139.19978798632968,
+      139.2
+    ]
+  ],
+  "source_sha256": "c987a5c84618b8372021c709b78afbcc9350c3e012ab9d5beb223de432f0b553",
+  "scope": "nominal static assembly; not continuous rotation, strength or physical fit"
+}

@@ -1,0 +1,37 @@
+TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+Traceback (most recent call last):
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/gearbox.py", line 136, in execute
+    shape = _helical(face, h, twist) if beta else face.extrude(App.Vector(0, 0, h))
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/gearbox.py", line 94, in _helical
+    return Part.makeSolid(Part.makeShell(sides + [face, top]))
+<class 'Part.OCCError'>: TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+Traceback (most recent call last):
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/gearbox.py", line 136, in execute
+    shape = _helical(face, h, twist) if beta else face.extrude(App.Vector(0, 0, h))
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/gearbox.py", line 94, in _helical
+    return Part.makeSolid(Part.makeShell(sides + [face, top]))
+<class 'Part.OCCError'>: TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+G1_Input_37_RHDefinition: TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+G2_Intermediate_156_LHDefinition: TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+Traceback (most recent call last):
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/gearbox.py", line 136, in execute
+    shape = _helical(face, h, twist) if beta else face.extrude(App.Vector(0, 0, h))
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/gearbox.py", line 94, in _helical
+    return Part.makeSolid(Part.makeShell(sides + [face, top]))
+<class 'Part.OCCError'>: TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+Traceback (most recent call last):
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/gearbox.py", line 136, in execute
+    shape = _helical(face, h, twist) if beta else face.extrude(App.Vector(0, 0, h))
+  File "/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/gearbox.py", line 94, in _helical
+    return Part.makeSolid(Part.makeShell(sides + [face, top]))
+<class 'Part.OCCError'>: TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+G1_Input_37_RHDefinition: TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+G2_Intermediate_156_LHDefinition: TopoDS_UnCompatibleShapes: TopoDS_Builder::Add
+GEARBOX create FAIL
+FreeCAD 27.1.0, Libs: 27.1.0devR20261110 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+

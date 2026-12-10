@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "focused_unit_synthetic_tests": 40,
+  "full_suite": "NOT_RERUN",
+  "python310_files": [
+    "scripts/collect_plastic_acceptance.py",
+    "scripts/build_plastic_delivery.py",
+    "scripts/build_institute_plastic.py",
+    "scripts/run_institute_plastic.py",
+    "src/aeroworkbench/domain/institute_plastic.py",
+    "src/aeroworkbench/adapters/freecad/institute_plastic.py",
+    "src/aeroworkbench/adapters/freecad/institute_panel.py",
+    "src/aeroworkbench/adapters/freecad/engine_motion.py",
+    "src/aeroworkbench/adapters/freecad/airflow_view.py",
+    "src/aeroworkbench/adapters/exploded_layout.py",
+    "tests/test_institute_plastic.py",
+    "tests/freecad/institute_plastic.FCMacro",
+    "tmp/all-plastic03/install.FCMacro",
+    "tmp/all-plastic03/verify_gui.FCMacro"
+  ],
+  "ruff": "PASS on11changedsource/testfiles",
+  "archive_all284_entries_match": true,
+  "desktop_copy_matches": true,
+  "independent_saved_xml_native_links": 780,
+  "internal_print_definitions": 138,
+  "actual_saved_quantities_match_print_order": true,
+  "v2_source_and_zip_unchanged": true
+}

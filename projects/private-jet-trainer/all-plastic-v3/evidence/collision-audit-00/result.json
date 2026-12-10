@@ -1,0 +1,21 @@
+{
+  "status": "FAIL",
+  "pid": 57815,
+  "phase": "collisions",
+  "physical_fit": "PENDING",
+  "batch": 0,
+  "batches": 16,
+  "exact_common_checks": 254,
+  "inherited_unchanged_blade_repeat_pairs": 17,
+  "collisions": [
+    {
+      "a": "FanCase-quarter 04",
+      "b": "Front-display-stand-clamp-2 keeper",
+      "a_part": "FanCase-quarter",
+      "b_part": "Keeper6",
+      "volume_mm3": 17.913567000218393
+    }
+  ],
+  "source_sha256": "e0499db14076fdd530a8037727fde3dcb525ef0046f868387b1eb8d4c1bd6220",
+  "scope": "nominal static assembly; not continuous rotation, strength or physical fit"
+}

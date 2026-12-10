@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "kind": "read-only native binding/API probe",
+  "terminal_id": "262586b5-cca1-45ac-83e8-d21ad9dbdf25",
+  "document_name": "AeroWorkbenchProject1",
+  "document_label": "AeroWorkbenchProject1",
+  "filename": "",
+  "version": [
+    "27",
+    "1",
+    "0",
+    "20261110 (Git shallow)",
+    "Unknown",
+    "2026/11/10 23:30:01",
+    "(HEAD detached at e140bd89c)",
+    "e140bd89c38a1822d5584348355489cb5515e33a"
+  ],
+  "objects": [
+    {
+      "name": "AeroProject",
+      "type": "App::FeaturePython"
+    }
+  ],
+  "metadata": "{\n  \"analyses\": [],\n  \"frames\": {\n    \"aircraft\": \"aircraft_frd\",\n    \"cad\": \"cad_flu\"\n  },\n  \"geometry\": {\n    \"components\": [],\n    \"id\": \"f5edb13a-cb1f-4497-9042-be6406751200\",\n    \"number\": 0\n  },\n  \"id\": \"8ed53ab0-9370-495d-9f67-1e78781700b5\",\n  \"name\": \"AeroWorkbenchProject1\",\n  \"schema_version\": 2,\n  \"units\": {\n    \"angle\": \"deg\",\n    \"length\": \"mm\"\n  },\n  \"view\": {\n    \"display_mode\": \"shaded\",\n    \"zoom\": 1.0\n  }\n}\n",
+  "saveCopy_doc": "saveCopy(path: str, /) -> None\n\nSave a copy of the document under a new name to disk.",
+  "mergeProject_doc": "mergeProject(path: str, /) -> None\n\nMerges this document with another project file."
+}

@@ -1,0 +1,72 @@
+{
+  "source_files": [
+    {
+      "path": "src/aeroworkbench/adapters/freecad/coursework_mechanism.py",
+      "old_sha256": "652005a54a9527d45df314f29913ddde7ea6e1095b260ba90e5301ac45527f5b",
+      "new_sha256": "676d4aa4780df5006f0e5ed5d57eca03ec633650a94c162a1a317a6e90bc6bfc"
+    },
+    {
+      "path": "src/aeroworkbench/adapters/freecad/coursework_motion.py",
+      "old_sha256": "672381196dfc17940697746c76b9f28d8f08efcae31d735096c6aaed421326fe",
+      "new_sha256": "94f7f1db573e96421ba9b7e27b29c8498b946ce12b6a6477b629ff77ba83a937"
+    },
+    {
+      "path": "scripts/open_coursework_mechanism.py",
+      "old_sha256": "95444a338458f1ce28075638ae853106e2bd0d780ad313cdf897d213942b85c0",
+      "new_sha256": "a978dfa35aa3de92afd7fc11476df14d63aa369e2ca09b5f5c9d5a71a5bb6f70"
+    }
+  ],
+  "append_records": [
+    "docs/progress.md",
+    "docs/decisions.md"
+  ],
+  "update_context": "projects/coursework-variant1/TERMINAL_HANDOFF.md",
+  "evidence_directory": "docs/evidence/mechanism03",
+  "model": "projects/coursework-variant1/print-kit-v2/low-metal-v3/Variant1-assembly.FCStd",
+  "original_v2_model_preserved": true,
+  "status": "PASS",
+  "kind": "local digital model/source installation",
+  "artifacts": {
+    "01-base-and-guide.3mf": "f98eb6ec5b766019a1161a87beea03f2e3a9a660fc6dea6ddb9e8b13a69c0cce",
+    "01-base-and-guide.step": "d48484168c5424a373b199d5790c491df5c69b409afbc4a37025c83d8acd9571",
+    "02-crank-wheel-AB.3mf": "d10517ef6dfddf6ce9e20bfe4110f1503438e257e34baf7438ee55492eac126c",
+    "02-crank-wheel-AB.step": "4ce8bcaa192a4e5b458e51a045462114922bc98ee62c83546032640c2f9a3da2",
+    "03-connecting-link-BC.3mf": "469a29cca18b881fc2ddb64ed787c6333c5a74e6c976a93d5d1a8658ca07999b",
+    "03-connecting-link-BC.step": "1da8fae0e10733505cdc752e75778008100a9e3bc45ca7f50e28b9e5f1c74046",
+    "04-bell-crank-CDE.3mf": "ab2a0ad16254dc9b16f5c6eba5e9ab472f40a57c1778bee4451b7529c5869685",
+    "04-bell-crank-CDE.step": "1da204d5a64faf54ae6a71625e67ae0438d52a4d453eda7e4cd11abb15f541c0",
+    "05-output-link-EF.3mf": "d00757f30ec6524556d72d09b2d2db8eecb4adcf656be4662d9b5d4e65522312",
+    "05-output-link-EF.step": "18b8f5dbbc88f7175cc4674385a1309f0cbe847832bfb824773c6357b0d9bccd",
+    "06-captive-slider-F.3mf": "ef24f968deccafc41aa38dfb41ba60dbc598c1360a029ecce4d74bd3090a05a9",
+    "06-captive-slider-F.step": "c976359d4e7d9f063e8c229c7e358594f6df85bef4011f070cc99952fec21fc1",
+    "07-removable-guide-stop.3mf": "eac1afe4e1749de6a74ae5ade101020545095db93f9f9dd290f12db8ef4087c0",
+    "07-removable-guide-stop.step": "791ded958d6aebf201079fb6250a921a755fad339646fd973afc4de715dc016c",
+    "08-bushing-long.3mf": "f8ff4173f6d260038aa3697109fb36b538a4f4744eb8dbdd0366106655316c07",
+    "08-bushing-long.step": "78a908a56f0b83a0088bc47de404fe3f9d13dc00d6f5188099ab51c56ae33a0c",
+    "08-bushing-short.3mf": "855161c4b8480b3b8ed79a28cb2deddcac9d57c694137b87ec783549a3f63f53",
+    "08-bushing-short.step": "331be441da2ecc50e25e1d3e26aecad6ca85ebe384d92858c2e563ac2c7b800f",
+    "09-interlink-spacer.3mf": "473b353bfcae639cdabcbad3e25106e912c137e140619fec7c64080b3e2bb1de",
+    "09-interlink-spacer.step": "7d4f2fe6186725c046e97b82f7ca9f9a0a4dd3871f932cc5b48ee5fe2d9b788f",
+    "10-printed-thrust-washer.3mf": "30e7a7f86d50967159d2f64a5cd704eabd9545a2b9c4b520a1e44d6058dd5d50",
+    "10-printed-thrust-washer.step": "fc5ca6ae9a083b94dcc627419af48dc9801786ac6a0132b3338a248b26459453",
+    "11-visible-bearing-collar.3mf": "387cf13df8def6505c1a92f7c2d0d28f923543bf9e6fa29020e386a4099ebfee",
+    "11-visible-bearing-collar.step": "1cad3c07d796205c640bd00d99e620279318dbe3173b2a635d48e5989d1ad62b",
+    "Open-3D.FCMacro": "354c81a9993a8edf5b816796b2a511c2e5cdd299c97e407be66d4c6d9e76910a",
+    "README-hy.md": "92e17d3c0d5e9d524a1c2d0aba1cb2ca4ebbe2c542dcce9612daa1a6e69d70db",
+    "README.md": "3507bda751e9ce7eb01d474ca85081fe2ef3911f5a383ea3b1b2985a7207472f",
+    "TEST-guide-clearance-coupon.3mf": "781584d43c873bb5059caa38e4c083cf618217956c965f92b5549cde8d850c3f",
+    "TEST-guide-clearance-coupon.step": "820708367069976ec0b7709fbc3a42859cb71dbfe770ff84e6add24a609ed8b6",
+    "TEST-latch-fit-coupon.3mf": "376947024fa40e5fc13e167d48c45585d6dc41e4b7654a50309ca0a802e1f3bf",
+    "TEST-latch-fit-coupon.step": "fa28816ac2472a83acbbc66f22525441cfe1a1d3849915c4f5894a3ef0110dcc",
+    "TEST-pivot-clearance-coupon.3mf": "1eccd642e96a5c66f0cd2d65d9a80fceadaa80db66b9de9d2392f0ed650ddb3c",
+    "TEST-pivot-clearance-coupon.step": "4de7dd57ba061bc2caf6c69060db7dbabc1cdf8dd8393c0bebb3f71fe0b406c7",
+    "Variant1-assembly.FCStd": "18ed0c21a3f457da8139ebac08955f0c04fe18f87cc63d8b5e05d99b9dfe6ff0",
+    "Variant1-print-parts.FCStd": "cdc0b4431913d7d0fc47467cf1270b3aa2632871807256b30fc931c866e9259b",
+    "assembly-preview.png": "1a1325887aa1ca507c3511634c56b374d9769a82de61bc8169d7307d1d54966d",
+    "exploded-preview.png": "f8ffab472e43775d22b65f8b8061bc2f893450628c5f7a3f68e345445ee4a4a9"
+  },
+  "original_live_backup_sha256": "3831c283466961f200d03f55aa131c42713f41f4bbe435890f6eb17c70b89103",
+  "physical_fit": "PENDING",
+  "fresh_process_reopen": "UNRUN",
+  "external_UNI_delivery": "revision2 unchanged"
+}

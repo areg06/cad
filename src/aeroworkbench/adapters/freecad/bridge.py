@@ -10,7 +10,14 @@ from aeroworkbench.adapters.local_bridge import (
     LocalServer,
     error_result,
 )
-from aeroworkbench.commands.editing import ApplyEdits, CreateWing, EditWing, Undo
+from aeroworkbench.commands.editing import (
+    ApplyEdits,
+    CreateRecipe,
+    CreateWing,
+    EditRecipe,
+    EditWing,
+    Undo,
+)
 from aeroworkbench.commands.exporting import ExportPart, ExportSettings
 from aeroworkbench.commands.inspection import (
     GetProjectState,
@@ -19,7 +26,9 @@ from aeroworkbench.commands.inspection import (
     ProjectState,
     ValidateGeometry,
 )
+from aeroworkbench.domain.cfm56 import CFM56Recipe
 from aeroworkbench.domain.model import Project, WingComponent, WingParameters
+from aeroworkbench.domain.recipes import RecipeComponent
 from aeroworkbench.domain.validation import fields, new_id, number, stable_id
 
 from .host import ensure_main_thread
@@ -32,6 +41,9 @@ PARAMETER_UNITS = {
     "sweep_deg": "deg",
     "dihedral_deg": "deg",
     "twist_deg": "deg",
+    "length_mm": "mm",
+    "fan_diameter_mm": "mm",
+    "shell_sweep_deg": "deg",
 }
 _controller = None
 
@@ -198,6 +210,70 @@ class NativeCommands:
                     discard_redo=args["discard_redo"],
                     transaction_id=request.id,
                 )
+            elif operation in ("create_engine_schematic", "clone_engine_schematic"):
+                if operation == "create_engine_schematic":
+                    fields(
+                        args,
+                        (
+                            "expected_revision",
+                            "parameters",
+                            "engine_family",
+                            "length_unit",
+                            "angle_unit",
+                            "discard_redo",
+                        ),
+                        "engine schematic arguments",
+                    )
+                    if (
+                        args["engine_family"] != "CFM56-5B"
+                        or args["length_unit"] != "mm"
+                        or args["angle_unit"] != "deg"
+                    ):
+                        raise ValueError(
+                            "Only the CFM56-5B schematic in mm/deg is supported"
+                        )
+                    parameters = fields(
+                        args["parameters"],
+                        CFM56Recipe.__dataclass_fields__,
+                        "engine parameters",
+                    )
+                    component = RecipeComponent(
+                        name="A320ceo CFM56-5B · schematic",
+                        recipe=CFM56Recipe(**parameters),
+                    )
+                else:
+                    fields(
+                        args,
+                        ("expected_revision", "object_id", "discard_redo"),
+                        "engine clone arguments",
+                    )
+                    stable_id(args["object_id"], "engine object")
+                    state = self.dispatcher.execute(
+                        GetProjectState(expected_revision=expected)
+                    )
+                    if state.status != "ok":
+                        return {**base, **state.to_dict(), "command": operation}
+                    original = next(
+                        (c for c in state.data.components if c.id == args["object_id"]),
+                        None,
+                    )
+                    if not isinstance(original, RecipeComponent) or not isinstance(
+                        original.recipe, CFM56Recipe
+                    ):
+                        raise ValueError(
+                            "Clone requires a managed CFM56-5B schematic object"
+                        )
+                    component = replace(
+                        original,
+                        id=new_id(),
+                        name="CFM56-5B schematic · independent copy",
+                    )
+                command = ApplyEdits(
+                    (CreateRecipe(component),),
+                    expected_revision=expected,
+                    discard_redo=args["discard_redo"],
+                    transaction_id=request.id,
+                )
             elif operation == "set_parameter":
                 fields(
                     args,
@@ -236,18 +312,31 @@ class NativeCommands:
                     (c for c in state.data.components if c.id == args["object_id"]),
                     None,
                 )
-                if not isinstance(component, WingComponent):
+                if (
+                    isinstance(component, WingComponent)
+                    and name in WingParameters.__dataclass_fields__
+                    and name != "airfoil"
+                ):
+                    parameters = replace(component.parameters, **{name: value})
+                    action = EditWing(replace(component, parameters=parameters))
+                elif (
+                    isinstance(component, RecipeComponent)
+                    and isinstance(component.recipe, CFM56Recipe)
+                    and name in CFM56Recipe.__dataclass_fields__
+                ):
+                    parameters = replace(component.recipe, **{name: value})
+                    action = EditRecipe(replace(component, recipe=parameters))
+                else:
                     return {
                         **base,
                         **error_result(
                             operation,
                             "unsupported_object_type",
-                            "set_parameter currently supports managed wings",
+                            "Use a declared parameter of this wing or engine schematic",
                         ),
                     }
-                parameters = replace(component.parameters, **{name: value})
                 command = ApplyEdits(
-                    (EditWing(replace(component, parameters=parameters)),),
+                    (action,),
                     expected_revision=expected,
                     discard_redo=args["discard_redo"],
                     transaction_id=request.id,
@@ -285,6 +374,32 @@ class NativeCommands:
                     c.to_dict() for c in result.data.components
                 ]
                 encoded["data"]["units"] = {"length": "mm", "angle": "deg"}
+            if (
+                result.status == "ok"
+                and operation in ("create_engine_schematic", "clone_engine_schematic")
+                and App.GuiUp
+            ):
+                # Geometry is already committed. A view failure must never
+                # encourage replay of the successful creation transaction.
+                try:
+                    import FreeCADGui as Gui
+
+                    view = Gui.activeDocument().activeView()
+                    view.viewAxonometric()
+                    from PySide import QtCore
+
+                    def finish_frame(expected_doc=doc):
+                        if App.ActiveDocument is expected_doc and Gui.activeDocument():
+                            Gui.activeDocument().activeView().fitAll()
+
+                    # Let the committed shape's scene update finish before
+                    # the final fit; never rebuild geometry from this callback.
+                    QtCore.QTimer.singleShot(100, finish_frame)
+                    view.fitAll()
+                    encoded["view_updated"] = True
+                except Exception as exc:
+                    encoded["view_updated"] = False
+                    encoded["view_update_error"] = type(exc).__name__
             if result.status == "ok" and self.turn_scope is not None:
                 # Only this serialized bridge's successful edits advance the
                 # allowed revision. Manual edits never refresh the binding.

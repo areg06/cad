@@ -1,0 +1,209 @@
+"""Display one cached part at a time on the Qt GUI thread, without regeneration."""
+
+import gc
+import hashlib
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+import Part
+from PySide import QtCore, QtWidgets
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["GEARBOX_PART_WORK"])
+sys.path.insert(0, str(root / "src"))
+
+
+class PartsViewer:
+    def __init__(self):
+        from aeroworkbench.adapters.process_metrics import own_process_memory
+        from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+
+        self.memory = own_process_memory
+        self.pressure = memory_pressure_flag
+        self.manifest = json.loads((work / "manifest.json").read_text())
+        self.index = 0
+        self.busy = False
+        self.events = []
+        self.peak_rss = 0
+        self.peak_footprint = 0
+        assert (
+            sys.dont_write_bytecode and sys._awb_bytecode_hook == "assembly_launch_v1"
+        )
+        assert not App.listDocuments(), "Preserve any unexpected startup documents"
+        self.doc = App.newDocument("GearboxParts")
+        self.doc.Label = "Gearbox - one part at a time"
+        self.doc.UndoMode = 0
+        self.part = self.doc.addObject("Part::Feature", "DisplayedPart")
+        self.part.addProperty("App::PropertyString", "OriginalPart", "Source")
+        self.part.addProperty("App::PropertyString", "OriginalAssembly", "Source")
+        self.part.OriginalAssembly = self.manifest["source"]
+        self.dock = QtWidgets.QDockWidget("Gearbox parts", Gui.getMainWindow())
+        widget = QtWidgets.QWidget()
+        layout = QtWidgets.QVBoxLayout(widget)
+        title = QtWidgets.QLabel("GEARBOX / PART BY PART\nPRELIMINARY")
+        layout.addWidget(title)
+        self.label = QtWidgets.QLabel()
+        self.label.setWordWrap(True)
+        layout.addWidget(self.label)
+        self.previous = QtWidgets.QPushButton("Previous part")
+        self.previous.clicked.connect(lambda: self.load(self.index - 1))
+        self.next = QtWidgets.QPushButton("Next part")
+        self.next.clicked.connect(lambda: self.load(self.index + 1))
+        layout.addWidget(self.previous)
+        layout.addWidget(self.next)
+        for text, callback in (
+            ("First shaft", lambda: self.load(0)),
+            ("First gear", lambda: self.load(3)),
+            ("Front view", self.front),
+            ("Isometric view", self.iso),
+        ):
+            button = QtWidgets.QPushButton(text)
+            button.clicked.connect(callback)
+            layout.addWidget(button)
+        layout.addWidget(
+            QtWidgets.QLabel(
+                "One cached solid component loaded.\n"
+                "Use Next/Previous to browse all 17.\nThe source assembly is preserved."
+            )
+        )
+        layout.addStretch()
+        self.dock.setWidget(widget)
+        Gui.getMainWindow().addDockWidget(QtCore.Qt.LeftDockWidgetArea, self.dock)
+        Gui.getMainWindow().showMaximized()
+        Gui.activeDocument().activeView().setCameraType("Orthographic")
+        self.load(0)
+
+    def sample(self):
+        sample = self.memory()
+        self.peak_rss = max(self.peak_rss, sample["rss_bytes"])
+        self.peak_footprint = max(
+            self.peak_footprint, sample["physical_footprint_bytes"] or 0
+        )
+        sample["pressure"] = self.pressure()
+        sample["system_pressure_measured"] = True
+        sample["pressure_source"] = "sysctl kern.memorystatus_vm_pressure_level"
+        if sample["pressure"] not in (1, 2):
+            raise ValueError("Loading stopped: critical or unknown memory pressure")
+        cap = self.manifest["policy"]["gui_soft_stop_bytes"]
+        if max(sample["rss_bytes"], sample["physical_footprint_bytes"] or 0) > cap:
+            raise ValueError("Loading stopped: cached-part viewer memory budget")
+        return sample
+
+    def write(self, status="OPENED", error=None):
+        record = {
+            "status": status,
+            "pid": os.getpid(),
+            "gui_up": bool(App.GuiUp),
+            "bytecode_disabled": sys.dont_write_bytecode,
+            "hook": getattr(sys, "_awb_bytecode_hook", None),
+            "file": self.manifest["source"],
+            "source_sha256": self.manifest["source_sha256"],
+            "part_count_total": 17,
+            "part_count_loaded": int(not self.part.Shape.isNull()),
+            "current_part": self.manifest["parts"][self.index]["name"],
+            "peak_sampled_rss_bytes": self.peak_rss,
+            "peak_sampled_footprint_bytes": self.peak_footprint,
+            "safe_profile": "No Combo/Tree/Property item views",
+            "events": self.events,
+        }
+        if error:
+            record["error"] = error
+        (work / "ready.json").write_text(json.dumps(record, indent=2) + "\n")
+
+    def load(self, index):
+        if self.busy or not 0 <= index < len(self.manifest["parts"]):
+            return
+        self.busy = True
+        self.previous.setEnabled(False)
+        self.next.setEnabled(False)
+        try:
+            before = self.sample()
+            row = self.manifest["parts"][index]
+            data = Path(row["file"]).read_bytes()
+            assert len(data) <= self.manifest["policy"]["per_part_bytes_max"]
+            assert hashlib.sha256(data).hexdigest() == row["sha256"]
+            del data
+            Gui.Selection.clearSelection()
+            self.part.Shape = Part.Shape()
+            gc.collect()
+            shape = Part.Shape()
+            shape.importBrep(row["file"])
+            assert not shape.isNull() and shape.Volume > 0
+            self.part.Shape = shape
+            self.part.Placement = App.Placement(
+                App.Vector(*row["translation"]), App.Rotation(*row["quaternion"])
+            )
+            self.part.Label = row["name"]
+            self.part.OriginalPart = row["name"]
+            self.part.ViewObject.ShapeColor = (
+                (0.76, 0.57, 0.22)
+                if row["name"].startswith("G")
+                else (0.52, 0.62, 0.73)
+            )
+            self.part.ViewObject.DisplayMode = "Flat Lines"
+            self.part.ViewObject.Deviation = 0.4
+            self.part.Visibility = True
+            self.index = index
+            self.doc.recompute()
+            self.label.setText(
+                f"Part {index + 1} of 17\n{row['name']}\n\n"
+                f"{row['bytes'] / 1024:.1f} KB cached BRep"
+            )
+            self.iso()
+            self.events.append(
+                {"part": row["name"], "bytes": row["bytes"], "before": before}
+            )
+            QtCore.QTimer.singleShot(250, self.finished)
+        except BaseException:
+            self.busy = False
+            self.label.setText("Part loading stopped; current view retained.")
+            self.write("BLOCKED", traceback.format_exc())
+
+    def finished(self):
+        try:
+            after = self.sample()
+            self.events[-1]["after"] = after
+            self.busy = False
+            self.previous.setEnabled(self.index > 0)
+            self.next.setEnabled(self.index < 16)
+            self.write()
+        except BaseException:
+            self.busy = False
+            self.label.setText("Further loading stopped at the memory budget.")
+            self.write("BLOCKED", traceback.format_exc())
+
+    def front(self):
+        view = Gui.activeDocument().activeView()
+        view.setCameraOrientation(
+            App.Rotation(
+                App.Vector(1, 0, 0), App.Vector(0, 0, 1), App.Vector(0, -1, 0), "ZXY"
+            ).Q
+        )
+        view.fitAll()
+
+    def iso(self):
+        view = Gui.activeDocument().activeView()
+        view.viewAxonometric()
+        view.fitAll()
+
+
+def start():
+    try:
+        Gui.getMainWindow()._gearbox_parts_viewer = PartsViewer()
+    except BaseException:
+        (work / "ready.json").write_text(
+            json.dumps(
+                {"status": "FAIL", "pid": os.getpid(), "error": traceback.format_exc()},
+                indent=2,
+            )
+            + "\n"
+        )
+
+
+QtCore.QTimer.singleShot(800, start)

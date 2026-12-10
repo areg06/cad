@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "pid": 59117,
+  "phase": "contact",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "model_sha256": "a699be1aa6283b82f79bd9da6cf3555562e14da6e2aeafaeee6a50181bd138ae",
+  "motion_degrees": [
+    7.0,
+    -1.6602564102564104,
+    0.4314052089642641
+  ],
+  "rigid_mounts": "all three shafts and four gears follow exact expression constraints",
+  "contact": {
+    "stage": 1,
+    "angle": 7.0,
+    "common_mm3": 5.288654415559509e-06,
+    "method": "actual BRep clipped to shared bounding box"
+  }
+}

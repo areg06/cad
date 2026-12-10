@@ -1,0 +1,381 @@
+{
+  "overall_status": "PASS digital CAD deliverables; preliminary lecturer review design",
+  "model_sha256": "a699be1aa6283b82f79bd9da6cf3555562e14da6e2aeafaeee6a50181bd138ae",
+  "physical_components": 17,
+  "actual_native_runtime": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "static_geometry": {
+    "kind": "actual native BRep/API checks",
+    "parts": 17,
+    "pairs": [
+      {
+        "a": "Shaft1",
+        "b": "G1_Input_37_RH",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft1",
+        "b": "Bearing1_36306",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft1",
+        "b": "Bearing2_36306",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft1",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft1",
+        "b": "InternalCarrier_PRELIMINARY",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "G2_Intermediate_156_LH",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "G3_Intermediate_33_Spur",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "Bearing3_36307",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "Bearing4_36307",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "HousingTop",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "G4_Output_127_Spur",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "Bearing5_309",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "Bearing6_309",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "HousingTop",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "InternalCarrier_PRELIMINARY",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "G1_Input_37_RH",
+        "b": "HousingMain",
+        "method": "native bounds contained in constructed cavity",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "G2_Intermediate_156_LH",
+        "b": "HousingMain",
+        "method": "native bounds contained in constructed cavity",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "G3_Intermediate_33_Spur",
+        "b": "HousingMain",
+        "method": "native bounds contained in constructed cavity",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "G4_Output_127_Spur",
+        "b": "HousingMain",
+        "method": "native bounds contained in constructed cavity",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing1_36306",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing2_36306",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing2_36306",
+        "b": "InternalCarrier_PRELIMINARY",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing3_36307",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing4_36307",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing4_36307",
+        "b": "HousingTop",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing5_309",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing5_309",
+        "b": "InternalCarrier_PRELIMINARY",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing6_309",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing6_309",
+        "b": "HousingTop",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "HousingMain",
+        "b": "HousingTop",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "HousingMain",
+        "b": "InternalCarrier_PRELIMINARY",
+        "common_mm3": 0.0
+      }
+    ],
+    "static_collisions": [],
+    "center_distances_mm": [
+      200.0,
+      200.0
+    ],
+    "shaft_gap_mm": 5.0,
+    "gear_tip_radial_clearance_mm": [
+      126.4080310880829,
+      5.5,
+      125.40803108808291,
+      5.5
+    ],
+    "bearing_alignment": "PASS",
+    "status": "PASS",
+    "gear_mesh_interference": "Separate contact phase required"
+  },
+  "actual_native_gear_contact": [
+    {
+      "stage": 1,
+      "angle": 0,
+      "common_mm3": 0.0,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "stage": 1,
+      "angle": 1.25,
+      "common_mm3": 3.1168220483478437e-07,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        1.25,
+        -0.296474358974359,
+        0.0770366444579043
+      ]
+    },
+    {
+      "stage": 1,
+      "angle": 3.5,
+      "common_mm3": 4.145787196906739e-06,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        3.5,
+        -0.8301282051282052,
+        0.21570260448213205
+      ]
+    },
+    {
+      "stage": 1,
+      "angle": 7.0,
+      "common_mm3": 5.288654415559509e-06,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        7.0,
+        -1.6602564102564104,
+        0.4314052089642641
+      ]
+    },
+    {
+      "stage": 1,
+      "angle": 90.0,
+      "common_mm3": 9.985952335510978e-06,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        90.0,
+        -21.346153846153847,
+        5.546638400969109
+      ]
+    },
+    {
+      "stage": 1,
+      "angle": 360.0,
+      "common_mm3": 0.0,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        360.0,
+        -85.38461538461539,
+        22.186553603876437
+      ]
+    },
+    {
+      "stage": 2,
+      "angle": 0,
+      "common_mm3": 0.0,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "stage": 2,
+      "angle": 1.25,
+      "common_mm3": 0.0,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        1.25,
+        -0.296474358974359,
+        0.0770366444579043
+      ]
+    },
+    {
+      "stage": 2,
+      "angle": 3.5,
+      "common_mm3": 0.0,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        3.5,
+        -0.8301282051282052,
+        0.21570260448213205
+      ]
+    },
+    {
+      "stage": 2,
+      "angle": 7.0,
+      "common_mm3": 0.0,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        7.0,
+        -1.6602564102564104,
+        0.4314052089642641
+      ]
+    },
+    {
+      "stage": 2,
+      "angle": 90.0,
+      "common_mm3": 0.0,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        90.0,
+        -21.346153846153847,
+        5.546638400969109
+      ]
+    },
+    {
+      "stage": 2,
+      "angle": 360.0,
+      "common_mm3": 0.0,
+      "method": "actual BRep clipped to shared bounding box",
+      "motion_degrees": [
+        360.0,
+        -85.38461538461539,
+        22.186553603876437
+      ]
+    }
+  ],
+  "analytic_tests": 3,
+  "scoped_ruff": "PASS",
+  "standalone_source_edit_recompute": {
+    "status": "PASS",
+    "pid": 77624,
+    "phase": "portable",
+    "host": {
+      "freecad": "27.1.0",
+      "python": "3.13.18",
+      "qt": "6.11.3",
+      "architecture": "arm64",
+      "gui_up": false
+    },
+    "model_sha256": "a699be1aa6283b82f79bd9da6cf3555562e14da6e2aeafaeee6a50181bd138ae",
+    "bundled_module": "/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/python/aeroworkbench/adapters/freecad/gearbox.py",
+    "portable_edit_recompute": "PASS: bundled source, actual gear face-width edit/restore and expression motion",
+    "model_file_unchanged": true
+  },
+  "step": {
+    "status": "PASS",
+    "solids": 95,
+    "volume_relative_error": 4.880331658610104e-08,
+    "max_bounds_error_mm": 8.29345481179189e-11,
+    "volume_relative_tolerance": 1e-07,
+    "volume_absolute_tolerance_mm3": 0.001,
+    "bounds_tolerance_mm": 0.0001,
+    "sha256": "4ab881ab2a8c59395e156e2553a075e99d427320d0fba7b5602a1f1e9e201810",
+    "file_unit": "mm"
+  },
+  "native_GUI": {
+    "cached_part_overview_and_animation": "PASS actual Terra/native preview: evidence/gui-modern01",
+    "full_parametric_graph_GUI_edit": "NOT RUN"
+  },
+  "review_images": "Native CAD tessellation, orthographic depth-buffer rendering",
+  "physical_qualification": "PENDING"
+}

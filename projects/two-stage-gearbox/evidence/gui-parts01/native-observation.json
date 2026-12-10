@@ -1,0 +1,15 @@
+{
+  "method": "Terra CUA native accessibility and screenshots",
+  "registered_bundle": "org.freecad.FreeCAD",
+  "application_path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app",
+  "pid_from_ready_record": 62730,
+  "observations": [
+    "Inventory showed the registered weekly FreeCAD running. Bundle identifier alone was ambiguous; exact application path bound the part viewer.",
+    "Accessibility tree and screenshot showed no standard model tree or property view. A blank Tasks overlay was visible.",
+    "Screenshot showed Shaft1 as a stepped cylindrical shaft, with Part 1 of 17 and one cached solid component indicated.",
+    "Next part changed the accessible label and screenshot to Shaft2, Part 2 of 17; one cached solid component remained indicated.",
+    "First gear changed the label to G1_Input_37_RH, Part 4 of 17; screenshot showed a bored gear with inclined teeth. The gear was partly obscured by the Tasks overlay and cropped at the bottom.",
+    "ready.json reported OPENED, one component, G1_Input_37_RH, peak sampled RSS 484704256 bytes and footprint 660866440 bytes. Pressure values in that record are explicitly marked system_pressure_measured false."
+  ],
+  "limitations": "Visual inspection does not validate tooth geometry or assembly fit. Screenshots were inspected through CUA and not saved as files. The viewer was left open on the input gear."
+}

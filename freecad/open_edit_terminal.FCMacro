@@ -1,0 +1,67 @@
+"""Move the live terminal to a large right pane without restarting jobs."""
+import json
+import os
+from pathlib import Path
+import FreeCADGui as Gui
+from PySide import QtCore
+from aeroworkbench.adapters.freecad.host import ensure_main_thread
+from aeroworkbench.adapters.freecad import terminal_panel
+
+ensure_main_thread()
+window = Gui.getMainWindow()
+panel = terminal_panel._panel
+if panel is None or panel.terminal is None:
+    raise RuntimeError('No existing terminal session; refusing to replace it')
+dock = panel.dock
+before_shell = panel.terminal.value('pid')
+before_foreground = panel.terminal.value('foreground')
+# Rebind only our two existing submission signals, preserving the live shell
+# and Codex session even when this host loaded the earlier LF-based handler.
+old_send = panel.send_line
+panel.line_input.returnPressed.disconnect(old_send)
+panel.send_line_button.clicked.disconnect(old_send)
+def submit_terminal_line():
+    if panel.terminal is not None and panel.terminal.value('pid') > 0:
+        panel.terminal.send(panel.line_input.text()+'\r')
+        panel.line_input.clear()
+panel.send_line = submit_terminal_line
+panel.line_input.returnPressed.connect(panel.send_line)
+panel.send_line_button.clicked.connect(panel.send_line)
+if panel.terminal is not None:
+    panel.terminal.widget.setMinimumHeight(260)
+dock.setFloating(False)
+dock.setMinimumWidth(560)
+window.addDockWidget(QtCore.Qt.RightDockWidgetArea, dock)
+from aeroworkbench.adapters.freecad.workspace import current_workspace
+workspace = current_workspace()
+if workspace is not None:
+    workspace.inspector.setMaximumWidth(max(760, workspace.inspector.maximumWidth()))
+    window.tabifyDockWidget(workspace.inspector, dock)
+window.resizeDocks([dock], [680], QtCore.Qt.Horizontal)
+dock.show()
+dock.raise_()
+if panel.terminal is not None:
+    panel.terminal.widget.setFocus()
+
+def record_terminal_size():
+    if panel.terminal is not None:
+        folder = Path('/Users/aregkhachatryan/Desktop/CAD/docs/evidence/terminal-layout02')
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder/'native-right-layout.json').write_text(json.dumps({
+            'kind': 'native GUI API right layout; no terminal input or job restart',
+            'host_pid': os.getpid(),
+            'right_docked': window.dockWidgetArea(dock) == QtCore.Qt.RightDockWidgetArea,
+            'floating': dock.isFloating(),
+            'dock_width_px': dock.width(),
+            'dock_height_px': dock.height(),
+            'rows': panel.terminal.value('rows'),
+            'columns': panel.terminal.value('columns'),
+            'shell_pid': panel.terminal.value('pid'),
+            'before_shell_pid': before_shell,
+            'same_shell': before_shell == panel.terminal.value('pid'),
+            'foreground_before': before_foreground,
+            'foreground_after': panel.terminal.value('foreground'),
+            'line_submit_byte': 'CR (actual Return)',
+        }, indent=2)+'\n')
+
+QtCore.QTimer.singleShot(500, record_terminal_size)

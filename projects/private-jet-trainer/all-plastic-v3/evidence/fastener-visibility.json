@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "kind": "actual same-project V3 install, native controls and actual Terra CUA observation",
+  "current_observed_project": {
+    "revision": "axial-all-plastic-v3",
+    "parts": 780,
+    "desktop": "accessible/unlocked",
+    "observer": "Terra CUA",
+    "view": "exploded",
+    "fasteners": "many distinct bright magenta pins and keepers visible across the model",
+    "button": "Reassemble",
+    "project_terminal": "present"
+  },
+  "cause": "V2 external purchased screws are listed separately and absent from its assembly geometry; V3 cutaway hides fixed pins/keepers and old exploded preview preserved hidden states.",
+  "implementation": "Explode snapshots visibility, reveals every physical instance and hides aggregate owner; clear/Reassemble and insertion failure restore original visibility. V3 fastener masters use magenta.",
+  "portable_fake_host_tests": {
+    "status": "PASS",
+    "tests": 6,
+    "patterns": [
+      "test_exploded_layout.py",
+      "test_exploded_view.py"
+    ],
+    "new_lifecycle_tests": 3,
+    "full_suite": "NOT_RERUN"
+  },
+  "ruff": "PASS on4changedsource/testfiles",
+  "python310_grammar": "PASS on6changedsource/macrofiles",
+  "live_install": {
+    "status": "PASS",
+    "receipt": "install-project.json",
+    "normal_pressure_at_admission": 1,
+    "project_metadata_and_original_terminal_preserved": true
+  },
+  "v3_native_controls": {
+    "status": "PASS",
+    "receipt": "manual-controls-native.json",
+    "exploded_visible_parts": 780,
+    "exploded_visible_printed_fasteners": 340,
+    "cutaway_hidden_fasteners_restored": 220,
+    "unchanged_shapes_link_targets_placements": true
+  },
+  "v3_native_timer": {
+    "status": "PASS",
+    "receipt": "timer-native.json",
+    "actual_motion_and_air_path_timers": true
+  },
+  "physical_fit_and_retention": "PENDING",
+  "preserved_sha256": {
+    "accepted_v3_source": "bd42290481c99c288ce6216a3e11272e59b3701d6443ac10c2f5b491d66e948b",
+    "v3_supplier_zip": "4e04e84a6f2776ec28da453bd718407cbc668d8bdac1b6a44d5be0dd360ebb65",
+    "v2_accepted_source": "936ee4809aabbc111c4ee74f3312833852f755cd4626317bf50b5ff0705c1a4d",
+    "v2_supplier_zip": "9e11c01242ec2c8b1ff2847db2416e6ffcf3f58764110171a770768f5032d6c5"
+  },
+  "earlier_failures": [
+    "install-blocked-memory-01.json",
+    "manual-controls-failed-casing-01.json",
+    "manual-controls-failed-stage-02.json"
+  ],
+  "recovery": "Refresh both module class and type(actual existing controller); reset table current index before testing Qt currentCellChanged signal."
+}

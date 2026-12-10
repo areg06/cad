@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "pid": 90146,
+  "phase": "step",
+  "rows": [
+    {
+      "id": "13_BUSH_OUTPUT_UPPER",
+      "sha256": "a359a2ff90f4a9c1a077ca1d65a1a1be5dd9df5d0ebd65844e775ef419662a42",
+      "bytes": 6772,
+      "checked": {
+        "fresh_document": true,
+        "dimensions_mm": [
+          58.0,
+          58.0,
+          12.500000199999988
+        ],
+        "volume_mm3": 20390.723102619486,
+        "solid_count": 1,
+        "dimension_tolerance_mm": 0.0001,
+        "volume_relative_tolerance": 1e-07,
+        "volume_absolute_tolerance_mm3": 0.001,
+        "file_schema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'",
+        "file_unit": "mm",
+        "file_unit_verified": true,
+        "native_units_restored": true
+      },
+      "coordinates": "assembly millimetres"
+    }
+  ],
+  "layout_sha256": "c34f45d1e7a6e7afa9b69321b7ea5c0139e918da3c9e7b54449b1f4c658ae8be"
+}

@@ -1,5 +1,11 @@
 # AeroWorkbench
 
+Open `AeroWorkbench.command` for the modern workspace. Browse the
+[workspace map](docs/workspace.md) for code, checks, evidence and local tools,
+or the [project index](projects/README.md) for the current coursework mechanism
+and engine models. The coursework launcher's current default is
+[revision 3 with printed bearings](projects/coursework-variant1/README.md).
+
 Local0.2.2 checkpoint: [final acceptance and limits](docs/releases/final-acceptance.md),
 [package](releases/0.2.2/AeroWorkbench-0.2.2-local.zip),
 [installation](docs/install-macos.md) and [user guide](docs/user-guide.md).

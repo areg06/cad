@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "pid": 57403,
+  "phase": "create",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/gearbox.FCMacro\", line 33, in <module>\n    assert not obj.Shape.isNull(), obj.Name\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: HousingMain\n"
+}

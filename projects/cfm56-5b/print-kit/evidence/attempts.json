@@ -1,0 +1,253 @@
+[
+  {
+    "status": "PASS",
+    "native_launched": true,
+    "error": null,
+    "source_unchanged": true,
+    "run": "native-01",
+    "phases": [
+      {
+        "phase": "bootstrap",
+        "status": "PASS",
+        "elapsed_s": 0.6484587909981201,
+        "error": null
+      },
+      {
+        "phase": "create",
+        "status": "PASS",
+        "elapsed_s": 9.135625250000885,
+        "error": null
+      },
+      {
+        "phase": "reopen",
+        "status": "PASS",
+        "elapsed_s": 0.4330739580000227,
+        "error": null
+      }
+    ]
+  },
+  {
+    "status": "FAIL",
+    "native_launched": false,
+    "error": "Pinned prospective native assembly plan required",
+    "source_unchanged": true,
+    "run": "native-02",
+    "phases": []
+  },
+  {
+    "status": "FAIL",
+    "native_launched": true,
+    "error": "Native phase failed; preserve report and fix in scope",
+    "source_unchanged": true,
+    "run": "native-03",
+    "phases": [
+      {
+        "phase": "bootstrap",
+        "status": "PASS",
+        "elapsed_s": 0.7994000409998989,
+        "error": null
+      },
+      {
+        "phase": "create",
+        "status": "FAIL",
+        "elapsed_s": 11.264298042002338,
+        "error": "Native assembly phase did not complete its checks"
+      }
+    ],
+    "native_errors": [
+      "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_printing.FCMacro\", line 21, in <module>\n    parts,interfaces=build_parts(spec,lambda name:print('BUILD',name,flush=True))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/engine_print_kit.py\", line 113, in build_parts\n    shape = g.stator_quarter(\n        row, station, tip, casing, spec, bearing=row.name in (\"LPC1\", \"HPC1\")\n    )\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/engine_print_geometry.py\", line 258, in stator_quarter\n    return valid_solid(body.removeSplitter())\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/print_geometry.py\", line 27, in valid_solid\n    raise ValueError(\n        \"Derived print part is not one valid positive-volume closed solid\"\n    )\nValueError: Derived print part is not one valid positive-volume closed solid\n"
+    ]
+  },
+  {
+    "status": "FAIL",
+    "native_launched": true,
+    "error": "Native phase failed; preserve report and fix in scope",
+    "source_unchanged": true,
+    "run": "native-04",
+    "phases": [
+      {
+        "phase": "bootstrap",
+        "status": "PASS",
+        "elapsed_s": 0.6521722500001488,
+        "error": null
+      },
+      {
+        "phase": "create",
+        "status": "FAIL",
+        "elapsed_s": 10.933186083999317,
+        "error": "Native assembly phase did not complete its checks"
+      }
+    ],
+    "native_errors": [
+      "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_printing.FCMacro\", line 21, in <module>\n    parts,interfaces=build_parts(spec,lambda name:print('BUILD',name,flush=True))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/engine_print_kit.py\", line 113, in build_parts\n    shape = g.stator_quarter(\n        row, station, tip, casing, spec, bearing=row.name in (\"LPC1\", \"HPC1\")\n    )\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/engine_print_geometry.py\", line 258, in stator_quarter\n    return valid_solid(body.removeSplitter())\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/print_geometry.py\", line 27, in valid_solid\n    raise ValueError(\n        \"Derived print part is not one valid positive-volume closed solid\"\n    )\nValueError: Derived print part is not one valid positive-volume closed solid\n"
+    ]
+  },
+  {
+    "status": "FAIL",
+    "native_launched": true,
+    "error": "Native phase failed; preserve report and fix in scope",
+    "source_unchanged": true,
+    "run": "native-05",
+    "phases": [
+      {
+        "phase": "bootstrap",
+        "status": "PASS",
+        "elapsed_s": 0.5459161250000761,
+        "error": null
+      },
+      {
+        "phase": "create",
+        "status": "FAIL",
+        "elapsed_s": 20.059368917001848,
+        "error": "Native assembly phase did not complete its checks"
+      }
+    ],
+    "native_errors": [
+      "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_printing.FCMacro\", line 30, in <module>\n    preview=App.newDocument('ModularEngineKit');assembly=create_assembly(preview,parts,spec,manifest)\n                                                         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/engine_print_kit.py\", line 199, in create_assembly\n    receipt = doc.addObject(\"App::Feature\", \"AeroPrintManifest\")\nTypeError: Document::addObject: 'App::Feature' is not a document object type\n"
+    ]
+  },
+  {
+    "status": "FAIL",
+    "native_launched": true,
+    "error": "Native phase failed; preserve report and fix in scope",
+    "source_unchanged": true,
+    "run": "native-06",
+    "phases": [
+      {
+        "phase": "bootstrap",
+        "status": "PASS",
+        "elapsed_s": 0.6526831249975658,
+        "error": null
+      },
+      {
+        "phase": "create",
+        "status": "FAIL",
+        "elapsed_s": 120.12488370800202,
+        "error": "Native timeout"
+      }
+    ]
+  },
+  {
+    "status": "FAIL",
+    "native_launched": true,
+    "error": "Native phase failed; preserve report and fix in scope",
+    "source_unchanged": true,
+    "run": "native-07",
+    "phases": [
+      {
+        "phase": "bootstrap",
+        "status": "PASS",
+        "elapsed_s": 0.6811994160016184,
+        "error": null
+      },
+      {
+        "phase": "create",
+        "status": "FAIL",
+        "elapsed_s": 56.04716462500073,
+        "error": "Native assembly phase did not complete its checks"
+      }
+    ],
+    "native_errors": [
+      "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_printing.FCMacro\", line 33, in <module>\n    assert not report['assembly_intersections']['collisions'],report['assembly_intersections']['collisions'][:15]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [{'first': 'LPCCase-quarter 01', 'second': 'LPC2-stator-quarter 01', 'volume_mm3': 0.7092179553542248}, {'first': 'LPCCase-quarter 01', 'second': 'LPC3-stator-quarter 01', 'volume_mm3': 0.7090498933537543}, {'first': 'LPCCase-quarter 01', 'second': 'LPC4-stator-quarter 01', 'volume_mm3': 0.7089055097453221}, {'first': 'LPCCase-quarter 02', 'second': 'LPC2-stator-quarter 02', 'volume_mm3': 0.7092179553542248}, {'first': 'LPCCase-quarter 02', 'second': 'LPC3-stator-quarter 02', 'volume_mm3': 0.7090498933537543}, {'first': 'LPCCase-quarter 02', 'second': 'LPC4-stator-quarter 02', 'volume_mm3': 0.7089055097453221}, {'first': 'LPCCase-quarter 03', 'second': 'LPC2-stator-quarter 03', 'volume_mm3': 0.7092179553542248}, {'first': 'LPCCase-quarter 03', 'second': 'LPC3-stator-quarter 03', 'volume_mm3': 0.7090498933537543}, {'first': 'LPCCase-quarter 03', 'second': 'LPC4-stator-quarter 03', 'volume_mm3': 0.7089055097453221}, {'first': 'LPCCase-quarter 04', 'second': 'LPC2-stator-quarter 04', 'volume_mm3': 0.7092179553542248}, {'first': 'LPCCase-quarter 04', 'second': 'LPC3-stator-quarter 04', 'volume_mm3': 0.7090498933537543}, {'first': 'LPCCase-quarter 04', 'second': 'LPC4-stator-quarter 04', 'volume_mm3': 0.7089055097453221}, {'first': 'HPCCase-quarter 01', 'second': 'HPC1-stator-quarter 01', 'volume_mm3': 0.0472012960694671}, {'first': 'HPCCase-quarter 01', 'second': 'HPC2-stator-quarter 01', 'volume_mm3': 0.04725466298758749}, {'first': 'HPCCase-quarter 01', 'second': 'HPC3-stator-quarter 01', 'volume_mm3': 0.047312690836610306}]\n"
+    ]
+  },
+  {
+    "status": "FAIL",
+    "native_launched": true,
+    "error": "Native phase failed; preserve report and fix in scope",
+    "source_unchanged": true,
+    "run": "native-08",
+    "phases": [
+      {
+        "phase": "bootstrap",
+        "status": "PASS",
+        "elapsed_s": 0.681824041002983,
+        "error": null
+      },
+      {
+        "phase": "create",
+        "status": "FAIL",
+        "elapsed_s": 17.86473316699994,
+        "error": "Native assembly phase did not complete its checks"
+      }
+    ],
+    "native_errors": [
+      "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_printing.FCMacro\", line 21, in <module>\n    parts,interfaces=build_parts(spec,lambda name:print('BUILD',name,flush=True))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/engine_print_kit.py\", line 156, in build_parts\n    g.pulley(spec, 8, 16, 3.6),\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/engine_print_geometry.py\", line 481, in pulley\n    return valid_solid(body.cut(screw).removeSplitter())\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/print_geometry.py\", line 27, in valid_solid\n    raise ValueError(\n        \"Derived print part is not one valid positive-volume closed solid\"\n    )\nValueError: Derived print part is not one valid positive-volume closed solid\n"
+    ]
+  },
+  {
+    "status": "FAIL",
+    "native_launched": true,
+    "error": "Native phase failed; preserve report and fix in scope",
+    "source_unchanged": true,
+    "run": "native-09",
+    "phases": [
+      {
+        "phase": "bootstrap",
+        "status": "PASS",
+        "elapsed_s": 0.46034120799959055,
+        "error": null
+      },
+      {
+        "phase": "create",
+        "status": "FAIL",
+        "elapsed_s": 59.515644499999325,
+        "error": "Native assembly phase did not complete its checks"
+      }
+    ],
+    "native_errors": [
+      "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_printing.FCMacro\", line 33, in <module>\n    assert not report['assembly_intersections']['collisions'],report['assembly_intersections']['collisions'][:15]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [{'first': 'Rear-display-stand 01', 'second': 'TurbineCase-quarter 03', 'volume_mm3': 102.55253307099015}, {'first': 'Rear-display-stand 01', 'second': 'TurbineCase-quarter 04', 'volume_mm3': 102.5525330710081}]\n"
+    ]
+  },
+  {
+    "status": "FAIL",
+    "native_launched": true,
+    "error": "Native phase failed; preserve report and fix in scope",
+    "source_unchanged": true,
+    "run": "native-10",
+    "phases": [
+      {
+        "phase": "bootstrap",
+        "status": "PASS",
+        "elapsed_s": 0.5716275410013623,
+        "error": null
+      },
+      {
+        "phase": "create",
+        "status": "FAIL",
+        "elapsed_s": 60.12243145799948,
+        "error": "Native assembly phase did not complete its checks"
+      }
+    ],
+    "native_errors": [
+      "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_printing.FCMacro\", line 33, in <module>\n    assert not report['assembly_intersections']['collisions'],report['assembly_intersections']['collisions'][:15]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [{'first': 'Rear-display-stand 01', 'second': 'TurbineCase-quarter 03', 'volume_mm3': 1.059375588504536}, {'first': 'Rear-display-stand 01', 'second': 'TurbineCase-quarter 04', 'volume_mm3': 1.0593755885189289}]\n"
+    ]
+  },
+  {
+    "status": "PASS",
+    "native_launched": true,
+    "error": null,
+    "source_unchanged": true,
+    "run": "native-11",
+    "phases": [
+      {
+        "phase": "bootstrap",
+        "status": "PASS",
+        "elapsed_s": 0.5675066659969161,
+        "error": null
+      },
+      {
+        "phase": "create",
+        "status": "PASS",
+        "elapsed_s": 69.61171608400036,
+        "error": null
+      },
+      {
+        "phase": "reopen",
+        "status": "PASS",
+        "elapsed_s": 19.485040291998303,
+        "error": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "phase": "reopen",
+  "pid": 9864,
+  "kind": "actual native CAD/bridge; no manual GUI or operating physics",
+  "checks": [],
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "startup_memory": {
+    "rss_bytes": 94224384,
+    "physical_footprint_bytes": 42697424,
+    "lifetime_peak_rss_bytes": 94191616,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "export_result": {
+    "project_id": "1a46cdad-5ed6-4375-99c3-e391684d236a",
+    "geometry_revision_id": "cfc032a8-1470-428c-bcc2-2d4f04dfb792",
+    "object_id": "03d84544-1f53-46b7-9761-c74119fc2b9d",
+    "path": "/Users/aregkhachatryan/Desktop/CAD/tmp/engine-assistant/native-03/exports/03d84544-1f53-46b7-9761-c74119fc2b9d-79388309-0809-4605-8316-c01b8d573d76.step",
+    "format": "step",
+    "model_length_unit": "mm",
+    "file_units": "mm",
+    "bytes": 3605433,
+    "sha256": "a0dea526311833af3e4886e5a2fcee09745e1c183aebd83cbc68753c352a95b7",
+    "manufacturing_validated": false,
+    "metadata_path": "/Users/aregkhachatryan/Desktop/CAD/tmp/engine-assistant/native-03/exports/.awb-export-records/9f0c2720-a538-4068-842e-f65f21b30514.json",
+    "elapsed_ms": 4289.690083000096,
+    "verification": {
+      "fresh_document": true,
+      "dimensions_mm": [
+        2921.011235955135,
+        1838.9092,
+        1838.9092
+      ],
+      "volume_mm3": 610428990.2290462,
+      "solid_count": 183,
+      "dimension_tolerance_mm": 0.0001,
+      "volume_relative_tolerance": 1e-07,
+      "volume_absolute_tolerance_mm3": 0.001,
+      "file_schema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'",
+      "file_unit": "mm",
+      "file_unit_verified": true,
+      "native_units_restored": true
+    }
+  },
+  "fresh_reopen_and_independent_STEP_solids": 183,
+  "model_memory": {
+    "rss_bytes": 379846656,
+    "physical_footprint_bytes": 120193936,
+    "lifetime_peak_rss_bytes": 386564096,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "TEST-TEETH-G2",
+  "valid_native": true,
+  "closed_native": true,
+  "solid_count": 1,
+  "volume_mm3": 4765.860564197452,
+  "bed_dimensions_mm": [
+    13.658055352794259,
+    36.00000020000001,
+    12.000000200000066
+  ],
+  "canonical_bounds_mm": [
+    [
+      149.9999999,
+      -18.000000100000005,
+      75.99999989999998
+    ],
+    [
+      163.6580552527943,
+      18.00000010000001,
+      88.00000010000002
+    ]
+  ],
+  "canonical_to_bed": {
+    "origin": [
+      -149.9999999,
+      18.000000100000005,
+      -75.99999989999998
+    ],
+    "quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "files": {
+    "stl": {
+      "path": "stl/TEST-TEETH-G2.stl",
+      "sha256": "12da20afc77e5b39c50e0aeb128e47e0566f23bbaca2fa1adfb59429625a90bc",
+      "bytes": 73084,
+      "check": {
+        "facets": 1460,
+        "vertices": 732,
+        "bounds_mm": [
+          [
+            9.999999406318238e-08,
+            1.000000082740371e-07,
+            9.999999406318238e-08
+          ],
+          [
+            13.65791130065918,
+            36.0,
+            12.0
+          ]
+        ],
+        "dimensions_mm": [
+          13.657911200659186,
+          35.99999989999999,
+          11.999999900000006
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          4763.508184879098
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.2,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": -2.352379318356725
+      }
+    },
+    "3mf": {
+      "path": "3mf/TEST-TEETH-G2.3mf",
+      "sha256": "08d2c1244be150ab4681cb537b666678124fcb7ef39454a0852d6e9877504106",
+      "bytes": 16941,
+      "check": {
+        "facets": 1460,
+        "vertices": 732,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            1e-07
+          ],
+          [
+            13.6579,
+            36.0,
+            12.0
+          ]
+        ],
+        "dimensions_mm": [
+          13.6578999,
+          35.9999999,
+          11.9999999
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          4763.506752264702
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.2,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": -2.353811932752251
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+"""Open the cached complete mechanism directly in modern AeroWorkbench."""
+
+import hashlib
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+import Mesh
+from PySide import QtCore
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["GEARBOX_PART_WORK"])
+sys.path.insert(0, str(root / "src"))
+
+
+class MechanismUI:
+    def __init__(self):
+        from aeroworkbench.adapters.process_metrics import own_process_memory
+        from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+
+        self.memory = own_process_memory
+        self.pressure = memory_pressure_flag
+        self.source = json.loads((work / "manifest.json").read_text())
+        self.overview = json.loads(
+            Path(os.environ["GEARBOX_OVERVIEW_MANIFEST"]).read_text()
+        )
+        assert self.source["source_sha256"] == self.overview["source_sha256"]
+        assert (
+            sys.dont_write_bytecode and sys._awb_bytecode_hook == "assembly_launch_v1"
+        )
+        assert not App.listDocuments(), "Preserve unexpected startup documents"
+        self.parts = []
+        self.samples = []
+        self.doc = App.newDocument("GearboxMechanism")
+        self.doc.Label = "Two-stage gearbox - mechanism overview"
+        self.doc.UndoMode = 0
+        Gui.getMainWindow().showMaximized()
+        self.load()
+
+    def sample(self):
+        sample = self.memory()
+        sample["pressure"] = self.pressure()
+        sample["system_pressure_measured"] = True
+        self.samples.append(sample)
+        if sample["pressure"] not in (1, 2):
+            raise ValueError("Critical or unknown memory pressure")
+        if (
+            max(sample["rss_bytes"], sample["physical_footprint_bytes"] or 0)
+            > 768 * 1024 * 1024
+        ):
+            raise ValueError("Cached-view memory budget exceeded")
+        return sample
+
+    def fail(self):
+        (work / "new-ui.json").write_text(
+            json.dumps(
+                {
+                    "status": "FAIL",
+                    "pid": os.getpid(),
+                    "error": traceback.format_exc(),
+                    "samples": self.samples,
+                },
+                indent=2,
+            )
+            + "\n"
+        )
+
+    def load(self):
+        try:
+            self.sample()
+            if len(self.parts) == 17:
+                self.activate()
+                return
+            row = self.overview["parts"][len(self.parts)]
+            path = Path(row["file"])
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"]
+            mesh = Mesh.Mesh(str(path))
+            assert mesh.CountFacets == row["facets"]
+            obj = self.doc.addObject("Mesh::Feature", row["name"])
+            obj.Label = row["name"]
+            obj.Mesh = mesh
+            obj.ViewObject.ShapeColor = (
+                (0.76, 0.57, 0.22)
+                if row["name"].startswith("G")
+                else (0.52, 0.62, 0.73)
+                if row["name"].startswith("Shaft")
+                else (0.72, 0.40, 0.27)
+                if row["name"].startswith("Internal")
+                else (0.48, 0.59, 0.64)
+            )
+            obj.ViewObject.DisplayMode = "Shaded"
+            if row["name"] == "HousingMain":
+                obj.ViewObject.Transparency = 80
+            obj.Visibility = row["default_visible"]
+            self.parts.append(obj)
+            QtCore.QTimer.singleShot(50, self.load)
+        except BaseException:
+            self.fail()
+
+    def activate(self):
+        from aeroworkbench.adapters.freecad.workbench import register_workbench
+        from aeroworkbench.adapters.freecad.workspace import (
+            current_workspace,
+            show_workspace,
+        )
+
+        meta = self.doc.addObject("App::FeaturePython", "GearboxMotionPreview")
+        for key, value in (
+            ("SourceFile", self.source["source"]),
+            ("SourceSHA256", self.source["source_sha256"]),
+            (
+                "ExplodedOffsetsJSON",
+                json.dumps(
+                    json.loads(
+                        (
+                            root / "projects/two-stage-gearbox/evidence/views.json"
+                        ).read_text()
+                    )[-1]["exploded_offsets_mm"]
+                ),
+            ),
+        ):
+            meta.addProperty("App::PropertyString", key, "Preview")
+            setattr(meta, key, value)
+        self.doc.recompute()
+        register_workbench()
+        Gui.activateWorkbench("AeroWorkbench")
+        show_workspace()
+        self.workspace = current_workspace()
+        self.workspace.expanded.add("parts")
+        self.workspace.refresh()
+        self.workspace.feedback(
+            "Lightweight mechanism overview · editable source preserved"
+        )
+        Gui.activeDocument().activeView().setCameraType("Orthographic")
+        self.workspace.view("viewAxonometric")
+        QtCore.QTimer.singleShot(800, self.record)
+
+    def record(self):
+        try:
+            from aeroworkbench.adapters.freecad.workspace_document import (
+                selection_dimensions,
+            )
+
+            self.sample()
+            source = Path(self.source["source"])
+            assert (
+                hashlib.sha256(source.read_bytes()).hexdigest()
+                == self.source["source_sha256"]
+            )
+            assert len(self.workspace.items) == 17
+            dimensions = {obj.Name: selection_dimensions([obj]) for obj in self.parts}
+            assert all(dimensions.values())
+            self.workspace.view("viewAxonometric")
+            Gui.getMainWindow().grab().save(str(work / "new-ui-native-qt.png"))
+            Gui.activeDocument().activeView().saveImage(
+                str(work / "whole-mechanism-native.png"), 1400, 950, "White"
+            )
+            receipt = {
+                "status": "OPENED",
+                "pid": os.getpid(),
+                "workspace_active": self.workspace.active,
+                "header_visible": self.workspace.header.isVisible(),
+                "navigator_visible": self.workspace.navigator.isVisible(),
+                "inspector_visible": self.workspace.inspector.isVisible(),
+                "components": len(self.workspace.items),
+                "component_bounds_mm": dimensions,
+                "source_unchanged": True,
+                "source_sha256": self.source["source_sha256"],
+                "display": "actual cached CAD mesh, complete mechanism cutaway",
+                "samples": self.samples,
+                "images": "native Qt/viewport renders; CUA separate",
+            }
+            (work / "new-ui.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        except BaseException:
+            self.fail()
+
+
+def start():
+    try:
+        Gui.getMainWindow()._gearbox_modern_ui = MechanismUI()
+    except BaseException:
+        (work / "new-ui.json").write_text(
+            json.dumps(
+                {"status": "FAIL", "pid": os.getpid(), "error": traceback.format_exc()},
+                indent=2,
+            )
+            + "\n"
+        )
+
+
+QtCore.QTimer.singleShot(800, start)

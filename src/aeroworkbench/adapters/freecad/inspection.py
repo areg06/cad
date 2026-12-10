@@ -177,9 +177,17 @@ class FreeCADInspection:
 
     def get_project_state(self, request):
         doc, project, index = self._context(request)
+        from .engine_schematic import EngineProxy
+
+        engine_owned = {
+            child.Name
+            for obj in doc.Objects
+            if isinstance(getattr(obj, "Proxy", None), EngineProxy)
+            for child in obj.OwnedFeatures
+        }
         objects, unsupported = [], []
         for obj in doc.Objects:
-            if obj.Name == "AeroProject":
+            if obj.Name == "AeroProject" or obj.Name in engine_owned:
                 continue
             if "StableId" not in obj.PropertiesList:
                 unsupported.append(

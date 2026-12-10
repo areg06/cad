@@ -1,0 +1,2809 @@
+{
+  "status": "FAIL",
+  "kind": "actual resource admission; native only if admitted",
+  "pid": 50589,
+  "native_started": true,
+  "physical_fit": "PENDING",
+  "pressure_before": 1,
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "samples": [
+    {
+      "part": "Fan",
+      "elapsed_s": 0.1082077499886509,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 91422720,
+        "physical_footprint_bytes": 40157904,
+        "lifetime_peak_rss_bytes": 91422720,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Fan-blade",
+      "elapsed_s": 0.32689270899572875,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 203079680,
+        "physical_footprint_bytes": 143131464,
+        "lifetime_peak_rss_bytes": 203079680,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Fan-disc",
+      "elapsed_s": 0.39963629200065043,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 216498176,
+        "physical_footprint_bytes": 155190088,
+        "lifetime_peak_rss_bytes": 216498176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Fan-retainer",
+      "elapsed_s": 0.4151618339965353,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 216514560,
+        "physical_footprint_bytes": 155206472,
+        "lifetime_peak_rss_bytes": 216514560,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Booster",
+      "elapsed_s": 0.41590929200174287,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 216514560,
+        "physical_footprint_bytes": 155206472,
+        "lifetime_peak_rss_bytes": 216514560,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Booster-blade",
+      "elapsed_s": 0.5120808339997893,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 216875008,
+        "physical_footprint_bytes": 155566920,
+        "lifetime_peak_rss_bytes": 216875008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Booster-disc",
+      "elapsed_s": 0.5634468749922235,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 217153536,
+        "physical_footprint_bytes": 155845448,
+        "lifetime_peak_rss_bytes": 217153536,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Booster-retainer",
+      "elapsed_s": 0.5764285839977674,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 217153536,
+        "physical_footprint_bytes": 155845448,
+        "lifetime_peak_rss_bytes": 217153536,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "HPT",
+      "elapsed_s": 0.5771262920025038,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 217153536,
+        "physical_footprint_bytes": 155845448,
+        "lifetime_peak_rss_bytes": 217153536,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "HPT-blade",
+      "elapsed_s": 0.6793840000027558,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 217251840,
+        "physical_footprint_bytes": 155943752,
+        "lifetime_peak_rss_bytes": 217251840,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "HPT-disc",
+      "elapsed_s": 0.7858253339945804,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 226721792,
+        "physical_footprint_bytes": 165413704,
+        "lifetime_peak_rss_bytes": 226721792,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "HPT-retainer",
+      "elapsed_s": 0.8081199589942116,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 226721792,
+        "physical_footprint_bytes": 165413704,
+        "lifetime_peak_rss_bytes": 226721792,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT1",
+      "elapsed_s": 0.8088617499888642,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 226721792,
+        "physical_footprint_bytes": 165413704,
+        "lifetime_peak_rss_bytes": 226721792,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT1-blade",
+      "elapsed_s": 0.9145670419966336,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 227000320,
+        "physical_footprint_bytes": 165692232,
+        "lifetime_peak_rss_bytes": 227000320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT1-disc",
+      "elapsed_s": 1.0219579589902423,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 228212736,
+        "physical_footprint_bytes": 166904648,
+        "lifetime_peak_rss_bytes": 228212736,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT1-retainer",
+      "elapsed_s": 1.0446166249894304,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 228212736,
+        "physical_footprint_bytes": 166904648,
+        "lifetime_peak_rss_bytes": 228212736,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT2",
+      "elapsed_s": 1.0453199589974247,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 228212736,
+        "physical_footprint_bytes": 166904648,
+        "lifetime_peak_rss_bytes": 228212736,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT2-blade",
+      "elapsed_s": 1.1470956249977462,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 228343808,
+        "physical_footprint_bytes": 167035720,
+        "lifetime_peak_rss_bytes": 228343808,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT2-disc",
+      "elapsed_s": 1.2513687089958694,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 229425152,
+        "physical_footprint_bytes": 168117064,
+        "lifetime_peak_rss_bytes": 229425152,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT2-retainer",
+      "elapsed_s": 1.2729050839989213,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 229425152,
+        "physical_footprint_bytes": 168117064,
+        "lifetime_peak_rss_bytes": 229425152,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Centrifugal-impeller",
+      "elapsed_s": 1.61388312499912,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 233193472,
+        "physical_footprint_bytes": 171787080,
+        "lifetime_peak_rss_bytes": 233193472,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LP-shaft-front",
+      "elapsed_s": 1.6722386670007836,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 233324544,
+        "physical_footprint_bytes": 171836232,
+        "lifetime_peak_rss_bytes": 233324544,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LP-shaft-rear",
+      "elapsed_s": 1.6977991669991752,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 233422848,
+        "physical_footprint_bytes": 171934536,
+        "lifetime_peak_rss_bytes": 233422848,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "HP-hollow-shaft",
+      "elapsed_s": 1.7050149169954238,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 233439232,
+        "physical_footprint_bytes": 171950920,
+        "lifetime_peak_rss_bytes": 233439232,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LP-locking-collar",
+      "elapsed_s": 1.716694541988545,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 233570304,
+        "physical_footprint_bytes": 171950920,
+        "lifetime_peak_rss_bytes": 233570304,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "HP-locking-collar",
+      "elapsed_s": 1.7290703749895329,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 233570304,
+        "physical_footprint_bytes": 171950920,
+        "lifetime_peak_rss_bytes": 233570304,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Spinner",
+      "elapsed_s": 1.7440464999963297,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 233603072,
+        "physical_footprint_bytes": 171950920,
+        "lifetime_peak_rss_bytes": 233603072,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Intake-fan-case-half",
+      "elapsed_s": 1.9392659589939285,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 234864640,
+        "physical_footprint_bytes": 172802888,
+        "lifetime_peak_rss_bytes": 234864640,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Compressor-case-half",
+      "elapsed_s": 2.206941124997684,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 235356160,
+        "physical_footprint_bytes": 173294408,
+        "lifetime_peak_rss_bytes": 235356160,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Combustor-case-half",
+      "elapsed_s": 2.4234231669979636,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 235470848,
+        "physical_footprint_bytes": 173409096,
+        "lifetime_peak_rss_bytes": 235470848,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Turbine-exhaust-case-half",
+      "elapsed_s": 2.7030540839914465,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 236339200,
+        "physical_footprint_bytes": 174277448,
+        "lifetime_peak_rss_bytes": 236339200,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Front-LP-bearing-half",
+      "elapsed_s": 2.8433460840024054,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 236863488,
+        "physical_footprint_bytes": 174768968,
+        "lifetime_peak_rss_bytes": 236863488,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Fan-outlet-stator-half",
+      "elapsed_s": 3.6605030419887044,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 239501312,
+        "physical_footprint_bytes": 177406792,
+        "lifetime_peak_rss_bytes": 239501312,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Booster-outlet-stator-half",
+      "elapsed_s": 4.472701374994358,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 240500736,
+        "physical_footprint_bytes": 178406216,
+        "lifetime_peak_rss_bytes": 240500736,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Front-HP-bearing-half",
+      "elapsed_s": 4.620830749991001,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 240533504,
+        "physical_footprint_bytes": 178438984,
+        "lifetime_peak_rss_bytes": 240533504,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Radial-diffuser-half",
+      "elapsed_s": 5.396195458990405,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 241647616,
+        "physical_footprint_bytes": 179553096,
+        "lifetime_peak_rss_bytes": 241647616,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "HPT-nozzle-guide-half",
+      "elapsed_s": 6.1820648339926265,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 242221056,
+        "physical_footprint_bytes": 180126536,
+        "lifetime_peak_rss_bytes": 242221056,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Rear-HP-bearing-half",
+      "elapsed_s": 6.332036541993148,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 242270208,
+        "physical_footprint_bytes": 180175688,
+        "lifetime_peak_rss_bytes": 242270208,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT1-nozzle-guide-half",
+      "elapsed_s": 7.134282792001613,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 242958336,
+        "physical_footprint_bytes": 180863816,
+        "lifetime_peak_rss_bytes": 242958336,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT2-nozzle-guide-half",
+      "elapsed_s": 7.925533458997961,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 243630080,
+        "physical_footprint_bytes": 181535560,
+        "lifetime_peak_rss_bytes": 243630080,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Rear-LP-bearing-half",
+      "elapsed_s": 8.08163912499731,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 243679232,
+        "physical_footprint_bytes": 181584712,
+        "lifetime_peak_rss_bytes": 243679232,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Folded-annular-combustor-half",
+      "elapsed_s": 9.156785874991328,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 245383168,
+        "physical_footprint_bytes": 183239496,
+        "lifetime_peak_rss_bytes": 245383168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Fuel-slinger-demonstrator",
+      "elapsed_s": 9.206817624988616,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 245383168,
+        "physical_footprint_bytes": 183239496,
+        "lifetime_peak_rss_bytes": 245383168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Display-cradle",
+      "elapsed_s": 9.212520791988936,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 245383168,
+        "physical_footprint_bytes": 183239496,
+        "lifetime_peak_rss_bytes": 245383168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Dovetail-test-male",
+      "elapsed_s": 9.24091429199325,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 245383168,
+        "physical_footprint_bytes": 183239496,
+        "lifetime_peak_rss_bytes": 245383168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Dovetail-test-socket-0.3",
+      "elapsed_s": 9.241672292002477,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 245383168,
+        "physical_footprint_bytes": 183239496,
+        "lifetime_peak_rss_bytes": 245383168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Dovetail-test-socket-0.4",
+      "elapsed_s": 9.24263662500016,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 245383168,
+        "physical_footprint_bytes": 183239496,
+        "lifetime_peak_rss_bytes": 245383168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Dovetail-test-socket-0.5",
+      "elapsed_s": 9.243575916989357,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 245383168,
+        "physical_footprint_bytes": 183239496,
+        "lifetime_peak_rss_bytes": 245383168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Shaft-fit-gauge",
+      "elapsed_s": 9.25389766698936,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 245383168,
+        "physical_footprint_bytes": 183239496,
+        "lifetime_peak_rss_bytes": 245383168,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Fan repeated-interface proof",
+      "elapsed_s": 9.255474374993355,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 245399552,
+        "physical_footprint_bytes": 183255880,
+        "lifetime_peak_rss_bytes": 245399552,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "Booster repeated-interface proof",
+      "elapsed_s": 11.805935416996363,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 287440896,
+        "physical_footprint_bytes": 84001632,
+        "lifetime_peak_rss_bytes": 287440896,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "HPT repeated-interface proof",
+      "elapsed_s": 12.103814125002827,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 287440896,
+        "physical_footprint_bytes": 84001632,
+        "lifetime_peak_rss_bytes": 287440896,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT1 repeated-interface proof",
+      "elapsed_s": 12.42572199999995,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 288063488,
+        "physical_footprint_bytes": 84624224,
+        "lifetime_peak_rss_bytes": 288063488,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "LPT2 repeated-interface proof",
+      "elapsed_s": 12.74131829199905,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 288161792,
+        "physical_footprint_bytes": 84722528,
+        "lifetime_peak_rss_bytes": 288161792,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P01-Fan-blade__QTY-16",
+      "elapsed_s": 13.044818750000559,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 288817152,
+        "physical_footprint_bytes": 85181280,
+        "lifetime_peak_rss_bytes": 288817152,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P02-Fan-disc__QTY-01",
+      "elapsed_s": 13.827631166990614,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 338542592,
+        "physical_footprint_bytes": 115164144,
+        "lifetime_peak_rss_bytes": 338542592,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P03-Fan-retainer__QTY-02",
+      "elapsed_s": 13.926771833997918,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 339771392,
+        "physical_footprint_bytes": 116376560,
+        "lifetime_peak_rss_bytes": 339771392,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P04-Booster-blade__QTY-12",
+      "elapsed_s": 13.979513917001896,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 339935232,
+        "physical_footprint_bytes": 116540400,
+        "lifetime_peak_rss_bytes": 340115456,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P05-Booster-disc__QTY-01",
+      "elapsed_s": 14.519500333990436,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 342360064,
+        "physical_footprint_bytes": 118965232,
+        "lifetime_peak_rss_bytes": 342360064,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P06-Booster-retainer__QTY-02",
+      "elapsed_s": 14.605511583999032,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 342949888,
+        "physical_footprint_bytes": 119555056,
+        "lifetime_peak_rss_bytes": 343015424,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P07-HPT-blade__QTY-12",
+      "elapsed_s": 14.658230999993975,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 343146496,
+        "physical_footprint_bytes": 119751664,
+        "lifetime_peak_rss_bytes": 343293952,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P08-HPT-disc__QTY-01",
+      "elapsed_s": 15.196420833992306,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 332382208,
+        "physical_footprint_bytes": 133956592,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P09-HPT-retainer__QTY-02",
+      "elapsed_s": 15.321351166989189,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 329154560,
+        "physical_footprint_bytes": 141657096,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P10-LPT1-blade__QTY-12",
+      "elapsed_s": 15.373675083988928,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 329383936,
+        "physical_footprint_bytes": 141886472,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P11-LPT1-disc__QTY-01",
+      "elapsed_s": 15.92192416699254,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 332087296,
+        "physical_footprint_bytes": 144589832,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P12-LPT1-retainer__QTY-02",
+      "elapsed_s": 16.048068584001157,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 325664768,
+        "physical_footprint_bytes": 149029896,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P13-LPT2-blade__QTY-12",
+      "elapsed_s": 16.100790791999316,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 325779456,
+        "physical_footprint_bytes": 149144584,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P14-LPT2-disc__QTY-01",
+      "elapsed_s": 16.67173729199567,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 328515584,
+        "physical_footprint_bytes": 151897120,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P15-LPT2-retainer__QTY-02",
+      "elapsed_s": 16.799344999992172,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 326107136,
+        "physical_footprint_bytes": 153682976,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P16-Centrifugal-impeller__QTY-01",
+      "elapsed_s": 16.85209895898879,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 326336512,
+        "physical_footprint_bytes": 153912352,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P17-LP-shaft-front__QTY-01",
+      "elapsed_s": 16.995194958988577,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 328122368,
+        "physical_footprint_bytes": 175129656,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P18-LP-shaft-rear__QTY-01",
+      "elapsed_s": 17.035245499995654,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 328286208,
+        "physical_footprint_bytes": 175293496,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P19-HP-hollow-shaft__QTY-01",
+      "elapsed_s": 17.09448854198854,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 328482816,
+        "physical_footprint_bytes": 175490104,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P20-LP-locking-collar__QTY-07",
+      "elapsed_s": 17.115089667000575,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 328581120,
+        "physical_footprint_bytes": 175588408,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P21-HP-locking-collar__QTY-04",
+      "elapsed_s": 17.149885041988455,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 329039872,
+        "physical_footprint_bytes": 176047160,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P22-Spinner__QTY-01",
+      "elapsed_s": 17.187995250002132,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 329318400,
+        "physical_footprint_bytes": 176325688,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P23-Intake-fan-case-half__QTY-02",
+      "elapsed_s": 17.24037587500061,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 329515008,
+        "physical_footprint_bytes": 176505912,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P24-Compressor-case-half__QTY-02",
+      "elapsed_s": 17.402121416991577,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 330285056,
+        "physical_footprint_bytes": 177275960,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P25-Combustor-case-half__QTY-02",
+      "elapsed_s": 17.589069458990707,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 327155712,
+        "physical_footprint_bytes": 179225656,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P26-Turbine-exhaust-case-half__QTY-02",
+      "elapsed_s": 17.77257337499759,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 325402624,
+        "physical_footprint_bytes": 180585528,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P27-Front-LP-bearing-half__QTY-02",
+      "elapsed_s": 17.963866833990323,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 326549504,
+        "physical_footprint_bytes": 181732408,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P28-Fan-outlet-stator-half__QTY-02",
+      "elapsed_s": 18.0035522919934,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 326926336,
+        "physical_footprint_bytes": 182109240,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P29-Booster-outlet-stator-half__QTY-02",
+      "elapsed_s": 18.05550604200107,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 327712768,
+        "physical_footprint_bytes": 182895672,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P30-Front-HP-bearing-half__QTY-02",
+      "elapsed_s": 18.135210708991508,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 328728576,
+        "physical_footprint_bytes": 183911480,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P31-Radial-diffuser-half__QTY-02",
+      "elapsed_s": 18.176199958994403,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 328302592,
+        "physical_footprint_bytes": 184271928,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P32-HPT-nozzle-guide-half__QTY-02",
+      "elapsed_s": 18.266349083991372,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 329482240,
+        "physical_footprint_bytes": 185451576,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P33-Rear-HP-bearing-half__QTY-02",
+      "elapsed_s": 18.35179899999639,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 330579968,
+        "physical_footprint_bytes": 186549304,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P34-LPT1-nozzle-guide-half__QTY-02",
+      "elapsed_s": 18.39168366699596,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 330891264,
+        "physical_footprint_bytes": 186860600,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P35-LPT2-nozzle-guide-half__QTY-02",
+      "elapsed_s": 18.477058042000863,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 327352320,
+        "physical_footprint_bytes": 189776952,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P36-Rear-LP-bearing-half__QTY-02",
+      "elapsed_s": 18.567074541992042,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 328499200,
+        "physical_footprint_bytes": 190923832,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P37-Folded-annular-combustor-half__QTY-02",
+      "elapsed_s": 18.60753120899608,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 328892416,
+        "physical_footprint_bytes": 191317048,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P38-Fuel-slinger-demonstrator__QTY-01",
+      "elapsed_s": 18.99486216699006,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 335970304,
+        "physical_footprint_bytes": 199148600,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P39-Display-cradle__QTY-02",
+      "elapsed_s": 19.038365374988643,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 336134144,
+        "physical_footprint_bytes": 199312440,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P40-Dovetail-test-male__QTY-01",
+      "elapsed_s": 19.046895833991584,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 336265216,
+        "physical_footprint_bytes": 199443512,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P41-Dovetail-test-socket-0.3__QTY-01",
+      "elapsed_s": 19.05084308399819,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 336330752,
+        "physical_footprint_bytes": 199509048,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P42-Dovetail-test-socket-0.4__QTY-01",
+      "elapsed_s": 19.056306041995413,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 336396288,
+        "physical_footprint_bytes": 199574584,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P43-Dovetail-test-socket-0.5__QTY-01",
+      "elapsed_s": 19.061791583997547,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 336461824,
+        "physical_footprint_bytes": 199640120,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "P44-Shaft-fit-gauge__QTY-01",
+      "elapsed_s": 19.067312499988475,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 336527360,
+        "physical_footprint_bytes": 199705656,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "assembly pair checks",
+      "elapsed_s": 19.098882083999342,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 336576512,
+        "physical_footprint_bytes": 199754808,
+        "lifetime_peak_rss_bytes": 343851008,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 1/128",
+      "elapsed_s": 19.54252716699557,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 370933760,
+        "physical_footprint_bytes": 244499512,
+        "lifetime_peak_rss_bytes": 370933760,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 2/128",
+      "elapsed_s": 19.785056209002505,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 371802112,
+        "physical_footprint_bytes": 245367864,
+        "lifetime_peak_rss_bytes": 371802112,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 3/128",
+      "elapsed_s": 20.021777499991003,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 371933184,
+        "physical_footprint_bytes": 245498936,
+        "lifetime_peak_rss_bytes": 371933184,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 4/128",
+      "elapsed_s": 20.40475579199847,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 370016256,
+        "physical_footprint_bytes": 250479672,
+        "lifetime_peak_rss_bytes": 372473856,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 5/128",
+      "elapsed_s": 20.771427583997138,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 371621888,
+        "physical_footprint_bytes": 252085304,
+        "lifetime_peak_rss_bytes": 372473856,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 6/128",
+      "elapsed_s": 21.019933042000048,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 371802112,
+        "physical_footprint_bytes": 252265528,
+        "lifetime_peak_rss_bytes": 372473856,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 7/128",
+      "elapsed_s": 21.264705916997627,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 371965952,
+        "physical_footprint_bytes": 252429368,
+        "lifetime_peak_rss_bytes": 372473856,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 8/128",
+      "elapsed_s": 21.68967295899347,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 372228096,
+        "physical_footprint_bytes": 252691512,
+        "lifetime_peak_rss_bytes": 372473856,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 9/128",
+      "elapsed_s": 22.130384083997342,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 372260864,
+        "physical_footprint_bytes": 252724280,
+        "lifetime_peak_rss_bytes": 372473856,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 10/128",
+      "elapsed_s": 22.37528820899024,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 372604928,
+        "physical_footprint_bytes": 253068344,
+        "lifetime_peak_rss_bytes": 372604928,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 11/128",
+      "elapsed_s": 22.609139041989692,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 372670464,
+        "physical_footprint_bytes": 253133880,
+        "lifetime_peak_rss_bytes": 372670464,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 12/128",
+      "elapsed_s": 22.963942749993294,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 372768768,
+        "physical_footprint_bytes": 253232184,
+        "lifetime_peak_rss_bytes": 372768768,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 13/128",
+      "elapsed_s": 23.328338291990804,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 372342784,
+        "physical_footprint_bytes": 253461560,
+        "lifetime_peak_rss_bytes": 372834304,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 14/128",
+      "elapsed_s": 23.585585583990905,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 372342784,
+        "physical_footprint_bytes": 253461560,
+        "lifetime_peak_rss_bytes": 372834304,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 15/128",
+      "elapsed_s": 23.829884791994118,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 372342784,
+        "physical_footprint_bytes": 253461560,
+        "lifetime_peak_rss_bytes": 372834304,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 16/128",
+      "elapsed_s": 24.26338350000151,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 372342784,
+        "physical_footprint_bytes": 253461560,
+        "lifetime_peak_rss_bytes": 372834304,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 17/128",
+      "elapsed_s": 24.34203849999176,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 374456320,
+        "physical_footprint_bytes": 255558712,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 18/128",
+      "elapsed_s": 24.35488416699809,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 374456320,
+        "physical_footprint_bytes": 255558712,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 19/128",
+      "elapsed_s": 24.367535833996953,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 374456320,
+        "physical_footprint_bytes": 255558712,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 20/128",
+      "elapsed_s": 24.3941607500019,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 374456320,
+        "physical_footprint_bytes": 255558712,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 21/128",
+      "elapsed_s": 24.420440208996297,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 374456320,
+        "physical_footprint_bytes": 255558712,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 22/128",
+      "elapsed_s": 24.446345541990013,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 374456320,
+        "physical_footprint_bytes": 255558712,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 23/128",
+      "elapsed_s": 24.47240649999003,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 374456320,
+        "physical_footprint_bytes": 255558712,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 24/128",
+      "elapsed_s": 24.49741687499045,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 374456320,
+        "physical_footprint_bytes": 255558712,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 25/128",
+      "elapsed_s": 24.52180341699568,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 374456320,
+        "physical_footprint_bytes": 255558712,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 26/128",
+      "elapsed_s": 24.54689291700197,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373620736,
+        "physical_footprint_bytes": 257590328,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 27/128",
+      "elapsed_s": 24.571427167000365,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373620736,
+        "physical_footprint_bytes": 257590328,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 28/128",
+      "elapsed_s": 24.595380416998523,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373620736,
+        "physical_footprint_bytes": 257590328,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 29/128",
+      "elapsed_s": 24.618929249991197,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373620736,
+        "physical_footprint_bytes": 257590328,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 30/128",
+      "elapsed_s": 24.642117208990385,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373620736,
+        "physical_footprint_bytes": 257590328,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 31/128",
+      "elapsed_s": 24.665021541994065,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373620736,
+        "physical_footprint_bytes": 257590328,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 32/128",
+      "elapsed_s": 24.724471833993448,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373653504,
+        "physical_footprint_bytes": 257623096,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 33/128",
+      "elapsed_s": 24.73753020899312,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373653504,
+        "physical_footprint_bytes": 257623096,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 34/128",
+      "elapsed_s": 24.748170459002722,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373653504,
+        "physical_footprint_bytes": 257623096,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 35/128",
+      "elapsed_s": 24.77128983399598,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 36/128",
+      "elapsed_s": 24.794082791995606,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 37/128",
+      "elapsed_s": 24.8166969169979,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 38/128",
+      "elapsed_s": 24.838718375001918,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 39/128",
+      "elapsed_s": 24.860512624989497,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 40/128",
+      "elapsed_s": 24.881964250002056,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 41/128",
+      "elapsed_s": 24.903309542001807,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 42/128",
+      "elapsed_s": 24.924252708995482,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 43/128",
+      "elapsed_s": 24.9447824999952,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 44/128",
+      "elapsed_s": 24.96516100000008,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 45/128",
+      "elapsed_s": 24.984986875002505,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 46/128",
+      "elapsed_s": 25.004553791994113,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 373669888,
+        "physical_footprint_bytes": 257639480,
+        "lifetime_peak_rss_bytes": 374456320,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 47/128",
+      "elapsed_s": 25.113636875001248,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 48/128",
+      "elapsed_s": 25.122209416993428,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 49/128",
+      "elapsed_s": 25.130716916988604,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 50/128",
+      "elapsed_s": 25.14922704199853,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 51/128",
+      "elapsed_s": 25.167879708998953,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 52/128",
+      "elapsed_s": 25.18594816699624,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 53/128",
+      "elapsed_s": 25.203798791990266,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 54/128",
+      "elapsed_s": 25.221154541999567,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 55/128",
+      "elapsed_s": 25.238052166998386,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 56/128",
+      "elapsed_s": 25.255055749992607,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 57/128",
+      "elapsed_s": 25.27147462499852,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 58/128",
+      "elapsed_s": 25.287853499990888,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 59/128",
+      "elapsed_s": 25.303614916992956,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 60/128",
+      "elapsed_s": 25.31916104198899,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 61/128",
+      "elapsed_s": 25.3347067089926,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376176640,
+        "physical_footprint_bytes": 260359224,
+        "lifetime_peak_rss_bytes": 376242176,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 62/128",
+      "elapsed_s": 25.43760237499373,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 63/128",
+      "elapsed_s": 25.446213499992155,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 64/128",
+      "elapsed_s": 25.452408625002136,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 65/128",
+      "elapsed_s": 25.466779041991686,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 66/128",
+      "elapsed_s": 25.480729834001977,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 67/128",
+      "elapsed_s": 25.494355124988942,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 68/128",
+      "elapsed_s": 25.507637499991688,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 69/128",
+      "elapsed_s": 25.52057137498923,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 70/128",
+      "elapsed_s": 25.533981166998274,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 71/128",
+      "elapsed_s": 25.547052084002644,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 72/128",
+      "elapsed_s": 25.559638749997248,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 73/128",
+      "elapsed_s": 25.571694958998705,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 74/128",
+      "elapsed_s": 25.58384662499884,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 75/128",
+      "elapsed_s": 25.59534766699653,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 76/128",
+      "elapsed_s": 25.606461958988803,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376291328,
+        "physical_footprint_bytes": 260473912,
+        "lifetime_peak_rss_bytes": 376291328,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 77/128",
+      "elapsed_s": 25.704760041990085,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376406016,
+        "physical_footprint_bytes": 260588600,
+        "lifetime_peak_rss_bytes": 376406016,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 78/128",
+      "elapsed_s": 25.711115999991307,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376406016,
+        "physical_footprint_bytes": 260588600,
+        "lifetime_peak_rss_bytes": 376406016,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 79/128",
+      "elapsed_s": 25.71510658400075,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376406016,
+        "physical_footprint_bytes": 260588600,
+        "lifetime_peak_rss_bytes": 376406016,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 80/128",
+      "elapsed_s": 25.746665041995584,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376750080,
+        "physical_footprint_bytes": 260932664,
+        "lifetime_peak_rss_bytes": 376750080,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 81/128",
+      "elapsed_s": 25.785596292000264,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376963072,
+        "physical_footprint_bytes": 261129272,
+        "lifetime_peak_rss_bytes": 376963072,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 82/128",
+      "elapsed_s": 25.79596354199748,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376963072,
+        "physical_footprint_bytes": 261129272,
+        "lifetime_peak_rss_bytes": 376963072,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 83/128",
+      "elapsed_s": 25.80510516698996,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376963072,
+        "physical_footprint_bytes": 261129272,
+        "lifetime_peak_rss_bytes": 376963072,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 84/128",
+      "elapsed_s": 25.809151666995604,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376963072,
+        "physical_footprint_bytes": 261129272,
+        "lifetime_peak_rss_bytes": 376963072,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 85/128",
+      "elapsed_s": 25.81306320898875,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 376963072,
+        "physical_footprint_bytes": 261129272,
+        "lifetime_peak_rss_bytes": 376963072,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 86/128",
+      "elapsed_s": 25.856428208993748,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377077760,
+        "physical_footprint_bytes": 261243960,
+        "lifetime_peak_rss_bytes": 377077760,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 87/128",
+      "elapsed_s": 25.860296500002733,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377077760,
+        "physical_footprint_bytes": 261243960,
+        "lifetime_peak_rss_bytes": 377077760,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 88/128",
+      "elapsed_s": 25.864090791990748,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377077760,
+        "physical_footprint_bytes": 261243960,
+        "lifetime_peak_rss_bytes": 377077760,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 89/128",
+      "elapsed_s": 25.867813709002803,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377077760,
+        "physical_footprint_bytes": 261243960,
+        "lifetime_peak_rss_bytes": 377077760,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 90/128",
+      "elapsed_s": 25.87147612500121,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377077760,
+        "physical_footprint_bytes": 261243960,
+        "lifetime_peak_rss_bytes": 377077760,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 91/128",
+      "elapsed_s": 25.8751113749895,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377077760,
+        "physical_footprint_bytes": 261243960,
+        "lifetime_peak_rss_bytes": 377077760,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 92/128",
+      "elapsed_s": 25.87882712499413,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377077760,
+        "physical_footprint_bytes": 261243960,
+        "lifetime_peak_rss_bytes": 377077760,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 93/128",
+      "elapsed_s": 25.88246308399539,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377077760,
+        "physical_footprint_bytes": 261243960,
+        "lifetime_peak_rss_bytes": 377077760,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 94/128",
+      "elapsed_s": 25.88598233400262,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377077760,
+        "physical_footprint_bytes": 261243960,
+        "lifetime_peak_rss_bytes": 377077760,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 95/128",
+      "elapsed_s": 25.889544499994372,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377077760,
+        "physical_footprint_bytes": 261243960,
+        "lifetime_peak_rss_bytes": 377077760,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 96/128",
+      "elapsed_s": 25.911392374997376,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377176064,
+        "physical_footprint_bytes": 261342264,
+        "lifetime_peak_rss_bytes": 377176064,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 97/128",
+      "elapsed_s": 25.9405942089943,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377241600,
+        "physical_footprint_bytes": 261407800,
+        "lifetime_peak_rss_bytes": 377241600,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 98/128",
+      "elapsed_s": 25.992931583998143,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377372672,
+        "physical_footprint_bytes": 261522488,
+        "lifetime_peak_rss_bytes": 377372672,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 99/128",
+      "elapsed_s": 26.051765583993983,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377470976,
+        "physical_footprint_bytes": 261620792,
+        "lifetime_peak_rss_bytes": 377470976,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 100/128",
+      "elapsed_s": 26.09095641699969,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377733120,
+        "physical_footprint_bytes": 261882936,
+        "lifetime_peak_rss_bytes": 377733120,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 101/128",
+      "elapsed_s": 26.13736708399665,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 377847808,
+        "physical_footprint_bytes": 261997624,
+        "lifetime_peak_rss_bytes": 377847808,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 102/128",
+      "elapsed_s": 26.18892870900163,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378077184,
+        "physical_footprint_bytes": 262227000,
+        "lifetime_peak_rss_bytes": 378077184,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 103/128",
+      "elapsed_s": 26.253866291997838,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 104/128",
+      "elapsed_s": 26.257239874990773,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 105/128",
+      "elapsed_s": 26.260322041998734,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 106/128",
+      "elapsed_s": 26.263989667000715,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 107/128",
+      "elapsed_s": 26.26759120899078,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 108/128",
+      "elapsed_s": 26.271566833995166,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 109/128",
+      "elapsed_s": 26.275302541995188,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 110/128",
+      "elapsed_s": 26.277669041999616,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 111/128",
+      "elapsed_s": 26.27994624999701,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 112/128",
+      "elapsed_s": 26.283281083990005,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 113/128",
+      "elapsed_s": 26.286397958989255,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 114/128",
+      "elapsed_s": 26.289260708988877,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 115/128",
+      "elapsed_s": 26.29186662498978,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 116/128",
+      "elapsed_s": 26.293332834000466,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 117/128",
+      "elapsed_s": 26.29471841698978,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 118/128",
+      "elapsed_s": 26.29670283399173,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 119/128",
+      "elapsed_s": 26.298457708995556,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 120/128",
+      "elapsed_s": 26.299957333991188,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 121/128",
+      "elapsed_s": 26.30124404199887,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 122/128",
+      "elapsed_s": 26.301830708995112,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 123/128",
+      "elapsed_s": 26.302353916995344,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 124/128",
+      "elapsed_s": 26.302902708994225,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 125/128",
+      "elapsed_s": 26.303278416991816,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 126/128",
+      "elapsed_s": 26.303363083992735,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 127/128",
+      "elapsed_s": 26.303402749996167,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    },
+    {
+      "part": "pair checks 128/128",
+      "elapsed_s": 26.303411374989082,
+      "pressure": 1,
+      "memory": {
+        "rss_bytes": 378322944,
+        "physical_footprint_bytes": 262472760,
+        "lifetime_peak_rss_bytes": 378322944,
+        "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+        "system_pressure_measured": false
+      }
+    }
+  ],
+  "repeated_interface_proofs": [
+    {
+      "row": "Fan",
+      "hub_blade_mm3": 0.0,
+      "adjacent_blade_mm3": 0.0,
+      "outside_two_pitch_sector_mm3": 0.0,
+      "front_retainer_blade_mm3": 0.0,
+      "rear_retainer_blade_mm3": 0.0
+    },
+    {
+      "row": "Booster",
+      "hub_blade_mm3": 0.0,
+      "adjacent_blade_mm3": 0.0,
+      "outside_two_pitch_sector_mm3": 0.0,
+      "front_retainer_blade_mm3": 0.0,
+      "rear_retainer_blade_mm3": 0.0
+    },
+    {
+      "row": "HPT",
+      "hub_blade_mm3": 0.0,
+      "adjacent_blade_mm3": 0.0,
+      "outside_two_pitch_sector_mm3": 0.0,
+      "front_retainer_blade_mm3": 0.0,
+      "rear_retainer_blade_mm3": 0.0
+    },
+    {
+      "row": "LPT1",
+      "hub_blade_mm3": 0.0,
+      "adjacent_blade_mm3": 0.0,
+      "outside_two_pitch_sector_mm3": 0.0,
+      "front_retainer_blade_mm3": 0.0,
+      "rear_retainer_blade_mm3": 0.0
+    },
+    {
+      "row": "LPT2",
+      "hub_blade_mm3": 0.0,
+      "adjacent_blade_mm3": 0.0,
+      "outside_two_pitch_sector_mm3": 0.0,
+      "front_retainer_blade_mm3": 0.0,
+      "rear_retainer_blade_mm3": 0.0
+    }
+  ],
+  "collisions": [
+    {
+      "a": "Compressor-case-half 01",
+      "b": "Booster-outlet-stator-half 01",
+      "volume_mm3": 18.41031718543437
+    },
+    {
+      "a": "Compressor-case-half 02",
+      "b": "Booster-outlet-stator-half 02",
+      "volume_mm3": 18.410317185434366
+    }
+  ],
+  "collision_method": {
+    "method": "AABB then construction-derived radial bounds then exact CSG common",
+    "radial_exclusions": 240,
+    "exact_checks": 97,
+    "repeated_interface_exclusions": 272,
+    "intersection_tolerance_mm3": 1e-05
+  },
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/scripts/build_private_jet_kit.py\", line 279, in native\n    raise ValueError(\"Candidate assembly has solid intersections\")\nValueError: Candidate assembly has solid intersections\n",
+  "elapsed_s": 26.321798374992795,
+  "source_hashes": {
+    "scripts/build_private_jet_kit.py": "a0285419f0654fc8d8a6b578267361bd60e93025ac21cc176c99844c67d29cad",
+    "src/aeroworkbench/domain/private_jet_kit.py": "00cc56d755af8b14f09a69173ef6ff1626fb618a0b921b25516f9ad95c8bd394",
+    "src/aeroworkbench/adapters/freecad/private_jet_kit.py": "c30768d6d4b4259a06a22e5349871af768b608f8000144b928ad4b4c3cbf1380"
+  }
+}

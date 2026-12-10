@@ -1,0 +1,73 @@
+{
+  "recorded_at_utc": "2026-11-17T20:18:21.713506+00:00",
+  "status": "FAIL",
+  "scope": "Real in-app assistant +100mm wing edit and exact Undo demonstration; not engine generation",
+  "observer": "Terra Computer Use",
+  "initial_attempt": "CUA user-input interruption; no prompt submitted, no mutation by agent. Root requested one minute of idle window; retried once.",
+  "first_turn": {
+    "get_project_state_before": {
+      "status": "ok",
+      "revision": 1
+    },
+    "measure_before_mm": [
+      200,
+      1000,
+      23.9954
+    ],
+    "set_parameter": {
+      "status": "ok",
+      "parameter": "total_span_mm",
+      "before_mm": 1000,
+      "after_mm": 1100,
+      "transaction_id": "9078bfbf-4a1c-4eff-9b13-f64f53a104f6",
+      "revision_after": 2
+    },
+    "measure_after_mm": [
+      200,
+      1100,
+      23.9954
+    ],
+    "get_project_state_after": {
+      "status": "ok",
+      "revision": 2
+    },
+    "independent_visible_inspector_Y_mm": 1100,
+    "completion": "Send re-enabled/Stop disabled; assistant reports other parameters unchanged and one valid closed solid. Visible changed span held for10s."
+  },
+  "undo": {
+    "status": "BLOCKED",
+    "requested_source_transaction_id": "9078bfbf-4a1c-4eff-9b13-f64f53a104f6",
+    "before_request_confirmed_revision": 2,
+    "before_request_confirmed_span_mm": 1100,
+    "permission_method": "mcpServer/elicitation/request",
+    "visible_permission": "Allow once disabled; Decline enabled",
+    "cause_confirmed_in_source": "approval_response intentionally supports decline only for structured MCP forms",
+    "permission_declined": true,
+    "assistant_completed_after_decline": true,
+    "assistant_reported_undo_not_executed": true,
+    "native_undo_success": false
+  },
+  "pressure_snapshot": 2,
+  "host_memory_snapshot": {
+    "rss_bytes": 220577792,
+    "footprint_bytes": 521750592
+  },
+  "qualification": "Bounded user-directed existing-wing UI operation through supported unchanged tool contract. No guard bypass, new engine, source macro, acceptance-suite pass, saved project or export claimed.",
+  "completed_at_utc": "2026-11-17T20:24:22.511051+00:00",
+  "outcome": "Real span edit PASS; requested assistant Undo unsupported, manual restoration unverified. Do not claim full reversible demo PASS.",
+  "manual_restoration": {
+    "status": "BLOCKED",
+    "performed": false,
+    "reason": "Current view changed before Undo; no verified original wing/span remains available in inspector. Then CUA detected concurrent user input during read-only inspection.",
+    "observed_document_menu": "AeroWorkbenchWing : 1*",
+    "observed_navigator_component_count": 0,
+    "native_object_count": "UNVERIFIED",
+    "current_span_mm": "UNVERIFIED",
+    "assistant_revision_label": "Historical; not used as current state evidence",
+    "read_only_console_query": "UNRUN; user input interrupted View menu action",
+    "cause_of_changed_view_or_geometry": "UNKNOWN",
+    "user_unsaved_document_left_open": true,
+    "saved_or_exported_by_agent": false
+  },
+  "final_pressure_snapshot": 1
+}

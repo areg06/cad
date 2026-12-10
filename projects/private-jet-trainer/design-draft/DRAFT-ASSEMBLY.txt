@@ -1,0 +1,60 @@
+DESIGN DRAFT - CAD GENERATION BLOCKED
+No STL, 3MF, STEP or native model has been generated or validated for this kit.
+Do not send this draft as an instruction to print. It is a design/quote planning list.
+The native run stopped before importing FreeCAD: macOS memory pressure2; normal1 required.
+
+CANDIDATE STUDENT ASSEMBLY SEQUENCE
+
+01  Inspect the released files
+This is a candidate sequence. Start only after a validated geometry package replaces the draft. Match every bag to its P number and quantity. The engine is a teaching model for hand turning only.
+
+02  Prove the fits first
+Print P40-P44 test pieces plus P17 LP front shaft and P19 HP hollow shaft. Check the 0.4 mm dovetail socket and shaft gauge without forcing. If 0.3 or 0.5 mm is preferred, regenerate and validate the matching geometry; do not scale individual parts.
+
+03  Build five independent rotor rows
+For each row, slide individual blade roots axially into its disc. Fit one retainer ring each side. Fit three M3 screws and nuts. Fan: 16 blades and M3 x 25. Booster, HPT, LPT1, LPT2: 12 blades each and M3 x 16. Remove support from slots and holes; do not glue roots.
+
+04  Join the LP shaft
+Insert P17's D spigot into P18's socket. Align the transverse hole at x102 mm. Fit one M3 x 12 screw and nut. Slide the HP hollow shaft over the rear of the LP shaft before fitting the rear LP rotors. Check that the shafts turn independently.
+
+05  Make the HP spool
+Slide the centrifugal impeller onto the 18 mm D shaft. Add its two collars. Place the separate fuel-slinger teaching ring behind the diffuser position. Fit the HPT rotor and two more collars. Lock the four collars with captured nuts and M3 x 6 grub screws; the slinger uses M3 x 10.
+
+06  Position the LP rotors
+Fit fan, booster, LPT1 and LPT2 to the 8 mm D shaft. Nominal disc centre stations are 35, 80, 248 and 278 mm from the intake plane. Use seven LP collars: one behind the fan and two around each other LP rotor. Spinner provides the fan's front stop. Clamp with nuts and M3 x 6 grub screws.
+
+07  Build the stationary core around the spools
+Seat lower bearing/stator halves in the lower case grooves. Add the two combustor halves around the central spool and seat both support lips. Locate the rotor assembly in its plain-bearing halves. Fit upper bearing/stator halves; align their outer keys with the case notches. Keep rotating blades clear of stationary vanes.
+
+08  Close the modular case
+Fit the corresponding upper case halves. Each of four modules uses four M3 x 12 screws along its long seams (16 total). Each of three axial module joints uses four M3 x 12 screws (12 total). Use nuts, tighten lightly and cross-check the halves and shaft clearances before final seating.
+
+09  Finish the student model
+Fit the separate spinner with its M3 x 10 screw and captured nut. Rest the completed engine on two display cradles. No glue is specified. Remove a top case half during a lesson to expose the independently assembled internal parts; keep its screws with its labelled bag.
+
+10  Demonstrate and disassemble
+Turn the fan slowly by hand: fan, booster and both LP turbines should move together. Turn the HP rotor separately: impeller, slinger and HPT should move together. Stop if parts rub. Follow the reverse assembly order for disassembly. No operating speed, airflow, power or heat demonstration is validated.
+
+ARCHITECTURE AND TEACHING ADAPTATIONS
+
+Fan and booster split into blades/discs for student assembly; production FJ44 integrated fan/compressor construction is not reproduced.
+Blade counts, sections, attachment dimensions, case splits, clearances, plain bearings, shaft joint and cradle are original kit choices.
+Impeller vanes and stator half-ring vanes remain integral, like separate subassemblies, rather than a single fused engine.
+Accessories, seals, lubrication, fuel metering, cooling and controls omitted.
+
+REFERENCES
+EASA IM.E.016 issue 13, section III.2, PDF page 8
+https://www.easa.europa.eu/sites/default/files/dfu/TCDS%20IM%20E%20016%20%20issue%2013_210721.pdf
+FJ44-1A: one fan, one axial compressor, one centrifugal compressor, one HP turbine and two LP turbine stages; two concentric spools.
+
+Smithsonian National Air and Space Museum, Williams FJ44
+https://airandspace.si.edu/collection-objects/williams-fj44-turbofan-engine/nasm_A20070018001
+Business-jet context; integrated fan/compressor construction. The detachable fan/booster in this kit are teaching adaptations.
+
+NASA CR-2003-212466, baseline engine description
+https://ntrs.nasa.gov/citations/20030068101
+Radial/folded combustor and rotating fuel slinger reference; no production contour, performance or service procedure reproduced.
+
+Prusa PETG material guidance
+https://help.prusa3d.com/article/petg_2059
+Starting material guidance only; physical fits remain unmeasured.

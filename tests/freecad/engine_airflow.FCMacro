@@ -1,0 +1,108 @@
+"""Actual native sections, scene overlay/Qt timer and unchanged CAD persistence."""
+import json,math,os,sys,traceback
+from pathlib import Path
+import FreeCAD as App
+root=Path(os.environ['AWB_SOURCE_ROOT']);sys.path.insert(0,str(root/'src'))
+work=Path(os.environ['AWB_WORK_DIR']);phase=os.environ['AWB_PHASE']
+if App.GuiUp:(work/'host.pid').write_text(str(os.getpid()))
+report={'status':'FAIL','phase':phase,'pid':os.getpid(),'kind':'native BRep/scene/Qt API; paths illustrative; CFD not run'}
+
+def stage(name):
+ with (work/'stage.txt').open('a')as f:f.write(name+'\n')
+def placements(doc):return{o.Name:list(o.Placement.toMatrix().A)for o in doc.Objects if hasattr(o,'Placement')}
+def finish(error=None):
+ if error:report['error']=error
+ else:report['status']='PASS'
+ (work/(phase+'-result.json')).write_text(json.dumps(report,indent=2)+'\n')
+ for name in list(App.listDocuments()):App.closeDocument(name)
+ if App.GuiUp:
+  from PySide import QtCore
+  QtCore.QCoreApplication.quit()
+
+if not App.GuiUp:
+ try:
+  old=json.loads((work/'baseline-model.json').read_text());doc=App.openDocument(str(work/'airflow-save.FCStd'))
+  actual=placements(doc);assert actual.keys()==old['placements'].keys()
+  biggest=0.
+  for name,values in actual.items():
+   for i,(a,b)in enumerate(zip(values,old['placements'][name])):
+    d=abs(a-b);biggest=max(biggest,d);assert d<=(1e-6 if i in(3,7,11)else 1e-10)
+  assert doc.AeroPrintManifest.ManifestJSON==old['manifest']
+  assert len(doc.Objects)==old['objects']
+  report.update(restored_parts=len(doc.PrintableEngine.PhysicalParts),largest_matrix_delta=biggest,objects_unchanged=len(doc.Objects))
+  finish()
+ except Exception:finish(traceback.format_exc())
+else:
+ import FreeCADGui as Gui
+ from PySide import QtCore
+ def choose(name):
+  obj=next(o for o in doc.PrintableEngine.PhysicalParts if o.PrintPart==name)
+  Gui.Selection.clearSelection();Gui.Selection.addSelection(obj);w.refresh();return obj
+ def start():
+  global doc,w,before,manifest,transparency,objects,phase_before
+  try:
+   from aeroworkbench.adapters.freecad.workbench import register_workbench
+   from aeroworkbench.adapters.freecad.workspace import show_workspace,current_workspace
+   from aeroworkbench.adapters.freecad.workspace_document import open_document
+   from aeroworkbench.adapters.freecad.engine_aerodynamics import inspect_surface
+   from aeroworkbench.domain.engine_printing import rotor_rows,EnginePrintSpec
+   register_workbench();Gui.activateWorkbench('AeroWorkbench');show_workspace()
+   stage('opening_model');doc=open_document(root/'projects/cfm56-5b/print-kit/engine-assembly.FCStd')
+   w=current_workspace();w.refresh();before=placements(doc);manifest=doc.AeroPrintManifest.ManifestJSON;objects=len(doc.Objects)
+   transparency={o.Name:o.ViewObject.Transparency for o in doc.PrintableEngine.PhysicalParts}
+   stage('sections')
+   sections=[]
+   for row in rotor_rows(EnginePrintSpec()):
+    obj=next(o for o in doc.PrintableEngine.PhysicalParts if o.PrintPart==row.name+'-blade')
+    data=inspect_surface(doc,obj)
+    assert data['kind']=='airfoil' and math.isclose(data['trailing_edge_mm'],.8,abs_tol=1e-4)
+    assert 0<data['thickness_ratio']<1
+    sections.append({k:data[k]for k in('name','radius_mm','chord_mm','trailing_edge_mm','thickness_mm')})
+   for name in ('LPC1-stator-quarter','HPC1-stator-quarter','LPT4-stator-quarter','FanCase-quarter','Bypass-quarter','CombustorInner-quarter','ExhaustCone-quarter','Spinner-removable','LP-shaft-front'):
+    obj=next(o for o in doc.PrintableEngine.PhysicalParts if o.PrintPart==name)
+    data=inspect_surface(doc,obj);sections.append({'name':name,'kind':data['kind'],'curves':len(data['curves_mm'])})
+   report['native_sections']=sections
+   stage('controls');choose('Fan-blade');w.airflow_button.click();c=w.airflow_controls
+   assert w.engine_tabs.currentWidget() is c.widget and c.view.active
+   assert len(c.view.paths)==56 and len(c.view.ghosts)==32
+   assert len(doc.Objects)==objects and placements(doc)==before
+   assert transparency=={o.Name:o.ViewObject.Transparency for o in doc.PrintableEngine.PhysicalParts}
+   assert c.screening['reynolds']<1000 and c.screening['cl']is None
+   report['fan_screening']=c.screening
+   c.plot.grab().save(str(work/'fan-section.png'))
+   choose('HPC1-blade');assert c.screening['relative_speed_m_s']==0 and c.screening['flow_chord_misalignment_deg']is None
+   choose('FanCase-quarter');assert c.data['kind']=='surface' and c.screening is None
+   choose('LP-shaft-front');assert c.data['kind']=='mechanical' and not c.data['curves_mm']
+   choose('Fan-blade');c.span.setCurrentIndex(1);assert c.data['span_fraction']==.22
+   c.inputs['axial_m_s'].setValue(.2);assert c.screening['relative_speed_m_s']>.2
+   c.inputs['axial_m_s'].setValue(0.);c.inputs['lp_rpm'].setValue(30);assert abs(c.screening['flow_chord_misalignment_deg'])>90
+   c.ghost.setChecked(False);assert not c.view.ghosts
+   c.ghost.setChecked(True);assert len(c.view.ghosts)==32
+   phase_before=c.view.phase;c.play.click();assert c.playing
+   stage('timer_start');QtCore.QTimer.singleShot(500,after_timer)
+  except Exception:finish(traceback.format_exc())
+ def after_timer():
+  try:
+   c=w.airflow_controls
+   assert c.playing and c.view.phase!=phase_before
+   c.play.click();assert not c.playing
+   assert sum(coords.point.getNum()for coords,paths in c.view.particles.values())==112
+   report['air_path_timer_and_particles']='PASS'
+   stage('interlocks')
+   w.motion_controls.connected.setChecked(False)
+   w.motion_controls.angle.setValue(45);assert not c.view.active
+   w.airflow_button.click();assert c.view.active and w.motion_controls.motion.inspected is None
+   w.toggle_exploded();assert not c.view.active and w.exploded_view.active
+   w.airflow_button.click();assert c.view.active and not w.exploded_view.active
+   assert placements(doc)==before and doc.AeroPrintManifest.ManifestJSON==manifest
+   assert transparency=={o.Name:o.ViewObject.Transparency for o in doc.PrintableEngine.PhysicalParts}
+   stage('saving')
+   from aeroworkbench.adapters.freecad.workspace_document import save_document
+   save_document(doc,work/'airflow-save.FCStd')
+   (work/'baseline-model.json').write_text(json.dumps({'placements':before,'manifest':manifest,'objects':objects},indent=2)+'\n')
+   c.hide_overlay();assert not c.view.active and not c.view.ghosts
+   assert placements(doc)==before and len(doc.Objects)==objects
+   report.update(scene_overlay_and_ghost='PASS',selection_and_screening='PASS',save_reset_interlocks='PASS',native_placements_unchanged=len(before))
+   finish()
+  except Exception:finish(traceback.format_exc())
+ QtCore.QTimer.singleShot(500,start)

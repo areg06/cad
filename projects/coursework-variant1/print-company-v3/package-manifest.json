@@ -1,0 +1,377 @@
+{
+  "model": "Variant1 reduced-metal revision3",
+  "units": "mm",
+  "scale_percent": 100,
+  "printed_assembly_pieces": 26,
+  "coupons": 3,
+  "total_printed_to_ship": 29,
+  "phase_A_pieces": 9,
+  "phase_B_pieces_after_approval": 20,
+  "metal_pieces": 12,
+  "material": "FDM PETG; supplier DFM and fit-stage approval required",
+  "physical_fit": "PENDING",
+  "delivery": "unassembled,labelled by part ID",
+  "source_manifest_sha256": "081423d2fec46ffa0adf2d23f22ee32b13d52c1e6eab571a2ea08abbdfda4715",
+  "parts": [
+    {
+      "id": "01",
+      "name": "01-base-and-guide",
+      "description": "Base, guide and latch tracks",
+      "assembly_qty": 1,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "coupon": false,
+      "dimensions_mm": [
+        201.5,
+        176.29348736968262,
+        11.6
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/01-base-and-guide__QTY-01.stl",
+        "3mf": "PRINT_PARTS/3MF/01-base-and-guide__QTY-01.3mf",
+        "step": "PRINT_PARTS/STEP/01-base-and-guide__QTY-01.step"
+      },
+      "sha256": {
+        "stl": "145249e836103737c6250d8e5470b014f167d6d2231e75d9971d22eba680acf6",
+        "3mf": "f98eb6ec5b766019a1161a87beea03f2e3a9a660fc6dea6ddb9e8b13a69c0cce",
+        "step": "d48484168c5424a373b199d5790c491df5c69b409afbc4a37025c83d8acd9571"
+      }
+    },
+    {
+      "id": "02",
+      "name": "02-crank-wheel-AB",
+      "description": "Crank wheel AB",
+      "assembly_qty": 1,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "coupon": false,
+      "dimensions_mm": [
+        44.00000000000001,
+        44.00000000000001,
+        4.000000000000005
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/02-crank-wheel-AB__QTY-01.stl",
+        "3mf": "PRINT_PARTS/3MF/02-crank-wheel-AB__QTY-01.3mf",
+        "step": "PRINT_PARTS/STEP/02-crank-wheel-AB__QTY-01.step"
+      },
+      "sha256": {
+        "stl": "a0dcc21d0c17364b5ed0210004f14466808ca252230e6ee7154a374d4594f234",
+        "3mf": "d10517ef6dfddf6ce9e20bfe4110f1503438e257e34baf7438ee55492eac126c",
+        "step": "4ce8bcaa192a4e5b458e51a045462114922bc98ee62c83546032640c2f9a3da2"
+      }
+    },
+    {
+      "id": "03",
+      "name": "03-connecting-link-BC",
+      "description": "Connecting link BC",
+      "assembly_qty": 1,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "coupon": false,
+      "dimensions_mm": [
+        104.01008286735397,
+        14.8,
+        4.000000000000014
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/03-connecting-link-BC__QTY-01.stl",
+        "3mf": "PRINT_PARTS/3MF/03-connecting-link-BC__QTY-01.3mf",
+        "step": "PRINT_PARTS/STEP/03-connecting-link-BC__QTY-01.step"
+      },
+      "sha256": {
+        "stl": "e53c579f0edd369c04683917968cb0cecaf8ba8f1328c057753c59cbc16d01c9",
+        "3mf": "469a29cca18b881fc2ddb64ed787c6333c5a74e6c976a93d5d1a8658ca07999b",
+        "step": "1da8fae0e10733505cdc752e75778008100a9e3bc45ca7f50e28b9e5f1c74046"
+      }
+    },
+    {
+      "id": "04",
+      "name": "04-bell-crank-CDE",
+      "description": "Rigid V-shaped CDE lever",
+      "assembly_qty": 1,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "coupon": false,
+      "dimensions_mm": [
+        80.95,
+        71.10426656924487,
+        4.0000000000000036
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/04-bell-crank-CDE__QTY-01.stl",
+        "3mf": "PRINT_PARTS/3MF/04-bell-crank-CDE__QTY-01.3mf",
+        "step": "PRINT_PARTS/STEP/04-bell-crank-CDE__QTY-01.step"
+      },
+      "sha256": {
+        "stl": "fd56052b80a8cfec7cab4030d27c648fea2f7553d95c4688185d7bde1e51e608",
+        "3mf": "ab2a0ad16254dc9b16f5c6eba5e9ab472f40a57c1778bee4451b7529c5869685",
+        "step": "1da204d5a64faf54ae6a71625e67ae0438d52a4d453eda7e4cd11abb15f541c0"
+      }
+    },
+    {
+      "id": "05",
+      "name": "05-output-link-EF",
+      "description": "Output link EF",
+      "assembly_qty": 1,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "coupon": false,
+      "dimensions_mm": [
+        84.80000000000001,
+        14.8,
+        4.000000000000011
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/05-output-link-EF__QTY-01.stl",
+        "3mf": "PRINT_PARTS/3MF/05-output-link-EF__QTY-01.3mf",
+        "step": "PRINT_PARTS/STEP/05-output-link-EF__QTY-01.step"
+      },
+      "sha256": {
+        "stl": "cf78571713ecd0e638f85336ff7764d6c0b35194d9ccebe52eb3a5faff58c2ec",
+        "3mf": "d00757f30ec6524556d72d09b2d2db8eecb4adcf656be4662d9b5d4e65522312",
+        "step": "18b8f5dbbc88f7175cc4674385a1309f0cbe847832bfb824773c6357b0d9bccd"
+      }
+    },
+    {
+      "id": "06",
+      "name": "06-captive-slider-F",
+      "description": "Captive slider F",
+      "assembly_qty": 1,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "coupon": false,
+      "dimensions_mm": [
+        18.0,
+        20.0,
+        8.400000000000004
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/06-captive-slider-F__QTY-01.stl",
+        "3mf": "PRINT_PARTS/3MF/06-captive-slider-F__QTY-01.3mf",
+        "step": "PRINT_PARTS/STEP/06-captive-slider-F__QTY-01.step"
+      },
+      "sha256": {
+        "stl": "1b46e2bc82e6eb79546a517daec6eb3cd3794003abcc7479b3babfc46e0cae9c",
+        "3mf": "ef24f968deccafc41aa38dfb41ba60dbc598c1360a029ecce4d74bd3090a05a9",
+        "step": "c976359d4e7d9f063e8c229c7e358594f6df85bef4011f070cc99952fec21fc1"
+      }
+    },
+    {
+      "id": "07",
+      "name": "07-removable-guide-stop",
+      "description": "Squeeze-release guide stop",
+      "assembly_qty": 1,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "coupon": false,
+      "dimensions_mm": [
+        37.0,
+        24.0,
+        9.0
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/07-removable-guide-stop__QTY-01.stl",
+        "3mf": "PRINT_PARTS/3MF/07-removable-guide-stop__QTY-01.3mf",
+        "step": "PRINT_PARTS/STEP/07-removable-guide-stop__QTY-01.step"
+      },
+      "sha256": {
+        "stl": "3e141f58470685c416bb59297dd876abc83cfed9b3fbf9b13468e9fece199612",
+        "3mf": "eac1afe4e1749de6a74ae5ade101020545095db93f9f9dd290f12db8ef4087c0",
+        "step": "791ded958d6aebf201079fb6250a921a755fad339646fd973afc4de715dc016c"
+      }
+    },
+    {
+      "id": "08S",
+      "name": "08-bushing-short",
+      "description": "Short bearing sleeve",
+      "assembly_qty": 2,
+      "phase_a_qty": 1,
+      "phase_b_qty": 1,
+      "coupon": false,
+      "dimensions_mm": [
+        7.800000000000001,
+        7.800000000000001,
+        4.4
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/08-bushing-short__QTY-02.stl",
+        "3mf": "PRINT_PARTS/3MF/08-bushing-short__QTY-02.3mf",
+        "step": "PRINT_PARTS/STEP/08-bushing-short__QTY-02.step"
+      },
+      "sha256": {
+        "stl": "1f83d80c21eb946212c1a2f6a00adffb86c7690153760eb540b2461678d89a4b",
+        "3mf": "855161c4b8480b3b8ed79a28cb2deddcac9d57c694137b87ec783549a3f63f53",
+        "step": "331be441da2ecc50e25e1d3e26aecad6ca85ebe384d92858c2e563ac2c7b800f"
+      }
+    },
+    {
+      "id": "08L",
+      "name": "08-bushing-long",
+      "description": "Long bearing sleeve",
+      "assembly_qty": 4,
+      "phase_a_qty": 1,
+      "phase_b_qty": 3,
+      "coupon": false,
+      "dimensions_mm": [
+        7.800000000000001,
+        7.8,
+        14.4
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/08-bushing-long__QTY-04.stl",
+        "3mf": "PRINT_PARTS/3MF/08-bushing-long__QTY-04.3mf",
+        "step": "PRINT_PARTS/STEP/08-bushing-long__QTY-04.step"
+      },
+      "sha256": {
+        "stl": "7cbf5b555d70d443b68197028a5b810ad200f461edc40434366304d1f60014e6",
+        "3mf": "f8ff4173f6d260038aa3697109fb36b538a4f4744eb8dbdd0366106655316c07",
+        "step": "78a908a56f0b83a0088bc47de404fe3f9d13dc00d6f5188099ab51c56ae33a0c"
+      }
+    },
+    {
+      "id": "09",
+      "name": "09-interlink-spacer",
+      "description": "Interlink spacer",
+      "assembly_qty": 4,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "coupon": false,
+      "dimensions_mm": [
+        12.0,
+        12.0,
+        5.6
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/09-interlink-spacer__QTY-04.stl",
+        "3mf": "PRINT_PARTS/3MF/09-interlink-spacer__QTY-04.3mf",
+        "step": "PRINT_PARTS/STEP/09-interlink-spacer__QTY-04.step"
+      },
+      "sha256": {
+        "stl": "5bc149075751eee66d906bf10fcd0a6affb41727f6c80d4fb07db90ba8426c36",
+        "3mf": "473b353bfcae639cdabcbad3e25106e912c137e140619fec7c64080b3e2bb1de",
+        "step": "7d4f2fe6186725c046e97b82f7ca9f9a0a4dd3871f932cc5b48ee5fe2d9b788f"
+      }
+    },
+    {
+      "id": "10",
+      "name": "10-printed-thrust-washer",
+      "description": "Lower printed thrust washer",
+      "assembly_qty": 3,
+      "phase_a_qty": 1,
+      "phase_b_qty": 2,
+      "coupon": false,
+      "dimensions_mm": [
+        12.0,
+        12.0,
+        1.0
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/10-printed-thrust-washer__QTY-03.stl",
+        "3mf": "PRINT_PARTS/3MF/10-printed-thrust-washer__QTY-03.3mf",
+        "step": "PRINT_PARTS/STEP/10-printed-thrust-washer__QTY-03.step"
+      },
+      "sha256": {
+        "stl": "cbd475298a0715fff486482fc76152225017dcc123fbcf3e0c25409eb8fedf01",
+        "3mf": "30e7a7f86d50967159d2f64a5cd704eabd9545a2b9c4b520a1e44d6058dd5d50",
+        "step": "fc5ca6ae9a083b94dcc627419af48dc9801786ac6a0132b3338a248b26459453"
+      }
+    },
+    {
+      "id": "11",
+      "name": "11-visible-bearing-collar",
+      "description": "Stepped plain-bearing collar",
+      "assembly_qty": 6,
+      "phase_a_qty": 1,
+      "phase_b_qty": 5,
+      "coupon": false,
+      "dimensions_mm": [
+        13.6000002,
+        13.6000002,
+        2.4000001999999983
+      ],
+      "files": {
+        "stl": "PRINT_PARTS/STL/11-visible-bearing-collar__QTY-06.stl",
+        "3mf": "PRINT_PARTS/3MF/11-visible-bearing-collar__QTY-06.3mf",
+        "step": "PRINT_PARTS/STEP/11-visible-bearing-collar__QTY-06.step"
+      },
+      "sha256": {
+        "stl": "b946d4dd3b61621744f5570014f11a38cda194634893fa9c8b1c0fc1cef9583f",
+        "3mf": "387cf13df8def6505c1a92f7c2d0d28f923543bf9e6fa29020e386a4099ebfee",
+        "step": "1cad3c07d796205c640bd00d99e620279318dbe3173b2a635d48e5989d1ad62b"
+      }
+    },
+    {
+      "id": "TG",
+      "name": "TEST-guide-clearance-coupon",
+      "description": "Guide fit coupon",
+      "assembly_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "coupon": true,
+      "dimensions_mm": [
+        30.0,
+        30.0,
+        9.4
+      ],
+      "files": {
+        "stl": "FIT_COUPONS/STL/TEST-guide-clearance-coupon__QTY-01.stl",
+        "3mf": "FIT_COUPONS/3MF/TEST-guide-clearance-coupon__QTY-01.3mf",
+        "step": "FIT_COUPONS/STEP/TEST-guide-clearance-coupon__QTY-01.step"
+      },
+      "sha256": {
+        "stl": "3d2e7a7466e5bfbf8d95862a90716a36de872cc5d647d8b2ffbe4b4e57973084",
+        "3mf": "781584d43c873bb5059caa38e4c083cf618217956c965f92b5549cde8d850c3f",
+        "step": "820708367069976ec0b7709fbc3a42859cb71dbfe770ff84e6add24a609ed8b6"
+      }
+    },
+    {
+      "id": "TP",
+      "name": "TEST-pivot-clearance-coupon",
+      "description": "Pivot bore coupon",
+      "assembly_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "coupon": true,
+      "dimensions_mm": [
+        38.0,
+        16.0,
+        4.0
+      ],
+      "files": {
+        "stl": "FIT_COUPONS/STL/TEST-pivot-clearance-coupon__QTY-01.stl",
+        "3mf": "FIT_COUPONS/3MF/TEST-pivot-clearance-coupon__QTY-01.3mf",
+        "step": "FIT_COUPONS/STEP/TEST-pivot-clearance-coupon__QTY-01.step"
+      },
+      "sha256": {
+        "stl": "00842571a0bbde3e3250dc4a69f082933629bf262d1ac6a6337c14bf3c5d1046",
+        "3mf": "1eccd642e96a5c66f0cd2d65d9a80fceadaa80db66b9de9d2392f0ed650ddb3c",
+        "step": "4de7dd57ba061bc2caf6c69060db7dbabc1cdf8dd8393c0bebb3f71fe0b406c7"
+      }
+    },
+    {
+      "id": "TL",
+      "name": "TEST-latch-fit-coupon",
+      "description": "Latch track/catch coupon",
+      "assembly_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "coupon": true,
+      "dimensions_mm": [
+        48.0,
+        40.0,
+        11.6
+      ],
+      "files": {
+        "stl": "FIT_COUPONS/STL/TEST-latch-fit-coupon__QTY-01.stl",
+        "3mf": "FIT_COUPONS/3MF/TEST-latch-fit-coupon__QTY-01.3mf",
+        "step": "FIT_COUPONS/STEP/TEST-latch-fit-coupon__QTY-01.step"
+      },
+      "sha256": {
+        "stl": "08faf339f938d0bc7891babe187db35c607b2d7591ac33cbcf8e53a57df0779f",
+        "3mf": "376947024fa40e5fc13e167d48c45585d6dc41e4b7654a50309ca0a802e1f3bf",
+        "step": "fa28816ac2472a83acbbc66f22525441cfe1a1d3849915c4f5894a3ef0110dcc"
+      }
+    }
+  ]
+}

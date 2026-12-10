@@ -1,0 +1,43 @@
+PRELIMINARY ASSUMPTIONS REQUIRING REVIEW
+
+1. This is the user-selected 1:2 hand-turned teaching prototype. Its PETG shafts,
+   gears and plain bushings replace the original Steel 45 and catalog ball
+   bearings only in this print kit. It is not a rated power transmission.
+2. RH input / LH mating wheel is retained as the editable Stage I assumption.
+   Tooth counts, 20-degree pressure angle, helix angle and ratios are retained;
+   modules, centre distance and axial stations scale by 0.5. A 0.10 mm normal
+   tooth thinning per gear gives preliminary printing backlash. Addendum/root
+   heights are compensated to retain the scaled nominal diameters.
+3. Straight D flats replace separate keys. Hubs, spacers, shaft collars and the
+   gear-06 shoulder capture are integral to stay at 20 actual printed pieces.
+   Axial station/retention changes and the 2.5 mm scaled shaft-end gap need review.
+4. The internal carrier, rear dovetail guide, top capture peg, integral housing
+   catches and sliding front panels are preliminary. No snap force, repeated
+   release life, carrier stiffness, torque capacity or bearing wear is measured.
+5. Starting clearances are 0.3 mm radial for journals/bushes, 0.2 mm radial for
+   shaft/gear bores and bearing-seat pilots, and 0.25–0.30 mm for integral joints.
+   Walls are 4 mm, rear wall 8 mm and covers 3.5 mm. Physical tolerances, supports,
+   material/process settings, lubrication and finishing require printer trials.
+6. The enclosure rests on its rear wall, avoiding a separate stand or handwheel.
+   No seals, conventional retaining rings or external fasteners are included.
+   The original full-size bearing selection/contact-pair review remains in the
+   separate engineering master; these six printed bushes have no contact angle.
+
+DIGITAL EVIDENCE / LIMITS
+All 20 native solids are valid, closed and single-piece; all 20 STL meshes pass
+closed/manifold/orientation checks and bed-size checks. The initial assembly's
+190 part pairs pass separation or native Boolean checks (0.001 mm3 criterion).
+Both gear pairs pass additional input-angle samples at 0, 3.5 and 90 degrees.
+This is sampled native geometry evidence, not a complete physical motion test.
+
+Every STEP reopens as one valid closed solid with bounds within 0.0001 mm.
+Nineteen use the general exporter volume criterion (relative 1e-7 or 0.001 mm3).
+The helical input pinion's default OCCT volume differs by 0.205953 mm3 (5.39 ppm).
+It passes a separately recorded local print-prototype criterion of 10 ppm and
+10,758 bidirectional face-boundary samples; maximum sampled distance is
+2.4701e-11 mm (limit 0.0001 mm). These samples are not a complete Hausdorff bound.
+This numerical-integration explanation is an inference from matching sampled
+boundaries; the measured volume discrepancy is retained, not reported as zero.
+The general project exporter tolerances are unchanged. The assembled STEP has
+20 closed solids, bounds error 4.18e-11 mm and volume error 1.70e-8 relative to
+the sum of the accepted individual STEP parts.

@@ -1,0 +1,7 @@
+{
+  "status": "FAIL",
+  "pid": 74391,
+  "phase": "parts",
+  "rows": [],
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/gearbox_printing.FCMacro\", line 55, in <module>\n    s = g.make_part(d, blank)\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/gearbox_printing.py\", line 519, in make_part\n    s = carrier_arm()\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/gearbox_printing.py\", line 365, in carrier_arm\n    s = box(44, 83.3, 14, (-22, 80, 146.5)).fuse(box(70, 6, 14, (-35, HALF - 6, 146.5)))\n                                                                      ^^^^\nNameError: name 'HALF' is not defined\n"
+}

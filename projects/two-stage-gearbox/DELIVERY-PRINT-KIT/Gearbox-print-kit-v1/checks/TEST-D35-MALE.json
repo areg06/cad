@@ -1,0 +1,121 @@
+{
+  "id": "TEST-D35-MALE",
+  "valid_native": true,
+  "closed_native": true,
+  "solid_count": 1,
+  "volume_mm3": 11373.709695803016,
+  "bed_dimensions_mm": [
+    33.5,
+    35.0,
+    12.0
+  ],
+  "canonical_bounds_mm": [
+    [
+      -17.5,
+      -17.5,
+      0.0
+    ],
+    [
+      16.0,
+      17.5,
+      12.0
+    ]
+  ],
+  "canonical_to_bed": {
+    "origin": [
+      17.5,
+      17.5,
+      -0.0
+    ],
+    "quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "files": {
+    "stl": {
+      "path": "stl/TEST-D35-MALE.stl",
+      "sha256": "811c4607d2ce3ba197d8227ec7616872a714ec95605cd82278c1fdede8d31e45",
+      "bytes": 8484,
+      "check": {
+        "facets": 168,
+        "vertices": 86,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0016949014971032739,
+            0.0
+          ],
+          [
+            33.5,
+            34.99830627441406,
+            12.0
+          ]
+        ],
+        "dimensions_mm": [
+          33.5,
+          34.99661137291696,
+          12.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          11345.643703040501
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.2,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": -28.065992762514725
+      }
+    },
+    "3mf": {
+      "path": "3mf/TEST-D35-MALE.3mf",
+      "sha256": "e5808cae71c71a7c307b44cdd18c8a350bd814d3a18e44ec9a9ef26d964019c5",
+      "bytes": 2542,
+      "check": {
+        "facets": 168,
+        "vertices": 86,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0016949,
+            0.0
+          ],
+          [
+            33.5,
+            34.9983,
+            12.0
+          ]
+        ],
+        "dimensions_mm": [
+          33.5,
+          34.996605100000004,
+          12.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          11345.646779563682
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.2,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": -28.0629162393343
+      }
+    }
+  }
+}

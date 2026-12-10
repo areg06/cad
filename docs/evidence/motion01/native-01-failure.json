@@ -1,0 +1,737 @@
+{
+  "status": "FAIL",
+  "error": "Actual GUI API proof failed",
+  "gui": {
+    "command": [
+      "/usr/bin/open",
+      "-W",
+      "-n",
+      "-a",
+      "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app",
+      "--args",
+      "--user-cfg",
+      "/Users/aregkhachatryan/Desktop/CAD/tmp/engine-motion/native-01/gui.user.cfg",
+      "--system-cfg",
+      "/Users/aregkhachatryan/Desktop/CAD/tmp/engine-motion/native-01/gui.system.cfg",
+      "/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_motion.FCMacro"
+    ],
+    "elapsed_s": 12.79626658399502,
+    "error": "Normal pressure1 required during native API proof",
+    "owned_command": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/bin/freecad --user-cfg /Users/aregkhachatryan/Desktop/CAD/tmp/engine-motion/native-01/gui.user.cfg --system-cfg /Users/aregkhachatryan/Desktop/CAD/tmp/engine-motion/native-01/gui.system.cfg /Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_motion.FCMacro",
+    "phase": "gui",
+    "pid": 25049,
+    "samples": [
+      {
+        "elapsed_s": 0.0038952499962761067,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 0.10906495899689617,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 0.2142437499933294,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 0.31953916699421825,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 0.421730749993003,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 0.5273964169973624,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 0.6310994999948889,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 0.7380907499973546,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 0.8430498749949038,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 0.9515536249964498,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 1.054846084000019,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 1.160021791998588,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 1.2641147919930518,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 1.3672626669940655,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 1.4709842089941958,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 1.576109916997666,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 1.678570291995129,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 1.780559999999241,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 1.8838238749958691,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 1.984768083995732,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 2.0855091249977704,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 2.1908498749980936,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 2.291372583997145,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 2.3952110839964007,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 2.499290833999112,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 2.6046590419937274,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 2.709856999994372,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 2.814512291995925,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 2.918135791995155,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 3.0189339999997173,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 3.1201240419977694,
+        "pressure": 1
+      },
+      {
+        "elapsed_s": 3.225535208999645,
+        "footprint_bytes": 368969024,
+        "pressure": 1,
+        "rss_bytes": 341737472
+      },
+      {
+        "elapsed_s": 3.352511416997004,
+        "footprint_bytes": 368936256,
+        "pressure": 1,
+        "rss_bytes": 340901888
+      },
+      {
+        "elapsed_s": 3.4539614169989363,
+        "footprint_bytes": 370525504,
+        "pressure": 1,
+        "rss_bytes": 342753280
+      },
+      {
+        "elapsed_s": 3.559328208997613,
+        "footprint_bytes": 370574656,
+        "pressure": 1,
+        "rss_bytes": 342130688
+      },
+      {
+        "elapsed_s": 3.6602695419933298,
+        "footprint_bytes": 370574656,
+        "pressure": 1,
+        "rss_bytes": 342130688
+      },
+      {
+        "elapsed_s": 3.7609920839968254,
+        "footprint_bytes": 385811776,
+        "pressure": 1,
+        "rss_bytes": 357040128
+      },
+      {
+        "elapsed_s": 3.862992749993282,
+        "footprint_bytes": 401589592,
+        "pressure": 1,
+        "rss_bytes": 384040960
+      },
+      {
+        "elapsed_s": 3.9685535419994267,
+        "footprint_bytes": 413943152,
+        "pressure": 1,
+        "rss_bytes": 397000704
+      },
+      {
+        "elapsed_s": 4.073712916993827,
+        "footprint_bytes": 452642208,
+        "pressure": 1,
+        "rss_bytes": 437321728
+      },
+      {
+        "elapsed_s": 4.175785624996934,
+        "footprint_bytes": 462046624,
+        "pressure": 1,
+        "rss_bytes": 445857792
+      },
+      {
+        "elapsed_s": 4.2792547089993604,
+        "footprint_bytes": 473400736,
+        "pressure": 1,
+        "rss_bytes": 457375744
+      },
+      {
+        "elapsed_s": 4.384438208995562,
+        "footprint_bytes": 483935648,
+        "pressure": 1,
+        "rss_bytes": 468434944
+      },
+      {
+        "elapsed_s": 4.48971016699943,
+        "footprint_bytes": 493471136,
+        "pressure": 1,
+        "rss_bytes": 474349568
+      },
+      {
+        "elapsed_s": 4.593327708993456,
+        "footprint_bytes": 501466552,
+        "pressure": 1,
+        "rss_bytes": 470155264
+      },
+      {
+        "elapsed_s": 4.698467041998811,
+        "footprint_bytes": 493372856,
+        "pressure": 1,
+        "rss_bytes": 474202112
+      },
+      {
+        "elapsed_s": 4.803585124995152,
+        "footprint_bytes": 500041144,
+        "pressure": 1,
+        "rss_bytes": 474513408
+      },
+      {
+        "elapsed_s": 4.9068763749965,
+        "footprint_bytes": 515343800,
+        "pressure": 1,
+        "rss_bytes": 484982784
+      },
+      {
+        "elapsed_s": 5.010014208994107,
+        "footprint_bytes": 538478056,
+        "pressure": 1,
+        "rss_bytes": 511852544
+      },
+      {
+        "elapsed_s": 5.113069583996548,
+        "footprint_bytes": 611583464,
+        "pressure": 1,
+        "rss_bytes": 507330560
+      },
+      {
+        "elapsed_s": 5.21528941699944,
+        "footprint_bytes": 620217832,
+        "pressure": 1,
+        "rss_bytes": 514080768
+      },
+      {
+        "elapsed_s": 5.3167894589932985,
+        "footprint_bytes": 629425640,
+        "pressure": 1,
+        "rss_bytes": 523304960
+      },
+      {
+        "elapsed_s": 5.418021333993238,
+        "footprint_bytes": 641189376,
+        "pressure": 1,
+        "rss_bytes": 531316736
+      },
+      {
+        "elapsed_s": 5.51875999999902,
+        "footprint_bytes": 650003968,
+        "pressure": 1,
+        "rss_bytes": 540147712
+      },
+      {
+        "elapsed_s": 5.623876041994663,
+        "footprint_bytes": 657851904,
+        "pressure": 1,
+        "rss_bytes": 548864000
+      },
+      {
+        "elapsed_s": 5.728982541993901,
+        "footprint_bytes": 668206592,
+        "pressure": 1,
+        "rss_bytes": 546226176
+      },
+      {
+        "elapsed_s": 5.831331458997738,
+        "footprint_bytes": 679249408,
+        "pressure": 1,
+        "rss_bytes": 557350912
+      },
+      {
+        "elapsed_s": 5.936460208999051,
+        "footprint_bytes": 691914288,
+        "pressure": 1,
+        "rss_bytes": 566427648
+      },
+      {
+        "elapsed_s": 6.040436499999487,
+        "footprint_bytes": 705185328,
+        "pressure": 1,
+        "rss_bytes": 575864832
+      },
+      {
+        "elapsed_s": 6.14566741699673,
+        "footprint_bytes": 719586864,
+        "pressure": 1,
+        "rss_bytes": 589594624
+      },
+      {
+        "elapsed_s": 6.251109958997404,
+        "footprint_bytes": 729581128,
+        "pressure": 1,
+        "rss_bytes": 588038144
+      },
+      {
+        "elapsed_s": 6.353629958997772,
+        "footprint_bytes": 735168072,
+        "pressure": 1,
+        "rss_bytes": 593707008
+      },
+      {
+        "elapsed_s": 6.458937916999275,
+        "footprint_bytes": 718849608,
+        "pressure": 1,
+        "rss_bytes": 596393984
+      },
+      {
+        "elapsed_s": 6.563041041998076,
+        "footprint_bytes": 724977224,
+        "pressure": 1,
+        "rss_bytes": 602554368
+      },
+      {
+        "elapsed_s": 6.6689417919988045,
+        "footprint_bytes": 737265248,
+        "pressure": 1,
+        "rss_bytes": 616595456
+      },
+      {
+        "elapsed_s": 6.770057999994606,
+        "footprint_bytes": 738608736,
+        "pressure": 1,
+        "rss_bytes": 610402304
+      },
+      {
+        "elapsed_s": 6.875386666994018,
+        "footprint_bytes": 739968608,
+        "pressure": 1,
+        "rss_bytes": 610402304
+      },
+      {
+        "elapsed_s": 6.979403792000085,
+        "footprint_bytes": 742491744,
+        "pressure": 1,
+        "rss_bytes": 607666176
+      },
+      {
+        "elapsed_s": 7.084509374995832,
+        "footprint_bytes": 743966304,
+        "pressure": 1,
+        "rss_bytes": 608518144
+      },
+      {
+        "elapsed_s": 7.186163583995949,
+        "footprint_bytes": 739280480,
+        "pressure": 1,
+        "rss_bytes": 611647488
+      },
+      {
+        "elapsed_s": 7.288898874998267,
+        "footprint_bytes": 740476512,
+        "pressure": 1,
+        "rss_bytes": 613548032
+      },
+      {
+        "elapsed_s": 7.391148958995473,
+        "footprint_bytes": 742082144,
+        "pressure": 1,
+        "rss_bytes": 527532032
+      },
+      {
+        "elapsed_s": 7.492804499997874,
+        "footprint_bytes": 744834656,
+        "pressure": 1,
+        "rss_bytes": 528056320
+      },
+      {
+        "elapsed_s": 7.596566374995746,
+        "footprint_bytes": 746391136,
+        "pressure": 1,
+        "rss_bytes": 530497536
+      },
+      {
+        "elapsed_s": 7.701158874995599,
+        "footprint_bytes": 749930080,
+        "pressure": 1,
+        "rss_bytes": 535085056
+      },
+      {
+        "elapsed_s": 7.80536620899511,
+        "footprint_bytes": 752158304,
+        "pressure": 1,
+        "rss_bytes": 538214400
+      },
+      {
+        "elapsed_s": 7.910216666998167,
+        "footprint_bytes": 754665056,
+        "pressure": 1,
+        "rss_bytes": 541589504
+      },
+      {
+        "elapsed_s": 8.015431166997587,
+        "footprint_bytes": 755746400,
+        "pressure": 1,
+        "rss_bytes": 529858560
+      },
+      {
+        "elapsed_s": 8.120666249997157,
+        "footprint_bytes": 756926048,
+        "pressure": 1,
+        "rss_bytes": 518684672
+      },
+      {
+        "elapsed_s": 8.225919916993007,
+        "footprint_bytes": 761431648,
+        "pressure": 1,
+        "rss_bytes": 524369920
+      },
+      {
+        "elapsed_s": 8.331228291994194,
+        "footprint_bytes": 763561568,
+        "pressure": 1,
+        "rss_bytes": 527499264
+      },
+      {
+        "elapsed_s": 8.43451304199698,
+        "footprint_bytes": 764986976,
+        "pressure": 1,
+        "rss_bytes": 529645568
+      },
+      {
+        "elapsed_s": 8.537110083998414,
+        "footprint_bytes": 767542880,
+        "pressure": 1,
+        "rss_bytes": 533266432
+      },
+      {
+        "elapsed_s": 8.641891999999643,
+        "footprint_bytes": 769132128,
+        "pressure": 1,
+        "rss_bytes": 535740416
+      },
+      {
+        "elapsed_s": 8.747196624994103,
+        "footprint_bytes": 771622496,
+        "pressure": 1,
+        "rss_bytes": 539262976
+      },
+      {
+        "elapsed_s": 8.851150124995911,
+        "footprint_bytes": 772884064,
+        "pressure": 1,
+        "rss_bytes": 541212672
+      },
+      {
+        "elapsed_s": 8.956442624999909,
+        "footprint_bytes": 775210592,
+        "pressure": 1,
+        "rss_bytes": 541638656
+      },
+      {
+        "elapsed_s": 9.058565708997776,
+        "footprint_bytes": 776783480,
+        "pressure": 1,
+        "rss_bytes": 544178176
+      },
+      {
+        "elapsed_s": 9.158897458997671,
+        "footprint_bytes": 779011704,
+        "pressure": 1,
+        "rss_bytes": 547045376
+      },
+      {
+        "elapsed_s": 9.260676749996492,
+        "footprint_bytes": 780715640,
+        "pressure": 1,
+        "rss_bytes": 549666816
+      },
+      {
+        "elapsed_s": 9.363096791996213,
+        "footprint_bytes": 782321272,
+        "pressure": 1,
+        "rss_bytes": 552108032
+      },
+      {
+        "elapsed_s": 9.468305749993306,
+        "footprint_bytes": 787039864,
+        "pressure": 1,
+        "rss_bytes": 557940736
+      },
+      {
+        "elapsed_s": 9.57199716699688,
+        "footprint_bytes": 788579960,
+        "pressure": 1,
+        "rss_bytes": 560431104
+      },
+      {
+        "elapsed_s": 9.67338441699394,
+        "footprint_bytes": 790496888,
+        "pressure": 1,
+        "rss_bytes": 563593216
+      },
+      {
+        "elapsed_s": 9.774070916995697,
+        "footprint_bytes": 791987832,
+        "pressure": 1,
+        "rss_bytes": 566018048
+      },
+      {
+        "elapsed_s": 9.87923349999619,
+        "footprint_bytes": 794330744,
+        "pressure": 1,
+        "rss_bytes": 569704448
+      },
+      {
+        "elapsed_s": 9.98285729199415,
+        "footprint_bytes": 795936376,
+        "pressure": 1,
+        "rss_bytes": 572358656
+      },
+      {
+        "elapsed_s": 10.088239249998878,
+        "footprint_bytes": 799032952,
+        "pressure": 1,
+        "rss_bytes": 580993024
+      },
+      {
+        "elapsed_s": 10.193454749998637,
+        "footprint_bytes": 800671352,
+        "pressure": 1,
+        "rss_bytes": 583647232
+      },
+      {
+        "elapsed_s": 10.298611666999932,
+        "footprint_bytes": 803980920,
+        "pressure": 1,
+        "rss_bytes": 588349440
+      },
+      {
+        "elapsed_s": 10.403275874996325,
+        "footprint_bytes": 805455480,
+        "pressure": 1,
+        "rss_bytes": 591052800
+      },
+      {
+        "elapsed_s": 10.505987541997456,
+        "footprint_bytes": 808781432,
+        "pressure": 1,
+        "rss_bytes": 595689472
+      },
+      {
+        "elapsed_s": 10.608887291993597,
+        "footprint_bytes": 810206840,
+        "pressure": 1,
+        "rss_bytes": 598245376
+      },
+      {
+        "elapsed_s": 10.711242291996314,
+        "footprint_bytes": 812648056,
+        "pressure": 1,
+        "rss_bytes": 602030080
+      },
+      {
+        "elapsed_s": 10.81417483399855,
+        "footprint_bytes": 814106232,
+        "pressure": 1,
+        "rss_bytes": 604553216
+      },
+      {
+        "elapsed_s": 10.919413333998818,
+        "footprint_bytes": 818497168,
+        "pressure": 1,
+        "rss_bytes": 611762176
+      },
+      {
+        "elapsed_s": 11.024625333993754,
+        "footprint_bytes": 823920272,
+        "pressure": 1,
+        "rss_bytes": 624787456
+      },
+      {
+        "elapsed_s": 11.125650916997984,
+        "footprint_bytes": 828835472,
+        "pressure": 1,
+        "rss_bytes": 618381312
+      },
+      {
+        "elapsed_s": 11.230894291998993,
+        "footprint_bytes": 834766480,
+        "pressure": 1,
+        "rss_bytes": 627671040
+      },
+      {
+        "elapsed_s": 11.335659916992881,
+        "footprint_bytes": 846562984,
+        "pressure": 1,
+        "rss_bytes": 637321216
+      },
+      {
+        "elapsed_s": 11.438008124998305,
+        "footprint_bytes": 854886056,
+        "pressure": 1,
+        "rss_bytes": 650280960
+      },
+      {
+        "elapsed_s": 11.54324066699337,
+        "footprint_bytes": 858850984,
+        "pressure": 1,
+        "rss_bytes": 667615232
+      },
+      {
+        "elapsed_s": 11.6497030419996,
+        "footprint_bytes": 918800040,
+        "pressure": 1,
+        "rss_bytes": 679395328
+      },
+      {
+        "elapsed_s": 11.750499916997796,
+        "footprint_bytes": 1004160728,
+        "pressure": 1,
+        "rss_bytes": 705642496
+      },
+      {
+        "elapsed_s": 11.853610249992926,
+        "footprint_bytes": 1027540696,
+        "pressure": 1,
+        "rss_bytes": 717029376
+      },
+      {
+        "elapsed_s": 11.9587136669943,
+        "footprint_bytes": 1027540696,
+        "pressure": 1,
+        "rss_bytes": 717029376
+      },
+      {
+        "elapsed_s": 12.063223166995158,
+        "footprint_bytes": 1027540696,
+        "pressure": 1,
+        "rss_bytes": 717029376
+      },
+      {
+        "elapsed_s": 12.165889708994655,
+        "footprint_bytes": 1027540696,
+        "pressure": 1,
+        "rss_bytes": 717029376
+      },
+      {
+        "elapsed_s": 12.268894416993135,
+        "footprint_bytes": 1027557080,
+        "pressure": 1,
+        "rss_bytes": 717062144
+      },
+      {
+        "elapsed_s": 12.36966791699524,
+        "footprint_bytes": 1029965528,
+        "pressure": 1,
+        "rss_bytes": 764493824
+      },
+      {
+        "elapsed_s": 12.474271084000065,
+        "footprint_bytes": 1110230816,
+        "pressure": 1,
+        "rss_bytes": 807682048
+      },
+      {
+        "elapsed_s": 12.57500633399468,
+        "footprint_bytes": 1329530848,
+        "pressure": 1,
+        "rss_bytes": 980860928
+      },
+      {
+        "elapsed_s": 12.677208624998457,
+        "footprint_bytes": 1705330968,
+        "pressure": 2,
+        "rss_bytes": 1121959936
+      }
+    ],
+    "signals": [
+      "SIGTERM"
+    ],
+    "status": "FAIL"
+  },
+  "source_unchanged": true,
+  "vendor_before": {
+    "command": [
+      "/usr/bin/codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  "vendor_after": {
+    "command": [
+      "/usr/bin/codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app"
+    ],
+    "exit_code": 1,
+    "output": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app: a sealed resource is missing or invalid\n"
+  },
+  "preferences_before": {
+    "mode": 420,
+    "sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406"
+  },
+  "preferences_after": {
+    "mode": 420,
+    "sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406"
+  }
+}

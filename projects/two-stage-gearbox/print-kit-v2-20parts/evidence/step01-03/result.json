@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "pid": 89784,
+  "phase": "step",
+  "rows": [],
+  "layout_sha256": "c34f45d1e7a6e7afa9b69321b7ea5c0139e918da3c9e7b54449b1f4c658ae8be",
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/gearbox_twenty.FCMacro\", line 158, in <module>\n    checked = _step(s, path, \"mm\", doc)\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/exporting.py\", line 78, in _step\n    raise ValueError(\"STEP reimport volume differs beyond tolerance\")\nValueError: STEP reimport volume differs beyond tolerance\n"
+}

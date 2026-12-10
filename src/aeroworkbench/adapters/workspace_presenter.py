@@ -4,6 +4,7 @@ import json
 from dataclasses import dataclass
 
 GROUPS = {
+    "engine": ("Engines", "00"),
     "fan": ("Fan & spinner", "01"),
     "lpc": ("Low-pressure compressor", "02"),
     "hpc": ("High-pressure compressor", "03"),
@@ -22,6 +23,25 @@ class ComponentItem:
     label: str
     role: str
     visible: bool
+    parent_name: str | None = None
+
+
+def component_branches(items, query=""):
+    """Keep engine ownership visible when a search matches a nested part."""
+    roots = [item for item in items if item.parent_name is None]
+    children = {}
+    for item in items:
+        if item.parent_name is not None:
+            children.setdefault(item.parent_name, []).append(item)
+    result = []
+    for root in roots:
+        root_matches = bool(grouped_components((root,), query))
+        groups = grouped_components(
+            children.get(root.name, ()), "" if root_matches else query
+        )
+        if root_matches or groups:
+            result.append((root, groups))
+    return tuple(result)
 
 
 def grouped_components(items, query=""):

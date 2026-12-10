@@ -1,0 +1,34 @@
+"""Open the separate-parts model and native linkage controls on this Mac."""
+import json, os, sys, traceback
+from pathlib import Path
+from PySide import QtCore
+import FreeCADGui as Gui
+
+source = Path(os.environ.get('AWB_SOURCE_ROOT', '/Users/aregkhachatryan/Desktop/CAD'))
+sys.path.insert(0, str(source/'src'))
+folder = Path(__file__).resolve().parent if '__file__' in globals() else source/'projects/coursework-variant1/print-kit-v2'
+adjacent = folder/'Variant1-assembly.FCStd'
+fallback = adjacent if adjacent.is_file() else source/'projects/coursework-variant1/print-kit-v2/Variant1-assembly.FCStd'
+model = Path(os.environ.get('AWB_MECHANISM_MODEL', str(fallback)))
+
+def open_mechanism():
+ try:
+  from aeroworkbench.adapters.freecad.coursework_motion import show
+  global mechanism_controls
+  mechanism_controls = show(model)
+  Gui.getMainWindow().showMaximized()
+  def capture():
+   folder = Path(os.environ.get('AWB_MECHANISM_CAPTURE_DIR', str(source/'.aeroworkbench/mechanism')))
+   folder.mkdir(parents=True, exist_ok=True)
+   Gui.updateGui()
+   Gui.getMainWindow().grab().save(str(folder/'native-workspace-render.png'))
+   (folder/'ready.json').write_text(json.dumps({'pid':os.getpid(), 'model':str(model),
+       'kind':'native Qt render; live CUA separate', 'parts':len(mechanism_controls.view.nodes),
+       'controls':mechanism_controls.objectName(), 'status':'READY'},indent=2)+'\n')
+  QtCore.QTimer.singleShot(1000, capture)
+ except Exception:
+  Gui.getMainWindow().statusBar().showMessage('Mechanism open failed; see Report view')
+  import FreeCAD as App
+  App.Console.PrintError(traceback.format_exc())
+
+QtCore.QTimer.singleShot(500, open_mechanism)

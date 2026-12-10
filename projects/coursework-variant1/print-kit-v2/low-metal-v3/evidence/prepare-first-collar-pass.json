@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "phase": "prepare",
+  "kind": "Actual native GUI-thread geometry; physical fit PENDING",
+  "original_native_geometry_matches_revision2": "PASS",
+  "original_modified_preserved": true,
+  "metal_parts": 12,
+  "printed_parts": 26,
+  "assembly_parts": 38,
+  "source_24_pose_match": "PASS",
+  "latch_path": {
+    "pressed_slide_poses": 53,
+    "launch_drop_poses": 21,
+    "rigid_lift_and_withdrawal_obstructed": true,
+    "release_shape": "Linear1.2mm geometric envelope, not elastic or fatigue analysis",
+    "physical_fit_retention_fatigue": "PENDING"
+  },
+  "slider_insertion": {
+    "poses": 101,
+    "step_mm": 0.5,
+    "status": "PASS"
+  },
+  "cycle": {
+    "sampling_deg": 5,
+    "poses": 72,
+    "exact_common_checks": 561,
+    "volume_tolerance_mm3": 1e-05,
+    "collisions": [],
+    "continuous_swept_proof": false
+  },
+  "source_sha256": "41a28c4ff2a400fc5adba7ec3e8bd16babf26d28b66814a74008d701f90fe0b5",
+  "unique_print_designs": 15,
+  "meshes": "PASS",
+  "same_host_reopen": "PASS",
+  "fresh_process_reopen": "UNRUN; host kept open",
+  "bed_mm": [
+    220,
+    220,
+    250
+  ],
+  "original_open_unsaved_document_preserved": true,
+  "elapsed_s": 11.87708612500137,
+  "host_cumulative_peak_rss_bytes": 454311936
+}

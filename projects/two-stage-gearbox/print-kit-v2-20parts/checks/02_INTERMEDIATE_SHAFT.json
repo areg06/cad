@@ -1,0 +1,64 @@
+{
+  "id": "02_INTERMEDIATE_SHAFT",
+  "kind": "shaft",
+  "valid": true,
+  "closed": true,
+  "solids": 1,
+  "volume_mm3": 44919.51058402757,
+  "dimensions_mm": [
+    24.0,
+    24.0,
+    148.0
+  ],
+  "print_pose": {
+    "origin": [
+      12.0,
+      12.0,
+      3.0
+    ],
+    "quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "stl_sha256": "a608558d09b12a01ffb05c061d40e97e6d3ac8b3eb72eb1b7064e6422bceae68",
+  "brep_sha256": "8302cf27d411d48bc64cddfefd128107acf993ccb18c61caded9e70c228762f8",
+  "mesh": {
+    "facets": 938,
+    "vertices": 471,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        24.0,
+        24.0,
+        148.0
+      ]
+    ],
+    "dimensions_mm": [
+      24.0,
+      24.0,
+      148.0
+    ],
+    "degenerate_triangles": 0,
+    "duplicate_triangles": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "components": 1,
+    "signed_volumes_mm3": [
+      44810.21000728673
+    ],
+    "expected_components": 1,
+    "passed": true,
+    "bounds_tolerance_mm": 0.16,
+    "exact_coordinate_welding": true,
+    "self_intersection_checked": false,
+    "volume_error_mm3": -109.30057674083946
+  }
+}

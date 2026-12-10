@@ -1,0 +1,68 @@
+"""Actual complete display-kit geometry/mesh/reopen; physical work unrun."""
+import hashlib,json,os,sys,traceback,math
+from pathlib import Path
+from types import SimpleNamespace
+import FreeCAD as App
+root=Path(os.environ['AWB_SOURCE_ROOT']);sys.path.insert(0,str(root/'src'))
+work=Path(os.environ['AWB_WORK_DIR']);phase=os.environ['AWB_PHASE']
+report={'status':'FAIL','phase':phase,'pid':os.getpid(),'kind':'actual native derived display kit; physical tests PENDING'}
+try:
+ import Part
+ from aeroworkbench.domain.engine_printing import EnginePrintSpec
+ from aeroworkbench.adapters.freecad.engine_print_kit import build_parts,create_assembly,check_assembly_intersections
+ from aeroworkbench.adapters.freecad.print_geometry import bounds,valid_solid
+ from aeroworkbench.adapters.freecad.exporting import _mesh
+ from aeroworkbench.commands.exporting import ExportSettings
+ from aeroworkbench.domain.printing import build_fit
+ from aeroworkbench.adapters.freecad.host import diagnostics
+ report['host']=diagnostics();spec=EnginePrintSpec()
+ assert sys.dont_write_bytecode and sys._awb_bytecode_hook=='assembly_launch_v1'
+ if phase=='create':
+  parts,interfaces=build_parts(spec,lambda name:print('BUILD',name,flush=True))
+  doc=App.newDocument('EngineKitUniqueParts');records=[]
+  for i,p in enumerate(parts):
+   obj=doc.addObject('Part::Feature',f'Part{i:03d}');obj.Label=p.name;obj.Shape=p.shape
+   obj.addProperty('App::PropertyInteger','PrintQuantity','Print kit');obj.PrintQuantity=len(p.placements) or 1
+   obj.addProperty('App::PropertyString','PrintPose','Print kit');obj.PrintPose=p.print_pose
+   records.append({'object':obj.Name,'name':p.name,'quantity':obj.PrintQuantity,'role':p.role,'volume_mm3':p.shape.Volume,'dimensions_mm':bounds(p.shape)['dimensions_mm'],'note':p.note,'print_pose':p.print_pose})
+  doc.recompute();doc.saveAs(str(work/'engine-parts.FCStd'))
+  manifest={'schema_version':1,'kind':'original modular FDM display kit','spec':spec.to_dict(),'physical_fit':'PENDING','balance':'PENDING','powered_test':'PENDING','motor_mount':'PENDING — reference arrangement only','interfaces':interfaces,'parts':records}
+  preview=App.newDocument('ModularEngineKit');assembly=create_assembly(preview,parts,spec,manifest)
+  assert len(assembly.PhysicalParts)<512
+  report['assembly_intersections']=check_assembly_intersections(assembly.PhysicalParts,spec,lambda name:print('PAIR_CHECK',name,flush=True))
+  assert not report['assembly_intersections']['collisions'],report['assembly_intersections']['collisions'][:15]
+  preview.saveAs(str(work/'engine-assembly.FCStd'))
+  report.update(interfaces=interfaces,unique_parts=len(parts),assembly_parts=len(assembly.PhysicalParts))
+  report['baseline_model']={'source':'engine-parts.FCStd','parts':records,'manifest':manifest,'assembly_parts':len(assembly.PhysicalParts)}
+ elif phase=='reopen':
+  old=json.loads((work/'baseline-model.json').read_text());doc=App.openDocument(str(work/old['source']))
+  shapes=[o for o in doc.Objects if hasattr(o,'PrintQuantity')];assert len(shapes)==len(old['parts'])
+  records=[]
+  for o,p in zip(shapes,old['parts']):
+   print('MESH',p['name'],flush=True)
+   shape=valid_solid(o.Shape);assert o.Label==p['name'] and o.PrintQuantity==p['quantity']
+   assert math.isclose(shape.Volume,p['volume_mm3'],rel_tol=1e-8,abs_tol=1e-5)
+   printable=shape.copy(True,False)
+   if p['print_pose']=='radial-up':rotation=App.Rotation(App.Vector(1,0,0),90)
+   elif p['print_pose']=='axial-up':rotation=App.Rotation(App.Vector(0,1,0),-90)
+   else:rotation=App.Rotation()
+   printable.transformShape(rotation.toMatrix());bb=printable.optimalBoundingBox(False,False)
+   printable.translate(App.Vector(-bb.XMin,-bb.YMin,-bb.ZMin))
+   dims=bounds(printable)['dimensions_mm'];assert build_fit(dims,spec.profile),(p['name'],dims)
+   meshfile=work/(p['name']+'.3mf');request=SimpleNamespace(format='3mf',settings=ExportSettings(linear_deflection_mm=.08,angular_deflection_deg=10))
+   checked=_mesh(printable,meshfile,request,label=p['name'])
+   records.append({**p,'print_dimensions_mm':dims,'file':meshfile.name,'sha256':hashlib.sha256(meshfile.read_bytes()).hexdigest(),'mesh':checked})
+  assembly=App.openDocument(str(work/'engine-assembly.FCStd'))
+  assert len(assembly.PrintableEngine.PhysicalParts)==old['assembly_parts']
+  assert json.loads(assembly.AeroPrintManifest.ManifestJSON)==old['manifest']
+  for o in assembly.PrintableEngine.PhysicalParts:valid_solid(o.Shape)
+  manifest={**old['manifest'],'parts':records,'native_geometry':'PASS','fresh_reopen':'PASS','separate_mesh_checks':'PASS','native_assembly':'engine-assembly.FCStd','native_parts':'engine-parts.FCStd'}
+  (work/'print-set.json').write_text(json.dumps(manifest,indent=2)+'\n')
+  report.update(fresh_reopen_parts=len(shapes),assembly_parts=old['assembly_parts'],mesh_parts=len(records),physical_fit='PENDING',powered_test='PENDING')
+ report['status']='PASS'
+except Exception:
+ report['error']=traceback.format_exc()
+finally:
+ for name in list(App.listDocuments()):App.closeDocument(name)
+ Path(os.environ['AWB_EVIDENCE_FILE']).write_text(json.dumps(report,indent=2)+'\n')
+ print('ENGINE_PRINTING',phase,report['status'],flush=True)

@@ -1,0 +1,41 @@
+CURRENT DELIVERY — HALF SIZE, EXACTLY 20 PHYSICAL PRINTED PARTS
+User selected: approximately 28 cm, enclosed housing, 220 mm printer.
+
+PRINT-20-PARTS/ contains exactly 20 STL files. Print every file once in mm at
+100% of the supplied file size; the 1:2 scaling is already included. Each STL
+is positioned on the bed. All parts fit 220 x 220 x 250 mm, including an 8 mm
+brim allowance on each side. Slicer-generated supports may be needed for shaft
+shoulders, carrier bridges and integral catches; remove them before assembly.
+Physical printer fit, snap force, strength and wear remain untested.
+
+STEP-PARTS/ contains exactly 20 corresponding STEP solids in assembly coordinates
+and millimetres. They preserve solid CAD geometry rather than mesh triangles.
+The separate model/Half-size-20-part-gearbox.step contains the assembled 20 parts.
+The separate ZIPs contain exactly the 20 files in their respective part folders.
+Print one format per part; STEP and STL describe the same physical components.
+
+Overall envelope: approximately 275.954 X x 180.658 Y x 201 Z mm including shafts.
+Gear axes: X=0 and -100; stage centres Z=41 and 106; shaft-end gap=2.5 mm.
+Reduction: 16.226044:1, input/output turn in the same direction.
+This supersedes the previous 590-piece print prototype for the current request.
+The original full-size Steel 45 engineering assembly is preserved separately.
+
+The twenty pieces are three shafts, four whole gears with integral hubs, six
+flanged plain bushings, one internal bearing carrier, two main housing halves,
+two sliding front panels and two top-cover halves. Shaft collars, cover catches,
+carrier capture peg and housing connections are integral: no loose brackets,
+pins, keys, nuts or screws are added to this 20-piece prototype. Rest the model
+on the flat reinforced rear wall when operating it by hand.
+
+For editable FreeCAD sources, run Open-Half-Size-Gearbox.FCMacro beside this file.
+Keep the python/ and model/ directories beside the macro. Each hidden Definition
+has ParametersJSON; its named physical part follows it. Change Motion.InputDegrees
+and recompute for the exact gear/shaft constraints. The bundled-source native
+console edit/undo/redo and expression checks pass; fresh GUI editing is untested.
+
+views/ contains a front view, isometric cutaway and numbered exploded view of
+the actual supplied STL geometry. These are review renders, not dimensioned
+manufacturing drawings. ASSEMBLY.txt lists a preliminary assembly sequence.
+LECTURER-ASSUMPTIONS.txt lists the unresolved engineering/prototype assumptions.
+VALIDATION.json and evidence/ contain the digital checks, including retained
+failed and resource-blocked historical attempts. No physical print was started.

@@ -40,7 +40,7 @@ def edit_selected_recipe():
     layout = QtWidgets.QVBoxLayout(dialog)
     layout.addWidget(
         QtWidgets.QLabel(
-            "Lengths in mm, in the part's CAD axes. Apply creates one Undo step."
+            "Lengths in mm; angles in degrees. Apply creates one Undo step."
         )
     )
     form = QtWidgets.QFormLayout()
@@ -58,8 +58,13 @@ def edit_selected_recipe():
             stations.setMaximumHeight(130)
             form.addRow("Stations: X, radius (one per line)", stations)
         else:
+            unit = "deg" if item.name.endswith("_deg") else "mm"
             label = (
-                item.name.removesuffix("_mm").replace("_", " ").capitalize() + " (mm)"
+                item.name.removesuffix("_mm")
+                .removesuffix("_deg")
+                .replace("_", " ")
+                .capitalize()
+                + f" ({unit})"
             )
             field = QtWidgets.QLineEdit(
                 f"{getattr(component.recipe, item.name):g}", dialog

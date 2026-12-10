@@ -1,0 +1,25 @@
+"""Open the editable half-size assembly in FreeCAD."""
+import sys
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+kit = Path(__file__).resolve().parent
+sys.path.insert(0, str(kit / "python"))
+from aeroworkbench.adapters.freecad import gearbox_twenty
+model = kit / "model/Half-size-20-part-gearbox.FCStd"
+doc = App.openDocument(str(model))
+for obj in doc.Objects:
+    if hasattr(obj, "ViewObject"):
+        obj.ViewObject.Visibility = False
+colors = {"shaft": (.34,.52,.72), "gear": (.83,.65,.28),
+          "bush": (.42,.67,.46), "carrier": (.65,.46,.68)}
+import json
+for obj in doc.GearboxAssembly.PhysicalParts:
+    obj.ViewObject.Visibility = True
+    kind = json.loads(obj.Source.ParametersJSON)["kind"]
+    obj.ViewObject.ShapeColor = colors.get(kind,(.68,.73,.77))
+    obj.ViewObject.LineColor = (.16,.20,.24)
+    obj.ViewObject.DisplayMode = "Flat Lines"
+doc.GearboxAssembly.ViewObject.Visibility = True
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()

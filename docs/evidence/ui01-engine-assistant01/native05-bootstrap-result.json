@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "phase": "bootstrap",
+  "pid": 16685,
+  "kind": "actual native CAD/bridge; no manual GUI or operating physics",
+  "checks": [],
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "startup_memory": {
+    "rss_bytes": 90701824,
+    "physical_footprint_bytes": 42746576,
+    "lifetime_peak_rss_bytes": 90669056,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "live computer-use observation",
+  "document": "Variant1-assembly",
+  "prelaunch": {
+    "selected_freecad_host_absent": true,
+    "strict_codesign_exit_code": 0,
+    "memory_pressure_numeric_level": "not observed",
+    "memory_free_percentage_observed": 58
+  },
+  "animation": {
+    "initial_angle_degrees": 0,
+    "start_observed_angle_degrees": 8.8,
+    "pause_observed_angle_degrees": 82.3,
+    "pause_slider_travel_mm": 14.62
+  },
+  "explode": "Live screenshot showed separated components and Reassemble button.",
+  "reassemble_reset": "Reassemble and Reset clicked; accessibility state showed angle 0 degrees, slider travel 0.00 mm, Start animation and Explode parts.",
+  "limitations": [
+    "Direct entry at 90 and 180 degrees was not verified; setValue 90 produced no observed accessibility change.",
+    "Live CUA screenshot appeared in tool output but was not archived; no native Qt render is represented as a live screenshot.",
+    "Physical printing and assembly were not observed."
+  ],
+  "final_state": "App left open, assembled and paused at 0 degrees; no save.",
+  "owned_process": {
+    "pid": 29069,
+    "rss_kib_sample": 398320
+  }
+}

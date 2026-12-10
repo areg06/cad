@@ -1,0 +1,267 @@
+"""Actual common bridge/dispatcher engine creation, cloning, Undo and persistence."""
+
+import hashlib
+import json
+import math
+import os
+import sys
+import traceback
+from dataclasses import asdict
+from pathlib import Path
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+work = Path(os.environ["AWB_WORK_DIR"])
+phase = os.environ["AWB_PHASE"]
+report = {
+    "status": "FAIL",
+    "phase": phase,
+    "pid": os.getpid(),
+    "kind": "actual native CAD/bridge; no manual GUI or operating physics",
+    "checks": [],
+}
+
+
+def instrument(dispatcher):
+    for kind, (name, callback) in tuple(dispatcher._handlers.items()):
+
+        def wrapped(request, callback=callback):
+            try:
+                return callback(request)
+            except Exception:
+                report["handler_cause"] = traceback.format_exc()
+                raise
+
+        dispatcher._handlers[kind] = (name, wrapped)
+
+
+try:
+    import Part
+
+    from aeroworkbench.adapters.freecad.bridge import NativeCommands
+    from aeroworkbench.adapters.freecad.engine_schematic import validate_engine
+    from aeroworkbench.adapters.freecad.host import create_project_document, diagnostics
+    from aeroworkbench.adapters.freecad.service import create_dispatcher
+    from aeroworkbench.adapters.local_bridge import Request
+    from aeroworkbench.adapters.process_metrics import own_process_memory
+    from aeroworkbench.commands.editing import ApplyEdits, CreateRecipe, Redo
+    from aeroworkbench.commands.exporting import ExportPart
+    from aeroworkbench.commands.inspection import GetProjectState
+    from aeroworkbench.commands.persistence import OpenProject, SaveProject
+    from aeroworkbench.domain.cfm56 import CFM56Recipe
+    from aeroworkbench.domain.model import Project
+    from aeroworkbench.domain.recipes import RecipeComponent
+    from aeroworkbench.domain.validation import new_id
+
+    assert sys.dont_write_bytecode and sys._awb_bytecode_hook == "assembly_launch_v1"
+    report.update(host=diagnostics(), startup_memory=own_process_memory())
+
+    def execute(dispatcher, request):
+        result = dispatcher.execute(request)
+        assert result.status == "ok", result.to_dict()
+        return result.data
+
+    def part(doc, identity):
+        return next(o for o in doc.Objects if getattr(o, "StableId", None) == identity)
+
+    if phase == "create":
+        doc = create_project_document("EngineToolAcceptance")
+        context = NativeCommands()
+        instrument(context.dispatcher)
+        context.sync()
+
+        def call(method, arguments):
+            result = context.handle(
+                Request(
+                    new_id(), method, arguments, context.session_id, timeout_ms=30000
+                )
+            )
+            assert result["status"] == "ok", result
+            report["checks"].append(
+                {"method": method, "transaction_id": result.get("transaction_id")}
+            )
+            return result
+
+        def state():
+            return call("get_project_state", {"expected_revision": None})["data"]
+
+        before = state()
+        create = call(
+            "create_engine_schematic",
+            {
+                "expected_revision": before["revision"]["id"],
+                "engine_family": "CFM56-5B",
+                "parameters": asdict(CFM56Recipe()),
+                "length_unit": "mm",
+                "angle_unit": "deg",
+                "discard_redo": False,
+            },
+        )
+        source_id = create["data"]["created"][0]
+        first = state()
+        source = part(doc, source_id)
+        assert (
+            len(first["objects"]) == len(first["components"]) == 1
+            and not first["unsupported_objects"]
+        )
+        report["source_validation"] = validate_engine(
+            source, RecipeComponent.from_dict(first["components"][0])
+        )
+        assert first["objects"][0]["solid_count"] == 183
+        assert math.isclose(
+            first["objects"][0]["dimensions"][0], CFM56Recipe().length_mm, abs_tol=1e-4
+        )
+        original_volume = source.Shape.Volume
+        clone = call(
+            "clone_engine_schematic",
+            {
+                "expected_revision": first["revision"]["id"],
+                "object_id": source_id,
+                "discard_redo": False,
+            },
+        )
+        clone_id = clone["data"]["created"][0]
+        independent = part(doc, clone_id)
+        assert not {o.Name for o in source.OwnedFeatures} & {
+            o.Name for o in independent.OwnedFeatures
+        }
+        assert source.Parameters != independent.Parameters
+        second = state()
+        clone_component = next(
+            RecipeComponent.from_dict(c)
+            for c in second["components"]
+            if c["id"] == clone_id
+        )
+        # A restored cached shape has separate TShapes whose OCCT Checked flags
+        # may differ from its dependency after validation. Preserve geometry;
+        # prove the comparison also rejects a genuinely displaced cache.
+        doc.openTransaction("Restored engine cache regression")
+        try:
+            restored_cache = Part.Shape()
+            restored_cache.importBrepFromString(independent.Shape.exportBrepToString())
+            independent.Shape = restored_cache
+            validate_engine(independent, clone_component)
+            displaced = restored_cache.copy()
+            displaced.translate(App.Vector(0, 0, 0.1))
+            independent.Shape = displaced
+            try:
+                validate_engine(independent, clone_component)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Displaced managed engine cache was accepted")
+        finally:
+            doc.abortTransaction()
+        doc.recompute()
+        report["restored_cache_and_displaced_negative"] = True
+        edit = call(
+            "set_parameter",
+            {
+                "expected_revision": second["revision"]["id"],
+                "object_id": clone_id,
+                "parameter": "fan_diameter_mm",
+                "value": 1700,
+                "unit": "mm",
+                "discard_redo": False,
+            },
+        )
+        third = state()
+        assert math.isclose(source.Parameters.FanDiameter.Value, 1734.82, abs_tol=1e-7)
+        assert independent.Parameters.FanDiameter.Value == 1700
+        assert math.isclose(source.Shape.Volume, original_volume, rel_tol=1e-12)
+        undo = call("undo_transaction", {"expected_revision": third["revision"]["id"]})
+        assert undo["data"]["source_transaction_id"] == edit["transaction_id"]
+        assert math.isclose(
+            independent.Parameters.FanDiameter.Value, 1734.82, abs_tol=1e-7
+        )
+        restored = state()
+        execute(context.dispatcher, Redo(expected_revision=restored["revision"]["id"]))
+        report["independent_clone_and_exact_undo_redo"] = True
+        current = execute(context.dispatcher, GetProjectState())
+        # Inject only the metadata writer, after a complete third graph, proving
+        # native transaction rollback rather than testing a fabricated geometry.
+        snapshot = (
+            tuple(o.Name for o in doc.Objects),
+            doc.AeroProject.ProjectJSON,
+            doc.UndoCount,
+        )
+
+        def fail_write(*args):
+            raise RuntimeError("Injected metadata write failure")
+
+        refused = create_dispatcher(write_project=fail_write).execute(
+            ApplyEdits(
+                (CreateRecipe(RecipeComponent(recipe=CFM56Recipe())),),
+                expected_revision=current.revision.id,
+            )
+        )
+        assert refused.status == "error"
+        assert (
+            tuple(o.Name for o in doc.Objects),
+            doc.AeroProject.ProjectJSON,
+            doc.UndoCount,
+        ) == snapshot
+        report["injected_write_failure_native_rollback"] = True
+        saved = execute(
+            context.dispatcher,
+            SaveProject(str(work / "engine.FCStd"), current.revision.id),
+        )
+        report["baseline_model"] = {
+            "native_sha256": hashlib.sha256(
+                (work / "engine.FCStd").read_bytes()
+            ).hexdigest(),
+            "source_id": source_id,
+            "clone_id": clone_id,
+            "project_json": Project.from_json(doc.AeroProject.ProjectJSON).to_dict(),
+        }
+        report["source_measurement"] = next(
+            o for o in first["objects"] if o["object_id"] == source_id
+        )
+        report["model_memory"] = own_process_memory()
+        App.closeDocument(doc.Name)
+    elif phase == "reopen":
+        expected = json.loads((work / "baseline-model.json").read_text())
+        assert (
+            hashlib.sha256((work / "engine.FCStd").read_bytes()).hexdigest()
+            == expected["native_sha256"]
+        )
+        service = create_dispatcher()
+        instrument(service)
+        execute(service, OpenProject(str(work / "engine.FCStd")))
+        doc = App.ActiveDocument
+        current = execute(service, GetProjectState())
+        assert (
+            Project.from_json(doc.AeroProject.ProjectJSON).to_dict()
+            == expected["project_json"]
+        )
+        for component in current.components:
+            validate_engine(part(doc, component.id), component)
+        assert len(current.objects) == 2 and all(
+            o.solid_count == 183 for o in current.objects
+        )
+        assert part(doc, expected["clone_id"]).Parameters.FanDiameter.Value == 1700
+        exported = execute(
+            service,
+            ExportPart(expected["source_id"], current.revision.id, "step", "mm"),
+        )
+        report["export_result"] = asdict(exported)
+        imported = Part.read(str(exported.path))
+        assert imported.isValid() and len(imported.Solids) == 183
+        assert math.isclose(
+            imported.Volume, part(doc, expected["source_id"]).Shape.Volume, rel_tol=1e-7
+        )
+        report["fresh_reopen_and_independent_STEP_solids"] = 183
+        report["model_memory"] = own_process_memory()
+        App.closeDocument(doc.Name)
+    report["status"] = "PASS"
+except Exception:
+    report["error"] = traceback.format_exc()
+finally:
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    Path(os.environ["AWB_EVIDENCE_FILE"]).write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
+    print("ENGINE_SCHEMATIC", phase, report["status"], flush=True)

@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "kind": "automated portable contracts, filesystem, lifecycle and mathematical process tests; no live native solver claim",
+  "python": "3.13.0",
+  "architecture": "arm64",
+  "elapsed_s": 0.0006151669995233533,
+  "tests_run": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "test": "test_layout.LayoutTests.test_datum_span_is_not_mislabeled_as_overall_length",
+      "status": "PASS"
+    },
+    {
+      "test": "test_layout.LayoutTests.test_invalid_nonfinite_units_and_edit_ranges_refuse",
+      "status": "PASS"
+    },
+    {
+      "test": "test_layout.LayoutTests.test_known_annulus_and_partial_frustum_volumes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_layout.LayoutTests.test_schematic_sections_fit_declared_axial_envelope_and_positive_volumes",
+      "status": "PASS"
+    },
+    {
+      "test": "test_layout.LayoutTests.test_stage_counts_and_reference_fan_count",
+      "status": "PASS"
+    }
+  ],
+  "job_test_qualifications": [
+    "SYNTHETIC external workers test process lifecycle, not physics",
+    "Context write failure is injected with unittest.mock.patch",
+    "Publication cancellation injects a deterministic scheduling boundary",
+    "Controller death and adapter crash use actual os._exit",
+    "Sweep/optimization tests use actual preliminary mathematical children",
+    "Native CAD, solvers, GUI and physical tests require separate evidence"
+  ]
+}

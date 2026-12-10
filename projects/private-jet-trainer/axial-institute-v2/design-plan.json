@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "revision": "axial-institute-v2",
+  "architecture": "Original CFM56-style axial two-spool teaching model; not production engine geometry",
+  "stages": {
+    "fan": 1,
+    "lpc": 4,
+    "hpc": 9,
+    "hpt": 1,
+    "lpt": 4
+  },
+  "spec": {
+    "fan_diameter_mm": 240.0,
+    "width_clearance_mm": 0.4,
+    "axial_clearance_mm": 0.2,
+    "minimum_wall_mm": 1.6,
+    "trailing_edge_mm": 0.8,
+    "motor_max_rpm": 68.4,
+    "belt_reduction": 2.0,
+    "assumed_motor_shaft_mm": 4.0
+  },
+  "core_body_length_mm": 404.1011151757608,
+  "length_mm": 420.2651597827913,
+  "fan_diameter_mm": 240.0,
+  "sections": [
+    {
+      "name": "Fan",
+      "role": "fan",
+      "x_mm": 58.59466170048531,
+      "hub_mm": 36.0,
+      "tip_mm": 120.0,
+      "blade_span_mm": 84.0,
+      "annulus_mm2": 41167.43013264065
+    },
+    {
+      "name": "LPC1",
+      "role": "lpc",
+      "x_mm": 78.79971745927337,
+      "hub_mm": 36.0,
+      "tip_mm": 67.2,
+      "blade_span_mm": 31.200000000000003,
+      "annulus_mm2": 10115.42568973456
+    },
+    {
+      "name": "LPC2",
+      "role": "lpc",
+      "x_mm": 92.53915537524922,
+      "hub_mm": 36.0,
+      "tip_mm": 64.2,
+      "blade_span_mm": 28.200000000000003,
+      "annulus_mm2": 8877.009865689464
+    },
+    {
+      "name": "LPC3",
+      "role": "lpc",
+      "x_mm": 106.27859329122509,
+      "hub_mm": 36.0,
+      "tip_mm": 61.2,
+      "blade_span_mm": 25.200000000000003,
+      "annulus_mm2": 7695.142709408984
+    },
+    {
+      "name": "LPC4",
+      "role": "lpc",
+      "x_mm": 120.01803120720098,
+      "hub_mm": 36.0,
+      "tip_mm": 58.2,
+      "blade_span_mm": 22.200000000000003,
+      "annulus_mm2": 6569.82422089312
+    },
+    {
+      "name": "HPC1",
+      "role": "hpc",
+      "x_mm": 139.41488473563746,
+      "hub_mm": 33.6,
+      "tip_mm": 53.4,
+      "blade_span_mm": 19.799999999999997,
+      "annulus_mm2": 5411.707505073778
+    },
+    {
+      "name": "HPC2",
+      "role": "hpc",
+      "x_mm": 150.5276654029709,
+      "hub_mm": 33.0,
+      "tip_mm": 52.2,
+      "blade_span_mm": 19.200000000000003,
+      "annulus_mm2": 5139.142926448328
+    },
+    {
+      "name": "HPC3",
+      "role": "hpc",
+      "x_mm": 161.6404460703043,
+      "hub_mm": 32.400000000000006,
+      "tip_mm": 51.0,
+      "blade_span_mm": 18.599999999999994,
+      "annulus_mm2": 4873.364187954629
+    },
+    {
+      "name": "HPC4",
+      "role": "hpc",
+      "x_mm": 172.75322673763773,
+      "hub_mm": 31.8,
+      "tip_mm": 49.800000000000004,
+      "blade_span_mm": 18.000000000000004,
+      "annulus_mm2": 4614.371289592689
+    },
+    {
+      "name": "HPC5",
+      "role": "hpc",
+      "x_mm": 183.86600740497116,
+      "hub_mm": 31.200000000000003,
+      "tip_mm": 48.6,
+      "blade_span_mm": 17.4,
+      "annulus_mm2": 4362.1642313625
+    },
+    {
+      "name": "HPC6",
+      "role": "hpc",
+      "x_mm": 194.97878807230458,
+      "hub_mm": 30.6,
+      "tip_mm": 47.400000000000006,
+      "blade_span_mm": 16.800000000000004,
+      "annulus_mm2": 4116.743013264067
+    },
+    {
+      "name": "HPC7",
+      "role": "hpc",
+      "x_mm": 206.091568739638,
+      "hub_mm": 30.0,
+      "tip_mm": 46.2,
+      "blade_span_mm": 16.200000000000003,
+      "annulus_mm2": 3878.1076352973846
+    },
+    {
+      "name": "HPC8",
+      "role": "hpc",
+      "x_mm": 217.20434940697143,
+      "hub_mm": 29.400000000000002,
+      "tip_mm": 45.0,
+      "blade_span_mm": 15.599999999999998,
+      "annulus_mm2": 3646.258097462457
+    },
+    {
+      "name": "HPC9",
+      "role": "hpc",
+      "x_mm": 228.31713007430483,
+      "hub_mm": 28.8,
+      "tip_mm": 43.8,
+      "blade_span_mm": 14.999999999999996,
+      "annulus_mm2": 3421.194399759284
+    },
+    {
+      "name": "HPT1",
+      "role": "hpt",
+      "x_mm": 301.0553308059418,
+      "hub_mm": 38.4,
+      "tip_mm": 49.8,
+      "blade_span_mm": 11.399999999999999,
+      "annulus_mm2": 3158.8085813314638
+    },
+    {
+      "name": "LPT1",
+      "role": "lpt",
+      "x_mm": 320.2193754129722,
+      "hub_mm": 40.800000000000004,
+      "tip_mm": 55.2,
+      "blade_span_mm": 14.399999999999999,
+      "annulus_mm2": 4342.93768432253
+    },
+    {
+      "name": "LPT2",
+      "role": "lpt",
+      "x_mm": 337.1916222503542,
+      "hub_mm": 45.0,
+      "tip_mm": 59.76,
+      "blade_span_mm": 14.759999999999998,
+      "annulus_mm2": 4857.711516717384
+    },
+    {
+      "name": "LPT3",
+      "role": "lpt",
+      "x_mm": 354.16386908773615,
+      "hub_mm": 49.2,
+      "tip_mm": 64.32000000000001,
+      "blade_span_mm": 15.120000000000005,
+      "annulus_mm2": 5392.300002296963
+    },
+    {
+      "name": "LPT4",
+      "role": "lpt",
+      "x_mm": 371.13611592511813,
+      "hub_mm": 53.400000000000006,
+      "tip_mm": 68.88000000000001,
+      "blade_span_mm": 15.480000000000004,
+      "annulus_mm2": 5946.703141061263
+    }
+  ],
+  "compressor_outlet_inlet_annulus_ratio": 0.3382155635062611,
+  "turbine_outlet_inlet_annulus_ratio": 1.8825778732545668,
+  "operation": "Hand-turned trainer; independent visual LP/HP motion; no motor/belt specified",
+  "lp_handwheel_source_part": "Driven-pulley-2-to-1",
+  "core_nozzle": {
+    "start_mm": 384.475553841094,
+    "exit_mm": 420.2651597827913,
+    "inlet_radius_mm": 73.2,
+    "exit_radius_mm": 54.0,
+    "wall_mm": 3.0,
+    "quarter_parts": 4
+  },
+  "physical_fit": "PENDING",
+  "flow_analysis": "NOT_SOLVED",
+  "teaching_notice": "Annulus dimensions are geometric. Pressure trends and moving air paths are qualitative teaching cues, not CFD or measured performance.",
+  "sources": [
+    {
+      "url": "https://www.faa.gov/sites/faa.gov/files/03_amtp_ch1.pdf",
+      "use": "Axial rotor/stator stages and progressively reduced annulus."
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/857224/Volume_03_Propulsion.pdf",
+      "use": "AP3456 chapter3-6, pp6-9: contracting annulus and density/continuity; chapters3-8/3-9: turbines and exhaust."
+    },
+    {
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/compth.html",
+      "use": "Compressor increases total pressure/temperature by shaft work."
+    },
+    {
+      "url": "https://www.grc.nasa.gov/WWW/K-12/BGP/powtrbth.html",
+      "use": "Turbine extracts shaft work while total pressure and temperature fall."
+    }
+  ],
+  "assembly_pieces": 434,
+  "unique_print_designs": 99,
+  "source_hashes": {
+    "engine-parts.FCStd": "a0879066791598ebc8dc76d76a466fc80f1f8893446b28963def90a80fedeb5e",
+    "engine-assembly-print-source.FCStd": "a1769732097744a8317a4cacb34649c8e981e7315456fdef069b20a2f2b8a34a",
+    "print-set.json": "a52e5ad41ebbffd684e8a80bc9d3d7993149463d09f3d472893b9c7dc9972b3a"
+  }
+}

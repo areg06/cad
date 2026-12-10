@@ -101,6 +101,7 @@ class AssistantPanel:
         self.answer_form = QtWidgets.QFormLayout(self.answer_widget)
         approval_layout.addWidget(self.answer_widget)
         self.answer_fields = {}
+        self.elicitation_specs = ()
         approvals = QtWidgets.QHBoxLayout()
         self.allow = QtWidgets.QPushButton("Allow once", self.approval)
         self.allow.setAccessibleName("Allow requested operation once")
@@ -581,7 +582,55 @@ class AssistantPanel:
         while self.answer_form.rowCount():
             self.answer_form.removeRow(0)
         self.answer_fields = {}
-        self.answer_widget.setVisible(event["method"] == "item/tool/requestUserInput")
+        self.elicitation_specs = ()
+        self.answer_widget.setVisible(
+            event["method"]
+            in ("item/tool/requestUserInput", "mcpServer/elicitation/request")
+        )
+        if event["method"] == "mcpServer/elicitation/request":
+            from aeroworkbench.adapters.codex.elicitation import form_fields
+
+            self.approval_text.setText(
+                str(
+                    redact(
+                        str(params.get("serverName", "CAD tool"))
+                        + "\n"
+                        + str(params.get("message", ""))
+                    )
+                )[:4000]
+            )
+            self.allow.setText("Allow once")
+            try:
+                self.elicitation_specs = form_fields(params)
+                for spec in self.elicitation_specs:
+                    if spec.choices or spec.kind == "boolean":
+                        field = self.QtWidgets.QComboBox(self.answer_widget)
+                        field.addItem("Choose…", None)
+                        for value, title in spec.choices or (
+                            (True, "Yes"),
+                            (False, "No"),
+                        ):
+                            field.addItem(title, value)
+                    else:
+                        field = self.QtWidgets.QLineEdit(self.answer_widget)
+                        field.setMaxLength(
+                            spec.max_length if spec.kind == "string" else 64
+                        )
+                    field.setAccessibleName(spec.title)
+                    field.setToolTip(spec.description)
+                    label = self.QtWidgets.QLabel(
+                        spec.title + (" *" if spec.required else ""), self.answer_widget
+                    )
+                    label.setWordWrap(True)
+                    label.setTextFormat(self.QtCore.Qt.PlainText)
+                    self.answer_form.addRow(label, field)
+                    self.answer_fields[spec.name] = field
+                self.allow.setEnabled(True)
+                self.status.setText("Review and allow this request once, or decline")
+            except (ValueError, TypeError) as exc:
+                self.allow.setEnabled(False)
+                self.status.setText(str(exc))
+            return
         if event["method"] == "item/tool/requestUserInput":
             for question in params["questions"]:
                 field = self.QtWidgets.QLineEdit(self.answer_widget)
@@ -662,6 +711,22 @@ class AssistantPanel:
             result = {
                 "answers": {key: {"answers": [text]} for key, text in answers.items()}
             }
+        elif event["method"] == "mcpServer/elicitation/request" and allow:
+            answers = {}
+            for spec in self.elicitation_specs:
+                field = self.answer_fields[spec.name]
+                answers[spec.name] = (
+                    field.currentData()
+                    if spec.choices or spec.kind == "boolean"
+                    else field.text()
+                )
+            try:
+                result = approval_response(
+                    event["method"], event["params"], True, answers
+                )
+            except ValueError as exc:
+                self.status.setText(str(exc))
+                return
         else:
             result = approval_response(event["method"], event["params"], allow)
         self.pending_approvals.popleft()

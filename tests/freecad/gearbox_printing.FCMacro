@@ -1,0 +1,407 @@
+"""Sequential, native-main-thread print-kit creation and checks."""
+
+import hashlib
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+from types import SimpleNamespace
+
+import Part
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+work = Path(os.environ["AWB_WORK_DIR"])
+request = json.loads((work / "request.json").read_text())
+kit = Path(request["kit"])
+plan = json.loads((kit / "layout.json").read_text())
+designs = {d["id"]: d for d in plan["designs"]}
+report = dict(status="FAIL", pid=os.getpid(), phase=os.environ["AWB_PHASE"], rows=[])
+
+try:
+    from aeroworkbench.adapters.freecad import gearbox_printing as g
+    from aeroworkbench.adapters.freecad.exporting import _mesh
+    from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+
+    assert not App.GuiUp and memory_pressure_flag() == 1
+    assert sys.dont_write_bytecode and sys._awb_bytecode_hook == "assembly_launch_v1"
+    phase = report["phase"]
+    if phase == "blank":
+        for value in request["ids"]:
+            idx = int(value)
+            s = g.gear_blank(idx)
+            s.exportBrep(str(kit / "brep" / f"blank-G{idx + 1}.brep"))
+            report["rows"].append(
+                dict(
+                    gear=idx,
+                    valid=s.isValid(),
+                    volume_mm3=s.Volume,
+                    solids=len(s.Solids),
+                )
+            )
+    elif phase == "parts":
+        for name in request["ids"]:
+            d = designs[name]
+            blank = None
+            if "gear" in d and d["kind"] in (
+                "small_gear",
+                "gear_quarter",
+                "tooth_test",
+            ):
+                blank = Part.read(str(kit / "brep" / f"blank-G{d['gear'] + 1}.brep"))
+            s = g.make_part(d, blank)
+            s.exportBrep(str(kit / "brep" / (name + ".brep")))
+            bed, pose = g.print_pose(s, d)
+            bbox = bed.optimalBoundingBox(False, False)
+            dims = [bbox.XLength, bbox.YLength, bbox.ZLength]
+            assert (
+                dims[0] + 16 <= 220.001
+                and dims[1] + 16 <= 220.001
+                and dims[2] <= 250.001
+            ), (name, dims)
+            row = dict(
+                id=name,
+                valid_native=True,
+                closed_native=True,
+                solid_count=1,
+                volume_mm3=s.Volume,
+                bed_dimensions_mm=dims,
+                canonical_bounds_mm=[
+                    [
+                        getattr(s.optimalBoundingBox(False, False), a + c)
+                        for a in ("X", "Y", "Z")
+                    ]
+                    for c in ("Min", "Max")
+                ],
+                canonical_to_bed=dict(
+                    origin=list(pose.Base), quaternion=list(pose.Rotation.Q)
+                ),
+                files={},
+            )
+            for fmt in ("stl", "3mf"):
+                path = kit / fmt / (name + "." + fmt)
+                settings = SimpleNamespace(
+                    linear_deflection_mm=0.10,
+                    angular_deflection_deg=15,
+                    stl_encoding="binary",
+                )
+                checked = _mesh(
+                    bed,
+                    path,
+                    SimpleNamespace(format=fmt, settings=settings),
+                    label=name,
+                )
+                row["files"][fmt] = dict(
+                    path=str(path.relative_to(kit)),
+                    sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                    bytes=path.stat().st_size,
+                    check=checked,
+                )
+            (kit / "checks" / (name + ".json")).write_text(
+                json.dumps(row, indent=2) + "\n"
+            )
+            report["rows"].append(
+                dict(
+                    id=name,
+                    dimensions_mm=dims,
+                    facets=row["files"]["stl"]["check"]["facets"],
+                )
+            )
+            print("PART", name, "PASS", flush=True)
+            del s, bed, blank
+    elif phase == "assembly":
+        doc = App.newDocument("PrintedGearbox")
+        info = doc.addObject("App::FeaturePython", "PrintParameters")
+        info.addProperty("App::PropertyString", "LayoutJSON").LayoutJSON = json.dumps(
+            plan
+        )
+        info.addProperty("App::PropertyString", "SourceSHA256").SourceSHA256 = plan[
+            "source_sha256"
+        ]
+        cache = {}
+        bounds = []
+        for inst in plan["instances"]:
+            name = inst["part"]
+            if name not in cache:
+                cache[name] = Part.read(str(kit / "brep" / (name + ".brep")))
+            s = cache[name]
+            obj = doc.addObject("Part::Feature", "P_" + inst["id"].replace("-", "_"))
+            obj.Label = inst["id"] + " | " + name
+            obj.Shape = s
+            obj.Placement = g.placement(inst["origin"], inst["frame"]).multiply(
+                s.Placement
+            )
+            obj.addProperty("App::PropertyString", "PrintPart").PrintPart = name
+            obj.addProperty(
+                "App::PropertyString", "ParametersJSON"
+            ).ParametersJSON = json.dumps(designs[name])
+            obj.addProperty(
+                "App::PropertyString", "AssemblyPoseJSON"
+            ).AssemblyPoseJSON = json.dumps(
+                dict(origin=inst["origin"], frame=inst["frame"])
+            )
+            obj.addProperty("App::PropertyInteger", "Rotor").Rotor = inst["rotor"]
+            bb = obj.Shape.optimalBoundingBox(False, False)
+            bounds.append(
+                dict(
+                    id=inst["id"],
+                    part=name,
+                    rotor=inst["rotor"],
+                    bounds=[
+                        [getattr(bb, a + c) for a in ("X", "Y", "Z")]
+                        for c in ("Min", "Max")
+                    ],
+                )
+            )
+        doc.recompute()
+        doc.saveAs(str(kit / "model/Printed-gearbox.FCStd"))
+        (kit / "checks/instances.json").write_text(json.dumps(bounds, indent=2) + "\n")
+        inputs = dict(
+            layout_sha256=hashlib.sha256(
+                (kit / "layout.json").read_bytes()
+            ).hexdigest(),
+            brep_sha256={
+                name: hashlib.sha256(
+                    (kit / "brep" / (name + ".brep")).read_bytes()
+                ).hexdigest()
+                for name in cache
+            },
+            native_sha256=hashlib.sha256(
+                (kit / "model/Printed-gearbox.FCStd").read_bytes()
+            ).hexdigest(),
+            native_report=str((work / "result.json").relative_to(kit)),
+        )
+        (kit / "checks/assembly-inputs.json").write_text(
+            json.dumps(inputs, indent=2) + "\n"
+        )
+        report["instances"] = len(bounds)
+    elif phase == "interference":
+        cache = {}
+        instances = {i["id"]: i for i in plan["instances"]}
+        report["layout_sha256"] = hashlib.sha256(
+            (kit / "layout.json").read_bytes()
+        ).hexdigest()
+        report["brep_sha256"] = {}
+
+        def load(name):
+            inst = instances[name]
+            part = inst["part"]
+            if part not in cache:
+                source = kit / "brep" / (part + ".brep")
+                report["brep_sha256"][part] = hashlib.sha256(
+                    source.read_bytes()
+                ).hexdigest()
+                cache[part] = Part.read(str(source))
+            s = cache[part].copy()
+            s.Placement = g.placement(inst["origin"], inst["frame"]).multiply(
+                s.Placement
+            )
+            return s
+
+        pairs = json.loads((kit / "checks/interference-pairs.json").read_text())
+        for value in request["ids"]:
+            a, b = pairs[int(value)]
+            sa, sb = load(a), load(b)
+            ba, bb = (
+                sa.optimalBoundingBox(False, False),
+                sb.optimalBoundingBox(False, False),
+            )
+            lo = [
+                max(getattr(ba, c + "Min"), getattr(bb, c + "Min"))
+                for c in ("X", "Y", "Z")
+            ]
+            hi = [
+                min(getattr(ba, c + "Max"), getattr(bb, c + "Max"))
+                for c in ("X", "Y", "Z")
+            ]
+            if all(y > x for x, y in zip(lo, hi)):
+                clip = g.box(
+                    *(y - x + 0.02 for x, y in zip(lo, hi)),
+                    origin=tuple(x - 0.01 for x in lo),
+                )
+                aa, bb = sa.common(clip), sb.common(clip)
+                volume = abs(aa.common(bb).Volume) if aa.Solids and bb.Solids else 0
+            else:
+                volume = 0
+            report["rows"].append(dict(pair=[a, b], common_mm3=volume))
+            if volume > 1e-3:
+                print("INTERFERENCE", a, b, volume, flush=True)
+        report["max_common_mm3"] = max(
+            (x["common_mm3"] for x in report["rows"]), default=0
+        )
+        assert report["max_common_mm3"] < 1e-3
+    elif phase == "alignment":
+        model = kit / "model/Printed-gearbox.FCStd"
+        doc = App.openDocument(str(model))
+        parts = {
+            o.Label.split(" | ")[0]: o for o in doc.Objects if hasattr(o, "PrintPart")
+        }
+
+        def cylinder_axis(name, radius, expected_x):
+            values = []
+            for face in parts[name].Shape.Faces:
+                surface = face.Surface
+                if (
+                    all(hasattr(surface, k) for k in ("Radius", "Axis", "Center"))
+                    and abs(surface.Radius - radius) < 1e-6
+                    and abs(abs(surface.Axis.z) - 1) < 1e-9
+                ):
+                    assert (
+                        abs(surface.Center.x - expected_x) < 1e-6
+                        and abs(surface.Center.y) < 1e-6
+                    )
+                    values.append(
+                        dict(
+                            radius_mm=surface.Radius,
+                            center=list(surface.Center),
+                            axis=list(surface.Axis),
+                        )
+                    )
+            assert values, (name, radius)
+            return values
+
+        for name, radius, x in (
+            ("S1", 15, 0),
+            ("S2-L", 20, -200),
+            ("S2-U", 20, -200),
+            ("S3", 22.5, 0),
+            ("G1", 17.7, 0),
+            ("G2-hub", 20.2, -200),
+            ("G3", 20.2, -200),
+            ("G4-hub", 25.2, 0),
+            ("S1-low-pod", 36.2, 0),
+            ("S2-low-pod", 40.2, -200),
+            ("S2-high-pod", 40.2, -200),
+            ("S3-high-pod", 50.2, 0),
+            ("inner-cradle", 36.2, 0),
+            ("inner-cradle", 50.2, 0),
+        ):
+            report["rows"].append(
+                dict(part=name, cylindrical_faces=cylinder_axis(name, radius, x))
+            )
+        for name, radius, x, z in (
+            ("S1-low-bush", 15.3, 0, 9.5),
+            ("S1-inner-bush", 15.3, 0, 139),
+            ("S2-low-bush", 17.8, -200, 10.5),
+            ("S2-high-bush", 17.8, -200, 279.5),
+            ("S3-inner-bush", 22.8, 0, 169),
+            ("S3-high-bush", 22.8, 0, 277.5),
+        ):
+            cylinder_axis(name, radius, x)
+            bb = parts[name].Shape.optimalBoundingBox(False, False)
+            center = (bb.ZMin + bb.ZMax) / 2
+            assert abs(center - z) < 1e-6
+            report["rows"].append(
+                dict(part=name, bore_diameter_mm=2 * radius, center_z_mm=center)
+            )
+        gap = (
+            parts["S3"].Shape.optimalBoundingBox(False, False).ZMin
+            - parts["S1"].Shape.optimalBoundingBox(False, False).ZMax
+        )
+        assert abs(gap - 5) < 1e-5
+        carrier_gap = (
+            parts["G4-hub"].Shape.optimalBoundingBox(False, False).ZMin
+            - parts["inner-cradle"].Shape.optimalBoundingBox(False, False).ZMax
+        )
+        assert abs(carrier_gap - 0.5) < 1e-5
+        report["shaft_end_gap_mm"] = gap
+        report["carrier_to_output_hub_axial_gap_mm"] = carrier_gap
+        report["gear_center_distances_mm"] = [200, 200]
+        report["native_model_sha256"] = hashlib.sha256(model.read_bytes()).hexdigest()
+    elif phase == "portable":
+        sys.path.insert(0, str(kit / "source"))
+        from gearbox_print_source.adapters.freecad import gearbox_printing as portable
+
+        assert str(kit / "source") in portable.__file__
+        model = kit / "model/Printed-gearbox.FCStd"
+        before_hash = hashlib.sha256(model.read_bytes()).hexdigest()
+        doc = App.openDocument(str(model))
+        doc.UndoMode = 1
+        parts = [o for o in doc.Objects if hasattr(o, "PrintPart")]
+        assert len(parts) == len(plan["instances"])
+        obj = next(o for o in parts if o.PrintPart == "BUSH-30")
+        original = json.loads(obj.ParametersJSON)
+        before = obj.Shape.Volume
+        original_pose = App.Placement(obj.Placement)
+        changed = {**original, "bore": original["bore"] + 0.2}
+        portable.regenerate_object(obj, changed)
+        assert obj.Shape.isValid() and len(obj.Shape.Solids) == 1
+        assert obj.Shape.Volume < before
+        assert abs(json.loads(obj.ParametersJSON)["bore"] - 30.8) < 1e-9
+        for v in (App.Vector(), App.Vector(1, 0, 0), App.Vector(0, 0, 1)):
+            assert (obj.Placement.multVec(v) - original_pose.multVec(v)).Length < 1e-7
+        changed_volume = obj.Shape.Volume
+        doc.undo()
+        assert abs(obj.Shape.Volume - before) < 1e-5
+        assert json.loads(obj.ParametersJSON) == original
+        doc.redo()
+        assert abs(obj.Shape.Volume - changed_volume) < 1e-5
+        doc.undo()
+        try:
+            portable.regenerate_object(obj, {**original, "bore": 1000})
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid ring bore was accepted")
+        assert abs(obj.Shape.Volume - before) < 1e-5
+        assert json.loads(obj.ParametersJSON) == original
+        assert hashlib.sha256(model.read_bytes()).hexdigest() == before_hash
+        report["portable"] = dict(
+            parts=len(parts),
+            bore_before=original["bore"],
+            bore_after=changed["bore"],
+            volume_before_mm3=before,
+            volume_after_mm3=changed_volume,
+            pose_preserved=True,
+            undo_redo="PASS",
+            invalid_input_preserves_part=True,
+            saved_source_unchanged=True,
+            source_module=portable.__file__,
+        )
+    elif phase == "contact":
+        from aeroworkbench.domain.gearbox import angles
+
+        for stage in (1, 2):
+            for angle in (0, 3.5, 90):
+                a, b = (0, 1) if stage == 1 else (2, 3)
+                sa = Part.read(str(kit / "brep" / f"blank-G{a + 1}.brep"))
+                sb = Part.read(str(kit / "brep" / f"blank-G{b + 1}.brep"))
+                phi = angles(angle)
+                for shape, idx in ((sa, a), (sb, b)):
+                    gear = g.GEARS[idx]
+                    shape.rotate(App.Vector(), App.Vector(0, 0, 1), phi[gear.shaft - 1])
+                    shape.translate(App.Vector(-200 if gear.shaft == 2 else 0, 0, 0))
+                ba, bb = sa.BoundBox, sb.BoundBox
+                lo = [
+                    max(getattr(ba, c + "Min"), getattr(bb, c + "Min"))
+                    for c in ("X", "Y", "Z")
+                ]
+                hi = [
+                    min(getattr(ba, c + "Max"), getattr(bb, c + "Max"))
+                    for c in ("X", "Y", "Z")
+                ]
+                clip = g.box(
+                    *(y - x + 0.02 for x, y in zip(lo, hi)),
+                    origin=tuple(x - 0.01 for x in lo),
+                )
+                aa, bb = sa.common(clip), sb.common(clip)
+                common = abs(aa.common(bb).Volume)
+                report["rows"].append(
+                    dict(stage=stage, input_degrees=angle, common_mm3=common)
+                )
+                assert common < 1e-3
+    else:
+        raise ValueError("Unknown print phase")
+    report["status"] = "PASS"
+except BaseException:
+    report["error"] = traceback.format_exc()
+finally:
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    Path(os.environ["AWB_EVIDENCE_FILE"]).write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
+    print("PRINT-KIT", report["phase"], report["status"], flush=True)

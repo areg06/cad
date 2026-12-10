@@ -15,6 +15,39 @@ spec.loader.exec_module(module)
 
 
 class SDKProtocolTests(unittest.IsolatedAsyncioTestCase):
+    async def test_engine_inputs_defaults_family_and_unknown_fields_are_bounded(self):
+        from aeroworkbench.domain.validation import new_id
+
+        async with Client(module.build_server(Path("/offline"))) as client:
+            args = {
+                "document_session_id": new_id(),
+                "expected_revision": new_id(),
+                "parameters": {},
+                "length_unit": "mm",
+                "angle_unit": "deg",
+            }
+            with patch.object(module, "call_local") as bridge:
+                bridge.return_value = {"status": "ok", "data": {"fixture": True}}
+                accepted = await client.call_tool("create_engine_schematic", args)
+                self.assertFalse(accepted.is_error)
+                sent = bridge.call_args.args[2]
+                self.assertEqual(sent["engine_family"], "CFM56-5B")
+                self.assertAlmostEqual(sent["parameters"]["fan_diameter_mm"], 1734.82)
+                self.assertEqual(sent["parameters"]["shell_sweep_deg"], 270)
+                for changed in (
+                    {"engine_family": "CFM56-7B"},
+                    {"parameters": {"fan_diameter_mm": True}},
+                    {"parameters": {"python": "not executable"}},
+                    {"length_unit": "m"},
+                    {"parameters": {"shell_sweep_deg": 1}},
+                ):
+                    bridge.reset_mock()
+                    rejected = await client.call_tool(
+                        "create_engine_schematic", {**args, **changed}
+                    )
+                    self.assertTrue(rejected.is_error)
+                    bridge.assert_not_called()
+
     async def test_export_formats_settings_are_typed_and_do_not_expose_output_paths(
         self,
     ):
@@ -73,7 +106,7 @@ class SDKProtocolTests(unittest.IsolatedAsyncioTestCase):
                     self.assertFalse(result.is_error)
                     self.assertEqual(bridge.call_args.kwargs["client_id"], actor)
 
-    async def test_eight_tools_schemas_annotations_and_structured_offline_error(self):
+    async def test_tools_schemas_annotations_and_structured_offline_error(self):
         with tempfile.TemporaryDirectory() as directory:
             async with Client(
                 module.build_server(Path(directory) / "missing.json")
@@ -86,6 +119,8 @@ class SDKProtocolTests(unittest.IsolatedAsyncioTestCase):
                         "get_project_state",
                         "inspect_selection",
                         "create_wing",
+                        "create_engine_schematic",
+                        "clone_engine_schematic",
                         "set_parameter",
                         "measure_object",
                         "validate_geometry",
@@ -98,6 +133,8 @@ class SDKProtocolTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(tools["undo_transaction"].annotations.destructive_hint)
                 for name in (
                     "create_wing",
+                    "create_engine_schematic",
+                    "clone_engine_schematic",
                     "set_parameter",
                     "export_part",
                     "undo_transaction",

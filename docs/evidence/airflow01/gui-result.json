@@ -1,0 +1,223 @@
+{
+  "status": "PASS",
+  "phase": "gui",
+  "pid": 27150,
+  "kind": "native BRep/scene/Qt API; paths illustrative; CFD not run",
+  "native_sections": [
+    {
+      "name": "Fan-blade",
+      "radius_mm": 101.828,
+      "chord_mm": 13.68,
+      "trailing_edge_mm": 0.8000000000000043,
+      "thickness_mm": 2.3145808458591155
+    },
+    {
+      "name": "LPC1-blade",
+      "radius_mm": 60.644000000000005,
+      "chord_mm": 6.08,
+      "trailing_edge_mm": 0.7999999999999996,
+      "thickness_mm": 1.4801025536935564
+    },
+    {
+      "name": "LPC2-blade",
+      "radius_mm": 58.304,
+      "chord_mm": 6.08,
+      "trailing_edge_mm": 0.8000000000000005,
+      "thickness_mm": 1.4801025536935557
+    },
+    {
+      "name": "LPC3-blade",
+      "radius_mm": 55.964,
+      "chord_mm": 6.08,
+      "trailing_edge_mm": 0.8000000000000056,
+      "thickness_mm": 1.4801025536935626
+    },
+    {
+      "name": "LPC4-blade",
+      "radius_mm": 53.624,
+      "chord_mm": 6.08,
+      "trailing_edge_mm": 0.8000000000000098,
+      "thickness_mm": 1.4801025536935546
+    },
+    {
+      "name": "HPC1-blade",
+      "radius_mm": 49.352,
+      "chord_mm": 4.5600000000000005,
+      "trailing_edge_mm": 0.8000000000000039,
+      "thickness_mm": 1.4800935662317158
+    },
+    {
+      "name": "HPC2-blade",
+      "radius_mm": 48.284000000000006,
+      "chord_mm": 4.5600000000000005,
+      "trailing_edge_mm": 0.7999999999999953,
+      "thickness_mm": 1.4800935662317198
+    },
+    {
+      "name": "HPC3-blade",
+      "radius_mm": 47.216,
+      "chord_mm": 4.5600000000000005,
+      "trailing_edge_mm": 0.7999999999999999,
+      "thickness_mm": 1.4800935662317176
+    },
+    {
+      "name": "HPC4-blade",
+      "radius_mm": 46.148,
+      "chord_mm": 4.5600000000000005,
+      "trailing_edge_mm": 0.8000000000000009,
+      "thickness_mm": 1.4800935662317185
+    },
+    {
+      "name": "HPC5-blade",
+      "radius_mm": 45.08,
+      "chord_mm": 4.5600000000000005,
+      "trailing_edge_mm": 0.7999999999999956,
+      "thickness_mm": 1.4800935662317176
+    },
+    {
+      "name": "HPC6-blade",
+      "radius_mm": 44.012,
+      "chord_mm": 4.5600000000000005,
+      "trailing_edge_mm": 0.7999999999999999,
+      "thickness_mm": 1.4800935662317207
+    },
+    {
+      "name": "HPC7-blade",
+      "radius_mm": 42.944,
+      "chord_mm": 4.5600000000000005,
+      "trailing_edge_mm": 0.800000000000005,
+      "thickness_mm": 1.4800935662317198
+    },
+    {
+      "name": "HPC8-blade",
+      "radius_mm": 41.876000000000005,
+      "chord_mm": 4.5600000000000005,
+      "trailing_edge_mm": 0.8000000000000005,
+      "thickness_mm": 1.4800935662317234
+    },
+    {
+      "name": "HPC9-blade",
+      "radius_mm": 40.808,
+      "chord_mm": 4.5600000000000005,
+      "trailing_edge_mm": 0.7999999999999995,
+      "thickness_mm": 1.4800935662317158
+    },
+    {
+      "name": "HPT1-blade",
+      "radius_mm": 47.599999999999994,
+      "chord_mm": 4.5600000000000005,
+      "trailing_edge_mm": 0.7999999999999989,
+      "thickness_mm": 1.4800935662317172
+    },
+    {
+      "name": "LPT1-blade",
+      "radius_mm": 52.34,
+      "chord_mm": 5.32,
+      "trailing_edge_mm": 0.8000000000000125,
+      "thickness_mm": 1.4800985891925158
+    },
+    {
+      "name": "LPT2-blade",
+      "radius_mm": 56.8208,
+      "chord_mm": 5.32,
+      "trailing_edge_mm": 0.8000000000000042,
+      "thickness_mm": 1.4800985891925105
+    },
+    {
+      "name": "LPT3-blade",
+      "radius_mm": 61.30160000000001,
+      "chord_mm": 5.32,
+      "trailing_edge_mm": 0.800000000000001,
+      "thickness_mm": 1.4800985891925076
+    },
+    {
+      "name": "LPT4-blade",
+      "radius_mm": 65.78240000000001,
+      "chord_mm": 5.32,
+      "trailing_edge_mm": 0.7999999999999983,
+      "thickness_mm": 1.4800985891925178
+    },
+    {
+      "name": "LPC1-stator-quarter",
+      "kind": "airfoil",
+      "curves": 3
+    },
+    {
+      "name": "HPC1-stator-quarter",
+      "kind": "airfoil",
+      "curves": 3
+    },
+    {
+      "name": "LPT4-stator-quarter",
+      "kind": "airfoil",
+      "curves": 3
+    },
+    {
+      "name": "FanCase-quarter",
+      "kind": "surface",
+      "curves": 24
+    },
+    {
+      "name": "Bypass-quarter",
+      "kind": "surface",
+      "curves": 17
+    },
+    {
+      "name": "CombustorInner-quarter",
+      "kind": "surface",
+      "curves": 34
+    },
+    {
+      "name": "ExhaustCone-quarter",
+      "kind": "surface",
+      "curves": 11
+    },
+    {
+      "name": "Spinner-removable",
+      "kind": "surface",
+      "curves": 13
+    },
+    {
+      "name": "LP-shaft-front",
+      "kind": "mechanical",
+      "curves": 0
+    }
+  ],
+  "fan_screening": {
+    "data_class": "geometry_and_kinematic_screening",
+    "inputs": {
+      "lp_rpm": -30.0,
+      "hp_rpm": 0.0,
+      "axial_m_s": 0.0,
+      "swirl_m_s": 0.0
+    },
+    "air_assumption": "Dry air15C,101325Pa; specified reference, not measured",
+    "density_kg_m3": 1.2250122659906946,
+    "dynamic_viscosity_pa_s": 1.7892976260350732e-05,
+    "sound_speed_m_s": 340.29228686527705,
+    "rpm": -30.0,
+    "surface_speed_m_s": -0.31990209672974146,
+    "relative_tangential_m_s": 0.31990209672974146,
+    "relative_speed_m_s": 0.31990209672974146,
+    "reynolds": 299.613263783805,
+    "mach": 0.0009400803634917293,
+    "relative_flow_angle_deg": 90.0,
+    "flow_chord_misalignment_deg": 36.230769230769226,
+    "solidity": 0.7697354988205269,
+    "warnings": [
+      "Very low Reynolds number; outside the existing XFOIL adapter input range. No lift/drag prediction.",
+      "The thick printable trailing edge is an aerodynamic compromise."
+    ],
+    "induced_flow": "not_solved",
+    "mass_flow_kg_s": null,
+    "cl": null,
+    "cd": null,
+    "efficiency": null,
+    "limitation": "Local axial/swirl speeds are assumptions, not inlet-flow predictions. No forces, stall or aerodynamic quality score is computed."
+  },
+  "air_path_timer_and_particles": "PASS",
+  "scene_overlay_and_ghost": "PASS",
+  "selection_and_screening": "PASS",
+  "save_reset_interlocks": "PASS",
+  "native_placements_unchanged": 434
+}

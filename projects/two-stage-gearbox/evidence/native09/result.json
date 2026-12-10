@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "pid": 58030,
+  "phase": "validate",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "model_sha256": "02ada4c4a53250c9b7331388824af17639df8a31378ce1c542efa942ba3a293f",
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/gearbox.FCMacro\", line 43, in <module>\n    report[\"checks\"] = validate_document(doc)\n                       ~~~~~~~~~~~~~~~~~^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/gearbox.py\", line 555, in validate_document\n    assert abs(bb.ZMin - (gear.center_z - gear.width / 2)) < .01\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

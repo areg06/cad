@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "pid": 90158,
+  "phase": "step",
+  "rows": [
+    {
+      "id": "16_HOUSING_RIGHT",
+      "sha256": "9addd9ea8da30699ffec7d8133a174bac0aa4a7f0ad7e269e9021fa9e27a263b",
+      "bytes": 88834,
+      "checked": {
+        "fresh_document": true,
+        "dimensions_mm": [
+          137.82700777202,
+          177.15803108808151,
+          141.5
+        ],
+        "volume_mm3": 341881.14609218715,
+        "solid_count": 1,
+        "dimension_tolerance_mm": 0.0001,
+        "volume_relative_tolerance": 1e-07,
+        "volume_absolute_tolerance_mm3": 0.001,
+        "file_schema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'",
+        "file_unit": "mm",
+        "file_unit_verified": true,
+        "native_units_restored": true
+      },
+      "coordinates": "assembly millimetres"
+    }
+  ],
+  "layout_sha256": "c34f45d1e7a6e7afa9b69321b7ea5c0139e918da3c9e7b54449b1f4c658ae8be"
+}

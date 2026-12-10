@@ -5,6 +5,7 @@ import unittest
 
 from aeroworkbench.adapters.workspace_presenter import (
     ComponentItem,
+    component_branches,
     grouped_components,
     readable_feedback,
 )
@@ -81,6 +82,48 @@ class WorkspacePresenterTests(unittest.TestCase):
         self.assertEqual(readable_feedback("Saved engine.FCStd"), "Saved engine.FCStd")
         self.assertEqual(readable_feedback("x" * 500), "x" * 220)
         self.assertEqual(readable_feedback(""), "Ready")
+
+    def test_nested_part_search_retains_each_owning_engine_and_visibility(self):
+        roots = (
+            ComponentItem("Engine", "A320 engine", "engine", False),
+            ComponentItem("Copy", "Independent copy", "engine", True),
+        )
+        items = roots + (
+            ComponentItem("Fan01", "Fan blade 01", "fan", False, "Engine"),
+            ComponentItem("CopyFan01", "Fan blade 01", "fan", True, "Copy"),
+            ComponentItem("HPT", "Rotor", "hpt", True, "Copy"),
+        )
+        branches = component_branches(items, "fan blade")
+        self.assertEqual([root.name for root, _ in branches], ["Engine", "Copy"])
+        self.assertEqual(
+            [
+                part.name
+                for _, groups in branches
+                for _, _, parts in groups
+                for part in parts
+            ],
+            ["Fan01", "CopyFan01"],
+        )
+        self.assertFalse(branches[0][1][0][2][0].visible)
+        self.assertEqual(component_branches(items, "missing"), ())
+        copy = component_branches(items, "independent copy")
+        self.assertEqual(
+            [part.name for _, _, parts in copy[0][1] for part in parts],
+            ["CopyFan01", "HPT"],
+        )
+
+    def test_branch_grouping_does_not_duplicate_root_in_part_inventory(self):
+        items = (
+            ComponentItem("Engine", "Engine", "engine", True),
+            ComponentItem("Spinner", "Spinner", "fan", True, "Engine"),
+            ComponentItem("Wing", "Wing", "parts", True),
+        )
+        branches = component_branches(items)
+        self.assertEqual([root.name for root, _ in branches], ["Engine", "Wing"])
+        self.assertEqual(
+            [p.name for _, groups in branches for _, _, parts in groups for p in parts],
+            ["Spinner"],
+        )
 
 
 if __name__ == "__main__":

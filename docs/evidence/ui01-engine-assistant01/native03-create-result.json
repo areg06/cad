@@ -1,0 +1,169 @@
+{
+  "status": "PASS",
+  "phase": "create",
+  "pid": 9849,
+  "kind": "actual native CAD/bridge; no manual GUI or operating physics",
+  "checks": [
+    {
+      "method": "get_project_state",
+      "transaction_id": null
+    },
+    {
+      "method": "create_engine_schematic",
+      "transaction_id": "62750459-f2bf-424c-9489-bd3e9a97bcc2"
+    },
+    {
+      "method": "get_project_state",
+      "transaction_id": null
+    },
+    {
+      "method": "clone_engine_schematic",
+      "transaction_id": "958af159-de92-457f-a770-1642677d3ac9"
+    },
+    {
+      "method": "get_project_state",
+      "transaction_id": null
+    },
+    {
+      "method": "set_parameter",
+      "transaction_id": "b68da3c9-1252-4bd2-bb37-c62ee198d9dc"
+    },
+    {
+      "method": "get_project_state",
+      "transaction_id": null
+    },
+    {
+      "method": "undo_transaction",
+      "transaction_id": "5896a1ec-d1fd-4709-86b3-63b9ae8a7d80"
+    },
+    {
+      "method": "get_project_state",
+      "transaction_id": null
+    }
+  ],
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "startup_memory": {
+    "rss_bytes": 94142464,
+    "physical_footprint_bytes": 42615504,
+    "lifetime_peak_rss_bytes": 94109696,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "source_validation": {
+    "solid_count": 183,
+    "fan_instances": 36,
+    "stage_layout": {
+      "fan": 1,
+      "LPC": 4,
+      "HPC": 9,
+      "HPT": 1,
+      "LPT": 4
+    },
+    "notice": "A320ceo CFM56-5B schematic study. Published fan count, datum span and stage counts; all internal profiles, stations, walls and clearances are schematic estimates. No operating analysis, production drawing, mass/material rating or manufacturing qualification."
+  },
+  "independent_clone_and_exact_undo_redo": true,
+  "injected_write_failure_native_rollback": true,
+  "baseline_model": {
+    "native_sha256": "fcfb91e696c2bd46e310f9eab8f7373ea2a051c892bbd8ea1378174f04a8559d",
+    "source_id": "03d84544-1f53-46b7-9761-c74119fc2b9d",
+    "clone_id": "4fa53d70-45b7-4ad8-8c6c-2e4b6044b3ae",
+    "project_json": {
+      "schema_version": 2,
+      "id": "1a46cdad-5ed6-4375-99c3-e391684d236a",
+      "name": "EngineToolAcceptance",
+      "units": {
+        "length": "mm",
+        "angle": "deg"
+      },
+      "frames": {
+        "aircraft": "aircraft_frd",
+        "cad": "cad_flu"
+      },
+      "geometry": {
+        "id": "cfc032a8-1470-428c-bcc2-2d4f04dfb792",
+        "number": 3,
+        "components": [
+          {
+            "kind": "recipe",
+            "id": "03d84544-1f53-46b7-9761-c74119fc2b9d",
+            "name": "A320ceo CFM56-5B \u00b7 schematic",
+            "recipe_type": "cfm56_5b",
+            "parameters": {
+              "length_mm": 2921.011235955056,
+              "fan_diameter_mm": 1734.82,
+              "shell_sweep_deg": 270.0
+            }
+          },
+          {
+            "kind": "recipe",
+            "id": "4fa53d70-45b7-4ad8-8c6c-2e4b6044b3ae",
+            "name": "CFM56-5B schematic \u00b7 independent copy",
+            "recipe_type": "cfm56_5b",
+            "parameters": {
+              "length_mm": 2921.011235955056,
+              "fan_diameter_mm": 1700.0,
+              "shell_sweep_deg": 270.0
+            }
+          }
+        ]
+      },
+      "view": {
+        "display_mode": "shaded",
+        "zoom": 1.0
+      },
+      "analyses": []
+    }
+  },
+  "source_measurement": {
+    "object_id": "03d84544-1f53-46b7-9761-c74119fc2b9d",
+    "name": "CFM56Engine",
+    "label": "A320ceo CFM56-5B \u00b7 schematic",
+    "object_type": "Part::FeaturePython",
+    "project_id": "1a46cdad-5ed6-4375-99c3-e391684d236a",
+    "revision": {
+      "id": "79870917-5425-4f42-a456-9962dbe52f7e",
+      "number": 1
+    },
+    "dimensions": [
+      2921.011235955056,
+      1838.9092,
+      1838.9092
+    ],
+    "dimension_unit": "mm",
+    "bounding_box": {
+      "minimum": [
+        -7.704148430320856e-16,
+        -919.4546,
+        -919.4546
+      ],
+      "maximum": [
+        2921.011235955056,
+        919.4546,
+        919.4546
+      ],
+      "unit": "mm",
+      "frame": "cad_flu"
+    },
+    "solid_count": 183,
+    "volume": {
+      "value": 610428990.2277768,
+      "unit": "mm^3"
+    },
+    "kernel_valid": true,
+    "topology": "closed_solid",
+    "findings": []
+  },
+  "model_memory": {
+    "rss_bytes": 336543744,
+    "physical_footprint_bytes": 280478632,
+    "lifetime_peak_rss_bytes": 336543744,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  }
+}

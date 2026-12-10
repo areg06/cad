@@ -1,0 +1,36 @@
+{
+  "kind": "Public primary facts for an original A320ceo CFM56-5B schematic",
+  "access_date": "2026-11-18",
+  "sources": [
+    {
+      "id": "cfm-application",
+      "url": "https://www.cfmaeroengines.com/cfm56/CFM56-5B-CFM56-7B",
+      "facts": "CFM56-5B powers A320ceo-family aircraft. CFM56-7B instead powers the Boeing737NG family.",
+      "verification": "Actual current primary manufacturer page read with web tool."
+    },
+    {
+      "id": "easa-e003-issue06",
+      "url": "https://www.easa.europa.eu/sites/default/files/dfu/TCDS%20EASA%20E.003%20issue%2006.pdf",
+      "page": 11,
+      "facts": "5B architecture:1fan/4LPC/9HPC/SAC/1HPT/4LPT. Flange datum separation2599.7mm, transverse overall width1908mm and height2105mm. The axial datum runs from fan case forward flange to LP turbine case aft flange; it is NOT overall nose-to-tail length.",
+      "verification": "Actual primary PDF page11 text and screenshot requested through web. No local PDF digest claimed."
+    },
+    {
+      "id": "gkn-fan-count",
+      "url": "https://www.gknaerospace.com/media/iwxh5uum/cfm56-5b-1st-stage-fan-blade-m.pdf",
+      "page": 1,
+      "facts": "36fan blades; CFM56-5B application includes A320. Mid-span shrouds described by manufacturer are omitted from this schematic.",
+      "verification": "Actual public primary supplier PDF read with web tool. No blade design or repair geometry reproduced."
+    },
+    {
+      "id": "cfm-authored-brochure",
+      "url": "https://view.ceros.com/ceros-inspire/cfm-mobile",
+      "original_url": "https://www.cfmaeroengines.com/wp-content/uploads/2017/09/Brochure_CFM56_fiches_2017.pdf",
+      "facts": "CFM-authored brochure declares68.3inch nominal fan diameter. Conversion1734.82mm is not measurement precision.",
+      "verification": "CFM brochure content read on Ceros mirror. Original manufacturer PDF URL currently returns a page-not-found page. No successful original PDF download/hash claimed."
+    }
+  ],
+  "geometry_provenance": "Fork of the project's original7B schematic construction, adjusted to4booster stages and36fan repeats. All station fractions, loft profiles, twists, chord, wall thicknesses, non-fan repeats, colors and clearances are illustrative estimates, not production geometry.",
+  "axial_mapping": "Estimated flange stations0.075 and0.965 of master span are placed2599.7mm apart. Derived master span2921.011235955056mm is constructed/estimated, not a published overall length.",
+  "scope": "Static editable CAD demonstration only. No engine performance, material, fatigue, manufacturing or flight qualification. No external design upload."
+}

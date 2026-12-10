@@ -1,0 +1,5 @@
+{
+  "status": "FAIL",
+  "kind": "actual native console geometry/mesh; not live UI or physical validation",
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tmp/desk-engine01/check_addons.py\", line 19, in <module>\n    assert memory_pressure_flag() == 1\n           ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/simulation_process.py\", line 46, in memory_pressure_flag\n    raise OSError(ctypes.get_errno(), \"System-pressure measurement unavailable\")\nPermissionError: [Errno 1] System-pressure measurement unavailable\n"
+}

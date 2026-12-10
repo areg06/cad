@@ -1,0 +1,20 @@
+{
+  "recorded_at_utc": "2026-11-17T20:15:45.822553+00:00",
+  "status": "PASS",
+  "scope": "Actual user-requested Computer Use walkthrough of in-app assistant; no turbine-generation success",
+  "observer": "Terra",
+  "initial_observation": "User had meanwhile created an unsaved managed wing and connected the assistant; blank prompt, idle connected status. Preserve that user document.",
+  "submitted_prompt": "Create an editable schematic reference of the CFM56-5B engine used on the Airbus A320ceo. Show a cutaway with repeated blade instances. Use available CAD tools; label estimated geometry clearly and tell me if the current tools cannot create it. Do not claim an exact production replica.",
+  "observed_request": "get_project_state completed OK at revision1",
+  "actual_response_summary": "Existing project contains a wing. Current tools create/adjust wings but do not expose engine geometry, cutaway, repeated blades or editable labels. Requested engine reference remains uncreated; assistant reports no document changes.",
+  "completion_observation": "Send re-enabled, Stop disabled; existing wing and conversation left visible.",
+  "mutation_tools_observed": [],
+  "engine_generation": "UNSUPPORTED by current assistant tool contract; not executed",
+  "schematic_preparation": "projects/cfm56-5b; independent source/layout/builder preparation only, native unrun",
+  "native_pressure_at_final_check": 2,
+  "user_files_attached": false,
+  "design_uploaded": false,
+  "qualification": "Task prompt and active-project context were sent using the user-requested in-app assistant. No files attached. No native/model/operating acceptance inferred.",
+  "screenshot": "CUA visual observation; no local screenshot retained",
+  "next_eligible_number": null
+}

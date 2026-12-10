@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "type": "portable automated tests; no live CAD or physical checks",
+  "command": "PYTHONDONTWRITEBYTECODE=1 make test PYTHON=.venv/bin/python",
+  "exit_code": 2,
+  "elapsed_s": 45.64,
+  "tests": 538,
+  "summary": "----------------------------------------------------------------------\nRan 538 tests in 42.210s\n\nFAILED (errors=12)\nmake: *** [test] Error 1",
+  "limitation": "Sandbox denied process enumeration and local socket operations; superseded by approved rerun."
+}

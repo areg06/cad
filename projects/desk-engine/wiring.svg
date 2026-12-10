@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="820" viewBox="0 0 1100 820" role="img" aria-labelledby="title desc">
+ <title id="title">Electric desk engine wiring design</title>
+ <desc id="desc">An external twelve volt supply feeds a fuse, main switch and series protection diode. Separate motor and light switches feed a motor controller and eight individually resistor limited LEDs. Motor output is separate from light power. All direct current returns meet at the supply return.</desc>
+ <rect width="1100" height="820" fill="#f8fafc"/>
+ <g font-family="Arial,sans-serif" fill="#192c40" font-size="18">
+  <text x="28" y="34" font-size="26" font-weight="bold">Desk engine · 12V DC wiring</text>
+  <text x="28" y="60">Design reference · hardware and powered operation untested</text>
+  <g fill="white" stroke="#52667b" stroke-width="2">
+   <rect x="28" y="98" width="155" height="78" rx="7"/>
+   <rect x="227" y="98" width="125" height="78" rx="7"/>
+   <rect x="397" y="98" width="125" height="78" rx="7"/>
+   <rect x="567" y="98" width="125" height="78" rx="7"/>
+   <rect x="735" y="98" width="118" height="78" rx="7"/>
+   <rect x="165" y="260" width="125" height="70" rx="7"/>
+   <rect x="350" y="242" width="285" height="112" rx="7"/>
+   <rect x="858" y="252" width="192" height="96" rx="7"/>
+   <rect x="350" y="397" width="350" height="60" rx="7"/>
+   <rect x="165" y="511" width="125" height="70" rx="7"/>
+   <rect x="350" y="510" width="160" height="70" rx="7"/>
+   <rect x="590" y="510" width="200" height="70" rx="7"/>
+   <rect x="350" y="620" width="160" height="70" rx="7"/>
+   <rect x="590" y="620" width="200" height="70" rx="7"/>
+  </g>
+  <g text-anchor="middle">
+   <text x="105" y="127">J1 · external</text><text x="105" y="153">12V / 2A DC</text>
+   <text x="289" y="127">F1 · fuse</text><text x="289" y="153">T1.25A*</text>
+   <text x="459" y="127">S1 · main</text><text x="459" y="153">power</text>
+   <text x="629" y="127">D1 · SS34</text><text x="629" y="153">A → K</text>
+   <text x="794" y="127">VBUS</text><text x="794" y="153">protected +</text>
+   <text x="227" y="288">S2 · motor</text><text x="227" y="314">power</text>
+   <text x="492" y="270">U1 · Cytron MD10-POT</text><text x="492" y="298">POWER+ / POWER−</text><text x="492" y="327">MOTOR A / MOTOR B →</text>
+   <text x="954" y="281">M1 · 12V gearmotor</text><text x="954" y="308">57RPM typical</text><text x="954" y="334">2:1 belt → LP shaft</text>
+   <text x="525" y="422">C1 · 470µF / 35V + TVS1 · SMBJ15A</text><text x="525" y="446">Parallel: + / cathode to MOTOR_BUS</text>
+   <text x="227" y="540">S3 · lights</text><text x="227" y="566">power</text>
+   <text x="430" y="538">R1–R4 · each</text><text x="430" y="564">1.5kΩ / 0.25W</text>
+   <text x="690" y="538">LED1–4 · blue inlet</text><text x="690" y="564">A (+) → K (−)</text>
+   <text x="430" y="648">R5–R8 · each</text><text x="430" y="674">1.5kΩ / 0.25W</text>
+   <text x="690" y="648">LED5–8 · yellow core</text><text x="690" y="674">A (+) → K (−)</text>
+  </g>
+  <g fill="none" stroke="#bd342b" stroke-width="3">
+   <path d="M183 137H227 M352 137H397 M522 137H567 M692 137H735"/>
+   <path d="M853 137H1080V212H120V295H165 M290 295H350"/>
+   <path d="M120 295V546H165 M290 546H350 M320 546V655H350 M510 546H590 M510 655H590"/>
+   <path d="M320 295V427H350"/>
+  </g>
+  <g fill="#bd342b"><circle cx="120" cy="295" r="5"/><circle cx="320" cy="295" r="5"/><circle cx="320" cy="546" r="5"/></g>
+  <g fill="none" stroke="#222e3a" stroke-width="3">
+   <path d="M105 176V190H16V745H1040V375H760V354H635"/>
+   <path d="M700 427H812V745 M790 546H845V745 M790 655H885V745"/>
+  </g>
+  <g fill="#222e3a"><circle cx="812" cy="745" r="5"/><circle cx="845" cy="745" r="5"/><circle cx="885" cy="745" r="5"/></g>
+  <g fill="none" stroke-width="3"><path stroke="#c17b13" d="M635 286H858"/><path stroke="#267fbd" d="M635 325H858"/></g>
+  <text x="663" y="277">MOTOR A</text><text x="663" y="350">MOTOR B</text>
+  <text x="712" y="398">C2:100nF nonpolar</text><text x="712" y="423">across A/B at motor</text>
+  <text x="350" y="493" font-weight="bold">Lights · four independent R + LED pairs per group</text>
+  <text x="130" y="735">0V return · all black paths meet here</text>
+  <text x="28" y="782">*Fuse rating provisional; wiring protection only. Use U1's supplied control harnesses.</text>
+  <text x="28" y="809">LEDs never connect to MOTOR A/B. Terminal labels govern; colours are diagram conventions.</text>
+ </g>
+</svg>

@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "kind": "user-requested same-project assembled individual-parts installation",
+  "samples": [
+    {
+      "elapsed_s": 0.5836717080092058,
+      "pressure": 1
+    }
+  ],
+  "memory_before": {
+    "rss_bytes": 242647040,
+    "physical_footprint_bytes": 732202808,
+    "lifetime_peak_rss_bytes": 488718336,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "installer": {
+    "status": "PASS",
+    "kind": "actual exact-target GUI-thread installation",
+    "terminal_id": "262586b5-cca1-45ac-83e8-d21ad9dbdf25",
+    "document_name": "AeroWorkbenchProject1",
+    "backup": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/model/empty-AeroWorkbenchProject1-before-private-jet.FCStd",
+    "installed_at_unix": 1795206084.8157818,
+    "terminal_after": "262586b5-cca1-45ac-83e8-d21ad9dbdf25",
+    "document_after": "AeroWorkbenchProject1",
+    "filename": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/model/Private-Jet-Trainer-assembly.FCStd",
+    "physical_parts": 128,
+    "kind_after": "printkit",
+    "navigator_components": 129
+  },
+  "memory_after": {
+    "rss_bytes": 895991808,
+    "physical_footprint_bytes": 1353025816,
+    "lifetime_peak_rss_bytes": 914358272,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "pressure_after": 1,
+  "original_project_metadata_preserved": true,
+  "same_document_and_terminal": true,
+  "original_shell_pid": 48769,
+  "original_foreground_pid": 48823,
+  "terminal_processes_preserved": true,
+  "source_sha256": "f2165fb8fd4e1ad3dd0ce06072fd1471467c760c585ac1f7fb6a7ed1dfd3f49a"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "pid": 58327,
+  "phase": "diagnose",
+  "physical_fit": "PENDING",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/institute_plastic.FCMacro\", line 43, in <module>\n    report.update(module.run(request,work,documents))\n                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/aregkhachatryan/Desktop/CAD/scripts/build_institute_plastic.py\", line 673, in run\n    return {'status':'PASS','kind':'diagnostic only; not acceptance','volume':common.Volume,'center':list(common.CenterOfMass),'common_bounds':bounds(common),'case_bounds':bounds(a.Shape),'keeper_bounds':bounds(b.Shape),'keeper_placement':list(b.Placement.toMatrix().A),'joints':[j for j in manifest['joints'] if j['id']=='LPCCase-seam-0.25-1']}\n                                                                                                          ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Part.Compound' object has no attribute 'CenterOfMass'\n"
+}

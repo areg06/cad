@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/usr/bin/open",
+    "-n",
+    "--env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "--env",
+    "PYTHONUSERBASE=/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/evidence/gui-parts01/python-userbase",
+    "--env",
+    "AWB_SOURCE_ROOT=/Users/aregkhachatryan/Desktop/CAD",
+    "--env",
+    "GEARBOX_PART_WORK=/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/evidence/gui-parts01",
+    "-a",
+    "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app",
+    "--args",
+    "--user-cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/evidence/gui-parts01/user.cfg",
+    "--system-cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/evidence/gui-parts01/system.cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/Open-Parts.FCMacro"
+  ]
+}

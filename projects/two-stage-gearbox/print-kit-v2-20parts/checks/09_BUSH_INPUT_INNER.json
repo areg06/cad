@@ -1,0 +1,64 @@
+{
+  "id": "09_BUSH_INPUT_INNER",
+  "kind": "bush",
+  "valid": true,
+  "closed": true,
+  "solids": 1,
+  "volume_mm3": 8658.292185146545,
+  "dimensions_mm": [
+    44.0,
+    44.0,
+    9.500000199999999
+  ],
+  "print_pose": {
+    "origin": [
+      22.0,
+      22.0,
+      1e-07
+    ],
+    "quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "stl_sha256": "30e6d7cb3f00901b1a4be73f1b19ff09719ccb634b8db7ea2131628aa1cfc95e",
+  "brep_sha256": "98ca43d51d1ce0d9acc4ab704fb8f11fb7c4083ccbd3b530a255f45c6ca9be88",
+  "mesh": {
+    "facets": 596,
+    "vertices": 298,
+    "bounds_mm": [
+      [
+        0.038637902587652206,
+        0.009661597199738026,
+        1.0000000116860974e-07
+      ],
+      [
+        44.0,
+        43.99033737182617,
+        9.5
+      ]
+    ],
+    "dimensions_mm": [
+      43.96136209741235,
+      43.980675774626434,
+      9.499999899999999
+    ],
+    "degenerate_triangles": 0,
+    "duplicate_triangles": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "components": 1,
+    "signed_volumes_mm3": [
+      8634.834593288115
+    ],
+    "expected_components": 1,
+    "passed": true,
+    "bounds_tolerance_mm": 0.16,
+    "exact_coordinate_welding": true,
+    "self_intersection_checked": false,
+    "volume_error_mm3": -23.457591858428714
+  }
+}

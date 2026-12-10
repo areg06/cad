@@ -1,0 +1,133 @@
+{
+  "recorded_at_utc": "2026-11-17T19:56:10.432916+00:00",
+  "status": "BLOCKED",
+  "kind": "UI01 post-restart actual portable/package/preservation checks and native admission",
+  "source_commit": "5619ac18a50bd3e9440adbdadf85b673be36163b",
+  "source_exact_to_plan": true,
+  "source_fence_files": 184,
+  "native_pressure_readings_during_attempt": [
+    2,
+    2,
+    2
+  ],
+  "pressure_at_final_admission": 2,
+  "normal_pressure_required": 1,
+  "native_launched": false,
+  "native_profiles_changed": false,
+  "vendor_resources_changed": false,
+  "selected_hosts_freshly_absent": true,
+  "strict_vendor_signature": {
+    "command": [
+      "/usr/bin/codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  "portable": {
+    "status": "PASS",
+    "python": "3.13.0",
+    "architecture": "arm64",
+    "tests_run": 502,
+    "elapsed_s": 42.98518454100031,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sandbox_attempt": {
+    "status": "FAIL",
+    "tests_run": 502,
+    "errors": 12,
+    "reason": "Sandbox denied ps and private Unix sockets; actual unrestricted rerun passes.",
+    "evidence": "core-developer.json"
+  },
+  "static": [
+    {
+      "command": [
+        "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts",
+        "freecad"
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts",
+        "freecad"
+      ],
+      "exit_code": 0,
+      "output": "288 files already formatted\n"
+    }
+  ],
+  "package": {
+    "status": "PASS",
+    "version": "0.3.0",
+    "payload_files_including_manifest": 201,
+    "two_builds_byte_identical": true,
+    "sha256": "83e89e5dcbc4144bf7103c83b8de2513e569645e586e050e2147530d3b012704",
+    "bytes": 632069,
+    "mode": 420,
+    "private_install_inventory": "PASS",
+    "candidate_path": "tmp/ui-redesign/resume-01/package-a.zip",
+    "acceptance": "Provisional; no0.3release accepted"
+  },
+  "original_preferences_and_release": [
+    {
+      "file": "/Users/aregkhachatryan/Library/Preferences/FreeCAD/v27-1/user.cfg",
+      "sha256": "43a93944cf00df533fdbe3c7b4ee2e2fc6494bde9a795ee3a37ec1ef2378e406",
+      "bytes": 17287,
+      "mode": 420,
+      "matches_original": true
+    },
+    {
+      "file": "examples/release-v0.1/project/release.FCStd",
+      "sha256": "d8a79d2304f10fbbbf22ca4ff21bbfb6b01eb0b283d7990a4c1ea0a707fffe7c",
+      "bytes": 63943,
+      "mode": 420,
+      "matches_original": true
+    },
+    {
+      "file": "examples/release-v0.1/project/release.awb.json",
+      "sha256": "197d1dc4be3ed6abfc0a81a170b9d0c3208662d0754c9d1961d87e9188a3efa3",
+      "bytes": 1557,
+      "mode": 384,
+      "matches_original": true
+    }
+  ],
+  "original_reference_native_sha256": "699150066fd174672e680c2af83ca33bc2d28304df2516735cf4d9fffd16b83a",
+  "manual_cua": {
+    "agent": "Terra",
+    "kind": "read-only application inventory",
+    "FreeCAD_listed": false,
+    "unlocked_desktop": "UNVERIFIED",
+    "app_selected_or_launched": false,
+    "native_visual_checks": "UNRUN"
+  },
+  "user_steering": "Keep my current applications open",
+  "remaining": [
+    "Fresh native regression at observed normal1",
+    "Separate preview and Terra visual acceptance at normal1 with unlocked desktop",
+    "Actual persistent launcher startup",
+    "Final accepted image/package/evidence"
+  ],
+  "next_eligible_number": null,
+  "next_work": "Finish post-playbook UI01 acceptance; no prompt43"
+}

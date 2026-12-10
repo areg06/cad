@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "type": "portable automated tests, including synthetic integrations and replay of retained fixtures; no live CAD or physical checks",
+  "command": "PYTHONDONTWRITEBYTECODE=1 make test PYTHON=.venv/bin/python",
+  "execution": "approved outside filesystem/process sandbox after sandbox-only errors",
+  "exit_code": 0,
+  "suite_elapsed_s": 44.514,
+  "tests": 538,
+  "summary": "Ran 538 tests in 44.514s; OK",
+  "prior_attempt": "portable-tests-sandbox.json",
+  "recorded_utc": "2026-11-19T10:55:54.188230+00:00"
+}

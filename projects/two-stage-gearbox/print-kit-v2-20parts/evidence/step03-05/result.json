@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "pid": 90128,
+  "phase": "step",
+  "rows": [
+    {
+      "id": "09_BUSH_INPUT_INNER",
+      "sha256": "bac8437faeece7b4f2d51ceb6259fe1597efb3568b5d60bcc3e2f7a77e31e8b5",
+      "bytes": 6761,
+      "checked": {
+        "fresh_document": true,
+        "dimensions_mm": [
+          44.0,
+          44.0,
+          9.500000199999988
+        ],
+        "volume_mm3": 8658.292185146542,
+        "solid_count": 1,
+        "dimension_tolerance_mm": 0.0001,
+        "volume_relative_tolerance": 1e-07,
+        "volume_absolute_tolerance_mm3": 0.001,
+        "file_schema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'",
+        "file_unit": "mm",
+        "file_unit_verified": true,
+        "native_units_restored": true
+      },
+      "coordinates": "assembly millimetres"
+    }
+  ],
+  "layout_sha256": "c34f45d1e7a6e7afa9b69321b7ea5c0139e918da3c9e7b54449b1f4c658ae8be"
+}

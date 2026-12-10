@@ -3,6 +3,7 @@
 import math
 from dataclasses import asdict, dataclass, field
 
+from .cfm56 import CFM56Recipe
 from .validation import ValidationError, array, fields, new_id, number, stable_id, text
 
 
@@ -104,14 +105,19 @@ class SleeveRecipe:
             raise ValidationError("Sleeve must have positive wall thickness >=0.1 mm")
 
 
-RECIPES = {"plate": PlateRecipe, "fuselage": FuselageRecipe, "sleeve": SleeveRecipe}
+RECIPES = {
+    "plate": PlateRecipe,
+    "fuselage": FuselageRecipe,
+    "sleeve": SleeveRecipe,
+    "cfm56_5b": CFM56Recipe,
+}
 
 
 @dataclass(frozen=True)
 class RecipeComponent:
     id: str = field(default_factory=new_id)
     name: str = "Mechanical part"
-    recipe: PlateRecipe | FuselageRecipe | SleeveRecipe = field(
+    recipe: PlateRecipe | FuselageRecipe | SleeveRecipe | CFM56Recipe = field(
         default_factory=PlateRecipe
     )
 

@@ -1,0 +1,101 @@
+"""Switch the existing mechanism preview into the modern AeroWorkbench UI."""
+
+import hashlib
+import importlib
+import json
+import os
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+window = Gui.getMainWindow()
+viewer = window._gearbox_parts_viewer
+work = Path(viewer.manifest["parts"][0]["file"]).parents[1]
+
+
+def activate():
+    try:
+        from aeroworkbench.adapters.freecad import workspace as workspace_module
+        from aeroworkbench.adapters.freecad import workspace_document
+        from aeroworkbench.adapters.freecad.workbench import register_workbench
+        from aeroworkbench.adapters.freecad.workspace import (
+            current_workspace,
+            show_workspace,
+        )
+
+        sequence = window._gearbox_mechanism_sequence
+        sequence.stop()
+        viewer.sample()
+        document_api = importlib.reload(workspace_document)
+        workspace_module.components = document_api.components
+        workspace_module.selection_dimensions = document_api.selection_dimensions
+        register_workbench()
+        Gui.activateWorkbench("AeroWorkbench")
+        show_workspace()
+        viewer.doc.Label = "Two-stage gearbox - mechanism overview"
+        space = current_workspace()
+        space.expanded.add("parts")
+        space.refresh()
+        space.feedback(
+            "Gearbox overview · lightweight display · source assembly preserved"
+        )
+        space.view("viewAxonometric")
+        QtCore.QTimer.singleShot(500, record)
+    except BaseException:
+        (work / "new-ui.json").write_text(
+            json.dumps({"status": "FAIL", "error": traceback.format_exc()}, indent=2)
+            + "\n"
+        )
+
+
+def record():
+    try:
+        from aeroworkbench.adapters.freecad.workspace import current_workspace
+        from aeroworkbench.adapters.freecad.workspace_document import (
+            selection_dimensions,
+        )
+
+        space = current_workspace()
+        components = [
+            obj
+            for obj in viewer.doc.Objects
+            if hasattr(obj, "Mesh") and obj.Mesh.CountFacets > 0
+        ]
+        bounds = {obj.Name: selection_dimensions([obj]) for obj in components}
+        assert len(components) == len(space.items) == 17
+        assert all(bounds.values())
+        source = Path(viewer.manifest["source"])
+        assert (
+            hashlib.sha256(source.read_bytes()).hexdigest()
+            == viewer.manifest["source_sha256"]
+        )
+        memory = viewer.sample()
+        window.grab().save(str(work / "new-ui-native-qt.png"))
+        Gui.activeDocument().activeView().saveImage(
+            str(work / "whole-mechanism-native.png"), 1400, 950, "White"
+        )
+        receipt = {
+            "status": "OPENED",
+            "pid": os.getpid(),
+            "workspace_active": space.active,
+            "header_visible": space.header.isVisible(),
+            "navigator_visible": space.navigator.isVisible(),
+            "inspector_visible": space.inspector.isVisible(),
+            "native_preview_components": len(components),
+            "navigator_components": len(space.items),
+            "component_bounds_mm": bounds,
+            "source_unchanged": True,
+            "memory": memory,
+            "image_kind": "native Qt widget/viewport renders; CUA separate",
+        }
+        (work / "new-ui.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    except BaseException:
+        (work / "new-ui.json").write_text(
+            json.dumps({"status": "FAIL", "error": traceback.format_exc()}, indent=2)
+            + "\n"
+        )
+
+
+QtCore.QTimer.singleShot(0, activate)

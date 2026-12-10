@@ -1,7 +1,7 @@
 """Serialized native transactions; no shape-internal edits or automatic disk saves."""
 
 import threading
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 
 from aeroworkbench.commands.editing import (
@@ -155,7 +155,9 @@ class FreeCADCommands(FreeCADInspection):
                 raise CommandFailure(
                     ErrorCode.INVALID_REQUEST, "Object identity already exists"
                 )
-            create_recipe_object(doc, action.component)
+            create_recipe_object(
+                doc, action.component, check_cancelled=self._check_cancelled
+            )
             return "created"
         if type(action) is CreateWingDatum:
             from .datum import create_datum
@@ -295,7 +297,18 @@ class FreeCADCommands(FreeCADInspection):
             gui.Modified = modified
 
     def apply_edits(self, request):
-        with self._exclusive(request) as (doc, project):
+        with self._exclusive(request) as (doc, project), ExitStack() as resources:
+            from aeroworkbench.domain.cfm56 import CFM56Recipe
+
+            if any(
+                isinstance(
+                    getattr(getattr(a, "component", None), "recipe", None), CFM56Recipe
+                )
+                for a in request.actions
+            ):
+                from .engine_schematic import engine_budget
+
+                resources.enter_context(engine_budget())
             self._check_cancelled()
             if doc.RedoCount and not request.discard_redo:
                 raise CommandFailure(

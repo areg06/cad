@@ -1,0 +1,1797 @@
+{
+  "revision": "axial-institute-v2",
+  "units": "mm",
+  "scale_percent": 100,
+  "assembly_pieces": 434,
+  "coupons": 4,
+  "stage_A": 24,
+  "stage_B": 414,
+  "ship_printed_pieces": 438,
+  "native_source_sha256": "936ee4809aabbc111c4ee74f3312833852f755cd4626317bf50b5ff0705c1a4d",
+  "physical_fit": "PENDING",
+  "hardware_schedule": "Provisional fit plan; actual fastener envelopes and retention unverified",
+  "parts": [
+    {
+      "id": "A001",
+      "name": "Fan-blade",
+      "source_name": "Fan-blade",
+      "assembly_qty": 36,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 35,
+      "ship_qty": 36,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A001-Fan-blade__QTY-36.3mf",
+        "stl": "PRINT_PARTS/STL/A001-Fan-blade__QTY-36.stl"
+      },
+      "sha256": {
+        "3mf": "4670e2ed2051295b2154c83cabeef85c50a2ec13e77e375b481e3610711a01e6",
+        "stl": "edc9b9c2533893262dee91a5b08a252551a986956f77216bcfa049191951965a"
+      }
+    },
+    {
+      "id": "A002",
+      "name": "Fan-disk",
+      "source_name": "Fan-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A002-Fan-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A002-Fan-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "9abf89f5839596873cce8779a67897b5879cc0875c675e4e6ada3e743db18b5e",
+        "stl": "55c851541f9f92a14a2e159d5f759176317658d39ce6063a8ccac7d44cd30bb7"
+      }
+    },
+    {
+      "id": "A003",
+      "name": "Fan-retainer",
+      "source_name": "Fan-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 2,
+      "phase_b_qty": 0,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A003-Fan-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A003-Fan-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "be50225b8f9ecc15b9b07996804b1e8e786c0d9384dbd560422190482905bc3c",
+        "stl": "a43d403dc0437a00a7052687c1c65489162a0345e1152d942e7377455e3af779"
+      }
+    },
+    {
+      "id": "A004",
+      "name": "LPC1-blade",
+      "source_name": "LPC1-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A004-LPC1-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A004-LPC1-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "62591bf040cf06a8460f47aedfa880b1a59c7f90d031b9bb5afc5e55e806db9c",
+        "stl": "5d10124937c826da0a8f85b003e422a404e18532c605837bf95001340c40402a"
+      }
+    },
+    {
+      "id": "A005",
+      "name": "LPC1-disk",
+      "source_name": "LPC1-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A005-LPC1-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A005-LPC1-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "693575e653d785f0c0662ac2f1471f54af8486af78508a5db01190ba2dbcff09",
+        "stl": "2dc49677817e1a3b86f8e2943a763c4ffd383a33b5803a31000285cadb769e21"
+      }
+    },
+    {
+      "id": "A006",
+      "name": "LPC1-retainer",
+      "source_name": "LPC1-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A006-LPC1-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A006-LPC1-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "2dc1890caaf3a9368d23fd2f3330688c691904b8a26abd287a4c0da28cbebca0",
+        "stl": "ce9a21d0a781f1a473dc00d929f2eaf8bbc56fb0c5b2727033bc97e272d13f78"
+      }
+    },
+    {
+      "id": "A007",
+      "name": "LPC2-blade",
+      "source_name": "LPC2-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A007-LPC2-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A007-LPC2-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "d25316305f85a83b1c8b544b5d5c868aca33ecb8eb8669269434b96b43b561f0",
+        "stl": "8e804dfe854231d6eb9fe4da01594010269daed37f1544b563cccbd9af8ab33f"
+      }
+    },
+    {
+      "id": "A008",
+      "name": "LPC2-disk",
+      "source_name": "LPC2-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A008-LPC2-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A008-LPC2-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "d430ff9e48212b99fc1fab8a07bd857588b8ef2d45d2ce48ae79ac323393cb67",
+        "stl": "0d8dc817ae537189ffb6a8c52f39631b5ab2632a25b5a4800b3bdcb99a84e14e"
+      }
+    },
+    {
+      "id": "A009",
+      "name": "LPC2-retainer",
+      "source_name": "LPC2-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A009-LPC2-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A009-LPC2-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "38ebf220d8a1258f431cd395e3ba676b5eb24c1768d00d07eb49a8c1a132e3ab",
+        "stl": "ce9a21d0a781f1a473dc00d929f2eaf8bbc56fb0c5b2727033bc97e272d13f78"
+      }
+    },
+    {
+      "id": "A010",
+      "name": "LPC3-blade",
+      "source_name": "LPC3-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A010-LPC3-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A010-LPC3-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "879a36f5fe8d498528dd21deb73f82c4e80bfa783c5743e40da2f8fbdd4b4e3d",
+        "stl": "0633ce8d7f9aef57018650ba56596136b69c263245eee9e1866580ad91712bfa"
+      }
+    },
+    {
+      "id": "A011",
+      "name": "LPC3-disk",
+      "source_name": "LPC3-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A011-LPC3-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A011-LPC3-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "40b233435e3ed4b25a4a2fec555927a36755b9a4d6a636c17928e4cae538c112",
+        "stl": "0d8dc817ae537189ffb6a8c52f39631b5ab2632a25b5a4800b3bdcb99a84e14e"
+      }
+    },
+    {
+      "id": "A012",
+      "name": "LPC3-retainer",
+      "source_name": "LPC3-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A012-LPC3-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A012-LPC3-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "1948c972ac7879e7e21fc5b7904331de7bfee787fefe59e39366ac3693eefe38",
+        "stl": "ce9a21d0a781f1a473dc00d929f2eaf8bbc56fb0c5b2727033bc97e272d13f78"
+      }
+    },
+    {
+      "id": "A013",
+      "name": "LPC4-blade",
+      "source_name": "LPC4-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A013-LPC4-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A013-LPC4-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "5e85ed0a9d2dcb5199b27dbef0f50b4ebb9407bddd0f905856754d7eee228ccd",
+        "stl": "3ce8b216ff8dc7f1493c8221d47580a9f23e45a01736385929b8cf93fe20d899"
+      }
+    },
+    {
+      "id": "A014",
+      "name": "LPC4-disk",
+      "source_name": "LPC4-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A014-LPC4-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A014-LPC4-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "a8e2393771a69c23cc69ec1158669878447b7126058a8f4b144aeaa63e45be3c",
+        "stl": "0237e1053dfa13e250b73bb3bf0aa63e1fc308532aed993856756b6e7c8330cd"
+      }
+    },
+    {
+      "id": "A015",
+      "name": "LPC4-retainer",
+      "source_name": "LPC4-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A015-LPC4-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A015-LPC4-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "1d86a61278f6c3402a54743d65f54c5b44dca97077aaae418b2f25dadcb05224",
+        "stl": "ce9a21d0a781f1a473dc00d929f2eaf8bbc56fb0c5b2727033bc97e272d13f78"
+      }
+    },
+    {
+      "id": "A016",
+      "name": "HPC1-blade",
+      "source_name": "HPC1-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 11,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A016-HPC1-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A016-HPC1-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "3f01cc226eb3592c723caf2fe422166cb655bd38608585b74cd9e171c83ce489",
+        "stl": "ad17b7fb97dda78e17ec5c17a1ec602eae113d5c845ac99e3dad9bf65ea5d87d"
+      }
+    },
+    {
+      "id": "A017",
+      "name": "HPC1-disk",
+      "source_name": "HPC1-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A017-HPC1-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A017-HPC1-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "267e0821668a31716826a8964f17c5cdbdd43a95a481e80f56e03488bb72a79d",
+        "stl": "f777fc0fcc8fc4d6dbe537297b9548db7e6d548a7f44be9791e32009650cc67d"
+      }
+    },
+    {
+      "id": "A018",
+      "name": "HPC1-retainer",
+      "source_name": "HPC1-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 2,
+      "phase_b_qty": 0,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A018-HPC1-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A018-HPC1-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "c17b9000f1229a10b6c8a58dbb1b3b9e915f9875eaa3e97f2067a144ca9d35b3",
+        "stl": "51afa120cf3a51b55c64c4de222e1d15759093941f8e852cd5ba8090cc4a1509"
+      }
+    },
+    {
+      "id": "A019",
+      "name": "HPC2-blade",
+      "source_name": "HPC2-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A019-HPC2-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A019-HPC2-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "09c9fbcbb279c161c9801d5c0e2b0a9ba39e20cf3c77df4869914198754b3d40",
+        "stl": "8461ffce6848275f905eae4ed64ec2870187b126926b0097130e296a23a97536"
+      }
+    },
+    {
+      "id": "A020",
+      "name": "HPC2-disk",
+      "source_name": "HPC2-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A020-HPC2-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A020-HPC2-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "c029a4bf071c8f43a8157261fbb4a8c71895ecde5e94979d095db5d8fdf8da41",
+        "stl": "55576dd4b272c932f1ab54002b68caabf68baa9c0c29edb7d2e713297c8ff9a9"
+      }
+    },
+    {
+      "id": "A021",
+      "name": "HPC2-retainer",
+      "source_name": "HPC2-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A021-HPC2-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A021-HPC2-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "8df66382de3f7a0566f0f126d0a68401eaabf42b12cb66869674e668ca1b231b",
+        "stl": "6aeae072d00c913998c24847898792097a0ba93ba64e6a39567d71aafb2051d9"
+      }
+    },
+    {
+      "id": "A022",
+      "name": "HPC3-blade",
+      "source_name": "HPC3-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A022-HPC3-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A022-HPC3-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "2c15605827b3e01139ec9cfda72fe0a5996e20363dbe14399c7a730152a1e92b",
+        "stl": "795e780b37ab03effa046cf548fc1625d515ed46a379ab6962d9fb7bab20f27c"
+      }
+    },
+    {
+      "id": "A023",
+      "name": "HPC3-disk",
+      "source_name": "HPC3-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A023-HPC3-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A023-HPC3-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "9fa32e1917f520782ee2192024e94042e15e914778dca2c023ad2c765cc760d8",
+        "stl": "ef2da1001703d1f546a7e5aa1b6a3265aa4f5b8f05f27ef4ccaa6235ef4b7a26"
+      }
+    },
+    {
+      "id": "A024",
+      "name": "HPC3-retainer",
+      "source_name": "HPC3-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A024-HPC3-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A024-HPC3-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "2facf70fd380956d5ca47166862afe65d938d399b0050a006463c35b287917d7",
+        "stl": "5afac55b4a1b79ad0de2600c5b94dfa25ad320da6385e0fe2782a538a654da9e"
+      }
+    },
+    {
+      "id": "A025",
+      "name": "HPC4-blade",
+      "source_name": "HPC4-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A025-HPC4-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A025-HPC4-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "3bba9b53c8d0fb1eefb86044e138879eb0bdcad8d3ca8b29226edab49346ac43",
+        "stl": "0e241644bd3bc64b724a4a97b494c4c32cc3f29c7823323ced43e12b6b19c6f6"
+      }
+    },
+    {
+      "id": "A026",
+      "name": "HPC4-disk",
+      "source_name": "HPC4-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A026-HPC4-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A026-HPC4-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "7d159ef1f9eda6007c201a7820f4b2dff51207586a2d60cfa842f953e61bfeef",
+        "stl": "fa0a4a3f263be27ee85350f67a69eaeeaa2534231ee1d154667ba3acb8cb1546"
+      }
+    },
+    {
+      "id": "A027",
+      "name": "HPC4-retainer",
+      "source_name": "HPC4-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A027-HPC4-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A027-HPC4-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "5714d3623e91b19d493b8af584a843aa99551927c0941ca2920605b8821be341",
+        "stl": "e4a75c934b4b2caa912115934381dad7b9c8e07462be5f090bd80a02e4f3fca9"
+      }
+    },
+    {
+      "id": "A028",
+      "name": "HPC5-blade",
+      "source_name": "HPC5-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A028-HPC5-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A028-HPC5-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "d833817d1e20f13c907e16959c317f8ba02363b613f35bc26a43db963db90347",
+        "stl": "5c4d228a0529b1c52e2a0472661d4f5996ba687078bdcf2f5edb13b12646a8de"
+      }
+    },
+    {
+      "id": "A029",
+      "name": "HPC5-disk",
+      "source_name": "HPC5-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A029-HPC5-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A029-HPC5-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "0100fda1d0b28533574e99bf4cb231829d6d91042816d24b019f66c28d33d349",
+        "stl": "858707fd90afcffb859aa454fe2735350c35bf8a03402c96e16bc30b986a8431"
+      }
+    },
+    {
+      "id": "A030",
+      "name": "HPC5-retainer",
+      "source_name": "HPC5-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A030-HPC5-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A030-HPC5-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "a0fe1974fa2a148aec6f6d50f558a199c0a93e6e879ccae283de9692282379d7",
+        "stl": "c56114638ca8d50602b7b886f70dac6c2fa01785f3aefd97dad1d0f0fd058600"
+      }
+    },
+    {
+      "id": "A031",
+      "name": "HPC6-blade",
+      "source_name": "HPC6-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A031-HPC6-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A031-HPC6-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "39bb7f2507215e27e861008da702cb5b95475b003a902fdb0c80570ec17b23b4",
+        "stl": "e72feb9329a601b6017d479c188cf33a444adb6be90f2326c06bd67b9a6f2d66"
+      }
+    },
+    {
+      "id": "A032",
+      "name": "HPC6-disk",
+      "source_name": "HPC6-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A032-HPC6-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A032-HPC6-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "70a39ed272846a33b7a76a015e27f1cf4086916ab54578aff7114a9bdf8385e3",
+        "stl": "0a69f847a0afbed05f880c861556cb180ee4ffb1ac1abe4f837bb25df2d8d0c1"
+      }
+    },
+    {
+      "id": "A033",
+      "name": "HPC6-retainer",
+      "source_name": "HPC6-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A033-HPC6-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A033-HPC6-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "d25c46800b42affc1873b776dcde96d3dbecaa5cb99d445ee5e11d3a51e8b9a4",
+        "stl": "529ba0dd35647832b140c14e686c412952e362e176288c85194d209c347d5850"
+      }
+    },
+    {
+      "id": "A034",
+      "name": "HPC7-blade",
+      "source_name": "HPC7-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A034-HPC7-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A034-HPC7-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "2fe517b2a774e7b6b27813e52eafeb94bded5071b727dfd85e5af7f9c46523b7",
+        "stl": "bd73fa689e6e93988c4e4de939858d8769b0da9124ff38bdec10cee1a946dfc5"
+      }
+    },
+    {
+      "id": "A035",
+      "name": "HPC7-disk",
+      "source_name": "HPC7-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A035-HPC7-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A035-HPC7-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "a18dcf3ba779b76ae53590d1d5ef3403168bdab68922d02b2fa937d0b98ff51e",
+        "stl": "2a527b88868cad17e0d067ae43270fc5227cef3bff5cf61821ff4321c715ec68"
+      }
+    },
+    {
+      "id": "A036",
+      "name": "HPC7-retainer",
+      "source_name": "HPC7-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A036-HPC7-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A036-HPC7-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "a4a763511cb01015096372479b1ea8fa60c076ac4a03651cb912b8d9a5e0deb7",
+        "stl": "269d15167142f5f3d4e758c8f9b2362a8bb06917e240daa7abc5119c7da7863b"
+      }
+    },
+    {
+      "id": "A037",
+      "name": "HPC8-blade",
+      "source_name": "HPC8-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A037-HPC8-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A037-HPC8-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "1c928112ae268934b03a06327558930ee0fe2061aa439a2356f6dd7f0c77a8a5",
+        "stl": "44e7ce782a5c55411d78dc4b9deb4b0498bb445bfe65fc97a874530cd0b62ea5"
+      }
+    },
+    {
+      "id": "A038",
+      "name": "HPC8-disk",
+      "source_name": "HPC8-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A038-HPC8-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A038-HPC8-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "8255b45f14ed6c9d80f590fe4f578787ec77262d6a6a3a52994a67c53c812604",
+        "stl": "dfc1cec2866e407f2e4bbcfa8ff9ccae9c354729cc4e31c2cabda2f67a5fe7bc"
+      }
+    },
+    {
+      "id": "A039",
+      "name": "HPC8-retainer",
+      "source_name": "HPC8-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A039-HPC8-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A039-HPC8-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "96e2dba8f1d9da405a830de2b9b51be31c92d74a544ff604c5beef1cffb431b4",
+        "stl": "a1b71d222d88eecb4a79673409331511dfa77d1070db740ab27d6979cfde1c76"
+      }
+    },
+    {
+      "id": "A040",
+      "name": "HPC9-blade",
+      "source_name": "HPC9-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A040-HPC9-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A040-HPC9-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "cebe9cdc04a6380c812acb03c66a32ad8c862f959e0cbf730f632859bcdb12a7",
+        "stl": "7a137c40838feac0da25820648399bba6bdb759177819c07e3189df6c65612c3"
+      }
+    },
+    {
+      "id": "A041",
+      "name": "HPC9-disk",
+      "source_name": "HPC9-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A041-HPC9-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A041-HPC9-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "967473d31d14555c4c0729eced202bf6c955fcd4daf8869e10bde663f08d7e30",
+        "stl": "cd56a79a6499aec13095f192e8bfbeed6b8fb027421d34ec2da1eb84204d1eb4"
+      }
+    },
+    {
+      "id": "A042",
+      "name": "HPC9-retainer",
+      "source_name": "HPC9-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A042-HPC9-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A042-HPC9-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "7615aea292586c644f4b456d4ab8c4efaf0b3d8bef66e0f27e253b840394a02e",
+        "stl": "e87da2aeb6171c4608b87d35a6afcb7c0bbd0c6d775834b71f9b00193225b800"
+      }
+    },
+    {
+      "id": "A043",
+      "name": "HPT1-blade",
+      "source_name": "HPT1-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 11,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A043-HPT1-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A043-HPT1-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "ac43b704afcef81a740db8401e08c7757af69e72151e85420376ac9a43da0b9f",
+        "stl": "eece11d167f33a51c73dcc623ef8397cd24ac591d60d86b93bb0bbc47415260b"
+      }
+    },
+    {
+      "id": "A044",
+      "name": "HPT1-disk",
+      "source_name": "HPT1-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A044-HPT1-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A044-HPT1-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "deba9ee754b91390a89dca69bed5a6aa5e8fd7edfd59611122aafeb914f121ae",
+        "stl": "bf510883dc00c4bc4e31553141b11e3080ee6556b309911925b60e45d65cba43"
+      }
+    },
+    {
+      "id": "A045",
+      "name": "HPT1-retainer",
+      "source_name": "HPT1-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 2,
+      "phase_b_qty": 0,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A045-HPT1-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A045-HPT1-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "a75324708b8b457d2b999c04eeb02e278ad98be3d16e549dcfda2c03b91ea26d",
+        "stl": "adebff5aa6b04ed4c5be8856944af073749a09d72231d1855e6bfaef1de48709"
+      }
+    },
+    {
+      "id": "A046",
+      "name": "LPT1-blade",
+      "source_name": "LPT1-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A046-LPT1-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A046-LPT1-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "15cf8c79fe765eb3b5200a1de6844444528b1f5f7a5b6d3c1d0789bbaaa6564c",
+        "stl": "5cdf7943a59c3cc061404024ca5ab8a51c9da60f8915ac1278044669b493a42d"
+      }
+    },
+    {
+      "id": "A047",
+      "name": "LPT1-disk",
+      "source_name": "LPT1-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A047-LPT1-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A047-LPT1-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "6f0b26e5baf437d383b3d9520b3a04c27e71e1137fac1ef3c24645e9eac691df",
+        "stl": "04cc0e240002d4b17b28b236a555fe895e90b663a1fbd98e5018428e6f81db61"
+      }
+    },
+    {
+      "id": "A048",
+      "name": "LPT1-retainer",
+      "source_name": "LPT1-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A048-LPT1-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A048-LPT1-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "e846bd080d33b2b839ffc69a09e307e262bd8b4146046ea8ad47a1966ef6dc06",
+        "stl": "1415c9deb4fe2e0819867d497c2f22c571382bc0c12c7f956b6c98f1311db373"
+      }
+    },
+    {
+      "id": "A049",
+      "name": "LPT2-blade",
+      "source_name": "LPT2-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A049-LPT2-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A049-LPT2-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "0c17b6076207ee68711988e539b2c72bb4962d20fc32f77f759fde0cadd3ec9b",
+        "stl": "b1681d21796dda40b48488d6713182a1d0c4f2d9e9173362bfe24cbd0fe30e46"
+      }
+    },
+    {
+      "id": "A050",
+      "name": "LPT2-disk",
+      "source_name": "LPT2-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A050-LPT2-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A050-LPT2-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "17543c908b1ba021b2b43932f7577a9442dbb4475b66ccdcc9bb747f823acb74",
+        "stl": "3472918ee8c4196b01faaf963141ba9312fc6a9ddf4402dbc6c7844a34dbaedf"
+      }
+    },
+    {
+      "id": "A051",
+      "name": "LPT2-retainer",
+      "source_name": "LPT2-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A051-LPT2-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A051-LPT2-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "b9fabbfc2bcf518b9c855b08efd44c6dfb24baa019f290573849c732388affc2",
+        "stl": "69aa9938f57fa79550b3f80a3b25a87a06ffb3ee5f1f41e142fd811930290523"
+      }
+    },
+    {
+      "id": "A052",
+      "name": "LPT3-blade",
+      "source_name": "LPT3-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A052-LPT3-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A052-LPT3-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "011c84d7175571e0d15adbc2a1bb9e9695f0f50f4ac84e42e21ce625deff2ecc",
+        "stl": "9deee55a530ca1b4013e62d1ccd09888a8a80a6d03821f629976dcb1b4326407"
+      }
+    },
+    {
+      "id": "A053",
+      "name": "LPT3-disk",
+      "source_name": "LPT3-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A053-LPT3-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A053-LPT3-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "26ee225fb098a37fe774198d1c019920e1ef01d395995b925405bbb58c674ebc",
+        "stl": "b3e6cf30c5751449462d03462a55d857d661802956039542bdd0600874436509"
+      }
+    },
+    {
+      "id": "A054",
+      "name": "LPT3-retainer",
+      "source_name": "LPT3-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A054-LPT3-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A054-LPT3-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "8eb6115833ab8bde298b1ecabf62d4a61acb50be9f134b7c9e5ac54972cafac2",
+        "stl": "b1afd59127b6deaea6d532e892b958bbbd56765aaf28a7fb5fd3aa21a2bf6eaf"
+      }
+    },
+    {
+      "id": "A055",
+      "name": "LPT4-blade",
+      "source_name": "LPT4-blade",
+      "assembly_qty": 12,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 12,
+      "ship_qty": 12,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A055-LPT4-blade__QTY-12.3mf",
+        "stl": "PRINT_PARTS/STL/A055-LPT4-blade__QTY-12.stl"
+      },
+      "sha256": {
+        "3mf": "55aef4b1909c016409e7d56648c5fe02eae0dc75315a9bbfec8f67ddde1bb62b",
+        "stl": "9e09873eb060ed20276760f9f4c0980dc41036ecc47089d8a9bbde5d46a0503a"
+      }
+    },
+    {
+      "id": "A056",
+      "name": "LPT4-disk",
+      "source_name": "LPT4-disk",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A056-LPT4-disk__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A056-LPT4-disk__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "b00a6214dc7d5b93e784b015ffe2f96946111705e1e4976994c1c2e0108d86b2",
+        "stl": "6719b85ba37af7da71db576a7fc3aeb6c10455d34513ff4761ea312fa96f35e6"
+      }
+    },
+    {
+      "id": "A057",
+      "name": "LPT4-retainer",
+      "source_name": "LPT4-retainer",
+      "assembly_qty": 2,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 2,
+      "ship_qty": 2,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A057-LPT4-retainer__QTY-02.3mf",
+        "stl": "PRINT_PARTS/STL/A057-LPT4-retainer__QTY-02.stl"
+      },
+      "sha256": {
+        "3mf": "cdf6253ea6adde13909255b1d27a9e272b688e8271af9007e155484e389e1509",
+        "stl": "db3009c67bd1a6897c32dd8bee1ed948a7f2bdb82efd3392e6db667f45a2e778"
+      }
+    },
+    {
+      "id": "A058",
+      "name": "LPC1-stator-quarter",
+      "source_name": "LPC1-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A058-LPC1-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A058-LPC1-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "6dfa35cd67c88b889776821af4dd5edc89fbeb5678d7d98d72ce827c1075120f",
+        "stl": "afb459cc823ac40d401c6d3150de44e30b99f8c41910afdc0067b9fc4f709f15"
+      }
+    },
+    {
+      "id": "A059",
+      "name": "LPC2-stator-quarter",
+      "source_name": "LPC2-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 3,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A059-LPC2-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A059-LPC2-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "7da4096efd8aa561ed4e29199f89199a1829cefdcecb9af10fb3c56734e66523",
+        "stl": "127e8cdd83816397bbb64834be82437c761f75ec31236fe6fec5437f3665ae3b"
+      }
+    },
+    {
+      "id": "A060",
+      "name": "LPC3-stator-quarter",
+      "source_name": "LPC3-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A060-LPC3-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A060-LPC3-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "677965e2abc213f1c332012ba4f90e7de4826e3ec025b2e8d7a1be1307157d92",
+        "stl": "ac6200ef62acf9ba24def364f34ca27785c3554ed0a43cbc6b4d5c00ecf4932e"
+      }
+    },
+    {
+      "id": "A061",
+      "name": "LPC4-stator-quarter",
+      "source_name": "LPC4-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A061-LPC4-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A061-LPC4-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "12aae09febb5c3872805fc7e2445ce86c9eb44215b42f84421e1d57e471e91ab",
+        "stl": "cbc6ef25aa64f5095d1c1267c061f5186a7b11cb3daad2f42965d511c5aa090c"
+      }
+    },
+    {
+      "id": "A062",
+      "name": "HPC1-stator-quarter",
+      "source_name": "HPC1-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A062-HPC1-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A062-HPC1-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "9b7ec3e44f871d4110721a860169b7bfd9a66ca7bb9fd5d9817027a17b2a9a96",
+        "stl": "2c14b4822a738f3d5f48cf253ae36eb7ac38eea97f8061a3779b0b78b016ff99"
+      }
+    },
+    {
+      "id": "A063",
+      "name": "HPC2-stator-quarter",
+      "source_name": "HPC2-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A063-HPC2-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A063-HPC2-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "50384307631b36d108909295220326614e5015855377c2fa714bff849253a946",
+        "stl": "61faf4b182521666a152008138e2e5e41c3c0e6d98e75b0a01ff48152f0a3d43"
+      }
+    },
+    {
+      "id": "A064",
+      "name": "HPC3-stator-quarter",
+      "source_name": "HPC3-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A064-HPC3-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A064-HPC3-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "4eb379c8d796566f3027048ba3600005dbd095aa32a5de06388c77575c4698a6",
+        "stl": "890830d55e302de9c064baa5ab9c2ce22e60bb3fd0e718dcad1b35edb5bc22f3"
+      }
+    },
+    {
+      "id": "A065",
+      "name": "HPC4-stator-quarter",
+      "source_name": "HPC4-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A065-HPC4-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A065-HPC4-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "a7247e6ab09471c3d2186576fe57837862f7cf1809e250f1c7f814434cf5824a",
+        "stl": "6e703cd8db7db977ec27c9693d74944daa15a8684b37e06a50d407454b4a6fee"
+      }
+    },
+    {
+      "id": "A066",
+      "name": "HPC5-stator-quarter",
+      "source_name": "HPC5-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A066-HPC5-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A066-HPC5-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "096fe0be67420dd780cc019cedeb0c1eac51d11bbae0014745e5819b121c4649",
+        "stl": "20252457d45549b362289b42a5f756d79c97562abe41c27e53215b6e55f13a3c"
+      }
+    },
+    {
+      "id": "A067",
+      "name": "HPC6-stator-quarter",
+      "source_name": "HPC6-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A067-HPC6-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A067-HPC6-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "03c99a5c995c7a81724640d6916f67ca3129e2c6d44eb15b1d9fd91571cc80fd",
+        "stl": "79e79d5360f3fbe99b2e8de2eadcdf8b47414aea198f4d01f62c608369c1af8a"
+      }
+    },
+    {
+      "id": "A068",
+      "name": "HPC7-stator-quarter",
+      "source_name": "HPC7-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A068-HPC7-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A068-HPC7-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "82c92a34032e8b7006739984c4dbf72d199af839cf777fcc45036796cb244dcf",
+        "stl": "2464323e36f292c787bbc3df867e619e0a226086597964827a0bb057c7bd20e6"
+      }
+    },
+    {
+      "id": "A069",
+      "name": "HPC8-stator-quarter",
+      "source_name": "HPC8-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A069-HPC8-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A069-HPC8-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "cc13d53ddd3170c2280e5b979806b3d0fdadfe0519adb5d284c82430e7f4c973",
+        "stl": "12fa3354b5a99e36ce613b9be7737b77b058ae7b3e0cba8c520a8331764d13da"
+      }
+    },
+    {
+      "id": "A070",
+      "name": "HPC9-stator-quarter",
+      "source_name": "HPC9-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A070-HPC9-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A070-HPC9-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "16565eb2b1c5452f7b0ea3a4a690513eee1bc8176916b8b4cdaedbe26e485f9e",
+        "stl": "1acde8546d42fed43795d10d984e939ed48260a07b3f605a14d11e9e1ffded19"
+      }
+    },
+    {
+      "id": "A071",
+      "name": "HPT1-stator-quarter",
+      "source_name": "HPT1-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A071-HPT1-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A071-HPT1-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "24829e7cf37149abc4d3980dc7a404a989f54083a7d0c01381362c22a6f30c27",
+        "stl": "426b026fc64ee9e7deac5490f6954233de17367c67dbb3a15175d750493b2ce0"
+      }
+    },
+    {
+      "id": "A072",
+      "name": "LPT1-stator-quarter",
+      "source_name": "LPT1-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A072-LPT1-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A072-LPT1-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "6ee19aebca5e47fbb6d37840f65a03d42b84f801651554add3959055325b07bf",
+        "stl": "19dddb939963d445348f719d420eeffa1f3376d2e24ccf83e1a07b9fd77039cd"
+      }
+    },
+    {
+      "id": "A073",
+      "name": "LPT2-stator-quarter",
+      "source_name": "LPT2-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A073-LPT2-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A073-LPT2-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "5bd5a2f00ed509b9b55b43d3d317c39f5ff4666d08b5eea1da6d3f7ecb24fca9",
+        "stl": "e7865c302771a7820e177d3c663fbb7a076949fc757c39eacc3b60f63577e6d5"
+      }
+    },
+    {
+      "id": "A074",
+      "name": "LPT3-stator-quarter",
+      "source_name": "LPT3-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A074-LPT3-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A074-LPT3-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "22c648ad3d2114ecca049224709fca87b19bc3c7c39ce19c4cbd7e0171b47d6d",
+        "stl": "3dae1a7d0265d86b9c8f498fc234a83c3b30349bdd6ec58e96234fb04f5e1a94"
+      }
+    },
+    {
+      "id": "A075",
+      "name": "LPT4-stator-quarter",
+      "source_name": "LPT4-stator-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A075-LPT4-stator-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A075-LPT4-stator-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "45d4767cdaa72132ca16075d06aef8fa790a2e71894aacd055e1749b8286a638",
+        "stl": "0cc21b4f7a7aedfd390567bafa5e8cf1923e3d1c081a10b6600231ba9e3449dc"
+      }
+    },
+    {
+      "id": "A076",
+      "name": "FanCase-quarter",
+      "source_name": "FanCase-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A076-FanCase-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A076-FanCase-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "690e04b4dff27d6c3262340087267c3b4676155b5eaf8339dca02bf6c3a2f920",
+        "stl": "ae356f3ca72daeaa54f5a39a63f678134e4b8444202b6d15fcef100ee76a8876"
+      }
+    },
+    {
+      "id": "A077",
+      "name": "Bypass-quarter",
+      "source_name": "Bypass-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A077-Bypass-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A077-Bypass-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "9614feab6502f07fc28d970767cdb38341520e3d5aa57c1a958d74278af87d6f",
+        "stl": "7d3ca64be99416821d8ab1e1cebf9bc42a8ec4c8b0f42e90af00d4c8838d3e4c"
+      }
+    },
+    {
+      "id": "A078",
+      "name": "LPCCase-quarter",
+      "source_name": "LPCCase-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 2,
+      "phase_b_qty": 2,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A078-LPCCase-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A078-LPCCase-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "b78b18b5af609eb6db90b7140e14d6d3ce9702edc6c927d6c8718ac332feb616",
+        "stl": "2b3bcdc2cd43492f9b270f7c1c0b22f27a8b308176f50a855ee7e5ce66881b17"
+      }
+    },
+    {
+      "id": "A079",
+      "name": "HPCCase-quarter",
+      "source_name": "HPCCase-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A079-HPCCase-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A079-HPCCase-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "91c827846f5186ff67604e6d44c8c8ee40e476474f5e481e3283555385488b00",
+        "stl": "b1b10edc2d1df0231db74021bd1c79cfb01fa38c8c869ca95049d1f726ca3542"
+      }
+    },
+    {
+      "id": "A080",
+      "name": "CombustorOuter-quarter",
+      "source_name": "CombustorOuter-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A080-CombustorOuter-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A080-CombustorOuter-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "e153aeb7e81502ecc2942ca764e885dcf94fa26cb21a2812955c4981eae2f150",
+        "stl": "10131863887cf87c4e223b083ead28044dae054af2f9ae69d4a55665d1365a56"
+      }
+    },
+    {
+      "id": "A081",
+      "name": "CombustorInner-quarter",
+      "source_name": "CombustorInner-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A081-CombustorInner-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A081-CombustorInner-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "410b9a520b10c54dfd0277e7d6a81288f2365f96c7959cffdf63f17e08d5c233",
+        "stl": "3cc5240e6d996abb9016fac586fe38898fe5694796c3d1a200f9ca8e735c4449"
+      }
+    },
+    {
+      "id": "A082",
+      "name": "TurbineCase-quarter",
+      "source_name": "TurbineCase-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A082-TurbineCase-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A082-TurbineCase-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "d92150184fe75084dd2daa40a2f6dbba909566720b2156f90f02addcaac16bca",
+        "stl": "9e5a03632fc41332c429a919c8e7d9897752d8aea558eeb5114a91a75a23d695"
+      }
+    },
+    {
+      "id": "A083",
+      "name": "ExhaustCone-quarter",
+      "source_name": "ExhaustCone-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A083-ExhaustCone-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A083-ExhaustCone-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "54d481cd76056f9cfe706f146fcb1844e5583b6df7be5e131e88af06d3261d2f",
+        "stl": "a98968c25e257162e9508b4ac4b81680eb73de9f67f7c89dbec9736cf5996451"
+      }
+    },
+    {
+      "id": "A084",
+      "name": "HP-rear-bearing-quarter",
+      "source_name": "HP-rear-bearing-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A084-HP-rear-bearing-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A084-HP-rear-bearing-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "67900c9ecab3e7bef347f7b43d708da524dc47991d1705c5032fe6bef507db4b",
+        "stl": "b7ba30ecf9397821a3fb178765c26f187a62e8ce59d240111539d7ef49725ca6"
+      }
+    },
+    {
+      "id": "A085",
+      "name": "LP-tail-bearing-quarter",
+      "source_name": "LP-tail-bearing-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A085-LP-tail-bearing-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A085-LP-tail-bearing-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "63d260dbfddc19e9872d6a73cc270d66cb5c676e14fe7be2e3bfc4df55cae22d",
+        "stl": "6ee6816115c733ce903dbdf457045adac8a1812ebe87f7d644d61cfcef0dd51f"
+      }
+    },
+    {
+      "id": "A086",
+      "name": "Front-display-stand",
+      "source_name": "Front-display-stand",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A086-Front-display-stand__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A086-Front-display-stand__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "eefddae01f97b926e1cddd2398c0e19abc6fd2471e97e3ba411b9e4a456e5216",
+        "stl": "0e547dd18372bab576c230290134230ec3344554619f5d0ec327969b5e93d4fa"
+      }
+    },
+    {
+      "id": "A087",
+      "name": "Rear-display-stand",
+      "source_name": "Rear-display-stand",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A087-Rear-display-stand__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A087-Rear-display-stand__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "fda3ed995103664748b3de95139f7283abcfd74885cfb2e15afb28e41aac3d06",
+        "stl": "0600ca65e299b6b74036edfdceda3a9a0cf0e63efb2c0161338d86110b299c8d"
+      }
+    },
+    {
+      "id": "A088",
+      "name": "LP-handwheel",
+      "source_name": "Driven-pulley-2-to-1",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A088-LP-handwheel__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A088-LP-handwheel__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "e2b387487289aaf6876a703a93bc3c9fe1e33ae28286a0b9572816d707eab497",
+        "stl": "468294ad78a17bc2a862609eb97d55baeecc9d1ab43a3d46edf5f0a011764295"
+      }
+    },
+    {
+      "id": "A089",
+      "name": "LP-shaft-front",
+      "source_name": "LP-shaft-front",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A089-LP-shaft-front__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A089-LP-shaft-front__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "079b2c5753dcc53933dbb5cd2a6b5690b44a357826040b2a5803dbbc390d1bc8",
+        "stl": "b36e82e539e3c4fdfcb754d09506c0a620071088d7747f56b589d88308a9458e"
+      }
+    },
+    {
+      "id": "A090",
+      "name": "LP-shaft-rear",
+      "source_name": "LP-shaft-rear",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A090-LP-shaft-rear__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A090-LP-shaft-rear__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "3dbb340197c2f98bb3d568dfbe3c58da19eda4f2c0dbd1cf56275983de835212",
+        "stl": "50d2623842046cc5b3386e66243dde34b938b404162796042eea122f1e181540"
+      }
+    },
+    {
+      "id": "A091",
+      "name": "HP-hollow-shaft",
+      "source_name": "HP-hollow-shaft",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A091-HP-hollow-shaft__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A091-HP-hollow-shaft__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "719d296f2a7650c93428c5aae6b5f330b4fd6033ce5ce3e92cc97339767c9d36",
+        "stl": "ff27bd41b89a69aaa4efff488e094a49c297ed8e799b7bf2ac3ab65f73c777aa"
+      }
+    },
+    {
+      "id": "A092",
+      "name": "HP-rear-locking-collar",
+      "source_name": "HP-rear-locking-collar",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A092-HP-rear-locking-collar__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A092-HP-rear-locking-collar__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "684979a0aa560128bb18c7a19f26d7041312f1fccf8d6e0c3799e5019cb77a95",
+        "stl": "8f7209829cb704efb2308c1af181b4d3bcdf2282cd64c1c4d02d9ade6ff96381"
+      }
+    },
+    {
+      "id": "A093",
+      "name": "LP-tail-drive-sleeve",
+      "source_name": "LP-tail-drive-sleeve",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A093-LP-tail-drive-sleeve__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A093-LP-tail-drive-sleeve__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "3ff5919fae53af0fd805b0fdaef43e0a9e6cdaac577ac4c47bd466003a7480b6",
+        "stl": "8896d4948f63b890a57c39c2117611091a0198c3011052961f8b14031f9d2932"
+      }
+    },
+    {
+      "id": "A094",
+      "name": "Spinner-removable",
+      "source_name": "Spinner-removable",
+      "assembly_qty": 1,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 1,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A094-Spinner-removable__QTY-01.3mf",
+        "stl": "PRINT_PARTS/STL/A094-Spinner-removable__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "e2e9a6a8196a3c9604c660d8cd270d38e086f70a9bce2e8c023bc8173a009d84",
+        "stl": "a3baafb0f3962f0a58ec1889edd4fa4a9ca62aef3f2eddc824d8dab93c709b42"
+      }
+    },
+    {
+      "id": "A095",
+      "name": "root-fit-male",
+      "source_name": "root-fit-male",
+      "assembly_qty": 0,
+      "coupon_qty": 1,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "FIT_COUPONS/3MF/A095-root-fit-male__QTY-01.3mf",
+        "stl": "FIT_COUPONS/STL/A095-root-fit-male__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "0106190c223bffe47830aefec7406aba53eaee66b7eb06dca801ab5d98741808",
+        "stl": "39758121ccd4695b99b338dc830fcb91af2867b0193ee1efcae7d839c2542922"
+      }
+    },
+    {
+      "id": "A096",
+      "name": "root-fit-socket-0.3",
+      "source_name": "root-fit-socket-0.3",
+      "assembly_qty": 0,
+      "coupon_qty": 1,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "FIT_COUPONS/3MF/A096-root-fit-socket-0.3__QTY-01.3mf",
+        "stl": "FIT_COUPONS/STL/A096-root-fit-socket-0.3__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "c131d6a6c420430288cf065679316a0311310ffadad4e653a7ccc2ea63ff9531",
+        "stl": "38ccb5a5e427149af8972923ce438adc09f1eb5487919d24587c24954daac049"
+      }
+    },
+    {
+      "id": "A097",
+      "name": "root-fit-socket-0.4",
+      "source_name": "root-fit-socket-0.4",
+      "assembly_qty": 0,
+      "coupon_qty": 1,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "FIT_COUPONS/3MF/A097-root-fit-socket-0.4__QTY-01.3mf",
+        "stl": "FIT_COUPONS/STL/A097-root-fit-socket-0.4__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "5521ad9de09b667da58379f49d25ec3cbcc7523f2e90e779653e359d9836e0f7",
+        "stl": "1c2045ce966691590c3139686672dfdb7f914f26394d341793416a219463e7ef"
+      }
+    },
+    {
+      "id": "A098",
+      "name": "root-fit-socket-0.5",
+      "source_name": "root-fit-socket-0.5",
+      "assembly_qty": 0,
+      "coupon_qty": 1,
+      "phase_a_qty": 1,
+      "phase_b_qty": 0,
+      "ship_qty": 1,
+      "files": {
+        "3mf": "FIT_COUPONS/3MF/A098-root-fit-socket-0.5__QTY-01.3mf",
+        "stl": "FIT_COUPONS/STL/A098-root-fit-socket-0.5__QTY-01.stl"
+      },
+      "sha256": {
+        "3mf": "107b823beb1d6e9de789911e8bfa9b78ee3d9e42fde6eb31ed7b7bc7e440144c",
+        "stl": "d54220c1e0f089f181e472d90cec1693dd07d4f4393881342c90bc073f904c30"
+      }
+    },
+    {
+      "id": "A099",
+      "name": "CoreNozzle-quarter",
+      "source_name": "CoreNozzle-quarter",
+      "assembly_qty": 4,
+      "coupon_qty": 0,
+      "phase_a_qty": 0,
+      "phase_b_qty": 4,
+      "ship_qty": 4,
+      "files": {
+        "3mf": "PRINT_PARTS/3MF/A099-CoreNozzle-quarter__QTY-04.3mf",
+        "stl": "PRINT_PARTS/STL/A099-CoreNozzle-quarter__QTY-04.stl"
+      },
+      "sha256": {
+        "3mf": "5fe3701cf313c93d763a4b11c943b6c1c0dcb890f3bd536dcf18b2291e469a44",
+        "stl": "af43eec55c3bbecc10f742a0d500a4f240db131bc7123ae80866d6dd61c552bc"
+      }
+    }
+  ]
+}

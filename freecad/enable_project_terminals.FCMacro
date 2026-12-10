@@ -1,0 +1,76 @@
+"""Adopt the running terminal and verify independent project PTYs in place."""
+import json, uuid
+from pathlib import Path
+from PySide import QtCore
+from aeroworkbench.adapters.freecad import terminal_panel, project_terminals
+from aeroworkbench.adapters.freecad.workspace import current_workspace
+
+out = Path('/Users/aregkhachatryan/Desktop/CAD/docs/evidence/project-terminals01')
+out.mkdir(parents=True, exist_ok=True)
+report = {'status':'FAIL','kind':'native project routing/real PTYs; second model call unrun'}
+manager = project_terminals.get_manager()
+terminal_panel.show_terminal = project_terminals.show_terminal
+terminal_panel.hide_terminal = project_terminals.hide_terminal
+workspace = current_workspace()
+if workspace is not None:
+    # Existing navigation callbacks retain this function object. Replace only
+    # its body with the new normal entry point; no widget/process is replaced.
+    def project_terminal_entry(self):
+        from .terminal_panel import show_terminal
+        show_terminal().show()
+    type(workspace).terminal.__code__ = project_terminal_entry.__code__
+
+manager.show(start_codex=False)
+original = manager.context()
+original_panel = manager.sessions[original.key][1]
+shell_before = original_panel.terminal.value('pid') if original_panel.terminal else None
+foreground_before = original_panel.terminal.value('foreground') if original_panel.terminal else None
+folder = Path('/Users/aregkhachatryan/Desktop/CAD/tmp/project-terminals01')
+folder.mkdir(parents=True, exist_ok=True)
+test_context = project_terminals.context_for(str(uuid.uuid4()), 'PTY isolation check',
+                                            None, str(folder/'fixture.FCStd'))
+manager.select(test_context, start_codex=False)
+test_panel = manager.sessions[test_context.key][1]
+test_panel.start(clean=True)
+if test_panel.terminal is None:
+    raise RuntimeError('Fixture PTY did not start; original session preserved')
+test_panel.terminal.widget.setMinimumHeight(260)
+marker = 'PROJECT_B_'+uuid.uuid4().hex
+test_panel.terminal.send("printf '%s\\n' "+marker+"\r")
+
+def verify():
+    try:
+        snapshot = test_panel.terminal.history()
+        assert any(line.strip() == marker for line in snapshot.splitlines())
+        shell_b = test_panel.terminal.value('pid')
+        assert shell_b and shell_b != shell_before
+        assert test_panel.terminal is not original_panel.terminal
+        # The router must return from the synthetic context to the actual
+        # active document without sending input or stopping the original job.
+        manager.sync()
+        assert manager.current_key == original.key
+        assert terminal_panel._panel is original_panel
+        if original_panel.terminal is not None:
+            assert original_panel.terminal.value('pid') == shell_before
+            assert original_panel.terminal.value('foreground') == foreground_before
+        report.update(status='PASS', context_keys_distinct=True,
+                      separate_real_pty_shells=True, fixture_marker_received=True,
+                      auto_route_restores_original=True,
+                      original_shell_pid=shell_before,
+                      original_foreground_pid=foreground_before,
+                      fixture_shell_pid=shell_b,
+                      original_session_preserved=True,
+                      second_live_codex_model_turn='UNRUN; fixture used clean shell only')
+    except Exception:
+        import traceback
+        report['error']=traceback.format_exc()
+    finally:
+        test_panel.end()
+        test_panel.timer.stop()
+        test_panel.dock.hide()
+        test_panel.dock.deleteLater()
+        manager.sessions.pop(test_context.key, None)
+        manager.select(original, start_codex=False)
+        (out/'native-routing.json').write_text(json.dumps(report,indent=2)+'\n')
+
+QtCore.QTimer.singleShot(600, verify)

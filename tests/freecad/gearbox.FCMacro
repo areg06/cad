@@ -1,0 +1,266 @@
+"""Isolated main-thread gearbox build/validation, never the user's GUI session."""
+
+import hashlib
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+work = Path(os.environ["AWB_WORK_DIR"])
+project = root / "projects/two-stage-gearbox"
+report = {"status": "FAIL", "pid": os.getpid(), "phase": os.environ["AWB_PHASE"]}
+try:
+    from aeroworkbench.adapters.freecad.host import diagnostics
+    from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+
+    assert sys.dont_write_bytecode and sys._awb_bytecode_hook == "assembly_launch_v1"
+    assert not App.GuiUp and memory_pressure_flag() == 1
+    report["host"] = diagnostics()
+    if report["phase"] == "portable":
+        # FreeCAD's startup workbench may have imported the repository already.
+        # Isolate this fresh console process to the delivered CAD package only.
+        for name in list(sys.modules):
+            if name == "aeroworkbench" or name.startswith("aeroworkbench."):
+                del sys.modules[name]
+        sys.path[:] = [p for p in sys.path if not str(p).startswith(str(root / "src"))]
+        sys.path.insert(0, str(project / "python"))
+    from aeroworkbench.adapters.freecad.gearbox import (
+        contact_patch,
+        create_document,
+        export_meshes,
+        validate_document,
+    )
+
+    model = project / "model/Two-stage-gearbox.FCStd"
+    if report["phase"] == "create":
+        doc = create_document()
+        for obj in doc.GearboxAssembly.PhysicalParts:
+            assert not obj.Shape.isNull(), obj.Name
+        doc.recompute()
+        doc.saveAs(str(model))
+        report["parts"] = len(doc.GearboxAssembly.PhysicalParts)
+    else:
+        assert model.is_file()
+        report["model_sha256"] = hashlib.sha256(model.read_bytes()).hexdigest()
+        doc = App.openDocument(str(model))
+        if report["phase"] == "validate":
+            report["checks"] = validate_document(doc)
+        elif report["phase"] == "portable":
+            from aeroworkbench.adapters.freecad import gearbox
+
+            assert str(project / "python") in gearbox.__file__
+            report["bundled_module"] = gearbox.__file__
+            definition = doc.G3_Intermediate_33_SpurDefinition
+            before = doc.G3_Intermediate_33_Spur.Shape.Volume
+            definition.FaceWidth = 56
+            doc.recompute()
+            assert abs(doc.G3_Intermediate_33_Spur.Shape.BoundBox.ZLength - 56) < 1e-6
+            assert doc.G3_Intermediate_33_Spur.Shape.Volume > before
+            definition.FaceWidth = 55
+            doc.recompute()
+            assert abs(doc.G3_Intermediate_33_Spur.Shape.Volume - before) < 1e-5
+            doc.Motion.InputDegrees = 45
+            doc.recompute()
+            assert abs(doc.Motion.OutputDegrees - 45 * 37 * 33 / (156 * 127)) < 1e-9
+            report["portable_edit_recompute"] = (
+                "PASS: bundled source, actual gear face-width edit/restore "
+                "and expression motion"
+            )
+            assert (
+                hashlib.sha256(model.read_bytes()).hexdigest() == report["model_sha256"]
+            )
+            report["model_file_unchanged"] = True
+        elif report["phase"] == "sections":
+            import math
+
+            import Part
+            from fcgear import fcgear, involute
+
+            rows = []
+            for z in (82,):
+                faces = []
+                for obj in (doc.G1_Input_37_RH, doc.G2_Intermediate_156_LH):
+                    g = obj.Source
+                    mt = g.NormalModule.Value / math.cos(
+                        math.radians(g.HelixAngle.Value)
+                    )
+                    at = math.degrees(
+                        math.atan(
+                            math.tan(math.radians(g.PressureAngle.Value))
+                            / math.cos(math.radians(g.HelixAngle.Value))
+                        )
+                    )
+                    w = fcgear.FCWireBuilder()
+                    involute.CreateExternalGear(
+                        w,
+                        mt,
+                        g.Teeth,
+                        at,
+                        split=True,
+                        addCoeff=g.NormalModule.Value / mt,
+                        dedCoeff=1.25 * g.NormalModule.Value / mt,
+                        filletCoeff=g.RootFilletFactor * g.NormalModule.Value / mt,
+                        shiftCoeff=0,
+                    )
+                    face = Part.Face(Part.Wire([edge.toShape() for edge in w.wire]))
+                    face.rotate(
+                        App.Vector(),
+                        App.Vector(0, 0, 1),
+                        g.CenterPhase.Value
+                        + g.TotalTwist * (z - g.CenterZ.Value) / g.FaceWidth.Value,
+                    )
+                    face.translate(App.Vector(obj.AxisX, 0, z))
+                    faces.append(face)
+                area = faces[0].common(faces[1]).Area
+                rows.append({"z": z, "profile_common_mm2": area})
+            report["sections"] = rows
+        elif report["phase"] == "diagnose":
+            import math
+
+            rows = []
+            for obj, direction in (
+                (doc.G1_Input_37_RH, 180),
+                (doc.G2_Intermediate_156_LH, 0),
+            ):
+                g = obj.Source
+                for z in (42.1, 82, 121.9):
+                    phi = (
+                        g.CenterPhase.Value
+                        + g.TotalTwist * (z - 82) / g.FaceWidth.Value
+                    )
+                    flags = []
+                    for i in range(-20, 21):
+                        theta = math.radians(direction + i * (360 / g.Teeth) / 40)
+                        pt = App.Vector(
+                            obj.AxisX + g.PitchDiameter / 2 * math.cos(theta),
+                            g.PitchDiameter / 2 * math.sin(theta),
+                            z,
+                        )
+                        flags.append(int(obj.Shape.isInside(pt, 1e-7, True)))
+                    rows.append(
+                        {
+                            "name": obj.Name,
+                            "z": z,
+                            "expected_phase": phi,
+                            "flags": flags,
+                        }
+                    )
+            report["rows"] = rows
+        elif report["phase"] == "contact":
+            request = json.loads((work / "request.json").read_text())
+            doc.Motion.InputDegrees = request["angle"]
+            doc.recompute()
+            from aeroworkbench.domain.gearbox import angles
+
+            expected = angles(request["angle"])
+            assert abs(doc.Motion.IntermediateDegrees - expected[1]) < 1e-9
+            assert abs(doc.Motion.OutputDegrees - expected[2]) < 1e-9
+            for obj in doc.GearboxAssembly.PhysicalParts:
+                if not (obj.Name.startswith("Shaft") or obj.Name.startswith("G")):
+                    continue
+                pose = App.Placement(
+                    App.Vector(obj.AxisX, 0, 0),
+                    App.Rotation(App.Vector(0, 0, 1), expected[obj.ShaftNumber - 1]),
+                ).multiply(obj.Source.Shape.Placement)
+                for xyz in ((0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)):
+                    assert (
+                        pose.multVec(App.Vector(*xyz))
+                        - obj.Placement.multVec(App.Vector(*xyz))
+                    ).Length < 1e-7
+            report["motion_degrees"] = list(expected)
+            report["rigid_mounts"] = (
+                "all three shafts and four gears follow exact expression constraints"
+            )
+            if request["stage"] == 1:
+                a, b = doc.G1_Input_37_RH, doc.G2_Intermediate_156_LH
+            else:
+                a, b = doc.G3_Intermediate_33_Spur, doc.G4_Output_127_Spur
+            aa, bb = contact_patch(a, b), contact_patch(b, a)
+            volume = abs(aa.common(bb).Volume)
+            report["contact"] = {
+                **request,
+                "common_mm3": volume,
+                "method": "actual BRep clipped to shared bounding box",
+            }
+            assert volume < 1e-4, report["contact"]
+        elif report["phase"] == "export":
+            import Import
+
+            # Export a clean leaf-only assembly: the generic Source dependency
+            # otherwise makes Import.export include the hidden definitions too.
+            neutral = App.newDocument("GearboxNeutralExport")
+            group = neutral.addObject("App::Part", "GearboxAssembly")
+            for part in doc.GearboxAssembly.PhysicalParts:
+                leaf = neutral.addObject("Part::Feature", part.Name)
+                leaf.Shape = part.Shape
+                leaf.Placement = part.Shape.Placement
+                leaf.Label = part.Label
+                group.addObject(leaf)
+            neutral.recompute()
+            Import.export([group], str(project / "model/Two-stage-gearbox.step"))
+            export_meshes(doc, project / "evidence/display-mesh.json")
+        elif report["phase"] == "step":
+            import Part
+
+            step_path = project / "model/Two-stage-gearbox.step"
+            report["step_sha256"] = hashlib.sha256(step_path.read_bytes()).hexdigest()
+            step = Part.read(str(step_path))
+            assert step.isValid()
+            expected = [o.Shape for o in doc.GearboxAssembly.PhysicalParts]
+            report["solid_counts"] = {
+                "step": len(step.Solids),
+                "native": sum(len(s.Solids) for s in expected),
+            }
+            assert len(step.Solids) == sum(len(s.Solids) for s in expected) == 95
+            volume = sum(s.Volume for s in expected)
+            report["step_measurements"] = dict(
+                source_volume_mm3=volume,
+                step_volume_mm3=step.Volume,
+                absolute_volume_difference_mm3=abs(step.Volume - volume),
+                relative_volume_difference=abs(step.Volume - volume) / volume,
+                imported_solids=len(step.Solids),
+                expected_solids=sum(len(s.Solids) for s in expected),
+                all_solids_closed=all(s.isClosed() for s in step.Solids),
+            )
+            # Same roundtrip tolerances as adapters/freecad/exporting._step.
+            # OCCT volume integration changes slightly across STEP surfaces.
+            assert abs(step.Volume - volume) <= max(1e-3, volume * 1e-7)
+            bb = Part.makeCompound(expected).optimalBoundingBox(False, False)
+            sb = step.optimalBoundingBox(False, False)
+            differences = []
+            for axis in ("X", "Y", "Z"):
+                for limit in ("Min", "Max"):
+                    key = axis + limit
+                    differences.append(abs(getattr(bb, key) - getattr(sb, key)))
+            assert max(differences) < 1e-4
+            assert all(s.isClosed() for s in step.Solids)
+            assert (
+                hashlib.sha256(step_path.read_bytes()).hexdigest()
+                == report["step_sha256"]
+            )
+            report["step_roundtrip"] = {
+                "status": "PASS",
+                "solids": len(step.Solids),
+                "volume_relative_error": abs(step.Volume - volume) / volume,
+                "max_bounds_error_mm": max(differences),
+                "volume_relative_tolerance": 1e-7,
+                "volume_absolute_tolerance_mm3": 1e-3,
+                "bounds_tolerance_mm": 1e-4,
+            }
+        else:
+            raise ValueError("Unknown gearbox phase")
+    report["status"] = "PASS"
+except BaseException:
+    report["error"] = traceback.format_exc()
+finally:
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    Path(os.environ["AWB_EVIDENCE_FILE"]).write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
+    print("GEARBOX", report["phase"], report["status"], flush=True)

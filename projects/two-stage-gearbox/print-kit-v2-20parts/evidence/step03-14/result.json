@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "pid": 90168,
+  "phase": "step",
+  "rows": [
+    {
+      "id": "18_FRONT_RIGHT",
+      "sha256": "7c8c751eadb54399e2e64de9b42e71eca965ed8bd73ec2e1bd346e0182aedd04",
+      "bytes": 15902,
+      "checked": {
+        "fresh_document": true,
+        "dimensions_mm": [
+          137.82700777202,
+          8.300000000000509,
+          141.2
+        ],
+        "volume_mm3": 69446.01076093288,
+        "solid_count": 1,
+        "dimension_tolerance_mm": 0.0001,
+        "volume_relative_tolerance": 1e-07,
+        "volume_absolute_tolerance_mm3": 0.001,
+        "file_schema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'",
+        "file_unit": "mm",
+        "file_unit_verified": true,
+        "native_units_restored": true
+      },
+      "coordinates": "assembly millimetres"
+    }
+  ],
+  "layout_sha256": "c34f45d1e7a6e7afa9b69321b7ea5c0139e918da3c9e7b54449b1f4c658ae8be"
+}

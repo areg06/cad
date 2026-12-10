@@ -1,0 +1,92 @@
+"""Open the accepted cached geometry without saving, regenerating or exporting."""
+
+import hashlib
+import json
+import os
+import runpy
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+project = root / "projects/two-stage-gearbox"
+work = Path(os.environ["GEARBOX_GUI_WORK"])
+sys.path.insert(0, str(root / "src"))
+
+
+def open_cached():
+    from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+
+    receipt = {
+        "status": "FAIL",
+        "pid": os.getpid(),
+        "bytecode_disabled": sys.dont_write_bytecode,
+        "hook": getattr(sys, "_awb_bytecode_hook", None),
+    }
+    try:
+        assert receipt["bytecode_disabled"] and receipt["hook"] == "assembly_launch_v1"
+        receipt["pressure_before"] = memory_pressure_flag()
+        if receipt["pressure_before"] != 1:
+            raise ValueError("Normal memory pressure required before model opening")
+        source = project / "model/Two-stage-gearbox.FCStd"
+        before = hashlib.sha256(source.read_bytes()).hexdigest()
+        runpy.run_path(str(project / "Open-Gearbox.FCMacro"))
+        doc = App.ActiveDocument
+        assert len(doc.GearboxAssembly.PhysicalParts) == 17
+        dock = QtWidgets.QDockWidget("Gearbox review", Gui.getMainWindow())
+        panel = QtWidgets.QWidget()
+        layout = QtWidgets.QVBoxLayout(panel)
+        layout.addWidget(
+            QtWidgets.QLabel(
+                "Two-stage gearbox\nPRELIMINARY\n\n17 physical components\n"
+                "Input/output on right\nIntermediate shaft on left\n\n"
+                "Front/top covers removed\nCarrier attachment preliminary"
+            )
+        )
+
+        def front():
+            view = Gui.activeDocument().activeView()
+            rotation = App.Rotation(
+                App.Vector(1, 0, 0), App.Vector(0, 0, 1), App.Vector(0, -1, 0), "ZXY"
+            )
+            view.setCameraOrientation(rotation.Q)
+            view.fitAll()
+
+        def iso():
+            view = Gui.activeDocument().activeView()
+            view.viewAxonometric()
+            view.fitAll()
+
+        for label, slot in (("Front view", front), ("Isometric view", iso)):
+            button = QtWidgets.QPushButton(label)
+            button.clicked.connect(slot)
+            layout.addWidget(button)
+        layout.addStretch()
+        dock.setWidget(panel)
+        Gui.getMainWindow().addDockWidget(QtCore.Qt.LeftDockWidgetArea, dock)
+        Gui.getMainWindow()._gearbox_open_dock = dock
+        Gui.activeDocument().activeView().setCameraType("Orthographic")
+        Gui.getMainWindow().showMaximized()
+        iso()
+        assert hashlib.sha256(source.read_bytes()).hexdigest() == before
+        receipt.update(
+            status="OPENED",
+            document=doc.Name,
+            file=doc.FileName,
+            parts=17,
+            source_sha256=before,
+            source_unchanged=True,
+            pressure_after=memory_pressure_flag(),
+            safe_profile="Tree/Property/Combo disabled in isolated launch config",
+        )
+    except BaseException:
+        receipt["error"] = traceback.format_exc()
+    (work / "ready.json").write_text(json.dumps(receipt, indent=2) + "\n")
+
+
+QtCore.QTimer.singleShot(800, open_cached)

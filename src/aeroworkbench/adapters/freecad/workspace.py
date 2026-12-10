@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from aeroworkbench.adapters.workspace_presenter import (
+    component_branches,
     grouped_components,
     readable_feedback,
 )
@@ -13,11 +14,15 @@ from .workspace_document import (
     components,
     document_kind,
     edit_reference,
+    engine_owner,
+    isolate_components,
     open_document,
+    prepare_part_selection,
     read_dimensions,
     reference_history,
     save_document,
     selection_dimensions,
+    set_component_visibility,
 )
 
 PANEL_ID = "AeroWorkbenchProjectPanel"
@@ -68,12 +73,16 @@ class Workspace:
         self.QtCore, self.QtWidgets = QtCore, QtWidgets
         self.component_button_type = _eliding_button_type(QtWidgets, QtCore)
         self.window = Gui.getMainWindow()
+        from .exploded_view import ExplodedView
+
+        self.exploded_view = ExplodedView()
         self.active = False
         self.original_state = None
         self.native_visibility = []
         self.shortcuts = []
         self.saved_shortcuts = []
         self.expanded = set()
+        self.collapsed_components = set()
         self.items = ()
         self.context_doc = None
         self.navigation_key = None
@@ -82,8 +91,10 @@ class Workspace:
         self.reference_dirty = False
         self.updating = False
         self.palette_dialog = None
+        self.popup_menu = None
         self.recovery_dialog = None
         self.runtime_controls = None
+        self.mechanism_controls = None
         self.timer = QtCore.QTimer(self.window)
         self.timer.setObjectName("AeroWorkspaceRefreshTimer")
         self.timer.setSingleShot(True)
@@ -150,7 +161,8 @@ class Workspace:
         row.setContentsMargins(3, 2, 3, 2)
         row.setSpacing(5)
         row.addWidget(self._label("aeroworkbench", "AeroBrand"))
-        row.addWidget(self._button("File  ▾", self.file_menu))
+        self.file_button = self._button("File  ▾", self.file_menu)
+        row.addWidget(self.file_button)
         self.create_button = self._button("＋  Create", self.create_menu, "AeroOutline")
         row.addWidget(self.create_button)
         self.undo_button = self._button("", lambda: self.history(False))
@@ -180,13 +192,29 @@ class Workspace:
             "Section view", self.toggle_section, "AeroOutline"
         )
         row.addWidget(self.section_button)
+        self.explode_button = self._button(
+            "Exploded view", self.toggle_exploded, "AeroOutline"
+        )
+        row.addWidget(self.explode_button)
+        self.animate_button = self._button(
+            "Animate", self.animate_engine, "AeroOutline"
+        )
+        self.animate_button.setAccessibleName("Animate engine")
+        row.addWidget(self.animate_button)
+        self.airflow_button = self._button(
+            "Airflow", lambda: self.airflow_controls.toggle(), "AeroOutline"
+        )
+        self.airflow_button.setCheckable(True)
+        self.airflow_button.setAccessibleName("Engine airflow and aerodynamics")
+        row.addWidget(self.airflow_button)
         self.render_button = self._button(
             "Render", lambda: self.command("Aero_RenderPreview")
         )
         row.addWidget(self.render_button)
         self.export_button = self._button("Export", self.export, "AeroPrimary")
         row.addWidget(self.export_button)
-        row.addWidget(self._button("•••", self.advanced_menu))
+        self.advanced_button = self._button("•••", self.advanced_menu)
+        row.addWidget(self.advanced_button)
         self.header.addWidget(body)
 
     def _build_navigator(self):
@@ -254,6 +282,11 @@ class Workspace:
         )
         self.selection_info.setWordWrap(True)
         layout.addWidget(self.selection_info)
+        self.mechanism_host = q.QWidget(body)
+        self.mechanism_layout = q.QVBoxLayout(self.mechanism_host)
+        self.mechanism_layout.setContentsMargins(0, 0, 0, 0)
+        self.mechanism_host.hide()
+        layout.addWidget(self.mechanism_host)
         self.metrics = q.QFrame(body)
         self.metrics.setObjectName("AeroMetricCard")
         metric_layout = q.QHBoxLayout(self.metrics)
@@ -273,6 +306,21 @@ class Workspace:
         buttons.addWidget(self.isolate_button)
         buttons.addWidget(self._button("Show all", self.show_all))
         layout.addLayout(buttons)
+        from .airflow_panel import AirflowControls
+        from .motion_panel import MotionControls
+
+        self.engine_tabs = q.QTabWidget(body)
+        self.engine_tabs.setObjectName("AeroEngineInspectionTabs")
+        self.motion_controls = MotionControls(self, self.engine_tabs)
+        self.airflow_controls = AirflowControls(self, self.engine_tabs)
+        self.engine_tabs.addTab(self.motion_controls.widget, "Motion")
+        self.engine_tabs.addTab(self.airflow_controls.widget, "Aerodynamics")
+        self.engine_tabs.currentChanged.connect(
+            lambda index: self.perform(self.airflow_controls.activated)
+            if index == 1
+            else None
+        )
+        layout.addWidget(self.engine_tabs)
         self.reference_box = q.QGroupBox("Reference dimensions", body)
         ref = q.QVBoxLayout(self.reference_box)
         form = q.QFormLayout()
@@ -344,7 +392,13 @@ class Workspace:
             slotActivateDocument = changed
             slotRelabelDocument = changed
             slotRecomputedDocument = changed
-            slotChangedObject = changed
+
+            def slotChangedObject(self, obj, prop):
+                if prop in ("Shape", "Placement", "PhysicalParts", "ManifestJSON"):
+                    owner.motion_controls.model_changed()
+                    owner.airflow_controls.model_changed()
+                owner.schedule()
+
             addSelection = changed
             removeSelection = changed
             setSelection = changed
@@ -479,6 +533,12 @@ class Workspace:
             return
         self.active = False
         self.timer.stop()
+        self.airflow_controls.close()
+        self.motion_controls.close()
+        self._close_mechanism()
+        self.exploded_view.clear()
+        if self.popup_menu is not None:
+            self.popup_menu.close()
         if self.palette_dialog is not None:
             self.palette_dialog.reject()
         if self.recovery_dialog is not None:
@@ -555,8 +615,30 @@ class Workspace:
 
             light_view(Gui.activeDocument().activeView())
         kind = document_kind(doc)
+        if self.context_doc is not doc:
+            self.exploded_view.clear()
+            self.collapsed_components.clear()
+            if kind == "mechanism":
+                self.expanded.add("parts")
         self.context_doc = doc
         self.items = components(doc)
+        try:
+            self.exploded_view.sync(doc)
+        except Exception as exc:
+            self.exploded_view.clear()
+            self.feedback(str(exc))
+        self.explode_button.setEnabled(
+            self.exploded_view.active
+            or any(item.role == "engine" and item.visible for item in self.items)
+        )
+        explode_label = "Reassemble" if self.exploded_view.active else "Exploded view"
+        self.explode_button.setText(explode_label)
+        self.explode_button.setAccessibleName(explode_label)
+        self.explode_button.setToolTip(
+            "Return parts to their CAD positions"
+            if self.exploded_view.active
+            else "Separate visible engine parts for inspection"
+        )
         label = doc.Label if doc else "Untitled workspace"
         modified = bool(doc and Gui.getDocument(doc.Name).Modified)
         self.document_button.setText(
@@ -567,13 +649,39 @@ class Workspace:
         )
         self.document_button.setToolTip(label)
         self.window.setWindowTitle("AeroWorkbench — " + label)
+        root_count = sum(item.parent_name is None for item in self.items)
+        part_count = len(self.items) - root_count
+        roots = [item for item in self.items if item.parent_name is None]
+        assembly_roots = bool(roots) and all(item.role == "engine" for item in roots)
+        root_label = (
+            ("assembly" if root_count == 1 else "assemblies")
+            if assembly_roots
+            else ("component" if root_count == 1 else "components")
+        )
         self.model_info.setText(
-            f"{len(self.items)} component{'s' if len(self.items) != 1 else ''}  ·  mm"
+            f"{root_count} {root_label}"
+            + (f"  ·  {part_count} parts" if part_count else "")
+            + "  ·  mm"
             if doc
             else "Design your next idea"
         )
         selected = Gui.Selection.getSelection()
         selected = [o for o in selected if doc is not None and o.Document is doc]
+        try:
+            self.motion_controls.sync(doc, selected)
+            self.engine_tabs.setVisible(self.motion_controls.motion.available(doc))
+            self.airflow_controls.sync(doc, selected)
+            from .electrical_panel import ensure_panel
+
+            ensure_panel(self, doc)
+            from .institute_panel import ensure_panel as ensure_institute_panel
+
+            ensure_institute_panel(self, doc)
+            self._sync_mechanism(doc)
+        except Exception as exc:
+            self.motion_controls.close()
+            self.airflow_controls.close()
+            self.feedback(str(exc))
         key = (
             id(doc) if doc else None,
             self.items,
@@ -588,8 +696,11 @@ class Workspace:
             if len(selected) == 1
             else (f"{len(selected)} selected" if selected else "Model overview")
         )
+        owner = engine_owner(doc, selected[0]) if len(selected) == 1 else None
         self.selection_info.setText(
-            "Component dimensions"
+            "Part of " + owner.Label
+            if owner is not None and owner is not selected[0]
+            else "Component dimensions"
             if selected
             else "Select a component in the model or viewport."
         )
@@ -634,6 +745,48 @@ class Workspace:
             self.reference_doc = None
             self.reference_values = None
 
+    def _close_mechanism(self):
+        if self.mechanism_controls is not None:
+            controls = self.mechanism_controls
+            self.mechanism_controls = None
+            controls.close()
+            self.mechanism_layout.removeWidget(controls)
+            controls.deleteLater()
+        self.mechanism_host.hide()
+
+    def _sync_mechanism(self, doc):
+        from .gearbox_motion import available as gearbox_available
+
+        gearbox = gearbox_available(doc)
+        available = document_kind(doc) == "mechanism" or gearbox
+        current = self.mechanism_controls
+        if current is not None and (current.view.doc is not doc or current.closed):
+            self._close_mechanism()
+        if not available:
+            self._close_mechanism()
+            return
+        if self.mechanism_controls is None:
+            if gearbox:
+                from .gearbox_motion import create_controls
+            else:
+                from .coursework_motion import create_controls
+
+            self.mechanism_controls = create_controls(doc, self.mechanism_host, self)
+            self.mechanism_layout.addWidget(self.mechanism_controls)
+        controls = self.mechanism_controls
+        self.mechanism_host.show()
+        controls.show()
+        self.animate_button.setEnabled(True)
+        self.animate_button.setText("Pause" if controls.playing else "Animate")
+        self.animate_button.setAccessibleName(
+            "Pause animation" if controls.playing else "Animate mechanism"
+        )
+        label = "Reassemble" if controls.view.exploded else "Exploded view"
+        self.explode_button.setEnabled(True)
+        self.explode_button.setText(label)
+        self.explode_button.setAccessibleName(label)
+        self.explode_button.setToolTip("Separate mechanism parts for inspection")
+
     def rebuild_navigation(self, *args):
         import FreeCADGui as Gui
 
@@ -644,7 +797,9 @@ class Workspace:
         layout.setContentsMargins(0, 9, 0, 0)
         layout.setSpacing(2)
         selected = {o.Name for o in Gui.Selection.getSelection()}
-        groups = grouped_components(self.items, self.filter.text())
+        branches = component_branches(self.items, self.filter.text())
+        child_groups = {root.name: groups for root, groups in branches}
+        groups = grouped_components(tuple(root for root, _ in branches))
         if not groups:
             label = self._label(
                 "No matching components"
@@ -670,30 +825,32 @@ class Workspace:
             if opened:
                 limit = 100
                 for item in items[:limit]:
-                    row = q.QHBoxLayout()
-                    row.setContentsMargins(12, 0, 0, 0)
-                    check = q.QCheckBox()
-                    check.setAccessibleName("Show " + item.label)
-                    check.setChecked(item.visible)
-                    check.toggled.connect(
-                        lambda visible, n=item.name, d=self.context_doc: self.perform(
-                            lambda: self.visibility(n, visible, expected_doc=d)
-                        )
-                    )
-                    row.addWidget(check)
-                    button = self._button(
-                        item.label,
-                        lambda n=item.name, d=self.context_doc: self.select(
-                            n, expected_doc=d
-                        ),
-                        "AeroComponent",
-                        elide=True,
-                    )
-                    button.setProperty("chosen", item.name in selected)
-                    button.setSizePolicy(q.QSizePolicy.Ignored, q.QSizePolicy.Preferred)
-                    button.setToolTip(item.label)
-                    row.addWidget(button, 1)
-                    layout.addLayout(row)
+                    nested = child_groups[item.name]
+                    count = sum(p.parent_name == item.name for p in self.items)
+                    self._component_row(layout, item, selected, 12, count)
+                    if nested and (
+                        item.name not in self.collapsed_components or self.filter.text()
+                    ):
+                        for child_role, child_title, parts in nested:
+                            key = item.name + "/" + child_role
+                            show_parts = key in self.expanded or bool(
+                                self.filter.text()
+                            )
+                            group_row = q.QHBoxLayout()
+                            group_row.setContentsMargins(32, 0, 0, 0)
+                            group_row.addWidget(
+                                self._button(
+                                    ("⌄  " if show_parts else "›  ")
+                                    + child_title.replace("&", "&&")
+                                    + f"   {len(parts)}",
+                                    lambda k=key: self.expand(k),
+                                    "AeroGroup",
+                                )
+                            )
+                            layout.addLayout(group_row)
+                            if show_parts:
+                                for part in parts[:limit]:
+                                    self._component_row(layout, part, selected, 48)
                 if len(items) > limit:
                     layout.addWidget(
                         self._label(
@@ -707,12 +864,97 @@ class Workspace:
             old.deleteLater()
         self.component_scroll.setWidget(body)
 
+    def _component_row(self, layout, item, selected, indent, child_count=0):
+        q = self.QtWidgets
+        row = q.QHBoxLayout()
+        row.setContentsMargins(indent, 0, 0, 0)
+        if child_count:
+            opened = item.name not in self.collapsed_components or self.filter.text()
+            toggle = self._button(
+                "⌄" if opened else "›",
+                lambda n=item.name: self.toggle_component(n),
+                "AeroDisclosure",
+            )
+            toggle.setFixedWidth(20)
+            toggle.setAccessibleName(
+                ("Collapse " if opened else "Expand ")
+                + item.label
+                + f", {child_count} parts"
+            )
+            row.addWidget(toggle)
+        check = q.QCheckBox()
+        check.setAccessibleName("Show " + item.label)
+        check.setChecked(item.visible)
+        check.toggled.connect(
+            lambda visible, n=item.name, d=self.context_doc: self.perform(
+                lambda: self.visibility(n, visible, expected_doc=d)
+            )
+        )
+        row.addWidget(check)
+        button = self._button(
+            item.label,
+            lambda n=item.name, d=self.context_doc: self.select(n, expected_doc=d),
+            "AeroComponent",
+            elide=True,
+        )
+        button.setProperty("chosen", item.name in selected)
+        button.setSizePolicy(q.QSizePolicy.Ignored, q.QSizePolicy.Preferred)
+        button.setToolTip(item.label)
+        row.addWidget(button, 1)
+        if child_count:
+            row.addWidget(self._label(str(child_count), "AeroQuietText"))
+        layout.addLayout(row)
+
+    def toggle_component(self, name):
+        if name in self.collapsed_components:
+            self.collapsed_components.remove(name)
+        else:
+            self.collapsed_components.add(name)
+        self.rebuild_navigation()
+
     def expand(self, role):
         if role in self.expanded:
             self.expanded.remove(role)
         else:
             self.expanded.add(role)
         self.rebuild_navigation()
+
+    def toggle_exploded(self):
+        import FreeCAD as App
+
+        from .execution import native_command
+
+        doc = App.ActiveDocument
+        if doc is None:
+            return
+        if self.mechanism_controls is not None:
+            self.mechanism_controls.toggle_exploded()
+            self.refresh()
+            return
+        self.airflow_controls.hide_overlay()
+        self.motion_controls.reset()
+        with native_command():
+            if self.exploded_view.active:
+                self.exploded_view.clear()
+                self.feedback("Assembled view")
+            else:
+                self.exploded_view.enable(doc)
+                self.feedback("Exploded view · use Reassemble to return")
+        self.refresh()
+        self.fit()
+
+        def finish_frame():
+            if self.active and App.ActiveDocument is doc:
+                self.fit()
+
+        self.QtCore.QTimer.singleShot(100, finish_frame)
+
+    def animate_engine(self):
+        if self.mechanism_controls is not None:
+            self.mechanism_controls.toggle()
+            return
+        self.engine_tabs.setCurrentIndex(0)
+        self.motion_controls.toggle()
 
     def select(self, name, *, expected_doc=None):
         import FreeCADGui as Gui
@@ -725,8 +967,12 @@ class Workspace:
         obj = doc.getObject(name)
         if obj is None:
             return
-        Gui.Selection.clearSelection()
-        Gui.Selection.addSelection(obj)
+        from .execution import native_command
+
+        with native_command():
+            prepare_part_selection(doc, obj)
+            Gui.Selection.clearSelection()
+            Gui.Selection.addSelection(obj)
         if hasattr(obj, "TotalSpan"):
             self.wing_form.load()
         self.refresh()
@@ -741,7 +987,7 @@ class Workspace:
                 raise ValueError("The active model changed. Select a component again.")
             obj = App.ActiveDocument.getObject(name) if App.ActiveDocument else None
             if obj is not None and obj.ViewObject is not None:
-                obj.ViewObject.Visibility = visible
+                set_component_visibility(App.ActiveDocument, obj, visible)
 
     def isolate(self):
         import FreeCADGui as Gui
@@ -757,8 +1003,7 @@ class Workspace:
             }
             if not selected:
                 raise ValueError("Select a component to isolate")
-            for item in components(doc):
-                doc.getObject(item.name).ViewObject.Visibility = item.name in selected
+            isolate_components(doc, selected)
 
     def show_all(self):
         import FreeCAD as App
@@ -768,7 +1013,8 @@ class Workspace:
         with native_command():
             doc = App.ActiveDocument
             for item in components(doc):
-                doc.getObject(item.name).ViewObject.Visibility = True
+                if item.parent_name is None:
+                    set_component_visibility(doc, doc.getObject(item.name), True)
 
     def load_reference(self, doc):
         values = read_dimensions(doc)
@@ -922,37 +1168,49 @@ class Workspace:
     def create_menu(self):
         self._menu(
             (
+                ("Empty project", lambda: self.command("Aero_NewProject")),
                 ("Wing", lambda: self.command("Aero_CreateWing")),
+                ("A320 engine schematic", lambda: self.command("Aero_CreateCFM56")),
                 ("Plate", lambda: self.command("Aero_CreatePlate")),
                 ("Fuselage section", lambda: self.command("Aero_CreateFuselage")),
                 ("Revolved sleeve", lambda: self.command("Aero_CreateSleeve")),
-            )
+            ),
+            self.create_button,
         )
 
     def file_menu(self):
         self._menu(
             (
+                ("New project", lambda: self.command("Aero_NewProject")),
                 ("Open…", self.open),
                 ("Save", lambda: self.save(False)),
                 ("Save as…", lambda: self.save(True)),
                 ("Recovery…", self.recovery),
                 ("Advanced tools", self.advanced_menu),
-            )
+            ),
+            self.file_button,
         )
 
-    def _menu(self, items):
-        from PySide import QtGui
-
+    def _menu(self, items, anchor):
+        if self.popup_menu is not None:
+            self.popup_menu.close()
         menu = self.QtWidgets.QMenu(self.window)
+        self.popup_menu = menu
         for title, callback in items:
             action = menu.addAction(title)
             action.triggered.connect(
                 lambda checked=False, cb=callback: self.perform(cb)
             )
-        try:
-            menu.exec(QtGui.QCursor.pos())
-        finally:
+
+        def cleanup():
+            if self.popup_menu is menu:
+                self.popup_menu = None
             menu.deleteLater()
+
+        menu.aboutToHide.connect(cleanup)
+        # AX button activation need not move the mouse. Anchor to the actual
+        # control and keep the event loop available for the next UI action.
+        menu.popup(anchor.mapToGlobal(self.QtCore.QPoint(0, anchor.height())))
 
     def document_menu(self):
         import FreeCAD as App
@@ -962,7 +1220,8 @@ class Workspace:
                 (doc.Label, lambda n=name: App.setActiveDocument(n))
                 for name, doc in App.listDocuments().items()
             )
-            + (("Open model…", self.open),)
+            + (("Open model…", self.open),),
+            self.document_button,
         )
 
     def advanced_menu(self):
@@ -978,7 +1237,8 @@ class Workspace:
                 ("CFD quality…", lambda: self.command("Aero_ShowCFDQuality")),
                 ("Recovery and diagnostics…", self.recovery),
                 ("Standard FreeCAD workspace", self.standard_workspace),
-            )
+            ),
+            self.advanced_button,
         )
 
     def standard_workspace(self):
@@ -997,8 +1257,6 @@ class Workspace:
         from .terminal_panel import show_terminal
 
         dock = show_terminal()
-        self.window.addDockWidget(self.QtCore.Qt.BottomDockWidgetArea, dock)
-        self.window.resizeDocks([dock], [210], self.QtCore.Qt.Vertical)
         dock.show()
 
     def recovery(self):

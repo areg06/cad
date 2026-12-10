@@ -1,0 +1,47 @@
+{
+  "recorded_at_utc": "2026-11-17T20:06:52.416522+00:00",
+  "status": "PASS",
+  "scope": "User-requested empty redesigned workspace startup and actual Terra visual observation; no full UI01 acceptance",
+  "native_ready": {
+    "status": "OPENED",
+    "pid": 7166,
+    "documents": [],
+    "workspace_active": true,
+    "header_visible": true,
+    "navigator_visible": true,
+    "inspector_visible": true
+  },
+  "source_exact_to_prelaunch_preparation": true,
+  "memory_sample": {
+    "rss_bytes": 147177472,
+    "footprint_bytes": 356222368
+  },
+  "pressure_now": 2,
+  "manual_cua": {
+    "agent": "Terra",
+    "window_title": "AeroWorkbench \u2014 Untitled workspace",
+    "visible_observation": [
+      "light AeroWorkbench header",
+      "component navigator on left",
+      "inspector on right",
+      "empty center; Open a model or create a wing to begin"
+    ],
+    "screenshot": "Viewed in CUA output; no local image retained",
+    "model_loaded": false
+  },
+  "checks": {
+    "Ruff_project_check": "PASS",
+    "Ruff_project_format": "PASS288files",
+    "macro_Ruff_and_Python310_syntax": "PASS",
+    "CLI_help": "PASS",
+    "conflicting_empty_and_model_refused": "PASS(exit2)",
+    "actual_empty_launch": "PASS"
+  },
+  "global_preferences_same_as_before_this_launch": true,
+  "host_left_open_for_user": true,
+  "automated_regression": "UNRUN; normal1 still required",
+  "full_UI01_acceptance": "PENDING; final model-context visual/native gates remain",
+  "vendor_after_live_session": "UNRUN; no vendor resources touched while host live",
+  "new_package": "UNBUILT; prior0.3candidate predates launcher/documentation changes",
+  "next_eligible_number": null
+}

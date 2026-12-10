@@ -9,6 +9,8 @@ from pathlib import Path
 import FreeCADGui as Gui
 from PySide import QtCore, QtWidgets
 
+import FreeCAD as App
+
 root = Path(os.environ["AWB_SOURCE_ROOT"])
 profile = Path(os.environ["AWB_WORKSPACE_PROFILE"])
 sys.dont_write_bytecode = True
@@ -23,25 +25,86 @@ def start():
             show_workspace,
         )
         from aeroworkbench.adapters.freecad.workspace_document import open_document
+        from aeroworkbench.adapters.freecad.host import create_project_document
 
         register_workbench()
         Gui.activateWorkbench("AeroWorkbench")
         show_workspace()
-        path = Path(os.environ["AWB_OPEN_MODEL"])
-        if path.is_file():
-            open_document(path)
+        model = os.environ["AWB_OPEN_MODEL"]
+        if model:
+            path = Path(model)
+            if path.is_file():
+                open_document(path)
+        elif App.ActiveDocument is None:
+            create_project_document("AeroWorkbenchProject")
+        # A saved native document must not leave startup in its authoring UI.
+        Gui.activateWorkbench("AeroWorkbench")
+        show_workspace()
         window = Gui.getMainWindow()
         available = QtWidgets.QApplication.primaryScreen().availableGeometry()
         window.resize(
             min(1480, available.width() - 40), min(960, available.height() - 55)
         )
         workspace = current_workspace()
-        workspace.expanded = {"fan"}
+        workspace.expanded = {"parts"} if App.ActiveDocument is not None and App.ActiveDocument.getObject("CourseworkMechanism") is not None else {"fan"}
         workspace.refresh()
         workspace.view("viewAxonometric")
+        if workspace.mechanism_controls is not None:
+            def capture_mechanism():
+                window.grab().save(str(profile / f"mechanism-workspace-{os.getpid()}.png"))
+            QtCore.QTimer.singleShot(1000, capture_mechanism)
+        if os.environ.get("AWB_START_AIRFLOW") == "1":
+            doc = App.ActiveDocument
+            if doc is None or doc.getObject("PrintableEngine") is None:
+                raise ValueError("The intake view requires a modular engine kit")
+            blade = next(
+                p for p in doc.PrintableEngine.PhysicalParts
+                if p.PrintPart == "Fan-blade"
+            )
+            Gui.Selection.clearSelection()
+            Gui.Selection.addSelection(blade)
+            workspace.refresh()
+            workspace.engine_tabs.setCurrentWidget(workspace.airflow_controls.widget)
+            workspace.airflow_controls.show.setChecked(True)
+
+            def capture_airflow():
+                try:
+                    if App.ActiveDocument is not doc or not workspace.airflow_controls.view.active:
+                        return
+                    view = Gui.activeDocument().activeView()
+                    view.saveImage(str(profile / f"airflow-viewport-{os.getpid()}.png"), 1000, 650, "White")
+                    window.grab().save(str(profile / f"airflow-workspace-{os.getpid()}.png"))
+                    (profile / f"airflow-capture-{os.getpid()}.json").write_text(
+                        json.dumps({
+                            "kind": "native Qt/viewport render; not a CUA screenshot",
+                            "airflow_active": workspace.airflow_controls.view.active,
+                            "selected_parts": [p.Label for p in Gui.Selection.getSelection()],
+                            "screening": workspace.airflow_controls.screening,
+                        }, indent=2) + "\n"
+                    )
+                except Exception:
+                    (profile / "airflow-capture-error.txt").write_text(traceback.format_exc())
+
+            QtCore.QTimer.singleShot(1500, capture_airflow)
         window.raise_()
         (profile / "ready.json").write_text(
-            json.dumps({"status": "OPENED", "pid": os.getpid()}, indent=2) + "\n"
+            json.dumps(
+                {
+                    "status": "OPENED",
+                    "pid": os.getpid(),
+                    "documents": list(App.listDocuments()),
+                    "workspace_active": workspace.active,
+                    "header_visible": workspace.header.isVisible(),
+                    "navigator_visible": workspace.navigator.isVisible(),
+                    "inspector_visible": workspace.inspector.isVisible(),
+                    "airflow_active": workspace.airflow_controls.view.active,
+                    "aerodynamics_tab": workspace.engine_tabs.currentWidget() is workspace.airflow_controls.widget,
+                    "mechanism_active": workspace.mechanism_controls is not None,
+                    "mechanism_parts": len(workspace.mechanism_controls.view.nodes) if workspace.mechanism_controls is not None else 0,
+                },
+                indent=2,
+            )
+            + "\n"
         )
     except Exception:
         (profile / "startup-error.txt").write_text(traceback.format_exc())

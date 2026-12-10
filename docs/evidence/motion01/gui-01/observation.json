@@ -1,0 +1,17 @@
+{
+  "status": "PARTIAL",
+  "live_ui": "433-part engine, Animate header and Motion preview controls visible. A memory-pressure pause message was present before agent input; attribution unknown.",
+  "animation": "Agent clicked Start at pressure 1; AX showed Pause and 14.5 degrees, then clicked Pause and AX showed Start and 139.7 degrees. Visual frame comparison during animation not captured.",
+  "manual": "Fan-blade 01 selected through Components search; connected mode turn set to 17 degrees. Switched connected off, chose Y axis, set 45 degrees; screenshot showed selected cyan blade rotated separately and controls at Y/45. Reset returned angle to 0.",
+  "limitations": "Independent HP and stationary casing manual visual checks and exploded/reassemble were not performed. Native API probe is separate evidence.",
+  "final_control_state": {
+    "move_connected_parts": true,
+    "turn_angle_degrees": 0,
+    "animation": "paused (Start animation available)",
+    "document": "engine-assembly"
+  },
+  "visual_timer_frame_comparison": {
+    "status": "UNVERIFIED",
+    "reason": "CUA returned noWindowsAvailable when attempting playback; OS reported desktop unlocked and owned process alive. No frame comparison was obtained."
+  }
+}

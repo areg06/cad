@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="610" viewBox="0 0 1100 610" role="img" aria-labelledby="title desc">
+ <title id="title">Desktop engine intake and lighting arrangement</title>
+ <desc id="desc">A labelled side cutaway shows air entering the fan, splitting around the core and through compressor, combustor and turbines. Blue inlet lamps and yellow core lamps stand outside the stationary casing. A separate electric motor drives the low pressure spool by a belt. This is an illustrative layout, not a computed flow field or current CAD render.</desc>
+ <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+ <rect width="1100" height="610" fill="#f8fafc"/>
+ <g font-family="Arial,sans-serif" fill="#192c40" font-size="19">
+  <text x="28" y="36" font-size="26" font-weight="bold">Part-by-part desktop engine</text>
+  <text x="28" y="66">240mm fan · 404.1mm body · electric slow-motion display</text>
+  <text x="28" y="96">Illustrative layout · CAD installation pending normal memory pressure</text>
+  <g fill="#dae1e8" stroke="#52667b" stroke-width="2">
+   <path d="M178 166L281 149L702 176L886 213L886 225L696 191L282 164L178 181Z"/>
+   <path d="M178 390L281 407L702 380L886 343L886 331L696 365L282 392L178 375Z"/>
+   <path d="M310 236L470 246L555 239L699 247L784 265L856 269L856 287L784 291L699 309L555 317L470 310L310 320Z" fill="#eef1f5"/>
+   <path d="M163 278L212 259L245 278L212 297Z" fill="#a2adbd"/>
+   <path d="M218 173L237 177L232 379L213 381Z" fill="#9ebbd7"/>
+   <path d="M326 248L338 252L341 306L329 310Z M355 251L367 254L370 304L358 307Z M385 253L397 256L400 302L388 305Z M414 255L426 258L429 300L417 303Z" fill="#b9cadb"/>
+   <path d="M458 259L467 260L470 298L461 299Z M482 260L491 261L494 297L485 298Z M507 260L516 259L519 299L510 298Z M532 258L541 257L544 301L535 300Z" fill="#b9cadb"/>
+   <path d="M671 255L684 257L687 299L674 301Z M709 260L722 262L725 294L712 296Z M745 267L758 270L761 286L748 289Z" fill="#d9c8b8"/>
+   <path d="M296 412H325V474H290Z M742 391H767V474H735Z" fill="#66788b"/>
+   <rect x="155" y="474" width="830" height="15" fill="#8d7660"/>
+   <rect x="835" y="394" width="105" height="55" rx="18" fill="#a4aab2"/>
+   <rect x="505" y="433" width="175" height="41" fill="#d3d9e1"/>
+  </g>
+  <g fill="none" stroke="#50677f" stroke-width="5"><path d="M215 278H821"/></g>
+  <g fill="none" stroke="#227bc0" stroke-width="5" marker-end="url(#arrow)">
+   <path d="M35 207H158"/><path d="M35 279H148"/><path d="M35 352H158"/>
+  </g>
+  <g fill="none" stroke="#0097a7" stroke-width="5" marker-end="url(#arrow)">
+   <path d="M248 204C410 192 605 204 780 231L937 251"/>
+   <path d="M248 353C410 365 605 352 780 325L937 306"/>
+  </g>
+  <g fill="none" stroke="#bc7926" stroke-width="4" marker-end="url(#arrow)"><path d="M259 244C370 218 461 230 555 224C642 220 713 231 776 250L946 276"/></g>
+  <g fill="#4099e3" stroke="#227bc0" stroke-width="2"><circle cx="184" cy="433" r="7"/><circle cx="202" cy="433" r="7"/><circle cx="260" cy="433" r="7"/><circle cx="278" cy="433" r="7"/></g>
+  <g fill="#efbc43" stroke="#bc7926" stroke-width="2"><circle cx="574" cy="399" r="7"/><circle cx="592" cy="399" r="7"/><circle cx="631" cy="399" r="7"/><circle cx="649" cy="399" r="7"/></g>
+  <g stroke="#52667b" stroke-width="3"><path d="M193 441V474 M269 441V474 M583 407V433 M640 407V433"/></g>
+  <g fill="none" stroke="#805f47" stroke-width="3"><path d="M828 279C856 301 856 376 828 402M823 279C843 304 843 376 823 402"/></g>
+  <text x="39" y="185" font-weight="bold">Air inlet</text><text x="193" y="141">Fan</text>
+  <text x="372" y="184" fill="#007d8d">Bypass route</text>
+  <text x="345" y="140">Compressors</text><text x="554" y="140">Combustor</text><text x="697" y="140">Turbines</text>
+  <text x="900" y="216">Exhaust</text><text x="948" y="300">→</text>
+  <text x="158" y="517">4 blue inlet LEDs</text><text x="510" y="517">4 yellow core LEDs</text>
+  <text x="930" y="373">2:1 belt</text><text x="845" y="465">12V gearmotor</text>
+  <text x="28" y="560">Air paths show architecture; their speed, width and colour do not encode measured flow or temperature.</text>
+  <text x="28" y="589">Motor and lights are independently switched. Wiring is on the next tab. Physical fit and operation pending.</text>
+ </g>
+</svg>

@@ -1,0 +1,1026 @@
+{
+  "status": "PASS",
+  "pid": 58198,
+  "phase": "export",
+  "physical_fit": "PENDING",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "batch": 0,
+  "source_sha256": "c444d82b6fd86db11bf6253111cb2ab646a75bb28d8848f98a5b9311f6830ecb",
+  "parts": [
+    {
+      "name": "Fan-blade",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/Fan-blade.3mf",
+      "sha256": "4670e2ed2051295b2154c83cabeef85c50a2ec13e77e375b481e3610711a01e6",
+      "mesh": {
+        "facets": 7732,
+        "vertices": 3868,
+        "bounds_mm": [
+          [
+            1e-07,
+            0.000578964,
+            0.0
+          ],
+          [
+            17.7303,
+            15.3542,
+            87.0
+          ]
+        ],
+        "dimensions_mm": [
+          17.7302999,
+          15.353621036,
+          87.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          2766.0112169479467
+        ],
+        "expected_components": 1,
+        "passed": true
+      },
+      "orientation": "Unchanged source validated print orientation"
+    },
+    {
+      "name": "Fan-disk",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/Fan-disk.3mf",
+      "sha256": "da4db5a4b33335372a8422f65cad6791e3eccd8bae84107b47113f9050e855e6",
+      "mesh": {
+        "facets": 2856,
+        "vertices": 1422,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            71.96,
+            71.96,
+            29.829
+          ]
+        ],
+        "dimensions_mm": [
+          71.96,
+          71.96,
+          29.829
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          52703.19337482301
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -7.259027050087752,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "Fan-retainer",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/Fan-retainer.3mf",
+      "sha256": "21c01070affa3ab44a26a68c3049e8c0f965b8711e69d8ac9492dd76646d8d89",
+      "mesh": {
+        "facets": 1452,
+        "vertices": 720,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            72.3,
+            72.3,
+            2.4
+          ]
+        ],
+        "dimensions_mm": [
+          72.3,
+          72.3,
+          2.4
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          9441.9266256
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -11.973899068156243,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "LPC1-blade",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC1-blade.3mf",
+      "sha256": "62591bf040cf06a8460f47aedfa880b1a59c7f90d031b9bb5afc5e55e806db9c",
+      "mesh": {
+        "facets": 6706,
+        "vertices": 3355,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            0.0
+          ],
+          [
+            8.8,
+            16.9646,
+            34.2
+          ]
+        ],
+        "dimensions_mm": [
+          8.799999900000001,
+          16.9645999,
+          34.2
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          430.1428156561556
+        ],
+        "expected_components": 1,
+        "passed": true
+      },
+      "orientation": "Unchanged source validated print orientation"
+    },
+    {
+      "name": "LPC1-disk",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC1-disk.3mf",
+      "sha256": "55f07ce0a8f46290cc0fc480c6f6d9da11a14bd848b51d320b740e53a9bac917",
+      "mesh": {
+        "facets": 2232,
+        "vertices": 1110,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            71.96,
+            71.96,
+            23.505
+          ]
+        ],
+        "dimensions_mm": [
+          71.96,
+          71.96,
+          23.505
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          28628.092479435065
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -25.270041217649123,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "LPC1-retainer",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC1-retainer.3mf",
+      "sha256": "1abf660dc3fc9f15c88f3fef3fbc775ba0f955da8bf8304d4e79bce8ad0d2678",
+      "mesh": {
+        "facets": 1452,
+        "vertices": 720,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            72.3,
+            72.3,
+            1.6
+          ]
+        ],
+        "dimensions_mm": [
+          72.3,
+          72.3,
+          1.6
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          6294.6177504
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -7.9825993787744665,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "LPC2-blade",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC2-blade.3mf",
+      "sha256": "d25316305f85a83b1c8b544b5d5c868aca33ecb8eb8669269434b96b43b561f0",
+      "mesh": {
+        "facets": 6508,
+        "vertices": 3256,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            0.0
+          ],
+          [
+            8.8,
+            16.9646,
+            31.2
+          ]
+        ],
+        "dimensions_mm": [
+          8.799999900000001,
+          16.9645999,
+          31.2
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          405.29086182800984
+        ],
+        "expected_components": 1,
+        "passed": true
+      },
+      "orientation": "Unchanged source validated print orientation"
+    },
+    {
+      "name": "LPC2-disk",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC2-disk.3mf",
+      "sha256": "cc8c3b238a05bb047ecbf0971842f689fcc2c924043c77ae6300b6be6b2f31bc",
+      "mesh": {
+        "facets": 2232,
+        "vertices": 1110,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            71.96,
+            71.96,
+            22.731
+          ]
+        ],
+        "dimensions_mm": [
+          71.96,
+          71.96,
+          22.731
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          28582.76875229703
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -25.17428838487467,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "LPC2-retainer",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC2-retainer.3mf",
+      "sha256": "635ea305a8c0c07c5abacc316411ea6df84c3f78ff9bdc151e86c9e2bc01c961",
+      "mesh": {
+        "facets": 1452,
+        "vertices": 720,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            72.3,
+            72.3,
+            1.6
+          ]
+        ],
+        "dimensions_mm": [
+          72.3,
+          72.3,
+          1.6
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          6294.6177504
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -7.9825993787744665,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "LPC3-blade",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC3-blade.3mf",
+      "sha256": "879a36f5fe8d498528dd21deb73f82c4e80bfa783c5743e40da2f8fbdd4b4e3d",
+      "mesh": {
+        "facets": 5990,
+        "vertices": 2997,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            0.0
+          ],
+          [
+            8.8,
+            16.9646,
+            28.2
+          ]
+        ],
+        "dimensions_mm": [
+          8.799999900000001,
+          16.9645999,
+          28.2
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          380.3895719082835
+        ],
+        "expected_components": 1,
+        "passed": true
+      },
+      "orientation": "Unchanged source validated print orientation"
+    },
+    {
+      "name": "LPC3-disk",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC3-disk.3mf",
+      "sha256": "dd8ef38c6263249e419520af8ba98d72e691d2d8abedc7b6ac1fc1912601413c",
+      "mesh": {
+        "facets": 2232,
+        "vertices": 1110,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            71.96,
+            71.96,
+            22.731
+          ]
+        ],
+        "dimensions_mm": [
+          71.96,
+          71.96,
+          22.731
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          28582.768752297034
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -25.174288384867396,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "LPC3-retainer",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC3-retainer.3mf",
+      "sha256": "def345ba508563ba1e824946243c8515956e60a5ae3292eb767063a7820b294c",
+      "mesh": {
+        "facets": 1452,
+        "vertices": 720,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            72.3,
+            72.3,
+            1.6
+          ]
+        ],
+        "dimensions_mm": [
+          72.3,
+          72.3,
+          1.6
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          6294.6177504
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -7.9825993787744665,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "LPC4-blade",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC4-blade.3mf",
+      "sha256": "5e85ed0a9d2dcb5199b27dbef0f50b4ebb9407bddd0f905856754d7eee228ccd",
+      "mesh": {
+        "facets": 5696,
+        "vertices": 2850,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            0.0
+          ],
+          [
+            8.8,
+            16.9646,
+            25.2
+          ]
+        ],
+        "dimensions_mm": [
+          8.799999900000001,
+          16.9645999,
+          25.2
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          355.9141963923387
+        ],
+        "expected_components": 1,
+        "passed": true
+      },
+      "orientation": "Unchanged source validated print orientation"
+    },
+    {
+      "name": "LPC4-disk",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC4-disk.3mf",
+      "sha256": "0adea38d8a21a83ef9b77a4204a9db5c01d0863fc81c410762221eec7c12100e",
+      "mesh": {
+        "facets": 2232,
+        "vertices": 1110,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            71.96,
+            71.96,
+            24.258
+          ]
+        ],
+        "dimensions_mm": [
+          71.96,
+          71.96,
+          24.258
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          28672.18649304602
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -25.32707082061097,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "LPC4-retainer",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/LPC4-retainer.3mf",
+      "sha256": "d0c7840c44bab79cdd1751799e0f0658546bf7f11189fbd3f7ca322468b8fe58",
+      "mesh": {
+        "facets": 1452,
+        "vertices": 720,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            72.3,
+            72.3,
+            1.6
+          ]
+        ],
+        "dimensions_mm": [
+          72.3,
+          72.3,
+          1.6
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          6294.6177504
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -7.9825993787744665,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "HPC1-blade",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/HPC1-blade.3mf",
+      "sha256": "3f01cc226eb3592c723caf2fe422166cb655bd38608585b74cd9e171c83ce489",
+      "mesh": {
+        "facets": 4992,
+        "vertices": 2498,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            0.0
+          ],
+          [
+            6.11259,
+            15.8336,
+            22.8
+          ]
+        ],
+        "dimensions_mm": [
+          6.1125899,
+          15.833599900000001,
+          22.8
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          219.28931195884869
+        ],
+        "expected_components": 1,
+        "passed": true
+      },
+      "orientation": "Unchanged source validated print orientation"
+    },
+    {
+      "name": "HPC1-disk",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/HPC1-disk.3mf",
+      "sha256": "d2ebbee155bae95fb9fdca1d010d91ac7bdb1e20d64f7b0db892bff192e1ec53",
+      "mesh": {
+        "facets": 2232,
+        "vertices": 1110,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            67.157,
+            67.157,
+            17.902
+          ]
+        ],
+        "dimensions_mm": [
+          67.157,
+          67.157,
+          17.902
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          14118.310554979003
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -12.811301104122322,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "HPC1-retainer",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/HPC1-retainer.3mf",
+      "sha256": "11b8f69d122d167c486a1bc78463440b845d607308c6daa054e40d03b2c94795",
+      "mesh": {
+        "facets": 1452,
+        "vertices": 720,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            67.5,
+            67.5,
+            1.6
+          ]
+        ],
+        "dimensions_mm": [
+          67.5,
+          67.5,
+          1.6
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          5015.652329599996
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -6.384589093119757,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "HPC2-blade",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/HPC2-blade.3mf",
+      "sha256": "09c9fbcbb279c161c9801d5c0e2b0a9ba39e20cf3c77df4869914198754b3d40",
+      "mesh": {
+        "facets": 5018,
+        "vertices": 2511,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            0.0
+          ],
+          [
+            6.11072,
+            15.5509,
+            22.2
+          ]
+        ],
+        "dimensions_mm": [
+          6.110719899999999,
+          15.550899900000001,
+          22.2
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          214.57256762878234
+        ],
+        "expected_components": 1,
+        "passed": true
+      },
+      "orientation": "Unchanged source validated print orientation"
+    },
+    {
+      "name": "HPC2-disk",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/HPC2-disk.3mf",
+      "sha256": "d080e79934c801dd4fe68fd8680e99267d4f2cbbefc53f388f1838dbb1f8b321",
+      "mesh": {
+        "facets": 2232,
+        "vertices": 1110,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            65.956,
+            65.956,
+            18.003
+          ]
+        ],
+        "dimensions_mm": [
+          65.956,
+          65.956,
+          18.003
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          13628.65984589001
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -12.49047094092748,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "HPC2-retainer",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/HPC2-retainer.3mf",
+      "sha256": "e124ab1e4709d89efee330b09fc3e082ef805d0d74426325c0d4aff51f340483",
+      "mesh": {
+        "facets": 1452,
+        "vertices": 720,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            66.3,
+            66.3,
+            1.6
+          ]
+        ],
+        "dimensions_mm": [
+          66.3,
+          66.3,
+          1.6
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          4814.129270399999
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -6.142001708964926,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "HPC3-blade",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/HPC3-blade.3mf",
+      "sha256": "2c15605827b3e01139ec9cfda72fe0a5996e20363dbe14399c7a730152a1e92b",
+      "mesh": {
+        "facets": 5028,
+        "vertices": 2516,
+        "bounds_mm": [
+          [
+            1e-07,
+            1e-07,
+            0.0
+          ],
+          [
+            6.10861,
+            15.2681,
+            21.6
+          ]
+        ],
+        "dimensions_mm": [
+          6.108609899999999,
+          15.268099900000001,
+          21.6
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          209.4491031002169
+        ],
+        "expected_components": 1,
+        "passed": true
+      },
+      "orientation": "Unchanged source validated print orientation"
+    },
+    {
+      "name": "HPC3-disk",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/HPC3-disk.3mf",
+      "sha256": "10a34ac0a7bfb715be3176bdfdb19a7acf3e723cf463a0df6be21730756eccf3",
+      "mesh": {
+        "facets": 2232,
+        "vertices": 1110,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            64.755,
+            64.755,
+            18.003
+          ]
+        ],
+        "dimensions_mm": [
+          64.755,
+          64.755,
+          18.003
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          13135.880207556507
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -12.181482405037968,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "HPC3-retainer",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-00/HPC3-retainer.3mf",
+      "sha256": "91b899603f6a9568960921d6717c8010aa7340c4855aa7a1c4cc6c90e72c2ac9",
+      "mesh": {
+        "facets": 1452,
+        "vertices": 720,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            65.1,
+            65.1,
+            1.6
+          ]
+        ],
+        "dimensions_mm": [
+          65.1,
+          65.1,
+          1.6
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          4616.217187199995
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -5.907553061753788,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    }
+  ],
+  "general_self_intersection": "UNRUN"
+}

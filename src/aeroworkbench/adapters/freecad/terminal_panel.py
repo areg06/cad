@@ -128,6 +128,7 @@ class TerminalPanel:
         try:
             self.directory = checked_directory(self.directory)
             self.terminal = NativeTerminal(self.dock.widget())
+            self.terminal.widget.setMinimumHeight(260)
             self.layout.insertWidget(3, self.terminal.widget, 1)
             self.placeholder.hide()
             self.terminal.start(self.directory, clean=clean)
@@ -150,7 +151,9 @@ class TerminalPanel:
 
     def send_line(self):
         if self.terminal is not None and self.terminal.value("pid") > 0:
-            self.terminal.send(self.line_input.text() + "\n")
+            # Match an actual Return key. LF is Ctrl-J in interactive TUIs
+            # such as Codex and can insert a draft newline without submitting.
+            self.terminal.send(self.line_input.text() + "\r")
             self.line_input.clear()
 
     def end(self):
@@ -181,26 +184,12 @@ class TerminalPanel:
 
 
 def show_terminal():
-    global _panel
-    ensure_main_thread()
-    import FreeCADGui as Gui
-    from PySide import QtCore
+    from .project_terminals import show_terminal as show_project_terminal
 
-    if _panel is None:
-        _panel = TerminalPanel(Gui.getMainWindow())
-        QtCore.QCoreApplication.instance().aboutToQuit.connect(_panel.end)
-    _panel.dock.show()
-    from .workspace import current_workspace
-
-    if current_workspace() is not None:
-        window = Gui.getMainWindow()
-        window.addDockWidget(QtCore.Qt.BottomDockWidgetArea, _panel.dock)
-        window.resizeDocks([_panel.dock], [210], QtCore.Qt.Vertical)
-    _panel.dock.raise_()
-    return _panel.dock
+    return show_project_terminal()
 
 
 def hide_terminal():
-    if _panel is not None:
-        _panel.end()
-        _panel.dock.hide()
+    from .project_terminals import hide_terminal as hide_project_terminals
+
+    hide_project_terminals()

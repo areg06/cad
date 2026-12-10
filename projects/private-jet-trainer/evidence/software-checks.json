@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "kind": "portable; synthetic project binding where labelled",
+      "command": [
+        "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_private_jet_kit.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_domain_import_does_not_load_native_host (test_private_jet_kit.PrivateJetDefinitionTests.test_domain_import_does_not_load_native_host) ... ok\ntest_hardware_count_covers_all_fastened_interfaces (test_private_jet_kit.PrivateJetDefinitionTests.test_hardware_count_covers_all_fastened_interfaces) ... ok\ntest_physical_rotor_counts_and_spool_architecture (test_private_jet_kit.PrivateJetDefinitionTests.test_physical_rotor_counts_and_spool_architecture) ... ok\ntest_rejects_unusable_boundary_values (test_private_jet_kit.PrivateJetDefinitionTests.test_rejects_unusable_boundary_values) ... ok\ntest_unverified_candidate_cannot_be_mistaken_for_release (test_private_jet_kit.PrivateJetDefinitionTests.test_unverified_candidate_cannot_be_mistaken_for_release) ... ok\ntest_changed_project_or_terminal_is_rejected (test_private_jet_kit.SyntheticProjectBindingTests.test_changed_project_or_terminal_is_rejected) ... ok\ntest_installed_kit_kind_takes_precedence_over_original_project_metadata (test_private_jet_kit.SyntheticProjectBindingTests.test_installed_kit_kind_takes_precedence_over_original_project_metadata) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.077s\n\nOK\n"
+    },
+    {
+      "kind": "portable; synthetic project binding where labelled",
+      "command": [
+        "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_engine_printing.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_integral_sleeves_extend_through_both_retainer_bores (test_engine_printing.EnginePrintingTests.test_integral_sleeves_extend_through_both_retainer_bores) ... ok\ntest_invalid_units_web_and_speed_requests_refuse (test_engine_printing.EnginePrintingTests.test_invalid_units_web_and_speed_requests_refuse) ... ok\ntest_loft_stations_have_finite_thickness_and_noncollapsed_trailing_edge (test_engine_printing.EnginePrintingTests.test_loft_stations_have_finite_thickness_and_noncollapsed_trailing_edge) ... ok\ntest_mating_profile_has_declared_width_and_floor_clearance (test_engine_printing.EnginePrintingTests.test_mating_profile_has_declared_width_and_floor_clearance) ... ok\ntest_scaled_architecture_fan_count_web_and_drive_bound (test_engine_printing.EnginePrintingTests.test_scaled_architecture_fan_count_web_and_drive_bound) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nOK\n"
+    },
+    {
+      "kind": "portable; synthetic project binding where labelled",
+      "command": [
+        "/Users/aregkhachatryan/Desktop/CAD/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_workspace.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_invalid_numeric_boundary_never_constructs_an_edit (test_workspace.ReferenceDimensionTests.test_invalid_numeric_boundary_never_constructs_an_edit) ... ok\ntest_mm_and_degrees_accept_baseline_and_bounded_edges (test_workspace.ReferenceDimensionTests.test_mm_and_degrees_accept_baseline_and_bounded_edges) ... ok\ntest_branch_grouping_does_not_duplicate_root_in_part_inventory (test_workspace.WorkspacePresenterTests.test_branch_grouping_does_not_duplicate_root_in_part_inventory) ... ok\ntest_errors_stay_actionable_without_raw_result_json (test_workspace.WorkspacePresenterTests.test_errors_stay_actionable_without_raw_result_json) ... ok\ntest_groups_follow_engine_flow_and_preserve_visibility (test_workspace.WorkspacePresenterTests.test_groups_follow_engine_flow_and_preserve_visibility) ... ok\ntest_nested_part_search_retains_each_owning_engine_and_visibility (test_workspace.WorkspacePresenterTests.test_nested_part_search_retains_each_owning_engine_and_visibility) ... ok\ntest_search_matches_label_internal_name_or_human_group_case_insensitively (test_workspace.WorkspacePresenterTests.test_search_matches_label_internal_name_or_human_group_case_insensitively) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.000s\n\nOK\n"
+    },
+    {
+      "kind": "static",
+      "command": [
+        "ruff",
+        "check",
+        "scripts/build_private_jet_kit.py",
+        "scripts/build_private_jet_guide.py",
+        "scripts/build_private_jet_delivery.py",
+        "scripts/run_private_jet_native.py",
+        "src/aeroworkbench/domain/private_jet_kit.py",
+        "src/aeroworkbench/adapters/freecad/private_jet_kit.py",
+        "src/aeroworkbench/adapters/freecad/workspace_document.py",
+        "tests/test_private_jet_kit.py"
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "kind": "static",
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "scripts/build_private_jet_kit.py",
+        "scripts/build_private_jet_guide.py",
+        "scripts/build_private_jet_delivery.py",
+        "scripts/run_private_jet_native.py",
+        "src/aeroworkbench/domain/private_jet_kit.py",
+        "src/aeroworkbench/adapters/freecad/private_jet_kit.py",
+        "src/aeroworkbench/adapters/freecad/workspace_document.py",
+        "tests/test_private_jet_kit.py"
+      ],
+      "exit_code": 0,
+      "stdout": "8 files already formatted\n",
+      "stderr": ""
+    }
+  ],
+  "python_310_grammar_files": 10,
+  "portable_tests": {
+    "new": 7,
+    "existing_geometry_domain": 5,
+    "workspace": 7,
+    "total": 19
+  },
+  "pdf": {
+    "pages": 7,
+    "all_part_ids_present": true,
+    "visual_review": "all seven final Poppler page PNGs inspected by primary; no observed clipping/overlap"
+  },
+  "archive": {
+    "payload_files": 96,
+    "crc": "PASS",
+    "byte_comparison": "PASS",
+    "safe_paths": "PASS",
+    "formats": {
+      "stl": 44,
+      "3mf": 44
+    },
+    "no_private_home_paths_in_text": true,
+    "sha256": "417b1cc239e63f836fceffb49499afc5c58703af30681e6c7a6311b810278ed9"
+  },
+  "current_source_sha256": {
+    "scripts/build_private_jet_kit.py": "6f182e2d3a21075ccc80669110817e3397b6cbd0c4f8c8ebed49432c9cc0a00a",
+    "scripts/build_private_jet_guide.py": "a19383f13d68d4a5336cae9101d81ce3730c4118556c1058ff86e540af63dfec",
+    "scripts/build_private_jet_delivery.py": "2879a68198e14f2cb5554122b536b1d3ec41d1bcf3ba54f024dbcff3ce57ff67",
+    "scripts/run_private_jet_native.py": "eba578c41c02d5a8d8b2b0c1faf45cc4f8423c54ec03029d8c51ff35bc1c51cd",
+    "src/aeroworkbench/domain/private_jet_kit.py": "00cc56d755af8b14f09a69173ef6ff1626fb618a0b921b25516f9ad95c8bd394",
+    "src/aeroworkbench/adapters/freecad/private_jet_kit.py": "26c7db55eff8ee674621de79ccfef0d00b93ecbbb8ddb135ac44c2b4ce9a6a82",
+    "src/aeroworkbench/adapters/freecad/workspace_document.py": "0c54e55dff6578f97837305d3d13e2fc23698e9ff123eb0142e3eb904d3fce5c",
+    "tests/test_private_jet_kit.py": "8aa535206dee89a4e09ce9710427732be7c0f618c9f8607d9c04121564df9e62"
+  },
+  "native": "separate actual native-10 evidence; not part of these portable tests",
+  "physical_fit": "PENDING"
+}

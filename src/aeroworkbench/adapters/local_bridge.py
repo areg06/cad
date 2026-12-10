@@ -23,6 +23,8 @@ METHODS = frozenset(
         "get_project_state",
         "inspect_selection",
         "create_wing",
+        "create_engine_schematic",
+        "clone_engine_schematic",
         "set_parameter",
         "measure_object",
         "validate_geometry",
@@ -33,7 +35,15 @@ METHODS = frozenset(
 MAX_REQUEST = 65536
 MAX_RESPONSE = 262144
 PROTOCOL_VERSION = 2
-MUTATING_METHODS = frozenset(("create_wing", "set_parameter", "undo_transaction"))
+MUTATING_METHODS = frozenset(
+    (
+        "create_wing",
+        "create_engine_schematic",
+        "clone_engine_schematic",
+        "set_parameter",
+        "undo_transaction",
+    )
+)
 
 
 class BridgeError(ValueError):

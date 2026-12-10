@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "pid": 58362,
+  "phase": "revise",
+  "physical_fit": "PENDING",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "parts": 780,
+  "designs": 138,
+  "joints": 170,
+  "printed_connectors": 340,
+  "groups": {
+    "lp": 220,
+    "hp": 218,
+    "fixed": 342
+  },
+  "native_file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/native-08/All-Plastic-accepted-assembly.FCStd",
+  "native_sha256": "c987a5c84618b8372021c709b78afbcc9350c3e012ab9d5beb223de432f0b553",
+  "library_file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/native-08/All-Plastic-parts.FCStd",
+  "manifest_file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/native-08/print-set.json",
+  "change": "Relieve large keeper hand tabs from8mm to6.4mm; no other shapes or placements changed",
+  "strict_subset_proofs": [
+    {
+      "name": "Keeper6",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 10.240000000000009
+    },
+    {
+      "name": "Keeper6-fit--0.1",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 10.23999999999998
+    },
+    {
+      "name": "Keeper6-fit-+0.1",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 10.239999999999995
+    }
+  ],
+  "previous_candidate_sha256": "c444d82b6fd86db11bf6253111cb2ab646a75bb28d8848f98a5b9311f6830ecb",
+  "metal_hardware_required": 0,
+  "native_link_instances": 780,
+  "internal_print_definitions": 138
+}

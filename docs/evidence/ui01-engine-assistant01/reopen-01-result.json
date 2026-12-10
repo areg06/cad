@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "pid": 16328,
+  "captures": [
+    {
+      "label": "before-render",
+      "id": "58d191eb-2c86-4b42-be32-ea7d1ae2de43",
+      "is_same": false,
+      "raw_equal": true,
+      "no_mesh_equal": true,
+      "cleaned_equal": true,
+      "raw_lengths": [
+        325489,
+        325489
+      ],
+      "no_mesh_lengths": [
+        2628869,
+        2628869
+      ],
+      "volumes": [
+        610428990.227777,
+        610428990.227777
+      ],
+      "solid_counts": [
+        183,
+        183
+      ],
+      "states": [
+        "Up-to-date"
+      ],
+      "negative_translated_rejected": true,
+      "geometry_metadata_unchanged": true,
+      "validation": "PASS"
+    },
+    {
+      "label": "before-render",
+      "id": "3aaaadc3-103f-49a3-aef5-49d7afd16abb",
+      "is_same": false,
+      "raw_equal": false,
+      "no_mesh_equal": false,
+      "cleaned_equal": false,
+      "raw_lengths": [
+        325545,
+        325545
+      ],
+      "no_mesh_lengths": [
+        2629911,
+        2629911
+      ],
+      "volumes": [
+        610428990.227777,
+        610428990.227777
+      ],
+      "solid_counts": [
+        183,
+        183
+      ],
+      "states": [
+        "Up-to-date"
+      ],
+      "negative_translated_rejected": true,
+      "geometry_metadata_unchanged": true,
+      "first_diff": {
+        "index": 4924,
+        "root": [
+          "",
+          "0101000",
+          "+1408 0 *"
+        ],
+        "result": [
+          "",
+          "0111000",
+          "+1408 0 *"
+        ]
+      },
+      "validation": "Managed engine compound differs from its native parts"
+    },
+    {
+      "label": "after-render",
+      "id": "58d191eb-2c86-4b42-be32-ea7d1ae2de43",
+      "is_same": false,
+      "raw_equal": true,
+      "no_mesh_equal": true,
+      "cleaned_equal": true,
+      "raw_lengths": [
+        325489,
+        325489
+      ],
+      "no_mesh_lengths": [
+        2628869,
+        2628869
+      ],
+      "volumes": [
+        610428990.227777,
+        610428990.227777
+      ],
+      "solid_counts": [
+        183,
+        183
+      ],
+      "states": [
+        "Up-to-date"
+      ],
+      "negative_translated_rejected": true,
+      "geometry_metadata_unchanged": true,
+      "validation": "PASS"
+    },
+    {
+      "label": "after-render",
+      "id": "3aaaadc3-103f-49a3-aef5-49d7afd16abb",
+      "is_same": false,
+      "raw_equal": false,
+      "no_mesh_equal": false,
+      "cleaned_equal": false,
+      "raw_lengths": [
+        325545,
+        325545
+      ],
+      "no_mesh_lengths": [
+        2629911,
+        2629911
+      ],
+      "volumes": [
+        610428990.227777,
+        610428990.227777
+      ],
+      "solid_counts": [
+        183,
+        183
+      ],
+      "states": [
+        "Up-to-date"
+      ],
+      "negative_translated_rejected": true,
+      "geometry_metadata_unchanged": true,
+      "first_diff": {
+        "index": 4924,
+        "root": [
+          "",
+          "0101000",
+          "+1408 0 *"
+        ],
+        "result": [
+          "",
+          "0111000",
+          "+1408 0 *"
+        ]
+      },
+      "validation": "Managed engine compound differs from its native parts"
+    }
+  ],
+  "source_sha256": "79cb93345a7193a975e910c454014fcb2859799f2798e0cec3e82e04b30ecf47",
+  "menu_api": {
+    "exec": true,
+    "exec_": true
+  }
+}

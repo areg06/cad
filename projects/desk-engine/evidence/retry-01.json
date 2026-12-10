@@ -1,0 +1,25 @@
+{
+  "status": "BLOCKED",
+  "kind": "requested retry; actual resource admission and separate live Terra observation",
+  "observed_at": "2026-11-19T15:41:16.202156+04:00",
+  "native_gate": {
+    "status": "BLOCKED",
+    "kind": "actual native console geometry/mesh; not live UI or physical validation",
+    "pressure_before": 2,
+    "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tmp/desk-engine01/check_addons.py\", line 22, in <module>\n    raise ValueError(\"Native work requires normal memory pressure1\")\nValueError: Native work requires normal memory pressure1\n"
+  },
+  "geometry_worker_started": false,
+  "geometry_changed": false,
+  "new_cad_or_3mf_generated": false,
+  "live_ui_observation": {
+    "application": "FreeCAD weekly",
+    "document_label": "AeroWorkbenchProject",
+    "components": 0,
+    "terminal_tab": "Terminal \u00b7 AeroWorkbenchProject",
+    "design_preview": "closed when refreshed; main workspace visible",
+    "note": "CUA rejected a preview-close click because the user changed app; subsequent read-only state confirmed the empty project. No terminal input or installer run."
+  },
+  "remaining_prerequisite": "macOS native memory pressure must read1(normal); actual retry reads2(warning)",
+  "policy_changed": false,
+  "tests": "Prior13portable tests not rerun; implementation unchanged"
+}

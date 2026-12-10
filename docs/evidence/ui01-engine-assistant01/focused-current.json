@@ -1,0 +1,25 @@
+{
+  "native05": "PASS",
+  "peak_rss_bytes": 385744896,
+  "observed_native_pressure": [
+    1
+  ],
+  "engine_boundary_math": {
+    "tests": 5,
+    "status": "PASS"
+  },
+  "workspace_presenter": {
+    "tests": 5,
+    "status": "PASS",
+    "native_menu_coverage": false
+  },
+  "ruff": {
+    "status": "PASS",
+    "files": 294
+  },
+  "source_sha256": {
+    "src/aeroworkbench/adapters/freecad/engine_schematic.py": "de7dea5b46bd8014ff1ae5e2831cfa50807c5efd21beb34060a3a15f5fe88b45",
+    "src/aeroworkbench/adapters/freecad/workspace.py": "bd55abacd53c54f5f7fa79dc6064e8cb31b9178371bf81c47cdd3703ffbb3f27",
+    "tests/freecad/engine_schematic.FCMacro": "8b9894436e3feaaa4e883feaa11b7aad858bf37766aef175e01ab0c2ac75af2b"
+  }
+}

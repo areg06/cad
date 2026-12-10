@@ -1,0 +1,810 @@
+{
+  "status": "PASS",
+  "pid": 58235,
+  "phase": "export",
+  "physical_fit": "PENDING",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "batch": 5,
+  "source_sha256": "c444d82b6fd86db11bf6253111cb2ab646a75bb28d8848f98a5b9311f6830ecb",
+  "parts": [
+    {
+      "name": "Keeper6",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Keeper6.3mf",
+      "sha256": "3dcd904056cb445f96e158ed58cf318be6b09eb863909abe1fddf3669e1f33f7",
+      "mesh": {
+        "facets": 28,
+        "vertices": 16,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            8.0,
+            15.0,
+            2.0
+          ]
+        ],
+        "dimensions_mm": [
+          8.0,
+          15.0,
+          2.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          102.9312
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": 1.4210854715202004e-14,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented flat"
+    },
+    {
+      "name": "Pin-fit-4-0.3",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Pin-fit-4-0p3.3mf",
+      "sha256": "c44e40f50ab09316d8df977e6fbfd3dabf749acd34ddc0726d3584a148b2d8ca",
+      "mesh": {
+        "facets": 304,
+        "vertices": 152,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            16.0,
+            16.0,
+            7.2
+          ]
+        ],
+        "dimensions_mm": [
+          16.0,
+          16.0,
+          7.2
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          1738.7784864
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": 0.13697309677604608,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "Pin-fit-4-0.4",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Pin-fit-4-0p4.3mf",
+      "sha256": "7f3276d6c1d47c615bc84af439cd42d2f98bcfd08a52c2402ac0c10ed6c7b7e2",
+      "mesh": {
+        "facets": 304,
+        "vertices": 152,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            16.0,
+            16.0,
+            7.2
+          ]
+        ],
+        "dimensions_mm": [
+          16.0,
+          16.0,
+          7.2
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          1733.8594751999997
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": 0.13769599229681262,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "Pin-fit-4-0.5",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Pin-fit-4-0p5.3mf",
+      "sha256": "1e5b776668bed0f9b0607487d067ded6dd858fad35fd46ba87206fec80edf95f",
+      "mesh": {
+        "facets": 304,
+        "vertices": 152,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            16.0,
+            16.0,
+            7.2
+          ]
+        ],
+        "dimensions_mm": [
+          16.0,
+          16.0,
+          7.2
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          1728.8362943999998
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": 0.14734662334785753,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "Pin-fit-6-0.3",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Pin-fit-6-0p3.3mf",
+      "sha256": "95bdd6eb98ee413d8d18ca40a12df0be468230c136236305a3d35a05019dd525",
+      "mesh": {
+        "facets": 304,
+        "vertices": 152,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            16.0,
+            16.0,
+            8.4
+          ]
+        ],
+        "dimensions_mm": [
+          16.0,
+          16.0,
+          8.4
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          1888.8888816
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": 0.3374876840559864,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "Pin-fit-6-0.4",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Pin-fit-6-0p4.3mf",
+      "sha256": "fc507449b6087f79c43b5cd020e9236747fba64a045c0aa4881b756e9e080ea8",
+      "mesh": {
+        "facets": 304,
+        "vertices": 152,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            16.0,
+            16.0,
+            8.4
+          ]
+        ],
+        "dimensions_mm": [
+          16.0,
+          16.0,
+          8.4
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          1880.5422720000001
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": 0.369505691179711,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "Pin-fit-6-0.5",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Pin-fit-6-0p5.3mf",
+      "sha256": "eeede8c5931b2b11a2c041056097e8182be0b52dbe671c9cfcb36b8ca949f3a3",
+      "mesh": {
+        "facets": 304,
+        "vertices": 152,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            16.0,
+            16.0,
+            8.4
+          ]
+        ],
+        "dimensions_mm": [
+          16.0,
+          16.0,
+          8.4
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          1871.9887872
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": 0.3265953897544023,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    },
+    {
+      "name": "Keeper4-fit--0.1",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Keeper4-fit--0p1.3mf",
+      "sha256": "1d8ec99145c994429eda497ee53c6fab810e626dbb401827e695b4631e55c638",
+      "mesh": {
+        "facets": 28,
+        "vertices": 16,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            6.0,
+            13.0,
+            1.2
+          ]
+        ],
+        "dimensions_mm": [
+          6.0,
+          13.0,
+          1.2
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          41.22096
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": 0.0,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented flat"
+    },
+    {
+      "name": "Keeper4-fit-+0.1",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Keeper4-fit-+0p1.3mf",
+      "sha256": "512bc7331fc14cedf81a45f98885ce9815ae39b4f92aa84bed63e12476be1182",
+      "mesh": {
+        "facets": 28,
+        "vertices": 16,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            6.0,
+            13.0,
+            1.2
+          ]
+        ],
+        "dimensions_mm": [
+          6.0,
+          13.0,
+          1.2
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          43.572959999999995
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -1.4210854715202004e-14,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented flat"
+    },
+    {
+      "name": "Keeper6-fit--0.1",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Keeper6-fit--0p1.3mf",
+      "sha256": "f4a44e1efedbf555264aab4e1c2a75b0909296a3e6d572c33ab660f4b10be5ed",
+      "mesh": {
+        "facets": 28,
+        "vertices": 16,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            8.0,
+            15.0,
+            2.0
+          ]
+        ],
+        "dimensions_mm": [
+          8.0,
+          15.0,
+          2.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          100.5712
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": 2.842170943040401e-14,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented flat"
+    },
+    {
+      "name": "Keeper6-fit-+0.1",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Keeper6-fit-+0p1.3mf",
+      "sha256": "2fcb8ac7ed93a4cbe49a4f85eb4d4a0c413377978ba0bea4a7bb6dff5cb2f75e",
+      "mesh": {
+        "facets": 28,
+        "vertices": 16,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            8.0,
+            15.0,
+            2.0
+          ]
+        ],
+        "dimensions_mm": [
+          8.0,
+          15.0,
+          2.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          105.2912
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": 1.4210854715202004e-14,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented flat"
+    },
+    {
+      "name": "LP-coupling-fit-1",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/LP-coupling-fit-1.3mf",
+      "sha256": "849c5525e4a64e88d19cbe07b67103914d78899c0bd5916e71645b75cd8b7bfe",
+      "mesh": {
+        "facets": 484,
+        "vertices": 244,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            33.8,
+            7.6,
+            8.0
+          ]
+        ],
+        "dimensions_mm": [
+          33.8,
+          7.6,
+          8.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          1217.0184629
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -1.2338525034456325,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented horizontal"
+    },
+    {
+      "name": "LP-coupling-fit-2",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/LP-coupling-fit-2.3mf",
+      "sha256": "3d9323d782992cd8ff1dcd799a6764a62f2999385d539b6581be062a9c19e0e8",
+      "mesh": {
+        "facets": 484,
+        "vertices": 244,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            25.0,
+            7.6,
+            8.0
+          ]
+        ],
+        "dimensions_mm": [
+          25.0,
+          7.6,
+          8.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          1053.5110622999998
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -1.0718202557363838,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented horizontal"
+    },
+    {
+      "name": "HP-coupling-fit-1",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/HP-coupling-fit-1.3mf",
+      "sha256": "a0996dc24832559beaed358322efedc05968c3f38c64d49e5efc54ea161354b9",
+      "mesh": {
+        "facets": 784,
+        "vertices": 392,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.002
+          ],
+          [
+            33.8,
+            17.0,
+            18.0
+          ]
+        ],
+        "dimensions_mm": [
+          33.8,
+          17.0,
+          17.998
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          5154.6141150333315
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -4.498886670042339,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented horizontal"
+    },
+    {
+      "name": "HP-coupling-fit-2",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/HP-coupling-fit-2.3mf",
+      "sha256": "436695a846e22f799aaf71304619ae6166f2c421867693cc4ad25f9ebcc66d93",
+      "mesh": {
+        "facets": 784,
+        "vertices": 392,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.002
+          ],
+          [
+            25.0,
+            17.0,
+            18.0
+          ]
+        ],
+        "dimensions_mm": [
+          25.0,
+          17.0,
+          17.998
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          3504.979917166666
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -3.015662269346194,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented horizontal"
+    },
+    {
+      "name": "HP-collar-fit-shaft",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/HP-collar-fit-shaft.3mf",
+      "sha256": "e1864593bf3297409c49ccefea7a220d75c02cc324e290300b7d396aa212fbcc",
+      "mesh": {
+        "facets": 1080,
+        "vertices": 540,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.002
+          ],
+          [
+            16.09,
+            17.0,
+            18.0
+          ]
+        ],
+        "dimensions_mm": [
+          16.09,
+          17.0,
+          17.998
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          2888.519758518332
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -2.8884664289589637,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented horizontal"
+    },
+    {
+      "name": "LP-spinner-pin-fit-shaft",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/LP-spinner-pin-fit-shaft.3mf",
+      "sha256": "40daed726bf89cf2ef36d9c2db8350000a40709d231baa4dbc3051a439310881",
+      "mesh": {
+        "facets": 610,
+        "vertices": 305,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            10.0,
+            7.6,
+            8.0
+          ]
+        ],
+        "dimensions_mm": [
+          10.0,
+          7.6,
+          8.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          379.8927024198333
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -0.3633363916507619,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented horizontal"
+    },
+    {
+      "name": "Spinner-boss-fit",
+      "file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/v7-export-05/Spinner-boss-fit.3mf",
+      "sha256": "56dc7b6dafa015373d638d0c1d50709d7e71e3c204e790d864e556599ef10a11",
+      "mesh": {
+        "facets": 1356,
+        "vertices": 674,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            18.0,
+            18.625,
+            8.0
+          ]
+        ],
+        "dimensions_mm": [
+          18.0,
+          18.625,
+          8.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          1104.3056743799998
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "self_intersection_checked": false,
+        "coordinate_grid_mm": 0.001,
+        "removed_numerical_degenerates": 0,
+        "volume_error_mm3": -1.1078280086719587,
+        "volume_relative_tolerance": 0.01,
+        "bounds_tolerance_mm": 0.16
+      },
+      "orientation": "Bed oriented axial-up"
+    }
+  ],
+  "general_self_intersection": "UNRUN"
+}

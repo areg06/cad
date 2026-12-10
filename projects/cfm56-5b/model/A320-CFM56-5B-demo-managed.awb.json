@@ -1,0 +1,76 @@
+{
+  "native_filename": "A320-CFM56-5B-demo-managed.FCStd",
+  "native_sha256": "7f9193587efd623fc3293efd167a755dcd5dd22c03e1136ffe6d75e80c6950bf",
+  "objects": [
+    {
+      "dimensions_mm": [
+        2921.011235955056,
+        1838.9092,
+        1838.9092
+      ],
+      "id": "58d191eb-2c86-4b42-be32-ea7d1ae2de43",
+      "native_name": "CFM56Engine",
+      "native_type": "Part::FeaturePython",
+      "volume_mm3": 610428990.227777
+    },
+    {
+      "dimensions_mm": [
+        2921.011235955056,
+        1838.9092,
+        1838.9092
+      ],
+      "id": "3aaaadc3-103f-49a3-aef5-49d7afd16abb",
+      "native_name": "CFM56Engine001",
+      "native_type": "Part::FeaturePython",
+      "volume_mm3": 610428990.227777
+    }
+  ],
+  "project": {
+    "analyses": [],
+    "frames": {
+      "aircraft": "aircraft_frd",
+      "cad": "cad_flu"
+    },
+    "geometry": {
+      "components": [
+        {
+          "id": "58d191eb-2c86-4b42-be32-ea7d1ae2de43",
+          "kind": "recipe",
+          "name": "A320ceo CFM56-5B \u00b7 schematic",
+          "parameters": {
+            "fan_diameter_mm": 1734.82,
+            "length_mm": 2921.011235955056,
+            "shell_sweep_deg": 270.0
+          },
+          "recipe_type": "cfm56_5b"
+        },
+        {
+          "id": "3aaaadc3-103f-49a3-aef5-49d7afd16abb",
+          "kind": "recipe",
+          "name": "CFM56-5B schematic \u00b7 independent copy",
+          "parameters": {
+            "fan_diameter_mm": 1734.82,
+            "length_mm": 2921.011235955056,
+            "shell_sweep_deg": 270.0
+          },
+          "recipe_type": "cfm56_5b"
+        }
+      ],
+      "id": "aaf0cf2c-5a35-44f5-a0ec-0ef89fdb63e2",
+      "number": 2
+    },
+    "id": "0d060a29-1914-49d3-a85b-fb104a7dc722",
+    "name": "AeroWorkbenchProject",
+    "schema_version": 2,
+    "units": {
+      "angle": "deg",
+      "length": "mm"
+    },
+    "view": {
+      "display_mode": "shaded",
+      "zoom": 1.0
+    }
+  },
+  "references": [],
+  "schema_version": 1
+}

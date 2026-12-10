@@ -1,0 +1,15 @@
+{
+  "kind": "separate actual native UI observations by Terra",
+  "before": "AeroWorkbenchProject1, unsaved, 0 components; matching project terminal shell running in CAD; read-only native probe separately confirms UUID",
+  "after_refused_install": "same project, 0 components, empty viewport and running project terminal; installer rejected at resource gate before merge",
+  "terminal_uuid_visibility": "not visible in UI; confirmed by read-only native API probe",
+  "actions": "read-only observation and native macro GUI execution only; no document switching, terminal input or app restart",
+  "final_deferred_admission": {
+    "status": "BLOCKED",
+    "samples": 61,
+    "elapsed_s": 30.287294292007573,
+    "all_observed_flags": 2,
+    "installer_called": false,
+    "separate_final_Terra_observation": "Same empty unsaved AeroWorkbenchProject1, 0 components, running project terminal; no document switch or restart"
+  }
+}

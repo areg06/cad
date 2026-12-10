@@ -1,0 +1,155 @@
+"""Safe native GUI review: real depth-buffered views and derived exploded model."""
+
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore, QtWidgets
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+project = root / "projects/two-stage-gearbox"
+sys.path.insert(0, str(root / "src"))
+work = Path(os.environ["GEARBOX_GUI_WORK"])
+
+
+def run():
+    from aeroworkbench.adapters.freecad.host import diagnostics
+    from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+
+    receipt = {
+        "status": "FAIL",
+        "pid": os.getpid(),
+        "host": diagnostics(),
+        "initial_bytecode_flag": sys.dont_write_bytecode,
+        "hook": getattr(sys, "_awb_bytecode_hook", None),
+    }
+    try:
+        assert sys.dont_write_bytecode and receipt["hook"] == "assembly_launch_v1"
+        assert memory_pressure_flag() == 1
+        doc = App.openDocument(str(project / "model/Two-stage-gearbox.FCStd"))
+        parts = doc.GearboxAssembly.PhysicalParts
+        for obj in doc.Objects:
+            if hasattr(obj, "Shape") and obj.ViewObject:
+                obj.ViewObject.Visibility = obj in parts
+        for obj in parts:
+            obj.ViewObject.Proxy = 0
+            obj.ViewObject.ShapeColor = (
+                (0.76, 0.57, 0.22)
+                if obj.Name.startswith("G")
+                else (0.52, 0.62, 0.73)
+                if obj.Name.startswith("Shaft")
+                else (0.68, 0.74, 0.78)
+                if obj.Name.startswith("Bearing")
+                else (0.72, 0.40, 0.27)
+                if obj.Name.startswith("Internal")
+                else (0.36, 0.48, 0.54)
+            )
+            obj.ViewObject.LineColor = (0.12, 0.15, 0.18)
+            obj.ViewObject.DisplayMode = "Flat Lines"
+            obj.ViewObject.Deviation = 0.15
+        doc.HousingFront.Visibility = False
+        view = Gui.activeDocument().activeView()
+        view.setCameraType("Orthographic")
+        front = App.Rotation(
+            App.Vector(1, 0, 0), App.Vector(0, 0, 1), App.Vector(0, -1, 0), "ZXY"
+        )
+        view.setCameraOrientation(front.Q)
+        view.fitAll()
+        view.saveImage(str(project / "views/01-front-native.png"), 2200, 1700, "White")
+        doc.HousingTop.Visibility = False
+        view.viewAxonometric()
+        view.fitAll()
+        view.saveImage(
+            str(project / "views/02-isometric-native.png"), 2200, 1700, "White"
+        )
+        doc.save()
+        # Separate derived inspection document; source geometry/constraints unchanged.
+        spec = json.loads((project / "evidence/views.json").read_text())[-1][
+            "exploded_offsets_mm"
+        ]
+        exploded = App.newDocument("GearboxExploded")
+        for original in parts:
+            copy = exploded.addObject("Part::Feature", "Exploded_" + original.Name)
+            shape = original.Shape
+            placement = App.Placement(shape.Placement)
+            placement.Base += App.Vector(*spec[original.Name])
+            copy.Shape = shape
+            copy.Placement = placement
+            copy.Label = original.Label
+            copy.ViewObject.ShapeColor = original.ViewObject.ShapeColor
+            copy.ViewObject.LineColor = original.ViewObject.LineColor
+            copy.ViewObject.DisplayMode = "Flat Lines"
+        exploded.recompute()
+        ev = Gui.activeDocument().activeView()
+        ev.setCameraType("Orthographic")
+        ev.viewAxonometric()
+        ev.fitAll()
+        ev.saveImage(str(project / "views/03-exploded-native.png"), 2200, 1700, "White")
+        exploded.saveAs(str(project / "model/Gearbox-exploded.FCStd"))
+        App.setActiveDocument(doc.Name)
+        Gui.activeDocument().activeView().viewAxonometric()
+        Gui.activeDocument().activeView().fitAll()
+        dock = QtWidgets.QDockWidget("Gearbox review", Gui.getMainWindow())
+        panel = QtWidgets.QWidget()
+        layout = QtWidgets.QVBoxLayout(panel)
+        label = QtWidgets.QLabel(
+            "Two-stage gearbox / PRELIMINARY\n17 physical components\n"
+            "200 mm centre distances\nInput/output coaxial, 5 mm shaft gap\n"
+            "Reduction: 16.226044:1\n\nFront/top covers removed.\n"
+            "Carrier and attachment preliminary."
+        )
+        layout.addWidget(label)
+        spin = QtWidgets.QDoubleSpinBox()
+        spin.setRange(-3600, 3600)
+        spin.setSuffix(" deg input")
+        layout.addWidget(spin)
+
+        def move(value):
+            if memory_pressure_flag() != 1:
+                return
+            doc.Motion.InputDegrees = value
+            doc.recompute()
+
+        spin.valueChanged.connect(move)
+
+        def show_original():
+            App.setActiveDocument(doc.Name)
+            Gui.activeDocument().activeView().viewAxonometric()
+            Gui.activeDocument().activeView().fitAll()
+
+        def show_exploded():
+            App.setActiveDocument(exploded.Name)
+            Gui.activeDocument().activeView().fitAll()
+
+        for text, slot in (
+            ("Assembly cutaway", show_original),
+            ("Exploded view", show_exploded),
+        ):
+            button = QtWidgets.QPushButton(text)
+            button.clicked.connect(slot)
+            layout.addWidget(button)
+        layout.addStretch()
+        dock.setWidget(panel)
+        Gui.getMainWindow().addDockWidget(QtCore.Qt.LeftDockWidgetArea, dock)
+        Gui.getMainWindow().showMaximized()
+        receipt.update(
+            status="PASS",
+            document=doc.Name,
+            parts=len(parts),
+            images=3,
+            actual_model_file=doc.FileName,
+            safe_tree_profile=True,
+            memory_pressure=memory_pressure_flag(),
+        )
+        Gui.getMainWindow()._gearbox_review_dock = dock
+    except BaseException:
+        receipt["error"] = traceback.format_exc()
+    (work / "ready.json").write_text(json.dumps(receipt, indent=2) + "\n")
+
+
+QtCore.QTimer.singleShot(800, run)

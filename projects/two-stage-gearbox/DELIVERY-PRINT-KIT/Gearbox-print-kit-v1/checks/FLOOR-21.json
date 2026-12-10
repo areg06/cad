@@ -1,0 +1,121 @@
+{
+  "id": "FLOOR-21",
+  "valid_native": true,
+  "closed_native": true,
+  "solid_count": 1,
+  "volume_mm3": 209166.15165934098,
+  "bed_dimensions_mm": [
+    178.3860103626943,
+    169.0330310880829,
+    8.0
+  ],
+  "canonical_bounds_mm": [
+    [
+      178.7610103626943,
+      0.0,
+      0.0
+    ],
+    [
+      357.1470207253886,
+      169.0330310880829,
+      8.0
+    ]
+  ],
+  "canonical_to_bed": {
+    "origin": [
+      -178.7610103626943,
+      -0.0,
+      -0.0
+    ],
+    "quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "files": {
+    "stl": {
+      "path": "stl/FLOOR-21.stl",
+      "sha256": "8454c1c5c21850dd367b4de34f4aadf506f5b9dae13bd2094cf8d8a8d9e16c7d",
+      "bytes": 74884,
+      "check": {
+        "facets": 1496,
+        "vertices": 738,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            178.38601684570312,
+            169.0330352783203,
+            8.0
+          ]
+        ],
+        "dimensions_mm": [
+          178.38601684570312,
+          169.0330352783203,
+          8.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          209208.86761195512
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.2,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": 42.71595261414768
+      }
+    },
+    "3mf": {
+      "path": "3mf/FLOOR-21.3mf",
+      "sha256": "75e6e22e43e47e23fd72e32c95000cf1e5e089950b153595c0a6b8df950eeb4e",
+      "bytes": 15166,
+      "check": {
+        "facets": 1496,
+        "vertices": 738,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            178.386,
+            169.033,
+            8.0
+          ]
+        ],
+        "dimensions_mm": [
+          178.386,
+          169.033,
+          8.0
+        ],
+        "degenerate_triangles": 0,
+        "duplicate_triangles": 0,
+        "open_edges": 0,
+        "nonmanifold_edges": 0,
+        "inconsistent_edges": 0,
+        "components": 1,
+        "signed_volumes_mm3": [
+          209208.8466772004
+        ],
+        "expected_components": 1,
+        "passed": true,
+        "bounds_tolerance_mm": 0.2,
+        "exact_coordinate_welding": true,
+        "self_intersection_checked": false,
+        "volume_error_mm3": 42.695017859427026
+      }
+    }
+  }
+}

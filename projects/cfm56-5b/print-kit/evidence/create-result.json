@@ -1,0 +1,4667 @@
+{
+  "status": "PASS",
+  "phase": "create",
+  "pid": 21408,
+  "kind": "actual native derived display kit; physical tests PENDING",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "assembly_intersections": {
+    "candidate_pairs": 2444,
+    "exact_common_checks": 864,
+    "analytic_radial_clearance_pairs": 504,
+    "validated_rotor_repeat_pairs": 950,
+    "collisions": [],
+    "tolerance_mm3": 1e-05
+  },
+  "interfaces": [
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -8.0000001,
+          33.0,
+          -5.131653997410102
+        ],
+        "maximum_mm": [
+          9.730421180178363,
+          120.00000010000004,
+          10.222534699694075
+        ],
+        "dimensions_mm": [
+          17.730421280178362,
+          87.00000010000004,
+          15.354188697104178
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -9.799999999999997,
+          -35.97981451193344,
+          -35.97981451193344
+        ],
+        "maximum_mm": [
+          9.705055758788042,
+          35.97981451193344,
+          35.97981451193344
+        ],
+        "dimensions_mm": [
+          19.50505575878804,
+          71.95962902386688,
+          71.95962902386688
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "Fan"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -4.400000100000001,
+          33.0,
+          -8.48230026469244
+        ],
+        "maximum_mm": [
+          4.400000100000001,
+          67.20000010000001,
+          8.48230026469244
+        ],
+        "dimensions_mm": [
+          8.800000200000001,
+          34.20000010000001,
+          16.96460052938488
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -6.300000000000011,
+          -35.97981451193344,
+          -35.97981451193344
+        ],
+        "maximum_mm": [
+          5.869718957987928,
+          35.97981451193344,
+          35.97981451193344
+        ],
+        "dimensions_mm": [
+          12.16971895798794,
+          71.95962902386688,
+          71.95962902386688
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "LPC1"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -4.400000100000001,
+          33.0,
+          -8.48230026469244
+        ],
+        "maximum_mm": [
+          4.400000100000001,
+          64.20000010000001,
+          8.48230026469244
+        ],
+        "dimensions_mm": [
+          8.800000200000001,
+          31.20000010000001,
+          16.96460052938488
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -5.869718957987928,
+          -35.97981451193344,
+          -35.97981451193344
+        ],
+        "maximum_mm": [
+          5.869718957987942,
+          35.97981451193344,
+          35.97981451193344
+        ],
+        "dimensions_mm": [
+          11.73943791597587,
+          71.95962902386688,
+          71.95962902386688
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "LPC2"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -4.400000100000001,
+          33.0,
+          -8.48230026469244
+        ],
+        "maximum_mm": [
+          4.400000100000001,
+          61.20000010000002,
+          8.48230026469244
+        ],
+        "dimensions_mm": [
+          8.800000200000001,
+          28.200000100000018,
+          16.96460052938488
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -5.869718957987928,
+          -35.97981451193344,
+          -35.97981451193344
+        ],
+        "maximum_mm": [
+          5.869718957987942,
+          35.97981451193344,
+          35.97981451193344
+        ],
+        "dimensions_mm": [
+          11.73943791597587,
+          71.95962902386688,
+          71.95962902386688
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "LPC3"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -4.400000100000001,
+          33.0,
+          -8.48230026469244
+        ],
+        "maximum_mm": [
+          4.400000100000001,
+          58.20000010000001,
+          8.48230026469244
+        ],
+        "dimensions_mm": [
+          8.800000200000001,
+          25.20000010000001,
+          16.96460052938488
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -5.869718957987942,
+          -35.97981451193344,
+          -35.97981451193344
+        ],
+        "maximum_mm": [
+          7.073820073163674,
+          35.97981451193344,
+          35.97981451193344
+        ],
+        "dimensions_mm": [
+          12.943539031151616,
+          71.95962902386688,
+          71.95962902386688
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "LPC4"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -2.8000000999999997,
+          30.6,
+          -7.9168135870462795
+        ],
+        "maximum_mm": [
+          3.312641083909913,
+          53.400000100000014,
+          7.9168135870462795
+        ],
+        "dimensions_mm": [
+          6.112641183909913,
+          22.800000100000013,
+          15.833627174092559
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -4.5,
+          -33.578357847205574,
+          -33.57835784720558
+        ],
+        "maximum_mm": [
+          4.556390333666741,
+          33.578357847205574,
+          33.578357847205574
+        ],
+        "dimensions_mm": [
+          9.05639033366674,
+          67.15671569441115,
+          67.15671569441116
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "HPC1"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -2.8000000999999997,
+          30.0,
+          -7.77544191763474
+        ],
+        "maximum_mm": [
+          3.3109421391136578,
+          52.200000100000025,
+          7.77544191763474
+        ],
+        "dimensions_mm": [
+          6.110942239113657,
+          22.200000100000025,
+          15.55088383526948
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -4.556390333666712,
+          -32.97796021581307,
+          -32.97796021581308
+        ],
+        "maximum_mm": [
+          4.556390333666684,
+          32.97796021581307,
+          32.97796021581307
+        ],
+        "dimensions_mm": [
+          9.112780667333396,
+          65.95592043162614,
+          65.95592043162614
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "HPC2"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -2.8000000999999997,
+          29.400000000000006,
+          -7.6340702482232
+        ],
+        "maximum_mm": [
+          3.309130186870995,
+          51.000000100000015,
+          7.6340702482232
+        ],
+        "dimensions_mm": [
+          6.109130286870995,
+          21.60000010000001,
+          15.2681404964464
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -4.556390333666712,
+          -32.37754769399025,
+          -32.37754769399025
+        ],
+        "maximum_mm": [
+          4.556390333666712,
+          32.377547693990245,
+          32.37754769399025
+        ],
+        "dimensions_mm": [
+          9.112780667333425,
+          64.7550953879805,
+          64.7550953879805
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "HPC3"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -2.8000000999999997,
+          28.8,
+          -7.492698578811656
+        ],
+        "maximum_mm": [
+          3.3071972105748793,
+          49.80000010000002,
+          7.492698578811656
+        ],
+        "dimensions_mm": [
+          6.107197310574879,
+          21.00000010000002,
+          14.985397157623312
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -4.556390333666712,
+          -31.777119429023912,
+          -31.777119429023912
+        ],
+        "maximum_mm": [
+          4.556390333666712,
+          31.777119429023916,
+          31.777119429023912
+        ],
+        "dimensions_mm": [
+          9.112780667333425,
+          63.554238858047825,
+          63.554238858047825
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "HPC4"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -2.8000000999999997,
+          28.200000000000003,
+          -7.351326909400118
+        ],
+        "maximum_mm": [
+          3.305134865407835,
+          48.600000100000024,
+          7.351326909400118
+        ],
+        "dimensions_mm": [
+          6.105134965407835,
+          20.40000010000002,
+          14.702653818800236
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -4.556390333666712,
+          -31.176674501798598,
+          -31.176674501798598
+        ],
+        "maximum_mm": [
+          4.556390333666712,
+          31.176674501798598,
+          31.176674501798598
+        ],
+        "dimensions_mm": [
+          9.112780667333425,
+          62.353349003597195,
+          62.353349003597195
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "HPC5"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -2.8000000999999997,
+          27.6,
+          -7.2099552399885765
+        ],
+        "maximum_mm": [
+          3.3029345687904277,
+          47.40000010000002,
+          7.2099552399885765
+        ],
+        "dimensions_mm": [
+          6.102934668790427,
+          19.80000010000002,
+          14.419910479977153
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -4.556390333666712,
+          -30.576211920201793,
+          -30.576211920201793
+        ],
+        "maximum_mm": [
+          4.556390333666712,
+          30.576211920201793,
+          30.576211920201793
+        ],
+        "dimensions_mm": [
+          9.112780667333425,
+          61.152423840403586,
+          61.152423840403586
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "HPC6"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -2.8000000999999997,
+          27.0,
+          -7.068583570577034
+        ],
+        "maximum_mm": [
+          3.3005876360653725,
+          46.20000010000002,
+          7.068583570577034
+        ],
+        "dimensions_mm": [
+          6.100587736065372,
+          19.200000100000018,
+          14.137167141154068
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -4.556390333666712,
+          -29.975730611727098,
+          -29.975730611727098
+        ],
+        "maximum_mm": [
+          4.556390333666684,
+          29.975730611727094,
+          29.975730611727094
+        ],
+        "dimensions_mm": [
+          9.112780667333396,
+          59.95146122345419,
+          59.95146122345419
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "HPC7"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -2.8000000999999997,
+          26.400000000000002,
+          -6.927211901165495
+        ],
+        "maximum_mm": [
+          3.29808547661668,
+          45.000000100000015,
+          6.927211901165495
+        ],
+        "dimensions_mm": [
+          6.098085576616679,
+          18.600000100000013,
+          13.85442380233099
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -4.556390333666741,
+          -29.375229415158838,
+          -29.37522941515884
+        ],
+        "maximum_mm": [
+          4.556390333666712,
+          29.37522941515884,
+          29.375229415158838
+        ],
+        "dimensions_mm": [
+          9.112780667333453,
+          58.75045883031768,
+          58.75045883031768
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "HPC8"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -2.8000000999999997,
+          25.8,
+          -6.785840231753953
+        ],
+        "maximum_mm": [
+          3.295419870307693,
+          43.80000010000001,
+          6.785840231753953
+        ],
+        "dimensions_mm": [
+          6.095419970307693,
+          18.000000100000012,
+          13.571680463507906
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -4.556390333666684,
+          -28.774707071202286,
+          -28.774707071202286
+        ],
+        "maximum_mm": [
+          65.33820073163696,
+          28.774707071202283,
+          28.774707071202286
+        ],
+        "dimensions_mm": [
+          69.89459106530364,
+          57.54941414240457,
+          57.54941414240457
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "HPC9"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -3.0000001,
+          34.199999999999996,
+          -9.047786942338604
+        ],
+        "maximum_mm": [
+          3.275712366539258,
+          49.80000010000001,
+          9.047786942338604
+        ],
+        "dimensions_mm": [
+          6.275712466539257,
+          15.600000100000017,
+          18.095573884677208
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -5.400000000000034,
+          -38.38119192386096,
+          -38.38119192386096
+        ],
+        "maximum_mm": [
+          3.8999999999999773,
+          38.38119192386096,
+          38.38119192386096
+        ],
+        "dimensions_mm": [
+          9.300000000000011,
+          76.76238384772192,
+          76.76238384772192
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "HPT1"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -3.5000001,
+          36.6,
+          -9.613273619984769
+        ],
+        "maximum_mm": [
+          3.803147607995763,
+          55.20000010000002,
+          9.613273619984769
+        ],
+        "dimensions_mm": [
+          7.3031477079957625,
+          18.600000100000017,
+          19.226547239969538
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -5.0,
+          -40.78230174934751,
+          -40.78230174934751
+        ],
+        "maximum_mm": [
+          7.486123418691022,
+          40.78230174934751,
+          40.78230174934751
+        ],
+        "dimensions_mm": [
+          12.486123418691022,
+          81.56460349869502,
+          81.56460349869502
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "LPT1"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -3.5000001,
+          40.8,
+          -10.602875305865552
+        ],
+        "maximum_mm": [
+          3.805196514936216,
+          59.76000010000001,
+          10.602875305865552
+        ],
+        "dimensions_mm": [
+          7.305196614936216,
+          18.960000100000016,
+          21.205750611731105
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -7.4861234186909655,
+          -44.9839582279087,
+          -44.9839582279087
+        ],
+        "maximum_mm": [
+          7.4861234186909655,
+          44.9839582279087,
+          44.9839582279087
+        ],
+        "dimensions_mm": [
+          14.972246837381931,
+          89.9679164558174,
+          89.9679164558174
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "LPT2"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -3.5000001,
+          45.0,
+          -11.592476991746338
+        ],
+        "maximum_mm": [
+          3.807189226237949,
+          64.32000010000002,
+          11.592476991746338
+        ],
+        "dimensions_mm": [
+          7.307189326237949,
+          19.320000100000016,
+          23.184953983492676
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -7.4861234186909655,
+          -49.185331123614155,
+          -49.185331123614155
+        ],
+        "maximum_mm": [
+          7.4861234186909655,
+          49.185331123614155,
+          49.185331123614155
+        ],
+        "dimensions_mm": [
+          14.972246837381931,
+          98.37066224722831,
+          98.37066224722831
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "LPT3"
+    },
+    {
+      "hub_blade_intersection_mm3": 0.0,
+      "neighbor_blade_intersection_mm3": 0.0,
+      "outside_two_pitch_envelope_mm3": 0.0,
+      "retainer_blade_intersection_mm3": [
+        0.0,
+        0.0
+      ],
+      "nominal_root_web_mm": 1.717416724246375,
+      "blade_bounds": {
+        "minimum_mm": [
+          -3.5000001,
+          49.2,
+          -12.582078677627122
+        ],
+        "maximum_mm": [
+          3.8091254985271368,
+          68.88000010000003,
+          12.582078677627122
+        ],
+        "dimensions_mm": [
+          7.309125598527137,
+          19.68000010000003,
+          25.164157355254243
+        ]
+      },
+      "hub_bounds": {
+        "minimum_mm": [
+          -7.486123418691022,
+          -53.38648752554126,
+          -53.38648752554126
+        ],
+        "maximum_mm": [
+          4.361516727636399,
+          53.38648752554126,
+          53.38648752554126
+        ],
+        "dimensions_mm": [
+          11.847640146327421,
+          106.77297505108253,
+          106.77297505108253
+        ]
+      },
+      "physical_fit": "PENDING",
+      "powered_test": "PENDING",
+      "row": "LPT4"
+    }
+  ],
+  "unique_parts": 101,
+  "assembly_parts": 433,
+  "baseline_model": {
+    "source": "engine-parts.FCStd",
+    "parts": [
+      {
+        "object": "Part000",
+        "name": "Fan-blade",
+        "quantity": 36,
+        "role": "fan",
+        "volume_mm3": 2785.1914875353605,
+        "dimensions_mm": [
+          17.730421280178362,
+          87.00000010000004,
+          15.354188697104178
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part001",
+        "name": "Fan-disk",
+        "quantity": 1,
+        "role": "fan",
+        "volume_mm3": 52369.66546082483,
+        "dimensions_mm": [
+          19.50505575878804,
+          71.95962902386688,
+          71.95962902386688
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part002",
+        "name": "Fan-retainer",
+        "quantity": 2,
+        "role": "fan",
+        "volume_mm3": 9498.008485524557,
+        "dimensions_mm": [
+          2.4,
+          72.3,
+          72.3
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part003",
+        "name": "LPC1-blade",
+        "quantity": 12,
+        "role": "lpc",
+        "volume_mm3": 432.6547356415381,
+        "dimensions_mm": [
+          8.800000200000001,
+          34.20000010000001,
+          16.96460052938488
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part004",
+        "name": "LPC1-disk",
+        "quantity": 1,
+        "role": "lpc",
+        "volume_mm3": 28120.920609534107,
+        "dimensions_mm": [
+          12.16971895798794,
+          71.95962902386688,
+          71.95962902386688
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part005",
+        "name": "LPC1-retainer",
+        "quantity": 2,
+        "role": "lpc",
+        "volume_mm3": 6332.005657016375,
+        "dimensions_mm": [
+          1.6,
+          72.3,
+          72.3
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part006",
+        "name": "LPC2-blade",
+        "quantity": 12,
+        "role": "lpc",
+        "volume_mm3": 407.6544156237085,
+        "dimensions_mm": [
+          8.800000200000001,
+          31.20000010000001,
+          16.96460052938488
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part007",
+        "name": "LPC2-disk",
+        "quantity": 1,
+        "role": "lpc",
+        "volume_mm3": 28095.687565105876,
+        "dimensions_mm": [
+          11.73943791597587,
+          71.95962902386688,
+          71.95962902386688
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part008",
+        "name": "LPC2-retainer",
+        "quantity": 2,
+        "role": "lpc",
+        "volume_mm3": 6332.005657016375,
+        "dimensions_mm": [
+          1.6,
+          72.3,
+          72.3
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part009",
+        "name": "LPC3-blade",
+        "quantity": 12,
+        "role": "lpc",
+        "volume_mm3": 382.63861262653325,
+        "dimensions_mm": [
+          8.800000200000001,
+          28.200000100000018,
+          16.96460052938488
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part010",
+        "name": "LPC3-disk",
+        "quantity": 1,
+        "role": "lpc",
+        "volume_mm3": 28095.687565105876,
+        "dimensions_mm": [
+          11.73943791597587,
+          71.95962902386688,
+          71.95962902386688
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part011",
+        "name": "LPC3-retainer",
+        "quantity": 2,
+        "role": "lpc",
+        "volume_mm3": 6332.005657016375,
+        "dimensions_mm": [
+          1.6,
+          72.3,
+          72.3
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part012",
+        "name": "LPC4-blade",
+        "quantity": 12,
+        "role": "lpc",
+        "volume_mm3": 357.5987235841569,
+        "dimensions_mm": [
+          8.800000200000001,
+          25.20000010000001,
+          16.96460052938488
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part013",
+        "name": "LPC4-disk",
+        "quantity": 1,
+        "role": "lpc",
+        "volume_mm3": 28166.299871874584,
+        "dimensions_mm": [
+          12.943539031151616,
+          71.95962902386688,
+          71.95962902386688
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part014",
+        "name": "LPC4-retainer",
+        "quantity": 2,
+        "role": "lpc",
+        "volume_mm3": 6332.005657016375,
+        "dimensions_mm": [
+          1.6,
+          72.3,
+          72.3
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part015",
+        "name": "HPC1-blade",
+        "quantity": 12,
+        "role": "hpc",
+        "volume_mm3": 220.72390929679224,
+        "dimensions_mm": [
+          6.112641183909913,
+          22.800000100000013,
+          15.833627174092559
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part016",
+        "name": "HPC1-disk",
+        "quantity": 1,
+        "role": "hpc",
+        "volume_mm3": 13144.517491537352,
+        "dimensions_mm": [
+          9.05639033366674,
+          67.15671569441115,
+          67.15671569441116
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part017",
+        "name": "HPC1-retainer",
+        "quantity": 2,
+        "role": "hpc",
+        "volume_mm3": 5051.442225930717,
+        "dimensions_mm": [
+          1.6,
+          67.5,
+          67.5
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part018",
+        "name": "HPC2-blade",
+        "quantity": 12,
+        "role": "hpc",
+        "volume_mm3": 215.77846272365176,
+        "dimensions_mm": [
+          6.110942239113657,
+          22.200000100000025,
+          15.55088383526948
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part019",
+        "name": "HPC2-disk",
+        "quantity": 1,
+        "role": "hpc",
+        "volume_mm3": 12649.139089355544,
+        "dimensions_mm": [
+          9.112780667333396,
+          65.95592043162614,
+          65.95592043162614
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part020",
+        "name": "HPC2-retainer",
+        "quantity": 2,
+        "role": "hpc",
+        "volume_mm3": 4849.676579346564,
+        "dimensions_mm": [
+          1.6,
+          66.3,
+          66.3
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part021",
+        "name": "HPC3-blade",
+        "quantity": 12,
+        "role": "hpc",
+        "volume_mm3": 210.83184231940606,
+        "dimensions_mm": [
+          6.109130286870995,
+          21.60000010000001,
+          15.2681404964464
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part022",
+        "name": "HPC3-disk",
+        "quantity": 1,
+        "role": "hpc",
+        "volume_mm3": 12156.050462486162,
+        "dimensions_mm": [
+          9.112780667333425,
+          64.7550953879805,
+          64.7550953879805
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part023",
+        "name": "HPC3-retainer",
+        "quantity": 2,
+        "role": "hpc",
+        "volume_mm3": 4651.53004749935,
+        "dimensions_mm": [
+          1.6,
+          65.10000000000001,
+          65.10000000000001
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part024",
+        "name": "HPC4-blade",
+        "quantity": 12,
+        "role": "hpc",
+        "volume_mm3": 205.88390843010228,
+        "dimensions_mm": [
+          6.107197310574879,
+          21.00000010000002,
+          14.985397157623312
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part025",
+        "name": "HPC4-disk",
+        "quantity": 1,
+        "role": "hpc",
+        "volume_mm3": 11672.010221967088,
+        "dimensions_mm": [
+          9.112780667333425,
+          63.554238858047825,
+          63.554238858047825
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part026",
+        "name": "HPC4-retainer",
+        "quantity": 2,
+        "role": "hpc",
+        "volume_mm3": 4457.002630389069,
+        "dimensions_mm": [
+          1.6,
+          63.9,
+          63.9
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part027",
+        "name": "HPC5-blade",
+        "quantity": 12,
+        "role": "hpc",
+        "volume_mm3": 200.93450829544037,
+        "dimensions_mm": [
+          6.105134965407835,
+          20.40000010000002,
+          14.702653818800236
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part028",
+        "name": "HPC5-disk",
+        "quantity": 1,
+        "role": "hpc",
+        "volume_mm3": 11197.01840268695,
+        "dimensions_mm": [
+          9.112780667333425,
+          62.353349003597195,
+          62.353349003597195
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part029",
+        "name": "HPC5-retainer",
+        "quantity": 2,
+        "role": "hpc",
+        "volume_mm3": 4266.094328015726,
+        "dimensions_mm": [
+          1.6,
+          62.7,
+          62.7
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part030",
+        "name": "HPC6-blade",
+        "quantity": 12,
+        "role": "hpc",
+        "volume_mm3": 195.98347183403047,
+        "dimensions_mm": [
+          6.102934668790427,
+          19.80000010000002,
+          14.419910479977153
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part031",
+        "name": "HPC6-disk",
+        "quantity": 1,
+        "role": "hpc",
+        "volume_mm3": 10731.075042295772,
+        "dimensions_mm": [
+          9.112780667333425,
+          61.152423840403586,
+          61.152423840403586
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part032",
+        "name": "HPC6-retainer",
+        "quantity": 2,
+        "role": "hpc",
+        "volume_mm3": 4078.805140379315,
+        "dimensions_mm": [
+          1.6,
+          61.5,
+          61.5
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part033",
+        "name": "HPC7-blade",
+        "quantity": 12,
+        "role": "hpc",
+        "volume_mm3": 191.03061126505196,
+        "dimensions_mm": [
+          6.100587736065372,
+          19.200000100000018,
+          14.137167141154068
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part034",
+        "name": "HPC7-disk",
+        "quantity": 1,
+        "role": "hpc",
+        "volume_mm3": 10274.1801814838,
+        "dimensions_mm": [
+          9.112780667333396,
+          59.95146122345419,
+          59.95146122345419
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part035",
+        "name": "HPC7-retainer",
+        "quantity": 2,
+        "role": "hpc",
+        "volume_mm3": 3895.135067479842,
+        "dimensions_mm": [
+          1.6,
+          60.3,
+          60.3
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part036",
+        "name": "HPC8-blade",
+        "quantity": 12,
+        "role": "hpc",
+        "volume_mm3": 186.0757213063529,
+        "dimensions_mm": [
+          6.098085576616679,
+          18.600000100000013,
+          13.85442380233099
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part037",
+        "name": "HPC8-disk",
+        "quantity": 1,
+        "role": "hpc",
+        "volume_mm3": 9826.333864294795,
+        "dimensions_mm": [
+          9.112780667333453,
+          58.75045883031768,
+          58.75045883031768
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part038",
+        "name": "HPC8-retainer",
+        "quantity": 2,
+        "role": "hpc",
+        "volume_mm3": 3715.0841093173044,
+        "dimensions_mm": [
+          1.6,
+          59.1,
+          59.1
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part039",
+        "name": "HPC9-blade",
+        "quantity": 12,
+        "role": "hpc",
+        "volume_mm3": 181.11857957058908,
+        "dimensions_mm": [
+          6.095419970307693,
+          18.000000100000012,
+          13.571680463507906
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part040",
+        "name": "HPC9-disk",
+        "quantity": 1,
+        "role": "hpc",
+        "volume_mm3": 16672.448641799143,
+        "dimensions_mm": [
+          69.89459106530364,
+          57.54941414240457,
+          57.54941414240457
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part041",
+        "name": "HPC9-retainer",
+        "quantity": 2,
+        "role": "hpc",
+        "volume_mm3": 3538.6522658917,
+        "dimensions_mm": [
+          1.6,
+          57.9,
+          57.9
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part042",
+        "name": "HPT1-blade",
+        "quantity": 12,
+        "role": "hpt",
+        "volume_mm3": 202.1096624083731,
+        "dimensions_mm": [
+          6.275712466539257,
+          15.600000100000017,
+          18.095573884677208
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part043",
+        "name": "HPT1-disk",
+        "quantity": 1,
+        "role": "hpt",
+        "volume_mm3": 18945.536120284458,
+        "dimensions_mm": [
+          9.300000000000011,
+          76.76238384772192,
+          76.76238384772192
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part044",
+        "name": "HPT1-retainer",
+        "quantity": 2,
+        "role": "hpt",
+        "volume_mm3": 6795.855529133599,
+        "dimensions_mm": [
+          1.6,
+          77.1,
+          77.1
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part045",
+        "name": "LPT1-blade",
+        "quantity": 12,
+        "role": "lpt",
+        "volume_mm3": 267.9843374282255,
+        "dimensions_mm": [
+          7.3031477079957625,
+          18.600000100000017,
+          19.226547239969538
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part046",
+        "name": "LPT1-disk",
+        "quantity": 1,
+        "role": "lpt",
+        "volume_mm3": 27282.1662402873,
+        "dimensions_mm": [
+          12.486123418691022,
+          81.56460349869502,
+          81.56460349869502
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part047",
+        "name": "LPT1-retainer",
+        "quantity": 2,
+        "role": "lpt",
+        "volume_mm3": 8192.230631801192,
+        "dimensions_mm": [
+          1.6,
+          81.9,
+          81.9
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part048",
+        "name": "LPT2-blade",
+        "quantity": 12,
+        "role": "lpt",
+        "volume_mm3": 281.0194797087391,
+        "dimensions_mm": [
+          7.305196614936216,
+          18.960000100000016,
+          21.205750611731105
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part049",
+        "name": "LPT2-disk",
+        "quantity": 1,
+        "role": "lpt",
+        "volume_mm3": 33541.238032285146,
+        "dimensions_mm": [
+          14.972246837381931,
+          89.9679164558174,
+          89.9679164558174
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part050",
+        "name": "LPT2-retainer",
+        "quantity": 2,
+        "role": "lpt",
+        "volume_mm3": 10009.931008427016,
+        "dimensions_mm": [
+          1.6,
+          90.3,
+          90.3
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part051",
+        "name": "LPT3-blade",
+        "quantity": 12,
+        "role": "lpt",
+        "volume_mm3": 294.0534963179601,
+        "dimensions_mm": [
+          7.307189326237949,
+          19.320000100000016,
+          23.184953983492676
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part052",
+        "name": "LPT3-disk",
+        "quantity": 1,
+        "role": "lpt",
+        "volume_mm3": 40253.0414324528,
+        "dimensions_mm": [
+          14.972246837381931,
+          98.37066224722831,
+          98.37066224722831
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part053",
+        "name": "LPT3-retainer",
+        "quantity": 2,
+        "role": "lpt",
+        "volume_mm3": 12004.968007162679,
+        "dimensions_mm": [
+          1.6,
+          98.7,
+          98.7
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part054",
+        "name": "LPT4-blade",
+        "quantity": 12,
+        "role": "lpt",
+        "volume_mm3": 307.08637363774244,
+        "dimensions_mm": [
+          7.309125598527137,
+          19.68000010000003,
+          25.164157355254243
+        ],
+        "note": "",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part055",
+        "name": "LPT4-disk",
+        "quantity": 1,
+        "role": "lpt",
+        "volume_mm3": 47380.13029008033,
+        "dimensions_mm": [
+          11.847640146327421,
+          106.77297505108253,
+          106.77297505108253
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part056",
+        "name": "LPT4-retainer",
+        "quantity": 2,
+        "role": "lpt",
+        "volume_mm3": 14177.341628008182,
+        "dimensions_mm": [
+          1.6,
+          107.10000000000001,
+          107.10000000000001
+        ],
+        "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part057",
+        "name": "LPC1-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 3378.0730258699878,
+        "dimensions_mm": [
+          8.079494524121193,
+          123.0000002,
+          123.00000020000002
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part058",
+        "name": "LPC2-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 2304.376344067368,
+        "dimensions_mm": [
+          3.010377713579068,
+          70.16307712307692,
+          70.16307712307692
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part059",
+        "name": "LPC3-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 2247.837020930078,
+        "dimensions_mm": [
+          3.010377713579068,
+          66.39692327692308,
+          66.39692327692308
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part060",
+        "name": "LPC4-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 2191.2978905819596,
+        "dimensions_mm": [
+          3.010377713579068,
+          62.63076943076923,
+          62.63076943076929
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part061",
+        "name": "HPC1-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 1938.4638433573227,
+        "dimensions_mm": [
+          5.017685982998529,
+          57.09082053635858,
+          57.090820536358585
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part062",
+        "name": "HPC2-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 1771.8906656883162,
+        "dimensions_mm": [
+          3.010377713579068,
+          55.86764725882353,
+          55.86764725882354
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part063",
+        "name": "HPC3-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 1709.663696248015,
+        "dimensions_mm": [
+          3.010377713579069,
+          54.63823549411765,
+          54.63823549411766
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part064",
+        "name": "HPC4-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 1648.341453292597,
+        "dimensions_mm": [
+          3.010377713579068,
+          53.40882372941177,
+          53.40882372941178
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part065",
+        "name": "HPC5-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 1587.9238844253782,
+        "dimensions_mm": [
+          3.010377713579068,
+          52.179411964705885,
+          52.17941196470589
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part066",
+        "name": "HPC6-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 1528.4112787367253,
+        "dimensions_mm": [
+          3.010377713579068,
+          50.950000200000005,
+          50.95000020000001
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part067",
+        "name": "HPC7-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 1469.8036302951732,
+        "dimensions_mm": [
+          3.010377713579068,
+          49.720588435294125,
+          49.72058843529413
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part068",
+        "name": "HPC8-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 1412.100590893165,
+        "dimensions_mm": [
+          3.010377713579068,
+          48.49117667058824,
+          48.49117667058829
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part069",
+        "name": "HPC9-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 1355.3024456899138,
+        "dimensions_mm": [
+          3.010377713579068,
+          47.26176490588235,
+          47.26176490588236
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part070",
+        "name": "HPT1-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 2164.68724195898,
+        "dimensions_mm": [
+          3.010377713579068,
+          53.079588657129676,
+          53.07958865712968
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part071",
+        "name": "LPT1-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 2536.614913291288,
+        "dimensions_mm": [
+          3.010377713579068,
+          57.727307289279544,
+          57.72730728927955
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part072",
+        "name": "LPT2-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 3002.3431363489844,
+        "dimensions_mm": [
+          3.010377713579068,
+          61.16869311072048,
+          61.16869311072049
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part073",
+        "name": "LPT3-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 3521.272650440009,
+        "dimensions_mm": [
+          3.010377713579068,
+          65.20069311072047,
+          65.20069311072047
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part074",
+        "name": "LPT4-stator-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 4084.5362016716945,
+        "dimensions_mm": [
+          3.010377713579068,
+          69.23269311072048,
+          69.23269311072048
+        ],
+        "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part075",
+        "name": "FanCase-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 92710.81635666075,
+        "dimensions_mm": [
+          90.92275091454619,
+          133.0,
+          133.00000000000003
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part076",
+        "name": "Bypass-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 61286.28219667538,
+        "dimensions_mm": [
+          88.90224543866739,
+          133.03852878384092,
+          133.03852878384092
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part077",
+        "name": "LPCCase-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 21955.15578681258,
+        "dimensions_mm": [
+          52.533144972848916,
+          80.89934571610056,
+          80.89934571610057
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part078",
+        "name": "HPCCase-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 33715.86180036877,
+        "dimensions_mm": [
+          103.04578436981913,
+          66.52031158893999,
+          66.52031158894005
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part079",
+        "name": "CombustorOuter-quarter",
+        "quantity": 4,
+        "role": "combustor",
+        "volume_mm3": 18062.266268575808,
+        "dimensions_mm": [
+          58.59466180048531,
+          62.91089229887631,
+          62.91089229887633
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part080",
+        "name": "CombustorInner-quarter",
+        "quantity": 4,
+        "role": "combustor",
+        "volume_mm3": 12672.584765125259,
+        "dimensions_mm": [
+          58.59466180048531,
+          40.676920342618196,
+          40.7946152413474
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part081",
+        "name": "TurbineCase-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 35074.98987708133,
+        "dimensions_mm": [
+          90.92275091454621,
+          82.1098158585919,
+          82.10981585859192
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part082",
+        "name": "ExhaustCone-quarter",
+        "quantity": 4,
+        "role": "lpt",
+        "volume_mm3": 2924.5877407485514,
+        "dimensions_mm": [
+          22.22556133466685,
+          60.84483089865501,
+          61.0378493816403
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part083",
+        "name": "HP-rear-bearing-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 648.1648847101753,
+        "dimensions_mm": [
+          3.0,
+          55.93036010001155,
+          55.930360100011605
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part084",
+        "name": "LP-tail-bearing-quarter",
+        "quantity": 4,
+        "role": "case",
+        "volume_mm3": 779.3983478488425,
+        "dimensions_mm": [
+          3.0,
+          72.68869291072048,
+          72.68869291072055
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part085",
+        "name": "Front-display-stand",
+        "quantity": 1,
+        "role": "case",
+        "volume_mm3": 16341.374773623138,
+        "dimensions_mm": [
+          26.0,
+          185.54481938335007,
+          54.87924073777454
+        ],
+        "note": ".25mm nominal saddle clearance; M4 board-mount holes.",
+        "print_pose": "horizontal"
+      },
+      {
+        "object": "Part086",
+        "name": "Rear-display-stand",
+        "quantity": 1,
+        "role": "case",
+        "volume_mm3": 20954.37197698919,
+        "dimensions_mm": [
+          26.0,
+          100.08744974815461,
+          99.287758855619
+        ],
+        "note": ".25mm nominal saddle clearance; M4 board-mount holes.",
+        "print_pose": "horizontal"
+      },
+      {
+        "object": "Part087",
+        "name": "Driven-pulley-2-to-1",
+        "quantity": 1,
+        "role": "shaft",
+        "volume_mm3": 6200.723668116444,
+        "dimensions_mm": [
+          8.000000199999999,
+          33.600000200000004,
+          33.600000200000025
+        ],
+        "note": "16mm nominal belt pitch radius. 2.5mm M3 tap pilot; physical thread test pending.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part088",
+        "name": "Motor-pulley-4mm-D",
+        "quantity": 1,
+        "role": "shaft",
+        "volume_mm3": 1605.034812433682,
+        "dimensions_mm": [
+          8.000000199999999,
+          17.6000002,
+          17.600000200000018
+        ],
+        "note": "Reference motor shaft:4mm D. 8mm nominal belt pitch radius.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part089",
+        "name": "Motor-clamp-base",
+        "quantity": 1,
+        "role": "case",
+        "volume_mm3": 12577.56171478143,
+        "dimensions_mm": [
+          28.0,
+          52.0,
+          64.9
+        ],
+        "note": "Assumed25mm cylindrical motor housing,25.5mm cradle; measure actual motor.",
+        "print_pose": "horizontal"
+      },
+      {
+        "object": "Part090",
+        "name": "Motor-clamp-cap",
+        "quantity": 1,
+        "role": "case",
+        "volume_mm3": 2757.6602289546563,
+        "dimensions_mm": [
+          12.0,
+          46.0,
+          16.900000000000006
+        ],
+        "note": "Assumed25mm cylindrical motor housing,25.5mm cradle; measure actual motor.",
+        "print_pose": "horizontal"
+      },
+      {
+        "object": "Part091",
+        "name": "LP-shaft-front",
+        "quantity": 1,
+        "role": "shaft",
+        "volume_mm3": 9607.654368478918,
+        "dimensions_mm": [
+          202.15322683763776,
+          7.60000020009886,
+          8.0000002
+        ],
+        "note": "Display prototype. Printed shaft/coupling strength and runout unmeasured.",
+        "print_pose": "horizontal"
+      },
+      {
+        "object": "Part092",
+        "name": "LP-shaft-rear",
+        "quantity": 1,
+        "role": "shaft",
+        "volume_mm3": 9452.801292740536,
+        "dimensions_mm": [
+          194.05322673763777,
+          7.6,
+          8.0
+        ],
+        "note": "Display prototype. Printed shaft/coupling strength and runout unmeasured.",
+        "print_pose": "horizontal"
+      },
+      {
+        "object": "Part093",
+        "name": "HP-hollow-shaft",
+        "quantity": 1,
+        "role": "shaft",
+        "volume_mm3": 35416.94000342045,
+        "dimensions_mm": [
+          185.91347952557715,
+          22.0,
+          22.0
+        ],
+        "note": "",
+        "print_pose": "horizontal"
+      },
+      {
+        "object": "Part094",
+        "name": "HP-rear-locking-collar",
+        "quantity": 1,
+        "role": "shaft",
+        "volume_mm3": 569.5988919622876,
+        "dimensions_mm": [
+          4.800000200000056,
+          22.0000002,
+          22.0000002
+        ],
+        "note": "1.6mm M2 tap pilot; manual fit and thread test pending.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part095",
+        "name": "LP-tail-drive-sleeve",
+        "quantity": 1,
+        "role": "shaft",
+        "volume_mm3": 2228.64469800097,
+        "dimensions_mm": [
+          38.00348252300631,
+          12.0,
+          12.0
+        ],
+        "note": "",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part096",
+        "name": "Spinner-removable",
+        "quantity": 1,
+        "role": "fan",
+        "volume_mm3": 13400.172535369782,
+        "dimensions_mm": [
+          48.59466180048531,
+          72.00000000000001,
+          72.0
+        ],
+        "note": "Rear D-boss and three spokes; fit before fan. Cover does not retain blades.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part097",
+        "name": "root-fit-male",
+        "quantity": 1,
+        "role": "coupon",
+        "volume_mm3": 115.2,
+        "dimensions_mm": [
+          12.0,
+          3.5999999999999996,
+          3.6
+        ],
+        "note": "Calibration sample, excluded from engine assembly.",
+        "print_pose": "radial-up"
+      },
+      {
+        "object": "Part098",
+        "name": "root-fit-socket-0.3",
+        "quantity": 1,
+        "role": "coupon",
+        "volume_mm3": 876.24,
+        "dimensions_mm": [
+          12.0,
+          9.0,
+          10.0
+        ],
+        "note": "Calibration sample, excluded from engine assembly.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part099",
+        "name": "root-fit-socket-0.4",
+        "quantity": 1,
+        "role": "coupon",
+        "volume_mm3": 868.8,
+        "dimensions_mm": [
+          12.0,
+          9.0,
+          10.0
+        ],
+        "note": "Calibration sample, excluded from engine assembly.",
+        "print_pose": "axial-up"
+      },
+      {
+        "object": "Part100",
+        "name": "root-fit-socket-0.5",
+        "quantity": 1,
+        "role": "coupon",
+        "volume_mm3": 861.3599999999999,
+        "dimensions_mm": [
+          12.0,
+          9.0,
+          10.0
+        ],
+        "note": "Calibration sample, excluded from engine assembly.",
+        "print_pose": "axial-up"
+      }
+    ],
+    "manifest": {
+      "schema_version": 1,
+      "kind": "original modular FDM display kit",
+      "spec": {
+        "fan_diameter_mm": 240.0,
+        "width_clearance_mm": 0.4,
+        "axial_clearance_mm": 0.2,
+        "minimum_wall_mm": 1.6,
+        "trailing_edge_mm": 0.8,
+        "motor_max_rpm": 68.4,
+        "belt_reduction": 2.0,
+        "assumed_motor_shaft_mm": 4.0
+      },
+      "physical_fit": "PENDING",
+      "balance": "PENDING",
+      "powered_test": "PENDING",
+      "motor_mount": "PENDING \u2014 reference arrangement only",
+      "interfaces": [
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -8.0000001,
+              33.0,
+              -5.131653997410102
+            ],
+            "maximum_mm": [
+              9.730421180178363,
+              120.00000010000004,
+              10.222534699694075
+            ],
+            "dimensions_mm": [
+              17.730421280178362,
+              87.00000010000004,
+              15.354188697104178
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -9.799999999999997,
+              -35.97981451193344,
+              -35.97981451193344
+            ],
+            "maximum_mm": [
+              9.705055758788042,
+              35.97981451193344,
+              35.97981451193344
+            ],
+            "dimensions_mm": [
+              19.50505575878804,
+              71.95962902386688,
+              71.95962902386688
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "Fan"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -4.400000100000001,
+              33.0,
+              -8.48230026469244
+            ],
+            "maximum_mm": [
+              4.400000100000001,
+              67.20000010000001,
+              8.48230026469244
+            ],
+            "dimensions_mm": [
+              8.800000200000001,
+              34.20000010000001,
+              16.96460052938488
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -6.300000000000011,
+              -35.97981451193344,
+              -35.97981451193344
+            ],
+            "maximum_mm": [
+              5.869718957987928,
+              35.97981451193344,
+              35.97981451193344
+            ],
+            "dimensions_mm": [
+              12.16971895798794,
+              71.95962902386688,
+              71.95962902386688
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "LPC1"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -4.400000100000001,
+              33.0,
+              -8.48230026469244
+            ],
+            "maximum_mm": [
+              4.400000100000001,
+              64.20000010000001,
+              8.48230026469244
+            ],
+            "dimensions_mm": [
+              8.800000200000001,
+              31.20000010000001,
+              16.96460052938488
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -5.869718957987928,
+              -35.97981451193344,
+              -35.97981451193344
+            ],
+            "maximum_mm": [
+              5.869718957987942,
+              35.97981451193344,
+              35.97981451193344
+            ],
+            "dimensions_mm": [
+              11.73943791597587,
+              71.95962902386688,
+              71.95962902386688
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "LPC2"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -4.400000100000001,
+              33.0,
+              -8.48230026469244
+            ],
+            "maximum_mm": [
+              4.400000100000001,
+              61.20000010000002,
+              8.48230026469244
+            ],
+            "dimensions_mm": [
+              8.800000200000001,
+              28.200000100000018,
+              16.96460052938488
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -5.869718957987928,
+              -35.97981451193344,
+              -35.97981451193344
+            ],
+            "maximum_mm": [
+              5.869718957987942,
+              35.97981451193344,
+              35.97981451193344
+            ],
+            "dimensions_mm": [
+              11.73943791597587,
+              71.95962902386688,
+              71.95962902386688
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "LPC3"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -4.400000100000001,
+              33.0,
+              -8.48230026469244
+            ],
+            "maximum_mm": [
+              4.400000100000001,
+              58.20000010000001,
+              8.48230026469244
+            ],
+            "dimensions_mm": [
+              8.800000200000001,
+              25.20000010000001,
+              16.96460052938488
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -5.869718957987942,
+              -35.97981451193344,
+              -35.97981451193344
+            ],
+            "maximum_mm": [
+              7.073820073163674,
+              35.97981451193344,
+              35.97981451193344
+            ],
+            "dimensions_mm": [
+              12.943539031151616,
+              71.95962902386688,
+              71.95962902386688
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "LPC4"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -2.8000000999999997,
+              30.6,
+              -7.9168135870462795
+            ],
+            "maximum_mm": [
+              3.312641083909913,
+              53.400000100000014,
+              7.9168135870462795
+            ],
+            "dimensions_mm": [
+              6.112641183909913,
+              22.800000100000013,
+              15.833627174092559
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -4.5,
+              -33.578357847205574,
+              -33.57835784720558
+            ],
+            "maximum_mm": [
+              4.556390333666741,
+              33.578357847205574,
+              33.578357847205574
+            ],
+            "dimensions_mm": [
+              9.05639033366674,
+              67.15671569441115,
+              67.15671569441116
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "HPC1"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -2.8000000999999997,
+              30.0,
+              -7.77544191763474
+            ],
+            "maximum_mm": [
+              3.3109421391136578,
+              52.200000100000025,
+              7.77544191763474
+            ],
+            "dimensions_mm": [
+              6.110942239113657,
+              22.200000100000025,
+              15.55088383526948
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -4.556390333666712,
+              -32.97796021581307,
+              -32.97796021581308
+            ],
+            "maximum_mm": [
+              4.556390333666684,
+              32.97796021581307,
+              32.97796021581307
+            ],
+            "dimensions_mm": [
+              9.112780667333396,
+              65.95592043162614,
+              65.95592043162614
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "HPC2"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -2.8000000999999997,
+              29.400000000000006,
+              -7.6340702482232
+            ],
+            "maximum_mm": [
+              3.309130186870995,
+              51.000000100000015,
+              7.6340702482232
+            ],
+            "dimensions_mm": [
+              6.109130286870995,
+              21.60000010000001,
+              15.2681404964464
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -4.556390333666712,
+              -32.37754769399025,
+              -32.37754769399025
+            ],
+            "maximum_mm": [
+              4.556390333666712,
+              32.377547693990245,
+              32.37754769399025
+            ],
+            "dimensions_mm": [
+              9.112780667333425,
+              64.7550953879805,
+              64.7550953879805
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "HPC3"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -2.8000000999999997,
+              28.8,
+              -7.492698578811656
+            ],
+            "maximum_mm": [
+              3.3071972105748793,
+              49.80000010000002,
+              7.492698578811656
+            ],
+            "dimensions_mm": [
+              6.107197310574879,
+              21.00000010000002,
+              14.985397157623312
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -4.556390333666712,
+              -31.777119429023912,
+              -31.777119429023912
+            ],
+            "maximum_mm": [
+              4.556390333666712,
+              31.777119429023916,
+              31.777119429023912
+            ],
+            "dimensions_mm": [
+              9.112780667333425,
+              63.554238858047825,
+              63.554238858047825
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "HPC4"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -2.8000000999999997,
+              28.200000000000003,
+              -7.351326909400118
+            ],
+            "maximum_mm": [
+              3.305134865407835,
+              48.600000100000024,
+              7.351326909400118
+            ],
+            "dimensions_mm": [
+              6.105134965407835,
+              20.40000010000002,
+              14.702653818800236
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -4.556390333666712,
+              -31.176674501798598,
+              -31.176674501798598
+            ],
+            "maximum_mm": [
+              4.556390333666712,
+              31.176674501798598,
+              31.176674501798598
+            ],
+            "dimensions_mm": [
+              9.112780667333425,
+              62.353349003597195,
+              62.353349003597195
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "HPC5"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -2.8000000999999997,
+              27.6,
+              -7.2099552399885765
+            ],
+            "maximum_mm": [
+              3.3029345687904277,
+              47.40000010000002,
+              7.2099552399885765
+            ],
+            "dimensions_mm": [
+              6.102934668790427,
+              19.80000010000002,
+              14.419910479977153
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -4.556390333666712,
+              -30.576211920201793,
+              -30.576211920201793
+            ],
+            "maximum_mm": [
+              4.556390333666712,
+              30.576211920201793,
+              30.576211920201793
+            ],
+            "dimensions_mm": [
+              9.112780667333425,
+              61.152423840403586,
+              61.152423840403586
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "HPC6"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -2.8000000999999997,
+              27.0,
+              -7.068583570577034
+            ],
+            "maximum_mm": [
+              3.3005876360653725,
+              46.20000010000002,
+              7.068583570577034
+            ],
+            "dimensions_mm": [
+              6.100587736065372,
+              19.200000100000018,
+              14.137167141154068
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -4.556390333666712,
+              -29.975730611727098,
+              -29.975730611727098
+            ],
+            "maximum_mm": [
+              4.556390333666684,
+              29.975730611727094,
+              29.975730611727094
+            ],
+            "dimensions_mm": [
+              9.112780667333396,
+              59.95146122345419,
+              59.95146122345419
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "HPC7"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -2.8000000999999997,
+              26.400000000000002,
+              -6.927211901165495
+            ],
+            "maximum_mm": [
+              3.29808547661668,
+              45.000000100000015,
+              6.927211901165495
+            ],
+            "dimensions_mm": [
+              6.098085576616679,
+              18.600000100000013,
+              13.85442380233099
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -4.556390333666741,
+              -29.375229415158838,
+              -29.37522941515884
+            ],
+            "maximum_mm": [
+              4.556390333666712,
+              29.37522941515884,
+              29.375229415158838
+            ],
+            "dimensions_mm": [
+              9.112780667333453,
+              58.75045883031768,
+              58.75045883031768
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "HPC8"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -2.8000000999999997,
+              25.8,
+              -6.785840231753953
+            ],
+            "maximum_mm": [
+              3.295419870307693,
+              43.80000010000001,
+              6.785840231753953
+            ],
+            "dimensions_mm": [
+              6.095419970307693,
+              18.000000100000012,
+              13.571680463507906
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -4.556390333666684,
+              -28.774707071202286,
+              -28.774707071202286
+            ],
+            "maximum_mm": [
+              65.33820073163696,
+              28.774707071202283,
+              28.774707071202286
+            ],
+            "dimensions_mm": [
+              69.89459106530364,
+              57.54941414240457,
+              57.54941414240457
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "HPC9"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -3.0000001,
+              34.199999999999996,
+              -9.047786942338604
+            ],
+            "maximum_mm": [
+              3.275712366539258,
+              49.80000010000001,
+              9.047786942338604
+            ],
+            "dimensions_mm": [
+              6.275712466539257,
+              15.600000100000017,
+              18.095573884677208
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -5.400000000000034,
+              -38.38119192386096,
+              -38.38119192386096
+            ],
+            "maximum_mm": [
+              3.8999999999999773,
+              38.38119192386096,
+              38.38119192386096
+            ],
+            "dimensions_mm": [
+              9.300000000000011,
+              76.76238384772192,
+              76.76238384772192
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "HPT1"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -3.5000001,
+              36.6,
+              -9.613273619984769
+            ],
+            "maximum_mm": [
+              3.803147607995763,
+              55.20000010000002,
+              9.613273619984769
+            ],
+            "dimensions_mm": [
+              7.3031477079957625,
+              18.600000100000017,
+              19.226547239969538
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -5.0,
+              -40.78230174934751,
+              -40.78230174934751
+            ],
+            "maximum_mm": [
+              7.486123418691022,
+              40.78230174934751,
+              40.78230174934751
+            ],
+            "dimensions_mm": [
+              12.486123418691022,
+              81.56460349869502,
+              81.56460349869502
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "LPT1"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -3.5000001,
+              40.8,
+              -10.602875305865552
+            ],
+            "maximum_mm": [
+              3.805196514936216,
+              59.76000010000001,
+              10.602875305865552
+            ],
+            "dimensions_mm": [
+              7.305196614936216,
+              18.960000100000016,
+              21.205750611731105
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -7.4861234186909655,
+              -44.9839582279087,
+              -44.9839582279087
+            ],
+            "maximum_mm": [
+              7.4861234186909655,
+              44.9839582279087,
+              44.9839582279087
+            ],
+            "dimensions_mm": [
+              14.972246837381931,
+              89.9679164558174,
+              89.9679164558174
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "LPT2"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -3.5000001,
+              45.0,
+              -11.592476991746338
+            ],
+            "maximum_mm": [
+              3.807189226237949,
+              64.32000010000002,
+              11.592476991746338
+            ],
+            "dimensions_mm": [
+              7.307189326237949,
+              19.320000100000016,
+              23.184953983492676
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -7.4861234186909655,
+              -49.185331123614155,
+              -49.185331123614155
+            ],
+            "maximum_mm": [
+              7.4861234186909655,
+              49.185331123614155,
+              49.185331123614155
+            ],
+            "dimensions_mm": [
+              14.972246837381931,
+              98.37066224722831,
+              98.37066224722831
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "LPT3"
+        },
+        {
+          "hub_blade_intersection_mm3": 0.0,
+          "neighbor_blade_intersection_mm3": 0.0,
+          "outside_two_pitch_envelope_mm3": 0.0,
+          "retainer_blade_intersection_mm3": [
+            0.0,
+            0.0
+          ],
+          "nominal_root_web_mm": 1.717416724246375,
+          "blade_bounds": {
+            "minimum_mm": [
+              -3.5000001,
+              49.2,
+              -12.582078677627122
+            ],
+            "maximum_mm": [
+              3.8091254985271368,
+              68.88000010000003,
+              12.582078677627122
+            ],
+            "dimensions_mm": [
+              7.309125598527137,
+              19.68000010000003,
+              25.164157355254243
+            ]
+          },
+          "hub_bounds": {
+            "minimum_mm": [
+              -7.486123418691022,
+              -53.38648752554126,
+              -53.38648752554126
+            ],
+            "maximum_mm": [
+              4.361516727636399,
+              53.38648752554126,
+              53.38648752554126
+            ],
+            "dimensions_mm": [
+              11.847640146327421,
+              106.77297505108253,
+              106.77297505108253
+            ]
+          },
+          "physical_fit": "PENDING",
+          "powered_test": "PENDING",
+          "row": "LPT4"
+        }
+      ],
+      "parts": [
+        {
+          "object": "Part000",
+          "name": "Fan-blade",
+          "quantity": 36,
+          "role": "fan",
+          "volume_mm3": 2785.1914875353605,
+          "dimensions_mm": [
+            17.730421280178362,
+            87.00000010000004,
+            15.354188697104178
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part001",
+          "name": "Fan-disk",
+          "quantity": 1,
+          "role": "fan",
+          "volume_mm3": 52369.66546082483,
+          "dimensions_mm": [
+            19.50505575878804,
+            71.95962902386688,
+            71.95962902386688
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part002",
+          "name": "Fan-retainer",
+          "quantity": 2,
+          "role": "fan",
+          "volume_mm3": 9498.008485524557,
+          "dimensions_mm": [
+            2.4,
+            72.3,
+            72.3
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part003",
+          "name": "LPC1-blade",
+          "quantity": 12,
+          "role": "lpc",
+          "volume_mm3": 432.6547356415381,
+          "dimensions_mm": [
+            8.800000200000001,
+            34.20000010000001,
+            16.96460052938488
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part004",
+          "name": "LPC1-disk",
+          "quantity": 1,
+          "role": "lpc",
+          "volume_mm3": 28120.920609534107,
+          "dimensions_mm": [
+            12.16971895798794,
+            71.95962902386688,
+            71.95962902386688
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part005",
+          "name": "LPC1-retainer",
+          "quantity": 2,
+          "role": "lpc",
+          "volume_mm3": 6332.005657016375,
+          "dimensions_mm": [
+            1.6,
+            72.3,
+            72.3
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part006",
+          "name": "LPC2-blade",
+          "quantity": 12,
+          "role": "lpc",
+          "volume_mm3": 407.6544156237085,
+          "dimensions_mm": [
+            8.800000200000001,
+            31.20000010000001,
+            16.96460052938488
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part007",
+          "name": "LPC2-disk",
+          "quantity": 1,
+          "role": "lpc",
+          "volume_mm3": 28095.687565105876,
+          "dimensions_mm": [
+            11.73943791597587,
+            71.95962902386688,
+            71.95962902386688
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part008",
+          "name": "LPC2-retainer",
+          "quantity": 2,
+          "role": "lpc",
+          "volume_mm3": 6332.005657016375,
+          "dimensions_mm": [
+            1.6,
+            72.3,
+            72.3
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part009",
+          "name": "LPC3-blade",
+          "quantity": 12,
+          "role": "lpc",
+          "volume_mm3": 382.63861262653325,
+          "dimensions_mm": [
+            8.800000200000001,
+            28.200000100000018,
+            16.96460052938488
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part010",
+          "name": "LPC3-disk",
+          "quantity": 1,
+          "role": "lpc",
+          "volume_mm3": 28095.687565105876,
+          "dimensions_mm": [
+            11.73943791597587,
+            71.95962902386688,
+            71.95962902386688
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part011",
+          "name": "LPC3-retainer",
+          "quantity": 2,
+          "role": "lpc",
+          "volume_mm3": 6332.005657016375,
+          "dimensions_mm": [
+            1.6,
+            72.3,
+            72.3
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part012",
+          "name": "LPC4-blade",
+          "quantity": 12,
+          "role": "lpc",
+          "volume_mm3": 357.5987235841569,
+          "dimensions_mm": [
+            8.800000200000001,
+            25.20000010000001,
+            16.96460052938488
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part013",
+          "name": "LPC4-disk",
+          "quantity": 1,
+          "role": "lpc",
+          "volume_mm3": 28166.299871874584,
+          "dimensions_mm": [
+            12.943539031151616,
+            71.95962902386688,
+            71.95962902386688
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part014",
+          "name": "LPC4-retainer",
+          "quantity": 2,
+          "role": "lpc",
+          "volume_mm3": 6332.005657016375,
+          "dimensions_mm": [
+            1.6,
+            72.3,
+            72.3
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part015",
+          "name": "HPC1-blade",
+          "quantity": 12,
+          "role": "hpc",
+          "volume_mm3": 220.72390929679224,
+          "dimensions_mm": [
+            6.112641183909913,
+            22.800000100000013,
+            15.833627174092559
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part016",
+          "name": "HPC1-disk",
+          "quantity": 1,
+          "role": "hpc",
+          "volume_mm3": 13144.517491537352,
+          "dimensions_mm": [
+            9.05639033366674,
+            67.15671569441115,
+            67.15671569441116
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part017",
+          "name": "HPC1-retainer",
+          "quantity": 2,
+          "role": "hpc",
+          "volume_mm3": 5051.442225930717,
+          "dimensions_mm": [
+            1.6,
+            67.5,
+            67.5
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part018",
+          "name": "HPC2-blade",
+          "quantity": 12,
+          "role": "hpc",
+          "volume_mm3": 215.77846272365176,
+          "dimensions_mm": [
+            6.110942239113657,
+            22.200000100000025,
+            15.55088383526948
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part019",
+          "name": "HPC2-disk",
+          "quantity": 1,
+          "role": "hpc",
+          "volume_mm3": 12649.139089355544,
+          "dimensions_mm": [
+            9.112780667333396,
+            65.95592043162614,
+            65.95592043162614
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part020",
+          "name": "HPC2-retainer",
+          "quantity": 2,
+          "role": "hpc",
+          "volume_mm3": 4849.676579346564,
+          "dimensions_mm": [
+            1.6,
+            66.3,
+            66.3
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part021",
+          "name": "HPC3-blade",
+          "quantity": 12,
+          "role": "hpc",
+          "volume_mm3": 210.83184231940606,
+          "dimensions_mm": [
+            6.109130286870995,
+            21.60000010000001,
+            15.2681404964464
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part022",
+          "name": "HPC3-disk",
+          "quantity": 1,
+          "role": "hpc",
+          "volume_mm3": 12156.050462486162,
+          "dimensions_mm": [
+            9.112780667333425,
+            64.7550953879805,
+            64.7550953879805
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part023",
+          "name": "HPC3-retainer",
+          "quantity": 2,
+          "role": "hpc",
+          "volume_mm3": 4651.53004749935,
+          "dimensions_mm": [
+            1.6,
+            65.10000000000001,
+            65.10000000000001
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part024",
+          "name": "HPC4-blade",
+          "quantity": 12,
+          "role": "hpc",
+          "volume_mm3": 205.88390843010228,
+          "dimensions_mm": [
+            6.107197310574879,
+            21.00000010000002,
+            14.985397157623312
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part025",
+          "name": "HPC4-disk",
+          "quantity": 1,
+          "role": "hpc",
+          "volume_mm3": 11672.010221967088,
+          "dimensions_mm": [
+            9.112780667333425,
+            63.554238858047825,
+            63.554238858047825
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part026",
+          "name": "HPC4-retainer",
+          "quantity": 2,
+          "role": "hpc",
+          "volume_mm3": 4457.002630389069,
+          "dimensions_mm": [
+            1.6,
+            63.9,
+            63.9
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part027",
+          "name": "HPC5-blade",
+          "quantity": 12,
+          "role": "hpc",
+          "volume_mm3": 200.93450829544037,
+          "dimensions_mm": [
+            6.105134965407835,
+            20.40000010000002,
+            14.702653818800236
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part028",
+          "name": "HPC5-disk",
+          "quantity": 1,
+          "role": "hpc",
+          "volume_mm3": 11197.01840268695,
+          "dimensions_mm": [
+            9.112780667333425,
+            62.353349003597195,
+            62.353349003597195
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part029",
+          "name": "HPC5-retainer",
+          "quantity": 2,
+          "role": "hpc",
+          "volume_mm3": 4266.094328015726,
+          "dimensions_mm": [
+            1.6,
+            62.7,
+            62.7
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part030",
+          "name": "HPC6-blade",
+          "quantity": 12,
+          "role": "hpc",
+          "volume_mm3": 195.98347183403047,
+          "dimensions_mm": [
+            6.102934668790427,
+            19.80000010000002,
+            14.419910479977153
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part031",
+          "name": "HPC6-disk",
+          "quantity": 1,
+          "role": "hpc",
+          "volume_mm3": 10731.075042295772,
+          "dimensions_mm": [
+            9.112780667333425,
+            61.152423840403586,
+            61.152423840403586
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part032",
+          "name": "HPC6-retainer",
+          "quantity": 2,
+          "role": "hpc",
+          "volume_mm3": 4078.805140379315,
+          "dimensions_mm": [
+            1.6,
+            61.5,
+            61.5
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part033",
+          "name": "HPC7-blade",
+          "quantity": 12,
+          "role": "hpc",
+          "volume_mm3": 191.03061126505196,
+          "dimensions_mm": [
+            6.100587736065372,
+            19.200000100000018,
+            14.137167141154068
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part034",
+          "name": "HPC7-disk",
+          "quantity": 1,
+          "role": "hpc",
+          "volume_mm3": 10274.1801814838,
+          "dimensions_mm": [
+            9.112780667333396,
+            59.95146122345419,
+            59.95146122345419
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part035",
+          "name": "HPC7-retainer",
+          "quantity": 2,
+          "role": "hpc",
+          "volume_mm3": 3895.135067479842,
+          "dimensions_mm": [
+            1.6,
+            60.3,
+            60.3
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part036",
+          "name": "HPC8-blade",
+          "quantity": 12,
+          "role": "hpc",
+          "volume_mm3": 186.0757213063529,
+          "dimensions_mm": [
+            6.098085576616679,
+            18.600000100000013,
+            13.85442380233099
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part037",
+          "name": "HPC8-disk",
+          "quantity": 1,
+          "role": "hpc",
+          "volume_mm3": 9826.333864294795,
+          "dimensions_mm": [
+            9.112780667333453,
+            58.75045883031768,
+            58.75045883031768
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part038",
+          "name": "HPC8-retainer",
+          "quantity": 2,
+          "role": "hpc",
+          "volume_mm3": 3715.0841093173044,
+          "dimensions_mm": [
+            1.6,
+            59.1,
+            59.1
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part039",
+          "name": "HPC9-blade",
+          "quantity": 12,
+          "role": "hpc",
+          "volume_mm3": 181.11857957058908,
+          "dimensions_mm": [
+            6.095419970307693,
+            18.000000100000012,
+            13.571680463507906
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part040",
+          "name": "HPC9-disk",
+          "quantity": 1,
+          "role": "hpc",
+          "volume_mm3": 16672.448641799143,
+          "dimensions_mm": [
+            69.89459106530364,
+            57.54941414240457,
+            57.54941414240457
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part041",
+          "name": "HPC9-retainer",
+          "quantity": 2,
+          "role": "hpc",
+          "volume_mm3": 3538.6522658917,
+          "dimensions_mm": [
+            1.6,
+            57.9,
+            57.9
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part042",
+          "name": "HPT1-blade",
+          "quantity": 12,
+          "role": "hpt",
+          "volume_mm3": 202.1096624083731,
+          "dimensions_mm": [
+            6.275712466539257,
+            15.600000100000017,
+            18.095573884677208
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part043",
+          "name": "HPT1-disk",
+          "quantity": 1,
+          "role": "hpt",
+          "volume_mm3": 18945.536120284458,
+          "dimensions_mm": [
+            9.300000000000011,
+            76.76238384772192,
+            76.76238384772192
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part044",
+          "name": "HPT1-retainer",
+          "quantity": 2,
+          "role": "hpt",
+          "volume_mm3": 6795.855529133599,
+          "dimensions_mm": [
+            1.6,
+            77.1,
+            77.1
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part045",
+          "name": "LPT1-blade",
+          "quantity": 12,
+          "role": "lpt",
+          "volume_mm3": 267.9843374282255,
+          "dimensions_mm": [
+            7.3031477079957625,
+            18.600000100000017,
+            19.226547239969538
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part046",
+          "name": "LPT1-disk",
+          "quantity": 1,
+          "role": "lpt",
+          "volume_mm3": 27282.1662402873,
+          "dimensions_mm": [
+            12.486123418691022,
+            81.56460349869502,
+            81.56460349869502
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part047",
+          "name": "LPT1-retainer",
+          "quantity": 2,
+          "role": "lpt",
+          "volume_mm3": 8192.230631801192,
+          "dimensions_mm": [
+            1.6,
+            81.9,
+            81.9
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part048",
+          "name": "LPT2-blade",
+          "quantity": 12,
+          "role": "lpt",
+          "volume_mm3": 281.0194797087391,
+          "dimensions_mm": [
+            7.305196614936216,
+            18.960000100000016,
+            21.205750611731105
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part049",
+          "name": "LPT2-disk",
+          "quantity": 1,
+          "role": "lpt",
+          "volume_mm3": 33541.238032285146,
+          "dimensions_mm": [
+            14.972246837381931,
+            89.9679164558174,
+            89.9679164558174
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part050",
+          "name": "LPT2-retainer",
+          "quantity": 2,
+          "role": "lpt",
+          "volume_mm3": 10009.931008427016,
+          "dimensions_mm": [
+            1.6,
+            90.3,
+            90.3
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part051",
+          "name": "LPT3-blade",
+          "quantity": 12,
+          "role": "lpt",
+          "volume_mm3": 294.0534963179601,
+          "dimensions_mm": [
+            7.307189326237949,
+            19.320000100000016,
+            23.184953983492676
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part052",
+          "name": "LPT3-disk",
+          "quantity": 1,
+          "role": "lpt",
+          "volume_mm3": 40253.0414324528,
+          "dimensions_mm": [
+            14.972246837381931,
+            98.37066224722831,
+            98.37066224722831
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part053",
+          "name": "LPT3-retainer",
+          "quantity": 2,
+          "role": "lpt",
+          "volume_mm3": 12004.968007162679,
+          "dimensions_mm": [
+            1.6,
+            98.7,
+            98.7
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part054",
+          "name": "LPT4-blade",
+          "quantity": 12,
+          "role": "lpt",
+          "volume_mm3": 307.08637363774244,
+          "dimensions_mm": [
+            7.309125598527137,
+            19.68000010000003,
+            25.164157355254243
+          ],
+          "note": "",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part055",
+          "name": "LPT4-disk",
+          "quantity": 1,
+          "role": "lpt",
+          "volume_mm3": 47380.13029008033,
+          "dimensions_mm": [
+            11.847640146327421,
+            106.77297505108253,
+            106.77297505108253
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part056",
+          "name": "LPT4-retainer",
+          "quantity": 2,
+          "role": "lpt",
+          "volume_mm3": 14177.341628008182,
+          "dimensions_mm": [
+            1.6,
+            107.10000000000001,
+            107.10000000000001
+          ],
+          "note": "Three M3 through fasteners per disk; blades slide axially before both rings are fitted.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part057",
+          "name": "LPC1-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 3378.0730258699878,
+          "dimensions_mm": [
+            8.079494524121193,
+            123.0000002,
+            123.00000020000002
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part058",
+          "name": "LPC2-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 2304.376344067368,
+          "dimensions_mm": [
+            3.010377713579068,
+            70.16307712307692,
+            70.16307712307692
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part059",
+          "name": "LPC3-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 2247.837020930078,
+          "dimensions_mm": [
+            3.010377713579068,
+            66.39692327692308,
+            66.39692327692308
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part060",
+          "name": "LPC4-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 2191.2978905819596,
+          "dimensions_mm": [
+            3.010377713579068,
+            62.63076943076923,
+            62.63076943076929
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part061",
+          "name": "HPC1-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 1938.4638433573227,
+          "dimensions_mm": [
+            5.017685982998529,
+            57.09082053635858,
+            57.090820536358585
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part062",
+          "name": "HPC2-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 1771.8906656883162,
+          "dimensions_mm": [
+            3.010377713579068,
+            55.86764725882353,
+            55.86764725882354
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part063",
+          "name": "HPC3-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 1709.663696248015,
+          "dimensions_mm": [
+            3.010377713579069,
+            54.63823549411765,
+            54.63823549411766
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part064",
+          "name": "HPC4-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 1648.341453292597,
+          "dimensions_mm": [
+            3.010377713579068,
+            53.40882372941177,
+            53.40882372941178
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part065",
+          "name": "HPC5-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 1587.9238844253782,
+          "dimensions_mm": [
+            3.010377713579068,
+            52.179411964705885,
+            52.17941196470589
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part066",
+          "name": "HPC6-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 1528.4112787367253,
+          "dimensions_mm": [
+            3.010377713579068,
+            50.950000200000005,
+            50.95000020000001
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part067",
+          "name": "HPC7-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 1469.8036302951732,
+          "dimensions_mm": [
+            3.010377713579068,
+            49.720588435294125,
+            49.72058843529413
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part068",
+          "name": "HPC8-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 1412.100590893165,
+          "dimensions_mm": [
+            3.010377713579068,
+            48.49117667058824,
+            48.49117667058829
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part069",
+          "name": "HPC9-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 1355.3024456899138,
+          "dimensions_mm": [
+            3.010377713579068,
+            47.26176490588235,
+            47.26176490588236
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part070",
+          "name": "HPT1-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 2164.68724195898,
+          "dimensions_mm": [
+            3.010377713579068,
+            53.079588657129676,
+            53.07958865712968
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part071",
+          "name": "LPT1-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 2536.614913291288,
+          "dimensions_mm": [
+            3.010377713579068,
+            57.727307289279544,
+            57.72730728927955
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part072",
+          "name": "LPT2-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 3002.3431363489844,
+          "dimensions_mm": [
+            3.010377713579068,
+            61.16869311072048,
+            61.16869311072049
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part073",
+          "name": "LPT3-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 3521.272650440009,
+          "dimensions_mm": [
+            3.010377713579068,
+            65.20069311072047,
+            65.20069311072047
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part074",
+          "name": "LPT4-stator-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 4084.5362016716945,
+          "dimensions_mm": [
+            3.010377713579068,
+            69.23269311072048,
+            69.23269311072048
+          ],
+          "note": "Four quarters; rim seats in case groove, key at quadrant centre.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part075",
+          "name": "FanCase-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 92710.81635666075,
+          "dimensions_mm": [
+            90.92275091454619,
+            133.0,
+            133.00000000000003
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part076",
+          "name": "Bypass-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 61286.28219667538,
+          "dimensions_mm": [
+            88.90224543866739,
+            133.03852878384092,
+            133.03852878384092
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part077",
+          "name": "LPCCase-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 21955.15578681258,
+          "dimensions_mm": [
+            52.533144972848916,
+            80.89934571610056,
+            80.89934571610057
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part078",
+          "name": "HPCCase-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 33715.86180036877,
+          "dimensions_mm": [
+            103.04578436981913,
+            66.52031158893999,
+            66.52031158894005
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part079",
+          "name": "CombustorOuter-quarter",
+          "quantity": 4,
+          "role": "combustor",
+          "volume_mm3": 18062.266268575808,
+          "dimensions_mm": [
+            58.59466180048531,
+            62.91089229887631,
+            62.91089229887633
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part080",
+          "name": "CombustorInner-quarter",
+          "quantity": 4,
+          "role": "combustor",
+          "volume_mm3": 12672.584765125259,
+          "dimensions_mm": [
+            58.59466180048531,
+            40.676920342618196,
+            40.7946152413474
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part081",
+          "name": "TurbineCase-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 35074.98987708133,
+          "dimensions_mm": [
+            90.92275091454621,
+            82.1098158585919,
+            82.10981585859192
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part082",
+          "name": "ExhaustCone-quarter",
+          "quantity": 4,
+          "role": "lpt",
+          "volume_mm3": 2924.5877407485514,
+          "dimensions_mm": [
+            22.22556133466685,
+            60.84483089865501,
+            61.0378493816403
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part083",
+          "name": "HP-rear-bearing-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 648.1648847101753,
+          "dimensions_mm": [
+            3.0,
+            55.93036010001155,
+            55.930360100011605
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part084",
+          "name": "LP-tail-bearing-quarter",
+          "quantity": 4,
+          "role": "case",
+          "volume_mm3": 779.3983478488425,
+          "dimensions_mm": [
+            3.0,
+            72.68869291072048,
+            72.68869291072055
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part085",
+          "name": "Front-display-stand",
+          "quantity": 1,
+          "role": "case",
+          "volume_mm3": 16341.374773623138,
+          "dimensions_mm": [
+            26.0,
+            185.54481938335007,
+            54.87924073777454
+          ],
+          "note": ".25mm nominal saddle clearance; M4 board-mount holes.",
+          "print_pose": "horizontal"
+        },
+        {
+          "object": "Part086",
+          "name": "Rear-display-stand",
+          "quantity": 1,
+          "role": "case",
+          "volume_mm3": 20954.37197698919,
+          "dimensions_mm": [
+            26.0,
+            100.08744974815461,
+            99.287758855619
+          ],
+          "note": ".25mm nominal saddle clearance; M4 board-mount holes.",
+          "print_pose": "horizontal"
+        },
+        {
+          "object": "Part087",
+          "name": "Driven-pulley-2-to-1",
+          "quantity": 1,
+          "role": "shaft",
+          "volume_mm3": 6200.723668116444,
+          "dimensions_mm": [
+            8.000000199999999,
+            33.600000200000004,
+            33.600000200000025
+          ],
+          "note": "16mm nominal belt pitch radius. 2.5mm M3 tap pilot; physical thread test pending.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part088",
+          "name": "Motor-pulley-4mm-D",
+          "quantity": 1,
+          "role": "shaft",
+          "volume_mm3": 1605.034812433682,
+          "dimensions_mm": [
+            8.000000199999999,
+            17.6000002,
+            17.600000200000018
+          ],
+          "note": "Reference motor shaft:4mm D. 8mm nominal belt pitch radius.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part089",
+          "name": "Motor-clamp-base",
+          "quantity": 1,
+          "role": "case",
+          "volume_mm3": 12577.56171478143,
+          "dimensions_mm": [
+            28.0,
+            52.0,
+            64.9
+          ],
+          "note": "Assumed25mm cylindrical motor housing,25.5mm cradle; measure actual motor.",
+          "print_pose": "horizontal"
+        },
+        {
+          "object": "Part090",
+          "name": "Motor-clamp-cap",
+          "quantity": 1,
+          "role": "case",
+          "volume_mm3": 2757.6602289546563,
+          "dimensions_mm": [
+            12.0,
+            46.0,
+            16.900000000000006
+          ],
+          "note": "Assumed25mm cylindrical motor housing,25.5mm cradle; measure actual motor.",
+          "print_pose": "horizontal"
+        },
+        {
+          "object": "Part091",
+          "name": "LP-shaft-front",
+          "quantity": 1,
+          "role": "shaft",
+          "volume_mm3": 9607.654368478918,
+          "dimensions_mm": [
+            202.15322683763776,
+            7.60000020009886,
+            8.0000002
+          ],
+          "note": "Display prototype. Printed shaft/coupling strength and runout unmeasured.",
+          "print_pose": "horizontal"
+        },
+        {
+          "object": "Part092",
+          "name": "LP-shaft-rear",
+          "quantity": 1,
+          "role": "shaft",
+          "volume_mm3": 9452.801292740536,
+          "dimensions_mm": [
+            194.05322673763777,
+            7.6,
+            8.0
+          ],
+          "note": "Display prototype. Printed shaft/coupling strength and runout unmeasured.",
+          "print_pose": "horizontal"
+        },
+        {
+          "object": "Part093",
+          "name": "HP-hollow-shaft",
+          "quantity": 1,
+          "role": "shaft",
+          "volume_mm3": 35416.94000342045,
+          "dimensions_mm": [
+            185.91347952557715,
+            22.0,
+            22.0
+          ],
+          "note": "",
+          "print_pose": "horizontal"
+        },
+        {
+          "object": "Part094",
+          "name": "HP-rear-locking-collar",
+          "quantity": 1,
+          "role": "shaft",
+          "volume_mm3": 569.5988919622876,
+          "dimensions_mm": [
+            4.800000200000056,
+            22.0000002,
+            22.0000002
+          ],
+          "note": "1.6mm M2 tap pilot; manual fit and thread test pending.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part095",
+          "name": "LP-tail-drive-sleeve",
+          "quantity": 1,
+          "role": "shaft",
+          "volume_mm3": 2228.64469800097,
+          "dimensions_mm": [
+            38.00348252300631,
+            12.0,
+            12.0
+          ],
+          "note": "",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part096",
+          "name": "Spinner-removable",
+          "quantity": 1,
+          "role": "fan",
+          "volume_mm3": 13400.172535369782,
+          "dimensions_mm": [
+            48.59466180048531,
+            72.00000000000001,
+            72.0
+          ],
+          "note": "Rear D-boss and three spokes; fit before fan. Cover does not retain blades.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part097",
+          "name": "root-fit-male",
+          "quantity": 1,
+          "role": "coupon",
+          "volume_mm3": 115.2,
+          "dimensions_mm": [
+            12.0,
+            3.5999999999999996,
+            3.6
+          ],
+          "note": "Calibration sample, excluded from engine assembly.",
+          "print_pose": "radial-up"
+        },
+        {
+          "object": "Part098",
+          "name": "root-fit-socket-0.3",
+          "quantity": 1,
+          "role": "coupon",
+          "volume_mm3": 876.24,
+          "dimensions_mm": [
+            12.0,
+            9.0,
+            10.0
+          ],
+          "note": "Calibration sample, excluded from engine assembly.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part099",
+          "name": "root-fit-socket-0.4",
+          "quantity": 1,
+          "role": "coupon",
+          "volume_mm3": 868.8,
+          "dimensions_mm": [
+            12.0,
+            9.0,
+            10.0
+          ],
+          "note": "Calibration sample, excluded from engine assembly.",
+          "print_pose": "axial-up"
+        },
+        {
+          "object": "Part100",
+          "name": "root-fit-socket-0.5",
+          "quantity": 1,
+          "role": "coupon",
+          "volume_mm3": 861.3599999999999,
+          "dimensions_mm": [
+            12.0,
+            9.0,
+            10.0
+          ],
+          "note": "Calibration sample, excluded from engine assembly.",
+          "print_pose": "axial-up"
+        }
+      ]
+    },
+    "assembly_parts": 433
+  }
+}

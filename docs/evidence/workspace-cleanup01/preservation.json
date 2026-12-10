@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "criterion": "No retained baseline file deleted; removed disposable artifacts absent. Concurrent modifications are disclosed separately.",
+  "verified_utc": "2026-11-19T10:58:15.940643+00:00",
+  "protected_files_checked": 34862,
+  "unchanged_records": 34861,
+  "missing_retained_files": [],
+  "exact_snapshot_comparison": "CHANGED",
+  "concurrent_changes_retained": [
+    {
+      "before": {
+        "path": "src/aeroworkbench/adapters/freecad/terminal_panel.py",
+        "mode": 420,
+        "mtime_ns": 1795063195764611452,
+        "bytes": 8666,
+        "kind": "file",
+        "sha256": "e964e3a8bf0dee80bc6db3a5a85579bbe4b2869a51ce0d36f697dd20d7ccdd21"
+      },
+      "current": {
+        "path": "src/aeroworkbench/adapters/freecad/terminal_panel.py",
+        "mode": 420,
+        "mtime_ns": 1795085431806625462,
+        "bytes": 7917,
+        "kind": "file",
+        "sha256": "675c71f5aa7ecb313b822f72d4c96438701f8c9bdf85ee3fc5e7c0cd7294dda7"
+      },
+      "action": "Current file retained; cleanup performed no source mutation. Concurrent change during task; author not inferred."
+    }
+  ],
+  "removed_entries_remaining": [],
+  "initial_exact_snapshot_pass": {
+    "verified_utc": "2026-11-19T10:50:09.744933+00:00",
+    "unchanged_records": 34862,
+    "source": "Observed initial verification tool result before the concurrent source edit."
+  },
+  "intermediate_verification": "preservation-after-tests.json"
+}

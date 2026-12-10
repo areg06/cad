@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "planned_utc": "2026-11-19T10:48:23.953696+00:00",
+  "authorization": "User requested examination, organization and deletion of all unused workspace files.",
+  "groups": [
+    {
+      "path": ".DS_Store",
+      "reason": "Finder metadata",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 10244,
+      "inventory_sha256": "b10570d17f037872b8585a1c2578d94965e72818daa2d9b82b5c624c1400780e"
+    },
+    {
+      "path": ".ruff_cache",
+      "reason": "regenerable development cache",
+      "files": 30,
+      "symlinks": 0,
+      "bytes": 23622,
+      "inventory_sha256": "fc8542d75d88df76f3e9f23c25167eabf2d692fa66f452fa337a8fca7963e1c4"
+    },
+    {
+      "path": "docs/.DS_Store",
+      "reason": "Finder metadata",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 6148,
+      "inventory_sha256": "10f819f2713a077996794bcd5c045b01826f3f2cad17c81e721ceaad34878c9f"
+    },
+    {
+      "path": "integrations/mcp/__pycache__",
+      "reason": "regenerable project bytecode cache",
+      "files": 2,
+      "symlinks": 0,
+      "bytes": 20369,
+      "inventory_sha256": "23c0ff9707cda8f2ea367ed86ea6138bd90000e2aa20ef8ccc6eab55ab737683"
+    },
+    {
+      "path": "scripts/__pycache__",
+      "reason": "regenerable project bytecode cache",
+      "files": 7,
+      "symlinks": 0,
+      "bytes": 181302,
+      "inventory_sha256": "4cd9dc98d83271d16033c451752303e207de16d58645f048b73922eac6990a42"
+    },
+    {
+      "path": "src/.DS_Store",
+      "reason": "Finder metadata",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 6148,
+      "inventory_sha256": "74c472949b7251b281db2dbd748853cae9cb58df5e308a786bf39c3571209172"
+    },
+    {
+      "path": "src/aeroworkbench/__pycache__",
+      "reason": "regenerable project bytecode cache",
+      "files": 2,
+      "symlinks": 0,
+      "bytes": 567,
+      "inventory_sha256": "6a381b968c14b1d781fc6fe21b608d7c4a037f0393b4903735b6c8898e55f2db"
+    },
+    {
+      "path": "src/aeroworkbench/adapters/__pycache__",
+      "reason": "regenerable project bytecode cache",
+      "files": 57,
+      "symlinks": 0,
+      "bytes": 857247,
+      "inventory_sha256": "a08dcee6dbf22f08917190101f288c044a62a29a93b217d87017703a6270e164"
+    },
+    {
+      "path": "src/aeroworkbench/adapters/codex/__pycache__",
+      "reason": "regenerable project bytecode cache",
+      "files": 9,
+      "symlinks": 0,
+      "bytes": 55058,
+      "inventory_sha256": "05fcc3b87845c42898b9ef6bcf4718b03b8e65188f68a7d41f574eaebb9e0e24"
+    },
+    {
+      "path": "src/aeroworkbench/adapters/freecad/__pycache__",
+      "reason": "regenerable project bytecode cache",
+      "files": 65,
+      "symlinks": 0,
+      "bytes": 1026605,
+      "inventory_sha256": "e3800fff6f31a50f206d6b5afc8cad1d7abaacd3ea3de85f84be9150856193b4"
+    },
+    {
+      "path": "src/aeroworkbench/commands/__pycache__",
+      "reason": "regenerable project bytecode cache",
+      "files": 12,
+      "symlinks": 0,
+      "bytes": 66257,
+      "inventory_sha256": "a1780f95ba3e18e3361d04d5fa61b6cda8f7513066e37d074efe978c078cfaa0"
+    },
+    {
+      "path": "src/aeroworkbench/domain/__pycache__",
+      "reason": "regenerable project bytecode cache",
+      "files": 48,
+      "symlinks": 0,
+      "bytes": 509340,
+      "inventory_sha256": "8281bf00e1359f3dacc39eb303692f3df8dd7d9f042429cf63fc35859b3bba80"
+    },
+    {
+      "path": "src/aeroworkbench/workers/__pycache__",
+      "reason": "regenerable project bytecode cache",
+      "files": 18,
+      "symlinks": 0,
+      "bytes": 255159,
+      "inventory_sha256": "892e04a7bacc6d61f3edf68dddfcdabbdd05e8cd9d9a0dfe488dd7fd2b4286c4"
+    },
+    {
+      "path": "tests/.DS_Store",
+      "reason": "Finder metadata",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 6148,
+      "inventory_sha256": "9c5e2b35d5232972d9e22b4e73fe16f7d3ea921c1bec7e4413e35a78a794daeb"
+    },
+    {
+      "path": "tests/__pycache__",
+      "reason": "regenerable project bytecode cache",
+      "files": 47,
+      "symlinks": 0,
+      "bytes": 618562,
+      "inventory_sha256": "6022c5ec1057ce9e972b988f80a7ecef877aeb014982cf58c9cb960336c2c8f1"
+    },
+    {
+      "path": "tmp/.DS_Store",
+      "reason": "Finder metadata",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 10244,
+      "inventory_sha256": "f9e8e65971d95d4dd093cbb0bf9d827e50c4017f4b65e255c9d30f5ea3ee7768"
+    },
+    {
+      "path": "tmp/dependencies/FreeCAD_1.1.4-macOS-arm64-py311.dmg",
+      "reason": "installed application installer",
+      "retained": "~/Applications/FreeCAD.app",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 649760538,
+      "inventory_sha256": "073c10638f76881f638f7c6e8a4b6248592c538a67d1441d371ab6cd1055df88"
+    },
+    {
+      "path": "tmp/dependencies/FreeCAD_weekly-2026.11.11-macOS15-arm64.dmg",
+      "reason": "installed application installer",
+      "retained": "~/Applications/FreeCAD-weekly-2026.11.11.app",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 600789675,
+      "inventory_sha256": "9cb0369f955eb72652a383f0194f91e44edd67b8a7f82e3f88770b71beb10425"
+    },
+    {
+      "path": "tmp/matplotlib/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "163089ee2a15ba082aaaeaf253efab24404f2525ecfda511e087dd884343431c"
+    },
+    {
+      "path": "tmp/prompt17/native-build",
+      "reason": "completed terminal compiler outputs; installed runtime retained",
+      "retained": ".deps/terminal-native/libawb_terminal.dylib",
+      "files": 137,
+      "symlinks": 0,
+      "bytes": 21425968,
+      "inventory_sha256": "cbfe6b361e23a46587fed186c431c31dd697828989b3be18e25c5373e307a439"
+    },
+    {
+      "path": "tmp/prompt17/pyside6_qtermwidget-0.6.6.11.2-cp313-cp313-macosx_11_0_arm64.whl",
+      "reason": "superseded terminal wheel download; native runtime retained",
+      "retained": ".deps/terminal-native/libawb_terminal.dylib",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 334759,
+      "inventory_sha256": "83bd2b1a08c717cc8c0e8aa91701a7581d59679259b6afab774ea6f5022fbe74"
+    },
+    {
+      "path": "tmp/prompt17/qt-sdk",
+      "reason": "obsolete build-only SDK; runtime links host Qt",
+      "retained": ".deps/terminal-native/libawb_terminal.dylib",
+      "files": 10749,
+      "symlinks": 144,
+      "bytes": 275688592,
+      "inventory_sha256": "c5c1e5eb395be19990f9e19b299fe7ee862ed39de0c0b8cea34dad539b121467"
+    },
+    {
+      "path": "tmp/prompt17/qt6-main-6.11.3-pl5321h5e99df6_1.conda",
+      "reason": "obsolete build-only SDK archive; pinned rebuild source retained",
+      "retained": ".deps/terminal-native/manifest.json",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 47836329,
+      "inventory_sha256": "d59d359ce9242187df48d1650941493894bca2f0f1fd75de979eab770aa33b9e"
+    },
+    {
+      "path": "tmp/prompt17/wheel",
+      "reason": "superseded terminal wheel spike; native runtime retained",
+      "retained": ".deps/terminal-native/libawb_terminal.dylib",
+      "files": 47,
+      "symlinks": 0,
+      "bytes": 1043664,
+      "inventory_sha256": "d7f403f0d4e630177df00f26fd370ccd4b306175da74c88671fcc509271b3f16"
+    },
+    {
+      "path": "tmp/prompt20/PrusaSlicer-2.9.7.dmg",
+      "reason": "installed application installer",
+      "retained": "~/Applications/PrusaSlicer-2.9.7.app",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 142446004,
+      "inventory_sha256": "019e4b117c97c165f38e64a6ecb98ba93fc6c54f9da31d69e8001d455cfc3f95"
+    },
+    {
+      "path": "tmp/prompt21/blender-4.5.16-macos-arm64.dmg",
+      "reason": "installed application installer",
+      "retained": "~/Applications/Blender-4.5.16.app",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 311568732,
+      "inventory_sha256": "216116ea492ba7a421bcccd9da2ade8104251d35585cf8492e42e114dd400e4a"
+    },
+    {
+      "path": "tmp/prompt24/matplotlib/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "e61ea1f41899636a383f064c5013aeadc310ddddb7deb8357f590fda503a9ba5"
+    },
+    {
+      "path": "tmp/prompt25/OpenVSP-3.56.0-macos-15-ARM64-Python3.13.zip",
+      "reason": "extracted installed dependency archive",
+      "retained": ".deps/OpenVSP-3.56.0-MacOS",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 94650803,
+      "inventory_sha256": "13622bc769b038e3f2e3ab79281f4cd82ec53bdc4f6d7d9e14ae51e297b54cc8"
+    },
+    {
+      "path": "tmp/prompt25/matplotlib/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "9833e39725e0c384b5b527e8cd80c3b2511ad2e56142bbbe587c6fa7045b0b00"
+    },
+    {
+      "path": "tmp/prompt26/mpl/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "a365e2fdcefe6223e3d4c7db777748d3eaa5cb5a0f00d6e1981df6b1573e9dde"
+    },
+    {
+      "path": "tmp/prompt28/mpl/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "8f4145395ca3b0fedef965eba16a40bb3c8f8c37fce1bf206e4d0e860281c7f4"
+    },
+    {
+      "path": "tmp/prompt29/runtime/SU2_v8.6.0_macos64.zip",
+      "reason": "extracted dependency archive; native default retained",
+      "retained": ".deps/su2-8.6.0-macos64-official",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 22575435,
+      "inventory_sha256": "f73e18546d73e899bfd867babf6c62020b1a9805fc1bb386bec0b1fcea3b547d"
+    },
+    {
+      "path": "tmp/prompt30/runtime/gmsh-4.15.2-MacOSARM-sdk.tgz",
+      "reason": "extracted installed dependency archive",
+      "retained": ".deps/gmsh-4.15.2-macosarm-sdk/gmsh-4.15.2-MacOSARM-sdk",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 36272979,
+      "inventory_sha256": "d3ab25542d2737b59676d0352bad922b06bbddf54899d3e4901d31ca69df543a"
+    },
+    {
+      "path": "tmp/prompt31/channel-plots-01-control/mpl-cache/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "cea54e766e20dd3b90139bc6a69dba04bf6979581afc260977f84021de86832c"
+    },
+    {
+      "path": "tmp/prompt31/channel-plots-02-control/mpl-cache/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "ff9fce68b749adb42cb0feadb10083c6d84de9486c2d79c7af134dd3b74e8de4"
+    },
+    {
+      "path": "tmp/prompt31/m6-convergence-comparison-01-mplcache/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "0c37fcfa935c5959cd541d8cdc4ab25536b6cdcd1c0e3f57005ddce84df0aa7e"
+    },
+    {
+      "path": "tmp/prompt31/m6-regression-comparison-01-mplcache/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "cd5e160f9739e22febf86959510a8e5cc91b4d953a7f80b63b5a90e9e21f2aae"
+    },
+    {
+      "path": "tmp/prompt32/beam-plot-control-01/mpl-cache/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "ad9cf0c80dd3428ea4f30546a67fae37b38cf582fec75b23ad44143ab248f5a2"
+    },
+    {
+      "path": "tmp/prompt35/plots-01/pressure_right/matplotlib-cache/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "467390b8b0288f90f36bf6d93a265b958ca8c553ad47d95c4ebd036d627ec195"
+    },
+    {
+      "path": "tmp/prompt35/plots-02/pressure_right/matplotlib-cache/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "94d4a600e1ce930ba3444e4c1f59934eb3717ea8d24c7256fe0eed2dfa1e4f9e"
+    },
+    {
+      "path": "tmp/prompt35/plots-02/sectional_mirror_full/matplotlib-cache/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "c5c6c9880626e06e2caca992f085c74fbf6452f69805f246b8e3311fb051c431"
+    },
+    {
+      "path": "tmp/prompt35/plots-02/sectional_right/matplotlib-cache/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "8bb78f62982c0a05b968e7b0666003af3c1c16ef8205e97d3ca9f1b3e9a35d1e"
+    },
+    {
+      "path": "tmp/prompt35/plots-03/sectional_mirror_full/matplotlib-cache/fontlist-v3.11.0.json",
+      "reason": "regenerable Matplotlib font cache",
+      "files": 1,
+      "symlinks": 0,
+      "bytes": 290596,
+      "inventory_sha256": "75a6f9f6d1c3efd338a36fea4545244e330943e2104e757014f07f4843e0e163"
+    }
+  ],
+  "completed_utc": "2026-11-19T10:48:48.996278+00:00",
+  "status": "PASS",
+  "removed_files": 11259,
+  "removed_symlinks": 144,
+  "removed_bytes": 2212405438,
+  "preservation_baseline_files": 34862,
+  "ledger": "removed-files.csv.gz",
+  "retained": [
+    "all source and existing Git changes",
+    "all CAD models and earlier revisions",
+    "all unique reports, acceptance inputs and failure evidence",
+    "vendor-cache quarantines and recovery backups",
+    ".deps installed runtimes",
+    ".venv, .venv-mcp and .venv-vsp",
+    ".aeroworkbench running-host state"
+  ],
+  "verification": {
+    "preservation": "preservation.json",
+    "navigation": "navigation.json",
+    "portable_tests": "portable-tests.json",
+    "initial_sandbox_attempt": "portable-tests-sandbox.json"
+  },
+  "documentation_appends": {
+    "docs/progress.md": {
+      "existing_bytes_preserved": true,
+      "previous_content_sha256": "e47e7a93c764362da474acc093a47f0e3efb06eb24c273dc3456698eb94a06b7",
+      "appended_bytes": 4150
+    },
+    "docs/decisions.md": {
+      "existing_bytes_preserved": true,
+      "previous_content_sha256": "0249defe5afa8673c88184fdf66167f8a39d0a94deef47d721328837bf899b1b",
+      "appended_bytes": 1813
+    }
+  },
+  "running_session_observation": {
+    "type": "read-only lsof",
+    "host_pid": 33019,
+    "retained_terminal_library_mapped": true,
+    "terminal_codex_pid": 33175,
+    "codex_cwd": "projects/coursework-variant1/print-kit-v2",
+    "no_restart_or_input_performed": true
+  },
+  "post_verification_cache_cleanup": {
+    "files": 188,
+    "bytes": 2535333,
+    "reason": "Regenerable caches appeared again during the verification interval. No attribution to a particular process.",
+    "ledger": "regenerated-caches.csv.gz",
+    "completed_utc": "2026-11-19T10:57:40.714763+00:00"
+  },
+  "final_verification_utc": "2026-11-19T10:58:15.940643+00:00",
+  "concurrent_changes_retained": [
+    "src/aeroworkbench/adapters/freecad/terminal_panel.py"
+  ]
+}

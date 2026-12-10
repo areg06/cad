@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "pid": 58637,
+  "phase": "revise",
+  "physical_fit": "PENDING",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "parts": 780,
+  "designs": 138,
+  "joints": 170,
+  "printed_connectors": 340,
+  "groups": {
+    "lp": 220,
+    "hp": 218,
+    "fixed": 342
+  },
+  "native_file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/native-09/All-Plastic-accepted-assembly.FCStd",
+  "native_sha256": "044ae9afcf4a0daa582fe8414491d7535967cad97dc0739760e68f3573d33210",
+  "library_file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/native-09/All-Plastic-parts.FCStd",
+  "manifest_file": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/all-plastic-v3/evidence/native-09/print-set.json",
+  "change": "Keeper tab relief, spinner head clearance and tapered cradle clearance; unchanged placements",
+  "unchanged_master_shapes": 127,
+  "unchanged_link_placements": 780,
+  "strict_subset_proofs": [
+    {
+      "name": "Keeper6",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 0.0
+    },
+    {
+      "name": "Keeper6-fit--0.1",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": -1.4210854715202004e-14
+    },
+    {
+      "name": "Keeper6-fit-+0.1",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 0.0
+    },
+    {
+      "name": "Front-display-stand",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 508.7222952611919
+    },
+    {
+      "name": "Rear-display-stand",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 254.323754220939
+    },
+    {
+      "name": "Spinner-removable",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 0.8893508728815505
+    },
+    {
+      "name": "Front-display-strap-A",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 611.1579160450801
+    },
+    {
+      "name": "Front-display-strap-B",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 611.1065873644857
+    },
+    {
+      "name": "Rear-display-strap-A",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 329.627820684359
+    },
+    {
+      "name": "Rear-display-strap-B",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 351.352543298457
+    },
+    {
+      "name": "Spinner-boss-fit",
+      "new_outside_original_mm3": 0.0,
+      "removed_volume_mm3": 0.8198477811047269
+    }
+  ],
+  "previous_candidate_sha256": "c987a5c84618b8372021c709b78afbcc9350c3e012ab9d5beb223de432f0b553",
+  "metal_hardware_required": 0,
+  "native_link_instances": 780,
+  "internal_print_definitions": 138
+}

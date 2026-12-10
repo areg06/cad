@@ -1,0 +1,213 @@
+{
+  "status": "PASS",
+  "pid": 59039,
+  "phase": "validate",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "model_sha256": "a699be1aa6283b82f79bd9da6cf3555562e14da6e2aeafaeee6a50181bd138ae",
+  "checks": {
+    "kind": "actual native BRep/API checks",
+    "parts": 17,
+    "pairs": [
+      {
+        "a": "Shaft1",
+        "b": "G1_Input_37_RH",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft1",
+        "b": "Bearing1_36306",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft1",
+        "b": "Bearing2_36306",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft1",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft1",
+        "b": "InternalCarrier_PRELIMINARY",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "G2_Intermediate_156_LH",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "G3_Intermediate_33_Spur",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "Bearing3_36307",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "Bearing4_36307",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft2",
+        "b": "HousingTop",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "G4_Output_127_Spur",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "Bearing5_309",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "Bearing6_309",
+        "method": "coaxial cylindrical bore containment",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "HousingTop",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Shaft3",
+        "b": "InternalCarrier_PRELIMINARY",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "G1_Input_37_RH",
+        "b": "HousingMain",
+        "method": "native bounds contained in constructed cavity",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "G2_Intermediate_156_LH",
+        "b": "HousingMain",
+        "method": "native bounds contained in constructed cavity",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "G3_Intermediate_33_Spur",
+        "b": "HousingMain",
+        "method": "native bounds contained in constructed cavity",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "G4_Output_127_Spur",
+        "b": "HousingMain",
+        "method": "native bounds contained in constructed cavity",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing1_36306",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing2_36306",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing2_36306",
+        "b": "InternalCarrier_PRELIMINARY",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing3_36307",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing4_36307",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing4_36307",
+        "b": "HousingTop",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing5_309",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing5_309",
+        "b": "InternalCarrier_PRELIMINARY",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing6_309",
+        "b": "HousingMain",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "Bearing6_309",
+        "b": "HousingTop",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "HousingMain",
+        "b": "HousingTop",
+        "common_mm3": 0.0
+      },
+      {
+        "a": "HousingMain",
+        "b": "InternalCarrier_PRELIMINARY",
+        "common_mm3": 0.0
+      }
+    ],
+    "static_collisions": [],
+    "center_distances_mm": [
+      200.0,
+      200.0
+    ],
+    "shaft_gap_mm": 5.0,
+    "gear_tip_radial_clearance_mm": [
+      126.4080310880829,
+      5.5,
+      125.40803108808291,
+      5.5
+    ],
+    "bearing_alignment": "PASS",
+    "status": "PASS",
+    "gear_mesh_interference": "Separate contact phase required"
+  }
+}

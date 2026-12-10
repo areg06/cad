@@ -1,0 +1,165 @@
+"""Actual GUI/Coin/timer and fresh-process persistence checks for kit motion."""
+import json
+import math
+import os
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCAD as App
+
+root=Path(os.environ['AWB_SOURCE_ROOT'])
+sys.path.insert(0,str(root/'src'))
+work=Path(os.environ['AWB_WORK_DIR'])
+phase=os.environ['AWB_PHASE']
+if App.GuiUp:(work/'host.pid').write_text(str(os.getpid()))
+report={'status':'FAIL','phase':phase,'pid':os.getpid(),'kind':'native GUI API; visual CUA separate; no physics'}
+
+
+def stage(name):
+    with (work/'stage.txt').open('a') as out:out.write(name+'\n')
+
+
+def placements(doc):
+    return {o.Name:list(o.Placement.toMatrix().A) for o in doc.Objects if hasattr(o,'Placement')}
+
+
+def finish(error=None):
+    if error:report['error']=error
+    else:report['status']='PASS'
+    (work/(phase+'-result.json')).write_text(json.dumps(report,indent=2)+'\n')
+    for name in list(App.listDocuments()):App.closeDocument(name)
+    if App.GuiUp:
+        from PySide import QtCore
+        QtCore.QCoreApplication.quit()
+
+
+if not App.GuiUp:
+    try:
+        baseline=json.loads((work/'baseline-model.json').read_text())
+        doc=App.openDocument(str(work/'motion-save.FCStd'))
+        actual=placements(doc);expected=baseline['placements']
+        assert actual.keys()==expected.keys()
+        largest=0.
+        for name,values in actual.items():
+            for i,(a,b) in enumerate(zip(values,expected[name])):
+                delta=abs(a-b);largest=max(largest,delta)
+                assert delta<=(1e-6 if i in (3,7,11) else 1e-10),(name,i,a,b)
+        report['largest_matrix_delta']=largest
+        assert doc.AeroPrintManifest.ManifestJSON==baseline['manifest']
+        assert len(doc.PrintableEngine.PhysicalParts)==433
+        report['restored_placements']=len(baseline['placements'])
+        report['restored_parts']=433
+        finish()
+    except Exception:finish(traceback.format_exc())
+else:
+    import FreeCADGui as Gui
+    from PySide import QtCore
+
+    def start():
+        global doc,w,before,manifest,lp_start
+        try:
+            from collections import Counter
+            from pivy import coin
+            from aeroworkbench.adapters.freecad.workbench import register_workbench
+            from aeroworkbench.adapters.freecad.workspace import show_workspace,current_workspace
+            from aeroworkbench.adapters.freecad.workspace_document import open_document,save_document
+            from aeroworkbench.domain.engine_motion import LP,HP,MOTOR,FIXED
+            register_workbench();Gui.activateWorkbench('AeroWorkbench');show_workspace()
+            stage('opening_model')
+            doc=open_document(root/'projects/cfm56-5b/print-kit/engine-assembly.FCStd')
+            stage('model_opened')
+            w=current_workspace();w.refresh()
+            stage('workspace_refreshed')
+            before=placements(doc);manifest=doc.AeroPrintManifest.ManifestJSON
+            motion=w.motion_controls.motion
+            groups=Counter(motion.group(o) for o in motion.parts)
+            assert groups=={LP:164,HP:152,MOTOR:1,FIXED:116},groups
+            stage('first_motion')
+            motion.turn(LP,90)
+            stage('first_motion_attached')
+            assert len(motion.attachments)==317 and len(motion.nodes)==3
+            def transformed(node,point):
+                action=coin.SoGetMatrixAction(coin.SbViewportRegion(100,100))
+                action.apply(node)
+                return tuple(action.getMatrix().multVecMatrix(coin.SbVec3f(*point)).getValue())
+            def close(actual,expected):
+                assert all(abs(a-b)<1e-5 for a,b in zip(actual,expected)),(actual,expected)
+            close(transformed(motion.nodes[LP],(0,10,0)),(0,0,10))
+            close(transformed(motion.nodes[MOTOR],(0,-60,-80)),(0,-60,-80))
+            close(transformed(motion.nodes[MOTOR],(0,-50,-80)),(0,-70,-80))
+            motion.turn(HP,45)
+            assert motion.state.lp==90 and motion.state.motor==180 and motion.state.hp==45
+            motion.turn(MOTOR,60)
+            assert motion.state.lp==120 and motion.state.motor==240 and motion.state.hp==45
+            held=[(r,n)for r,n in motion.attachments]
+            unique=list(motion.nodes.values())
+            for n in unique:n.ref()
+            motion.reset()
+            assert all(r.findChild(n)<0 for r,n in held)
+            for n in unique:n.unref()
+            def choose(print_part):
+                obj=next(o for o in doc.PrintableEngine.PhysicalParts if o.PrintPart==print_part)
+                Gui.Selection.clearSelection();Gui.Selection.addSelection(obj);w.refresh()
+                return obj
+            report['groups']=dict(groups)
+            report['shared_transform_and_motor_pivot']='PASS'
+            fan=choose('Fan-blade')
+            c=w.motion_controls
+            c.angle.setValue(45)
+            assert c.motion.state.lp==45 and c.motion.state.motor==90
+            assert placements(doc)==before
+            report['manual_linked_turn']='PASS'
+            stage('timer_start')
+            c.start.click()
+            assert c.playing and c.timer.isActive()
+            lp_start=c.motion.state.lp
+            QtCore.QTimer.singleShot(350,after_animation)
+        except Exception:finish(traceback.format_exc())
+
+    def after_animation():
+        try:
+            stage('timer_finished')
+            from aeroworkbench.domain.engine_motion import LP,HP,MOTOR,FIXED
+            from aeroworkbench.adapters.freecad.workspace_document import save_document
+            c=w.motion_controls
+            assert c.playing and 0<(c.motion.state.lp-lp_start)%360<30
+            c.start.click();assert not c.playing and not c.timer.isActive()
+            report['timer_animation_pause']='PASS'
+            def choose(part):
+                obj=next(o for o in doc.PrintableEngine.PhysicalParts if o.PrintPart==part)
+                Gui.Selection.clearSelection();Gui.Selection.addSelection(obj);w.refresh()
+                return obj
+            choose('HPC1-blade');lp=c.motion.state.lp;motor=c.motion.state.motor
+            c.angle.setValue(90)
+            assert c.motion.state.hp==90 and c.motion.state.lp==lp and c.motion.state.motor==motor
+            choose('Motor-pulley-4mm-D');old=c.motion.state
+            delta=180-c.last_angle;c.angle.setValue(180)
+            assert math.isclose(c.motion.state.lp,(old.lp+delta/2)%360,abs_tol=1e-8)
+            assert c.motion.state.hp==90
+            choose('FanCase-quarter');assert c.driver==FIXED and not c.start.isEnabled()
+            c.connected.setChecked(False);c.axis.setCurrentIndex(1);c.angle.setValue(30)
+            assert len(c.motion.attachments)==1 and c.motion.inspection_angle==30
+            assert c.motion.inspection_axis==1
+            choose('Fan-blade');c.angle.setValue(60)
+            assert len(c.motion.attachments)==1 and c.motion.inspection_angle==60
+            c.axis.setCurrentIndex(2);assert c.motion.inspection_angle==0
+            report['independent_hp_motor_backdrive_fixed_case_and_single_part']='PASS'
+            c.connected.setChecked(True)
+            w.toggle_exploded();assert w.exploded_view.active and not c.motion.attachments
+            c.toggle();assert not w.exploded_view.active and c.playing
+            c.pause()
+            assert placements(doc)==before and doc.AeroPrintManifest.ManifestJSON==manifest
+            stage('saving')
+            save_document(doc,work/'motion-save.FCStd')
+            stage('saved')
+            assert placements(doc)==before and doc.AeroPrintManifest.ManifestJSON==manifest
+            (work/'baseline-model.json').write_text(json.dumps({'placements':before,'manifest':manifest},indent=2)+'\n')
+            report['save_while_preview_active']='PASS'
+            c.reset();assert not c.motion.attachments and placements(doc)==before
+            report['placements_unchanged']=len(before)
+            report['reset_and_exploded_interlock']='PASS'
+            finish()
+        except Exception:finish(traceback.format_exc())
+
+    QtCore.QTimer.singleShot(500,start)

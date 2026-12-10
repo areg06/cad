@@ -30,10 +30,20 @@ def _reference_budget():
 def document_kind(doc):
     if doc is None:
         return "empty"
+    if (
+        doc.getObject("AeroDeskEngine") is not None
+        or doc.getObject("AeroPrivateJetKit") is not None
+        or doc.getObject("AeroInstituteKit") is not None
+    ):
+        return "printkit"
     if doc.getObject("AeroProject") is not None:
         return "project"
     if doc.getObject("AeroAssembly") is not None:
         return "assembly"
+    if doc.getObject("AeroPrintManifest") is not None:
+        return "printkit"
+    if doc.getObject("CourseworkMechanism") is not None:
+        return "mechanism"
     p = doc.getObject("Parameters")
     if p is not None and all(
         hasattr(p, name)
@@ -60,6 +70,10 @@ def components(doc):
     kind = document_kind(doc)
     if kind == "reference":
         objects = doc.Parameters.PhysicalParts
+    elif kind == "printkit" and doc.getObject("PrintableEngine") is not None:
+        objects = [doc.PrintableEngine]
+    elif kind == "mechanism":
+        objects = doc.CourseworkMechanism.Group
     elif kind == "assembly":
         objects = doc.AeroAssembly.Instances
     elif kind == "project":
@@ -70,20 +84,83 @@ def components(doc):
         ]
     else:
         objects = [
-            o
-            for o in doc.Objects
-            if hasattr(o, "Shape") and not o.InList and not o.Shape.isNull()
+            o for o in doc.Objects if not o.InList and _native_geometry(o) is not None
         ]
-    return tuple(
-        ComponentItem(
-            o.Name,
-            o.Label,
-            getattr(o, "ModelRole", "parts"),
-            bool(o.ViewObject.Visibility) if o.ViewObject else True,
+    result = []
+    for obj in objects:
+        parts = engine_parts(obj)
+        visible = bool(obj.ViewObject.Visibility) if obj.ViewObject else True
+        result.append(
+            ComponentItem(
+                obj.Name,
+                obj.Label,
+                "engine" if parts else getattr(obj, "ModelRole", "parts"),
+                visible or any(p.ViewObject.Visibility for p in parts),
+            )
         )
-        for o in objects
-        if o.Name
+        result.extend(
+            ComponentItem(
+                p.Name,
+                p.Label,
+                getattr(p, "ModelRole", "parts"),
+                visible or bool(p.ViewObject.Visibility),
+                obj.Name,
+            )
+            for p in parts
+        )
+    return tuple(result)
+
+
+def engine_parts(obj):
+    from .engine_print_kit import PrintableEngineProxy
+    from .engine_schematic import EngineProxy
+
+    return (
+        tuple(obj.PhysicalParts)
+        if isinstance(getattr(obj, "Proxy", None), (EngineProxy, PrintableEngineProxy))
+        else ()
     )
+
+
+def engine_owner(doc, obj):
+    for root in doc.Objects:
+        parts = engine_parts(root)
+        if parts and (obj == root or obj in parts):
+            return root
+    return None
+
+
+def prepare_part_selection(doc, obj):
+    """Use the existing native parts for picking; never duplicate geometry."""
+    owner = engine_owner(doc, obj)
+    if owner is not None and obj != owner and owner.ViewObject.Visibility:
+        owner.ViewObject.Visibility = False
+        for part in engine_parts(owner):
+            part.ViewObject.Visibility = True
+
+
+def set_component_visibility(doc, obj, visible):
+    owner = engine_owner(doc, obj)
+    if owner == obj:
+        obj.ViewObject.Visibility = False
+        for part in engine_parts(obj):
+            part.ViewObject.Visibility = bool(visible)
+    elif owner is not None:
+        prepare_part_selection(doc, obj)
+        obj.ViewObject.Visibility = bool(visible)
+    else:
+        obj.ViewObject.Visibility = bool(visible)
+
+
+def isolate_components(doc, names):
+    items = components(doc)
+    selected = set(names)
+    for item in items:
+        if item.parent_name is None:
+            set_component_visibility(doc, doc.getObject(item.name), False)
+    for item in items:
+        if item.name in selected:
+            set_component_visibility(doc, doc.getObject(item.name), True)
 
 
 def read_dimensions(doc):
@@ -213,6 +290,18 @@ def open_document(path):
     else:
         with native_command():
             doc = App.openDocument(str(path))
+            if doc.getObject("PrintableEngine") is not None:
+                from zipfile import ZipFile
+
+                from .engine_print_kit import initialise_print_view
+                from .engine_schematic import ensure_engine_view
+
+                with ZipFile(path) as archive:
+                    has_view = "GuiDocument.xml" in archive.namelist()
+                if App.GuiUp and not has_view:
+                    initialise_print_view(doc)
+                else:
+                    ensure_engine_view(doc.PrintableEngine, preserve_visibility=True)
             if document_kind(doc) == "reference":
                 doc.UndoMode = 1
             return doc
@@ -221,12 +310,24 @@ def open_document(path):
     return App.ActiveDocument
 
 
+def _native_geometry(obj):
+    shape = getattr(obj, "Shape", None)
+    if shape is not None and not shape.isNull():
+        return shape
+    mesh = getattr(obj, "Mesh", None)
+    return mesh if mesh is not None and mesh.CountFacets > 0 else None
+
+
 def selection_dimensions(objects):
-    if len(objects) != 1 or not hasattr(objects[0], "Shape"):
+    if len(objects) != 1:
         return None
-    shape = objects[0].Shape
-    if shape.isNull():
+    geometry = _native_geometry(objects[0])
+    if geometry is None:
         return None
-    box = shape.BoundBox
+    box = (
+        geometry.optimalBoundingBox(False, False)
+        if hasattr(geometry, "optimalBoundingBox")
+        else geometry.BoundBox
+    )
     values = (box.XLength, box.YLength, box.ZLength)
     return values if all(math.isfinite(v) for v in values) else None

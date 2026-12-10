@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "pid": 10929,
+  "captures": [
+    {
+      "label": "normal",
+      "visible": true,
+      "display_mode": "Flat Lines",
+      "shape_solids": 183,
+      "in_list": [],
+      "camera": "#Inventor V2.1 ascii\n\n\nOrthographicCamera {\n  viewportMapping ADJUST_CAMERA\n  position 1460.5056 -0.46292114 1955.4995\n  orientation 0 0 1  3.1415927\n  nearDistance 1034.0099\n  farDistance 2877.9036\n  aspectRatio 1\n  focalDistance 1955.0366\n  height 3910.0732\n\n}\n",
+      "view_properties": [
+        "AngularDeflection",
+        "BoundingBox",
+        "Deviation",
+        "DisplayMode",
+        "DrawStyle",
+        "Lighting",
+        "LineColor",
+        "LineColorArray",
+        "LineMaterial",
+        "LineWidth",
+        "OnTopWhenSelected",
+        "PointColor",
+        "PointColorArray",
+        "PointMaterial",
+        "PointSize",
+        "Proxy",
+        "Selectable",
+        "SelectionStyle",
+        "ShapeAppearance",
+        "ShowInTree",
+        "ShowPlacement",
+        "TransformOrigin",
+        "Transparency",
+        "Visibility"
+      ],
+      "object_bbox_empty": false,
+      "object_bbox": "<pivy.coin.SbBox3f; proxy of <Swig Object of type 'SbBox3f *' at 0x1273a8cb0> >",
+      "object_root_children": 5,
+      "scene_bbox_empty": false,
+      "scene_bbox": "<pivy.coin.SbBox3f; proxy of <Swig Object of type 'SbBox3f *' at 0x14c46a8b0> >",
+      "scene_root_children": 2
+    },
+    {
+      "label": "native-proxy",
+      "visible": true,
+      "display_mode": "Flat Lines",
+      "shape_solids": 183,
+      "in_list": [],
+      "camera": "#Inventor V2.1 ascii\n\n\nOrthographicCamera {\n  viewportMapping ADJUST_CAMERA\n  position 1460.5056 -0.46292114 1955.4995\n  orientation 0 0 1  3.1415927\n  nearDistance 1034.0099\n  farDistance 2877.9036\n  aspectRatio 1\n  focalDistance 1955.0366\n  height 3910.0732\n\n}\n",
+      "view_properties": [
+        "AngularDeflection",
+        "BoundingBox",
+        "Deviation",
+        "DisplayMode",
+        "DrawStyle",
+        "Lighting",
+        "LineColor",
+        "LineColorArray",
+        "LineMaterial",
+        "LineWidth",
+        "OnTopWhenSelected",
+        "PointColor",
+        "PointColorArray",
+        "PointMaterial",
+        "PointSize",
+        "Proxy",
+        "Selectable",
+        "SelectionStyle",
+        "ShapeAppearance",
+        "ShowInTree",
+        "ShowPlacement",
+        "TransformOrigin",
+        "Transparency",
+        "Visibility"
+      ],
+      "object_bbox_empty": false,
+      "object_bbox": "<pivy.coin.SbBox3f; proxy of <Swig Object of type 'SbBox3f *' at 0x126c399b0> >",
+      "object_root_children": 5,
+      "scene_bbox_empty": false,
+      "scene_bbox": "<pivy.coin.SbBox3f; proxy of <Swig Object of type 'SbBox3f *' at 0x14c832ab0> >",
+      "scene_root_children": 2
+    }
+  ],
+  "admission": [
+    {
+      "elapsed": 0.7760624999991705,
+      "pressure": 1
+    }
+  ],
+  "created": {
+    "document_session_id": "8fa14ac6-d22e-4fe6-b5d4-2c4db142c42f",
+    "host_main_thread": true,
+    "host_gui_up": true,
+    "transaction_id": "8323a6a4-75a1-4753-a923-f444540292a4",
+    "command": "create_engine_schematic",
+    "status": "ok",
+    "data": {
+      "project_id": "03e2d1a6-42f0-49a5-be6e-6f00a0ac9dd3",
+      "previous_revision": {
+        "id": "e7d92258-12a0-4ccd-a573-ac4c9094429e",
+        "number": 0
+      },
+      "revision": {
+        "id": "de921a3f-0b9e-402c-a2d0-dc18325577a8",
+        "number": 1
+      },
+      "created": [
+        "50f8a43a-fe9e-4f70-91da-e18eeb137fcc"
+      ],
+      "edited": [],
+      "deleted": [],
+      "source_transaction_id": null
+    },
+    "error": null,
+    "summary": "1 created; revision 1",
+    "view_updated": true
+  },
+  "model_before_style": "{\n  \"analyses\": [],\n  \"frames\": {\n    \"aircraft\": \"aircraft_frd\",\n    \"cad\": \"cad_flu\"\n  },\n  \"geometry\": {\n    \"components\": [\n      {\n        \"id\": \"50f8a43a-fe9e-4f70-91da-e18eeb137fcc\",\n        \"kind\": \"recipe\",\n        \"name\": \"A320ceo CFM56-5B \\u00b7 schematic\",\n        \"parameters\": {\n          \"fan_diameter_mm\": 1734.82,\n          \"length_mm\": 2921.011235955056,\n          \"shell_sweep_deg\": 270.0\n        },\n        \"recipe_type\": \"cfm56_5b\"\n      }\n    ],\n    \"id\": \"de921a3f-0b9e-402c-a2d0-dc18325577a8\",\n    \"number\": 1\n  },\n  \"id\": \"03e2d1a6-42f0-49a5-be6e-6f00a0ac9dd3\",\n  \"name\": \"EngineViewProbe\",\n  \"schema_version\": 2,\n  \"units\": {\n    \"angle\": \"deg\",\n    \"length\": \"mm\"\n  },\n  \"view\": {\n    \"display_mode\": \"shaded\",\n    \"zoom\": 1.0\n  }\n}\n"
+}

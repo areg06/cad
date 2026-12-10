@@ -25,9 +25,20 @@ def main():
         "model",
         nargs="?",
         type=Path,
-        default=ROOT / "projects/cfm56-7b/model/CFM56-7B-cutaway.FCStd",
+    )
+    parser.add_argument(
+        "--empty", action="store_true", help="Open the workspace without a model"
+    )
+    parser.add_argument(
+        "--airflow",
+        action="store_true",
+        help="Open a modular engine in its intake/aerodynamics view",
     )
     args = parser.parse_args()
+    if args.empty and args.model is not None:
+        parser.error("Choose a model path or --empty")
+    if args.airflow and (args.empty or args.model is None):
+        parser.error("Choose a modular engine model with --airflow")
     if not APP.is_dir():
         raise ValueError("The verified FreeCAD weekly2026.11.11 host is required")
     commands = subprocess.check_output(
@@ -41,8 +52,12 @@ def main():
         subprocess.run(["/usr/bin/open", "-a", str(APP)], check=True)
         print("FreeCAD is already open; switch to AeroWorkbench in its workbench menu.")
         return
-    if memory_pressure_flag() != 1:
-        raise ValueError("Close unused applications before opening the CAD workspace")
+    pressure = memory_pressure_flag()
+    if pressure != 1 and not (args.model is None and pressure == 2):
+        raise ValueError(
+            "Model startup needs normal memory pressure. "
+            "Use --empty to open just the workspace at elevated pressure."
+        )
     profile = ROOT / ".aeroworkbench/workspace"
     profile.mkdir(parents=True, exist_ok=True)
     data = profile / "user-data"
@@ -66,7 +81,10 @@ def main():
             "FREECAD_USER_HOME": str(profile / "home"),
             "AWB_SOURCE_ROOT": str(ROOT),
             "AWB_WORKSPACE_PROFILE": str(profile),
-            "AWB_OPEN_MODEL": str(args.model.expanduser().resolve()),
+            "AWB_OPEN_MODEL": str(args.model.expanduser().resolve())
+            if args.model
+            else "",
+            "AWB_START_AIRFLOW": "1" if args.airflow else "0",
             "AWB_TERMINAL_DIRECTORY": str(ROOT / ".deps/terminal-native"),
             "AWB_MCP_PYTHON": str(ROOT / ".venv-mcp/bin/python"),
             "PATH": str(Path.home() / ".local/bin") + ":/usr/bin:/bin:/usr/sbin:/sbin",
@@ -88,7 +106,7 @@ def main():
         env=env,
         check=True,
     )
-    print("AeroWorkbench opened. Projects are saved only through your Save action.")
+    print("AeroWorkbench workspace opened. Use File to open or save a model.")
 
 
 if __name__ == "__main__":

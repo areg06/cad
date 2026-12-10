@@ -2037,3 +2037,1167 @@ domain validation and elided component labels with full tooltips/accessibility
 names. These latest presentation corrections require fresh native verification;
 never promote them from implementation/Ruff to an observed visual pass. Preserve
 all intermediate failures/resource blocks and the accepted0.2.2 release.
+
+## 2026-11-17 - Resume UI01 while preserving the user's open applications
+
+The post-restart user instruction is to resume. Actual native memory readings
+remain warning2, including the final preflight. The user explicitly chooses
+"Keep my current applications open". Leave applications running and retain
+normal1 admission; this response is not authorization to relax the existing
+resource policy. No native launch, profile change or vendor cleanup occurred.
+
+Accept the independent502-test developer rerun, static checks, reproducible
+201file package and private installation inventory as their respective portable/
+filesystem evidence. Keep the initial sandbox-denied12-error run alongside the
+passing unrestricted rerun. A strict vendor check outside the sandbox passes;
+do not infer bundle modification from the earlier sandbox-only signature error.
+Source, original preferences/release and engine preservation checks pass.
+
+UI01 is currently BLOCKED at native admission, with final visual/launcher
+acceptance unrun. The0.3.0 package remains provisional. Terra's app inventory
+does not prove desktop unlock; obtain actual visual evidence when admission is
+possible. Continue from the new pinned plan/evidence without repeating completed
+portable checks unless source changes justify it. No numbered43 exists.
+
+## 2026-11-18 - Open the actual redesigned workspace for manual use
+
+The user's report of no UI change identifies an incorrect handoff: opening plain
+FreeCAD showed its Start page. Use the dedicated workspace launcher and verify
+the visible custom chrome before claiming the redesign is open.
+
+Add explicit --empty startup for the user's manual interface request. Permit
+actual pressure1/2 only in that mode, with no model autoload or automated
+regression; refuse critical/unknown. Keep normal1 for default-engine startup and
+all automated model/regression gates. This is a prospective, bounded manual UI
+policy and does not relabel prior blocked tests. Leave other applications open.
+
+After closed-host proof, preserve exactly the244 codesign-listed unsealed regular
+generated caches with source/membership/hash/mode checks, leaving the signed
+manifest exact. Their creator is UNKNOWN. Preserve the current global preferences
+from the user's plain-app session rather than overwrite them with a historical
+baseline. The dedicated launch verifies unchanged global preferences and a
+visibly redesigned empty workspace under Terra. Keep the host open for the user;
+defer any postclosure bundle audit until it is actually closed.
+
+Accept only empty launcher/chrome observation here. Model-context fields, geometry,
+history and full UI01 release acceptance remain unrun for the latest source.
+Update final packaging only after those separate gates; do not reuse the older
+candidate as the final0.3artifact. No numbered43 exists.
+
+## 2026-11-18 - Demonstrate the real assistant response to the A320 request
+
+Use CFM56-5B as the bounded A320ceo schematic example under delegated engine-choice
+scope. Do not relabel the earlier7B as an A320 engine. EASA's2599.7mm length is
+between specified flanges; derived model overall/master dimensions are estimates.
+Record that the fan-diameter brochure was accessible on Ceros, while its original
+manufacturer PDF URL currently returns404. New code/math is prepared separately
+with native build unrun at actual pressure2.
+
+The user's clarification prioritizes an actual UI prompt/send demonstration.
+Use Terra, the existing connected app and blank prompt; preserve the unsaved wing
+the user created meanwhile. Submit the request and let real tool results govern
+the outcome. Actual assistant inspects revision1 and declines the unsupported
+engine construction; no mutation tool is observed. Accept prompt/response flow
+only. No engine CAD is created by prose or by merely writing a separate builder.
+
+The assistant's advertised modeling contract remains wing-oriented. A new typed
+engine command, resource-admitted native acceptance, persisted clone checks and
+actual UI tool invocation are required for an engine-generation claim. Do not
+bypass the memory/model guard, create an unrelated sample as a turbine substitute,
+attach user design files, or discard the current unsaved document to stage a demo.
+
+## 2026-11-18 - Preserve exact limits of the visible wing demonstration
+
+Use an explicit supported wing example after the user repeats the request to see
+the app work. The live assistant increases span1000→1100mm with actual measured
+dimensions and an observed native transaction; accept that edit only. Keep the
+planned exact Undo as a separate required outcome.
+
+The actual Undo encounters the existing decline-only MCP elicitation branch.
+Decline rather than grant an unsupported form or change approval policy. This
+is an application capability limit, not a successful Undo or an automatic-review
+rejection. A manual history action may restore our exact edit only if the same
+current document/revision/last transaction is verified first.
+
+The view changes to zero components before that verification, and subsequent
+read-only inspection detects active user input. Stop UI actions, preserve the
+unsaved document and record the current span as UNVERIFIED. Do not infer who
+changed it, claim the wing restored, undo earlier user work or create replacement
+geometry. Record the full reversible demonstration FAIL despite the successful
+edit. Keep this separate from A320 generation, which remains unimplemented.
+
+## 2026-11-18 - Implement a managed CFM56-5B recipe and real form responses
+
+The user explicitly expects engine generation and authorizes free work with no
+unsaved CAD to preserve. Use the existing extensible schema2 recipe catalog for
+a bounded CFM56-5B schematic, keeping typed geometry and bridge commands host-
+independent. Native Sketcher/Part/Link dependencies belong to the FreeCAD adapter.
+A compound wrapper provides one stable managed object with183component solids;
+cloning rebuilds an independent graph rather than sharing mutable controls.
+Retain the common transactional mutation, persistence, cancellation and normal1
+engine-resource gate. Do not infer production geometry from public stage counts.
+
+Start the default launcher with a blank managed project so Assistant can accept
+the first modeling prompt. Add explicit engine tools and parameter fields to the
+actual MCP contract; writing separate project scripts is insufficient. Use
+version0.3.1 for the new capability; accepted0.2.2 bytes/tag remain exact.
+
+Implement bounded flat MCP form responses against the pinned0.169 schemas and
+current primary MCP specification: explicit inputs/click, no automatic default
+consent, stale-turn refusal, no persistent/session grants, URL or nested-form
+handling. Preserve normal permissions/authentication rather than change policy
+to make Undo pass. Typed protocol fixtures are distinct from live user approval.
+
+Native03 supplies real model/clone/history/rollback/reopen/STEP evidence. GUI01
+supplies actual prompt/tool execution but no visual engine acceptance. Preserve
+the blank viewport and monitor's actual warning2/SIGTERM; do not blame a crash or
+the user for CG errors after owned termination. Isolate view rendering through
+an explicitly labeled API probe, fix the adapter, and repeat the actual interface
+workflow before marking the feature accepted. Broad free-work authorization
+allows discarding these generated task documents; other applications stay open.
+
+
+## 2026-11-18 - Resume the saved live demonstration without idle app termination
+
+GUI03 establishes actual prompt-driven creation and independent cloning with
+visible axonometric geometry, both183solid validation results and a saved native
+file. The all-interval test monitor terminates the owned app on warning2 after
+Save As, before edit. Preserve this as a partial run, not an uninterrupted
+normal1 UI gate. Native03 already supplies the separately labelled normal1
+automated model/clone/history/persistence acceptance.
+
+For the user-directed continuation, reopen the saved generated model rather than
+rebuild. Prospectively use a manual demonstration monitor: sample pressure/RSS,
+require normal1 at each modeling admission, keep the native engine admission
+and one-heavy-job constraints, refuse critical/unknown or1GiB RSS, and bound
+agent control to600s. Warning2 during idle assistant/UI work pauses new model
+requests while leaving the user's requested window open. This is not a relaxed
+normal1 regression-suite pass; retain and label both stopped all-interval runs.
+A native operation that begins at warning2 is still refused. Record any sampled
+warning during work instead of claiming continuous normal pressure.
+
+The GUI03 save used macOS's native File→Save As, which writes only `.FCStd`.
+Its zip and managed ProjectJSON are intact, but no manifest exists. Use the
+AeroWorkbench **header File→Save as** on a fresh path to invoke the managed
+SaveProject service and write the linked manifest before edit/Undo. Do not claim
+the native menu wrote a managed pair. Other applications stay open.
+
+
+## 2026-11-18 - Respect the observed locked-desktop boundary
+
+Fresh CUA inventory/reset cannot bind the reopened weekly window. A read-only
+IORegistry observation establishes both console/CGSSession screen lock flags.
+This explains the capture failures; do not call them a launcher defect, mutate
+startup as a workaround, or use an alternate UI automation technology. Ask the
+user to unlock, then resume the existing saved model. Keep the application open
+and its native model intact. Actual live edit and one-time MCP form acceptance
+remain unrun, separate from the native03 history pass and portable form fixtures.
+
+
+## 2026-11-18 - Compare restored native geometry independently of OCCT check state
+
+The immutable live-demo clone reproduces a cache-flag mismatch before rendering;
+cleaned/no-mesh copies retain it. Keep all solid/ownership/section/pattern/volume
+validation. If kernel identity and raw BRep equality both fail, re-read FreeCAD's
+V1 BRep through OCCT and compare the complete resulting BRep. V1 resets Checked
+state while retaining geometry, topology, orientation and placement. Refuse
+unsupported export formats rather than use a volume-only equivalence. Positive
+restored-cache checks and a displaced native-root negative are required.
+
+Installed OCCT8.0.1 primary writer/reader:
+https://github.com/Open-Cascade-SAS/OCCT/blob/V8_0_1/src/ModelingData/TKBRep/TopTools/TopTools_ShapeSet.cxx
+FreeCAD installed-commit export implementation:
+https://github.com/FreeCAD/FreeCAD/blob/e140bd89c38a1822d5584348355489cb5515e33a/src/Mod/Part/App/TopoShape.cpp
+Installed bindings are exercised by the native probe; copied pinned source and
+TopShape.pyi from prompt34 provide API details. This is host-adapter behavior.
+
+Anchor workspace popup menus to their buttons and open asynchronously. AX
+activation need not move the cursor, and subsequent computer-use actions must
+not wait for a blocking menu call to return. Retain the popup until dismissal
+and close it when leaving the workspace. Verify actual File→SaveAs through CUA.
+
+
+## 2026-11-18 - Expose physical engine parts without splitting managed ownership
+
+The user expects selectable parts in Components. Retain each engine as one
+managed transactional recipe with183existing physical features; expose those
+features beneath an expandable engine row and section groups. Keep parent
+paths during search and report root/part counts separately. No new geometry or
+shared clone controls are introduced.
+
+For part selection/visibility/isolate, render the existing physical features
+instead of drawing a coincident compound. Keep these changes in view providers,
+never ProjectJSON or geometry revisions. Preserve physical view state on native
+restore/update, and hide construction/result duplicates. Parent visibility
+controls the entire engine. Native tree expansion uses claimChildren, verified
+against the installed-commit ViewProviderFeaturePython implementation; installed
+FreeCAD27.1.0dev/PySide6.11.3 remain the integration target. Individual native
+parts are not new stable command IDs; whole-engine parameters still use the
+managed engine root and existing public tool contract.
+
+
+## 2026-11-18 - Add a transient exploded display after parts acceptance
+
+User explicitly requests a button to spread parts and reassemble. Keep this a
+viewport operation: compute separated bounds from native millimeter geometry,
+install Coin translations ahead of each existing part view, and remove them for
+Reassemble/document switch/workbench exit. Do not modify native CAD Placement,
+recipe data, assembly joints or transaction history to stage an exploded image.
+Fit the scene after toggling. The original model remains the source for editing
+and digital exports. No manufacturing/operating validity is added.
+
+Use deterministic outward rays and analytic forbidden-distance intervals to
+separate axis-aligned part bounds by a modest default gap. Bound512parts and
+validate finite positive bounds; no worker/meshing pipeline or duplicate native
+objects are required. Pivy0.6.11 APIs are read from the installed FreeCAD bundle
+Mod/pivy/coin.py: SoTranslation.translation, SoGroup insertChild/findChild/
+removeChild and SoBase ref/unref. Actual native appearance and reversibility
+require separate Terra evidence; pure box-layout tests are not that evidence.
+
+The actual assistant edit/Undo form has now passed. Set generic parameter and
+Undo RPC defaults to30s after the measured10s timeout/recovery, retaining the
+existing maximum30s boundary and all stale/unknown-outcome checks.
+
+
+## 2026-11-18 - Replace schematic-only geometry with an original printable kit
+
+The user explicitly requires mechanical assembly and selects modular FDM defaults
+and slow geared powered display≤60RPM. Treat the previous schematic/exploded
+display as separate preserved work. Begin with a real blade-root/disk-slot and
+retainer interface, then apply validated interfaces across the modular kit.
+Published CFM facts do not supply production contours or tolerances. New blade
+sections are original NACA-inspired curves with print-adapted thickness/shank,
+not copied OEM airfoils. Prototype root webs and slot geometry must be checked
+in native CAD, then calibrated by physical coupons.
+
+Use240mm fan and quarter casing segments for the labelled220mm FDM volume;
+choose an external nominal2:1belt reduction. A public Pololu25D reference has
+4mm Dshaft/57RPM nominal (typical±20%); this informs an editable mount/pulley
+assumption, not detected hardware, guaranteed speed or a purchase. Verify actual
+physical RPM/retention/balance before powered use; no physical tests are passed
+by CAD validation. Keep all machine/printer commands outside current work.
+
+Primary references read: GKN's public CFM56-5B fan-blade/disk sheets, Prusa's
+Modeling with3Dprinting in mind (clearance calibration), official Pololu3255/4887
+specifications, and installed-commit FreeCAD BSplineCurve.pyi interpolate API.
+The old CFM ground-equipment PDF URL now returns404 and is not a verified source
+for detailed attachment geometry. FAA full handbook is too large for the web
+fetch; no unread page is cited as inspected.
+
+## 2026-11-18 - Complete original modular display-kit layout and drive assumptions
+
+Keep the managed full-size schematic unchanged; create a derived immutable print
+snapshot with a distinct PrintableEngineProxy and AeroPrintManifest. Expose its
+433physical native features through the existing Components/Exploded view UI.
+Recognize print snapshots separately so opening one does not show an empty-model
+hint. A console-written file gets initial colors and an open first quadrant when
+opened through AeroWorkbench; an existing GuiDocument preserves saved view state.
+
+Default19rotor rows retain the1/4/9/1/4 architecture and36fan blades; other rows
+use12original printable blades each. Dovetail/fir-tree-inspired roots have real
+matching slots and separate bolted retainers. Integral cylindrical disk sleeves
+pass through enlarged retainer bores and locate stages against stationary faces
+with0.2mm nominal end gaps. A front shoulder and removable M2-pilot rear collar
+locate the hollow HP shaft. The LP tail sleeve connects its rear thrust frame
+to the driven pulley. Bearings/journals, threads and printed split shaft remain
+prototypes; a prepared continuous metal8mm D LP spindle is the intended option
+for validated powered work. No printed-shaft strength rating is established.
+
+Move the print-adapted LPT rows3mm downstream and turbine/cone joint to.945body
+length to make room for the HP rear collar and stationary support. The inner
+combustor liner has two radial support spokes per quarter with matching shell
+holes. Core front support bosses align to the LPC front flange. Exhaust-cone
+front spokes bolt to the turbine flange. Use tapered saddles in clear bays,
+not over the stator reinforcement collars. These are original display geometry,
+not revisions to any published CFM dimensions.
+
+Use a separate25.5mm motor cradle/cap for an assumed25mm housing and4mm Dshaft.
+External belt pitch radii16/8mm,100mm centre distance, parallel X axes and matched
+groove plane implement the delegated nominal2:1arrangement. Motor/controller,
+round belt, speed/overspeed response and motor housing are not observed hardware.
+Supply unthreaded2.5mm M3 and1.6mm M2 tap pilots with physical retention checks
+pending. Readme includes assembly order, coupon sequence and a provisional
+hardware schedule. No procurement or manufacturing is performed.
+
+On this8GB machine, replace all-instance brute-force smooth-blade commons with
+conservative radial envelopes, validated rotational repeats and rigid-rotation
+common caching; preserve exact common checks for unproven candidate pairs.
+Record each category and the1e-5mm³ criterion. Digital static clearance, manifold
+mesh checks, physical fit and powered acceptance are separate evidence types.
+
+## 2026-11-18 - Explicit kinematic preview with reversible viewport state
+
+User asks for animation and rotating one part to see what follows. Encode actual
+kit membership in a host-independent motion model, never infer motion from a
+broad role such as lpt/shaft: stators and bearing frames have overlapping name
+prefixes but remain stationary. LP and HP phases are independent; bidirectional
+open-belt coupling connects motor and LP at the manifest's reduction ratio.
+Track their wrapped phases separately so fractional ratios and motor full turns
+do not lose LP phase. Selecting a stationary part locks connected motion.
+
+Offer a separate single-part inspection mode with connections released and
+X/Y/Z axes through the selected native bounds centre. Returning between linked
+and inspection modes resets the preview. This makes the mode change explicit
+without writing invalid CAD placements. Automatic playback and the angle control
+use the same state update; Pause retains pose and Reset removes all transforms.
+Do not present this as a solver for torque, contact, clearance or physical safety.
+
+Share one referenced Coin SoTransform across each connected group's view roots
+and update only three fields per frame. Motor centre isY=-60,Z=-80mm in the
+validated print kit. Use the Qt GUI thread and command serialization; no geometry
+recompute or worker is needed. Pivy0.6.11 installed coin.py supplies SoTransform
+center/rotation and SoSFRotation.setValue(axis,radians). Native probes must verify
+shared-parent behavior, offset pivot and ref/unref cleanup. Qt QTimer primary
+docs consulted: https://doc.qt.io/qtforpython-6/PySide6/QtCore/QTimer.html . The Coin
+web documentation URL was inaccessible; installed binding source plus actual
+native API evidence is required rather than claiming an unread page was verified.
+
+Actual motion GUI01 hit memory pressure while restoring the complete model.
+Keep the original solid compound in the document for provenance/measurements,
+but hide its view before restore/first-open styling. Render the physical features
+once; retain user's saved physical visibility. This leaves original CAD geometry
+and exported print files unchanged and brought native motion02 inside the same
+normal1/1GiB bounds. No user application was closed to obtain that pass.
+
+The prospective GUI test runner preserves only the previously identified unsealed
+ASCII cache after the owned GUI is absent, requiring exact path,2780B size,
+SHA5c53dcc31625a85273641de6bea940e23803bb4206e419a6575a7b09c09fcc16,
+mode preservation, absence from both signed resource tables and unchanged signed
+manifest. Every other added/modified/missing resource refuses cleanup. Record
+strict seal before/after; do not conceal native failures or treat this cache as
+signed application content.
+
+## 2026-11-18 - Slow-model intake visualization and aerodynamic screening
+
+User explicitly chooses the slow display model. Reuse the actual240mm print-kit
+geometry. Prescribed56inlet/core/bypass routes illustrate architecture, with
+categorical colours and unitless playback. Do not label them CFD streamlines or
+colour them as a pressure/temperature result. Virtual ghost materials preserve
+saved native transparency/geometry. Remove the overlay on document/geometry/
+workbench changes, exploded display or single-part inspection. Connected axial
+shaft rotation may coexist with the diagram.
+
+Measure selected native BRep intersections in the original part frame. Use22/78%
+airfoil-span stations to avoid root/shroud features and middle stationary-vane
+sections; meridional cuts describe ducts/spinner. Keep design chord/stagger/radius
+references distinct from sampled native thickness/TE. Reject changed native
+volume relative to its captured design; no general unknown-part solver is added.
+
+Choose explicit slow-case assumptions LP=-30RPM/HP0/local axial0/swirl0. Signed
+RPM follows+X right-hand convention; negative default explores the inlet-facing
+orientation of the positive-stagger original profile and is not measured motor
+polarity. Apply SI velocity-triangle/Re/Mach/solidity equations using declared
+dry-air reference15C/101325Pa and Sutherland inputs. A zero specified local axial
+speed is not a calculation of static-fan induced flow. Reabout300 and thick
+printable TE are screening facts, not evidence of good aerodynamic performance.
+Existing XFOIL accepts Re>=1000 and isolated subsonic sections; neither that
+threshold nor prior wing/SU2 benchmarks validates3Drotating engine CFD. No new
+polar, force, pressure, efficiency or mass-flow result is inferred.
+
+Add --airflow to the normal workspace launcher so the user can open directly on
+the requested intake/section view. CUA's current cached old-window binding must
+not be worked around by clicking its stale Quit dialog. Product startup through
+its normal CLI can prepare the view and create explicitly labelled native
+Qt/viewport preview images; these are rendering artifacts, not CUA screenshots.
+
+
+## 2026-11-18 — Variant1 six-link printable coursework mechanism
+
+The user names the local UNI coursework animation and explicitly chooses
+Variant1. Read generated HTML/its source model without editing UNI inputs;
+keep the printable project/evidence in CAD and deliver a separate new folder
+beside the coursework. Preserve all previous engine work. No publication or
+physical printing is implied by preparing files.
+
+Use the actual position equations and branch from the source. Convert drawing
+coordinates through their MU, then apply a uniform0.35 real-size scale so the
+one-piece base fits220mm FDM without changing ratios. Choose hand operation,
+4RPM default software preview, not the coursework's210RPM/working forces.
+The prior engine's geared drive is unrelated and is not transferred to this
+mechanism. PETG/.4nozzle/.2layers and220x220x250bed are bounded assumptions under
+the user's routine-choice delegation; fit remains pending actual coupons.
+
+Five moving rigid bodies plus ground form the same six-link mechanism. Make
+CDE one rigid bell crank. Place lower links at Z10..14 and upper links at20..24,
+with7.8OD/4.4ID bearing sleeves in8.3mm holes;4.4/14.4mm sleeve lengths and5.6mm
+interlink spacers prevent nut clamping of the4mm moving links. Use purchased
+nominal M4 button screws/regular nuts/12OD wide washers. At F omit the lower
+washer so the guide lips clear; the button head bears on the sleeve. State
+hardware envelope assumptions and actual-measurement requirement in the guide.
+
+Captive45deg guide lips retain a split-foot slider with one connected flange.
+Use a separate end cap and two verticalM3x10 screws/captive nuts. Fixed tall
+entrance bosses would obstruct installation despite passing the assembled
+motion check, so require a separate insertion-path check. Blind tip relief
+keeps M3 screw tips off the base floor. Do not substitute sampled no-overlap
+for a continuous sweep, fit validation or physical assembly observation.
+
+Provide per-part oriented millimetre3MF plus STEP, an assemblyFCStd and a print
+solid library. The library solids deliberately share the print origin; slice
+individual3MF files with manifest quantities. Give Armenian assembly guidance
+in the local UNI delivery, and English alongside. Archive source hashes and
+24reference positions rather than modifying the original generated page.
+
+Use a native Qt dock with linked crank angle, timer, reset, top/3D views and
+exploded inspection. Coin transforms are transient and leave saved object
+placements intact. No arbitrary independent rotation of constrained links is
+presented as valid assembly motion. Exploded hardware is an inspection layout;
+numbered instructions define physical assembly order. The actual native/API
+proof and live Terra CUA observations remain separately labelled. Keep the
+completed model open paused at0 after the successful live demonstration.
+
+
+## 2026-11-19 — Correct CDE shape; distinguish fixed pivot from rigid arms
+
+The source explicitly describes BC as link2 and CDE as link3, a rigid two-arm
+angle with CD/DE at50deg. The earlier extra C-E brace was an implementation
+addition. Remove it; preserve the source's lengths, branch, scale and motion.
+Make the original link numbers visible separately from print-file identifiers.
+
+Interpret the user's ambiguous hard-connection-at-D remark according to the
+provided animation: D's position is grounded, while CD and DE are one rigid
+piece pivoting together. Ask an optional clarification about a fully locked
+lever; no reply arrives during the correction. Keep this source-based assumption
+explicit instead of changing the linkage into an immobile assembly. Numerical
+scene tests verify D and its hardware stay fixed while C/E move rigidly.
+
+Preserve the live document via Save As and keep revision1 artifacts. Deliver
+print-kit-v2 separately and make it the local launcher's default. Detect older
+native files by revision property and show a superseded-brace notice. The other
+11print mesh payloads are identical; only04-CDE is a replacement print design.
+Use native main-thread serialization and a host transaction for document
+construction. Static shapes/animation remain a bounded solved linkage preview,
+not a general assembly constraint solver or physical fit validation.
+
+
+## 2026-11-19 — One product UI for the coursework mechanism
+
+The modern AeroWorkbench workspace remains the user-facing interface for every
+supported model. Do not switch the coursework mechanism into PartWorkbench or
+introduce a separate classic dock/profile. Embed its existing controller into
+the workspace Inspector; use the existing header Animate/Exploded actions and
+Components navigation. Keep the original kinematics and print geometry intact.
+
+Recognise the generated mechanism root as a host-specific document kind so its
+42members are listed despite belonging to an App group. Create/release the
+controller with document/workbench lifecycle, with no hidden orphan timer or
+scene transforms. Open-3D and the CLI both use this same integration; the CLI
+uses the standard modern launcher and profile. Preserve native file backups
+before restarting the owned host, and verify both native API behaviour and the
+actual visible launch rather than treating a standalone controller as UI parity.
+
+
+## 2026-11-19 — Keep the user's existing in-app Codex conversation
+
+The user chooses the actual terminal for future edit discussions. Reuse its
+running Codex session and supply a project handoff; do not create another
+conversation, claim automatic transcript transfer or present native mechanism
+MCP edits as already supported. Preserve the user's existing question/work.
+A new-session helper uses ordinary existing CLI policy/auth with no bypasses.
+
+A three-row PTY prevented useful TUI display. Increase renderer/dock height and
+apply the UI fix in-process so the FreeCAD-owned terminal is not killed by an
+app restart. Accessible Send line must encode actual Return CR, since LF stays
+a draft newline in Codex. Keep live verification pending while the desktop is
+locked, preserving both the current shell and Codex process. Final user edits
+and any remaining input confirmation should occur in that terminal session.
+
+
+## 2026-11-19 — Large right-side terminal is the preferred layout
+
+Use a680px preferred/560px minimum right pane with full available height,
+tabbed with Inspector, rather than a bottom terminal. Both the panel opener and
+workspace button must agree on that placement. Preserve the running shell and
+Codex conversation while moving/resizing it; do not close or restart the host.
+A native in-place macro applies this to the existing session. Keep its current
+turn undisturbed and verify placement/dimensions and before/after process IDs.
+
+
+## 2026-11-19 — Reduce mechanism hardware and expose printed plain bearings
+
+User approves the25→12metal-piece proposal and additionally requests visible
+bearings. Keep six existing M4 button screws and six regular M4 nuts. Replace
+nine metal washers with three lower printed thrust washers and six stepped
+printed bearing collars,13.6OD/4.4ID,1mm seat plus1.4mm raised rim. The rim has
+0.9mm minimum wall and a45deg inner slope. A/D screw engagement and all original
+link/sleeve clearances remain unchanged. Teal sleeves/collars are physical
+exported solids with plain sliding surfaces; no decorative balls, rolling-element
+bearing rating or additional purchased bearing is implied.
+
+The optional question offers printed collars versus actual ball bearings, and
+the user asks to see the question; it is repeated in visible prose. No answer
+selects either option. Proceed after a reasonable interval with the explicitly
+stated printed-collar default because it serves the approved fewer-metal goal.
+Do not record an explicit user selection or silently substitute metal bearings.
+
+Use one printed guide stop with dovetail feet and two side-release cantilevers
+instead of twoM3screws/twoM3nuts. A geometric1.2mm release envelope clears the
+track/catches; rigid lifted/withdrawn configurations are obstructed. These facts
+do not establish PETG stiffness, strength, creep or life. Print the full arm
+length and crossbar top on the bed, feet upward. Provide an exact track/catch
+coupon and keep physical fit/retention checks pending.
+
+Preserve the current v2 unsaved native document with saveCopy and keep it open;
+only compare its geometry, never overwrite it. Work on GUI thread with native
+transactions, in the existing host so the terminal conversation survives. Do
+not run another heavy CAD worker. Same-host reopen replaces fresh-process
+evidence for this bounded in-place change and must be labelled accordingly.
+
+Retain v2 geometry-generation defaults for reproducibility; low_metal=True
+explicitly builds v3. The user's normal coursework launcher opens the separate
+low-metal-v3 assembly. Keep native receipts and rebuild source beside the new kit,
+with root evidence index and progress records. Preserve earlier UNI deliveries;
+this edit does not authorize publication, purchases, uploads or manufacturing.
+
+Implementation references: actual FreeCAD27.1.0dev/OCCT8.0.1 host and native API
+docstring for Document.saveCopy, plus verified existing Part BRep/transaction/
+mesh/Qt APIs. Source documentation:
+https://freecad.github.io/SourceDoc/d8/d3e/classApp_1_1Document.html
+and snap-fit design guidance:
+https://formlabs.com/blog/designing-3d-printed-snap-fit-enclosures/.
+Generic guidance is not physical evidence for this model.
+
+
+## 2026-11-19 — Workspace cleanup preserves runtime paths and unique evidence
+
+The user explicitly requests examination, organization and deletion of unused
+workspace files. Determine disposal from current references, open-file/image
+checks and installed replacements. Being ignored, old, duplicated or beneath tmp
+alone does not establish that a file is unused. Keep all existing source changes,
+CAD revisions, unique deliverables, failed-run evidence, recovery backups and
+quarantined vendor caches. Some acceptance inputs remain under tmp/prompt42 and
+are still consumed by executable checks; retain those exact locations.
+
+Remove installed-app/dependency download copies and completed build-only terminal
+SDK/compiler/wheel artifacts after confirming retained installations and the
+terminal's host-Qt linkage. Retain source archives/captures and version/hash/build
+receipts needed for provenance or rebuilding. Remove regenerable project/Ruff/
+font caches and local Finder metadata; preserve original upstream source payloads.
+Record the exact deletions and hashes before removal. Existing .gitignore already
+covers these generated paths and needs no additional broad ignore rules.
+
+The repository already separates implementation, integrations, tests, examples,
+projects and releases. Organize access with workspace/project indexes rather than
+relocating files used by launchers, manifests, acceptance checks or the user's
+active terminal. Identify coursework low-metal-v3 as the current default while
+retaining v1/v2 and their existing delivery records. Preserve installed .deps
+runtimes, all three Python environments and active .aeroworkbench state. No app
+restart or native edit is needed for this cleanup. Logical deleted bytes are
+reported separately from unmeasured APFS physical space reclaimed.
+
+
+## 2026-11-19 — Keep a terminal and Codex conversation for each open CAD project
+
+User explicitly requests project-specific terminals with Codex chat. Identify an
+open native document by object identity plus an opaque UUID, rather than mutable
+labels/file paths. Save As and rename retain that conversation; two documents with
+the same label remain separate. Lazy creation limits memory use on the 8 GB Mac,
+and new Codex starts require normal memory pressure. Switching projects/workbenches
+hides rather than ends sessions. End/Close affects its own PTY; application exit
+ends the owned sessions. Reopening a document/application creates a new context;
+automatic persistent history resumption is not claimed.
+
+Adopt the running terminal in place so the user's Codex work is preserved. Never
+send a startup command into an existing PTY/job. New sessions use the installed
+CLI with its normal policy/authentication, a safely quoted argv, their document's
+directory and private context file. Context is project data, not CAD binding or
+security isolation. Existing transaction/revision/tool boundaries still apply.
+Use the supported FreeCAD/Qt GUI thread for panel routing, with no native geometry
+changes. CLI 0.170.0 version/help and actual Qt/PySide 6.11.3 dock/timer/signal calls
+are checked. Native testing uses a second real shell, not another model turn;
+retain that evidence distinction explicitly.
+
+
+## 2026-11-19 — Prepare a local staged-print supplier package for current Variant1
+
+User wants a printing company to produce and ship separate parts for self-assembly.
+Use current low-metal-v3, not the earlier v2 UNI archive. Deliver portable individual
+STL/3MF/STEP alternatives plus quantities and assembly/QC instructions; exclude app
+code, macros, native backups and private paths. Keep source/native models untouched.
+STL is a direct binary encoding of validated 3MF triangles, re-parsed and compared;
+explicitly state millimetres and 100% scale because STL has no unit metadata.
+
+Choose a bounded FDM PETG starting specification and request supplier DFM/accuracy
+confirmation. Price a nine-piece fit stage before the remaining 20 pieces. Reuse
+the six approved production samples, yielding 26 final assembly pieces plus three
+coupons. Keep 12 metal items listed separately for optional supplier sourcing. Base
+quote may use one colour; contrasting teal collars are an optional surcharge.
+No measured tolerance, latch force/life or physical operation is asserted.
+
+Provide a PDF and bilingual reference guides, a blank measurement sheet, labelled
+part bags and a ready-to-edit quote message. Place the checked ZIP on Desktop for
+the user to attach. A printer company, shipping address and accepted quote are
+not supplied, so do not transmit designs, purchase or authorize manufacturing.
+Supplier must send fit-stage photos/measurements for approval before the full run.
+
+Primary process guidance: [Prusa PETG](https://help.prusa3d.com/article/petg_2059)
+and [Protolabs snap-fit design](https://www.hubs.com/knowledge-base/how-design-snap-fit-joints-3d-printing/).
+These inform starting process/fit checks; they do not validate these specific parts.
+
+
+## 2026-11-19 — Electric desktop engine and exact project binding
+
+The user requests part-by-part printing,desk assembly,intake visualization,
+lights and electrical connections. Under the routine-choice delegation,reuse the
+existing original CFM56-5B-inspired240mm modular kit and its slow2:1LP drive;
+preserve older engine/mechanism projects and their exports. Choose an electric
+teaching display with an unpowered HP spool. Combustion,thrust and useful physical
+intake flow are not established by this request or the explanatory air paths.
+
+Use12V external DC,Pololu3255reference motor,CytronMD10-POT manual controller and
+supplied knob/run harnesses,independent motor/light power,and four blue/four
+yellow discrete LEDs with individual1.5kohm/0.25W resistors. Protection components
+are provisional design choices,not tested protection;fuse sizing does not prove
+stall protection. Actual purchased component/printer dimensions are absent.
+Reuse prior PETG/.4nozzle/.2layer/220x220x250printer assumptions explicitly,and
+leave the electronics lid blank until control hardware is measured. Put light
+pods on stationary board-mounted towers to keep wiring away from shafts.
+
+A read-only native probe confirms the current AeroWorkbenchProject is empty and
+belongs to terminala484548b-c0d7-4a9e-9f14-538cd35f808a. Restrict the prospective
+installer to that exact key/document/empty state and pinned accepted source. It
+must preserve the document/chat through Save As;its code existing is not evidence
+that installation or preservation checks ran. Do not use another active model.
+The ordinary local bridge is offline;no invented MCP result is supplied.
+
+Actual macOS pressure2blocks native construction/meshing under the existing
+normal1gate. Honor that gate and keep user apps running. Temporary Computer Use
+outages recovered;lightweight static diagrams can be shown in a native dialog
+without CAD mutation. Keep their illustrative/pending labels,distinguish native
+Qt preview from actual geometry,and preserve the failed dialog-reopen receipt
+alongside the successful corrected observation. No new printed/exported addon,
+physical fit,electrical test or powered engine result is inferred.
+
+Primary Pololu,Cytron,Kingbright,Vishay,Diodes and NASA references and observed
+installed FreeCAD APIs are linked in projects/desk-engine/README.md. No hardware
+purchase,design upload,publication or physical manufacturing is authorized by
+this digital development work. Resume this task's native acceptance at normal
+memory pressure,with fresh checks of the same project binding.
+
+
+## 2026-11-20/21 — Private jet student assembly kit and exact print quantities
+
+The user requests a private jet rotor-engine teaching model made from separate
+parts and an exact-detail print order. Under the routine-choice delegation, choose
+a hand-turned original FJ44-1A-inspired two-spool turbofan at330mm long/160mm fan,
+rather than reusing an airliner engine as if it were a business-jet variant.
+Use EASA IM.E.016 issue13 III.2 for one fan/one axial booster/one centrifugal
+compressor/one HPT/two LPT architecture. Smithsonian is the source for production
+integrated fan/compressor construction; the kit deliberately separates fan and
+booster blades for student assembly and labels that adaptation. NASA's baseline
+reference supports the folded/radial combustor/slinger concept only. All geometry,
+blade counts, dovetails, clearances, shafts, plain bearings and case splits are
+original educational choices, not production service or performance data.
+
+Choose44unique designs,128assembly pieces and5coupons, with one printed piece per
+STL/3MF and exact repetition counts in filenames and order sheets. Keep individual
+blade/disc/retainer, concentric shafts, split stator/case/combustor and support
+components; do not fuse a whole-engine print. Leave impeller and stator half-ring
+vanes integral as explicit removable subassemblies. Seven LP/four HP clamping
+collars, spinner/slinger clamps and bolted rotor/case joints use57purchased screws
+and57regular M3 nuts. No motor, air drive, fuel, ignition or heat capability.
+
+Use unmeasured PETG FDM/.4mm nozzle/.2mm layers/220x220x250mm starting assumptions.
+Deliver a staged order:7fit pieces first, then126remaining after measured fit
+approval, reusing the two accepted shaft samples. The complete133pieces include
+128assembly parts and5tests. Do not order the same parts once per format or twice
+by adding a second complete kit. Ship labelled separate bags, no glue/preassembly.
+Physical fit, retention, independent rotation, wear and strength remain unverified.
+
+Keep actual STEP accuracy FAIL (1.769ppm/.002938mm3 on the fan blade) and exclude
+STEP from the delivery; the user needs printing files, supplied as independently
+validated STL/3MF. Do not loosen that STEP accuracy check to claim success. The
+installed3MF writer collapses tiny edges at six-significant-digit precision;
+rounding mesh vertices to.001mm and removing collapsed facets precedes unchanged
+independent topology checks. This grid is finer than.08mm tessellation tolerance.
+Apply an explicit1% mesh/native-volume comparison and.16mm bounds comparison;
+actual maximum relative volume error is.590801%. General mesh self-intersections
+remain untested. These bounds do not establish physical printer accuracy.
+
+Avoid repetitive expensive CAD booleans by verifying each repeated rotor's
+hub/adjacent-blade/retainer and two-pitch envelope interfaces once. Construction-
+derived radial material bounds conservatively exclude separated parts; exact CSG
+common handles the97remaining candidate pairs. Recut stationary seating grooves
+after case-lug fusion, fixing actual native-09 collisions. Retain both120s timeout
+runs; final native-10 completes in33.632s under the unchanged sampled1GiB/normal1/
+one-heavy-worker policy. Initialized freecadcmd/private-profile launch is required;
+direct bundled-Python native import exited139 and is guarded in final tooling.
+
+Restrict prospective GUI installation to the observed AeroWorkbenchProject1,
+terminal262586b5-cca1-45ac-83e8-d21ad9dbdf25 and exact blank project/revision.
+Preserve the original through saveCopy, serialize/transactionally merge, retain
+the same document/chat through SaveAs, and classify the derived kit before its
+original AeroProject metadata. The first actual UI installer stops at warning2
+before merge; no installed-model or backup-preservation PASS is claimed. Save
+accepted assembly/unique-part native files separately so the digital delivery is
+usable while live loading is blocked. Same-process reopen is actual evidence;
+fresh-process reopen and GUI installation remain pending at warning2.
+
+Keep the supplier archive local; no destination is provided and this task does
+not send designs, buy hardware or start physical printing. Retain earlier desk-
+engine/airliner/mechanism projects and their records. No numbered task follows42.
+Sources and installed FreeCAD27.1.0dev/Python3.13.18/Qt6.11.3 APIs are recorded with
+the project; Mesh.Topology/Mesh.write and Part/Document calls were verified against
+installed stubs/docstrings and actual native execution.
+
+
+PRIVATE_JET01 final admission observation: an external normal reading can change
+before native UI automation reaches the installer. A bounded30s Qt timer therefore
+checks pressure within the existing GUI thread and only permits installation at
+actual1, with the installer's resource/identity checks retained. All61samples stay
+at2; the installer is not called. Preserve both prior refusal receipts and the
+bounded-wait receipt. Live loading remains blocked while the digital kit is ready;
+do not redirect this chat to an already-populated engine document or weaken the
+gate. The original blank project and active terminal stay intact.
+
+
+PRIVATE_JET01 screenshot follow-up (2026-11-21): a normal external reading is not
+permission to skip live GUI-thread admission. Retry once with the unchanged
+resource/identity guards and a pinned accepted artifact hash. All 60 samples
+remain at warning2, so do not call the installer or close the user's applications.
+Keep the live project/chat intact and report the saved artifacts separately from
+the unpopulated viewport. Five extra coupons and seven first-stage pieces are
+consistent: Stage A includes two production shafts that are reused in the final
+kit. No printing or changed fit specification is implied by this clarification.
+
+
+## 2026-11-21 — Complete the assembled project and private-kit visual motion
+
+User explicitly wants the engine assembled inside the project with individual
+parts, then requests animation. At actual GUI-thread normal1, merge the pinned
+accepted model into the original blank document, retaining its project JSON/chat
+identity and preserving a blank saveCopy. Save the populated project separately
+from the immutable accepted source. Verify actual individual selection, isolation,
+explode/reassemble and saved128-object structure. Retain previous resource refusals.
+
+The private kit shares a display proxy with the earlier belt-driven modular engine
+but has different connections and no belt manifest. Add an explicit independent
+two-spool domain state and exact part-ID mapping. Keep old belt behavior unchanged
+for its own manifest. Use shared transient Coin nodes rather than modifying CAD
+placements. Airflow analysis is not enabled merely because motion exists. Hot
+patch existing controller methods in place so user terminal jobs survive. Native
+FreeCAD27.1.0dev/Qt6.11.3 Coin matrix, timer, part-inspection and saved-placement
+checks pass; physical operation and fresh-process reopen remain unverified.
+
+
+## 2026-11-21 — Aviation-institute axial teaching revision
+
+User rejects the basic silhouette and explicitly chooses a multi-stage axial
+teaching engine. Preserve the FJ44-inspired centrifugal-core revision1, its working
+project and supplier pack. The next model is an original axial teaching revision,
+not a production FJ44 reproduction. Show the actual annulus between hub and case
+contracting through axial compression and expanding through turbine stages;
+outer diameter alone does not establish pressure rise. Retain removable separate
+parts, printable interfaces and independent spool/single-part animation. Distinguish
+geometric measurements, illustrative airflow/pressure cues, assumed cycle data
+and any genuinely computed result. No new CFD, physical fit or propulsion claim.
+
+## 2026-11-21 — Axial institute implementation, preservation and teaching boundaries
+
+Implement the selected multi-stage axial architecture using430 already validated
+immutable source shapes/placements; remove only3 motor components and add4 new
+converging-nozzle quarters. Keep original fan/blade-root/retainer/stator/shaft
+interfaces and physical parts. Four LPC and nine HPC rows contract the nominal
+annulus; one HPT and four LPT rows expand it. A wider combustor and final convergent
+nozzle provide distinct recognizable sections. This is an original CFM56-style
+teaching model, with print-adapted original blade counts/geometry, not OEM data or
+an FJ44 replica. Reused EnginePrintSpec legacy motor/reduction fields remain inert
+source-compatibility metadata; this physical revision is hand turned, with no
+motor/belt or operating speed assigned. LP and HP digital motion are independent.
+
+A hidden organizer without its own aggregate Shape avoids a second whole-engine
+mesh on the8GiB host. Preserve every physical leaf, original same-project JSON/chat
+identity and running PTY. GUI-thread transaction/saveCopy/SaveAs replace only the
+owned v1 model, with pinned source and actual native/fresh-reopen PASS prerequisites.
+Source and saved revision1 files remain available. Actual normal1 admission is
+required for heavy native work and existing playback guards are unchanged.
+
+Show nominal geometric annulus areas and qualitative pressure trends together,
+while explaining that rotor work causes compression and the narrowing annulus
+accommodates density rise. Moving area-spaced paths illustrate intake/core/bypass,
+combustor, turbine and nozzle. They do not solve pressure, gas speed, temperature,
+flow, losses, thrust or efficiency. Part aerodynamic screening remains separately
+labelled measured geometry plus explicitly assumed local conditions. Use primary
+FAA,AP3456 and NASA references recorded with the design/PDF, not fabricated engine
+results. Rotor/part display transformations never change engineering placements.
+
+Keep a local staged prototype handoff:99designs,434assembly+4coupons=438pieces.
+First24pieces contain20actual production samples and4coupons; approve their physical
+interfaces before the remaining414. STL and3MF are alternatives. Supplied bed
+orientations and PETG/.4nozzle/.2layer/220x220x250mm assumptions are starting choices.
+Hardware lengths/heads/nuts, thread retention and physical clearances remain a
+provisional fit plan, requiring real samples. No order/upload/manufacturing follows
+from preparing the ZIP. Preserve the earlier v1 supplier package and both models.
+
+Actual native construction/reopen/install and manual spool matrices have evidence.
+Do not promote v1 animation or portable/synthetic tests into revision2 timer
+acceptance: current warning2 refuses it, including a bounded30s retry. Complete
+independent permitted manual controls and airflow view checks; record live timer
+playback BLOCKED until actual normal memory returns. Retain all refusal receipts.
+User requests apps remain open; no application closure, terminal redirection or
+host restart is authorized or performed. Temporary caffeinate was authorized only
+for the remaining unlocked desktop demonstration, not a permanent system change.
+
+Axial institute final manual acceptance: the static verification completes after
+unlock, without a blind rerun. Actual CUA observations establish the live coloured
+teaching paths; native offscreen saveImage does not capture these transient nodes.
+Record actual manual control/cleanup/saved-CAD checks separately from blocked Qt
+playback. Add independent saved-file XML/CSV quantity comparison, preserving v1.
+Shorten viewport pressure-trend captions and enlarge their type for legibility;
+retain the panel's explicit qualitative/no-CFD notice. No physical validation or
+revision2 timer PASS is inferred from these observations.
+
+Final axial viewport captions use one line each, font18 and a lower combustor
+anchor so the actual axonometric projection separates all three names. Qualitative
+pressure/annulus explanations remain in the anatomy panel and guide. Terra's final
+CUA observation confirms separated captions at this view. Keep this live UI
+observation distinct from the offscreen image and blocked timer checks.
+
+## 2026-11-21 — User authorizes all-printed axial institute revision3
+
+User says “lets do it” after the all-plastic conversion explanation. Interpret this
+as printable joint redesign, retaining original v2 and its print pack. Choose
+removable headed pins and tapered keeper keys with solid flat-sided stems (4/6mm),
+not miniature printed M2/M3 screw threads. Retention/friction, repeated assembly,
+shaft runout and physical stiffness remain sample checks, not digitally qualified.
+Primary Formlabs interlocking-joint guidance informs general clearance/orientation
+principles; no source tolerance is claimed as a tested value for this PETG printer.
+
+Actual v2 rotor rear clearances reach0.3mm. Increase axial station spacing1.8x to
+provide connector space; keep aerodynamic blade profiles/root interfaces and
+annulus radii. Rebuild cases and hub sleeves at their new stations while keeping
+rotor rings at their original local mating offsets. Split long shafts4LP/2HP with
+keyed D couplings; integrate rear LP handwheel/sleeve, capture HP shaft groove with
+a two-piece collar and printed pins. The closed stator/end-stop stack captures
+shaft couplings axially; actual endfloat/fit require prototype checking. Replace
+baseboard hardware with closed printed saddles; split large straps into two135deg
+pieces with a printed top lock so parts can fit220x220x250mm. No motor or powered
+operation is added. All-plastic BOM requires no metal, inserts or adhesive.
+
+Classify every part/fastener with explicit validated LP/HP/fixed MotionGroup in
+this revision; generic shared keeper geometry must follow its actual connection.
+Allow this revision up to1024display parts while keeping old model motion bound512
+and unchanged native resource gates. Extend transient exploded-layout bound1024
+for the mandatory connectors; test it meaningfully. Scale illustrative airflow
+and its labels to the new axial stations while leaving the qualitative notice.
+No force/pressure/massflow or physically qualified retention claim follows.
+
+All-plastic acceptance refinement: the final bill is780assembly pieces plus21fit
+coupons=801,138designs. Additional coupons use actual HP groove and spinner retention
+geometry. StageA73 includes52reused production pieces+21coupons; StageB728 follows
+physical approval. Include joint-to-bag identifiers and tail-side keeper insertion
+for exhaust/nozzle seams. Source metal-fastener versions and ZIPs remain intact.
+
+Use self-contained native App::Link instances rather than780 duplicated shape
+payloads after a warning2 save interruption.138internal masters keep the file4.4MB;
+separate placements, picking and validated LP/HP/fixed assignments remain. Native
+fresh reopening checks every instance's world bounds against its placement and
+its solid volume against the manifest. UI node/motion/selection checks are separate
+and remain pending under the observed desktop lock, not inferred from console data.
+
+Final rigid-contact fixes are geometry reliefs in keeper tabs, non-load-bearing
+spinner spoke corner and tapered cradle ears, plus reversing16exhaust/nozzle keeper
+placements. Keep1e-5mm3collision threshold unchanged. All32final-source batches pass
+3,863exact common checks; unchanged same-row blade repeats retain source acceptance.
+No broad-phase overlap is treated as an actual collision, and no static pass is a
+motion sweep/physical retention result. Native envelope725.506x278.400x284.200mm.
+
+Terra review moves live hot-patching inside the actual installer target/evidence/
+budget gates. Refusal therefore preserves current transient views. The Mac is
+confirmed locked and the user unlock request is pending; leave v2 current until
+that prerequisite is met. No external supplier action, purchases or printing.
+
+## 2026-11-21 — Exploded fastener visibility and current V3 installation gate
+
+The user's missing-screw question exposes two distinct facts: the active434-part
+V2 omits its separately purchased hardware from CAD, while accepted all-plastic
+V3 has340 individually modelled pin/keeper pieces. Exploded view must reveal all
+physical pieces even when the assembled cutaway hides stationary connectors.
+Snapshot and restore visibility for this transient preview; clear it before
+explicit casing changes. Colour V3 connector masters magenta to make small parts
+recognizable. Do not alter geometry, native placements or immutable print packages.
+
+Terra confirms the desktop is accessible, but the single guarded installation
+attempt receives60actual pressure2samples in30.027s and performs no swap. Preserve
+that refusal; do not substitute portable tests for native evidence or ask to close
+the user's applications again. The same-project install, visibility/control and
+timer acceptance remain pending actual normal1. No physical fit/retention claim
+follows from digital visibility or prior static collision checks.
+
+## 2026-11-21 — Active V3 controllers and completed display verification
+
+Install V3 only after its retry observes actual memory1; the user's applications
+and original project terminal remain open. Preserve working V2 with saveCopy and
+save the same project as All-Plastic-assembly.FCStd. Existing guarded admission
+and worker policies remain unchanged. Optional GC is not needed or executed.
+
+Hotpatch the class of each actual live controller in addition to the module's
+exported class. The retained InstituteControls widget had an older class identity,
+so updating only the exported class left its live casing dispatch unchanged.
+Preserve widget instances and their sessions. For Qt currentCellChanged acceptance,
+change the current index before asserting a new selection; reselecting the same
+index produces no signal. These fixes lead to native controls and actual timer
+PASS, with all340printed connectors exposed in exploded view and prior cutaway
+visibility restored on Reassemble. Leave the actual magenta-fastener exploded
+view visible after Terra independently checks it.
+
+For saved-file comparisons, use explicit numeric placement tolerance1e-10 and
+structural link/role checks; native quaternion normalization is observed at1e-16.
+Serialized BRep flags/bytes are not a geometry-equivalence oracle. Keep prototype
+Shape-identity checks separate from immutable-source/package hashes and physical
+qualification. Both categories have their own actual evidence.
+
+The bearing question is answered for the current hand-turned V3 BOM: printed
+plain-bearing supports are included, no purchased ball bearings specified.
+Physical fit/friction/wear and powered operation remain unvalidated. No hardware
+purchase, geometry redesign or manufacturing is implied by that question.
+
+## 2026-11-21 — Keep the current institute model size
+
+The user asks about a500mm overall length, then withdraws that change with
+“no no” and “its ok”. Keep the existing accepted725.506mm overall assembly length
+(about72.6cm), including the rear handwheel. The proposed proportional reduction
+is cancelled before any CAD, mesh, print-package or application change.
+
+## 2026-11-21 — Illustrated supplier booklet and release ZIP
+
+The user requests a ZIP to send to3Dprinters and a PDF with every quantity and
+assembly instructions. Use unchanged accepted725.506mm V3 geometry and preserve
+all earlier CAD/packages. Publish locally as Aviation-Institute-PRINT-PACK-v3.zip
+and a separate23-page Aviation-Institute-Print-and-Assembly-v3.pdf, copying both
+to the Desktop. Include the same reviewed PDF inside the ZIP; make this booklet
+the single PDF in the new archive to avoid competing instructions.
+
+Derive the full138-design illustrated catalogue and170-joint register directly
+from the accepted meshes, PRINT_ORDER.csv and ENGINE_JOINTS.csv. Preview colours
+identify categories, not additional filament requirements. Retain the staged
+73/728production plan and801total printed pieces; StageA's52production samples
+are reused. Spell out all16tail-side keepers and retain printed plain bearings/
+hand-turned-only scope. This is a documentation/package issue, not a geometry
+revision or physical qualification. No upload/order/printing is authorized by
+preparing these local deliverables.
+
+## 2026-11-22 — Recover the deleted Desktop supplier ZIP
+
+Restore the exact verified archive from the project copy when the user deletes
+its Desktop copy. Preserve geometry, quantities, PDF and archive bytes instead
+of regenerating a new release. SHA256,CRC and member checksum checks pass.
+
+The user's additional request to open FreeCAD is subject to its unchanged model
+startup memory guard. Actual pressure stays2through the bounded admission window;
+keep the user's other applications open and leave loading pending normal1.
+
+On the user's retry, actual pressure returns1and the existing guarded modern
+workspace launcher succeeds. Terra verifies the assembled780-part model. A fresh
+FreeCAD process names the reopened document All_Plastic_assembly from its file;
+this is not a replacement geometry or a preserved prior PTY session.
+
+The2026-11-23 reopen request encounters fluctuating pressure1→2before startup;
+seven subsequent Terra readings stay2. Retain the existing normal1model-startup
+check and the user's instruction to keep other applications open. No model or
+process restart is performed; the saved project remains intact.
+
+The next2026-11-23retry samples normal1and immediately runs the existing guarded
+workspace launcher. Fresh readiness and separate Terra CUA both confirm the
+780-part project open. No resource gate or model change is required.
+
+The SPARKX i7/CFS Nano question is a compatibility inquiry, not a printer selection
+or purchase instruction. Manufacturer specifications and the138mesh envelopes
+support dimensional compatibility with the actual260x260x255mm i7. The Nano Kit
+alone is a filament accessory. Retain physical sample approval and existing
+package/settings; no new printer-specific process is physically qualified.
+
+## 2026-11-26 — Preliminary two-stage gearbox and bounded acceptance
+
+Use the user's explicit gearbox specification/sketch as a new project, preserving
+the existing institute/aircraft projects. X-Z front, Y depth, right coaxial
+separate input/output atX0and intermediate atX-200. Retain all supplied tooth
+counts, shaft stations, bearing designations/envelopes and centre planes. Treat
+the six-decimal helical diameters as rounded displays of mn/cos(beta), preserving
+exact200mm pitch-centre distances. Use Steel45for shafts/gears.
+
+Choose editable preliminary RH input/LH wheel, opposed DB angular-contact
+directions12degrees, plain through-bored gears,0.30mnroot fillet coefficient,
+5.5mm nominal cavity clearance, EN-GJL-200housing and Steel45carrier. Simplify
+bearings to rings/12balls without claiming actual race/ball design or ratings.
+Keep physical keys/hubs/retention/fits/seals/fasteners and carrier fastening
+undetailed; lecturer confirmation is recorded in ASSUMPTIONS.txt. Axial station
+lengths are the user's preliminary values. No heat treatment/load rating is set.
+
+Use independent pure Python inputs/ratios and host-specific lazy native features.
+A one-DOF exact expression model drives all three shafts/four gears, with cached
+native solids and editable source features. This is distinct from the native
+general Assembly solver and from loaded gear-contact analysis. The native
+fcgear high-precision involute profile uses transverse module/pressure angle
+for StageI while normal addendum/dedendum preserve the specified diameters.
+Phase at the axial centre planes: native teeth centred at+X, so zero phases
+produce tooth/space opposition for the supplied odd/even counts/axis ordering.
+
+Use a1000mm construction-only helical guide radius after a small guide produces
+measured fitting-error interference. Keep zero profile shift and theoretical
+zero backlash; do not mask the error with a new clearance allowance. Bound
+interference booleans by clipping actual solids to their shared bounding box;
+the earlier reconstructed sectors are diagnostic failures, not accepted proof.
+Retain the1GB, normal1and one-heavy-native-worker limits. No elapsed-time waiver
+is adopted when pressure remains2.
+
+Reject STEP with duplicated hidden feature definitions. A clean leaf-only
+export is implemented but remains unrun after resource refusal. Deliver only
+an explicitly incomplete review ZIP with native geometry, sources and three
+rendered views; never label the rejected STEP, native UI or standalone edit
+check passed. Preserve all failed/blocked receipts. Continue those gates at
+actual normal1. No user apps are closed and no vendor cache/seal is altered.
+
+## 2026-11-26 — Open the saved gearbox without rebuilding
+
+The user's open request selects the accepted saved gearbox. Add a bounded
+open-only route through the existing isolated safe FreeCAD profile, preserving
+the model hash and avoiding save, recompute, rendering and export. Do not use
+the fuller Review-Views macro merely to open the model. Actual pressure2still
+blocks launch; retain normal1and all other user applications.
+
+## 2026-11-26 — User-selected incremental/modern gearbox motion preview
+
+The user's part-by-part instruction changes the viewing strategy: admit one
+cached BRep up to8MiB at pressure1/2with a768MiB sampled GUI stop, rather than
+loading/generating the complete parametric assembly. Whole mechanism uses
+167670actual cached CAD triangles (visual mesh, not a new engineering model).
+Keep full-graph/heavy-worker normal1and existing budget checks unchanged.
+The original FCStd and draft ZIP stay immutable; no other apps are closed.
+The old viewer process later disappears for an unassigned reason; reopen into
+the modern AeroWorkbench only after fresh process inventory.
+
+Support actual native Mesh components and measured mesh bounds in the generic
+navigator, preserving the BRep path. A separate preview tag enables gearbox
+controls in the existing mechanism inspector. Use transient Coin transforms
+for exact signed ratios about world-Zaxes atX0/-200, never saved placements.
+Choose12RPM as editable slowed visual input speed, coloured tracking dots and
+Start/Pause/Reset. The header action reuses the same controller. Paused or
+exploded preview has no physical/dynamic/contact qualification. Animation is
+view-only and leaves the accepted engineering model hash unchanged.
+
+## 2026-11-26 — Full-size printed gearbox derivative and fit-first delivery
+
+User choices: full size with split parts for a 220 mm bed; printed bushings and
+mostly printed connectors. These authorize file preparation, not upload or
+physical printing. Preserve the engineering source and create a separate
+hand-turn plastic demonstrator. PETG, 0.4 nozzle/0.20 layer starting settings,
+220 x 220 x 250 assumed build volume, 8 mm brim, D interfaces, removable headed
+pins/keepers and a 36-piece fit batch are bounded defaults, not printer-qualified
+or strength-rated decisions. Material/fit guidance sources: Prusa PETG guide
+https://help.prusa3d.com/article/petg_2059 and modeling guide
+https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135 . Native
+involute API/height/thickness formula is inspected in the installed FreeCAD
+27.1.0 build 2026-11-10 `fcgear/involute.py`.
+
+Keep original pitch diameters/modules/helix, phases and centres. Add 0.10 mm
+normal tooth thinning per gear for print clearance, compensating fcgear's
+height coefficients so nominal OD/root remain. This does not change the
+zero-shift/zero-backlash engineering master. Helical wheel seams follow the
+helix in tooth spaces; 127-tooth spur quarters necessarily have unequal tooth
+counts. Split only the long intermediate shaft; add antirotation D/square
+interfaces and removable keys. The six printed plain bushings replace bearing
+types/capacity only in the plastic derivative. Carrier/attachment and axial
+endplay remain lecturer/physical-fit inputs. Feet add 20 mm to the original
+overall height (422 mm total) and clear the handwheel above the bench.
+
+Use 0.20 radial D-hole/seat clearance, 0.30 radial bushing running clearance,
+0.40 diametral pin clearance, 0.25 panel seams and 0.15 gear seams as editable
+prototype choices. First physical samples must select/tune them before the
+remaining quantity. Add no purchased fasteners, adhesive or ball bearings.
+No load, thrust, retention, wear or powered-use rating is inferred.
+
+Keep normal-1 heavy native admission and existing resource limits unchanged
+after repeated actual pressure-2 stops. Individual printable solids/meshes are
+accepted; complete current-geometry interference is BLOCKED at 40/992 pairs.
+Ship a separate first-fit bundle and label the full kit PRELIMINARY with the
+572-piece remainder on HOLD. Do not call an incomplete scan passed. Native
+parameter/source regeneration is exposed for review but its fresh GUI proof
+remains pending. No advance beyond numbered prompt 42 is inferred.
+
+## 2026-11-26 — Complete the gearbox digital files and reveal them in Finder
+
+At actual normal pressure 1, resolve the two measured rear keeper/stem overlaps
+by moving the shared rear fastening X coordinate to +/-26 mm. Keep the layout
+and native arm parameter tied to one named value. Rebuild only affected solids,
+then rerun all current-geometry candidate checks. Bind native collision reports
+to exact layout/BRep hashes; verify them before clearing preliminary delivery
+status. Broad-phase exclusion must also bound potential common volume for thin
+overlaps. All 992 native candidates pass; all other pair AABB volume bounds are
+below 0.001 mm3. Physical sample approval still precedes the remaining 572 pieces.
+
+Use the project's existing STEP roundtrip criteria from `exporting._step`, not
+an invented stricter volume-integration threshold: relative 1e-7 or absolute
+0.001 mm3, with 0.0001 mm bounds. Retain the earlier failures and actual measured
+4.88033e-8 relative difference. Accept only the exact STEP hash freshly imported
+as the 95 expected closed solids. Standalone feature-source acceptance must
+isolate the CAD namespace in its fresh console process so installed workbench
+imports cannot substitute repository modules. Never purge the live user's GUI
+namespace. The original engineering model remains immutable.
+
+Expose one common transactional print-part regeneration function to the macro
+and native console probe. Reject invalid ring dimensions before CAD mutation.
+Console edit/undo/redo evidence is separate from unrun GUI macro execution.
+Exclude old FreeCAD backups from supplier archives while retaining local history.
+
+User preference: clickable deliverables should open in the filesystem. Provide
+the real local delivery folder and reveal it in Finder, using Terra for native
+UI actions/verification as requested. Do not alter global chat routing or file
+associations. Finder contains only the eight current delivery entries; prior
+preliminary archives remain outside it. No print, upload, purchase or publication
+is authorized by this preference or by the continuation request.
+
+The user then requests only the files needed to print the complete reductor.
+Provide an STL-only folder/archive with one file per required physical piece
+(590 files, 92 distinct designs), so printing every file once gives the exact
+assembly quantities without a separate BOM. Omit fit coupons and all non-print
+artifacts. Preserve prior packages separately. Use the local folder link and
+Terra Finder reveal; no physical printing is implied.
+
+User corrects the intended total to around 20 parts. This supersedes the
+590-piece prototype as the current delivery target, while preserving it as
+history. Treat the target as actual physical printed pieces, with integral
+connections replacing the added bracket/strap/pin system. Ask the one necessary
+size/printer/enclosure tradeoff rather than silently undoing the previously
+chosen full size or closed housing. A 20-piece budget/envelope is a proposal;
+no new geometry or physical performance is yet accepted.
+
+## 2026-11-28 — User-selected half-size enclosed twenty-piece gearbox
+
+The user's explicit half-size (~28 cm), enclosed housing, 220 mm printer choice
+supersedes the previous full-size print choice. Count actual physical pieces,
+not distinct STL designs: 3 shafts + 4 whole gears + 6 bushes + 1 carrier + 6
+shell sections = 20. Integrate hubs, collars, D flats and housing/cover connections;
+do not add loose brackets, pins or keepers. Rest on the reinforced flat rear wall.
+Keep the full-size engineering master and superseded 590-piece files untouched.
+
+Scale nominal modules, axes and stations by 0.5: 100 mm centre distances and
+2.5 mm shaft-end gap. Preserve tooth counts, helix hands and exact ratios. Keep
+printing clearances in actual mm: 0.3 journal/bush radial, 0.2 gear-bore/pilot
+radial and 0.25–0.30 integral joint gaps. Use preliminary 0.10 normal tooth thinning
+per gear; compensate addendum/root coefficients to retain nominal diameters.
+PETG is a starting material assumption for this hand model, not a substitute
+material approval for the original Steel 45 power-transmission specification.
+Carrier capture, integral catches, process/support settings and physical fits
+remain explicitly preliminary. Do not infer torque, RPM or service-life ratings.
+
+Deliver exactly 20 individual STEP solids in one folder, and exactly 20 bed-posed
+STLs in another. Place the 20-part assembly STEP/native model, guides, sources,
+review views and receipts outside those folders. A file in each format describes
+the same physical piece; it does not increase the physical count. Keep the user’s
+local-filesystem preference: real local folder links and Terra Finder reveal.
+
+Preserve the general STEP exporter criteria. The G1 helical prototype fails its
+strict volume-integration test by 5.39 ppm despite matching sampled boundaries.
+Use a separate recorded local print-prototype qualification of 10 ppm and <=0.0001
+mm sampled bidirectional face-boundary deviation; 10,758 samples measure max
+2.47009e-11 mm. Numerical integration is an inference, not an established kernel
+root cause. Keep failed/blocked attempts. Compare the assembly STEP with the
+sum of accepted per-part STEP volumes as well as source bounds/20-solid count;
+record the original BRep volume difference separately. This does not qualify
+physical manufacturing or erase the stricter historical failure.
+
+Serialize small native collision jobs instead of expanding the normal-pressure,
+1 GiB / 120 s policy. Bind all accepted pair checks to the exact layout/BRep
+hashes. Source-proxy edit/undo/recompute acceptance is a fresh isolated console
+check, distinct from unrun GUI editing. No numbered playbook advance is inferred.

@@ -1,0 +1,242 @@
+{
+  "status": "PASS",
+  "kind": "actual native geometry/reopen/mesh/static-collision acceptance; physical fit separate",
+  "source_sha256": "bd42290481c99c288ce6216a3e11272e59b3701d6443ac10c2f5b491d66e948b",
+  "parts": 780,
+  "print_definitions": 138,
+  "mesh_designs": 138,
+  "static_collision_batches": 32,
+  "exact_common_checks": 3863,
+  "inherited_unchanged_blade_repeat_pairs": 204,
+  "groups": {
+    "lp": 220,
+    "hp": 218,
+    "fixed": 342
+  },
+  "assembled_bounds_mm": [
+    [
+      46.875729360388256,
+      -139.19978798632968,
+      -145.0
+    ],
+    [
+      772.3820073163695,
+      139.19978798632968,
+      139.2
+    ]
+  ],
+  "assembled_dimensions_mm": [
+    725.5062779559812,
+    278.39957597265936,
+    284.2
+  ],
+  "maximum_sampled_rss_bytes": 312852480,
+  "maximum_sampled_footprint_bytes": 249398160,
+  "resource_policy": "one worker,actual normal1,120s and1GiB sampled-memory stops unchanged",
+  "metal_hardware_required": 0,
+  "physical_fit": "PENDING",
+  "general_mesh_self_intersection": "UNRUN",
+  "continuous_motion_collision_sweep": "UNRUN",
+  "runs": [
+    {
+      "phase": "revise",
+      "folder": "native-10",
+      "elapsed_s": 3.060104791991762
+    },
+    {
+      "phase": "reopen",
+      "folder": "v10-reopen-00",
+      "elapsed_s": 8.117866958011291
+    },
+    {
+      "phase": "export",
+      "folder": "v10-export-00",
+      "elapsed_s": 1.7655165000032866
+    },
+    {
+      "phase": "export",
+      "folder": "v10-export-01",
+      "elapsed_s": 1.764042208000319
+    },
+    {
+      "phase": "export",
+      "folder": "v10-export-02",
+      "elapsed_s": 2.1040088750014547
+    },
+    {
+      "phase": "export",
+      "folder": "v10-export-03",
+      "elapsed_s": 1.744225375005044
+    },
+    {
+      "phase": "export",
+      "folder": "v10-export-04",
+      "elapsed_s": 1.1191218750027474
+    },
+    {
+      "phase": "export",
+      "folder": "v10-export-05",
+      "elapsed_s": 0.8867349999927683
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-00",
+      "elapsed_s": 10.929343083000276
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-01",
+      "elapsed_s": 13.388428833000944
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-02",
+      "elapsed_s": 8.570798082990223
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-03",
+      "elapsed_s": 11.718417958996724
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-04",
+      "elapsed_s": 10.255090457998449
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-05",
+      "elapsed_s": 10.43552808300592
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-06",
+      "elapsed_s": 10.313194333997671
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-07",
+      "elapsed_s": 8.834996042001876
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-08",
+      "elapsed_s": 6.829770083990297
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-09",
+      "elapsed_s": 6.879594292011461
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-10",
+      "elapsed_s": 8.68469979200745
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-11",
+      "elapsed_s": 6.855205040992587
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-12",
+      "elapsed_s": 10.992667457991047
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-13",
+      "elapsed_s": 10.84586025000317
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-14",
+      "elapsed_s": 10.924898625002243
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-15",
+      "elapsed_s": 10.463355959000182
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-16",
+      "elapsed_s": 8.56268554199778
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-17",
+      "elapsed_s": 6.152400959006627
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-18",
+      "elapsed_s": 6.794422624996514
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-19",
+      "elapsed_s": 6.873551374999806
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-20",
+      "elapsed_s": 6.334896457992727
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-21",
+      "elapsed_s": 10.330341499997303
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-22",
+      "elapsed_s": 10.881984082996496
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-23",
+      "elapsed_s": 10.788992209010758
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-24",
+      "elapsed_s": 11.007391833001748
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-25",
+      "elapsed_s": 7.9714914159994805
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-26",
+      "elapsed_s": 6.100266250010463
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-27",
+      "elapsed_s": 6.574779832997592
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-28",
+      "elapsed_s": 7.61259291699389
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-29",
+      "elapsed_s": 6.727582874998916
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-30",
+      "elapsed_s": 10.840828208005405
+    },
+    {
+      "phase": "collisions",
+      "folder": "v10-collisions-31",
+      "elapsed_s": 10.819178791003651
+    }
+  ]
+}

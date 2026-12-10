@@ -1,7 +1,7 @@
 """Installed0.169.0 approval decisions; no implicit or persistent grants."""
 
 
-def approval_response(method, params, allow):
+def approval_response(method, params, allow, answers=None):
     if method in (
         "item/commandExecution/requestApproval",
         "item/fileChange/requestApproval",
@@ -14,8 +14,11 @@ def approval_response(method, params, allow):
         return {"permissions": params["permissions"] if allow else {}, "scope": "turn"}
     if method == "mcpServer/elicitation/request":
         if allow:
-            raise ValueError(
-                "Structured MCP form input is not implemented; cancel request"
-            )
+            from .elicitation import form_content
+
+            return {
+                "action": "accept",
+                "content": form_content(params, {} if answers is None else answers),
+            }
         return {"action": "decline", "content": None}
     raise ValueError("Unsupported interactive request; no permission granted")

@@ -1,0 +1,57 @@
+{
+  "status": "FAIL",
+  "phase": "create",
+  "pid": 16618,
+  "kind": "actual native CAD/bridge; no manual GUI or operating physics",
+  "checks": [
+    {
+      "method": "get_project_state",
+      "transaction_id": null
+    },
+    {
+      "method": "create_engine_schematic",
+      "transaction_id": "412c87cc-722e-47d2-abee-129d307ac80b"
+    },
+    {
+      "method": "get_project_state",
+      "transaction_id": null
+    },
+    {
+      "method": "clone_engine_schematic",
+      "transaction_id": "f1e9713d-9851-4ce9-a2c6-eadca6b1c8d4"
+    },
+    {
+      "method": "get_project_state",
+      "transaction_id": null
+    }
+  ],
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "startup_memory": {
+    "rss_bytes": 94142464,
+    "physical_footprint_bytes": 42615504,
+    "lifetime_peak_rss_bytes": 94109696,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "source_validation": {
+    "solid_count": 183,
+    "fan_instances": 36,
+    "stage_layout": {
+      "fan": 1,
+      "LPC": 4,
+      "HPC": 9,
+      "HPT": 1,
+      "LPT": 4
+    },
+    "notice": "A320ceo CFM56-5B schematic study. Published fan count, datum span and stage counts; all internal profiles, stations, walls and clearances are schematic estimates. No operating analysis, production drawing, mass/material rating or manufacturing qualification."
+  },
+  "restored_cache_and_displaced_negative": true,
+  "handler_cause": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_schematic.FCMacro\", line 32, in wrapped\n    return callback(request)\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/runtime.py\", line 107, in apply_edits\n    result = super().apply_edits(request)\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/editing.py\", line 300, in apply_edits\n    with self._exclusive(request) as (doc, project), ExitStack() as resources:\n         ~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/lib/python3.13/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/editing.py\", line 119, in _exclusive\n    raise CommandFailure(\n    ...<2 lines>...\n    )\naeroworkbench.commands.inspection.CommandFailure: Recompute pending document changes first\n",
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_schematic.FCMacro\", line 158, in <module>\n    edit = call(\n        \"set_parameter\",\n    ...<7 lines>...\n        },\n    )\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/engine_schematic.FCMacro\", line 81, in call\n    assert result[\"status\"] == \"ok\", result\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'document_session_id': 'd02ddc6e-d76f-4e0e-93e0-09d42bd70c21', 'host_main_thread': True, 'host_gui_up': False, 'transaction_id': '23a25ce8-d6f7-4d69-af46-70534ed73af0', 'command': 'set_parameter', 'status': 'error', 'data': None, 'error': {'code': <ErrorCode.UNRECOMPUTED_DOCUMENT: 'unrecomputed_document'>, 'message': 'Recompute pending document changes first'}, 'summary': 'unrecomputed_document'}\n"
+}

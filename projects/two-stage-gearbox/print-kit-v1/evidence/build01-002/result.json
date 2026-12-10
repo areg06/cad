@@ -1,0 +1,7 @@
+{
+  "status": "FAIL",
+  "pid": 73135,
+  "phase": "parts",
+  "rows": [],
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/gearbox_printing.FCMacro\", line 91, in <module>\n    checked = _mesh(\n        bed,\n    ...<2 lines>...\n        label=name,\n    )\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/exporting.py\", line 113, in _mesh\n    raise ValueError(\"Mesh exceeds the supported100000-facet limit\")\nValueError: Mesh exceeds the supported100000-facet limit\n"
+}

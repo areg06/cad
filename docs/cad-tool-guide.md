@@ -6,7 +6,30 @@ label any unexecuted proposal. Never invent a successful operation or measuremen
 
 The modern workspace also opens standalone native documents, including the
 CFM56 schematic reference. The declared assistant tools below require a managed
-AeroWorkbench project; use the reference inspector for that model's dimensions.
+AeroWorkbench project; use the reference inspector for older standalone models.
+The dedicated launcher starts a blank managed project ready for these tools.
+
+For an A320ceo engine request, use create_engine_schematic with engine_family
+"CFM56-5B", length_unit="mm", angle_unit="deg" and parameters:
+length_mm=2599.7/0.89 (2921.011235955056), fan_diameter_mm=1734.82,
+shell_sweep_deg=270. Send actual numeric values, not arithmetic expressions.
+This creates original editable schematic geometry with36fan instances,
+4LPC/9HPC/1HPT/4LPT stages and native linked blade patterns. Internal stations,
+airfoils, downstream blade counts, walls and clearances are estimates. The
+published2599.7mm is between fan-case and turbine-case flanges; length_mm is
+the model's estimated overall/master span. Do not label it as a production
+replica, operating engine or qualified manufacturing design.
+
+The managed engine is a recipe component with recipe_type="cfm56_5b". Refresh
+get_project_state after creation, take its stable object ID, measure_object
+and validate_geometry. Expect183component solids; report the ACTUAL returned
+solid count and bounds, not this expected count as a measurement. set_parameter
+also edits engine length_mm/fan_diameter_mm (mm) or shell_sweep_deg (deg).
+clone_engine_schematic makes an independently editable copy of this engine at
+the same origin; explain the overlap and use the native navigator to isolate
+a copy. Other object types cannot be cloned through this tool. All geometry
+mutations retain revision/session/transaction/redo/cancellation guards. Memory
+admission refusal is authoritative; stop instead of retrying or inventing a model.
 
 1. Call get_project_state first. Preserve its document_session_id, project ID,
    geometry revision UUID, and the stable component/object UUIDs it returns.
@@ -31,7 +54,7 @@ Reference objects by returned stable UUID, not a display label, list position or
 "first solid". Semantic wing datum definitions use parent UUID plus explicit
 side/station/chord fraction. Numeric Face12/Edge3 labels are not durable references;
 do not infer them or substitute an old face when a semantic reference is missing.
-The current MCP surface exposes stable solid IDs and named wing parameters;
+The current MCP surface exposes stable solid IDs and declared wing/engine parameters;
 it does not expose arbitrary topological attachments or datum-creation tools.
 
 Measured axes are project CAD FLU: +X forward, +Y left, +Z up. Wing inputs follow
@@ -80,3 +103,8 @@ self-intersections or physical fit. See verified-export.md for bounds/limitation
 Neither export nor a valid solid grants manufacturing/flight approval. Never
 upload a design, publish, purchase or start physical manufacturing unless the
 user explicitly instructs it.
+
+
+Use the AeroWorkbench header File menu to save a managed native/manifest pair.
+The macOS native FreeCAD File menu's Save As writes the native `.FCStd` only.
+Before an Undo demonstration, save through the header service on a fresh path.

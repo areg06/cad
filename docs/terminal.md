@@ -5,14 +5,22 @@ for supported revision-tracked CAD edits from this shell. These edits share
 native transactions/Undo and invalidate an overlapping assistant turn. See
 [commands and conflict handling](concurrency.md).
 
-Open **AeroWorkbench → Terminal** and Start shell. The native QTermWidget2.5.0
-widget runs `/bin/zsh -l -i` on its own real POSIX PTY. It supports shell editing,
+Open **AeroWorkbench → Terminal**. Each open CAD document has its own terminal
+and Codex chat; a new project's chat starts when its terminal is first shown.
+The native QTermWidget2.5.0 widget runs `/bin/zsh -l -i` on its own real POSIX PTY.
+It supports shell editing,
 ANSI/VT screen behavior, fullscreen applications, resize, Ctrl-C and bounded
 scrollback. This is independent of the assistant's app-server conversation.
 The maintained Konsole-derived parser/widget handles terminal behavior; the
 project's adapter does not implement an escape-sequence renderer.
 
-The dock shares native tabs with the project/assistant and can float or redock.
+The large right-side dock is labelled **Terminal · project name** and shares
+native tabs with Inspector. Switching the active document restores its terminal,
+including its running job, scrollback and unsent input. Background terminals are
+hidden and remain running. Switching workbenches also preserves them. A project's
+**Codex chat** button focuses its existing session; it starts Codex only when that
+panel has no shell, so it never injects a command into an existing job.
+
 The directory label shows the session's starting directory and active project's
 directory separately. Saved projects start in their FCStd directory, passed as
 structured native arguments, including spaces and quotes. An unsaved project
@@ -34,7 +42,56 @@ interactive cursor/function-key navigation. Ctrl-C sends the actual interrupt
 character to the foreground terminal job. End session or dock Close sends HUP
 only to process groups in the live owned shell's POSIX session, then releases the
 native widget/PTY through its supported lifecycle. Unrelated processes are not
-targeted. A workbench switch keeps the separately owned terminal available.
+targeted. Closing or ending a panel affects only its own terminal; quitting
+FreeCAD ends all terminals owned by the application.
+
+
+## Discuss model edits here
+
+The normal Terminal command supplies the selected document's label, model path,
+working directory and units to the installed Codex CLI. Saved documents start
+in their own directory; unsaved documents use the application source workspace.
+Private context files live under `.aeroworkbench/project-terminals/`. Save As or
+renaming updates that context while keeping the same conversation and running
+shell. A running shell's directory changes only through its normal `cd` command.
+The existing conversation was adopted in place without a host or PTY restart.
+
+Projects are distinguished by open document identity, including documents with
+the same label. Closing/reopening a document or restarting the application is
+not automatic chat resumption; use ordinary Codex history when needed. Each
+terminal is a separate PTY/conversation, not an operating-system sandbox. Agents
+must recheck document binding/revision through supported CAD tools before edits;
+the context file itself is not a live CAD binding token.
+
+New Codex starts require normal memory pressure and use existing CLI
+authentication and policy. Hidden sessions are preserved rather than stopped to
+make room. If startup is deferred, use **Codex chat** again when resources permit.
+
+For the optional repository-level coursework helper, start a shell and run:
+
+```sh
+cd /path/to/CAD
+.venv/bin/python -B scripts/talk_edits.py
+```
+
+This uses the installed Codex CLI and existing login/configuration/approval
+policy. It opens the repository as its working root and supplies the coursework
+handoff path; it does not import the desktop chat transcript. The helper does
+not bypass approval/sandbox/trust settings or modify authentication storage.
+If Codex is already running in the terminal, keep that conversation and provide
+`projects/coursework-variant1/TERMINAL_HANDOFF.md` as context instead of starting
+another copy. The handoff states the current model/source/evidence and the
+limits of the existing managed-project MCP tools for a native mechanism.
+
+The terminal renderer has a260px minimum height. By user preference, the modern
+workspace opens it as a large right-side pane, targeting680px width (minimum560px),
+with Inspector available in the neighbouring tab. This avoids the earlier
+three-row Codex display. Send line sends a
+real Return (CR); LF was interpreted as a draft newline by the Codex TUI.
+`freecad/open_edit_terminal.FCMacro` applies the sizing/submission bindings to an
+already-running panel without restarting its shell or foreground jobs. Closing
+or ending the terminal still ends its owned session, so do not use app restart
+as a routine reload step while that session is doing work.
 
 ## Dependency decision and build
 

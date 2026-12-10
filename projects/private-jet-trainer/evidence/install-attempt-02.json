@@ -1,0 +1,5 @@
+{
+  "status": "FAIL",
+  "kind": "actual exact-target GUI-thread installation",
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tmp/private-jet01/install.FCMacro\", line 25, in <module>\n    with workspace_document._reference_budget():\n         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/lib/python3.13/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/Users/aregkhachatryan/Desktop/CAD/src/aeroworkbench/adapters/freecad/workspace_document.py\", line 25, in _reference_budget\n    raise ValueError(\"Free memory before rebuilding the engine model\")\nValueError: Free memory before rebuilding the engine model\n"
+}

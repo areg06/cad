@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "pid": 90398,
+  "phase": "validate",
+  "rows": [
+    {
+      "pair_number": 26,
+      "parts": [
+        "02_INTERMEDIATE_SHAFT",
+        "10_BUSH_INTERMEDIATE_LOWER"
+      ],
+      "method": "Native clipped common",
+      "common_mm3": 0.0
+    },
+    {
+      "pair_number": 27,
+      "parts": [
+        "02_INTERMEDIATE_SHAFT",
+        "11_BUSH_INTERMEDIATE_UPPER"
+      ],
+      "method": "Native clipped common",
+      "common_mm3": 0.0
+    },
+    {
+      "pair_number": 31,
+      "parts": [
+        "02_INTERMEDIATE_SHAFT",
+        "15_HOUSING_LEFT"
+      ],
+      "method": "Native clipped common",
+      "common_mm3": 0
+    },
+    {
+      "pair_number": 35,
+      "parts": [
+        "02_INTERMEDIATE_SHAFT",
+        "19_TOP_LEFT"
+      ],
+      "method": "Native clipped common",
+      "common_mm3": 0
+    }
+  ],
+  "layout_sha256": "c34f45d1e7a6e7afa9b69321b7ea5c0139e918da3c9e7b54449b1f4c658ae8be",
+  "brep_sha256": {
+    "02_INTERMEDIATE_SHAFT": "8302cf27d411d48bc64cddfefd128107acf993ccb18c61caded9e70c228762f8",
+    "10_BUSH_INTERMEDIATE_LOWER": "ee51b4d507d1f69538e7e6eced628953435a4b8977a808561da0ba14c106413b",
+    "11_BUSH_INTERMEDIATE_UPPER": "ee51b4d507d1f69538e7e6eced628953435a4b8977a808561da0ba14c106413b",
+    "15_HOUSING_LEFT": "3dae7ec74075fc8f4ed0d30caf3084dac573a6a4baf436dba4849966a933d2b7",
+    "19_TOP_LEFT": "11a7ff3d2dfa370de1120442da3c359903f9238fa2dfd759b78127dabce4e107"
+  },
+  "total_pairs": 190,
+  "max_common_mm3": 0.0
+}

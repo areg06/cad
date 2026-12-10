@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "pid": 66290,
+  "kind": "actual native Coin/timer/render; CUA separate",
+  "playing": true,
+  "input_preview_rpm": 12.0,
+  "snapshots": [
+    {
+      "frames": 14,
+      "input_degrees": 32.527635047910735,
+      "shaft_angles_degrees": [
+        32.527635047910735,
+        -7.714887799824982,
+        2.004655884993893
+      ],
+      "actual_Coin_transforms": {
+        "1": {
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point": [
+            8.43132209777832,
+            5.377063274383545,
+            0.0
+          ],
+          "expected": [
+            8.431321959910848,
+            5.377063325675558,
+            0
+          ]
+        },
+        "2": {
+          "axis": [
+            -200.0,
+            0.0,
+            0.0
+          ],
+          "point": [
+            -190.09051513671875,
+            -1.3424358367919922,
+            0.0
+          ],
+          "expected": [
+            -190.0905164886028,
+            -1.342436790819852,
+            0
+          ]
+        },
+        "3": {
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point": [
+            9.993879318237305,
+            0.34980708360671997,
+            0.0
+          ],
+          "expected": [
+            9.993879877681286,
+            0.34980707608208916,
+            0
+          ]
+        }
+      },
+      "image_sha256": "175198494f95a472ec2a34f9def2846380c27538deeeff34fbc933fdebcc230e"
+    },
+    {
+      "frames": 77,
+      "input_degrees": 186.51029709535652,
+      "shaft_angles_degrees": [
+        186.51029709535652,
+        -44.236416618770455,
+        11.494501956058466
+      ],
+      "actual_Coin_transforms": {
+        "1": {
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point": [
+            -9.935514450073242,
+            -1.133817434310913,
+            0.0
+          ],
+          "expected": [
+            -9.935514949514102,
+            -1.1338177490151495,
+            0
+          ]
+        },
+        "2": {
+          "axis": [
+            -200.0,
+            0.0,
+            0.0
+          ],
+          "point": [
+            -192.8353271484375,
+            -6.9762115478515625,
+            0.0
+          ],
+          "expected": [
+            -192.83532648224485,
+            -6.976206231468377,
+            0
+          ]
+        },
+        "3": {
+          "axis": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point": [
+            9.7994384765625,
+            1.9927393198013306,
+            0.0
+          ],
+          "expected": [
+            9.799438312506442,
+            1.9927390093489106,
+            0
+          ]
+        }
+      },
+      "image_sha256": "2c912311d5a158998e111b8519e40129cf3ca9968f4ae932cb2f946a552b33b8"
+    }
+  ],
+  "all_17_CAD_placements_unchanged": true,
+  "source_unchanged": true,
+  "rotating_parts": 7,
+  "fixed_parts": 10,
+  "transient_marker_dots": 4,
+  "samples": [
+    {
+      "rss_bytes": 279265280,
+      "physical_footprint_bytes": 538461600,
+      "lifetime_peak_rss_bytes": 526729216,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": true,
+      "pressure": 1
+    },
+    {
+      "rss_bytes": 298991616,
+      "physical_footprint_bytes": 550618528,
+      "lifetime_peak_rss_bytes": 526729216,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": true,
+      "pressure": 1
+    },
+    {
+      "rss_bytes": 299024384,
+      "physical_footprint_bytes": 550684064,
+      "lifetime_peak_rss_bytes": 526729216,
+      "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+      "system_pressure_measured": true,
+      "pressure": 1
+    }
+  ]
+}

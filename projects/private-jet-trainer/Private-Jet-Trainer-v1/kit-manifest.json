@@ -1,0 +1,5289 @@
+{
+  "schema_version": 1,
+  "revision": "educational-private-jet-v1-candidate",
+  "status": "DIGITAL_EXPORTS_VERIFIED_PHYSICAL_FIT_PENDING",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "spec": {
+    "width_clearance_mm": 0.4,
+    "axial_clearance_mm": 0.2,
+    "minimum_wall_mm": 1.6,
+    "trailing_edge_mm": 0.8,
+    "length_mm": 330.0
+  },
+  "fan_diameter_mm": 160,
+  "case_envelope_diameter_mm": 208,
+  "architecture": "FJ44-1A-inspired two-spool business-jet turbofan",
+  "operation": "Hand turn only; no motor, compressed air, fuel or combustion.",
+  "manufacturing_release": false,
+  "physical_fit": "PENDING",
+  "sources": [
+    {
+      "title": "EASA IM.E.016 issue 13, section III.2, PDF page 8",
+      "url": "https://www.easa.europa.eu/sites/default/files/dfu/TCDS%20IM%20E%20016%20%20issue%2013_210721.pdf",
+      "use": "FJ44-1A: one fan, one axial compressor, one centrifugal compressor, one HP turbine and two LP turbine stages; two concentric spools."
+    },
+    {
+      "title": "Smithsonian National Air and Space Museum, Williams FJ44",
+      "url": "https://airandspace.si.edu/collection-objects/williams-fj44-turbofan-engine/nasm_A20070018001",
+      "use": "Business-jet context; integrated fan/compressor construction. The detachable fan/booster in this kit are teaching adaptations."
+    },
+    {
+      "title": "NASA CR-2003-212466, baseline engine description",
+      "url": "https://ntrs.nasa.gov/citations/20030068101",
+      "use": "Radial/folded combustor and rotating fuel slinger reference; no production contour, performance or service procedure reproduced."
+    },
+    {
+      "title": "Prusa PETG material guidance",
+      "url": "https://help.prusa3d.com/article/petg_2059",
+      "use": "Starting material guidance only; physical fits remain unmeasured."
+    }
+  ],
+  "parts": [
+    {
+      "id": "P01",
+      "name": "Fan-blade",
+      "quantity": 16,
+      "group": "fan",
+      "note": "Individual slide-in dovetail blade; no glue or print-in-place joint.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          2.804313271330991e-16,
+          4.492551751216049e-14,
+          -3.9968028886505636e-16
+        ],
+        "maximum_mm": [
+          15.635983674560386,
+          17.281481689188947,
+          59.00000010000003
+        ],
+        "dimensions_mm": [
+          15.635983674560386,
+          17.2814816891889,
+          59.00000010000003
+        ]
+      },
+      "volume_mm3": 1660.982428384983,
+      "exports": {
+        "3mf": {
+          "facets": 6320,
+          "vertices": 3162,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              15.632,
+              17.281,
+              59.0
+            ]
+          ],
+          "dimensions_mm": [
+            15.632,
+            17.281,
+            59.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            1651.1693276403344
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -9.813100744648636,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 6320,
+          "vertices": 3162,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              15.631999969482422,
+              17.2810001373291,
+              59.0
+            ]
+          ],
+          "dimensions_mm": [
+            15.631999969482422,
+            17.2810001373291,
+            59.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            1651.169445624749
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -9.812982760234036,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 16,
+      "files": {
+        "stl": {
+          "path": "STL/P01-Fan-blade__QTY-16.stl",
+          "sha256": "b78b9a44ba422b0c6cf599493ccc060a00af584bc4f27a7d39b808f38010a3c6",
+          "facets": 6320
+        },
+        "3mf": {
+          "path": "3MF/P01-Fan-blade__QTY-16.3mf",
+          "sha256": "d4f8362215b9bf7fdd9235c5f283345a16b786d93eb34ef8856d78eef9c0a080",
+          "facets": 6320
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "name": "Fan-disc",
+      "quantity": 1,
+      "group": "fan",
+      "note": "Separate keyed rotor disc.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          -1.3503635550977382e-15,
+          0.0,
+          -3.3567765966059865e-16
+        ],
+        "maximum_mm": [
+          47.93914731442891,
+          47.9391473144289,
+          12.400000000000007
+        ],
+        "dimensions_mm": [
+          47.93914731442891,
+          47.9391473144289,
+          12.400000000000007
+        ]
+      },
+      "volume_mm3": 19366.985086658806,
+      "exports": {
+        "3mf": {
+          "facets": 1704,
+          "vertices": 846,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              47.939,
+              47.939,
+              12.4
+            ]
+          ],
+          "dimensions_mm": [
+            47.939,
+            47.939,
+            12.4
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            19353.014886799996
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -13.970199858809792,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1704,
+          "vertices": 846,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              47.93899917602539,
+              47.93899917602539,
+              12.399999618530273
+            ]
+          ],
+          "dimensions_mm": [
+            47.93899917602539,
+            47.93899917602539,
+            12.399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            19353.014250767923
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -13.970835890882881,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 1,
+      "files": {
+        "stl": {
+          "path": "STL/P02-Fan-disc__QTY-01.stl",
+          "sha256": "b3847f0d2af4873c9c01b1ad668259a27185c0aff63270f8167adb5a18b95f11",
+          "facets": 1704
+        },
+        "3mf": {
+          "path": "3MF/P02-Fan-disc__QTY-01.3mf",
+          "sha256": "0de09b838d6748ede4690bcadd6eaefa412bf07946963bc054742c05daebc181",
+          "facets": 1704
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "name": "Fan-retainer",
+      "quantity": 2,
+      "group": "fan",
+      "note": "One each side of the blade roots; three M3 through screws per disc.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          48.3,
+          48.3,
+          2.4000000000000052
+        ],
+        "dimensions_mm": [
+          48.3,
+          48.3,
+          2.4000000000000052
+        ]
+      },
+      "volume_mm3": 4042.1930195943787,
+      "exports": {
+        "3mf": {
+          "facets": 1452,
+          "vertices": 720,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              48.3,
+              48.3,
+              2.4
+            ]
+          ],
+          "dimensions_mm": [
+            48.3,
+            48.3,
+            2.4
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            4037.0980848000017
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -5.094934794376968,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1452,
+          "vertices": 720,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              48.29999923706055,
+              48.29999923706055,
+              2.4000000953674316
+            ]
+          ],
+          "dimensions_mm": [
+            48.29999923706055,
+            48.29999923706055,
+            2.4000000953674316
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            4037.098211113644
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -5.094808480734628,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P03-Fan-retainer__QTY-02.stl",
+          "sha256": "dd6ddfd852206f2a828456e1925896fb742ee5a6b389dec8d3959af6db79e02c",
+          "facets": 1452
+        },
+        "3mf": {
+          "path": "3MF/P03-Fan-retainer__QTY-02.3mf",
+          "sha256": "7b49a8d5157dcf0164e2bf0e70cb3bcb4e61c92d34b0c3b4a8eb714107ce170f",
+          "facets": 1452
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "name": "Booster-blade",
+      "quantity": 12,
+      "group": "lpc",
+      "note": "Individual slide-in dovetail blade; no glue or print-in-place joint.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          2.804313271330991e-16,
+          2.4645366321564383e-15,
+          -3.9968028886505636e-16
+        ],
+        "maximum_mm": [
+          11.410226420616794,
+          11.940620791551044,
+          27.000000100000012
+        ],
+        "dimensions_mm": [
+          11.410226420616794,
+          11.940620791551043,
+          27.000000100000012
+        ]
+      },
+      "volume_mm3": 507.3108882155825,
+      "exports": {
+        "3mf": {
+          "facets": 4952,
+          "vertices": 2478,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              11.41,
+              11.941,
+              27.0
+            ]
+          ],
+          "dimensions_mm": [
+            11.41,
+            11.941,
+            27.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            505.7326405421676
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -1.5782476734149213,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 4952,
+          "vertices": 2478,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              11.40999984741211,
+              11.940999984741211,
+              27.0
+            ]
+          ],
+          "dimensions_mm": [
+            11.40999984741211,
+            11.940999984741211,
+            27.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            505.7326573824509
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -1.578230833131613,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 12,
+      "files": {
+        "stl": {
+          "path": "STL/P04-Booster-blade__QTY-12.stl",
+          "sha256": "73b0f46fbb11c419bd3d18f5834501ff663914bd928136b46e1a856d8e382915",
+          "facets": 4952
+        },
+        "3mf": {
+          "path": "3MF/P04-Booster-blade__QTY-12.3mf",
+          "sha256": "a2ebaf558132b37b62a554b707095ca445fd1d4e0d5fb8f2f7a786e4437fd048",
+          "facets": 4952
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "name": "Booster-disc",
+      "quantity": 1,
+      "group": "lpc",
+      "note": "Separate keyed rotor disc.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          -1.3503635550977382e-15,
+          0.0,
+          -3.3567765966059865e-16
+        ],
+        "maximum_mm": [
+          47.93914731442891,
+          47.9391473144289,
+          8.400000000000007
+        ],
+        "dimensions_mm": [
+          47.93914731442891,
+          47.9391473144289,
+          8.400000000000007
+        ]
+      },
+      "volume_mm3": 13468.195656311129,
+      "exports": {
+        "3mf": {
+          "facets": 1608,
+          "vertices": 798,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              47.939,
+              47.939,
+              8.4
+            ]
+          ],
+          "dimensions_mm": [
+            47.939,
+            47.939,
+            8.4
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            13454.30705639999
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -13.888599911138954,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1608,
+          "vertices": 798,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              47.93899917602539,
+              47.93899917602539,
+              8.399999618530273
+            ]
+          ],
+          "dimensions_mm": [
+            47.93899917602539,
+            47.93899917602539,
+            8.399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            13454.306830881125
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -13.888825430003635,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 1,
+      "files": {
+        "stl": {
+          "path": "STL/P05-Booster-disc__QTY-01.stl",
+          "sha256": "f132f899ef18b5a9cf6bc72a86ae3050a1354df5afa06918e77fd9e560649ba5",
+          "facets": 1608
+        },
+        "3mf": {
+          "path": "3MF/P05-Booster-disc__QTY-01.3mf",
+          "sha256": "2b6ed4146ef0aa73216a95bd4aaeb30173fe18e6a4805e0731d936d7bd5f6693",
+          "facets": 1608
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "name": "Booster-retainer",
+      "quantity": 2,
+      "group": "lpc",
+      "note": "One each side of the blade roots; three M3 through screws per disc.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          48.3,
+          48.3,
+          1.6000000000000054
+        ],
+        "dimensions_mm": [
+          48.3,
+          48.3,
+          1.6000000000000054
+        ]
+      },
+      "volume_mm3": 2694.7953463962526,
+      "exports": {
+        "3mf": {
+          "facets": 1452,
+          "vertices": 720,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              48.3,
+              48.3,
+              1.6
+            ]
+          ],
+          "dimensions_mm": [
+            48.3,
+            48.3,
+            1.6
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            2691.3987232000013
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -3.396623196251312,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1452,
+          "vertices": 720,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              48.29999923706055,
+              48.29999923706055,
+              1.600000023841858
+            ]
+          ],
+          "dimensions_mm": [
+            48.29999923706055,
+            48.29999923706055,
+            1.600000023841858
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            2691.3987405674866
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -3.3966058287660417,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P06-Booster-retainer__QTY-02.stl",
+          "sha256": "849e38ad1562af4f70a506feea31f40298b8a1aac0894c6a77eef0891a0d35b3",
+          "facets": 1452
+        },
+        "3mf": {
+          "path": "3MF/P06-Booster-retainer__QTY-02.3mf",
+          "sha256": "c01e56d6fe1337959b89b6da80ed9ef3ad48c7badeac0e2dce5219f6590fa291",
+          "facets": 1452
+        }
+      }
+    },
+    {
+      "id": "P07",
+      "name": "HPT-blade",
+      "quantity": 12,
+      "group": "hpt",
+      "note": "Individual slide-in dovetail blade; no glue or print-in-place joint.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          2.804313271330991e-16,
+          -6.077470925670262e-16,
+          -2.6645352591003756e-16
+        ],
+        "maximum_mm": [
+          10.0000002,
+          11.780972650961724,
+          19.200000100000018
+        ],
+        "dimensions_mm": [
+          10.0000002,
+          11.780972650961724,
+          19.200000100000018
+        ]
+      },
+      "volume_mm3": 333.49054310065486,
+      "exports": {
+        "3mf": {
+          "facets": 4438,
+          "vertices": 2221,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              11.781,
+              19.2
+            ]
+          ],
+          "dimensions_mm": [
+            10.0,
+            11.781,
+            19.2
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            332.49635438816625
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -0.994188712488608,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 4438,
+          "vertices": 2221,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              11.781000137329102,
+              19.200000762939453
+            ]
+          ],
+          "dimensions_mm": [
+            10.0,
+            11.781000137329102,
+            19.200000762939453
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            332.49635612281713
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -0.9941869778377281,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 12,
+      "files": {
+        "stl": {
+          "path": "STL/P07-HPT-blade__QTY-12.stl",
+          "sha256": "7bee680a0379760de69713ce2d48b305606a0011278555fc3e12e4c34972cccc",
+          "facets": 4438
+        },
+        "3mf": {
+          "path": "3MF/P07-HPT-blade__QTY-12.3mf",
+          "sha256": "34636c838c2e663f2f72c012eb15074648c1f54b752a6a136c2888a8d7e28ef3",
+          "facets": 4438
+        }
+      }
+    },
+    {
+      "id": "P08",
+      "name": "HPT-disc",
+      "quantity": 1,
+      "group": "hpt",
+      "note": "Separate keyed rotor disc.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          4.141827001944789e-17,
+          4.141827001944789e-17,
+          3.4811049234703066e-16
+        ],
+        "maximum_mm": [
+          49.94211361962698,
+          49.94211361962698,
+          8.40000000000001
+        ],
+        "dimensions_mm": [
+          49.94211361962698,
+          49.94211361962698,
+          8.40000000000001
+        ]
+      },
+      "volume_mm3": 12629.030997711563,
+      "exports": {
+        "3mf": {
+          "facets": 1992,
+          "vertices": 990,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              49.942,
+              49.942,
+              8.4
+            ]
+          ],
+          "dimensions_mm": [
+            49.942,
+            49.942,
+            8.4
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            12615.224126400004
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -13.806871311559007,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1992,
+          "vertices": 990,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              49.94200134277344,
+              49.94200134277344,
+              8.399999618530273
+            ]
+          ],
+          "dimensions_mm": [
+            49.94200134277344,
+            49.94200134277344,
+            8.399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            12615.223645154747
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -13.807352556816113,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 1,
+      "files": {
+        "stl": {
+          "path": "STL/P08-HPT-disc__QTY-01.stl",
+          "sha256": "03a1d65a5632637ce9862d3330f4c8604af40cfaa4ae9d76737be705d5e87254",
+          "facets": 1992
+        },
+        "3mf": {
+          "path": "3MF/P08-HPT-disc__QTY-01.3mf",
+          "sha256": "6d0560d5bdf60fe50ef9947b78a17a49d6f52b4fde551ecf34db51cf5674b219",
+          "facets": 1992
+        }
+      }
+    },
+    {
+      "id": "P09",
+      "name": "HPT-retainer",
+      "quantity": 2,
+      "group": "hpt",
+      "note": "One each side of the blade roots; three M3 through screws per disc.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          50.3,
+          50.3,
+          1.6000000000000059
+        ],
+        "dimensions_mm": [
+          50.3,
+          50.3,
+          1.6000000000000059
+        ]
+      },
+      "volume_mm3": 2505.2944775317155,
+      "exports": {
+        "3mf": {
+          "facets": 1452,
+          "vertices": 720,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              50.3,
+              50.3,
+              1.6
+            ]
+          ],
+          "dimensions_mm": [
+            50.3,
+            50.3,
+            1.6
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            2502.1211008
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -3.173376731715507,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1452,
+          "vertices": 720,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              50.29999923706055,
+              50.29999923706055,
+              1.600000023841858
+            ]
+          ],
+          "dimensions_mm": [
+            50.29999923706055,
+            50.29999923706055,
+            1.600000023841858
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            2502.1211241623196
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -3.1733533693959544,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P09-HPT-retainer__QTY-02.stl",
+          "sha256": "af1d1c4e039d6ab5728b9478a9d3275b504d914de34bf1b84bd847d29f8df554",
+          "facets": 1452
+        },
+        "3mf": {
+          "path": "3MF/P09-HPT-retainer__QTY-02.3mf",
+          "sha256": "085d5065085b61ce55fe58f48564707a475b7f37cfb858e56c9cfab6b2f4c948",
+          "facets": 1452
+        }
+      }
+    },
+    {
+      "id": "P10",
+      "name": "LPT1-blade",
+      "quantity": 12,
+      "group": "lpt",
+      "note": "Individual slide-in dovetail blade; no glue or print-in-place joint.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          2.804313271330991e-16,
+          2.804313271330991e-16,
+          -2.6645352591003756e-16
+        ],
+        "maximum_mm": [
+          10.36080669653367,
+          12.723450447038664,
+          23.200000100000015
+        ],
+        "dimensions_mm": [
+          10.36080669653367,
+          12.723450447038664,
+          23.200000100000015
+        ]
+      },
+      "volume_mm3": 406.3997248279772,
+      "exports": {
+        "3mf": {
+          "facets": 4722,
+          "vertices": 2363,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.361,
+              12.723,
+              23.2
+            ]
+          ],
+          "dimensions_mm": [
+            10.361,
+            12.723,
+            23.2
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            405.3331948290001
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -1.0665299989771029,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 4722,
+          "vertices": 2363,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.361000061035156,
+              12.722999572753906,
+              23.200000762939453
+            ]
+          ],
+          "dimensions_mm": [
+            10.361000061035156,
+            12.722999572753906,
+            23.200000762939453
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            405.33319756481524
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -1.0665272631619587,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 12,
+      "files": {
+        "stl": {
+          "path": "STL/P10-LPT1-blade__QTY-12.stl",
+          "sha256": "b2fdca07e87b6f7fc0b6aa44275fca24ab16328fcb0b4bfbc6a51981eff80cc4",
+          "facets": 4722
+        },
+        "3mf": {
+          "path": "3MF/P10-LPT1-blade__QTY-12.3mf",
+          "sha256": "1244c86119c32c7cb8e0b0fec328b6ba55d8bb425390ff5f2953194a6e7986c2",
+          "facets": 4722
+        }
+      }
+    },
+    {
+      "id": "P11",
+      "name": "LPT1-disc",
+      "quantity": 1,
+      "group": "lpt",
+      "note": "Separate keyed rotor disc.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          -5.613471688657522e-16,
+          -5.613471688657522e-16,
+          2.3775896801873223e-16
+        ],
+        "maximum_mm": [
+          53.946423397628685,
+          53.946423397628685,
+          8.40000000000001
+        ],
+        "dimensions_mm": [
+          53.946423397628685,
+          53.946423397628685,
+          8.40000000000001
+        ]
+      },
+      "volume_mm3": 17102.283462831165,
+      "exports": {
+        "3mf": {
+          "facets": 1992,
+          "vertices": 990,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              53.946,
+              53.946,
+              8.4
+            ]
+          ],
+          "dimensions_mm": [
+            53.946,
+            53.946,
+            8.4
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            17082.94775039999
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -19.335712431173306,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1992,
+          "vertices": 990,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              53.94599914550781,
+              53.94599914550781,
+              8.399999618530273
+            ]
+          ],
+          "dimensions_mm": [
+            53.94599914550781,
+            53.94599914550781,
+            8.399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            17082.946734754987
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -19.33672807617768,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 1,
+      "files": {
+        "stl": {
+          "path": "STL/P11-LPT1-disc__QTY-01.stl",
+          "sha256": "86f3c695c03e8581b1045336fa9970778046859fc52738693425c53950c275d3",
+          "facets": 1992
+        },
+        "3mf": {
+          "path": "3MF/P11-LPT1-disc__QTY-01.3mf",
+          "sha256": "6e9b4081e371cdb132dc8714bcd2d5b72a3667db8c4f5b402353b9e1744491d1",
+          "facets": 1992
+        }
+      }
+    },
+    {
+      "id": "P12",
+      "name": "LPT1-retainer",
+      "quantity": 2,
+      "group": "lpt",
+      "note": "One each side of the blade roots; three M3 through screws per disc.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          54.3,
+          54.3,
+          1.6000000000000063
+        ],
+        "dimensions_mm": [
+          54.3,
+          54.3,
+          1.6000000000000063
+        ]
+      },
+      "volume_mm3": 3468.3811214162038,
+      "exports": {
+        "3mf": {
+          "facets": 1452,
+          "vertices": 720,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              54.3,
+              54.3,
+              1.6
+            ]
+          ],
+          "dimensions_mm": [
+            54.3,
+            54.3,
+            1.6
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            3464.0398304
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.341291016203741,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1452,
+          "vertices": 720,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              54.29999923706055,
+              54.29999923706055,
+              1.600000023841858
+            ]
+          ],
+          "dimensions_mm": [
+            54.29999923706055,
+            54.29999923706055,
+            1.600000023841858
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            3464.0398220239113
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.3412993922925125,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P12-LPT1-retainer__QTY-02.stl",
+          "sha256": "ec2c8985783ff9ba84b67813b4cf7a1c7194f4f3353e0fc64ddfcb1a300a471b",
+          "facets": 1452
+        },
+        "3mf": {
+          "path": "3MF/P12-LPT1-retainer__QTY-02.3mf",
+          "sha256": "d231fd9945122f3c146445f7d1ba980a8eca571bea390e97f56bece3ab91ccf2",
+          "facets": 1452
+        }
+      }
+    },
+    {
+      "id": "P13",
+      "name": "LPT2-blade",
+      "quantity": 12,
+      "group": "lpt",
+      "note": "Individual slide-in dovetail blade; no glue or print-in-place joint.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          2.804313271330991e-16,
+          2.804313271330991e-16,
+          -2.6645352591003756e-16
+        ],
+        "maximum_mm": [
+          10.377213329803979,
+          13.194689345077132,
+          26.20000010000001
+        ],
+        "dimensions_mm": [
+          10.377213329803979,
+          13.194689345077132,
+          26.20000010000001
+        ]
+      },
+      "volume_mm3": 443.7540576704343,
+      "exports": {
+        "3mf": {
+          "facets": 5016,
+          "vertices": 2510,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.377,
+              13.195,
+              26.2
+            ]
+          ],
+          "dimensions_mm": [
+            10.377,
+            13.195,
+            26.2
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            441.9842372616665
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -1.769820408767771,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 5016,
+          "vertices": 2510,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.376999855041504,
+              13.194999694824219,
+              26.200000762939453
+            ]
+          ],
+          "dimensions_mm": [
+            10.376999855041504,
+            13.194999694824219,
+            26.200000762939453
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            441.98424278218914
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -1.7698148882451505,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 12,
+      "files": {
+        "stl": {
+          "path": "STL/P13-LPT2-blade__QTY-12.stl",
+          "sha256": "69b7ac6555446851cc12a594391062a6f171c666c4513bf54e0207edfeaf5073",
+          "facets": 5016
+        },
+        "3mf": {
+          "path": "3MF/P13-LPT2-blade__QTY-12.3mf",
+          "sha256": "ce8c53b3b096c9b3e9193fa73d852f7e5a84185c848320d3030a89eb6b05820f",
+          "facets": 5016
+        }
+      }
+    },
+    {
+      "id": "P14",
+      "name": "LPT2-disc",
+      "quantity": 1,
+      "group": "lpt",
+      "note": "Separate keyed rotor disc.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          -5.859072528936181e-16,
+          -1.5641420542656476e-15,
+          1.8259609144473e-16
+        ],
+        "maximum_mm": [
+          55.948346160473605,
+          55.948346160473605,
+          8.40000000000001
+        ],
+        "dimensions_mm": [
+          55.948346160473605,
+          55.948346160473605,
+          8.40000000000001
+        ]
+      },
+      "volume_mm3": 18553.621942094425,
+      "exports": {
+        "3mf": {
+          "facets": 2040,
+          "vertices": 1014,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              55.948,
+              55.948,
+              8.4
+            ]
+          ],
+          "dimensions_mm": [
+            55.948,
+            55.948,
+            8.4
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            18539.000999400007
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -14.620942694418773,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 2040,
+          "vertices": 1014,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              55.948001861572266,
+              55.948001861572266,
+              8.399999618530273
+            ]
+          ],
+          "dimensions_mm": [
+            55.948001861572266,
+            55.948001861572266,
+            8.399999618530273
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            18539.00026848976
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -14.621673604666285,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 1,
+      "files": {
+        "stl": {
+          "path": "STL/P14-LPT2-disc__QTY-01.stl",
+          "sha256": "c8a0dd0b36659c6fff7e5a247086fd77a745ad331e6261a9173d70cc98429fd7",
+          "facets": 2040
+        },
+        "3mf": {
+          "path": "3MF/P14-LPT2-disc__QTY-01.3mf",
+          "sha256": "f4b43cdf0af820d77a7e9a6e8a22418ae3c2b890b4fcbf95b99ceae30406f3c4",
+          "facets": 2040
+        }
+      }
+    },
+    {
+      "id": "P15",
+      "name": "LPT2-retainer",
+      "quantity": 2,
+      "group": "lpt",
+      "note": "One each side of the blade roots; three M3 through screws per disc.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          56.3,
+          56.3,
+          1.6000000000000063
+        ],
+        "dimensions_mm": [
+          56.3,
+          56.3,
+          1.6000000000000063
+        ]
+      },
+      "volume_mm3": 3746.3492394058285,
+      "exports": {
+        "3mf": {
+          "facets": 1452,
+          "vertices": 720,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              56.3,
+              56.3,
+              1.6
+            ]
+          ],
+          "dimensions_mm": [
+            56.3,
+            56.3,
+            1.6
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            3741.599168000003
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.750071405825565,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1452,
+          "vertices": 720,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              56.29999923706055,
+              56.29999923706055,
+              1.600000023841858
+            ]
+          ],
+          "dimensions_mm": [
+            56.29999923706055,
+            56.29999923706055,
+            1.600000023841858
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            3741.5992471758136
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.749992230014868,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P15-LPT2-retainer__QTY-02.stl",
+          "sha256": "05307e3f0ae69ee7e79f159cf3e0ae5aacb6de94545f7286f4294903cc56e27a",
+          "facets": 1452
+        },
+        "3mf": {
+          "path": "3MF/P15-LPT2-retainer__QTY-02.3mf",
+          "sha256": "f5719fdaf54989ac7fcb6700e6f70236eece1c2cdd77d10ab69e97bdd1d06b88",
+          "facets": 1452
+        }
+      }
+    },
+    {
+      "id": "P16",
+      "name": "Centrifugal-impeller",
+      "quantity": 1,
+      "group": "hpc",
+      "note": "Single integrated impeller with radial vanes; deliberately one part.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          -4.9960036108132044e-15
+        ],
+        "maximum_mm": [
+          90.0,
+          90.0,
+          12.799999999999997
+        ],
+        "dimensions_mm": [
+          90.0,
+          90.0,
+          12.800000000000002
+        ]
+      },
+      "volume_mm3": 28067.599669486488,
+      "exports": {
+        "3mf": {
+          "facets": 1872,
+          "vertices": 936,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              90.0,
+              90.0,
+              12.8
+            ]
+          ],
+          "dimensions_mm": [
+            90.0,
+            90.0,
+            12.8
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            28049.275594066672
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -18.324075419815927,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1872,
+          "vertices": 936,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              90.0,
+              90.0,
+              12.800000190734863
+            ]
+          ],
+          "dimensions_mm": [
+            90.0,
+            90.0,
+            12.800000190734863
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            28049.274706608605
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -18.32496287788308,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 1,
+      "files": {
+        "stl": {
+          "path": "STL/P16-Centrifugal-impeller__QTY-01.stl",
+          "sha256": "d9b1b396f784835c5f6d7072d84521e08ea0ec29ada4f30e689725bdbc8bc75a",
+          "facets": 1872
+        },
+        "3mf": {
+          "path": "3MF/P16-Centrifugal-impeller__QTY-01.3mf",
+          "sha256": "d0fab04d08fb9b3b5eaa064b5dabea48cccfd2ea9fba08a1c7d5d6767cc339fa",
+          "facets": 1872
+        }
+      }
+    },
+    {
+      "id": "P17",
+      "name": "LP-shaft-front",
+      "quantity": 1,
+      "group": "shaft",
+      "note": "8 mm D shaft with 4.8 mm D coupling spigot.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          91.9000001,
+          7.6,
+          8.0
+        ],
+        "dimensions_mm": [
+          91.9000001,
+          7.6,
+          8.0
+        ]
+      },
+      "volume_mm3": 4115.162414405593,
+      "exports": {
+        "3mf": {
+          "facets": 922,
+          "vertices": 461,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              91.9,
+              7.6,
+              8.0
+            ]
+          ],
+          "dimensions_mm": [
+            91.9,
+            7.6,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            4110.7486639841645
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.413750421428631,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 922,
+          "vertices": 461,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              91.9000015258789,
+              7.599999904632568,
+              8.0
+            ]
+          ],
+          "dimensions_mm": [
+            91.9000015258789,
+            7.599999904632568,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            4110.7486378357635
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.413776569829679,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 1,
+      "stage_b": 0,
+      "files": {
+        "stl": {
+          "path": "STL/P17-LP-shaft-front__QTY-01.stl",
+          "sha256": "ae77e9b56ba202f90583f5c69af9be617c385243335ec8c5a4339631ac982137",
+          "facets": 922
+        },
+        "3mf": {
+          "path": "3MF/P17-LP-shaft-front__QTY-01.3mf",
+          "sha256": "6b66c8fbe3b93f8dcc44074bbad5abfc1342e711260c6f552da9b9454326808e",
+          "facets": 922
+        }
+      }
+    },
+    {
+      "id": "P18",
+      "name": "LP-shaft-rear",
+      "quantity": 1,
+      "group": "shaft",
+      "note": "8 mm D shaft with 5.2 mm mating socket.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          -5.9368176107677775e-15,
+          2.804313271330991e-16,
+          3.992366977105793e-16
+        ],
+        "maximum_mm": [
+          213.60000019999998,
+          7.600000200000001,
+          8.000000200103871
+        ],
+        "dimensions_mm": [
+          213.60000019999998,
+          7.600000200000001,
+          8.000000200103871
+        ]
+      },
+      "volume_mm3": 10262.701590055387,
+      "exports": {
+        "3mf": {
+          "facets": 1310,
+          "vertices": 653,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              213.6,
+              7.6,
+              8.0
+            ]
+          ],
+          "dimensions_mm": [
+            213.6,
+            7.6,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            10253.581035360998
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -9.120554694389284,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1310,
+          "vertices": 653,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              213.60000610351562,
+              7.599999904632568,
+              8.0
+            ]
+          ],
+          "dimensions_mm": [
+            213.60000610351562,
+            7.599999904632568,
+            8.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            10253.581217840152
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -9.120372215234966,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 1,
+      "files": {
+        "stl": {
+          "path": "STL/P18-LP-shaft-rear__QTY-01.stl",
+          "sha256": "f269634396a73b5c6cca54d2092aac3d0dc1ab5cc12445c1cb0e2e397a50863e",
+          "facets": 1310
+        },
+        "3mf": {
+          "path": "3MF/P18-LP-shaft-rear__QTY-01.3mf",
+          "sha256": "8e7e43f76e1763776a1ec245b5a6b8c67af0fc157bfe9578808dade11434e643",
+          "facets": 1310
+        }
+      }
+    },
+    {
+      "id": "P19",
+      "name": "HP-hollow-shaft",
+      "quantity": 1,
+      "group": "shaft",
+      "note": "18 mm D outer; 8.8 mm through bore.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          130.0,
+          17.0,
+          18.0
+        ],
+        "dimensions_mm": [
+          130.0,
+          17.0,
+          18.0
+        ]
+      },
+      "volume_mm3": 24451.20001346391,
+      "exports": {
+        "3mf": {
+          "facets": 540,
+          "vertices": 270,
+          "bounds_mm": [
+            [
+              0.0,
+              0.001,
+              0.004
+            ],
+            [
+              130.0,
+              17.0,
+              18.0
+            ]
+          ],
+          "dimensions_mm": [
+            130.0,
+            16.999,
+            17.996
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            24426.046579999995
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -25.153433463914553,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 540,
+          "vertices": 270,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0010000000474974513,
+              0.004000000189989805
+            ],
+            [
+              130.0,
+              17.0,
+              18.0
+            ]
+          ],
+          "dimensions_mm": [
+            130.0,
+            16.998999999952503,
+            17.99599999981001
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            24426.04618604277
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -25.153827421137976,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 1,
+      "stage_b": 0,
+      "files": {
+        "stl": {
+          "path": "STL/P19-HP-hollow-shaft__QTY-01.stl",
+          "sha256": "3dbf60812bf3161e4bfb9f59af89cc19dfd2914db678d99a18d49333d77ce08f",
+          "facets": 540
+        },
+        "3mf": {
+          "path": "3MF/P19-HP-hollow-shaft__QTY-01.3mf",
+          "sha256": "3e2b26932daf0b809862f0fb4b92e857e500b44a10ce1e6325418f2c08a50cbc",
+          "facets": 540
+        }
+      }
+    },
+    {
+      "id": "P20",
+      "name": "LP-locking-collar",
+      "quantity": 7,
+      "group": "shaft",
+      "note": "Fan rear plus two per booster/LPT rotor; M3 x 6 grub screw and nut. Spinner retains fan front.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          20.0,
+          20.0,
+          7.000000000000002
+        ],
+        "dimensions_mm": [
+          20.0,
+          20.0,
+          7.000000000000002
+        ]
+      },
+      "volume_mm3": 1702.2643118296014,
+      "exports": {
+        "3mf": {
+          "facets": 872,
+          "vertices": 434,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              20.0,
+              20.0,
+              7.0
+            ]
+          ],
+          "dimensions_mm": [
+            20.0,
+            20.0,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            1700.1116388306652
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -2.1526729989361684,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 872,
+          "vertices": 434,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              20.0,
+              20.0,
+              7.0
+            ]
+          ],
+          "dimensions_mm": [
+            20.0,
+            20.0,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            1700.1115922952388
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -2.1527195343626317,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 7,
+      "files": {
+        "stl": {
+          "path": "STL/P20-LP-locking-collar__QTY-07.stl",
+          "sha256": "2faf88ecb2b39d1366179bb12749308d1836a3fc8a1cfe0ec0792bb1769f297f",
+          "facets": 872
+        },
+        "3mf": {
+          "path": "3MF/P20-LP-locking-collar__QTY-07.3mf",
+          "sha256": "215d09ab3514038c217ffb8a3b3435542ea8f066a0259f9ed49b84d726e3b7e1",
+          "facets": 872
+        }
+      }
+    },
+    {
+      "id": "P21",
+      "name": "HP-locking-collar",
+      "quantity": 4,
+      "group": "shaft",
+      "note": "Two per impeller/HPT; M3 x 6 grub screw and nut.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          30.0,
+          30.0,
+          7.0000000000000036
+        ],
+        "dimensions_mm": [
+          30.0,
+          30.0,
+          7.0000000000000036
+        ]
+      },
+      "volume_mm3": 3003.9041736164213,
+      "exports": {
+        "3mf": {
+          "facets": 872,
+          "vertices": 434,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              30.0,
+              30.0,
+              7.0
+            ]
+          ],
+          "dimensions_mm": [
+            30.0,
+            30.0,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            2999.9640336859975
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -3.940139930423811,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 872,
+          "vertices": 434,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              30.0,
+              30.0,
+              7.0
+            ]
+          ],
+          "dimensions_mm": [
+            30.0,
+            30.0,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            2999.963941316172
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -3.9402323002491357,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 4,
+      "files": {
+        "stl": {
+          "path": "STL/P21-HP-locking-collar__QTY-04.stl",
+          "sha256": "ed2e40c34605ed7c39523692dc264d5127f21412733cf08a2fcedb280f1402c1",
+          "facets": 872
+        },
+        "3mf": {
+          "path": "3MF/P21-HP-locking-collar__QTY-04.3mf",
+          "sha256": "591a555e27428dc39c514037f89b68008a0aa3985074bd424eb45fc287e91bb4",
+          "facets": 872
+        }
+      }
+    },
+    {
+      "id": "P22",
+      "name": "Spinner",
+      "quantity": 1,
+      "group": "fan",
+      "note": "Separate D socket; one radial M3 screw and nut.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          -1.7501921486473786e-15,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          48.0,
+          48.0,
+          25.800000000000004
+        ],
+        "dimensions_mm": [
+          48.0,
+          48.0,
+          25.800000000000004
+        ]
+      },
+      "volume_mm3": 13937.107344068043,
+      "exports": {
+        "3mf": {
+          "facets": 1390,
+          "vertices": 695,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              48.0,
+              48.0,
+              25.8
+            ]
+          ],
+          "dimensions_mm": [
+            48.0,
+            48.0,
+            25.8
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            13897.848680714009
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -39.25866335403407,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1390,
+          "vertices": 695,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              48.0,
+              48.0,
+              25.799999237060547
+            ]
+          ],
+          "dimensions_mm": [
+            48.0,
+            48.0,
+            25.799999237060547
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            13897.848377589413
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -39.2589664786301,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 1,
+      "files": {
+        "stl": {
+          "path": "STL/P22-Spinner__QTY-01.stl",
+          "sha256": "d6567cee2d6152fdfcc32cb66c16a960c39902d83217aab3aa2ca4b98f954f54",
+          "facets": 1390
+        },
+        "3mf": {
+          "path": "3MF/P22-Spinner__QTY-01.3mf",
+          "sha256": "ed47178e09064070ac02d8041c1bfdeb3a47e7cafc9379278c7253518070c1e1",
+          "facets": 1390
+        }
+      }
+    },
+    {
+      "id": "P23",
+      "name": "Intake-fan-case-half",
+      "quantity": 2,
+      "group": "case",
+      "note": "Two identical halves, rotated 180 degrees; screw together.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          84.0,
+          208.0,
+          94.90000000000003
+        ],
+        "dimensions_mm": [
+          84.0,
+          208.0,
+          94.90000000000003
+        ]
+      },
+      "volume_mm3": 110153.89796883293,
+      "exports": {
+        "3mf": {
+          "facets": 4236,
+          "vertices": 2104,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              84.0,
+              208.0,
+              94.9
+            ]
+          ],
+          "dimensions_mm": [
+            84.0,
+            208.0,
+            94.9
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            110124.91112120007
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -28.986847632855643,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 4236,
+          "vertices": 2104,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              84.0,
+              208.0,
+              94.9000015258789
+            ]
+          ],
+          "dimensions_mm": [
+            84.0,
+            208.0,
+            94.9000015258789
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            110124.90597995592
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -28.991988877009135,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P23-Intake-fan-case-half__QTY-02.stl",
+          "sha256": "eb314adef4742262cfc284b3654213dc1f16412033ff450a0c6b2f3be387596f",
+          "facets": 4236
+        },
+        "3mf": {
+          "path": "3MF/P23-Intake-fan-case-half__QTY-02.3mf",
+          "sha256": "0635a0a4ab53602f141c0122f38f3a809db7af2d0810ba25e13f0b1c0a7c5723",
+          "facets": 4236
+        }
+      }
+    },
+    {
+      "id": "P24",
+      "name": "Compressor-case-half",
+      "quantity": 2,
+      "group": "case",
+      "note": "Two identical halves, rotated 180 degrees; screw together.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          61.599999999999994,
+          208.0,
+          94.90000000000003
+        ],
+        "dimensions_mm": [
+          61.599999999999994,
+          208.0,
+          94.90000000000003
+        ]
+      },
+      "volume_mm3": 82053.49785597395,
+      "exports": {
+        "3mf": {
+          "facets": 4688,
+          "vertices": 2330,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              61.6,
+              208.0,
+              94.9
+            ]
+          ],
+          "dimensions_mm": [
+            61.6,
+            208.0,
+            94.9
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            82022.00151726672
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -31.496338707234827,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 4688,
+          "vertices": 2330,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              61.599998474121094,
+              208.0,
+              94.9000015258789
+            ]
+          ],
+          "dimensions_mm": [
+            61.599998474121094,
+            208.0,
+            94.9000015258789
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            82021.99780807226
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -31.50004790168896,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P24-Compressor-case-half__QTY-02.stl",
+          "sha256": "39697163fcdad4c89a236cb24dc0840ecf0e742b6464f20f5dfb80baebd80b9d",
+          "facets": 4688
+        },
+        "3mf": {
+          "path": "3MF/P24-Compressor-case-half__QTY-02.3mf",
+          "sha256": "35f1d1bc7d788d36ff7d2d985edde3cbaecf38545c3fbcbd9573bc2a6392b50d",
+          "facets": 4688
+        }
+      }
+    },
+    {
+      "id": "P25",
+      "name": "Combustor-case-half",
+      "quantity": 2,
+      "group": "case",
+      "note": "Two identical halves, rotated 180 degrees; screw together.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          83.6,
+          208.0,
+          94.90000000000008
+        ],
+        "dimensions_mm": [
+          83.6,
+          208.0,
+          94.90000000000008
+        ]
+      },
+      "volume_mm3": 108062.83361207126,
+      "exports": {
+        "3mf": {
+          "facets": 4872,
+          "vertices": 2422,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              83.6,
+              208.0,
+              94.9
+            ]
+          ],
+          "dimensions_mm": [
+            83.6,
+            208.0,
+            94.9
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            108035.54660915052
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -27.287002920740633,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 4872,
+          "vertices": 2422,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              83.5999984741211,
+              208.0,
+              94.9000015258789
+            ]
+          ],
+          "dimensions_mm": [
+            83.5999984741211,
+            208.0,
+            94.9000015258789
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            108035.54264561672
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -27.290966454544105,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P25-Combustor-case-half__QTY-02.stl",
+          "sha256": "d2ecb06221b17dd6429cc1b1d11174d388e8e1cf375f7eecddaccaa3ad3cca40",
+          "facets": 4872
+        },
+        "3mf": {
+          "path": "3MF/P25-Combustor-case-half__QTY-02.3mf",
+          "sha256": "36a09a5594a621abd2afa93a07136409c0fc2b90cdcf35d250b70a43a2bd22c4",
+          "facets": 4872
+        }
+      }
+    },
+    {
+      "id": "P26",
+      "name": "Turbine-exhaust-case-half",
+      "quantity": 2,
+      "group": "case",
+      "note": "Two identical halves, rotated 180 degrees; screw together.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          99.60000000000002,
+          208.0,
+          94.90000000000008
+        ],
+        "dimensions_mm": [
+          99.60000000000002,
+          208.0,
+          94.90000000000008
+        ]
+      },
+      "volume_mm3": 126876.33679741266,
+      "exports": {
+        "3mf": {
+          "facets": 4896,
+          "vertices": 2434,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              99.6,
+              208.0,
+              94.9
+            ]
+          ],
+          "dimensions_mm": [
+            99.6,
+            208.0,
+            94.9
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            126842.10251765024
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -34.2342797624151,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 4896,
+          "vertices": 2434,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              99.5999984741211,
+              208.0,
+              94.9000015258789
+            ]
+          ],
+          "dimensions_mm": [
+            99.5999984741211,
+            208.0,
+            94.9000015258789
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            126842.09378307493
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -34.2430143377278,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P26-Turbine-exhaust-case-half__QTY-02.stl",
+          "sha256": "ed64ab135080301c28cc830411ab2ae2747df22ce4b779dda19e59d3a2e626f7",
+          "facets": 4896
+        },
+        "3mf": {
+          "path": "3MF/P26-Turbine-exhaust-case-half__QTY-02.3mf",
+          "sha256": "2a79f8482b88dc4779c2a652d2e0a8fc0a420232d89945a2cdebc1eb51f5dfa3",
+          "facets": 4896
+        }
+      }
+    },
+    {
+      "id": "P27",
+      "name": "Front-LP-bearing-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; printed plain bearing, no metal rolling bearing.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ],
+        "dimensions_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ]
+      },
+      "volume_mm3": 5933.27733859384,
+      "exports": {
+        "3mf": {
+          "facets": 748,
+          "vertices": 370,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.1,
+              169.8,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.1,
+            169.8,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            5928.640931999999
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.636406593840547,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 748,
+          "vertices": 370,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.0999984741211,
+              169.8000030517578,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.0999984741211,
+            169.8000030517578,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            5928.642355561686
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.634983032154196,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P27-Front-LP-bearing-half__QTY-02.stl",
+          "sha256": "d7919b47fa6060723910d292f34b301a3be766bf2422c725ef1e093dc9c83dbb",
+          "facets": 748
+        },
+        "3mf": {
+          "path": "3MF/P27-Front-LP-bearing-half__QTY-02.3mf",
+          "sha256": "cc7efbe9241d52e814caa6090cf9f6f8707d6f8136d7a0fbb35f50b2efae8de5",
+          "facets": 748
+        }
+      }
+    },
+    {
+      "id": "P28",
+      "name": "Fan-outlet-stator-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          86.10000000000001,
+          169.79988221432902,
+          4.00000000000001
+        ],
+        "dimensions_mm": [
+          86.10000000000001,
+          169.79988221432902,
+          4.00000000000001
+        ]
+      },
+      "volume_mm3": 11240.53672139129,
+      "exports": {
+        "3mf": {
+          "facets": 780,
+          "vertices": 370,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.1,
+              169.8,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.1,
+            169.8,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            11236.77162799999
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -3.7650933913009794,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 780,
+          "vertices": 370,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.0999984741211,
+              169.8000030517578,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.0999984741211,
+            169.8000030517578,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            11236.772462618443
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -3.7642587728478247,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P28-Fan-outlet-stator-half__QTY-02.stl",
+          "sha256": "31c6cea850a62c539cd5c6a0ff5ed08c49327ffe0713a3d1b699de14a7750d95",
+          "facets": 780
+        },
+        "3mf": {
+          "path": "3MF/P28-Fan-outlet-stator-half__QTY-02.3mf",
+          "sha256": "1007d297e853ea745e5e73bc46ea25f59f3aa097d56b5daf9c73782f5782f439",
+          "facets": 780
+        }
+      }
+    },
+    {
+      "id": "P29",
+      "name": "Booster-outlet-stator-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ],
+        "dimensions_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ]
+      },
+      "volume_mm3": 9317.691354690141,
+      "exports": {
+        "3mf": {
+          "facets": 1200,
+          "vertices": 574,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.1,
+              169.8,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.1,
+            169.8,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            9306.415660000004
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -11.275694690137243,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1200,
+          "vertices": 574,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.0999984741211,
+              169.8000030517578,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.0999984741211,
+            169.8000030517578,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            9306.414261682648
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -11.277093007493022,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P29-Booster-outlet-stator-half__QTY-02.stl",
+          "sha256": "74c11732f9a2bad2a0f88e71461ae72b87834009b9cb6d95c8549b6f61b0dca5",
+          "facets": 1200
+        },
+        "3mf": {
+          "path": "3MF/P29-Booster-outlet-stator-half__QTY-02.3mf",
+          "sha256": "4b63190fe571e8808b0cf327a306fb29d18a0b0fe998a373af16e9978637a810",
+          "facets": 1200
+        }
+      }
+    },
+    {
+      "id": "P30",
+      "name": "Front-HP-bearing-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; printed plain bearing, no metal rolling bearing.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ],
+        "dimensions_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ]
+      },
+      "volume_mm3": 6024.366918698778,
+      "exports": {
+        "3mf": {
+          "facets": 764,
+          "vertices": 378,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.1,
+              169.8,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.1,
+            169.8,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            6019.528833999991
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.8380846987874975,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 764,
+          "vertices": 378,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.0999984741211,
+              169.8000030517578,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.0999984741211,
+            169.8000030517578,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            6019.528699188152
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.838219510626004,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P30-Front-HP-bearing-half__QTY-02.stl",
+          "sha256": "c8ed11cd10b5e478a72780df15baa7816bae2051f5a1d769504b3da4a5b31c4a",
+          "facets": 764
+        },
+        "3mf": {
+          "path": "3MF/P30-Front-HP-bearing-half__QTY-02.3mf",
+          "sha256": "4819f66420c93cacca8c26d6569296520f32e5064a85d40958c1adb4d3bcd4b8",
+          "facets": 764
+        }
+      }
+    },
+    {
+      "id": "P31",
+      "name": "Radial-diffuser-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ],
+        "dimensions_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ]
+      },
+      "volume_mm3": 9566.910218787976,
+      "exports": {
+        "3mf": {
+          "facets": 1328,
+          "vertices": 638,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.1,
+              169.8,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.1,
+            169.8,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            9559.885469999992
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -7.024748787984208,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1328,
+          "vertices": 638,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.0999984741211,
+              169.8000030517578,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.0999984741211,
+            169.8000030517578,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            9559.885875886583
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -7.024342901393538,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P31-Radial-diffuser-half__QTY-02.stl",
+          "sha256": "402a7d82d055c708921cd8904ebb2e948f04b2cdf33aaa24abde1596e4d7ae0d",
+          "facets": 1328
+        },
+        "3mf": {
+          "path": "3MF/P31-Radial-diffuser-half__QTY-02.3mf",
+          "sha256": "4920d089c5afc47052434afa918f39ee3301913110da60dfa5c2ab8b30be2958",
+          "facets": 1328
+        }
+      }
+    },
+    {
+      "id": "P32",
+      "name": "HPT-nozzle-guide-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ],
+        "dimensions_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ]
+      },
+      "volume_mm3": 8573.04421401367,
+      "exports": {
+        "3mf": {
+          "facets": 1288,
+          "vertices": 618,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.1,
+              169.8,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.1,
+            169.8,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            8562.878754000001
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -10.165460013668053,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1288,
+          "vertices": 618,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.0999984741211,
+              169.8000030517578,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.0999984741211,
+            169.8000030517578,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            8562.877365774119
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -10.166848239550745,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P32-HPT-nozzle-guide-half__QTY-02.stl",
+          "sha256": "3b8858886967a38ae4b906db5e77de3f03f9ed2f2bf03e0b96c17797ef98e467",
+          "facets": 1288
+        },
+        "3mf": {
+          "path": "3MF/P32-HPT-nozzle-guide-half__QTY-02.3mf",
+          "sha256": "849089f8f74b62dfec4d5c2b25f9d97d05965fd7a9fd8b54bbd04db10ebebf68",
+          "facets": 1288
+        }
+      }
+    },
+    {
+      "id": "P33",
+      "name": "Rear-HP-bearing-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; printed plain bearing, no metal rolling bearing.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ],
+        "dimensions_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ]
+      },
+      "volume_mm3": 6024.366918698778,
+      "exports": {
+        "3mf": {
+          "facets": 764,
+          "vertices": 378,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.1,
+              169.8,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.1,
+            169.8,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            6019.528833999991
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.8380846987874975,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 764,
+          "vertices": 378,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.0999984741211,
+              169.8000030517578,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.0999984741211,
+            169.8000030517578,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            6019.528699188152
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.838219510626004,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P33-Rear-HP-bearing-half__QTY-02.stl",
+          "sha256": "c8ed11cd10b5e478a72780df15baa7816bae2051f5a1d769504b3da4a5b31c4a",
+          "facets": 764
+        },
+        "3mf": {
+          "path": "3MF/P33-Rear-HP-bearing-half__QTY-02.3mf",
+          "sha256": "001b325a23ef8b507d37ea26edaf02ee3fd6ddc0cbca9486b977ad1a1964c213",
+          "facets": 764
+        }
+      }
+    },
+    {
+      "id": "P34",
+      "name": "LPT1-nozzle-guide-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          86.10000000000007,
+          169.79988221432902,
+          4.00000000000001
+        ],
+        "dimensions_mm": [
+          86.10000000000007,
+          169.79988221432902,
+          4.00000000000001
+        ]
+      },
+      "volume_mm3": 9018.730639653733,
+      "exports": {
+        "3mf": {
+          "facets": 1304,
+          "vertices": 626,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.1,
+              169.8,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.1,
+            169.8,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            9008.451753999992
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -10.278885653740872,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1304,
+          "vertices": 626,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.0999984741211,
+              169.8000030517578,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.0999984741211,
+            169.8000030517578,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            9008.451760661808
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -10.278878991925012,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P34-LPT1-nozzle-guide-half__QTY-02.stl",
+          "sha256": "a3fed24beaf617f690bbfa6839e647ed00ae261ba4158340c9ad197532c9f2aa",
+          "facets": 1304
+        },
+        "3mf": {
+          "path": "3MF/P34-LPT1-nozzle-guide-half__QTY-02.3mf",
+          "sha256": "073d961770b4fc420fe753f34f5ed54131f7a3f7991af82fedb679b1193d9029",
+          "facets": 1304
+        }
+      }
+    },
+    {
+      "id": "P35",
+      "name": "LPT2-nozzle-guide-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ],
+        "dimensions_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ]
+      },
+      "volume_mm3": 9344.177317275165,
+      "exports": {
+        "3mf": {
+          "facets": 1304,
+          "vertices": 626,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.1,
+              169.8,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.1,
+            169.8,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            9332.71294399999
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -11.464373275175603,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 1304,
+          "vertices": 626,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.0999984741211,
+              169.8000030517578,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.0999984741211,
+            169.8000030517578,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            9332.71355492837
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -11.463762346795193,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P35-LPT2-nozzle-guide-half__QTY-02.stl",
+          "sha256": "2ae69ffe4eb5a649934a3b3db82e2ed828211a68eb541f7e1e0ea24372cd897b",
+          "facets": 1304
+        },
+        "3mf": {
+          "path": "3MF/P35-LPT2-nozzle-guide-half__QTY-02.3mf",
+          "sha256": "f4fb9c048f340b71d866d068e5063d31a27c4bccf21ed34ac617f0ee9a603609",
+          "facets": 1304
+        }
+      }
+    },
+    {
+      "id": "P36",
+      "name": "Rear-LP-bearing-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; printed plain bearing, no metal rolling bearing.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ],
+        "dimensions_mm": [
+          86.10000000000004,
+          169.79988221432902,
+          4.00000000000001
+        ]
+      },
+      "volume_mm3": 5933.27733859384,
+      "exports": {
+        "3mf": {
+          "facets": 748,
+          "vertices": 370,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.1,
+              169.8,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.1,
+            169.8,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            5928.640931999999
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.636406593840547,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 748,
+          "vertices": 370,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              86.0999984741211,
+              169.8000030517578,
+              4.0
+            ]
+          ],
+          "dimensions_mm": [
+            86.0999984741211,
+            169.8000030517578,
+            4.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            5928.642355561686
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -4.634983032154196,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P36-Rear-LP-bearing-half__QTY-02.stl",
+          "sha256": "d7919b47fa6060723910d292f34b301a3be766bf2422c725ef1e093dc9c83dbb",
+          "facets": 748
+        },
+        "3mf": {
+          "path": "3MF/P36-Rear-LP-bearing-half__QTY-02.3mf",
+          "sha256": "99164c719368852bfe28d15e4df00270fb6ae083bd7699c0feda485d2589325d",
+          "facets": 748
+        }
+      }
+    },
+    {
+      "id": "P37",
+      "name": "Folded-annular-combustor-half",
+      "quantity": 2,
+      "group": "combustor",
+      "note": "Removable split double wall with perforations; no fuel or ignition hardware.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          -5.9368176107677775e-15,
+          0.0,
+          2.875570976809943e-18
+        ],
+        "maximum_mm": [
+          43.000000199999995,
+          169.79988221432902,
+          84.80000010000003
+        ],
+        "dimensions_mm": [
+          43.0000002,
+          169.79988221432902,
+          84.80000010000003
+        ]
+      },
+      "volume_mm3": 49541.36011499187,
+      "exports": {
+        "3mf": {
+          "facets": 8608,
+          "vertices": 4264,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              43.0,
+              169.8,
+              84.8
+            ]
+          ],
+          "dimensions_mm": [
+            43.0,
+            169.8,
+            84.8
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            49507.26782436466
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -34.09229062720988,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 8608,
+          "vertices": 4264,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              43.0,
+              169.8000030517578,
+              84.80000305175781
+            ]
+          ],
+          "dimensions_mm": [
+            43.0,
+            169.8000030517578,
+            84.80000305175781
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            49507.26932159597
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -34.09079339589516,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P37-Folded-annular-combustor-half__QTY-02.stl",
+          "sha256": "c44aaa25cc0dab650df2c56b0bf9dc595e58e8b7896a5e25705e462e04dcbc8e",
+          "facets": 8608
+        },
+        "3mf": {
+          "path": "3MF/P37-Folded-annular-combustor-half__QTY-02.3mf",
+          "sha256": "0c6a4bfeb001c2a6edc214cf7474f8fedda88353c75ac1dc5505abf0d7fb2068",
+          "facets": 8608
+        }
+      }
+    },
+    {
+      "id": "P38",
+      "name": "Fuel-slinger-demonstrator",
+      "quantity": 1,
+      "group": "hpc",
+      "note": "Separate unported teaching ring, locked on HP shaft; no functional fuel system.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          36.0,
+          36.0,
+          7.000000200000002
+        ],
+        "dimensions_mm": [
+          36.0,
+          36.0,
+          7.000000200000002
+        ]
+      },
+      "volume_mm3": 5130.1996841267755,
+      "exports": {
+        "3mf": {
+          "facets": 936,
+          "vertices": 466,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              36.0,
+              36.0,
+              7.0
+            ]
+          ],
+          "dimensions_mm": [
+            36.0,
+            36.0,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            5123.691841877668
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -6.507842249107853,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 936,
+          "vertices": 466,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              36.0,
+              36.0,
+              7.0
+            ]
+          ],
+          "dimensions_mm": [
+            36.0,
+            36.0,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            5123.691936341084
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -6.507747785691208,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 1,
+      "files": {
+        "stl": {
+          "path": "STL/P38-Fuel-slinger-demonstrator__QTY-01.stl",
+          "sha256": "0d581cc9ac9871975e5fbac2e8d8faf00e59033cf480c6c5ec9c9d7342dfb5a6",
+          "facets": 936
+        },
+        "3mf": {
+          "path": "3MF/P38-Fuel-slinger-demonstrator__QTY-01.3mf",
+          "sha256": "5ed5c961b45647c11d80f164663d0ea599aa76955bb6f573ed1d0b7762f0e999",
+          "facets": 936
+        }
+      }
+    },
+    {
+      "id": "P39",
+      "name": "Display-cradle",
+      "quantity": 2,
+      "group": "stand",
+      "note": "Separate feet; case rests in saddle.",
+      "coupon": false,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          36.0,
+          208.0,
+          44.000000000000014
+        ],
+        "dimensions_mm": [
+          36.0,
+          208.0,
+          44.000000000000014
+        ]
+      },
+      "volume_mm3": 221662.11857415768,
+      "exports": {
+        "3mf": {
+          "facets": 124,
+          "vertices": 64,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              36.0,
+              208.0,
+              44.0
+            ]
+          ],
+          "dimensions_mm": [
+            36.0,
+            208.0,
+            44.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            221750.05321199994
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": 87.93463784226333,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 124,
+          "vertices": 64,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              36.0,
+              208.0,
+              44.0
+            ]
+          ],
+          "dimensions_mm": [
+            36.0,
+            208.0,
+            44.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            221750.05301618754
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": 87.93444202985847,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 0,
+      "stage_b": 2,
+      "files": {
+        "stl": {
+          "path": "STL/P39-Display-cradle__QTY-02.stl",
+          "sha256": "9d0406574a3755864ab63c639e1855694dd8535c8262614fe3d5e7af629b209c",
+          "facets": 124
+        },
+        "3mf": {
+          "path": "3MF/P39-Display-cradle__QTY-02.3mf",
+          "sha256": "a0ba2e9f2345f8d0f7848e1d2fd46aa2469bab9f51e9edad890e4200028ac5b5",
+          "facets": 124
+        }
+      }
+    },
+    {
+      "id": "P40",
+      "name": "Dovetail-test-male",
+      "quantity": 1,
+      "group": "coupon",
+      "note": "Test only; not in assembled engine.",
+      "coupon": true,
+      "bed_bounds": {
+        "minimum_mm": [
+          9.212287741960734e-17,
+          -1.7976928672160742e-16,
+          0.0
+        ],
+        "maximum_mm": [
+          3.600000000000002,
+          3.5999999999999996,
+          12.0
+        ],
+        "dimensions_mm": [
+          3.600000000000002,
+          3.5999999999999996,
+          12.0
+        ]
+      },
+      "volume_mm3": 115.2,
+      "exports": {
+        "3mf": {
+          "facets": 20,
+          "vertices": 12,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              -0.0
+            ],
+            [
+              3.6,
+              3.6,
+              12.0
+            ]
+          ],
+          "dimensions_mm": [
+            3.6,
+            3.6,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            115.19999999999999
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -1.4210854715202004e-14,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 20,
+          "vertices": 12,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              -0.0
+            ],
+            [
+              3.5999999046325684,
+              3.5999999046325684,
+              12.0
+            ]
+          ],
+          "dimensions_mm": [
+            3.5999999046325684,
+            3.5999999046325684,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            115.19999449253089
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -5.507469111876162e-06,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 1,
+      "stage_b": 0,
+      "files": {
+        "stl": {
+          "path": "STL/P40-Dovetail-test-male__QTY-01.stl",
+          "sha256": "9c4c9300a2aa82f30a209c7b361edc57626101ea3e11e0284e139bcd3c404ca4",
+          "facets": 20
+        },
+        "3mf": {
+          "path": "3MF/P40-Dovetail-test-male__QTY-01.3mf",
+          "sha256": "2da72c335db2b27d87a6959e8b7752cfcc459a881094e48a1d0ea87e6b1ace5d",
+          "facets": 20
+        }
+      }
+    },
+    {
+      "id": "P41",
+      "name": "Dovetail-test-socket-0.3",
+      "quantity": 1,
+      "group": "coupon",
+      "note": "Total nominal width clearance 0.3 mm.",
+      "coupon": true,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          10.000000000000002,
+          9.0,
+          12.000000000000002
+        ],
+        "dimensions_mm": [
+          10.000000000000002,
+          9.0,
+          12.000000000000002
+        ]
+      },
+      "volume_mm3": 876.2399999999999,
+      "exports": {
+        "3mf": {
+          "facets": 44,
+          "vertices": 24,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              9.0,
+              12.0
+            ]
+          ],
+          "dimensions_mm": [
+            10.0,
+            9.0,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            876.24
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": 1.1368683772161603e-13,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 44,
+          "vertices": 24,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              9.0,
+              12.0
+            ]
+          ],
+          "dimensions_mm": [
+            10.0,
+            9.0,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            876.239990386963
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -9.613036922928586e-06,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 1,
+      "stage_b": 0,
+      "files": {
+        "stl": {
+          "path": "STL/P41-Dovetail-test-socket-0.3__QTY-01.stl",
+          "sha256": "aa2455274bb9981cb639ae5181c8a0a5f1ad1615e970583d78198637688cc7d0",
+          "facets": 44
+        },
+        "3mf": {
+          "path": "3MF/P41-Dovetail-test-socket-0.3__QTY-01.3mf",
+          "sha256": "49e9991d6f37135613d6af3ca61a1791f839c4401ac9906dbeee8057d2a97084",
+          "facets": 44
+        }
+      }
+    },
+    {
+      "id": "P42",
+      "name": "Dovetail-test-socket-0.4",
+      "quantity": 1,
+      "group": "coupon",
+      "note": "Total nominal width clearance 0.4 mm.",
+      "coupon": true,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          10.000000000000002,
+          9.0,
+          12.000000000000002
+        ],
+        "dimensions_mm": [
+          10.000000000000002,
+          9.0,
+          12.000000000000002
+        ]
+      },
+      "volume_mm3": 868.8,
+      "exports": {
+        "3mf": {
+          "facets": 44,
+          "vertices": 24,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              9.0,
+              12.0
+            ]
+          ],
+          "dimensions_mm": [
+            10.0,
+            9.0,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            868.8
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": 0.0,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 44,
+          "vertices": 24,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              9.0,
+              12.0
+            ]
+          ],
+          "dimensions_mm": [
+            10.0,
+            9.0,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            868.8000054359436
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": 5.43594364899036e-06,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 1,
+      "stage_b": 0,
+      "files": {
+        "stl": {
+          "path": "STL/P42-Dovetail-test-socket-0.4__QTY-01.stl",
+          "sha256": "bb8ffba147d99aeeb553f5b89fa4d5300b02cb62543269230b3b5fc2c28a0c0d",
+          "facets": 44
+        },
+        "3mf": {
+          "path": "3MF/P42-Dovetail-test-socket-0.4__QTY-01.3mf",
+          "sha256": "18df126014f90abf940c8d561ccceab84d0ffbddcbde9af8f4415e9320d1b1a9",
+          "facets": 44
+        }
+      }
+    },
+    {
+      "id": "P43",
+      "name": "Dovetail-test-socket-0.5",
+      "quantity": 1,
+      "group": "coupon",
+      "note": "Total nominal width clearance 0.5 mm.",
+      "coupon": true,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          10.000000000000002,
+          9.0,
+          12.000000000000002
+        ],
+        "dimensions_mm": [
+          10.000000000000002,
+          9.0,
+          12.000000000000002
+        ]
+      },
+      "volume_mm3": 861.3599999999999,
+      "exports": {
+        "3mf": {
+          "facets": 44,
+          "vertices": 24,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              9.0,
+              12.0
+            ]
+          ],
+          "dimensions_mm": [
+            10.0,
+            9.0,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            861.36
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": 1.1368683772161603e-13,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 44,
+          "vertices": 24,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              9.0,
+              12.0
+            ]
+          ],
+          "dimensions_mm": [
+            10.0,
+            9.0,
+            12.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            861.3599947357177
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": -5.264282208372606e-06,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 1,
+      "stage_b": 0,
+      "files": {
+        "stl": {
+          "path": "STL/P43-Dovetail-test-socket-0.5__QTY-01.stl",
+          "sha256": "181776250382c639ab7821030182cfc0c736eacf69df5132f1d424ad0d9f426f",
+          "facets": 44
+        },
+        "3mf": {
+          "path": "3MF/P43-Dovetail-test-socket-0.5__QTY-01.3mf",
+          "sha256": "0a5df68f4708b103e96a767daa561b6d6286016b35b1315ab3b29700c20ba5ec",
+          "facets": 44
+        }
+      }
+    },
+    {
+      "id": "P44",
+      "name": "Shaft-fit-gauge",
+      "quantity": 1,
+      "group": "coupon",
+      "note": "8.4 mm D, 8.8 mm round and 18.4 mm D holes; use actual shaft samples.",
+      "coupon": true,
+      "bed_bounds": {
+        "minimum_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mm": [
+          28.0,
+          70.0,
+          7.0000000000000036
+        ],
+        "dimensions_mm": [
+          28.0,
+          70.0,
+          7.0000000000000036
+        ]
+      },
+      "volume_mm3": 11091.117705371873,
+      "exports": {
+        "3mf": {
+          "facets": 816,
+          "vertices": 404,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              28.0,
+              70.0,
+              7.0
+            ]
+          ],
+          "dimensions_mm": [
+            28.0,
+            70.0,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            11094.030198999999
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": 2.912493628125958,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        },
+        "stl": {
+          "facets": 816,
+          "vertices": 404,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              28.0,
+              70.0,
+              7.0
+            ]
+          ],
+          "dimensions_mm": [
+            28.0,
+            70.0,
+            7.0
+          ],
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "open_edges": 0,
+          "nonmanifold_edges": 0,
+          "inconsistent_edges": 0,
+          "components": 1,
+          "signed_volumes_mm3": [
+            11094.0300718461
+          ],
+          "expected_components": 1,
+          "passed": true,
+          "self_intersection_checked": false,
+          "coordinate_grid_mm": 0.001,
+          "removed_numerical_degenerates": 0,
+          "volume_error_mm3": 2.912366474227383,
+          "volume_relative_tolerance": 0.01,
+          "bounds_tolerance_mm": 0.16
+        }
+      },
+      "stage_a": 1,
+      "stage_b": 0,
+      "files": {
+        "stl": {
+          "path": "STL/P44-Shaft-fit-gauge__QTY-01.stl",
+          "sha256": "78a117cd7c769628d4d92d700c94fb3e86097dc8f53061062dfbb9e7ed0429c8",
+          "facets": 816
+        },
+        "3mf": {
+          "path": "3MF/P44-Shaft-fit-gauge__QTY-01.3mf",
+          "sha256": "1db49f8bf4143a6e3f2808259044777e3d5a9a779d83c743f0c260db83050b54",
+          "facets": 816
+        }
+      }
+    }
+  ],
+  "unique_print_designs": 44,
+  "assembled_printed_pieces": 128,
+  "test_pieces": 5,
+  "hardware": [
+    {
+      "name": "M3 x 25 mm pan-head screw",
+      "quantity": 3,
+      "use": "Fan disc and its two retainer rings"
+    },
+    {
+      "name": "M3 x 16 mm pan-head screw",
+      "quantity": 12,
+      "use": "Booster and three turbine discs, 3 per disc"
+    },
+    {
+      "name": "M3 x 12 mm pan-head screw",
+      "quantity": 29,
+      "use": "16 longitudinal case joints + 12 axial flange joints + 1 LP shaft coupling"
+    },
+    {
+      "name": "M3 x 6 mm headless grub screw",
+      "quantity": 11,
+      "use": "7 LP collars + 4 HP collars; point bears on shaft flat"
+    },
+    {
+      "name": "M3 x 10 mm pan-head screw",
+      "quantity": 2,
+      "use": "Spinner and fuel slinger, one each"
+    },
+    {
+      "name": "M3 regular hex nut",
+      "quantity": 57,
+      "use": "One per M3 screw; captured nuts in collars/spinner/slinger"
+    }
+  ],
+  "nominal_lp_hp_radial_clearance_mm": 0.40000000000000036,
+  "nominal_minimum_fan_root_web_mm": 4.115757395870935,
+  "teaching_adaptations": [
+    "Fan and booster split into blades/discs for student assembly; production FJ44 integrated fan/compressor construction is not reproduced.",
+    "Blade counts, sections, attachment dimensions, case splits, clearances, plain bearings, shaft joint and cradle are original kit choices.",
+    "Impeller vanes and stator half-ring vanes remain integral, like separate subassemblies, rather than a single fused engine.",
+    "Accessories, seals, lubrication, fuel metering, cooling and controls omitted."
+  ],
+  "native_reopen_kind": "same isolated console process, not fresh-process evidence",
+  "digital_export_status": "PASS",
+  "mesh_self_intersection_analysis": "UNRUN",
+  "supplied_formats": [
+    "stl",
+    "3mf"
+  ],
+  "step_status": "EXCLUDED - optional round-trip accuracy FAIL retained in native-04"
+}

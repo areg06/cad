@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "kind": "local supplier package, archive integrity and PDF QA",
+  "source_manifest_sha256": "081423d2fec46ffa0adf2d23f22ee32b13d52c1e6eab571a2ea08abbdfda4715",
+  "folder": "projects/coursework-variant1/print-company-v3",
+  "zip": "projects/coursework-variant1/Variant1-PRINT-COMPANY-v3.zip",
+  "desktop_copy": "/Users/aregkhachatryan/Desktop/Variant1-PRINT-COMPANY-v3.zip",
+  "zip_sha256": "6b952d1a87902bf2c4c0f995f9fd6f4697074e10b84a7684f3416820fe98a2cd",
+  "zip_bytes": 457428,
+  "archive_file_count": 57,
+  "file_format_counts": {
+    "STL": 15,
+    "3MF": 15,
+    "STEP": 15
+  },
+  "order_counts": {
+    "final_assembly_qty": 26,
+    "phase_A_print_qty": 9,
+    "phase_B_after_approval_qty": 20,
+    "ship_qty_including_coupons": 29
+  },
+  "metal_hardware_items": 12,
+  "zip_crc_and_extracted_hashes": "PASS",
+  "relative_paths_and_no_scripts_or_native_backups": "PASS",
+  "source_3mf_and_step_hashes_preserved": true,
+  "source_models_edited": false,
+  "pdf": {
+    "pages": 3,
+    "text_checks": "PASS",
+    "visual_review": "PASS: all three rendered pages inspected; legible tables/images and no clipping",
+    "sha256": "59df6305c642c1a497a5cce0ff978002a9ac14d601d16da4478357e6ca7c50f3",
+    "rendered_pages": {
+      "tmp/pdfs/variant1-supplier-1.png": "9f018caae37766ab14f1198e039b07b3903206477c369aee56f39180213a8a9d",
+      "tmp/pdfs/variant1-supplier-2.png": "1b4777c1022b2119c978c968a98a2ff12f5111a79082c54074fb767d27975326",
+      "tmp/pdfs/variant1-supplier-3.png": "c685897a0a4fbb8de981991043746c4f40531c17e911fbcaacd0994039e4ea81"
+    },
+    "reportlab": "5.1.0",
+    "pypdf": "7.1.1"
+  },
+  "physical_fit": "PENDING",
+  "mesh_self_intersection_analysis": "UNRUN",
+  "external_transmission": "NOT SENT",
+  "purchase_or_manufacturing_order": "NOT PLACED"
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "pid": 59277,
+  "phase": "collisions",
+  "physical_fit": "PENDING",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "batch": 11,
+  "batches": 32,
+  "exact_common_checks": 145,
+  "inherited_unchanged_blade_repeat_pairs": 8,
+  "collisions": [],
+  "assembled_bounds_mm": [
+    [
+      46.875729360388256,
+      -139.19978798632968,
+      -145.0
+    ],
+    [
+      772.3820073163695,
+      139.19978798632968,
+      139.2
+    ]
+  ],
+  "source_sha256": "bd42290481c99c288ce6216a3e11272e59b3701d6443ac10c2f5b491d66e948b",
+  "scope": "nominal static assembly; not continuous rotation, strength or physical fit"
+}

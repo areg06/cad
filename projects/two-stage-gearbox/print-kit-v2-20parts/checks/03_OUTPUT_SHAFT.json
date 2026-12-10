@@ -1,0 +1,64 @@
+{
+  "id": "03_OUTPUT_SHAFT",
+  "kind": "shaft",
+  "valid": true,
+  "closed": true,
+  "solids": 1,
+  "volume_mm3": 39967.42990073252,
+  "dimensions_mm": [
+    29.0,
+    29.0,
+    95.5
+  ],
+  "print_pose": {
+    "origin": [
+      14.5,
+      14.5,
+      -77.5
+    ],
+    "quaternion": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "stl_sha256": "1575be6e8cbcbb239a79f8bb4f3212dbb16cee00ad6852a52c7ce01f00688995",
+  "brep_sha256": "0e397e82dc72c7fb9fc89b2cfcd96fbe947eb943031444964c508cf937717dd0",
+  "mesh": {
+    "facets": 940,
+    "vertices": 472,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        29.0,
+        29.0,
+        95.5
+      ]
+    ],
+    "dimensions_mm": [
+      29.0,
+      29.0,
+      95.5
+    ],
+    "degenerate_triangles": 0,
+    "duplicate_triangles": 0,
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "components": 1,
+    "signed_volumes_mm3": [
+      39860.24507952947
+    ],
+    "expected_components": 1,
+    "passed": true,
+    "bounds_tolerance_mm": 0.16,
+    "exact_coordinate_welding": true,
+    "self_intersection_checked": false,
+    "volume_error_mm3": -107.1848212030527
+  }
+}

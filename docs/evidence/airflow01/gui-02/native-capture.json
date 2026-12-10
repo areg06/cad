@@ -1,0 +1,39 @@
+{
+  "kind": "native Qt/viewport render; not a CUA screenshot",
+  "airflow_active": true,
+  "selected_parts": [
+    "Fan-blade 01"
+  ],
+  "screening": {
+    "data_class": "geometry_and_kinematic_screening",
+    "inputs": {
+      "lp_rpm": -30.0,
+      "hp_rpm": 0.0,
+      "axial_m_s": 0.0,
+      "swirl_m_s": 0.0
+    },
+    "air_assumption": "Dry air15C,101325Pa; specified reference, not measured",
+    "density_kg_m3": 1.2250122659906946,
+    "dynamic_viscosity_pa_s": 1.7892976260350732e-05,
+    "sound_speed_m_s": 340.29228686527705,
+    "rpm": -30.0,
+    "surface_speed_m_s": -0.31990209672974146,
+    "relative_tangential_m_s": 0.31990209672974146,
+    "relative_speed_m_s": 0.31990209672974146,
+    "reynolds": 299.613263783805,
+    "mach": 0.0009400803634917293,
+    "relative_flow_angle_deg": 90.0,
+    "flow_chord_misalignment_deg": 36.230769230769226,
+    "solidity": 0.7697354988205269,
+    "warnings": [
+      "Very low Reynolds number; outside the existing XFOIL adapter input range. No lift/drag prediction.",
+      "The thick printable trailing edge is an aerodynamic compromise."
+    ],
+    "induced_flow": "not_solved",
+    "mass_flow_kg_s": null,
+    "cl": null,
+    "cd": null,
+    "efficiency": null,
+    "limitation": "Local axial/swirl speeds are assumptions, not inlet-flow predictions. No forces, stall or aerodynamic quality score is computed."
+  }
+}

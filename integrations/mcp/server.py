@@ -39,6 +39,9 @@ Parameter = Literal[
     "sweep_deg",
     "dihedral_deg",
     "twist_deg",
+    "length_mm",
+    "fan_diameter_mm",
+    "shell_sweep_deg",
 ]
 Finite = Annotated[float, Field(strict=True, allow_inf_nan=False)]
 
@@ -60,6 +63,13 @@ class ExportInput(BaseModel):
     angular_deflection_deg: float = Field(default=10, ge=1, le=60)
     stl_encoding: Literal["binary", "ascii"] = "binary"
     step_file_unit: Literal["mm", "inch"] = "mm"
+
+
+class EngineInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+    length_mm: float = Field(default=2599.7 / 0.89, ge=2000, le=3000)
+    fan_diameter_mm: float = Field(default=68.3 * 25.4, ge=1300, le=1800)
+    shell_sweep_deg: float = Field(default=270, ge=180, le=360)
 
 
 def build_server(endpoint, turn_context=None):
@@ -181,6 +191,62 @@ def build_server(endpoint, turn_context=None):
         )
 
     @server.tool(annotations=annotation(False))
+    async def create_engine_schematic(
+        document_session_id: UUID,
+        expected_revision: UUID,
+        parameters: EngineInput,
+        length_unit: Literal["mm"],
+        angle_unit: Literal["deg"],
+        engine_family: Literal["CFM56-5B"] = "CFM56-5B",
+        discard_redo: Boolean = False,
+        timeout_ms: Timeout = 30000,
+    ) -> CallToolResult:
+        """Create an editable A320ceo CFM56-5B schematic cutaway.
+
+        Uses36fan instances,4/9compressor and1/4turbine stages. Native profiles
+        and linked blades are estimates, not production geometry. length_mm is
+        the master span, NOT the published2599.7mm flange separation. No
+        operating/manufacturing qualification.
+        """
+        return await invoke(
+            "create_engine_schematic",
+            {
+                "expected_revision": expected_revision,
+                "parameters": parameters.model_dump(),
+                "engine_family": engine_family,
+                "length_unit": length_unit,
+                "angle_unit": angle_unit,
+                "discard_redo": discard_redo,
+            },
+            document_session_id,
+            timeout_ms,
+        )
+
+    @server.tool(annotations=annotation(False))
+    async def clone_engine_schematic(
+        document_session_id: UUID,
+        expected_revision: UUID,
+        object_id: UUID,
+        discard_redo: Boolean = False,
+        timeout_ms: Timeout = 30000,
+    ) -> CallToolResult:
+        """Make an independently editable copy of one managed CFM56-5B schematic.
+
+        Uses the same CAD origin: isolate or hide the source to inspect the
+        overlapping copy. Source parameters/features are not shared.
+        """
+        return await invoke(
+            "clone_engine_schematic",
+            {
+                "expected_revision": expected_revision,
+                "object_id": object_id,
+                "discard_redo": discard_redo,
+            },
+            document_session_id,
+            timeout_ms,
+        )
+
+    @server.tool(annotations=annotation(False))
     async def set_parameter(
         document_session_id: UUID,
         expected_revision: UUID,
@@ -189,9 +255,13 @@ def build_server(endpoint, turn_context=None):
         value: Finite,
         unit: Literal["mm", "deg"],
         discard_redo: Boolean = False,
-        timeout_ms: Timeout = 10000,
+        timeout_ms: Timeout = 30000,
     ) -> CallToolResult:
-        """Set one managed wing numeric parameter through validation and native Undo."""
+        """Set a managed wing or engine parameter with validation and native Undo.
+
+        Engine fields: length_mm, fan_diameter_mm, shell_sweep_deg. Engine
+        length_mm is an estimated master span, not flange separation.
+        """
         return await invoke(
             "set_parameter",
             {
@@ -267,7 +337,7 @@ def build_server(endpoint, turn_context=None):
 
     @server.tool(annotations=annotation(False, True))
     async def undo_transaction(
-        document_session_id: UUID, expected_revision: UUID, timeout_ms: Timeout = 10000
+        document_session_id: UUID, expected_revision: UUID, timeout_ms: Timeout = 30000
     ) -> CallToolResult:
         """Undo one managed geometry transaction, guarded by live revision."""
         return await invoke(

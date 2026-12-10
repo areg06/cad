@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/usr/bin/open",
+    "-n",
+    "--env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "--env",
+    "PYTHONUSERBASE=/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/evidence/gui-modern01/python-userbase",
+    "--env",
+    "AWB_SOURCE_ROOT=/Users/aregkhachatryan/Desktop/CAD",
+    "--env",
+    "GEARBOX_PART_WORK=/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/evidence/gui-modern01",
+    "--env",
+    "GEARBOX_OVERVIEW_MANIFEST=/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/evidence/gui-parts01/overview-manifest.json",
+    "-a",
+    "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app",
+    "--args",
+    "--user-cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/evidence/gui-modern01/user.cfg",
+    "--system-cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/evidence/gui-modern01/system.cfg",
+    "/Users/aregkhachatryan/Desktop/CAD/projects/two-stage-gearbox/Open-Mechanism-UI.FCMacro"
+  ]
+}

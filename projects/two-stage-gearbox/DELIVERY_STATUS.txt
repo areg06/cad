@@ -1,0 +1,31 @@
+PRELIMINARY ENGINEERING DESIGN — DIGITAL DELIVERABLES CHECKED
+
+PASS: native editable 17-component assembly, actual FreeCAD 27.1.0 build.
+PASS: all physical shapes valid and closed; shafts are separate revolutions.
+PASS: both centre distances 200 mm, gear centre planes Z=82/212, shaft gap 5 mm,
+      nominal bearing envelopes/seats, conservative housing clearance >=5 mm.
+PASS: static non-meshing interference checks by native BRep and containment.
+PASS: actual clipped BRep gear contact at input angles 0, 1.25, 3.5, 7, 90, 360
+      degrees for both stages, 12 cases; exact ratios and all rigid mounts.
+PASS: three orthographic review images from actual CAD tessellation.
+PASS: three independent analytic tests and scoped Ruff/grammar checks.
+
+PASS: clean leaf-only STEP export and fresh roundtrip: 95 closed physical solids,
+      bounds difference <=0.0001 mm; measured maximum 8.3e-11 mm.
+      Relative volume integration difference 4.88e-8, within the established
+      1e-7 export tolerance. Exact input/output file hashes bind acceptance.
+PASS: standalone delivered feature source, fresh isolated native process,
+      actual spur face-width edit 55->56->55 and input-angle expression change.
+PASS: Terra/native cached part-by-part, modern overview and animation review.
+NOT RUN: full parametric-graph editing in the GUI. Native saved exploded file
+         is optional and unrun; the requested exploded image is supplied.
+
+Historical pressure-2 refusals/failures remain in evidence. Subsequent checks
+run at actual normal pressure 1 with unchanged limits; no other app is closed.
+No physical fit, strength, bearing-life or manufacturing qualification is claimed.
+
+PRINT DERIVATIVE: Separate plastic hand-turn kit, 110 designs / 590 assembly
+pieces plus 18 fit coupons. All individual native solids and both mesh formats
+pass; all 992 static collision candidates pass; native alignment and portable
+bushing editing/undo/redo pass. Print the 36-piece fit batch before approving
+the remaining 572 pieces. The engineering Steel 45 FCStd is unchanged.

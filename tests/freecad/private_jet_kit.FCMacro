@@ -1,0 +1,43 @@
+"""Initialized console entry point; never connects to the user's GUI document."""
+import importlib.util
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+import FreeCAD as App
+
+sys.dont_write_bytecode = True
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path[:0] = [str(root / "src")]
+if os.environ["AWB_PHASE"] == "reopen":
+    report = {"status": "FAIL", "kind": "actual fresh-process native reopen", "pid": os.getpid()}
+    try:
+        from aeroworkbench.adapters.freecad.print_geometry import valid_solid
+        from aeroworkbench.adapters.freecad.host import diagnostics
+
+        assert not App.GuiUp
+        counts = []
+        for filename, count in (("private-jet-unique-parts.FCStd", 44),
+                                ("private-jet-assembly.FCStd", 128)):
+            doc = App.openDocument(str(root / "projects/private-jet-trainer/evidence/native-10/parts" / filename))
+            parts = [o for o in doc.Objects if hasattr(o, "PrintPart") or hasattr(o, "PrintQuantity")]
+            assert len(parts) == count
+            for obj in parts:
+                valid_solid(obj.Shape)
+            if count == 128:
+                assert len(doc.PrintableEngine.PhysicalParts) == 128
+                assert doc.AeroPrivateJetKit is not None
+            counts.append(count)
+            name = doc.Name
+            App.closeDocument(name)
+        report.update(status="PASS", reopened_parts=counts, host=diagnostics())
+    except Exception:
+        report["error"] = traceback.format_exc()
+else:
+    spec = importlib.util.spec_from_file_location("private_jet_build", root / "scripts/build_private_jet_kit.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    report = module.native(Path(os.environ["AWB_WORK_DIR"]) / "parts")
+Path(os.environ["AWB_EVIDENCE_FILE"]).write_text(json.dumps(report, indent=2) + "\n")

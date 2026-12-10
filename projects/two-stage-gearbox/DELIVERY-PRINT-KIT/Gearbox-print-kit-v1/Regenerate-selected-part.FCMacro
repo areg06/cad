@@ -1,0 +1,11 @@
+"""Explicitly regenerate the selected print-kit part from its ParametersJSON."""
+import sys
+from pathlib import Path
+import FreeCADGui as Gui
+folder=Path(__file__).resolve().parent
+sys.path.insert(0,str(folder/'source'))
+from gearbox_print_source.adapters.freecad import gearbox_printing as g
+selected=Gui.Selection.getSelection()
+if len(selected)!=1 or not hasattr(selected[0],'ParametersJSON'):
+    raise ValueError('Select exactly one part in Printed-gearbox.FCStd')
+g.regenerate_object(selected[0])

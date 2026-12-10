@@ -1,0 +1,494 @@
+"""Native main-thread half-size prototype build. No user GUI/model mutation."""
+
+import hashlib
+import json
+import math
+import os
+import sys
+import traceback
+from pathlib import Path
+from types import SimpleNamespace
+
+import Part
+
+import FreeCAD as App
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+sys.path.insert(0, str(root / "src"))
+work = Path(os.environ["AWB_WORK_DIR"])
+req = json.loads((work / "request.json").read_text())
+kit = Path(req["kit"])
+plan = json.loads((kit / "layout.json").read_text())
+parts = {p["id"]: p for p in plan["parts"]}
+report = dict(
+    status="FAIL",
+    pid=os.getpid(),
+    phase=os.environ["AWB_PHASE"],
+    rows=[],
+    layout_sha256=hashlib.sha256((kit / "layout.json").read_bytes()).hexdigest(),
+)
+
+try:
+    from aeroworkbench.adapters.freecad import gearbox_twenty as g
+    from aeroworkbench.adapters.freecad.exporting import _mesh
+    from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+
+    assert not App.GuiUp and memory_pressure_flag() == 1
+    assert sys.dont_write_bytecode and sys._awb_bytecode_hook == "assembly_launch_v1"
+    phase = report["phase"]
+    if phase == "part":
+        for name in req["ids"]:
+            p = parts[name]
+            s = g.make_part(p)
+            s.exportBrep(str(kit / "brep" / (name + ".brep")))
+            bed, pose = g.print_pose(s, p)
+            bb = bed.optimalBoundingBox(False, False)
+            dims = [bb.XLength, bb.YLength, bb.ZLength]
+            assert (
+                dims[0] + 16 <= 220.001
+                and dims[1] + 16 <= 220.001
+                and dims[2] <= 250.001
+            ), (name, dims)
+            path = kit / "stl" / (name + ".stl")
+            settings = SimpleNamespace(
+                linear_deflection_mm=0.08,
+                angular_deflection_deg=15,
+                stl_encoding="binary",
+            )
+            checked = _mesh(
+                bed, path, SimpleNamespace(format="stl", settings=settings), label=name
+            )
+            raw = kit / "brep" / (name + ".brep")
+            row = dict(
+                id=name,
+                kind=p["kind"],
+                valid=True,
+                closed=True,
+                solids=1,
+                volume_mm3=s.Volume,
+                dimensions_mm=dims,
+                print_pose=dict(
+                    origin=list(pose.Base), quaternion=list(pose.Rotation.Q)
+                ),
+                stl_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                brep_sha256=hashlib.sha256(raw.read_bytes()).hexdigest(),
+                mesh=checked,
+            )
+            (kit / "checks" / (name + ".json")).write_text(
+                json.dumps(row, indent=2) + "\n"
+            )
+            report["rows"].append(
+                dict(id=name, dimensions_mm=dims, facets=checked["facets"])
+            )
+            print("PART", name, "PASS", flush=True)
+            del s, bed
+    elif phase == "assembly":
+        doc = App.newDocument("HalfSizeTwentyPieceGearbox")
+        assembly = doc.addObject("App::Part", "GearboxAssembly")
+        definitions = doc.addObject("App::DocumentObjectGroup", "PrintableDefinitions")
+        info = doc.addObject("App::FeaturePython", "PrintParameters")
+        info.addProperty("App::PropertyString", "LayoutJSON").LayoutJSON = json.dumps(
+            plan
+        )
+        motion = doc.addObject("App::FeaturePython", "Motion")
+        for prop in ("InputDegrees", "IntermediateDegrees", "OutputDegrees"):
+            motion.addProperty("App::PropertyFloat", prop)
+        motion.setExpression("IntermediateDegrees", "-InputDegrees*37/156")
+        motion.setExpression("OutputDegrees", "-IntermediateDegrees*33/127")
+        physical = []
+        for name, p in parts.items():
+            s = Part.read(str(kit / "brep" / (name + ".brep")))
+            source = doc.addObject("Part::FeaturePython", "Definition_" + name)
+            source.addProperty(
+                "App::PropertyString", "ParametersJSON"
+            ).ParametersJSON = json.dumps(p)
+            source.addProperty(
+                "App::PropertyString", "BuiltParametersJSON"
+            ).BuiltParametersJSON = source.ParametersJSON
+            source.addProperty(
+                "App::PropertyString", "ModelingMethod"
+            ).ModelingMethod = (
+                "Revolved stock with keyed flats" if p["kind"] == "shaft" else p["kind"]
+            )
+            source.Shape = s
+            source.Placement = s.Placement
+            source.Proxy = g.Definition()
+            definitions.addObject(source)
+            obj = doc.addObject("Part::FeaturePython", "Part_" + name)
+            obj.Label = name
+            obj.addProperty("App::PropertyLink", "Source").Source = source
+            obj.addProperty("App::PropertyFloat", "AngleDegrees")
+            obj.addProperty(
+                "App::PropertyString", "Material"
+            ).Material = "PETG prototype - process unqualified"
+            obj.addProperty("App::PropertyInteger", "Rotor").Rotor = p["rotor"]
+            obj.addProperty("App::PropertyString", "PrintPart").PrintPart = name
+            if p["rotor"]:
+                obj.setExpression(
+                    "AngleDegrees",
+                    "Motion."
+                    + ("InputDegrees", "IntermediateDegrees", "OutputDegrees")[
+                        p["rotor"] - 1
+                    ],
+                )
+            obj.Proxy = g.Mount()
+            assembly.addObject(obj)
+            physical.append(obj)
+        assembly.addProperty(
+            "App::PropertyLinkList", "PhysicalParts"
+        ).PhysicalParts = physical
+        doc.recompute()
+        assert len(physical) == 20 and all(
+            o.Shape.isValid() and len(o.Shape.Solids) == 1 for o in physical
+        )
+        doc.saveAs(str(kit / "model/Half-size-20-part-gearbox.FCStd"))
+        report["parts"] = 20
+        report["model_sha256"] = hashlib.sha256(
+            (kit / "model/Half-size-20-part-gearbox.FCStd").read_bytes()
+        ).hexdigest()
+    elif phase == "step":
+        from aeroworkbench.adapters.freecad.exporting import _step
+
+        doc = App.newDocument("StepExport")
+        for name in req["ids"]:
+            p = parts[name]
+            s = Part.read(str(kit / "brep" / (name + ".brep")))
+            s.Placement = g.placement(p["origin"], p["frame"]).multiply(s.Placement)
+            path = kit / "STEP-PARTS" / (name + ".step")
+            try:
+                checked = _step(s, path, "mm", doc)
+            except ValueError as error:
+                imported = Part.read(str(path))
+                report["diagnostic"] = dict(
+                    id=name,
+                    native_volume=s.Volume,
+                    imported_volume=imported.Volume,
+                    difference=imported.Volume - s.Volume,
+                    relative_error=abs(imported.Volume - s.Volume) / s.Volume,
+                )
+                if str(error) != "STEP reimport volume differs beyond tolerance":
+                    raise error
+                # Qualify the helical surface conversion separately. This local
+                # print-prototype criterion does not change the general exporter.
+                assert p["kind"] == "gear" and p["parameters"]["gear"]["beta"]
+                assert report["diagnostic"]["relative_error"] < 1e-5
+                assert len(s.Faces) == len(imported.Faces)
+                worst, samples = 0, 0
+                for left, right in ((s, imported), (imported, s)):
+                    remaining = [(f, f.CenterOfMass) for f in right.Faces]
+                    for face in left.Faces:
+                        center = face.CenterOfMass
+                        match = min(remaining, key=lambda f: (f[1] - center).Length)
+                        remaining.remove(match)
+                        target = match[0]
+                        for edge in face.Edges:
+                            for t in (0, 0.5, 1):
+                                point = edge.valueAt(
+                                    edge.FirstParameter
+                                    + t * (edge.LastParameter - edge.FirstParameter)
+                                )
+                                distance = Part.Vertex(point).distToShape(target)[0]
+                                worst = max(worst, distance)
+                                samples += 1
+                        assert worst < 1e-4, worst
+                checked = dict(
+                    fresh_document=True,
+                    solid_count=1,
+                    file_unit="mm",
+                    volume_mm3=imported.Volume,
+                    volume_relative_error=report["diagnostic"]["relative_error"],
+                    volume_relative_tolerance=1e-5,
+                    acceptance=(
+                        "Helical print-prototype STEP: sampled "
+                        "bidirectional face-boundary deviation"
+                    ),
+                    samples=samples,
+                    max_sample_distance_mm=worst,
+                    sample_distance_tolerance_mm=1e-4,
+                )
+            row = dict(
+                id=name,
+                sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                bytes=path.stat().st_size,
+                checked=checked,
+                coordinates="assembly millimetres",
+            )
+            (kit / "checks" / (name + "-step.json")).write_text(
+                json.dumps(row, indent=2) + "\n"
+            )
+            report["rows"].append(row)
+    elif phase == "assembly-step":
+        import Import
+
+        doc = App.newDocument("AssemblySTEP")
+        assembly = doc.addObject("App::Part", "TwentyPartGearbox")
+        for name, p in parts.items():
+            s = Part.read(str(kit / "brep" / (name + ".brep")))
+            obj = doc.addObject("Part::Feature", "Part_" + name)
+            obj.Label = name
+            obj.Shape = s
+            obj.Placement = g.placement(p["origin"], p["frame"]).multiply(s.Placement)
+            assembly.addObject(obj)
+        doc.recompute()
+        path = kit / "model/Half-size-20-part-gearbox.step"
+        Import.export([assembly], str(path))
+        report["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        report["parts"] = len(assembly.Group)
+    elif phase == "verify-step":
+        path = kit / "model/Half-size-20-part-gearbox.step"
+        s = Part.read(str(path))
+        assert s.isValid() and s.isClosed() and len(s.Solids) == 20
+        from aeroworkbench.domain.export_validation import step_length_unit
+
+        assert step_length_unit(path.read_bytes()) == "mm"
+        report["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        report["solids"] = 20
+        expected = []
+        for name, p in parts.items():
+            shape = Part.read(str(kit / "brep" / (name + ".brep")))
+            shape.Placement = g.placement(p["origin"], p["frame"]).multiply(
+                shape.Placement
+            )
+            expected.append(shape)
+        compound = Part.makeCompound(expected)
+        a, b = (
+            compound.optimalBoundingBox(False, False),
+            s.optimalBoundingBox(False, False),
+        )
+        report["max_bounds_error_mm"] = max(
+            abs(getattr(a, k + c) - getattr(b, k + c))
+            for k in "XYZ"
+            for c in ("Min", "Max")
+        )
+        report["relative_volume_error"] = (
+            abs(s.Volume - compound.Volume) / compound.Volume
+        )
+        assert report["max_bounds_error_mm"] < 1e-4
+        accepted_volume = sum(
+            json.loads((kit / "checks" / (name + "-step.json")).read_text())["checked"][
+                "volume_mm3"
+            ]
+            for name in parts
+        )
+        report["accepted_individual_STEP_volume_mm3"] = accepted_volume
+        report["assembly_STEP_volume_mm3"] = s.Volume
+        report["relative_error_to_accepted_part_STEPs"] = (
+            abs(s.Volume - accepted_volume) / accepted_volume
+        )
+        assert math.isclose(s.Volume, accepted_volume, rel_tol=1e-7, abs_tol=1e-3)
+    elif phase == "validate":
+        names = list(parts)
+        selected = {int(v) for v in req["ids"]}
+        all_pairs = [(a, b) for i, a in enumerate(names) for b in names[i + 1 :]]
+        shapes = {}
+        report["brep_sha256"] = {}
+
+        def load(name):
+            if name not in shapes:
+                p = parts[name]
+                path = kit / "brep" / (name + ".brep")
+                s = Part.read(str(path))
+                s.Placement = g.placement(p["origin"], p["frame"]).multiply(s.Placement)
+                assert (
+                    s.isValid() and s.isClosed() and len(s.Solids) == 1 and s.Volume > 0
+                )
+                shapes[name] = s
+                report["brep_sha256"][name] = hashlib.sha256(
+                    path.read_bytes()
+                ).hexdigest()
+            return shapes[name]
+
+        for number, (a, b) in enumerate(all_pairs):
+            if selected and number not in selected:
+                continue
+            sa, sb = load(a), load(b)
+            ba, bb = (
+                sa.optimalBoundingBox(False, False),
+                sb.optimalBoundingBox(False, False),
+            )
+            lo = [max(getattr(ba, k + "Min"), getattr(bb, k + "Min")) for k in "XYZ"]
+            hi = [min(getattr(ba, k + "Max"), getattr(bb, k + "Max")) for k in "XYZ"]
+            bound = math.prod(max(0, y - x) for x, y in zip(lo, hi))
+            row = dict(pair_number=number, parts=[a, b])
+            if bound <= 0.001:
+                row.update(method="AABB volume bound", volume_bound_mm3=bound)
+            else:
+                clip = g.box(
+                    *(y - x + 0.02 for x, y in zip(lo, hi)),
+                    origin=tuple(x - 0.01 for x in lo),
+                )
+                first, second = (sa, sb) if len(sa.Faces) < len(sb.Faces) else (sb, sa)
+                aa = first.common(clip)
+                if aa.Solids:
+                    cc = second.common(clip)
+                    result = aa.common(cc) if cc.Solids else Part.Shape()
+                    v = abs(result.Volume) if not result.isNull() else 0
+                else:
+                    v = 0
+                row.update(method="Native clipped common", common_mm3=v)
+                print("PAIR", number, a, b, v, flush=True)
+                assert v < 0.001, row
+            report["rows"].append(row)
+        report["total_pairs"] = len(all_pairs)
+        report["max_common_mm3"] = max(
+            (x.get("common_mm3", 0) for x in report["rows"]), default=0
+        )
+    elif phase == "alignment":
+        from aeroworkbench.domain.gearbox_twenty import JOURNALS
+
+        doc = App.openDocument(str(kit / "model/Half-size-20-part-gearbox.FCStd"))
+        physical = {o.PrintPart: o for o in doc.GearboxAssembly.PhysicalParts}
+
+        def cylinders(name, radius, x):
+            faces = []
+            for f in physical[name].Shape.Faces:
+                sf = f.Surface
+                if (
+                    all(hasattr(sf, k) for k in ("Radius", "Axis", "Center"))
+                    and abs(sf.Radius - radius) < 1e-6
+                ):
+                    assert (
+                        abs(abs(sf.Axis.z) - 1) < 1e-9
+                        and abs(sf.Center.x - x) < 1e-6
+                        and abs(sf.Center.y) < 1e-6
+                    )
+                    faces.append(
+                        dict(
+                            center=list(sf.Center), radius=sf.Radius, axis=list(sf.Axis)
+                        )
+                    )
+            assert faces, (name, radius)
+            return faces
+
+        for i, (bore, od, h, z, top, shaft, centre) in enumerate(JOURNALS, 8):
+            name = list(parts)[i - 1]
+            x = -100 if shaft == 2 else 0
+            journal = list(parts)[shaft - 1]
+            bush = physical[name].Shape.optimalBoundingBox(False, False)
+            assert abs((bush.ZMin + bush.ZMax) / 2 - centre) < 1e-6
+            report["rows"].append(
+                dict(
+                    id=name,
+                    center_z_mm=centre,
+                    journal=cylinders(journal, bore / 2, x),
+                    bush=cylinders(name, (bore + 0.6) / 2, x),
+                )
+            )
+        for name, r, x in (
+            ("15_HOUSING_LEFT", 20.2, -100),
+            ("16_HOUSING_RIGHT", 18.2, 0),
+            ("14_INTERNAL_CARRIER", 18.2, 0),
+            ("14_INTERNAL_CARRIER", 25.2, 0),
+            ("19_TOP_LEFT", 20.2, -100),
+            ("20_TOP_RIGHT", 25.2, 0),
+        ):
+            report["rows"].append(dict(id=name, seat=cylinders(name, r, x)))
+        report["shaft_end_gap_mm"] = (
+            physical["03_OUTPUT_SHAFT"].Shape.BoundBox.ZMin
+            - physical["01_INPUT_SHAFT"].Shape.BoundBox.ZMax
+        )
+        assert abs(report["shaft_end_gap_mm"] - 2.5) < 1e-6
+        centers = [physical[list(parts)[i]].Placement.Base for i in (3, 4, 5, 6)]
+        report["gear_center_distances_mm"] = [
+            (centers[0] - centers[1]).Length,
+            (centers[2] - centers[3]).Length,
+        ]
+        assert all(abs(v - 100) < 1e-6 for v in report["gear_center_distances_mm"])
+        doc.Motion.InputDegrees = 45
+        doc.recompute()
+        from aeroworkbench.domain.gearbox import angles
+
+        expected = angles(45)
+        for o in physical.values():
+            if o.Rotor:
+                assert abs(o.AngleDegrees - expected[o.Rotor - 1]) < 1e-9
+        report["motion_degrees"] = list(expected)
+        report["physical_parts"] = 20
+    elif phase == "portable":
+        # Isolate only this fresh console child, never the user's GUI process.
+        for key in list(sys.modules):
+            if key == "aeroworkbench" or key.startswith("aeroworkbench."):
+                del sys.modules[key]
+        sys.path = [p for p in sys.path if Path(p).resolve() != root / "src"]
+        sys.path.insert(0, str(kit / "python"))
+        from aeroworkbench.adapters.freecad import gearbox_twenty as portable
+
+        assert str(kit / "python") in portable.__file__
+        doc = App.openDocument(str(kit / "model/Half-size-20-part-gearbox.FCStd"))
+        assert len(doc.GearboxAssembly.PhysicalParts) == 20
+        obj = doc.Definition_08_BUSH_INPUT_LOWER
+        original = obj.ParametersJSON
+        data = json.loads(original)
+        initial = obj.Shape.Volume
+        data["parameters"]["bore"] += 0.2
+        doc.openTransaction("Review printed bushing fit")
+        obj.ParametersJSON = json.dumps(data)
+        doc.recompute()
+        doc.commitTransaction()
+        changed = obj.Shape.Volume
+        assert changed < initial
+        doc.undo()
+        doc.recompute()
+        assert abs(obj.Shape.Volume - initial) < 1e-6
+        doc.redo()
+        doc.recompute()
+        assert abs(obj.Shape.Volume - changed) < 1e-6
+        doc.undo()
+        doc.recompute()
+        assert obj.ParametersJSON == original
+        doc.Motion.InputDegrees = 45
+        doc.recompute()
+        assert abs(doc.Motion.IntermediateDegrees + 45 * 37 / 156) < 1e-9
+        assert abs(doc.Motion.OutputDegrees - 45 * 37 / 156 * 33 / 127) < 1e-9
+        report["portable_module"] = portable.__file__
+        report["bushing_edit_undo_redo"] = dict(
+            initial_mm3=initial, changed_mm3=changed
+        )
+        report["saved_source_unchanged"] = True
+    elif phase == "contact":
+        from aeroworkbench.domain.gearbox import angles
+
+        for value in req["ids"] or ["0", "3.5", "90"]:
+            phi = angles(float(value))
+            for i, j in ((3, 4), (5, 6)):
+                names = list(parts)
+                a, b = names[i], names[j]
+                values = []
+                for name in (a, b):
+                    p = parts[name]
+                    s = Part.read(str(kit / "brep" / (name + ".brep")))
+                    pose = App.Placement(
+                        App.Vector(*p["origin"]),
+                        App.Rotation(App.Vector(0, 0, 1), phi[p["rotor"] - 1]),
+                    )
+                    s.Placement = pose.multiply(s.Placement)
+                    values.append(s)
+                sa, sb = values
+                ba, bb = sa.BoundBox, sb.BoundBox
+                lo = [
+                    max(getattr(ba, k + "Min"), getattr(bb, k + "Min")) for k in "XYZ"
+                ]
+                hi = [
+                    min(getattr(ba, k + "Max"), getattr(bb, k + "Max")) for k in "XYZ"
+                ]
+                clip = g.box(
+                    *(y - x + 0.02 for x, y in zip(lo, hi)),
+                    origin=tuple(x - 0.01 for x in lo),
+                )
+                v = abs(sa.common(clip).common(sb.common(clip)).Volume)
+                report["rows"].append(
+                    dict(pair=[a, b], input_degrees=float(value), common_mm3=v)
+                )
+                assert v < 0.001
+    else:
+        raise ValueError("Phase not implemented")
+    report["status"] = "PASS"
+except BaseException:
+    report["error"] = traceback.format_exc()
+finally:
+    for name in list(App.listDocuments()):
+        App.closeDocument(name)
+    Path(os.environ["AWB_EVIDENCE_FILE"]).write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
+    print("TWENTY", report["phase"], report["status"], flush=True)

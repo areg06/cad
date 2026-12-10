@@ -1,0 +1,21 @@
+{
+  "status": "BLOCKED",
+  "kind": "actual Terra CUA and system memory admission check",
+  "request": "open existing V3 project in FreeCAD",
+  "project": "projects/private-jet-trainer/all-plastic-v3/model/All-Plastic-assembly.FCStd",
+  "project_exists": true,
+  "observed_app_state": "FreeCAD not running",
+  "agent_admission_samples": [
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "independent_root_sysctl_pressure": 2,
+  "required_pressure": 1,
+  "application_launched": false,
+  "applications_closed": false,
+  "geometry_changed": false,
+  "remaining_action": "Launch existing modern workspace with saved V3 when actual memory pressure is1"
+}

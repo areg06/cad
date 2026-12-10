@@ -11,6 +11,26 @@ screen. Switching tabs keeps the conversation usable; explicitly closing the
 assistant or deactivating the workbench stops its owned connection asynchronously.
 Reopening reuses one dock/timer. Reconnect never replays an old request.
 
+In the redesigned workspace, the default launcher opens an empty managed
+project. Open Assistant, choose Connect, type a request and choose Send. Example:
+
+> Create a CFM56-5B cutaway schematic for an A320ceo, then make an independent
+> clone. Measure and validate both.
+
+Version0.3.1 exposes actual engine creation/cloning and typed parameter tools.
+The 2026-11-18 live gui-03 run created and validated both183-solid engines, with
+visible axonometric geometry. Native automated checks also passed independent
+clone editing and exact Undo/Redo. A subsequent parts-ui-02 run edited only the clone1734.82→1700mm, explicitly
+accepted the real one-time MCP Undo form, verified the exact source transaction
+and restored both native dimensions/parameters. See
+[evidence](evidence/ui01-engine-assistant01/README.md) and the progress record.
+
+An earlier wing-only demonstration changed1000→1100mm, then hit the old
+decline-only MCP form branch; its restoration remains unverified. The new
+bounded form implementation is separately tested with protocol fixtures. Do not
+retrospectively call the earlier Undo successful or treat a fixture as real
+permission-dialog acceptance.
+
 The panel uses installed **FreeCAD27.1.0dev / Python3.13.18 / Qt/PySide6.11.3**
 and Codex **0.169.0**, with the prompt15 schema-pinned app-server adapter.
 Integration sources are the installed bindings/generated schemas, the
@@ -74,8 +94,12 @@ Allow. Permission requests show the requested scope and can grant only that
 subset for the current turn. User-input questions require explicit typed answers,
 with at most8 nonsecret questions. Context is rechecked when Allow is clicked.
 Stale requests are declined; unsupported interactive requests return a structured
-error. General MCP elicitation forms are displayed with Decline only; arbitrary
-structured form editing and custom auth/token collection are not implemented.
+error. Bounded flat MCP elicitation forms display explicit typed controls. Supported
+fields are strings, finite numbers, integers, booleans and bounded choices;
+required answers must be supplied before Allow once succeeds. Session/rule
+grants are excluded. URL, nested, oversized and unknown form constraints remain
+decline-only; custom auth/token collection is not implemented. Pure protocol checks and the actual parts-ui-02 engine edit/one-time Undo form
+both pass; their separately labelled evidence is in the progress record.
 Oversize previews/events cannot be approved. These limits preserve policy rather
 than manufacturing a successful approval.
 

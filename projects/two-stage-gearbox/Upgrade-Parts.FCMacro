@@ -1,0 +1,211 @@
+"""Show all cached parts in sequence, then their lightweight mechanism overview."""
+
+import gc
+import hashlib
+import json
+from pathlib import Path
+
+import FreeCADGui as Gui
+import Mesh
+import Part
+from PySide import QtCore, QtWidgets
+
+viewer = Gui.getMainWindow()._gearbox_parts_viewer
+work = Path(viewer.manifest["parts"][0]["file"]).parents[1]
+
+
+class MechanismSequence:
+    def __init__(self, owner):
+        self.viewer = owner
+        self.index = 0
+        self.running = False
+        self.shown = []
+        self.mesh_index = 0
+        self.meshes = []
+        self.automatic_load = False
+        self.original_load = owner.load
+        self.info = next(
+            (
+                label
+                for label in owner.dock.findChildren(QtWidgets.QLabel)
+                if label.text().startswith("One cached solid")
+            ),
+            None,
+        )
+        owner.load = self.load_individual
+        self.manifest = json.loads((work / "overview-manifest.json").read_text())
+        layout = owner.dock.widget().layout()
+        self.play_button = QtWidgets.QPushButton("Show all parts, then mechanism")
+        self.play_button.clicked.connect(self.play)
+        layout.insertWidget(3, self.play_button)
+        self.overview_button = QtWidgets.QPushButton("Whole mechanism")
+        self.overview_button.clicked.connect(self.overview)
+        layout.insertWidget(4, self.overview_button)
+        self.stop_button = QtWidgets.QPushButton("Stop sequence")
+        self.stop_button.clicked.connect(self.stop)
+        layout.insertWidget(5, self.stop_button)
+        # Keep the viewport inside the visible, unobscured document area.
+        for dock in Gui.getMainWindow().findChildren(QtWidgets.QDockWidget):
+            if dock is not owner.dock and dock.windowTitle() == "Tasks":
+                dock.hide()
+        self.write("READY")
+
+    def write(self, status, error=None):
+        record = {
+            "status": status,
+            "parts_shown": self.shown,
+            "overview_parts_loaded": len(self.meshes),
+            "original_source_sha256": self.manifest["source_sha256"],
+            "peak_sampled_rss_bytes": self.viewer.peak_rss,
+            "peak_sampled_footprint_bytes": self.viewer.peak_footprint,
+            "overview_kind": "native CAD tessellation, lightweight cutaway",
+            "original_assembly_unchanged": hashlib.sha256(
+                Path(self.viewer.manifest["source"]).read_bytes()
+            ).hexdigest()
+            == self.manifest["source_sha256"],
+        }
+        if error:
+            record["error"] = str(error)
+        (work / "sequence.json").write_text(json.dumps(record, indent=2) + "\n")
+
+    def clear_overview(self):
+        for obj in self.meshes:
+            self.viewer.doc.removeObject(obj.Name)
+        self.meshes = []
+        self.viewer.doc.recompute()
+        gc.collect()
+
+    def load_individual(self, index):
+        if not self.automatic_load:
+            self.running = False
+        if self.meshes:
+            self.clear_overview()
+        if self.info is not None:
+            self.info.setText(
+                "One cached component loaded.\nNext/Previous browses 17 parts."
+            )
+        return self.original_load(index)
+
+    def play(self):
+        if self.running:
+            return
+        self.clear_overview()
+        self.running = True
+        self.index = 0
+        self.shown = []
+        self.next_part()
+
+    def next_part(self):
+        if not self.running:
+            return
+        if self.viewer.busy:
+            QtCore.QTimer.singleShot(150, self.next_part)
+            return
+        if self.index == 17:
+            self.running = False
+            self.overview()
+            return
+        try:
+            self.viewer.sample()
+            self.automatic_load = True
+            try:
+                self.viewer.load(self.index)
+            finally:
+                self.automatic_load = False
+            QtCore.QTimer.singleShot(350, self.loaded_part)
+        except BaseException as exc:
+            self.running = False
+            self.write("BLOCKED", exc)
+
+    def loaded_part(self):
+        if not self.running:
+            return
+        if self.viewer.busy:
+            QtCore.QTimer.singleShot(150, self.loaded_part)
+            return
+        ready = json.loads((work / "ready.json").read_text())
+        expected = self.viewer.manifest["parts"][self.index]["name"]
+        if ready["status"] != "OPENED" or ready["current_part"] != expected:
+            self.running = False
+            self.write("BLOCKED", "Individual part did not finish loading")
+            return
+        self.shown.append(expected)
+        self.index += 1
+        self.write("SHOWING_PARTS")
+        QtCore.QTimer.singleShot(2200, self.next_part)
+
+    def stop(self):
+        self.running = False
+        self.write("STOPPED")
+
+    def overview(self):
+        self.running = False
+        if self.viewer.busy:
+            QtCore.QTimer.singleShot(150, self.overview)
+            return
+        try:
+            self.viewer.sample()
+            self.clear_overview()
+            self.viewer.part.Shape = Part.Shape()
+            self.viewer.part.Visibility = False
+            self.viewer.doc.recompute()
+            gc.collect()
+            self.mesh_index = 0
+            self.viewer.label.setText("Loading whole mechanism overview...")
+            QtCore.QTimer.singleShot(150, self.load_mesh)
+        except BaseException as exc:
+            self.write("BLOCKED", exc)
+
+    def load_mesh(self):
+        try:
+            self.viewer.sample()
+            if self.mesh_index == len(self.manifest["parts"]):
+                self.viewer.doc.recompute()
+                self.viewer.iso()
+                Gui.activeDocument().activeView().fitAll(0.85)
+                self.viewer.label.setText(
+                    "WHOLE MECHANISM\n17 components / cutaway\n"
+                    "Front and top covers removed\n\nLightweight CAD mesh overview"
+                )
+                self.viewer.previous.setEnabled(False)
+                self.viewer.next.setEnabled(False)
+                if self.info is not None:
+                    self.info.setText(
+                        "Complete mechanism shown from cached CAD meshes.\n"
+                        "The editable source assembly is preserved."
+                    )
+                self.viewer.sample()
+                self.write("MECHANISM_VISIBLE")
+                return
+            row = self.manifest["parts"][self.mesh_index]
+            path = Path(row["file"])
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"]
+            mesh = Mesh.Mesh(str(path))
+            assert mesh.CountFacets == row["facets"]
+            obj = self.viewer.doc.addObject("Mesh::Feature", "Overview_" + row["name"])
+            obj.Label = row["name"]
+            obj.Mesh = mesh
+            obj.ViewObject.ShapeColor = (
+                (0.76, 0.57, 0.22)
+                if row["name"].startswith("G")
+                else (0.52, 0.62, 0.73)
+                if row["name"].startswith("Shaft")
+                else (0.72, 0.40, 0.27)
+                if row["name"].startswith("Internal")
+                else (0.48, 0.59, 0.64)
+            )
+            obj.ViewObject.DisplayMode = "Shaded"
+            if row["name"] == "HousingMain":
+                obj.ViewObject.Transparency = 80
+            obj.Visibility = row["default_visible"]
+            self.meshes.append(obj)
+            self.mesh_index += 1
+            self.write("LOADING_MECHANISM")
+            QtCore.QTimer.singleShot(70, self.load_mesh)
+        except BaseException as exc:
+            self.viewer.iso()
+            self.write("BLOCKED", exc)
+
+
+Gui.getMainWindow()._gearbox_mechanism_sequence = MechanismSequence(viewer)
+Gui.getMainWindow()._gearbox_mechanism_sequence.play()

@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "revision": "educational-private-jet-v1-candidate",
+  "status": "DESIGN_CANDIDATE_NATIVE_UNVERIFIED",
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "spec": {
+    "width_clearance_mm": 0.4,
+    "axial_clearance_mm": 0.2,
+    "minimum_wall_mm": 1.6,
+    "trailing_edge_mm": 0.8,
+    "length_mm": 330.0
+  },
+  "fan_diameter_mm": 160,
+  "case_envelope_diameter_mm": 208,
+  "architecture": "FJ44-1A-inspired two-spool business-jet turbofan",
+  "operation": "Hand turn only; no motor, compressed air, fuel or combustion.",
+  "manufacturing_release": false,
+  "physical_fit": "PENDING",
+  "sources": [
+    {
+      "title": "EASA IM.E.016 issue 13, section III.2, PDF page 8",
+      "url": "https://www.easa.europa.eu/sites/default/files/dfu/TCDS%20IM%20E%20016%20%20issue%2013_210721.pdf",
+      "use": "FJ44-1A: one fan, one axial compressor, one centrifugal compressor, one HP turbine and two LP turbine stages; two concentric spools."
+    },
+    {
+      "title": "Smithsonian National Air and Space Museum, Williams FJ44",
+      "url": "https://airandspace.si.edu/collection-objects/williams-fj44-turbofan-engine/nasm_A20070018001",
+      "use": "Business-jet context; integrated fan/compressor construction. The detachable fan/booster in this kit are teaching adaptations."
+    },
+    {
+      "title": "NASA CR-2003-212466, baseline engine description",
+      "url": "https://ntrs.nasa.gov/citations/20030068101",
+      "use": "Radial/folded combustor and rotating fuel slinger reference; no production contour, performance or service procedure reproduced."
+    },
+    {
+      "title": "Prusa PETG material guidance",
+      "url": "https://help.prusa3d.com/article/petg_2059",
+      "use": "Starting material guidance only; physical fits remain unmeasured."
+    }
+  ],
+  "parts": [
+    {
+      "id": "P01",
+      "name": "Fan-blade",
+      "quantity": 16,
+      "group": "fan",
+      "note": "Individual slide-in dovetail blade; no glue or print-in-place joint.",
+      "coupon": false,
+      "filename_stem": "P01-Fan-blade__QTY-16"
+    },
+    {
+      "id": "P02",
+      "name": "Fan-disc",
+      "quantity": 1,
+      "group": "fan",
+      "note": "Separate keyed rotor disc.",
+      "coupon": false,
+      "filename_stem": "P02-Fan-disc__QTY-01"
+    },
+    {
+      "id": "P03",
+      "name": "Fan-retainer",
+      "quantity": 2,
+      "group": "fan",
+      "note": "One each side of the blade roots; three M3 through screws per disc.",
+      "coupon": false,
+      "filename_stem": "P03-Fan-retainer__QTY-02"
+    },
+    {
+      "id": "P04",
+      "name": "Booster-blade",
+      "quantity": 12,
+      "group": "lpc",
+      "note": "Individual slide-in dovetail blade; no glue or print-in-place joint.",
+      "coupon": false,
+      "filename_stem": "P04-Booster-blade__QTY-12"
+    },
+    {
+      "id": "P05",
+      "name": "Booster-disc",
+      "quantity": 1,
+      "group": "lpc",
+      "note": "Separate keyed rotor disc.",
+      "coupon": false,
+      "filename_stem": "P05-Booster-disc__QTY-01"
+    },
+    {
+      "id": "P06",
+      "name": "Booster-retainer",
+      "quantity": 2,
+      "group": "lpc",
+      "note": "One each side of the blade roots; three M3 through screws per disc.",
+      "coupon": false,
+      "filename_stem": "P06-Booster-retainer__QTY-02"
+    },
+    {
+      "id": "P07",
+      "name": "HPT-blade",
+      "quantity": 12,
+      "group": "hpt",
+      "note": "Individual slide-in dovetail blade; no glue or print-in-place joint.",
+      "coupon": false,
+      "filename_stem": "P07-HPT-blade__QTY-12"
+    },
+    {
+      "id": "P08",
+      "name": "HPT-disc",
+      "quantity": 1,
+      "group": "hpt",
+      "note": "Separate keyed rotor disc.",
+      "coupon": false,
+      "filename_stem": "P08-HPT-disc__QTY-01"
+    },
+    {
+      "id": "P09",
+      "name": "HPT-retainer",
+      "quantity": 2,
+      "group": "hpt",
+      "note": "One each side of the blade roots; three M3 through screws per disc.",
+      "coupon": false,
+      "filename_stem": "P09-HPT-retainer__QTY-02"
+    },
+    {
+      "id": "P10",
+      "name": "LPT1-blade",
+      "quantity": 12,
+      "group": "lpt",
+      "note": "Individual slide-in dovetail blade; no glue or print-in-place joint.",
+      "coupon": false,
+      "filename_stem": "P10-LPT1-blade__QTY-12"
+    },
+    {
+      "id": "P11",
+      "name": "LPT1-disc",
+      "quantity": 1,
+      "group": "lpt",
+      "note": "Separate keyed rotor disc.",
+      "coupon": false,
+      "filename_stem": "P11-LPT1-disc__QTY-01"
+    },
+    {
+      "id": "P12",
+      "name": "LPT1-retainer",
+      "quantity": 2,
+      "group": "lpt",
+      "note": "One each side of the blade roots; three M3 through screws per disc.",
+      "coupon": false,
+      "filename_stem": "P12-LPT1-retainer__QTY-02"
+    },
+    {
+      "id": "P13",
+      "name": "LPT2-blade",
+      "quantity": 12,
+      "group": "lpt",
+      "note": "Individual slide-in dovetail blade; no glue or print-in-place joint.",
+      "coupon": false,
+      "filename_stem": "P13-LPT2-blade__QTY-12"
+    },
+    {
+      "id": "P14",
+      "name": "LPT2-disc",
+      "quantity": 1,
+      "group": "lpt",
+      "note": "Separate keyed rotor disc.",
+      "coupon": false,
+      "filename_stem": "P14-LPT2-disc__QTY-01"
+    },
+    {
+      "id": "P15",
+      "name": "LPT2-retainer",
+      "quantity": 2,
+      "group": "lpt",
+      "note": "One each side of the blade roots; three M3 through screws per disc.",
+      "coupon": false,
+      "filename_stem": "P15-LPT2-retainer__QTY-02"
+    },
+    {
+      "id": "P16",
+      "name": "Centrifugal-impeller",
+      "quantity": 1,
+      "group": "hpc",
+      "note": "Single integrated impeller with radial vanes; deliberately one part.",
+      "coupon": false,
+      "filename_stem": "P16-Centrifugal-impeller__QTY-01"
+    },
+    {
+      "id": "P17",
+      "name": "LP-shaft-front",
+      "quantity": 1,
+      "group": "shaft",
+      "note": "8 mm D shaft with 4.8 mm D coupling spigot.",
+      "coupon": false,
+      "filename_stem": "P17-LP-shaft-front__QTY-01"
+    },
+    {
+      "id": "P18",
+      "name": "LP-shaft-rear",
+      "quantity": 1,
+      "group": "shaft",
+      "note": "8 mm D shaft with 5.2 mm mating socket.",
+      "coupon": false,
+      "filename_stem": "P18-LP-shaft-rear__QTY-01"
+    },
+    {
+      "id": "P19",
+      "name": "HP-hollow-shaft",
+      "quantity": 1,
+      "group": "shaft",
+      "note": "18 mm D outer; 8.8 mm through bore.",
+      "coupon": false,
+      "filename_stem": "P19-HP-hollow-shaft__QTY-01"
+    },
+    {
+      "id": "P20",
+      "name": "LP-locking-collar",
+      "quantity": 7,
+      "group": "shaft",
+      "note": "Fan rear plus two per booster/LPT rotor; M3 x 6 grub screw and nut. Spinner retains fan front.",
+      "coupon": false,
+      "filename_stem": "P20-LP-locking-collar__QTY-07"
+    },
+    {
+      "id": "P21",
+      "name": "HP-locking-collar",
+      "quantity": 4,
+      "group": "shaft",
+      "note": "Two per impeller/HPT; M3 x 6 grub screw and nut.",
+      "coupon": false,
+      "filename_stem": "P21-HP-locking-collar__QTY-04"
+    },
+    {
+      "id": "P22",
+      "name": "Spinner",
+      "quantity": 1,
+      "group": "fan",
+      "note": "Separate D socket; one radial M3 screw and nut.",
+      "coupon": false,
+      "filename_stem": "P22-Spinner__QTY-01"
+    },
+    {
+      "id": "P23",
+      "name": "Intake-fan-case-half",
+      "quantity": 2,
+      "group": "case",
+      "note": "Two identical halves, rotated 180 degrees; screw together.",
+      "coupon": false,
+      "filename_stem": "P23-Intake-fan-case-half__QTY-02"
+    },
+    {
+      "id": "P24",
+      "name": "Compressor-case-half",
+      "quantity": 2,
+      "group": "case",
+      "note": "Two identical halves, rotated 180 degrees; screw together.",
+      "coupon": false,
+      "filename_stem": "P24-Compressor-case-half__QTY-02"
+    },
+    {
+      "id": "P25",
+      "name": "Combustor-case-half",
+      "quantity": 2,
+      "group": "case",
+      "note": "Two identical halves, rotated 180 degrees; screw together.",
+      "coupon": false,
+      "filename_stem": "P25-Combustor-case-half__QTY-02"
+    },
+    {
+      "id": "P26",
+      "name": "Turbine-exhaust-case-half",
+      "quantity": 2,
+      "group": "case",
+      "note": "Two identical halves, rotated 180 degrees; screw together.",
+      "coupon": false,
+      "filename_stem": "P26-Turbine-exhaust-case-half__QTY-02"
+    },
+    {
+      "id": "P27",
+      "name": "Front-LP-bearing-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; printed plain bearing, no metal rolling bearing.",
+      "coupon": false,
+      "filename_stem": "P27-Front-LP-bearing-half__QTY-02"
+    },
+    {
+      "id": "P28",
+      "name": "Fan-outlet-stator-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "filename_stem": "P28-Fan-outlet-stator-half__QTY-02"
+    },
+    {
+      "id": "P29",
+      "name": "Booster-outlet-stator-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "filename_stem": "P29-Booster-outlet-stator-half__QTY-02"
+    },
+    {
+      "id": "P30",
+      "name": "Front-HP-bearing-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; printed plain bearing, no metal rolling bearing.",
+      "coupon": false,
+      "filename_stem": "P30-Front-HP-bearing-half__QTY-02"
+    },
+    {
+      "id": "P31",
+      "name": "Radial-diffuser-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "filename_stem": "P31-Radial-diffuser-half__QTY-02"
+    },
+    {
+      "id": "P32",
+      "name": "HPT-nozzle-guide-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "filename_stem": "P32-HPT-nozzle-guide-half__QTY-02"
+    },
+    {
+      "id": "P33",
+      "name": "Rear-HP-bearing-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; printed plain bearing, no metal rolling bearing.",
+      "coupon": false,
+      "filename_stem": "P33-Rear-HP-bearing-half__QTY-02"
+    },
+    {
+      "id": "P34",
+      "name": "LPT1-nozzle-guide-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "filename_stem": "P34-LPT1-nozzle-guide-half__QTY-02"
+    },
+    {
+      "id": "P35",
+      "name": "LPT2-nozzle-guide-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; vanes integral with this removable stationary half-ring.",
+      "coupon": false,
+      "filename_stem": "P35-LPT2-nozzle-guide-half__QTY-02"
+    },
+    {
+      "id": "P36",
+      "name": "Rear-LP-bearing-half",
+      "quantity": 2,
+      "group": "stator",
+      "note": "Half-ring seats in case groove; printed plain bearing, no metal rolling bearing.",
+      "coupon": false,
+      "filename_stem": "P36-Rear-LP-bearing-half__QTY-02"
+    },
+    {
+      "id": "P37",
+      "name": "Folded-annular-combustor-half",
+      "quantity": 2,
+      "group": "combustor",
+      "note": "Removable split double wall with perforations; no fuel or ignition hardware.",
+      "coupon": false,
+      "filename_stem": "P37-Folded-annular-combustor-half__QTY-02"
+    },
+    {
+      "id": "P38",
+      "name": "Fuel-slinger-demonstrator",
+      "quantity": 1,
+      "group": "hpc",
+      "note": "Separate unported teaching ring, locked on HP shaft; no functional fuel system.",
+      "coupon": false,
+      "filename_stem": "P38-Fuel-slinger-demonstrator__QTY-01"
+    },
+    {
+      "id": "P39",
+      "name": "Display-cradle",
+      "quantity": 2,
+      "group": "stand",
+      "note": "Separate feet; case rests in saddle.",
+      "coupon": false,
+      "filename_stem": "P39-Display-cradle__QTY-02"
+    },
+    {
+      "id": "P40",
+      "name": "Dovetail-test-male",
+      "quantity": 1,
+      "group": "coupon",
+      "note": "Test only; not in assembled engine.",
+      "coupon": true,
+      "filename_stem": "P40-Dovetail-test-male__QTY-01"
+    },
+    {
+      "id": "P41",
+      "name": "Dovetail-test-socket-0.3",
+      "quantity": 1,
+      "group": "coupon",
+      "note": "Total nominal width clearance 0.3 mm.",
+      "coupon": true,
+      "filename_stem": "P41-Dovetail-test-socket-0.3__QTY-01"
+    },
+    {
+      "id": "P42",
+      "name": "Dovetail-test-socket-0.4",
+      "quantity": 1,
+      "group": "coupon",
+      "note": "Total nominal width clearance 0.4 mm.",
+      "coupon": true,
+      "filename_stem": "P42-Dovetail-test-socket-0.4__QTY-01"
+    },
+    {
+      "id": "P43",
+      "name": "Dovetail-test-socket-0.5",
+      "quantity": 1,
+      "group": "coupon",
+      "note": "Total nominal width clearance 0.5 mm.",
+      "coupon": true,
+      "filename_stem": "P43-Dovetail-test-socket-0.5__QTY-01"
+    },
+    {
+      "id": "P44",
+      "name": "Shaft-fit-gauge",
+      "quantity": 1,
+      "group": "coupon",
+      "note": "8.4 mm D, 8.8 mm round and 18.4 mm D holes; use actual shaft samples.",
+      "coupon": true,
+      "filename_stem": "P44-Shaft-fit-gauge__QTY-01"
+    }
+  ],
+  "unique_print_designs": 44,
+  "assembled_printed_pieces": 128,
+  "test_pieces": 5,
+  "hardware": [
+    {
+      "name": "M3 x 25 mm pan-head screw",
+      "quantity": 3,
+      "use": "Fan disc and its two retainer rings"
+    },
+    {
+      "name": "M3 x 16 mm pan-head screw",
+      "quantity": 12,
+      "use": "Booster and three turbine discs, 3 per disc"
+    },
+    {
+      "name": "M3 x 12 mm pan-head screw",
+      "quantity": 29,
+      "use": "16 longitudinal case joints + 12 axial flange joints + 1 LP shaft coupling"
+    },
+    {
+      "name": "M3 x 6 mm headless grub screw",
+      "quantity": 11,
+      "use": "7 LP collars + 4 HP collars; point bears on shaft flat"
+    },
+    {
+      "name": "M3 x 10 mm pan-head screw",
+      "quantity": 2,
+      "use": "Spinner and fuel slinger, one each"
+    },
+    {
+      "name": "M3 regular hex nut",
+      "quantity": 57,
+      "use": "One per M3 screw; captured nuts in collars/spinner/slinger"
+    }
+  ],
+  "nominal_lp_hp_radial_clearance_mm": 0.40000000000000036,
+  "nominal_minimum_fan_root_web_mm": 4.115757395870935,
+  "teaching_adaptations": [
+    "Fan and booster split into blades/discs for student assembly; production FJ44 integrated fan/compressor construction is not reproduced.",
+    "Blade counts, sections, attachment dimensions, case splits, clearances, plain bearings, shaft joint and cradle are original kit choices.",
+    "Impeller vanes and stator half-ring vanes remain integral, like separate subassemblies, rather than a single fused engine.",
+    "Accessories, seals, lubrication, fuel metering, cooling and controls omitted."
+  ]
+}

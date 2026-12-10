@@ -1,0 +1,116 @@
+"""Actual native geometry; no manufacturing or physical-fit claim."""
+import hashlib, json, os, sys, traceback, math
+from pathlib import Path
+from types import SimpleNamespace
+import FreeCAD as App
+root = Path(os.environ['AWB_SOURCE_ROOT']); sys.path.insert(0, str(root/'src'))
+work = Path(os.environ['AWB_WORK_DIR']); phase = os.environ['AWB_PHASE']
+report = {'status': 'FAIL', 'phase': phase, 'pid': os.getpid(),
+          'kind': 'actual native solids/meshes; physical checks PENDING'}
+try:
+ from aeroworkbench.domain.coursework_mechanism import MechanismSpec, position
+ from aeroworkbench.adapters.freecad.coursework_mechanism import (
+     build_parts, create_document, cycle_check, print_shape, unique_print_parts)
+ from aeroworkbench.adapters.freecad.print_geometry import bounds, valid_solid
+ from aeroworkbench.adapters.freecad.exporting import _mesh
+ from aeroworkbench.commands.exporting import ExportSettings
+ from aeroworkbench.domain.printing import PrinterProfile, build_fit
+ from aeroworkbench.adapters.freecad.host import diagnostics
+ assert sys.dont_write_bytecode and sys._awb_bytecode_hook == 'assembly_launch_v1'
+ report['host'] = diagnostics(); spec = MechanismSpec()
+ if phase == 'create':
+  source = json.loads((root/'projects/coursework-variant1/source-reference.json').read_text())
+  for sample in source['reference_positions_model_mm']:
+   p = position(sample['phi_deg'], spec)
+   assert max(math.dist(p[k], sample['points'][k]) for k in p) < 1e-8
+  parts, interfaces = build_parts(spec)
+  # The source's C-E construction segment must stay open, while both arms
+  # remain material in the SAME validated solid around the D bearing.
+  from aeroworkbench.adapters.freecad.coursework_mechanism import cyl
+  from aeroworkbench.domain.coursework_mechanism import rotate
+  cd, ed = spec.length('CD'), spec.length('ED')
+  c, e = (cd, 0), rotate((ed, 0), -50)
+  lever = next(p.shape for p in parts if p.name == '04-bell-crank-CDE')
+  for fraction in (.35, .5, .65):
+   x,y = (c[i]*(1-fraction)+e[i]*fraction for i in (0,1))
+   assert lever.common(cyl(.6,6,x,y,9)).Volume < 1e-5
+  for tip in (c,e):
+   assert lever.common(cyl(.6,6,tip[0]/2,tip[1]/2,9)).Volume > 4
+  report['rigid_v_no_ce_brace'] = 'PASS'
+  # Verify the slider can actually be installed with the end cap removed.
+  from aeroworkbench.adapters.freecad.coursework_mechanism import transform
+  base = next(p.shape for p in parts if p.name.startswith('01-'))
+  slider_parts = [p for p in parts if p.group == 'slider']
+  inserted = 0
+  for i in range(101):
+   y = interfaces['guide_entrance_y_mm']+22-i*.5
+   for p in slider_parts:
+    assert base.common(transform(p.shape, (0, y, 0))).Volume < 1e-5, (p.name, y)
+   inserted += 1
+  report['slider_insertion'] = {'poses': inserted, 'step_mm': .5, 'status': 'PASS'}
+  check = cycle_check(parts, spec, progress=lambda phi: print('CYCLE', phi, flush=True))
+  report['cycle'] = check
+  assert not check['collisions'], check['collisions'][:30]
+  manifest = {'kind': 'Variant1 six-link hand-operated teaching model',
+              'spec': spec.to_dict(), 'source': source, 'interfaces': interfaces,
+              'physical_fit': 'PENDING', 'cycle': check, 'slider_insertion': report['slider_insertion'],
+              'physical_safety': 'Hand operation only; no motor/load rating'}
+  doc = App.newDocument('Variant1Mechanism')
+  assembly = create_document(doc, parts, spec, manifest)
+  assert assembly.DesignRevision == 2
+  assert next(o for o in assembly.Group if o.PartKey == '03-connecting-link-BC').SchemeLink == 2
+  assert next(o for o in assembly.Group if o.PartKey == '04-bell-crank-CDE').SchemeLink == 3
+  from aeroworkbench.domain.coursework_mechanism import poses
+  actual_parts = [p for p in parts if p.group != 'coupon']
+  for obj, p in zip(assembly.Group, actual_parts):
+   expected = transform(p.shape, poses(0, spec)[p.group])
+   assert (obj.Shape.Solids[0].CenterOfMass-expected.Solids[0].CenterOfMass).Length < 1e-8
+   assert abs(obj.Shape.common(expected).Volume-expected.Volume) < 1e-5
+  doc.saveAs(str(work/'Variant1-assembly.FCStd'))
+  records = []
+  unique = App.newDocument('Variant1PrintParts')
+  for i, (name, instances) in enumerate(unique_print_parts(parts).items()):
+   p = instances[0]; shape = print_shape(p)
+   obj = unique.addObject('Part::Feature', f'Print{i:02d}'); obj.Label = name; obj.Shape = shape
+   obj.addProperty('App::PropertyInteger', 'Quantity', 'Printing')
+   obj.Quantity = len(instances)
+   records.append({'name': name, 'object': obj.Name, 'quantity': obj.Quantity,
+                   'coupon': p.group == 'coupon', 'note': p.note,
+                   'volume_mm3': shape.Volume, 'dimensions_mm': bounds(shape)['dimensions_mm']})
+  unique.recompute(); unique.saveAs(str(work/'Variant1-print-parts.FCStd'))
+  report['baseline_model'] = {'source': 'Variant1-print-parts.FCStd', 'parts': records,
+                             'manifest': manifest, 'assembly_parts': len(assembly.Group)}
+  report.update(unique_parts=len(records), assembly_parts=len(assembly.Group))
+ elif phase == 'reopen':
+  old = json.loads((work/'baseline-model.json').read_text())
+  doc = App.openDocument(str(work/old['source'])); records = []
+  for p in old['parts']:
+   obj = doc.getObject(p['object']); shape = valid_solid(obj.Shape)
+   assert obj.Label == p['name'] and obj.Quantity == p['quantity']
+   assert math.isclose(shape.Volume, p['volume_mm3'], rel_tol=1e-8, abs_tol=1e-5)
+   assert build_fit(bounds(shape)['dimensions_mm'], PrinterProfile()), p
+   meshfile = work/(p['name']+'.3mf')
+   request = SimpleNamespace(format='3mf', settings=ExportSettings(linear_deflection_mm=.08, angular_deflection_deg=10))
+   checked = _mesh(shape, meshfile, request, label=p['name'])
+   # STEP retains native millimetres and exact analytic/BRep geometry.
+   import Part
+   stepfile = work/(p['name']+'.step'); Part.export([obj], str(stepfile))
+   records.append({**p, 'file': meshfile.name,
+                   'sha256': hashlib.sha256(meshfile.read_bytes()).hexdigest(),
+                   'step_file': stepfile.name, 'mesh': checked})
+  assembly = App.openDocument(str(work/'Variant1-assembly.FCStd'))
+  assert len(assembly.CourseworkMechanism.Group) == old['assembly_parts']
+  for obj in assembly.CourseworkMechanism.Group: valid_solid(obj.Shape)
+  manifest = {**old['manifest'], 'parts': records, 'native_geometry': 'PASS',
+              'fresh_reopen': 'PASS', 'separate_mesh_checks': 'PASS',
+              'assembly_parts': old['assembly_parts']}
+  (work/'print-set.json').write_text(json.dumps(manifest, indent=2)+'\n')
+  report.update(unique_parts=len(records), assembly_parts=old['assembly_parts'],
+                separate_mesh_checks='PASS', fresh_reopen='PASS')
+ report['status'] = 'PASS'
+except Exception:
+ report['error'] = traceback.format_exc()
+finally:
+ for name in list(App.listDocuments()): App.closeDocument(name)
+ Path(os.environ['AWB_EVIDENCE_FILE']).write_text(json.dumps(report, indent=2)+'\n')
+ print('COURSEWORK_MECHANISM', phase, report['status'], flush=True)

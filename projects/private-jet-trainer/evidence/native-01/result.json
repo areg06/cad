@@ -1,0 +1,15 @@
+{
+  "status": "BLOCKED",
+  "kind": "actual resource admission; native only if admitted",
+  "pid": 50023,
+  "native_started": false,
+  "physical_fit": "PENDING",
+  "pressure_before": 2,
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/scripts/build_private_jet_kit.py\", line 58, in native\n    raise ValueError(\"Native generation requires memory pressure1(normal)\")\nValueError: Native generation requires memory pressure1(normal)\n",
+  "elapsed_s": 0.0003004159952979535,
+  "source_hashes": {
+    "scripts/build_private_jet_kit.py": "dcdd0d5218616607aabddde35675033284f0c5e4f40873b768fc94fa5ed328e8",
+    "src/aeroworkbench/domain/private_jet_kit.py": "8e284fa31d6b2fbba52b404797fb90386323f7d2b2310007a06a31b5dc8b3d89",
+    "src/aeroworkbench/adapters/freecad/private_jet_kit.py": "68e728fb8ec1b29b7f7112316bdc5add92d4c25750eeb07222ac8338b216df64"
+  }
+}

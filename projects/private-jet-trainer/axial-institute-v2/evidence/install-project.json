@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "kind": "actual same-project axial revision installation",
+  "samples": [
+    {
+      "elapsed_s": 0.5918302909994964,
+      "pressure": 1
+    }
+  ],
+  "memory_before": {
+    "rss_bytes": 270778368,
+    "physical_footprint_bytes": 915998664,
+    "lifetime_peak_rss_bytes": 914358272,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "parts": 434,
+  "same_terminal_id": "262586b5-cca1-45ac-83e8-d21ad9dbdf25",
+  "project_metadata_preserved": true,
+  "original_shell_pid": 48769,
+  "original_foreground_pid": 48823,
+  "backup": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/axial-institute-v2/model/Private-Jet-v1-before-institute.FCStd",
+  "target": "/Users/aregkhachatryan/Desktop/CAD/projects/private-jet-trainer/axial-institute-v2/model/Axial-Institute-assembly.FCStd",
+  "source_sha256": "936ee4809aabbc111c4ee74f3312833852f755cd4626317bf50b5ff0705c1a4d",
+  "duplicate_aggregate_shape": false,
+  "memory_after": {
+    "rss_bytes": 815644672,
+    "physical_footprint_bytes": 1406847208,
+    "lifetime_peak_rss_bytes": 914358272,
+    "source": "macOS proc_pid_rusage RUSAGE_INFO_V0; getrusage peak bytes",
+    "system_pressure_measured": false
+  },
+  "pressure_after": 1,
+  "navigator_parts": 434,
+  "anatomy_rows": 19,
+  "source_shapes_and_layout": "PASS in isolated fresh process",
+  "qualitative_flow_only": true
+}

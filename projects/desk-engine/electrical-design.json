@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "purpose": "electric slow-motion desktop turbofan display",
+  "supply": "external regulated 12V DC, maximum 12.6V, 2A rated; not purchased",
+  "motor": "Pololu3255: 25Dx54mm,4mm D shaft,57RPM typical at12V",
+  "driver": "Cytron MD10-POT with supplied potentiometer and run/direction switch",
+  "controls": {
+    "S1": "main DC power,SPST,at least3A/24VDC",
+    "S2": "motor power,SPST,at least3A/24VDC; start with driver in Stop",
+    "S3": "lights power,SPST,at least1A/24VDC",
+    "speed": "use U1 supplied potentiometer harness without rewiring it",
+    "run_direction": "use U1 supplied switch harness; stop before reversal"
+  },
+  "protection": {
+    "F1": "T1.25A DC-rated fuse,provisional; wiring protection,not motor stall protection",
+    "D1": "series SS34,3A/40V Schottky: anode S1,cathode VBUS",
+    "C1": "470uF/35V electrolytic across MOTOR_BUS/GND,polarity as netlist",
+    "TVS1": "SMBJ15A across MOTOR_BUS/GND,cathode to positive; transient only",
+    "C2": "100nF/50V nonpolar ceramic across motor terminals"
+  },
+  "leds": [
+    {
+      "id": "LED1",
+      "colour": "blue",
+      "location": "inlet",
+      "reference": "WP7113QBC/D",
+      "series_resistor": "R1: 1.5kohm, 5%, 0.25W"
+    },
+    {
+      "id": "LED2",
+      "colour": "blue",
+      "location": "inlet",
+      "reference": "WP7113QBC/D",
+      "series_resistor": "R2: 1.5kohm, 5%, 0.25W"
+    },
+    {
+      "id": "LED3",
+      "colour": "blue",
+      "location": "inlet",
+      "reference": "WP7113QBC/D",
+      "series_resistor": "R3: 1.5kohm, 5%, 0.25W"
+    },
+    {
+      "id": "LED4",
+      "colour": "blue",
+      "location": "inlet",
+      "reference": "WP7113QBC/D",
+      "series_resistor": "R4: 1.5kohm, 5%, 0.25W"
+    },
+    {
+      "id": "LED5",
+      "colour": "yellow",
+      "location": "combustor display",
+      "reference": "WP7113SYD",
+      "series_resistor": "R5: 1.5kohm, 5%, 0.25W"
+    },
+    {
+      "id": "LED6",
+      "colour": "yellow",
+      "location": "combustor display",
+      "reference": "WP7113SYD",
+      "series_resistor": "R6: 1.5kohm, 5%, 0.25W"
+    },
+    {
+      "id": "LED7",
+      "colour": "yellow",
+      "location": "combustor display",
+      "reference": "WP7113SYD",
+      "series_resistor": "R7: 1.5kohm, 5%, 0.25W"
+    },
+    {
+      "id": "LED8",
+      "colour": "yellow",
+      "location": "combustor display",
+      "reference": "WP7113SYD",
+      "series_resistor": "R8: 1.5kohm, 5%, 0.25W"
+    }
+  ],
+  "nets": {
+    "INPUT_PLUS": [
+      "J1.+12V",
+      "F1.1"
+    ],
+    "FUSED_PLUS": [
+      "F1.2",
+      "S1.1"
+    ],
+    "SWITCHED_PLUS": [
+      "S1.2",
+      "D1.A"
+    ],
+    "VBUS": [
+      "D1.K",
+      "S2.1",
+      "S3.1"
+    ],
+    "MOTOR_BUS": [
+      "S2.2",
+      "U1.POWER+",
+      "C1.+",
+      "TVS1.K"
+    ],
+    "GND": [
+      "J1.0V",
+      "U1.POWER-",
+      "C1.-",
+      "TVS1.A",
+      "LED1.K",
+      "LED2.K",
+      "LED3.K",
+      "LED4.K",
+      "LED5.K",
+      "LED6.K",
+      "LED7.K",
+      "LED8.K"
+    ],
+    "MOTOR_A": [
+      "U1.MOTOR_A",
+      "M1.A",
+      "C2.1"
+    ],
+    "MOTOR_B": [
+      "U1.MOTOR_B",
+      "M1.B",
+      "C2.2"
+    ],
+    "LIGHTS_PLUS": [
+      "S3.2",
+      "R1.1",
+      "R2.1",
+      "R3.1",
+      "R4.1",
+      "R5.1",
+      "R6.1",
+      "R7.1",
+      "R8.1"
+    ],
+    "LED_1_ANODE": [
+      "R1.2",
+      "LED1.A"
+    ],
+    "LED_2_ANODE": [
+      "R2.2",
+      "LED2.A"
+    ],
+    "LED_3_ANODE": [
+      "R3.2",
+      "LED3.A"
+    ],
+    "LED_4_ANODE": [
+      "R4.2",
+      "LED4.A"
+    ],
+    "LED_5_ANODE": [
+      "R5.2",
+      "LED5.A"
+    ],
+    "LED_6_ANODE": [
+      "R6.2",
+      "LED6.A"
+    ],
+    "LED_7_ANODE": [
+      "R7.2",
+      "LED7.A"
+    ],
+    "LED_8_ANODE": [
+      "R8.2",
+      "LED8.A"
+    ]
+  },
+  "lighting_budget": {
+    "led_count": 8,
+    "resistor_min_ohm": 1425.0,
+    "branch_current_upper_a": 0.008842105263157894,
+    "total_current_upper_a": 0.07073684210526315,
+    "resistor_power_upper_w": 0.11141052631578947,
+    "resistor_rating_w": 0.25,
+    "kind": "calculated upper bounds; not measured brightness or temperature"
+  },
+  "drive": {
+    "belt_reduction": 2.0,
+    "nominal_lp_rpm": 28.5,
+    "reference_upper_lp_rpm": 34.2,
+    "upper_basis": "57RPM typical +20%, divided by2; not a guaranteed bound",
+    "physical_ceiling_rpm": 60,
+    "hp_spool": "unpowered; independently turns by hand"
+  },
+  "physical_status": "PENDING: actual printer,hardware fit,runout,retention,temperature,current,RPM,airflow",
+  "airflow": "prescribed inlet/core/bypass diagram; no measured fan delivery"
+}

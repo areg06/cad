@@ -1,0 +1,27 @@
+{
+  "status": "PARTIAL_NATIVE_VIEW; BLOCKED_FINAL_VISUAL_CHECK_DESKTOP_LOCK",
+  "pid": 18471,
+  "host_left_open": true,
+  "source_exact": true,
+  "peak_rss_bytes": 671268864,
+  "native_file_unchanged": true,
+  "observed": [
+    "Exploded view visibly separates components",
+    "Individual moved blade selectable, original native dimensions retained",
+    "Reassemble click returns button label to Exploded view"
+  ],
+  "pending": [
+    "Visual reassembly/repeat after unlock",
+    "Save while exploded and compare native placements/manifest",
+    "Leave exploded mode visible for user"
+  ],
+  "portable": {
+    "core_tests": 518,
+    "seconds": 42.722,
+    "failures": 0,
+    "errors": 0,
+    "sdk_tests": 4,
+    "sdk_seconds": 0.063
+  },
+  "postclosure_vendor_audit": "PENDING while userhostleftopen"
+}

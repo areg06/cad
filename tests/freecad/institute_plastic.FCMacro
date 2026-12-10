@@ -1,0 +1,48 @@
+"""Resource-monitored all-plastic native acceptance; never touches the GUI project."""
+import os,json,traceback,sys,importlib.util
+from pathlib import Path
+import FreeCAD as App
+root=Path(os.environ['AWB_SOURCE_ROOT'])
+work=Path(os.environ['AWB_WORK_DIR'])
+request=json.loads((work/'request.json').read_text())
+report={'status':'FAIL','pid':os.getpid(),'phase':request['phase'],'physical_fit':'PENDING'}
+documents=[]
+try:
+    from aeroworkbench.adapters.simulation_process import memory_pressure_flag
+    assert not App.GuiUp and memory_pressure_flag()==1
+    from aeroworkbench.adapters.freecad.host import diagnostics
+    report['host']=diagnostics()
+    from aeroworkbench.adapters.freecad import institute_plastic as g
+    from aeroworkbench.domain.institute_plastic import SMALL,LARGE,rotor_pin_clearances
+    if request['phase']=='interfaces':
+        import Part
+        from aeroworkbench.adapters.freecad.print_geometry import valid_solid
+        doc=App.newDocument('PlasticInterfaces');documents.append(doc.Name)
+        transform=g.pose((0,0,0),(-1,0,0),(0,0,1))
+        assert (transform.multVec(App.Vector(1,0,0))-App.Vector(-1,0,0)).Length<1e-10
+        checks=[]
+        for small in (True,False):
+            pin=g.pin(10,small);key=g.keeper(small)
+            f=SMALL if small else LARGE
+            key.translate(App.Vector(10+.2+f.slot_length/2,0,0))
+            volume=pin.common(key).Volume
+            assert volume<1e-5,volume
+            for name,shape in (('pin',pin),('keeper',key)):
+                obj=doc.addObject('Part::Feature',('Small' if small else 'Large')+name)
+                obj.Shape=valid_solid(shape)
+            checks.append({'diameter':f.diameter,'keeper_common_mm3':volume})
+        margins=rotor_pin_clearances()
+        assert min(v['tail_clearance_mm'] for v in margins)>.2
+        assert min(v['head_clearance_mm'] for v in margins)>.2
+        doc.recompute();doc.saveAs(str(work/'interface-prototypes.FCStd'))
+        report.update(status='PASS',interfaces=checks,rotor_margins=margins,
+                      api_verified=['Part.makeBox','Part.Face.extrude','TopoShape.common/cut/fuse','App.Matrix/Rotation/Placement'])
+    else:
+        spec=importlib.util.spec_from_file_location('plastic_build',root/'scripts/build_institute_plastic.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        report.update(module.run(request,work,documents))
+except Exception:
+    report['error']=traceback.format_exc()
+finally:
+    for name in documents:App.closeDocument(name)
+Path(os.environ['AWB_EVIDENCE_FILE']).write_text(json.dumps(report,indent=2)+'\n')

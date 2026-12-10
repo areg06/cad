@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "pid": 77091,
+  "phase": "step",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "model_sha256": "a699be1aa6283b82f79bd9da6cf3555562e14da6e2aeafaeee6a50181bd138ae",
+  "solid_counts": {
+    "step": 95,
+    "native": 95
+  },
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/gearbox.FCMacro\", line 207, in <module>\n    assert abs(step.Volume - volume) < volume * 1e-8\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

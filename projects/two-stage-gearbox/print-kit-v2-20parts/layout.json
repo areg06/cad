@@ -1,0 +1,835 @@
+{
+  "schema": 1,
+  "version": "v2-twenty-half",
+  "scale": 0.5,
+  "units": "mm",
+  "parts": [
+    {
+      "id": "01_INPUT_SHAFT",
+      "kind": "shaft",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 1,
+      "parameters": {
+        "shaft": 1,
+        "stations": [
+          [
+            -28,
+            -4,
+            12.5
+          ],
+          [
+            -4,
+            9.8,
+            15
+          ],
+          [
+            9.8,
+            19.75,
+            21
+          ],
+          [
+            19.75,
+            64.75,
+            17.5
+          ],
+          [
+            64.75,
+            75,
+            15
+          ]
+        ],
+        "flat": [
+          19.75,
+          64.75,
+          8
+        ]
+      }
+    },
+    {
+      "id": "02_INTERMEDIATE_SHAFT",
+      "kind": "shaft",
+      "origin": [
+        -100,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 2,
+      "parameters": {
+        "shaft": 2,
+        "stations": [
+          [
+            -3,
+            0,
+            15
+          ],
+          [
+            0,
+            10.8,
+            17.5
+          ],
+          [
+            10.8,
+            21,
+            24
+          ],
+          [
+            21,
+            129.5,
+            20
+          ],
+          [
+            129.5,
+            145,
+            17.5
+          ]
+        ],
+        "flat": [
+          21,
+          129.5,
+          9
+        ]
+      }
+    },
+    {
+      "id": "03_OUTPUT_SHAFT",
+      "kind": "shaft",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 3,
+      "parameters": {
+        "shaft": 3,
+        "stations": [
+          [
+            77.5,
+            91.05,
+            22.5
+          ],
+          [
+            91.05,
+            93.5,
+            29
+          ],
+          [
+            93.5,
+            132.2,
+            25
+          ],
+          [
+            132.2,
+            149,
+            22.5
+          ],
+          [
+            149,
+            173,
+            20
+          ]
+        ],
+        "flat": [
+          93.5,
+          132.2,
+          11.5
+        ]
+      }
+    },
+    {
+      "id": "04_INPUT_PINION_37_RH",
+      "kind": "gear",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 1,
+      "parameters": {
+        "index": 0,
+        "gear": {
+          "name": "G1_Input_37_RH",
+          "shaft": 1,
+          "teeth": 37,
+          "module": 1.0,
+          "width": 42.5,
+          "bore": 17.5,
+          "center_z": 41.0,
+          "beta": 15.203604093293013,
+          "hand": 1,
+          "phase": 0,
+          "pressure_angle": 20.0
+        },
+        "normal_thinning": 0.1,
+        "d_bore": 17.9,
+        "d_flat": 8.2
+      }
+    },
+    {
+      "id": "05_INTERMEDIATE_WHEEL_156_LH",
+      "kind": "gear",
+      "origin": [
+        -100,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 2,
+      "parameters": {
+        "index": 1,
+        "gear": {
+          "name": "G2_Intermediate_156_LH",
+          "shaft": 2,
+          "teeth": 156,
+          "module": 1.0,
+          "width": 40.0,
+          "bore": 20.0,
+          "center_z": 41.0,
+          "beta": 15.203604093293013,
+          "hand": -1,
+          "phase": 0,
+          "pressure_angle": 20.0
+        },
+        "normal_thinning": 0.1,
+        "d_bore": 20.4,
+        "d_flat": 9.2
+      }
+    },
+    {
+      "id": "06_INTERMEDIATE_PINION_33",
+      "kind": "gear",
+      "origin": [
+        -100,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 2,
+      "parameters": {
+        "index": 2,
+        "gear": {
+          "name": "G3_Intermediate_33_Spur",
+          "shaft": 2,
+          "teeth": 33,
+          "module": 1.25,
+          "width": 27.5,
+          "bore": 20.0,
+          "center_z": 106.0,
+          "beta": 0.0,
+          "hand": 0,
+          "phase": 0.0,
+          "pressure_angle": 20.0
+        },
+        "normal_thinning": 0.1,
+        "d_bore": 20.4,
+        "d_flat": 9.2
+      }
+    },
+    {
+      "id": "07_OUTPUT_WHEEL_127",
+      "kind": "gear",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 3,
+      "parameters": {
+        "index": 3,
+        "gear": {
+          "name": "G4_Output_127_Spur",
+          "shaft": 3,
+          "teeth": 127,
+          "module": 1.25,
+          "width": 25.0,
+          "bore": 25.0,
+          "center_z": 106.0,
+          "beta": 0.0,
+          "hand": 0,
+          "phase": 0.0,
+          "pressure_angle": 20.0
+        },
+        "normal_thinning": 0.1,
+        "d_bore": 25.4,
+        "d_flat": 11.7
+      }
+    },
+    {
+      "id": "08_BUSH_INPUT_LOWER",
+      "kind": "bush",
+      "origin": [
+        0,
+        0,
+        9.5
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "bore": 15.6,
+        "od": 36,
+        "h": 9.5,
+        "flange_od": 44,
+        "flange_h": 1.6,
+        "nominal_center": 4.75,
+        "shaft": 1
+      }
+    },
+    {
+      "id": "09_BUSH_INPUT_INNER",
+      "kind": "bush",
+      "origin": [
+        0,
+        0,
+        64.75
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "bore": 15.6,
+        "od": 36,
+        "h": 9.5,
+        "flange_od": 44,
+        "flange_h": 1.6,
+        "nominal_center": 69.5,
+        "shaft": 1
+      }
+    },
+    {
+      "id": "10_BUSH_INTERMEDIATE_LOWER",
+      "kind": "bush",
+      "origin": [
+        -100,
+        0,
+        10.5
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "bore": 18.1,
+        "od": 40,
+        "h": 10.5,
+        "flange_od": 48,
+        "flange_h": 1.6,
+        "nominal_center": 5.25,
+        "shaft": 2
+      }
+    },
+    {
+      "id": "11_BUSH_INTERMEDIATE_UPPER",
+      "kind": "bush",
+      "origin": [
+        -100,
+        0,
+        134.5
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "bore": 18.1,
+        "od": 40,
+        "h": 10.5,
+        "flange_od": 48,
+        "flange_h": 1.6,
+        "nominal_center": 139.75,
+        "shaft": 2
+      }
+    },
+    {
+      "id": "12_BUSH_OUTPUT_INNER",
+      "kind": "bush",
+      "origin": [
+        0,
+        0,
+        90.75
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "bore": 23.1,
+        "od": 50,
+        "h": 12.5,
+        "flange_od": 58,
+        "flange_h": 1.6,
+        "nominal_center": 84.5,
+        "shaft": 3
+      }
+    },
+    {
+      "id": "13_BUSH_OUTPUT_UPPER",
+      "kind": "bush",
+      "origin": [
+        0,
+        0,
+        132.5
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "bore": 23.1,
+        "od": 50,
+        "h": 12.5,
+        "flange_od": 58,
+        "flange_h": 1.6,
+        "nominal_center": 138.75,
+        "shaft": 3
+      }
+    },
+    {
+      "id": "14_INTERNAL_CARRIER",
+      "kind": "carrier",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {}
+    },
+    {
+      "id": "15_HOUSING_LEFT",
+      "kind": "main",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "side": "left"
+      }
+    },
+    {
+      "id": "16_HOUSING_RIGHT",
+      "kind": "main",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "side": "right"
+      }
+    },
+    {
+      "id": "17_FRONT_LEFT",
+      "kind": "front",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "side": "left"
+      }
+    },
+    {
+      "id": "18_FRONT_RIGHT",
+      "kind": "front",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "side": "right"
+      }
+    },
+    {
+      "id": "19_TOP_LEFT",
+      "kind": "top",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "side": "left"
+      }
+    },
+    {
+      "id": "20_TOP_RIGHT",
+      "kind": "top",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "frame": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rotor": 0,
+      "parameters": {
+        "side": "right"
+      }
+    }
+  ],
+  "printer_mm": [
+    220,
+    220,
+    250
+  ],
+  "brim_each_side_mm": 8,
+  "shafts_axis_x_mm": {
+    "1": 0,
+    "2": -100,
+    "3": 0
+  },
+  "stage_centres_z_mm": [
+    41,
+    106
+  ],
+  "nominal_shaft_end_gap_mm": 2.5,
+  "reduction": 16.226044226044227,
+  "assumptions": {
+    "material": "PETG starting assumption",
+    "hand_turn_only": true,
+    "wall_mm": 4,
+    "rear_wall_mm": 8,
+    "cover_mm": 3.5,
+    "plain_bushing_radial_clearance_mm": 0.3,
+    "gear_bore_radial_clearance_mm": 0.2,
+    "integral_joint_clearance_mm": 0.3,
+    "joint_latch_deflection_approx_mm": 0.45,
+    "loose_fasteners": 0,
+    "shaft_collars_and_gear_hubs": "Integral axial locating features",
+    "separate_stand_or_handwheel": false,
+    "display_orientation": "Rest on the flat rear wall; drawing remains X-Z front",
+    "physical_snap_fit_and_wear": "NOT VALIDATED"
+  }
+}

@@ -3900,3 +3900,2528 @@ while a host is live. User-facing launcher is AeroWorkbench.command; its own
 startup still needs verification after the native suite. It has no test timeout
 or automatic close. Finish final image/package/evidence/docs after real QA.
 No numbered prompt remains after42; next eligible work is UI01 completion.
+
+### UI01 post-restart continuation - 2026-11-17
+
+Status **BLOCKED on native resource admission**. Resumed from source5619ac1,
+read the current progress/decisions and inspected the latest workspace, launcher,
+native fixture and guard. Preserve the pre-existing untracked model01
+gui02-observation.json. No implementation change or native launch in this attempt.
+
+- **PASS (automated portable):** all502 tests on developer Python3.13.0/arm64
+  in42.985s, zero failures/errors/skips. Initial sandbox run recorded12 errors
+  from denied process inspection/private Unix sockets; the unrestricted rerun
+  passes. Preserve both reports; injected fixture FAIL/BLOCKED messages are not
+  live solver results.
+- **PASS (static):** Ruff check and format across src/tests/scripts/freecad;
+  288files formatted. Five focused workspace checks also pass.
+- **PASS (actual package/filesystem):** two fresh0.3.0 ZIP builds are byte
+  identical, SHA25683e89e5dcbc4144bf7103c83b8de2513e569645e586e050e2147530d3b012704,
+  632069B/201files including inventory. Fresh private installation and full owned
+  inventory verification pass. The archive in tmp/ui-redesign/resume-01 remains
+  provisional; no0.3release/tag or final native package acceptance is claimed.
+- **PASS (actual preservation):** pinned source fence exact; selected native
+  hosts freshly absent; original preferences and release pair retain original
+  bytes/mode/hash; strict deep vendor signature0. No vendor-cache cleanup or
+  preferences substitution was needed/performed. Original engine source exact.
+- **BLOCKED (actual admission):** repeated native pressure readings remain2,
+  including the final observation; required normal1 has not been observed. No
+  host launch, model operation, native regression, preview or launcher run.
+- **UNRUN (manual visual):** Terra's read-only CUA inventory lists no FreeCAD;
+  it does not establish an unlocked desktop. No app was selected or launched.
+  Latest numeric-field and label corrections still need actual visual evidence.
+
+User explicitly chose **"Keep my current applications open"** after the resource
+finding. Respect that choice and retain the existing normal1 gate. Evidence:
+docs/evidence/ui01-resume01/checks.json plus both test reports and the prospective
+source-pinned plan in that directory. Changed files: these records and this
+progress/decisions continuation; product source and accepted0.2.2 remain unchanged.
+
+Next eligible work: UI01 native regression, separate preview/Terra QA and persistent
+launcher startup once actual pressure1 and unlocked desktop are established;
+then finish the final image/package/evidence. No numbered prompt follows42.
+
+### UI01 manual workspace startup - 2026-11-18
+
+User reported no UI change after the plain FreeCAD app was opened on its Start
+page. That launch did not select the redesigned workbench. Terra's fresh inventory
+finds the app closed. Correct the user-facing launcher with an explicit --empty
+mode and verify the actual dedicated AeroWorkbench startup. This manual empty UI
+launch permits observed1/2, refuses critical/unknown and loads no model; existing
+model-launch and automated regression gates still require normal1.
+
+**PASS (actual manual launcher and Terra visual observation):**
+./AeroWorkbench.command --empty opens the persistent dedicated profile, zero
+documents, active workspace and all three chrome widgets visible. Terra raises
+the window titled AeroWorkbench — Untitled workspace and visually observes the
+light header, left component navigator and right inspector. CUA screenshot was
+viewed, not retained locally. Leave PID7166 open for the user; do not run a
+regression or claim numeric-field/model-context acceptance from an empty UI.
+
+**PASS (focused implementation checks):** project Ruff and format288files,
+launcher macro Ruff/Python3.10 syntax, CLI help and explicit --empty/model-path
+conflict refusal(exit2). Actual empty launch supplies the native integration
+check. The earlier502-test portable pass remains historical; no broad rerun was
+needed for this launcher-only correction. Previous0.3candidate predates these
+launcher/docs changes and remains provisional.
+
+Prelaunch strict seal reports244 added generated .pyc files after the plain-app
+session, creator UNKNOWN. With selected host freshly absent, preserve each
+codesign-listed regular cache byte/mode/hash outside the bundle, require its
+source .py and absence from both manifest maps, and move only those exact244
+additions. Manifest unchanged; strict seal0 before dedicated launch. Preserve
+the user's current global preferences(a9513448...) without restoring historical
+settings; they remain unchanged by dedicated startup. No vendor cleanup or
+postclosure seal claim while the handed-off host is live.
+
+Changed: scripts/open_workspace.py, freecad/launch_workspace.FCMacro,
+docs/modern-workspace.md, progress/decisions and
+docs/evidence/ui01-manual-open01. Dedicated empty workspace startup is observed
+PASS; **full UI01 acceptance remains PENDING**, with model/regression gates
+awaiting normal1. No numbered prompt follows42.
+
+### UI01 live assistant walkthrough and A320 request - 2026-11-18
+
+User asked to see the A320 turbine cloned, then clarified the immediate request:
+show opening the app, entering a prompt in its assistant and seeing the actual
+result through Computer Use. Keep that visible interface demonstration separate
+from standalone model preparation and actual engine-generation capability.
+
+**PASS (actual Terra Computer Use / live assistant turn):** fresh inspection
+first found the empty dedicated workspace and user-opened assistant. By the next
+inspection the user had created an unsaved managed wing and connected the
+assistant; prompt was blank and connection idle. Preserve that user document.
+Terra enters/submits the authorized CFM56-5B A320ceo schematic/cutaway/repeated-
+blade request. Actual get_project_state succeeds at revision1. The streamed reply
+states current modeling tools create/adjust wings and cannot create the requested
+engine geometry, cutaway, blade instances or labels. It reports no changes and
+explicitly says the engine reference remains uncreated. Send re-enables/Stop
+disables on completion; wing and conversation remain visible. No mutation tool
+was observed. This is a real completed prompt/response, **not a turbine pass**.
+Evidence: docs/evidence/ui01-assistant-demo01/observation.json.
+
+Independent preparation before the clarification chooses CFM56-5B (A320ceo), not
+the existing7B (737NG). Current manufacturer application page, EASA E.003issue06
+p11, public GKN36fan-blade sheet and CFM-authored brochure on Ceros are read.
+Original CFM PDF URL returns404; do not claim a downloaded digest. New isolated
+projects/cfm56-5b source/layout/builder derives4LPC/9HPC/1HPT/4LPT, nominal68.3in
+fan and maps the2599.7mm **flange separation**, not overall length. Estimated
+2921.011mm master span and all production-unavailable geometry stay labeled.
+Original7B project/model bytes are not edited.
+
+**PASS (portable math/static only):** five geometry-arithmetic/input/topology/
+datum checks; Ruff and format3files. Expected183solids is a prospective count,
+not a measured native result. **BLOCKED (native):** observed pressure2 remains
+through final check; no new engine build, saved clone or native acceptance.
+**PENDING (capability):** expose a validated engine-creation command through the
+actual assistant service, then observe a real accepted engine tool call/result.
+The prepared Python builder is not an assistant tool or a working UI clone.
+
+Changed: isolated5B preparation/sources/tests/evidence, live walkthrough evidence
+and progress/decisions. Continue engine command/native/clone verification only
+with its actual prerequisites; preserve the user's open apps/unsaved wing.
+No numbered prompt follows42; full UI01 acceptance is still incomplete.
+
+### UI01 visible wing assistant operation - 2026-11-18
+
+User again asked to see how it works. Demonstrate an explicitly labeled,
+supported operation on their already-open wing: increase total span100mm,
+measure, then undo only that edit. Do not present a wing as an A320 turbine.
+
+Overall **FAIL to complete the promised reversible demonstration**; individual
+live results and the remaining unknown are preserved below.
+
+- **PASS (actual UI prompt/model/CAD):** Terra submits the bounded request in
+  the existing assistant after one CUA user-input interruption and a requested
+  idle interval. Actual get_project_state revision1; measure_object
+  200×1000×23.9954mm; set_parameter succeeds at revision2, transaction
+  9078bfbf-4a1c-4eff-9b13-f64f53a104f6; measure_object
+  200×1100×23.9954mm; fresh state revision2. Inspector independently displays
+  Y1100mm. Reply completes, reporting other parameters unchanged and a valid
+  closed solid. Hold the visible result10s. This is a real wing edit.
+- **BLOCKED (actual assistant Undo):** next prompt confirms revision2/1100 and
+  requests that exact transaction's Undo. Real mcpServer/elicitation/request
+  shows Allow once disabled/Decline enabled. The source intentionally cannot
+  accept structured MCP forms. Decline and finish the turn; assistant reports
+  rejection/no Undo. No approval policy or request guard was bypassed.
+- **UNVERIFIED (restoration):** before any manual Undo, workspace shows0
+  components and an empty viewport. Windows menu still lists the unsaved
+  AeroWorkbenchWing document. Current span/native object count cannot be
+  established; historical assistant revision2 is not accepted as current
+  evidence. No manual Undo is attempted across the changed context. Further
+  read-only native inspection via the View menu is interrupted by actual live
+  user input; no console query runs. Cause of the changed view/state UNKNOWN.
+  **Do not claim the wing restored to1000mm.**
+
+This is a user-directed operation through the unchanged supported wing tool
+contract, without a new engine build or guard bypass. Pressure2 and host footprint
+530–543MB were observed; later read-only snapshot is normal1. This establishes
+no normal1 monitored model/regression-suite pass. Existing app/document stays
+open; no agent Save/Export/create/close/history erasure. No further autonomous
+UI action while the active user is changing the window.
+
+Changed: docs/evidence/ui01-wing-assistant-demo01/observation.json,
+assistant guide and progress/decisions. Remaining: establish the current native
+document/history before any restoration; implement and verify bounded MCP
+elicitation support before claiming assistant Undo works under this policy.
+A320 creation remains unsupported by the assistant;5B preparation stays native-
+unrun. No numbered prompt follows42; full UI01 acceptance remains incomplete.
+
+### UI01.1 - Implement the requested engine assistant capability (in progress)
+
+User says "it should be", then "i dont have any work work freely". Implement
+engine creation/cloning/editing and the Undo permission flow. Unsaved generated
+FreeCAD documents may now be discarded/restarted for testing; preserve source,
+historical model/release files and other applications. This supersedes the prior
+need to preserve the unknown unsaved wing state. Do not infer manufacturing,
+publication, purchase or external design-upload authorization.
+
+Current source0.3.1 adds a host-free CFM56-5B recipe to the existing schema2
+catalog, native editable183-part graph/compound and independently rebuilt clones.
+Common ApplyEdits/Undo/Redo/persistence/validation remain the only mutation path;
+normal1 engine admission, native GUI thread, stable IDs, revision/turn/redo and
+cancellation guards stay active. The MCP surface gains create_engine_schematic
+and clone_engine_schematic, with typed engine set_parameter fields. Launcher
+starts an empty managed project ready for a prompt. Bounded flat MCP permission
+forms now have explicit controls/responses; unsupported forms still decline.
+
+**PASS (portable):**513tests in43.132s; eleven new engine/form boundary/math
+checks included. Four actual MCP SDK in-process protocol tests PASS (injected
+bridge only, not native evidence). Ruff/format296Python files PASS. Later view-
+only integration changes require their own native GUI proof.
+
+**PASS (actual native03):** common bridge creates each engine as183closed valid
+solids; source bounds2921.011235955056×1838.9092×1838.9092mm and assembly-sum
+volume610428990.2277768mm³ (not physical net engine volume). Clone has disjoint
+owned graphs/controls, changes its fan independently to1700mm while source stays
+1734.82mm; exact transaction Undo/Redo PASS. Injected metadata-writer failure
+rolls back a real third graph. Native+manifest save, fresh-process reopen and
+independent STEP183solids/volume PASS. Bootstrap/create/reopen.863/40.353/13.625s;
+maximum sampled native RSS386564096B, normal1 throughout, source fences exact,
+owned PIDs/groups absent, preferences preserved, strict vendor seal0. Raw
+tmp/engine-assistant/native-03 and native-plan-04. Native01 first fixture omitted
+its PID although bootstrap itself passed; retain driver FAIL. Native02 waited at
+pressure2 and launched nothing; retain BLOCKED. No criteria were relaxed.
+
+**PARTIAL (actual GUI01/live assistant):** new blank project opens at revision0;
+Terra connects gpt-6.1-sol. Startup pressure2 falls to1 at about66s before model
+admission. Actual prompt executes create_engine_schematic at revision1,
+transaction5bc836fd-3f19-491d-ab14-25722e933c03, stable object
+ec309ba4-5b45-40bb-bc61-324fb8725725. Native measure and validate report183solids
+and the expected measured bounds. Navigator/inspector update, but the observed
+viewport is blank. Fit is unverified. The monitor later stops ownedPID10008 on
+actual pressure2 at220.248s (peak sampled RSS436469760B, footprint573376120B),
+before clone/Undo/save. The resulting CG-window errors were due to this owned
+termination, **not proof of a crash or user interference**. A fallback Activate
+attempt spawns10211; verify and normally terminate that task app too. Preserve
+tmp/engine-assistant/gui-01/closure.json and the prospective source plan.
+
+**PENDING:** isolate rendering with a short native GUI/API probe, then rerun the
+actual prompt→visible engine→clone→parameter edit→one-time approved Undo workflow.
+The first UI run is not accepted. Source now ensures Fit runs independently of
+camera-orientation errors and schedules one bounded delayed Fit after scene
+update; this change has not yet passed native visual verification. Do not
+substitute a macro-based renderer probe for the final live assistant proof.
+No numbered prompt follows42; implementation remains distinct from acceptance.
+
+
+**PASS (renderer API probe, view-01):** actual native GUI bridge creates the
+183-solid engine; Terra visually inspects its saved view image and confirms
+visible geometry. Both original view provider and temporary native-proxy
+comparison have nonempty object/scene bounds. The delayed Fit resolves the blank
+view in this probe. Preserve the normal provider. Camera data reveals the
+immediate rotation read a stale top orientation; remove that extra rotation
+and use standard axonometric plus bounded delayed Fit for the live rerun. This
+is rendering evidence, not live prompt/clone/Undo acceptance. Probe host closes.
+Strict seal before probe0; afterward only the known unsealed ASCII bytecode
+addition is found, preserved with exact membership/hash/mode checks before
+gui-02; unchanged signed manifest and strict seal0 observed.
+
+**PENDING (gui-02):** freeze172source inputs, launch new blank managed project
+and connect the assistant. Exact weekly host11577, dedicated profile and ready
+workspace observed; other applications remain open. Normal1 is still required
+before model admission. New source baseline0.3.1; accepted0.2.2 is unchanged.
+
+
+**BLOCKED (gui-02, before model):** exact weekly11577 opens empty connected
+workspace, no mutation submitted. Warning2 persists at90.470s; owned monitor
+SIGTERM. Generic CUA app-name binding also launches stock1.1.4 PID11592; Terra
+only observes it, then closes that task-created instance via Cmd-Q. No user
+application is closed. This extra process was absent before the test; bind the
+exact weekly app path subsequently. Portable final rerun513tests/44.115s PASS;
+actual SDK4tests/.083s PASS; project math5PASS after fixing compatibility helper
+re-exports; Ruff297files PASS.
+
+**PARTIAL (gui-03, actual assistant):** normal1 admitted, exact weekly11910.
+Visible prompt creates source58d191eb-2c86-4b42-be32-ea7d1ae2de43, transaction
+a2ae99dc-9507-4f9f-8de5-597016475b61, and independent clone
+3aaaadc3-103f-49a3-aef5-49d7afd16abb, transaction
+29f06c76-2aa1-4d4e-bc4c-70f21a110262. Both measured/validated183solids,
+expected bounds andvolume. Terra observes actual detailed axonometric cutaway,
+hides source so clone is visible. Native macOS File→Save As writes
+projects/cfm56-5b/model/A320-CFM56-5B-demo.FCStd; file ZIP and ProjectJSON
+with both stableIDs/revision2 independently inspected. This save has no manifest.
+All-interval monitor then SIGTERMs on warning2 at128.655s, before edit/Undo;
+posttermination CUA inactivity is not a crash. Resume this saved model under the
+prospective manual-demo policy, use header managedSaveAs, then verify exactedit
+and one-time approvedUndo. Do not relabel the stopped run an uninterrupted pass.
+
+
+**BLOCKED (gui-04 actual continuation, desktop lock):** reopen the generated
+GUI03 native file at normal1 in exact weeklyPID12244. Ready reports the saved
+document and active workspace/header/navigator/inspector. CUA exact-path binding
+fails cgWindowNotFound even after fresh inventory/runtime reset; Dock times out.
+Independent read-only IORegistry reports IOConsoleLocked=true and
+CGSSessionScreenIsLocked=true. This is an observed locked desktop, not proof of
+a product/window defect. Do not change startup behavior or use alternate UI
+automation/unlock methods. No managedSaveAs, edit orUndo is attempted. Request
+physical unlock, keep saved model/host open and all other apps unchanged.
+
+Source172-input fence exact; current global preferences SHA
+a951344871f8716ea26fb2e81ab7104ffc696dcf66a98ea848e17aa44569dd2e unchanged.
+Prelaunch strictseal0 verified after exact knowncache preservation. Postclosure
+vendor audit PENDING while the host is intentionally open; no live cache cleanup.
+Selected nonsecret evidence archived in docs/evidence/ui01-engine-assistant01.
+New managedengine/forms source0.3.1 implemented; real assistant create/clone
+visually established. Remaining realform/edit/Undo acceptance remains BLOCKED.
+Historical project preparation evidence is retained; evidence/current.json
+qualifies the new results. No numbered prompt follows42.
+
+Manual monitor hands off cleanly after313samples (maximum sampledRSS477626368B)
+with ownedPID12244 still alive and exactcommand verified. No future test timer
+will close that user window. Physical unlock remains required; no further UI
+actions or source changes to work around the lock.
+
+
+### UI01.1 continuation after physical unlock (2026-11-18)
+
+**FAIL (gui-05 managed SaveAs, actual UI):** desktop is now unlocked and
+normal1; Terra rebinds existing ownedPID12244, sees the two-engine model and
+rendered clone. Header File click does not expose a menu; the observed workspace
+command palette's Save model as action opens the correct managed save dialog.
+It refuses the fresh target with `Managed engine compound differs from its
+native parts`. No native/manifest pair, edit orUndo is claimed. Preserve
+tmp/engine-assistant/gui-05/observation.json. Quit generated unchanged document
+through CUA; monitor reportsCLOSED and no native host remains.
+
+Diagnose strict root/result shape comparison after visible rendering rather
+than weaken the geometry gate. Prepare a pinned-source native/API reopen probe,
+comparing raw vs triangulation-free BRep representations before/after the event
+loop. Normal1/oneheavy/1GiB/180s limits apply; the original generated native file
+SHA79cb93345a7193a975e910c454014fcb2859799f2798e0cec3e82e04b30ecf47 is immutable.
+The known-singlecache restoration helper refuses before mutation when244unsealed
+additions are found. The new probe driver has the previously bounded244-path
+manifest-membership/hash/mode preservation path; strictseal0 still required
+before launching. No geometry/file corruption or render-cache cause is assumed
+until the probe establishes it.
+
+
+**PASS (reopen-01 diagnosis, GUI/API only):** source matches raw native result;
+clone has a differing third topology-state flag0101000/0111000 before rendering
+and afterward, with183validsolids and equal volumes. Mesh-free and cleaned
+copies do not remove it. Reject the initial render-cache hypothesis. Installed
+OCCT libraries are8.0.1. Primary8.0.1 ShapeSet source identifies this as the
+nongeometric Checked flag; FreeCAD's pinned TopoShape.cpp exports V1 BRep.
+
+**PARTIAL (reopen-02 focused regression):** the new OCCT V1 re-read comparison
+passes actual source+clone validation before/after rendering, and rejects a
+0.1mm translated root inside a native transaction. The test then incorrectly
+requires byte-identical BRep after transaction abort; that assertion fails and
+prevents its save/reopen steps. Do not claim those steps passed. Geometry must
+be compared independently of the very checked-state flag under diagnosis.
+
+**FAIL (native-04 fixture setup):** the new restored-cache/displaced-negative
+fixture passes, but its aborted test transaction leaves the document touched.
+The next parameter command correctly refuses `unrecomputed_document`; it does
+not mutate. Add the fixture's missing recompute after abort and rerun native-05
+under fresh source plan06. Production revision/recompute guards are unchanged.
+
+Source also replaces blocking cursor-position QMenu.exec with retained,
+nonblocking popups anchored to the File/Create/document/overflow buttons. This
+addresses the actual header interaction failure; native visual proof is still
+required. Ruff294source/test/script files PASS, focused engine5 and presenter5
+portable checks PASS. Native and GUI evidence remain separate.
+
+
+**PASS (native-05, current cache fix):** fresh plan06 SHA
+bc2ba69a70aaf83338fdb8804bcb97166350949f2dc4cbdfb77caa83876e90c0.
+Bootstrap/create/fresh-reopen .788/41.125/13.449s. New restored-cache positive
+and actual0.1mm-displaced-cache rejection pass; full source+independent clone,
+fan edit, exactUndo/Redo, injected write-failure rollback, managed save/reopen
+and independent STEP validation pass. Maximum sampled nativeRSS385744896B;
+observed pressure values[1], exact source fences, unchanged current
+preferences and strictseal0after. Fixture recompute correction does not change
+production guards. Selected nonsecret evidence archived with native05 prefix.
+
+GUI06 now prospectively opens the immutable demo under the corrected source;
+source plan frozen and manual monitor active. Desktop has relocked before CUA
+binding; user is asked to unlock again. Keep window open, model operations
+unattempted until actual unlock/normal1. Header menu and live edit/permission
+Undo remain pending, separately from the completed native acceptance.
+
+GUI06 continuation is **BLOCKED before CUA** by current desktop lock at60.515s;
+normal1 and ownedPID16843 remain observed. Native05 acceptance is complete; no
+additional code checks are needed before resuming the UI steps. Hand off the
+monitor, keep the app/model open, and await physical unlock. No new model edit,
+managed demo SaveAs or real form acceptance is claimed in this run.
+
+
+### UI01.2 - Expose individual parts beneath each managed engine (in progress)
+
+User reports the component list shows one big component. Terra confirms two
+engine roots with no child disclosure and overlapping geometry, despite183real
+physical solids per root. Implement parent/part navigation entries, nested
+role groups/search, engine disclosure and separate component/part counts.
+Selecting a part displays the existing native features for accurate picking;
+checkbox and isolate operations affect their view providers only. Preserve
+compound geometry/managed root identities and existing command/history contracts.
+Engine view providers claim physical children for the native tree and preserve
+physical-part visibility on restore/update. Inspector uses optimal native bounds.
+
+**PASS (portable/static):**7workspace presenter/unit-boundary tests, including
+two new ownership/search/count checks; Ruff294files PASS. Source plan and manual
+monitor frozen in tmp/engine-assistant/parts-ui-01. Strict vendor seal0 before
+launch; known unsealed cache preserved only while host absent. Previous GUI
+session successfully saves the managed native+manifest pair through the palette,
+and its checksum is independently verified before reopening.
+
+**PARTIAL (actual Terra/CUA parts UI):** exact weeklyPID17660. Navigator now
+shows2components and366parts,183under each engine, with section-group disclosure.
+Hide source, expand clone Fan&spinner38, select actual Fan blade001. Inspector
+shows144.9×600.2×75.8mm and its owning engine; actual blade highlighted cyan.
+Checkbox toggles1→0→1; Isolate selection visibly leaves only that blade. Restore
+whole clone by parent off/on; source remains hidden. Brief cgWindowNotFound is
+followed by fresh successful capture; independently host alive, unlocked and
+normal1, so do not call this a crash or a lock. Save/reopen and prior actual
+prompt edit/formUndo remain pending. Geometry-only native05 acceptance remains
+separate from these new view controls.
+
+
+**PASS (UI01.1 live assistant completion, parts-ui-02):** source-fenced new
+weeklyPID17828 reopens the managed parts model. Clone-only fan edit succeeds
+at revision3, transaction3bcfcad7-13a7-45fa-8823-36cc5128a85b. Clone1700mm,
+original1734.82mm; both actual geometry validations183solids. The first10s
+attempt10bb19ab-a2c1-4c6f-8fed-5fe584bb9513 returns timeout_outcome_unknown;
+assistant first obtains serialized fresh state revision2 and unchanged native
+measurement, then retries with a longer supported timeout. Do not classify the
+first timeout as a mutation. Current generic parameter/Undo defaults are now
+30s, within the unchanged bridge30s ceiling, to fit measured engine work.
+
+The actual aeroworkbench MCP Undo form shows Allow once/Decline; Terra explicitly
+chooses Allow once. Native Undo transaction52808779-286c-4690-9606-2fcc0274e5a3
+returns source_transaction_id exactly3bcfcad7-13a7-45fa-8823-36cc5128a85b,
+restores revision2 and clonefan1734.82mm, original unchanged. Both measured
+bounds2921.01×1838.91×1838.91mm and validation183solids pass. Palette Save
+succeeds; native/manifest checksum and full ProjectJSON equality to the preedit
+managed baseline independently verified. Actual form acceptance is now proven,
+separate from previous unsupported-form failures and protocol-only fixtures.
+
+**PASS (UI01.2 parts):** actual view hierarchy/search/selection/hide/isolate and
+fresh-process parts visibility retention pass. Both183-part engines remain
+independent managed roots; no geometry split or duplicate graph was needed.
+Leave clone visible, Fan group expanded and a physical blade highlighted.
+Maximum sampled nativeRSS648216576B in second run; source fence exact, monitor
+HANDED_OFF. Evidence docs/evidence/ui01-engine-parts01. Header File and native
+Close controls remain inconclusive through CUA; command palette Save and actual
+process restart provide verified paths. No numbered task follows42.
+
+### UI01.3 - Exploded/reassembled display button (in progress)
+
+User requests this after parts work. Implement a header Exploded view toggle
+that becomes Reassemble, with automatic framing. Deterministic offsets separate
+the existing native part bounding boxes; apply transient Pivy SoTranslation
+nodes to view-provider roots. CAD Placement/recipe/geometry history stay outside
+this view operation. The layout is bounded to512parts on the8GB target; current
+visible engine183. Pivy0.6.11 SoGroup/SoTranslation/SoBase APIs are verified from
+the installed binding source. Root-node references are held until cleanup.
+
+**PASS (portable/static):**518core tests42.722s;4actualSDK/offlinebridge tests
+.063s. Three new independent layout tests verify separation, deterministic input
+ordering, translation invariance and invalid bounds/count/spacing refusal.
+Ruff PASS. These do not establish a native render or changed engineering state.
+
+**PARTIAL (actual CUA exploded-ui-01):** new source plan176inputs, strictseal0
+before launch, existing managed model. Button toggles to Reassemble and actual
+rotors/casings/shaft visibly spread apart; no blank view. Some projected blade
+overlap remains in this3D angle. Actual blade selection/highlight works and
+inspector remains144.9×600.2×75.8mm. Reassemble click changes button back, but
+macOS locks before a confirming screenshot. Host18471 is independently alive,
+normal1/RSSabout521MB; both IOConsoleLocked and CGSSessionScreenIsLocked=true.
+Request physical unlock; do not mislabel the capture failure a crash. Visual
+reassembly/repeat and active-mode save-placement comparison remain PENDING.
+
+Exploded-ui-01 remains blocked by the observed locked desktop at234.423s.
+Source176-input fence exact, input native file unchanged, maximum sampled
+RSS671268864B. Hand off the monitor with ownedPID18471 alive
+and exactcommand verified; no future test timer will close it. Selected
+evidence is in docs/evidence/ui01-exploded-view01. Do not claim the final visual
+reassembly/save check passed. No additional implementation check is needed
+before actual physical unlock and those remaining UI actions.
+
+
+**PASS (UI01.3 actual continuation, exploded-ui-02):** user says cannotseeit.
+Desktop now unlocked; same exact weekly18471. Terra observes the actual control
+visible and unclipped at top-right immediately left of Render. Prior assembled
+view confirms the previously interrupted return succeeded. Clicks again: parts
+visibly separate, labelReassemble. Repeat off/on visibly passes. Save existing
+managed model while exploded reportsSaved; leave explodedON for the user.
+Colored window traffic lights and interaction suggest activation; CUA exposes
+no independent frontmost-window query, so do not claim stronger OS focus proof.
+
+Independent file verification after active-mode Save: native/manifest checksum
+PASS, ProjectJSON exactly unchanged, all506native Placement records exactly
+unchanged. Root identities/types/bounds and volumes match the already-declared
+persistence criteria (1e-6mm bounds, volume rel1e-10/abs1e-5). An initial exact
+float equality assertion is retained as too strict: clone volume changes by
+2.384185791015625e-7mm³ (twoULP); no acceptance tolerance is altered. Source176
+input fence exact; manual monitor HANDED_OFF, app remains open with Reassemble
+button and separated parts. Evidence continued-* in
+docs/evidence/ui01-exploded-view01. All requested parts/explode/live-prompt checks
+now have observed evidence. Historical failed/blocked runs remain preserved.
+No numbered prompt follows42; no publication/release promotion is claimed.
+
+
+### PRINT01 - Redesign for a separately printed mechanical engine assembly
+
+User rejects illustrative blades without attachments and requests part-by-part
+printing/assembly. They explicitly choose bounded modular FDM defaults and a
+slow geared powered display with maximum rotor60RPM; drive arrangement delegated.
+Keep original0.3.1 schematic/accepted release/model bytes. Create a separate
+original display kit with blade roots, matching rotor slots, retainers, removable
+spinner, keyed shafts, split casings and a numbered individual-part print set.
+Physical printing/motor operation is not launched; actual fit, balance and speed
+remain unmeasured. Fan blades mount in the rotor disk; spinner is a separate cap.
+
+Current defaults are explicit demonstration inputs:240mm fan/~404.101mm length,
+220×220×250mm FDM,0.4nozzle/0.2layers, PETG assumption,1.6mm nominal web/wall,
+0.4mm total mating-width clearance and0.2mm axial/floor allowance. Current
+original fan interface has36axial dovetails, slotted disk and separate front/rear
+retainers. Smooth six-station NACA-inspired B-spline lofts replace the six-sided
+schematic profile in the new prototype only. Internal repeat counts remain
+print-adapted estimates; do not claim exact CFM geometry or a powered rating.
+
+Reference drive: Pololu99:1 LP12V/encoder family (4mm Dshaft),57RPM nominal
+with manufacturer's typical±20%;68.4/2=34.2RPM calculation under nominal2:1belt
+reduction is a design input, not a measured or guaranteed limit. No purchase is
+authorized or made. Actual motor/controller, belt slip, balancing and load
+validation remain PENDING. User's≤60RPM rotor constraint stays explicit.
+
+**PASS (portable):**4new interface/profile/architecture/input-boundary tests.
+**PENDING (native):** source-frozen plan01 SHA
+600fd116742ffa80294fac9ef47929e54cb5f27ae5e3b469842d623852b82cd7; bootstrap,
+fan interface solids/interference/individual3MF and fresh-reopen. Native01 now
+started after knowncache preservation and strictseal0, no existing native host.
+One heavy lease/normal1/1GiB/120s-per-phase gates remain. The daemon restart
+interrupted only plan preparation: the vendor preservation completed, no native
+model run had started; resume from the observed state, not a repeated cleanup.
+Full engine assembly/drive/export/UI work is still pending this interface gate.
+
+**PASS (actual native PRINT01 fan prototype, native-01):** bootstrap0.648s,
+create9.136s, fresh reopen0.433s;36rooted blades, slotted disk and two removable
+retainers. Native hub/blade and neighbour/blade common volumes both0mm³;
+nominal fan root web1.717416724mm. Seven unique individual3MF files (including
+four fit coupons) pass closed/manifold/outward mesh and assumed-bed checks.
+Native unique-part and39-solid assembly files reopen. Continuous normal1,
+peak sampledRSS329269248B, source hashes exact, strict vendor seal0 before/after,
+actual captured preferences preserved. These results apply to the fan prototype;
+full kit and physical checks remain separate.
+
+**FAIL (native-03, in-scope and being repaired):** all19rotor blade/disk/adjacent
+interfaces built, then first stator did not fuse into one solid: vane tip merely
+touched its outer ring. Extend vane into thin outer rim with positive overlap;
+run a fresh pinned plan. Native-02 refused before launch because an incomplete
+plan hash was supplied; preserved as a preflight failure, no geometry run.
+
+**PASS (actual native PRINT01 full-kit, native-11):** pinned plan10 SHA
+0728e56266ca27288698762fc584362b4e3f3aabeaf9376565f2e8a72f39d9b2.
+101unique solids (including4fit coupons),433assembled physical parts. All19
+root/slot interfaces, adjacent blades, two-pitch repeat envelopes and both
+retainer/blade joints pass native common/cut checks. Static assembly broad phase
+finds2444candidate pairs:864exact commons,504conservative radial-clearance
+proofs and950validated rotor-repeat pairs; remaining pairs reuse rigid-rotation
+common results. No collision above1e-5mm³. This is static CAD evidence, not a
+continuous motion or powered physical test.
+
+Individual3MF files all pass independent closed/manifold/outward/component/bounds
+checks, one solid/file, and the declared220×220×250mm bed. Largest supplied print
+dimension202.153226838mm. Mesh self-intersection testing is explicitly not
+implemented; supports/slicer/material/coupon fit remain physical preparation.
+All101unique native solids and433assembled parts reopen in a fresh process;
+manifest retained. Phase times0.568/69.612/19.485s; sampled peakRSS466255872B,
+continuous normal1, strict vendor seal0 before/after, source fence exact, actual
+captured global preference bytes/mode preserved. New artifacts and selected
+receipts are in projects/cfm56-5b/print-kit; no original model was replaced.
+
+**PASS (portable/static):**523core tests43.087s, including5engine-printing domain
+checks; targeted Ruff PASS. The full-core log contains expected mocked refusal
+messages; its final unittest result is523/OK. Native runs03–10retain their actual
+failures: stator sector orientation/join, wrong manifest object type, full brute
+force timeout120s (owned host stopped), stator taper interference, pulley tangent
+artifact and saddle/collar interference. Corrected in scope; summary receipts
+are in print-kit/evidence/attempts.json. Do not relabel those attempts passed.
+
+**PENDING (actual CUA):** source-frozen GUI01 launching the new print-kit file
+through the dedicated standard workspace. Verify first-open cutaway/native parts,
+blade root, Exploded view/Reassemble; keep app open for the user. Physical coupon
+printing/fit, thread engagement, balance, material strength, continuous rotation
+and actual≤60RPM control remain PENDING. No physical manufacturing, purchases,
+publication or upload launched. No numbered task follows42.
+
+**BLOCKED (actual CUA PRINT01 GUI01):** dedicated weekly host21752 reports the
+engine_assembly document open with workspace/header/navigator/inspector active.
+Terra getApp returnscgWindowNotFound; independent read-only OS flags both report
+locked desktop (IOConsoleLocked=true, CGSSessionScreenIsLocked=true). No actual
+visual/root/selection/explode test ran. This is not a native CAD failure. User
+was asked to physically unlock via async input; no response after>60s. Do not
+bypass lock, close their applications or claim the model was visually inspected.
+All independent digital work is saved; actual visual acceptance remains blocked.
+
+Hand off exact-command-verified ownedPID21752 alive, normal1, to remain open for
+user unlock; no future monitor timer will close it. Source176-input fence exact,
+new native model bytes unchanged. Selected GUI plan/lock/blocked/handoff receipts
+are in print-kit/evidence/gui-01. New portable code, native assembly,101individual
+print files, guide and hardware assumptions are reviewable locally. Physical
+checks remain PENDING. Next eligible action is the actual CUA demonstration after
+physical unlock; the numbered playbook ends at42 with no next numbered prompt.
+
+### MOTION01 - Linked animation and selected-part rotation
+
+User requests animation and manually turning a part to see connected effects.
+Implement explicit LP/HP/motor kinematics for the original modular kit. LP links
+fan/LPC/LPT, spinner, shaft halves, tail sleeve and driven pulley; HP links
+HPC/HPT, hollow shaft and rear collar. Motor pulley uses the nominal2:1belt
+ratio with its actual offset axis. Stationary rows/casings/stands remain fixed.
+Single-part inspection releases connections and offers X/Y/Z rotation about that
+part's own centre. This is a kinematic preview, not a force/contact simulation.
+
+Use transient shared Pivy SoTransform nodes, three group updates per frame,
+GUI-thread33ms QTimer and elapsed wall time with0.1s catch-up cap. Preview speed
+0.5–60RPM; normal-pressure check once/second pauses playback on warning/unknown.
+Start/Pause, angle slider/spinbox, Move connected parts, axis and Reset pose are
+visible controls; selection follows the chosen part's real shaft group. Reset,
+document/workbench changes and native geometry edits remove transforms. Starting
+motion reassembles an exploded display; exploding first resets motion. Native
+Placements, geometry, manifests and print files stay outside this display state.
+
+**PASS (portable/static):**528core tests46.814s, including5new independent
+connection/reverse-drive/phase-wrap/clock/boundary tests. Targeted Ruff PASS.
+Actual Coin/Qt/timer/save/reopen acceptance is PENDING under pinned plan01 SHA
+68f0e9474c2f3cc0127cef73baca295f083b39bc9b82ce57e1d7a825ce8461b2.
+Terra runs native GUI integration and later separate CUA, primary writes code.
+
+Old task host21752 could not complete CUA SaveAs feedback; backup
+`tmp/engine-motion/qa-01/before-motion.FCStd` exists57MB and passes ZIP integrity,
+while visual completion remains unobserved. The OS console was independently
+unlocked; the dialog loss must not be called a confirmed lock. Original print
+assembly SHA remains a1769732097744a8317a4cacb34649c8e981e7315456fdef069b20a2f2b8a34a.
+Terra rechecked the exact owned command, stopped only21752 for source refresh,
+and verified absence. Other user apps remain open. Known-cache preservation
+followed with strict vendor seal0. User now explicitly confirms unlocked desktop.
+
+**FAIL (actual native motion01):** full GUI load crossed both warning pressure2
+and1GiB RSS (last sample1121959936B); supervisor stopped only owned test host.
+Headless reopen did not run. Preserve failure evidence; do not relax limits or
+close user apps. The GUI created only the known unsealed ASCII cache; preserved
+outside the bundle with the host absent, exact bytes/hash/mode/manifest checks,
+then strict seal0. Hide the aggregate before restoring/styling native parts so
+it does not request a second full drawing of the same433solids.
+
+**PASS (actual native motion02, plan03 SHA
+43e3b04e2f46aa8d10674e3dfdfd0d77850a281e32eada0da9fd95d8c80e8d43):**
+164LP,152HP,1motor and116fixed parts. Three shared Coin transforms attach to317
+moving view roots; actual matrix actions verify LP rotation and the offset motor
+pivot. Connected manual turning, reverse motor drive, independent HP, fixed-case
+lock, single-part Y/Z axes, Qt timer advancement/Pause, Reset/ref cleanup and
+exploded/motion interlock pass. Save while preview-active preserves all434native
+Placement matrices exactly and ManifestJSON; fresh headless reopen433parts,
+434matrices, largest matrix delta0.0. GUI40.695s, peakRSS910802944B; reopen2.745s.
+Continuous normal1, source fence exact, global preference bytes/mode unchanged.
+Strict vendor seal0 before/after bounded preservation of only the known2780B
+ASCII cache. This establishes native API behavior; actual CUA appearance remains
+separate. Selected evidence docs/evidence/motion01.
+
+**PASS (portable/static final):**528core tests43.745s after the restore fix;
+focused Ruff PASS. Original printable assembly file remains unchanged. Final
+standard workspace25476 is open with Motion preview and433part model for actual
+CUA. Terra sees header/panel controls. Live AX Start→Pause advances angle14.5to
+139.7degrees and returns the button toStart. The capture image remains stale at
+older0°/collapsed-tree state despite AX updates; visual movement/manual selection
+are not yet verified. Continue native CUA within existing control bound, without
+inventing a lock condition or calling a stale capture a visual pass.
+
+**PASS (actual CUA manual rotation/reset), PARTIAL (playback visualization):**
+Terra regained a fresh selection/capture through Components search. Fan-blade01
+selected, connected angle17° entered; then Move connected parts unchecked,
+Yaxis chosen,45° entered. Actual image showed the selected cyan blade turned
+individually; Reset returned0°. Start/Pause had previously advanced the live AX
+angle14.5→139.7° and returned toStart. A final timed-frame comparison could not
+run: CUA returnednoWindowsAvailable while OS IOConsoleLocked=false and owned
+host remained alive/idle at normal1. Do not call this confirmed screen locking,
+render failure, or a passed visual playback comparison. Native GUI API timer,
+linked transforms, HP/casing behavior, persistence and reset are separate PASS.
+
+Final CUA confirms connected mode checked,0°, paused, Start animation available.
+Hand off exact-command-verified ownedPID25476 open for user interaction; no
+monitor timer will close it. Sampled peakRSS966934528B, source fence exact,
+original print model file unchanged. Observation/monitor/source/final receipt in
+docs/evidence/motion01/gui-01. HP/casing/exploded manual visual checks remain
+unrun; continuous playback frame comparison remains blocked by CUA window access.
+Implementation and native integration are complete for this kinematic preview;
+physical force/contact/rotation qualification is outside this feature. Next
+eligible work is visual playback confirmation when window capture recovers or
+from the user's direct observation. No numbered prompt follows42.
+
+### AIRFLOW01 - Intake diagram and measured-part aerodynamic screening
+
+User requests visible intake flow and aerodynamics for aerodynamic engine parts;
+explicit follow-up selects the slow display model, not aircraft-engine operating
+conditions. Add inlet/bypass/core paths and native selected-section screening.
+Keep all original models/print meshes. No engine CFD, measured intake velocity,
+induced mass flow or validated lift/drag is available from shaft RPM alone.
+
+Implemented host-independent prescribed path/velocity/Re contracts; transient
+unpickable Coin lines/arrows/112markers on56paths; categorical blue/cyan/orange
+legend explicitly not pressure/temperature; virtual ghost materials on32casing
+quarters. No CAD objects or transparency properties are changed. Motion and
+Aerodynamics tabs share the inspector. Native planar BRep cuts show actual blade
+or vane profiles and meridional spinner/duct surfaces; structural parts clear the
+plot. Curve sampling81points/edge and199chord thickness stations are declared.
+Radius/chord/stagger/count use the design frame/reference; native TE and thickness
+are measured. Assumed signedLP=-30RPM, HP0, local axial/swirl0m/s, dry air15C and
+101325Pa. Calculate W,Re,Mach,solidity and geometric flow/chord misalignment.
+No Cl/Cd/efficiency/mass flow or aerodynamic-quality score is manufactured.
+
+**PASS (portable/static):**533core tests44.312s, including5new independent
+unit/direction/zero-flow/path/phase/boundary checks. Focused Ruff PASS.
+**FAIL (native01):** all19blade cuts and representative surfaces passed, then a
+probe expected >90°misalignment with0.2m/s imposed axial velocity still active.
+At the selected inner section this expectation was wrong. Correct only the test
+setup tozero axial velocity before that reverse-flow check; no equation/tolerance
+changed. Retain the failed observation and its actual calculated values.
+
+**PASS (native02, plan02 SHA
+7ff9fc01c7b37853fa7fe3b00997886bf15fcbe299b98e828ada99f86b4e5087):**
+19actual blade cuts plus3stator families,5spinner/duct/liner cuts and mechanical
+selection; actual measured TE0.8mm and bounded thickness. Header/tab, input,
+span, native section plot render, ghost on/off,20Hz marker timer/Pause, motion/
+exploded interlocks and overlay cleanup pass.56paths/112markers, no new CAD
+objects, transparency properties unchanged. Save while overlay active retains
+all434Placement matrices,435objects and ManifestJSON. Fresh reopen433parts,
+maximum matrix delta0.0. GUI82.222s, sampled peakRSS915062784B, reopen2.754s,
+continuous normal1, source fence exact, global prefs preserved, strict seal0
+before/after exact known unsealed ASCII preservation. Evidence airflow01.
+
+Default outer fan cut has chord13.68mm, radius101.828mm, W0.319902097m/s,
+Re299.613264, Mach0.00094008, geometric misalignment36.230769°, solidity0.7697355.
+These are input-dependent kinematic calculations; the local velocity assumption
+is not a solved static-fan inflow. Existing XFOIL's adapter rejects Re<1000 and
+its isolated2D method is not validated for this rotating row. No solver run was
+launched. Primary references read: NASA turbofan/Re/Wind-US viscosity pages and
+Drela/Youngren primer; exact links/formulas/assumptions in docs/engine-airflow.md.
+
+**BLOCKED (CUA GUI01):** owned27234 reports workspace ready; CUA exact-path binding
+returns an old prior Quit dialog and app-name binding is invalid. Only the owned
+workspace plus thumbnail extension appear, not a second GUI host. No stale-dialog
+action taken and no visual airflow pass claimed. Native API/plot render remain
+separate PASS. Add a standard --airflow launcher mode to open the requested view
+directly, with labelled native Qt/viewport render artifacts for inspection.
+The algorithms verified above are unchanged; CLI/bootstrap validation follows.
+
+**PASS (normal --airflow startup/native render, GUI02):** owned27662 reports
+workspace/header/navigator/inspector active, airflow_active=true and
+Aerodynamics tab active. Startup selectsFan-blade01 and opens the prescribed
+paths with virtual ghosted casings. Terra reviews the actual native Qt workspace
+render: assembled engine, distinct blue/cyan/orange routes, readable illustrative
+legend, selected native section and measured0.80mm TE. Lower input/results fields
+require the available inspector scroll. This is a native rendering artifact,
+not a live CUA screenshot. The ordinary solid-viewport saveImage export omits the
+transient overlay; retain it labelled as such, use the workspace render to review
+paths. Native render/ready/capture receipts in airflow01/gui-02.
+
+Observed after the render:27662 exited (monitorCLOSED, normal1, no resource-stop
+signal) and engine-assembly.FCStd checksum changed froma176…34a to8ca6…6b2.
+Save/exit authorship is unverified; Terra sent no CUA input after this launch.
+Do not claim the app remains open or restore over the new save. Preserve it
+byte-for-byte in place and in the ignored observed-later-save backup. Also retain
+the original tested a176…34a assembly as engine-assembly-print-source.FCStd.
+Read-only ZIP comparison:435objects, manifest/part roles unchanged;434placement
+records differ at most4.996003610813204e-16 in serialized quaternion values,
+within the existing persistence criterion. Shape BRep blob bytes differ, so full
+kernel equality of that later save is not claimed. Print meshes were not
+regenerated. Save history is explicit; no user work was overwritten.
+
+The user was asked whether to reopen or leave FreeCAD closed after this external
+state change. Until answered, preserve closed state; completed code, native API
+acceptance, rendered intake preview and report/usage documentation are available.
+Direct live CUA verification remains blocked by the stale window binding. Next
+eligible action is the requested reopen choice or live UI verification when the
+binding recovers. No numbered playbook prompt follows42. No CFD/physical airflow
+validation, manufacturing, purchases, uploads or publication was performed.
+
+
+## 2026-11-18 — MECHANISM01: Variant1 coursework animation → printable 3D assembly
+
+**PASS (digital scope complete):** User requests the animated scheme in
+Desktop/UNI/kursayin ashxatanq/bacatrutyun as a printable, assembleable3D model,
+then explicitly selects Variant1. Inspect both generated pages and original
+model.py; preserve all original UNI files. Capture HTML/model hashes, actual JS
+constants and24 reference poses in projects/coursework-variant1/source-reference.json.
+Source HTML hash is unchanged at delivery. This new request authorizes opening
+its model, superseding the earlier engine-only closed-state/reopen question;
+engine files and their saved-version history are preserved.
+
+Implement independent domain/coursework_mechanism.py and host adapters
+freecad/coursework_mechanism.py plus coursework_motion.py. Retain source circle
+branch0, clockwise input, EF slider branch and50deg CDE angle; convert drawing
+mm via MU*1000*0.35. Choose35% real-size hand-operated FDM model (not the source's
+210RPM/load case): AB14.722058, BC89.210083, CD66.15, ED73.5, EF70mm;
+A=(122.5,-52.5), D=(0,0). Slider stroke24.499990mm (sampled0.5deg).
+Base201.5x176.293487x9.8mm fits the chosen220x220x250mm bed. Declared defaults:
+PETG,0.4mm nozzle/0.2mm layers,4walls/5top-bottom/25%infill, solid sleeves/spacers.
+These are assumptions, not a validated printer profile.
+
+Create a separate crank wheel, BC link, rigid CDE bell crank, EF link, captive
+slider, base/guide, removable end cap, six bearing sleeves and four spacers:
+17printed assembly pieces,25metal pieces,42physical assembly objects.12unique
+3MF/STEP pairs include two fit coupons. M4 button-head screws and9wide washers
+are explicit nominal envelopes; no real threads/drive recesses are modelled.
+F intentionally omits a lower washer, whose original envelope fouled the guide.
+The end cap is removable vertically; no tall fixed entrance bosses obstruct
+endwise slider installation. M3 captive nuts and blind screw-tip relief preserve
+flat base support. Hardware sources and actual-size limits are in the guide.
+No motor, structural/load qualification or original coursework force rating.
+
+**PASS (native05 console/API):** source-pinned bootstrap/create/fresh-reopen on
+selected FreeCAD27.1.0dev/Python3.13.18/Qt6.11.3, normal pressure1 throughout;
+strict vendor seal0 before/after and global preferences unchanged. Build7.767s,
+peak sampled RSS114671616B; reopen0.890s/RSS150274048B. Every print solid is one
+valid closed positive-volume solid; posed assembly objects match intended native
+solids (centre/volume/common comparison). Exact571BRep commons across rigid
+internal pairs and72poses at5deg detect zero overlap>1e-5mm3. This is sampled,
+not continuous swept-volume proof. Slider + its installed hardware passes101
+insertion poses0.5mm apart with cap removed.12freshly reopened independent3MF
+meshes pass bed/bounds/closure/manifold/orientation/component checks; exporter
+self-intersection checking remains false. STEP files retain native solids.
+Evidence docs/evidence/mechanism01/native05; full working receipts in ignoredtmp.
+
+Earlier attempts remain explicit: native01 finds the lower F washer collision;
+native02 passes motion but the subsequent assembly-path review finds fixed
+entrance bosses unsuitable for insertion; native03 detects M3 tip penetration;
+native04 has no collision but a check incorrectly asks Compound.CenterOfMass,
+fixed to the already-validated single Solid API; final native05 passes all gates.
+No earlier intermediate kit is delivered. docs/evidence/mechanism01/earlier-attempts.json.
+
+**PASS (portable/static):**537tests in43.696s, including four new closure/reference/
+rigid-pose/input tests; recorded core.json. Ruff passes seven new Python files;
+three macros compile and parse under Python3.10 grammar. No source changes to
+existing engine/workspace integrations are needed for this separate model.
+
+**PASS (native GUI02 API/reopen):** GUI01 is stopped by its resource guard at
+pressure2/5s before the macro produces a result; user applications stay open.
+After normal pressure returns, GUI02 passes real Qt Start/Pause timer,90deg and
+180deg angle/slider controls, solved Coin rigid transforms, Explode/Reassemble,
+Reset and unchanged saved CAD placements. GUI11.274s, peak sampled RSS432111616B;
+fresh reopen0.441s,42parts, maximum placement matrix delta0. Preserve the original
+native geometry file under projects/coursework-variant1/evidence; promote the
+verified GUI-styled save as the user-facing assembly. Source shapes/3MF are not
+regenerated by view animation. Known pre-site ASCII cache is preserved outside
+the absent host under exact hash/manifest checks; strict vendor seal0 restored.
+Global preferences remain43a93944…78e406/mode420.
+
+**PASS (Terra artifact review):** actual native Qt workspace/exploded renders show
+readable controls and the complete colored mechanism. Small fasteners cluster
+in the exploded projection; this is an inspection view, not the assembly order.
+The guide supplies the actual numbered assembly sequence. These PNGs are native
+render artifacts, never labelled CUA screenshots.
+
+**PASS (Terra live CUA):** fresh application binding recovers. Start visibly
+advances angle0→8.8deg; Pause observed at82.3deg with14.62mm slider travel.
+Explode visibly separates components, then Reassemble/Reset restore0deg and
+0.00mm. Direct90/180entry is NOT verified in CUA (AX setValue did not change it);
+it is independently verified by the native API test. Live screenshot appears in
+tool output but is not archived. Actual observation in live-cua.json. Leave owned
+PID29069 open, assembled and paused0; startupready42parts/controls and normal1
+observed again by primary. Current preference hash remains unchanged. Prelaunch
+strict seal0; do not claim post-exit cache cleanup while this live host is open.
+
+**PASS (delivery):**33files copied with checksum equality into
+Desktop/UNI/kursayin ashxatanq/Variant1/3D-print-kit, including native assembly,
+individual print library,12separate3MF/STEP pairs, Armenian/English assembly
+instructions, reference SVG, native preview PNGs, manifest and Open-3D.FCMacro.
+Sibling Variant1-3D-print-kit.zip is checksummed; receipt in
+projects/coursework-variant1/delivery-receipt.json. Dedicated local launcher
+scripts/open_coursework_mechanism.py and macro add native controls without
+changing the existing workspace/engine profile. No commit/push, publication,
+purchase, upload or physical manufacturing occurs.
+
+**PENDING (physical):** print/coupon measurements, real fastener dimensions,
+assembly fit, wear and loaded operation. The next eligible check is the small
+fit coupons if the user chooses to print; no numbered prompt follows42. The
+requested digital conversion is complete; independent earlier engine records
+retain their own physical/CFD limitations.
+
+
+## 2026-11-19 — MECHANISM02: correct rigid V lever and clarify fixed D
+
+**PASS (requested digital correction):** The user points out the triangular
+part and hard connection at D. Re-read the source's link table: link2 is BC;
+link3 is a rigid two-arm CD/DE angle at50deg, swinging about the stationary D
+pivot. The earlier CAD had an unnecessary C-E physical brace; the dashed source
+construction line did not specify that brace. Remove it rather than changing
+centre distances or the source kinematics. The old source-fidelity claim applied
+to positions but missed this physical shape discrepancy; preserve that history.
+
+An optional clarification asks whether D means rigid CD/DE with a fixed pivot
+or a whole lever locked to ground. No answer arrives during this work. Follow
+the explicit source/standing goal of an animated mechanism: D is fixed in
+position, CD and DE are rigidly joined and rotate together about D. Do not claim
+a welded-to-ground lever or a general native assembly constraint solver.
+
+Preserve the running user view before restart: Terra pauses at271.2deg and uses
+Save As to tmp/mechanism02/current-ui-backup.FCStd; ZIP integrity passes,
+94509B, SHA256f03ecedcdca84df35e4d432ccfac7764c1ee029e717df57ecd73de0f5151c044.
+Only owned PID29069 is closed; other applications remain open. Snapshot prior
+CAD artifacts and verify all33 external delivery files still match their old
+receipt. Both earlier print kits remain intact; revision2 is a separate folder.
+
+Change freecad/coursework_mechanism.py to create a single V-shaped solid without
+C-E material. Add explicit revision/D-pivot properties and original scheme link
+numbers to the native components. Serialize native document construction on the
+host main thread under a supported native transaction. Clarify the Qt panel's
+BC2/CDE3 labels and rigid-arm/fixed-pivot relationship. Opening an earlier file
+shows a superseded-brace notice. The launcher defaults to print-kit-v2.
+
+**PASS (native01):** Source-pinned bootstrap/create/fresh-reopen, normal1,
+strict vendor seal0 before/after and global preferences unchanged. Build7.659s,
+peak sampled RSS115982336B; reopen0.847s/RSS148488192B. Added material probes verify
+both arms lie in one valid solid and the middle C-E span is empty. CDE volume
+6954.784204→5876.284376mm3. All other11 print designs retain their native volumes;
+all eleven actual3MF model XML payloads are byte-identical to revision1, verified
+separately in mesh-change-comparison.json.42assembly pieces/17printed pieces/
+12unique mesh/STEP designs are unchanged in count.571exact commons at72sampled
+5deg poses show zero overlap>1e-5mm3;101slider-insertion samples still pass.
+Meshes/fresh native reopen pass existing checks; continuous sweep, mesh
+self-intersection and physical fit remain unperformed as already documented.
+
+**PASS (GUI API/reopen):** GUI01 passes the revised native scene and controls.
+Strengthen the D-specific regression, then GUI02 precisely maps native Coin
+transforms of saved D/C/E to the solved positions: D stays fixed and both V arms
+move together. D's sleeve/nut nodes retain identity transforms. Start/Pause,
+angle/slider, Explode/Reassemble and Reset pass; saving/reopening restores all42
+placements with maximum matrix delta0. GUI02=9.961s, peak sampled RSS443416576B;
+reopen0.460s. The known pre-site cache is preserved by exact hash/manifest checks
+only with the selected host absent, restoring strict vendor seal0 after tests.
+
+**PASS (portable/static):**538tests in43.132s, including the new full-turn
+D-fixed/rigid-arm regression. Ruff on the seven relevant Python files passes;
+three macros compile and parse under Python3.10 grammar.
+
+**PASS (Terra artifact/live observation):** Native render review sees an open V,
+no C-E bar and legible link/D explanation. Fresh live CUA observes revision2 at
+0deg and88.5deg, open V arms moving together while D appears stationary; this
+visual observation is approximate, distinct from the precise native mapping.
+Start/Pause advances0→8.8→88.5deg, slider15.95mm; Reset returns0deg/0.00mm,
+assembled/paused. The tree is unavailable in inspected AX; the panel clearly
+shows2BC and3CDE. Live receipt in mechanism02/live-cua.json. Leave owned PID31002
+open with the corrected model, without saving over the generated source file.
+
+**PASS (delivery):**33checksummed revision2 files in
+Desktop/UNI/kursayin ashxatanq/Variant1/3D-print-kit-v2 and sibling
+Variant1-3D-print-kit-v2.zip. Updated Armenian/English guides explain the open V,
+D fixed pivot and source numbering. Only04-bell-crank-CDE needs replacement if
+the earlier kit was printed; all other print meshes are unchanged. Native save,
+previews, separate3MF/STEP and manifest are current. Receipt:
+projects/coursework-variant1/delivery-receipt-v2.json. Original UNI HTML/model
+inputs and previous kit are preserved. No printing, purchases, uploads,
+publication or commit/push performed. Physical fit remains PENDING; next eligible
+check is the existing fit coupons if the user chooses to print. No numbered
+playbook prompt follows42.
+
+
+## 2026-11-19 — MECHANISM_UI03: retain the modern AeroWorkbench interface
+
+**PASS:** The user identifies that the mechanism was opened in the old UI.
+Cause: coursework_motion.show explicitly activated PartWorkbench and created
+its own QDockWidget; the separate launcher used another profile instead of the
+normal AeroWorkbench startup. This was an implementation choice, not a user
+request. Remove that route and integrate the existing motion controls into the
+modern workspace's Inspector.
+
+Preserve the current native document first via Terra Save As:
+tmp/mechanism-ui03/current-ui-backup.FCStd, ZIP valid,92879B,
+SHA256e57c2ece2392cb921f90dbcb3f13f524b687120fe2cbfd61fc90a7e4637f48ce.
+Close only owned PID31002; no unrelated application closed.
+
+coursework_motion.show now registers/activates AeroWorkbench, opens through the
+existing workspace document adapter and returns an embedded QWidget controller.
+Workspace recognises mechanism documents, enumerates all42grouped physical parts,
+embeds controls in the existing Inspector and routes header Animate/Exploded view
+to the mechanism. Selection/refresh keeps the same controller; document switch
+or workbench exit releases its timer/scene transforms and restores/rebinds on
+return. No independent classic dock is created. Component group expands on open.
+
+scripts/open_coursework_mechanism.py delegates to scripts/open_workspace.py and
+its established profile. The standard startup explicitly retains AeroWorkbench
+after opening a saved native document and captures mechanism readiness/render.
+The delivered Open-3D macro uses the same corrected show function. Physical
+geometry, native assembly and all STEP/3MF files are unchanged.
+
+**PASS (native GUI01/API/fresh reopen):** modern header/navigator/Inspector are
+visible; embedded controller is inside the Inspector rather than a QDockWidget;
+all42parts are enumerated in Components. Header Animate Start/Pause, crank angle,
+slider, fixed D/rigid V transforms, header Exploded/Reassemble, Reset and automatic
+document-switch cleanup/rebind pass.42placements remain unchanged; fresh saved
+reopen maximum matrix delta0. GUI8.125s, peak sampled RSS492584960B; reopen0.348s.
+Source hashes remain unchanged, normal pressure1, global prefs identical and
+strict vendor seal0 before/after known-cache preservation with the host absent.
+Receipts in docs/evidence/mechanism-ui03/gui01.
+
+**PASS (portable/static):**538tests in43.771s; Ruff on changed Python files,
+macro Python3.10 grammar/compilation and scoped diff whitespace checks pass.
+
+**PASS (Terra native-artifact/live review):** renders show the modern header,
+42Components and embedded Inspector with no classic toolbars/separate mechanism
+dock. Primary controls legible; long part names are ellipsized and the slider
+track is faint at0, noted as minor layout limitations. Live CUA confirms the
+normal launcher opens the modern UI: header Animate→Pause→Animate, paused65.5deg/
+slider10.71mm; header Exploded→Reassemble separates then returns parts. Inspector
+Reset pose returns0deg/0.00mm, assembled/paused. Owned PID33019 remains open with
+no save. Current normal-startup.json reports workspace/header/navigator/Inspector
+active and mechanism_parts42. The archived PNG is labelled native Qt rendering;
+live observations are separately recorded in live-cua.json.
+
+Update the existing revision2 Armenian/English guides and preview images in the
+project and UNI delivery; checksum-guard old files/archive and retain their
+previous versions in ignored tmp before updating the ZIP/receipt. All model,
+STEP and3MF hashes remain unchanged. No publication, upload, purchase, printing
+or commit/push. Next eligible action is user work in the modern interface; no
+numbered prompt follows42. Prior physical-fit limitations remain unchanged.
+
+
+## 2026-11-19 — TERMINAL_EDIT01: move edit conversation into the app terminal
+
+**PASS (existing session/context handoff):** User asks to discuss edits in the
+application terminal rather than desktop chat. Inspect actual installed
+Codex0.169.0 CLI help and existing PTY/terminal implementation. Existing login
+status returns0; do not read credentials or alter config/auth/trust/approval
+policy. The app already owns shell33121 with foreground Codex33175; preserve
+that conversation instead of launching a duplicate. Its active-project/session
+directory is the current print-kit-v2. A separate existing app-server child is
+also left untouched.
+
+The observed terminal is only3rows x180columns, making the conversation appear
+blank. Native UI splitter/float attempts do not enlarge it sufficiently. Add
+260px renderer minimum and440px default bottom-dock target to the terminal/
+workspace adapters. Implement a native main-thread sizing macro and execute
+through Terra's actual Macro dialog. It redocks/enlarges the SAME panel without
+restarting jobs. Actual native receipt:16rows x146columns, shell33121 unchanged.
+
+User's existing terminal question about fewer metal parts becomes visible.
+Codex's F2 warning is a deprecated multi-agent configuration notice, not a
+connection/auth/trust failure; do not change the global settings. Provide
+projects/coursework-variant1/TERMINAL_HANDOFF.md with the actual model paths,
+source, fixed-D/V-lever decisions, modern UI and evidence, plus explicit limits
+of managed-project MCP editing for this native mechanism. It does not pretend
+the desktop transcript or unsupported native tools were inherited.
+
+Terra submits ONE normal context message to the EXISTING Codex conversation,
+continuing the user's question there. Actual Return is required after Send line:
+LF inserts a draft newline. Observe Working and a real git status invocation;
+context-read completion and final model reply are not observed before lock.
+Record live observations in docs/evidence/terminal-edit01/live-cua.json. No
+geometry edit is requested/performed by this setup task; the terminal agent may
+continue the user's separately submitted edit request.
+
+**PASS (implementation/static):** scripts/talk_edits.py provides a repeatable
+new-session helper using verified --cd/--no-daemon/--no-alt-screen flags and the
+existing user config/auth. It is dry-run inspected and Ruff passes; the existing
+session is kept, so no second-session launch is claimed. Macro compiles/parses
+under Python3.10 grammar. docs/terminal.md records the workflow and bounds.
+
+**BLOCKED (last live input hotfix):** Source now sends CR (actual Return), not LF.
+The native in-place macro also rebinds only the panel's own two submission
+signals, with no shell input/restart. Before that second macro execution CUA
+returns cgWindowNotFound and IOConsoleLocked=Yes; owned host33019 remains alive.
+Do not bypass the lock. Ask the user to unlock; existing Codex work remains
+running. Live reapplication and read-only /help submission proof remain pending
+unlock; do not mark this live CR-button test passed. Actual keyboard Return
+already submitted the context successfully.
+
+No app restart, unrelated process termination, CAD mutation, new physical
+manufacturing, purchase, publication or design upload performed by this setup.
+Next eligible action: finish the in-place Send line binding when unlocked, then
+continue the edit conversation in the terminal. No numbered prompt follows42.
+
+
+## 2026-11-19 — TERMINAL_LAYOUT02: larger right-side terminal
+
+**PASS:** User explicitly requests a larger terminal on the right. Preserve the
+existing live conversation; do not restart, close or send input to it. Terra
+confirms desktop unlocked and host33019/shell33121/Codex33175 still alive. The
+terminal agent is already working on the user's separate model-edit request;
+this layout task performs no CAD/model action and leaves its Python Console alone.
+
+Change terminal_panel.show_terminal to right-dock at preferred680px width,
+minimum560px, sharing right-side tabs with Inspector. Allow that shared pane to
+widen beyond the Inspector's earlier420px cap. Remove the workspace terminal
+button's competing bottom-dock override. Keep the renderer's260px minimum height.
+Update the in-place native macro for the same layout, refusing to replace a
+missing session; it does not reload modules or end/restart jobs. Apply the
+previously pending CR submission-signal binding while preserving the live turn.
+
+**PASS (native API/live Terra):** Execute the macro through the native Macro UI.
+Receipt native-right-layout.json: right_docked=true, floating=false,680x925px,
+39rows x80columns, shell33121 unchanged and foreground33175 unchanged. CUA sees
+a large readable Terminal on the right with the model visible at left; existing
+Codex remains Working. No terminal message, interruption, model/pose change or
+console closure performed by this task. CR binding is installed; an end-to-end
+new Send line submission is deliberately not attempted during the active turn.
+The preceding locked-desktop obstacle is resolved by the now-unlocked session.
+
+**PASS (static):** focused Ruff and macro Python3.10 grammar/compilation checks.
+No new unit tests for this reversible UI layout change. docs/terminal.md updated
+with the user's preferred right-side layout. Leave Terminal selected/focused and
+the same conversation running. Next eligible action is continuing edits in that
+terminal; no numbered playbook prompt follows42.
+
+
+## 2026-11-19 — MECHANISM03: reduced metal and visible printed bearings
+
+**PASS (requested digital change):** User approves the proposed reduction from25
+to12metal pieces and asks for visible bearings. A displayed optional choice
+distinguishes printed collars from added metal ball bearings; no selection is
+received. After displaying the choice again on request and allowing time to
+reply, proceed with the stated printed-collar default, consistent with fewer
+metal parts. These are actual printed plain-bearing sleeves/thrust collars,
+never represented as rolling-element bearings.
+
+Terra binds the actual weekly app by bundle path (the stable app shares its
+bundle ID). Native saveCopy preserves the live v2 document before changing the
+view: evidence/live-before.FCStd, ZIP valid; original path/Modified=true retained.
+Exact BRep comparison of all42live components with v2 source passes, so no
+unrecorded native geometry edits are discarded. Original document stays open.
+No host/terminal restart, extra heavy host, global preference change or other
+application termination is performed.
+
+Revision3 is saved separately under
+projects/coursework-variant1/print-kit-v2/low-metal-v3. All original revision2
+top-level files remain intact. It contains38assembly pieces:26printed and12metal
+(six M4 screws, six regular M4 nuts). Replace nine metal washers with three
+printed lower washers plus six13.6mm-OD stepped teal bearing collars. The1mm nut
+seat, original sleeves/clearances and screw engagement remain unchanged. Replace
+the four M3 end-stop pieces with a single printed dovetail sliding stop with
+two side-release hooks. Keep fixed D, rigid50deg open V and source kinematics.
+The two latch arms share the inverted print bed face; a dedicated small track/
+catch coupon permits fit/retention checks without a full base print.
+
+**PASS (actual native GUI-thread geometry/export):** Final prepare11.451s;
+host cumulative sampled peak RSS474890240B (not isolated task peak). All print
+solids valid/closed/single/positive-volume.72poses at5deg,561exact BRep overlap
+checks find none>1e-5mm3.101slider insertion samples,53pressed-stop slide samples
+and21launch-pocket top-drop samples pass. Rigid lifting/withdrawal intersect the
+retention features as intended. Linear1.2mm pressed-arm envelope is geometric,
+not an elastic/force/fatigue analysis. All15independent3MF designs pass actual
+file parse/closed/manifold/orientation/bed checks;15STEP counterparts export.
+Both native documents close/reopen in the SAME running host with unchanged
+geometry/placements. Fresh-process reopening is explicitly UNRUN to preserve
+the FreeCAD-owned PTY; mesh self-intersection and continuous sweep remain unrun.
+
+**PASS (native modern UI/API):**38components; six actual2.4mm-high teal printed
+collars. Linked0/90/180/270angles, slider, fixedD/rigidV transform mapping,
+Explode/Reassemble, Reset and unchanged saved placements pass. UI4.879s, host
+cumulative peak RSS488718336B. Terra visually observes modern UI,38components,
+six raised teal collars and two latch arms. Latch engagement is not measured by
+the visual observation. Native viewport PNGs are labelled renders, not CUA
+screenshots. Source updates are limited to the versioned generator, bearing/
+explode presentation and normal coursework launch target. Existing v2 generator
+calls remain reproducible through low_metal=False; v3 is an explicit opt-in.
+
+**PASS (portable/static):**5domain tests and7workspace tests. Ruff and Python3.10
+grammar checks pass for changed/staged code. The previous538-test suite is not
+claimed rerun. English/Armenian v3 guides,15mesh/STEP pairs, native assembly/
+print library, previews, manifest and adjacent Open-3D macro are provided.
+Evidence is kept with the kit and indexed in docs/evidence/mechanism03.
+
+**PENDING (physical):** printing, measured fits, actual fastener envelopes,
+collar/washer creep or wear, latch elastic response, release/retention force,
+fatigue and loaded operation. Digital clearance is not physical validation.
+No purchase, printing, upload, publication, commit or push. Earlier external UNI
+v2 delivery is intentionally unchanged. No numbered prompt follows42; next
+eligible check is the fit coupons if the user chooses to print.
+
+
+**PASS (MECHANISM03 installed-source follow-up):** Native canonical source hashes and production controller rebind pass in1.490s; original unsaved v2 remains intact. Focused12tests rerun after installation pass; Ruff/grammar and delivery checksums pass. Terra sees Animate→Pause→Animate and actual mechanism movement. The user appears to resume animation; stop CUA on app-change rejection and preserve that user state. Exact live angle and live Reset remain unverified, distinct from passed native API reset. No additional host/terminal action.
+
+
+## 2026-11-19 — WORKSPACE_CLEANUP01: examine, organize and remove unused files
+
+**PASS (requested filesystem cleanup):** Inspected working rules, product scope,
+environment, current progress/decisions, existing Git changes, the full directory
+inventory, executable path references, retained artifacts, installed replacements,
+open files and mounted images. Existing code and project changes were preserved.
+The user explicitly requested examination, organization and deletion of unused
+workspace files.
+
+Removed **11,259 files and 144 obsolete SDK symlinks**, totaling **2,212,405,438
+logical bytes (2.21 GB / 2.06 GiB)** across 43 explicitly selected groups. This
+counts deleted file lengths; APFS physical space reclamation was not measured.
+Deleted items are installed application/dependency download archives, completed
+terminal compiler output/build-only Qt SDK, the superseded terminal wheel spike,
+project bytecode, Ruff/font caches and local Finder metadata. Original upstream
+source payloads, including their packaged metadata, remain intact.
+
+Only ignored paths were selected. None were tracked or open, and no selected
+installer was mounted. File hashes, modes and modification times were checked
+again immediately before deletion. A compressed per-file SHA-256/symlink-target
+ledger was written before removing bytes; group receipts identify the retained
+installed replacements. The terminal library remains in .deps and resolves Qt
+from the installed host, with no runtime dependency on the deleted SDK.
+
+**PASS (organization/document checks):** Add docs/workspace.md, projects/README.md
+and projects/coursework-variant1/README.md, linked from the main README. These
+identify application code/checks, project models, current low-metal-v3 coursework,
+older revisions, example results, releases and local runtime/history directories.
+Existing paths remain stable for launchers, manifests and evidence readers.
+All 95 checked local links resolve. The normal coursework launcher still targets
+v3; the retained terminal library matches its installation manifest. Both native
+files and all three exports required by check_final_release remain present.
+
+**PASS (preservation):** The initial comparison of 34,862 retained file/symlink
+records against the pre-cleanup snapshot passed exactly, using content hashes/
+targets, modes and modification times. A later comparison finds a concurrent
+terminal_panel.py edit (mtime10:50:31UTC); leave the current source intact and
+record both hashes rather than overwriting it or claiming exact equality.
+All 34,862 files remain present; the other 34,861 records are unchanged.
+Deliberate documentation edits, .git, active .aeroworkbench state and managed
+Python environments are outside that snapshot; none of those runtime/environment
+directories was a deletion target. All CAD
+models/revisions, unique generated reports, numerical results, failed acceptance
+runs, backups and quarantined vendor caches remain. tmp/prompt42 is retained
+because current acceptance code still consumes it. Unique output/ deliverables
+and all installed .deps runtimes/source are retained too.
+
+**PASS (portable checks after sandbox retry):** The initial sandboxed run executed
+538 tests but reported 12 permission errors for process enumeration/private socket
+operations. Preserve that failed-attempt receipt. The approved outside-sandbox
+rerun passes all **538 tests in 44.514s**, exit 0. This includes synthetic process/
+protocol integrations and saved-fixture replay, not live native CAD acceptance.
+This cleanup changed no application implementation. Focused diff whitespace and documentation
+navigation checks pass.
+
+During verification, 188 regenerable cache files reappeared. Their process of
+origin is not inferred; clear them again with a separate hash ledger, deleting
+another2,535,333bytes. Keep the intermediate failed snapshot check as history;
+the final receipt separates the retained concurrent edit from missing files.
+
+**PASS (read-only running-session observation):** lsof still finds the original
+FreeCAD PID33019 mapping the retained terminal library and Codex PID33175 in the
+same print-kit-v2 working directory. No app restart, terminal input, CAD mutation,
+solver job, external file move, commit/push, purchase, upload or manufacturing.
+No new native UI or physical-validation claim follows.
+
+Changed files: main README navigation; the three new workspace/project indexes;
+this progress entry and the decisions entry; and cleanup, preservation, navigation
+and test receipts plus deletion ledger under docs/evidence/workspace-cleanup01.
+All pre-existing changes remain. See that folder's README for the evidence index.
+No numbered prompt follows42; next eligible work is the user's next task.
+
+
+## 2026-11-19 — PROJECT_TERMINALS01: separate project terminals and Codex chats
+
+**PASS (implementation and in-place installation):** User requests a terminal with
+Codex chat for each project. Add a FreeCAD adapter manager keyed by open document
+identity, lazy terminal/Codex startup and automatic routing when the active model
+changes. Duplicate document labels stay independent; Save As/rename updates context
+without moving the running shell or replacing its chat. Panels retain the preferred
+large right-side layout. Background terminals and workbench switches preserve jobs,
+scrollback and drafts. Close/End affects only the corresponding PTY; app exit ends
+the application's owned sessions. Private context files identify the model/path/
+units and explicitly require live binding/revision checks before CAD edits.
+
+Adopt the existing terminal in process; preserve its widget, shell and foreground
+Codex conversation. The Codex chat button focuses a running session without sending
+input to it. A new session uses ordinary CLI authentication/configuration/policy,
+the project directory and a context prompt; startup waits for normal memory pressure.
+No app restart, other-application closure, CAD mutation or policy bypass occurs.
+Automatic cross-restart/reopened-document chat resumption is outside this bounded
+change; ordinary Codex history remains available.
+
+**PASS (actual native GUI-thread/PTY check):** A separate synthetic project context
+starts a real shell PID 39202, produces its marker, and routes back to the original
+panel automatically. Original shell 33121/foreground 33175 remain unchanged. Only
+the fixture is stopped. Terra observes the project-labelled terminal, Codex chat
+button and existing conversation/reply. A second live Codex model turn is **UNRUN**;
+the fixture is a shell and does not establish a second model conversation. A later
+read-only process check still finds original host 33019, shell 33121 and Codex 33175.
+
+**PASS (portable/static):** All **541 tests pass in 46.140 s**, including three new
+document identity, Save As and shell quoting tests. These include synthetic and
+replayed process/solver checks, not new physical/native solver acceptance. Focused
+Ruff and format checks pass; all five task code/macro files parse as Python 3.10.
+Installed `codex-cli 0.170.0 --help` confirms `--cd`, `--no-daemon` and
+`--no-alt-screen`. Native execution verifies the already-installed Qt/PySide 6.11.3
+signals/dock/timer/PTY methods; no extra Qt runtime or app-server API is introduced.
+
+Changed files: new project_terminals.py adapter, terminal_panel.py routing/lifecycle,
+workspace.py Terminal entry point, enable_project_terminals.FCMacro, three focused
+tests, docs/terminal.md and these records. Evidence:
+[PROJECT_TERMINALS01](evidence/project-terminals01/README.md). Existing unrelated
+changes and the user's conversation are preserved. No numbered prompt follows 42;
+next eligible work is the user's next task.
+
+
+## 2026-11-19 — PRINT_COMPANY01: package Variant1 for a printing company
+
+**PASS (local supplier handoff):** User intends to obtain printed parts and assemble
+them personally. Package the latest low-metal revision 3, preserving all source CAD,
+earlier revisions and UNI deliveries. Supply 15 individual designs in STL/3MF/STEP
+alternatives, a CSV order list, separate metal-hardware list, blank measurement
+sheet, quote-request message, English/Armenian assembly references and a three-page
+print/assembly PDF. No CAD worker, geometry edit or host restart is needed.
+
+One kit uses **26 printed assembly pieces and 12 metal items** (six M4 screws and
+six nuts), plus three fit coupons. Stage A contains nine pieces: three coupons and
+six actual assembly samples. Stage B adds the remaining 20 only after customer fit
+approval; accepted samples are reused. Final shipment is 29 printed pieces, not a
+second full set. The quote request specifies unassembled labelled bags, PETG FDM,
+millimetres/100% scale, supplied bed orientations, separately quoted hardware and
+shipping, and no printing until the customer accepts the quote. Physical fits,
+latch performance, creep/wear and loaded operation remain **PENDING**.
+
+**PASS (actual file/mesh checks):** All 15 source 3MF and 15 STEP hashes match the v3
+manifest; STEP units are millimetres. Binary STL preserves source triangles. All 15
+STLs independently parse as closed/manifold/oriented single components with equal
+facet counts, maximum bound difference <1e-4 mm and volume agreement rel_tol 1e-5.
+Mesh self-intersection analysis is **UNRUN**. Quantities, all 45 delivered format
+hashes and relative guide links pass. The 57-file ZIP passes CRC, safe member paths
+and byte/hash comparison against every packaged file. Scripts/macros, native CAD
+documents/backups and private home paths are excluded from the supplier handoff.
+
+**PASS (PDF and delivery checks):** ReportLab 5.1.0 creates three A4 pages in an
+isolated task venv. pypdf 7.1.1 checks page/text content; Poppler renders all pages,
+and all three are visually inspected: legible tables/assembly image, no observed
+clipping. PDF content covers quantities/stages, process/nominal fit checks, metal
+BOM, assembly order, F's omitted lower washer and the 26 mm squeeze-release latch.
+Primary material/process sources are linked beside their limited guidance.
+
+ZIP: projects/coursework-variant1/Variant1-PRINT-COMPANY-v3.zip, **457,428 bytes**,
+SHA256 **6b952d1a87902bf2c4c0f995f9fd6f4697074e10b84a7684f3416820fe98a2cd**.
+A byte-identical copy is on Desktop. SHA256SUMS.txt indexes the 56 payload files; the archive also contains the checksum list.
+The PDF is also at output/pdf/Variant1-Print-and-Assembly-Brief.pdf.
+
+Changed files: scripts/build_print_company_package.py; local print-company-v3
+folder/ZIP/delivery receipt and PDF; project README; this progress/decisions record;
+[PRINT_COMPANY01 evidence](evidence/print-company01/README.md). Focused Ruff/format
+and Python 3.10 grammar checks pass. Prior native geometry evidence is retained,
+not rerun or promoted to a physical pass. No recipient/destination is specified:
+**nothing is uploaded/sent, purchased or ordered**. No numbered prompt follows 42;
+next eligible physical check is the staged fit samples after a quote is accepted.
+
+
+## 2026-11-19 — DESK_ENGINE01: printable electric desk engine, intake and wiring
+
+**Status: BLOCKED for live CAD construction/new addon exports; design preview and
+portable software checks PASS.** The user requests an engine to print in separate
+parts,assemble and display on a desk,with visible intake,lights and electrical
+connections. Reuse the existing240mm-fan/404.101mm-body modular engine as the
+bounded starting design. Preserve its original native/3MF files and every other
+open project's work. No numbered playbook prompt follows42.
+
+**PASS (actual read-only native API and live Terra observation):** FreeCAD
+27.1.0dev/e140bd89,the exact document AeroWorkbenchProject and terminal
+UUIDa484548b-c0d7-4a9e-9f14-538cd35f808a are confirmed. The document is unsaved
+and contains only AeroProject metadata. Installed mergeProject/saveCopy
+signatures were captured before implementing their use. The local command
+bridge discovery file is absent; no supported bridge CAD mutation was claimed.
+
+**Implemented,acceptance PENDING:** a GUI-thread/serialized/transactional
+installer restricted to that exact empty target and source SHA256. It preserves
+an empty native copy before importing the unchanged kit,and is intended to keep
+the same document/chat through Save As. It adds four stationary twin-LED towers,
+a blank-lid electronics box,purchased motor/controller/board envelopes and
+illustrative cable routes. Three new print designs/six pieces have builder/export
+code; **no addon geometry or3MF has actually been produced**. Model/mesh/native
+reopen,clearance and installed-control checks remain UNRUN. This is a product
+development installer,not an added general MCP geometry capability.
+
+**PASS (design/artifact checks):**12V reference architecture,independent main/
+motor/light switches,Cytron manual speed/run harnesses,eight separately resistor-
+limited LEDs,full electrical netlist,primary component references,stationary light
+layout,part-by-part guide and SVG diagrams. Use four blue inlet/four yellow core
+LEDs,each1.5kohm/0.25W. Independent worst-case Ohm's-law checks give8.842mA/branch
+and0.1115W/resistor at12.6V/5%low resistance. These are calculations,not measured
+illumination or thermal/electrical-system performance. Pololu3255and the existing
+2:1belt give a nominal28.5RPM assumption;the HP spool remains unpowered. Actual
+speed/air intake have not been measured;the60RPM constraint is not a verified
+shutdown function.
+
+**PASS (actual native Qt preview + separate Terra UI observation):** user sees a
+small two-tab design viewer over the same project: Intake and lighting,and
+Electrical connections. Both SVG diagrams rendered;label crossings and initial
+scroll position were corrected and visually rechecked. A stale,already-deleted
+QDialog caused one failed reopen;the failure is preserved and the corrected
+reopen passes. Leave the preview on Intake and lighting. This is explicitly an
+illustration,not a live CAD render,CFD result or hardware control. No geometry,
+terminal input,document switch,host restart or additional conversation was used.
+Temporary native CUA outages recovered;they are no longer the blocker.
+
+**PASS (focused portable/static):**13tests:3electrical boundary/netlist tests,
+2wrong-project/changed-document guard and kind tests,7workspace tests and1import
+boundary test. Ruff lint/format and Python3.10grammar checks pass. SVG XML,
+netlist/module consistency and local guide links pass. Source hashes and full
+results are in projects/desk-engine/evidence/software-checks.json. The earlier
+538-test suite and original native engine acceptance are not claimed rerun.
+
+**BLOCKED (actual resource admission):** the initial sandbox cannot read macOS
+pressure;preserve that failure. The approved outside-sandbox check then refuses
+native work. Later explicit readings,including the final check,report pressure2
+(warning);the existing gate requires1(normal). It stops before importing FreeCAD
+or constructing any addon. Keep the1GiB/120s/one-heavy-worker policy. Do not
+weaken the gate or close the user's applications. Physical printing,actual
+printer/LED/switch/fastener fits,shaft retention/guarding,balance,electrical
+assembly/temperature/stall/transients,RPM and airflow remain PENDING.
+
+Changed by this task: projects/desk-engine guide/netlist/SVGs/evidence;projects
+index;new domain engine_electrical,FreeCAD desk_engine/electrical_panel modules;
+small workspace/document-kind integration;addon checker;twofocused test modules;
+and these progress/decision entries. Task macros and attempts remain under
+tmp/desk-engine01. All pre-existing and concurrent project changes are preserved.
+No purchase,upload,publication,printer start,commit or push.
+
+Next eligible work:resume DESK_ENGINE01native acceptance after observed pressure1;
+first validate addon geometry/exports,then install only if the exact original
+empty target still matches. If the user changed it,reinspect without redirecting
+the chat to another document. No new numbered prompt is eligible after42.
+
+
+### DESK_ENGINE01 retry — 2026-11-19
+
+User asks to try again. **BLOCKED (actual resource admission):** the approved
+outside-sandbox native-addon retry again reports macOS pressure2(warning),
+requiring1(normal). It stops before importing FreeCAD or creating geometry.
+Preserve the previous native attempt with a timestamped copy and record this
+retry in projects/desk-engine/evidence/retry-01.json. No geometry or new native/
+3MF output was generated. No gate was weakened and no application was closed.
+
+**PASS (separate live Terra observation):** after the user changes app and the
+preview is already closed, refreshed native state shows AeroWorkbenchProject,
+0components,and Terminal · AeroWorkbenchProject selected. A rejected preview
+close click is not claimed as an executed close. No installer,terminal input,
+project switch or host restart. The earlier13portable test results remain
+historical;code was unchanged and those checks were not repeated.
+
+Changed files: retry/attempt receipts,desk-engine guide/evidence index and these
+records. No new design decision;all previous choices and restrictions stand.
+Next eligible work is this same task's native acceptance at observed normal
+pressure1,after rechecking the exact project binding. No numbered prompt follows42.
+
+
+## 2026-11-20/21 — PRIVATE_JET01: separate-part private jet turbofan teaching kit
+
+**PASS (digital kit and local supplier delivery); BLOCKED (live loading); physical
+fit PENDING.** The user requests a private jet rotor engine for student assembly,
+separate details rather than a fused engine, and a sendable exact-quantity print
+file. Work is restricted to AeroWorkbenchProject1 / terminal
+262586b5-cca1-45ac-83e8-d21ad9dbdf25. Actual native read-only API inspection confirms
+that unsaved document, its original project/revision IDs and sole AeroProject
+metadata object. Separate Terra UI observation confirms its zero components and
+running project terminal. Other open designs and prior changes are preserved.
+
+Choose an original hand-turned FJ44-1A-inspired business-jet architecture: one fan,
+one axial booster, one centrifugal impeller, folded annular combustor, one HPT
+and two LPT rows, with concentric independent spools. Nominal length330mm,
+fan160mm and maximum case-lug span208mm. EASA IM.E.016 issue13 section III.2 is
+the stage source; Smithsonian documents integrated production fan/compressor
+construction. Detachable fan/booster blades are explicitly teaching adaptations,
+not production architecture claims. All profiles/counts/fittings/dimensions are
+original kit choices. No operational engine or powered/fuel/air/thermal system.
+
+**PASS (actual isolated native console, native-10):** installed FreeCAD27.1.0dev/
+Python3.13.18/Qt6.11.3 arm64 builds **44 unique valid closed positive-volume solids**
+and **128 separate assembly objects**. These include64 individual axial blades,
+5discs,10retainers, a separate integral centrifugal impeller, three shaft pieces,
+collars, spinner, eight casing halves, removable stationary/bearing half-rings,
+combustor halves, a slinger teaching ring and two cradles. Five additional fit
+coupons yield **133 printed pieces**. The root compound is only a display owner;
+the physical parts and print files remain distinct, unfused components.
+
+All **44STL +44 3MF** files independently parse as one outward, consistently
+oriented, closed manifold component, with no duplicate/degenerate facets. Native
+bed envelopes fit the assumed220x220x250mm machine. Bounds difference is checked
+against.16mm; mesh/native volume against1% (actual maximum.590801%). The installed
+six-significant-digit3MF writer collapsed numerical seam edges; canonicalizing
+mesh vertices on a.001mm grid and removing only collapsed facets passes the same
+strict topology checks in both formats. General mesh self-intersection analysis
+is UNRUN. Millimetres/100% scale and one-piece-per-file quantities are explicit.
+
+Five exact prototype interface proofs report zero hub/blade, adjacent blade,
+retainer/blade and outside-two-pitch-sector volumes. Rotational repeats use these
+proofs, with bolt holes below the blade-root region. AABB and construction-derived
+radial bounds exclude separated material; **97 remaining exact CSG common checks**
+find zero printed-part solid intersections. This is nominal assembly evidence,
+not a continuous motion, screw/head clearance, strength or physical fit test.
+Both44-part and128-part native models save/reopen with valid component solids
+**in the same isolated console process**. Fresh-process reopen tooling exists but
+is UNRUN at the later warning pressure; it is not promoted to PASS.
+
+Actual native-10 outer monitor/native phase33.632/33.380s, maximum sampled
+RSS421,904,384B, pressure1 throughout; owned worker and group freshly absent.
+Use the existing private config/bytecode bootstrap and sampled1GiB/120s monitor,
+plus the single-heavy-worker lease. No resource criterion is relaxed. Prior
+failures are retained: native-01 admission warning2; direct bundled-Python exit139
+without native receipt (corrected to initialized freecadcmd, with a final direct-
+import guard); native-03/04 optional STEP volume difference.002938mm3/1.769ppm;
+native-05/06 seam degeneracy; native-07/08 timeout with owned cleanup; native-09
+finds two18.410mm3 stator/case-lug intersections. Recutting seating grooves after
+lug fusion removes those collisions in native-10. STEP is excluded from delivery,
+with its failed accuracy check intact; no STEP tolerance was weakened.
+
+**PASS (local delivery/PDF):** Private-Jet-Trainer-PRINT-KIT-v1.zip contains96files:
+88individual STL/3MF alternatives, exact full/A/B quantity lists, seven-page PDF,
+assembly/hardware/measurement instructions, manifest and checksums. StageA has
+7pieces: five coupons plus actual LP-front/HP shaft samples; StageB has126remaining
+pieces and reuses accepted shafts. Final printed assembly128 + tests5. Purchase
+separately **57screws +57 M3 nuts =114 metal items**, with exact lengths/counts.
+Supplier ships labelled separate parts without glue or preassembly. PETG/.4nozzle/
+.2layer/220x220x250mm are explicit unmeasured starting assumptions. Full production
+follows sample-fit approval. Archive CRC/safe paths and all byte/hash comparisons
+pass. No app code, native backups or private home paths are in the supplier pack.
+
+ZIP2,273,366B, SHA256
+417b1cc239e63f836fceffb49499afc5c58703af30681e6c7a6311b810278ed9.
+The PDF is output/pdf/Private-Jet-Trainer-Print-and-Assembly.pdf; all seven final
+Poppler page PNGs are visually inspected with no observed clipping/overlap.
+pypdf7.1.1 verifies page/text/44part IDs; ReportLab5.1.0 generated it. Earlier
+DESIGN-DRAFT and failed attempts remain historical, clearly superseded. Accepted
+assembly and unique-parts FCStd copies are under projects/private-jet-trainer/model.
+
+**BLOCKED (actual exact-target GUI installation):** Terra runs the reviewed
+installer macro once in the existing host. It checks the exact terminal/document/
+empty revision, then refuses at _reference_budget with “Free memory before
+rebuilding the engine model” (observed warning2). It stops before backup/merge,
+so no geometry is installed into the user's live document. Terra separately
+observes the same empty project, running terminal and conversation afterward.
+Preservation/merge/SaveAs/GUI controls and native viewport acceptance are PENDING.
+No app restart, project switch, terminal input or another target is used.
+
+**PASS (focused portable/static):**19tests:7new definition/binding/kind tests
+(including explicitly synthetic guards),5existing geometry-domain tests and
+7workspace tests. Ruff lint/format passes for8Python files;10Python/macro files
+parse as Python3.10. Existing unrelated changes remain. Current source receipts
+and actual native acceptance hashes are recorded separately; later launch-guard/
+formatting edits do not change the accepted native artifact. The full historical
+541-test suite is not claimed rerun.
+
+Changed files: new domain/FreeCAD private_jet_kit modules; three build/guide/delivery
+scripts and monitored launcher; small workspace document-kind predicate; focused
+tests and console macro; project models/print-company-v1/PDF/ZIP/evidence/index;
+and these project records. Evidence starts at
+projects/private-jet-trainer/README.txt and evidence/software-checks.json,
+native-10/{result,create-monitor}.json, delivery.json and install-result.json.
+
+Physical printing, measured dovetail/shaft/nut/screw fits, assembly, independent
+hand rotation, retention, wear and structural strength remain PENDING. No upload,
+supplier message, purchase, publication, printer start, commit or push. No numbered
+prompt follows42. Next eligible work is this same project's live installation and
+optional fresh-process reopen at observed normal1, followed by staged physical
+fit samples after the user's manufacturing arrangements.
+
+
+### PRIVATE_JET01 final live-loading attempts — 2026-11-21
+
+Digital delivery above remains PASS. A second actual GUI installer attempt again
+stops at the unchanged resource gate before backup/merge; receipt is preserved as
+install-attempt-02.json alongside01. To avoid the delay between an external normal
+reading and GUI macro execution, Terra runs a bounded GUI-thread QTimer admission
+macro. It samples actual pressure every500ms for at most30s, rechecks the exact
+blank target, and would call the unchanged installer only at normal1. All61actual
+samples across30.287s report warning2, so it stops **BLOCKED without calling the
+installer**. It never treats elapsed time as admission. See deferred-install.json.
+
+Separate final Terra observation confirms AeroWorkbenchProject1 is still unsaved,
+empty/0components with its running named terminal and conversation. No geometry,
+SaveAs or document switch occurred in that live host. The accepted native CAD and
+96-file supplier ZIP remain saved and unchanged. The deferred macro also passes
+Python3.10 grammar parsing. No more resource retries occur in this task. No prompt
+follows42; next eligible work is the same target's live loading/fresh-process check
+at normal1, and separately the seven physical fit samples. No supplier contact,
+upload, purchase or manufacturing command was made.
+
+
+### PRIVATE_JET01 screenshot follow-up — 2026-11-21
+
+User shares the terminal completion screenshot. **PASS (read-only artifact check):**
+the accepted assembly and saved native copy remain byte-identical, SHA256
+f2165fb8fd4e1ad3dd0ce06072fd1471467c760c585ac1f7fb6a7ed1dfd3f49a.
+The supplier ZIP still matches delivery.json SHA256
+417b1cc239e63f836fceffb49499afc5c58703af30681e6c7a6311b810278ed9.
+Native CAD and supplier ZIP CRC checks pass. The order explicitly distinguishes
+five additional coupons from seven first-stage pieces: the latter also include
+two actual shafts, reused in the final 128-piece assembly.
+
+**BLOCKED (new actual same-project GUI admission retry):** one external sysctl
+reading reports normal1, then warning2 before native execution. Terra confirms
+the exact weekly host has AeroWorkbenchProject1 selected, unsaved, 0 components,
+with its running terminal and prior conversation. A fresh bounded GUI-thread
+retry pins the accepted artifact hash, retains the existing identity/resource
+guards, and would verify original document/metadata/PTY preservation if admitted.
+All 60 GUI samples through 30.100s report warning2. The installer is never called;
+no backup, merge, Save As, geometry mutation or project switch occurs. The two
+prospective installer output paths are still absent. Existing refusal evidence
+is preserved rather than overwritten. No further retry is made in this follow-up.
+
+**PASS (separate native UI observation/static):** Terra executes the retry macro
+exactly once and observes the same empty project/chat afterward. The macro parses
+as Python3.10. No application implementation changes or new solver tests; earlier
+19-test/geometry results remain historical. Changed files are the retry macro,
+evidence/resume-from-screenshot.json, preserved refusal, screenshot-followup.json,
+README status addendum and these records. Saved CAD, supplier package and PDF are
+unchanged. No application closure/restart, terminal input, gate change, upload,
+purchase or manufacturing. Physical fit remains PENDING. No prompt follows42;
+next eligible action is the same project's live installation at actual normal1.
+
+
+### PRIVATE_JET01 assembled project and animation — 2026-11-21
+
+**PASS (actual same-project GUI installation):** user explicitly requests the
+assembled engine, built from separate details, inside its project file. A fresh
+guarded retry samples normal1 and calls the unchanged installer. Blank saveCopy,
+transactional merge and SaveAs succeed in the original AeroWorkbenchProject1,
+terminal262586b5-cca1-45ac-83e8-d21ad9dbdf25. Save to
+projects/private-jet-trainer/model/Private-Jet-Trainer-assembly.FCStd. All128 parts
+are separate native objects and navigator leaves. Original project JSON,
+document identity, shell48769 and Codex48823 are preserved. Host sampled RSS
+242647040→895991808B, lifetime sampled peak914358272B; physical footprint
+732202808→1353025816B; pressure1 before/after. The console worker's1GiB monitor is
+not misrepresented as a GUI physical-footprint cap. No extra host or geometry
+builder is launched.
+
+**PASS (native controls/CUA):** separate closed positive-volume single solids,
+selection/isolation,128 transient explode nodes, Reassemble and unchanged physical
+shapes/placements/visibility pass. Terra observes the assembled cutaway,128 parts,
+expanded Fan/individual blades and preserved chat. Saved-file ZIP/XML inspection
+finds128 Part::Feature objects and128 PhysicalParts links; original blank backup
+has only AeroProject. Initial inspection incorrectly counted XML dependency
+descriptors as objects; corrected typed-Object parsing passes, with no CAD defect.
+
+Initial workspace refresh wrongly assumed every PrintableEngine had the older
+belt-kit manifest. Fix capability binding without creating fake metadata, then
+implement the explicitly requested private-kit animation. New host-independent
+private_jet_motion defines74 LP,22 HP and32 stationary parts from exact registered
+IDs. LP drives fan/booster/LPT1/LPT2; HP drives impeller/slinger/HPT. No motor or
+belt ratio is applied. Airflow controls remain unavailable for this geometry.
+Update only existing live class methods, preserving widgets, proxy identity and
+the terminal. No restart is needed.
+
+**PASS (actual native animation/API):** two shared Coin transforms/96 moving
+attachments, exact transform matrices, independent LP/HP turns, fixed-case
+handling and detached single-part X/Y/Z rotation pass. Actual Qt timer advances
+LP21.812deg in0.714s at pressure1. Pause, Reset, Explode/Reassemble interlock and
+save-during-preview preserve CAD shapes/placements and the original metadata/PTY.
+Terra separately sees6RPM movement with changing angle, Pause and Reset to0deg.
+Leave the model assembled with Motion controls ready. Animation is visual
+kinematics; no force, gas dynamics or collision-sweep simulation is implied.
+
+**PASS (focused portable/static):**8 private-kit,3 new private-motion,5 existing
+engine-motion,7 workspace and3 exploded-layout checks (26 total). Host-independent
+motion import, Ruff lint/format and Python3.10 grammar pass. These tests include
+synthetic bindings and do not replace native evidence. The full suite is not
+claimed rerun. Accepted native source and supplier ZIP hashes remain unchanged.
+Fresh-process reopening and physical fit remain UNRUN/PENDING respectively.
+
+Changed files: new domain/private_jet_motion.py; engine_motion/motion_panel/
+airflow_panel adapters; focused tests; three task macros; populated model/blank
+backup and evidence/{assemble-in-project,assembled-project-ui,assembled-project-
+files,animation-native}.json; project guide/index and these records. Earlier
+failed/blocked receipts remain. No app closure, terminal input, upload, purchase,
+printer command, commit or push. No numbered prompt follows42.
+
+### INSTITUTE_AXIAL02 — 2026-11-21, authorized next revision
+
+**PENDING (new design/native acceptance):** user finds revision1 too basic for an
+aviation institute and requests realistic engine contours, narrowing compression
+and expanding turbine passages. User explicitly selects “Multi-stage axial
+teaching engine (recommended)” over the existing FJ44-style centrifugal core.
+Preserve the working revision1 and its print package. Build an original labelled
+axial teaching revision; do not call its new stage architecture an FJ44 replica.
+Retain printable individual components, same-project presentation, independent
+spool/single-part animation, and visible qualified gas-path teaching cues. Primary
+FAA/NASA/UK propulsion references are being checked. No new geometry, print
+acceptance or flow-solver result is claimed yet.
+
+### INSTITUTE_AXIAL02 — digital model and project installation, 2026-11-21
+
+**PASS (native geometry/fresh-process reopening):** build the user-selected axial
+teaching revision with434 physical pieces,252 individual rotor blades and99
+unique printable designs including4 coupons. One fan,4 LPC,9 HPC,1 HPT and4 LPT
+rows form a contracting compressor annulus and expanding turbine annulus. Add4
+CoreNozzle quarters to form the final converging outer tailpipe beyond the exhaust
+cone spokes. Reuse430 immutable CFM56-5B part shapes and original rigid placements;
+exclude the3 motor-only parts. Rename the former driven pulley as an LP handwheel
+without changing its PrintPart identity or geometry. This original CFM56-style
+architecture is not represented as FJ44/OEM production geometry.
+
+Native-06 construction passes, including16 exact added-nozzle interface common
+checks (no volume above1e-5mm3). Native-07 independently reopens the saved file in
+a fresh process:434 single valid closed positive-volume solids,430 reused shapes
+matching original volumes/world vertices/bounds,4 valid new nozzle pieces. Largest
+source vertex delta1.769e-13mm, bound delta1.137e-13mm. Accepted native SHA256:
+936ee4809aabbc111c4ee74f3312833852f755cd4626317bf50b5ff0705c1a4d.
+Both the original accepted source and public model copy retain this hash.
+Native create/reopen run one worker at a time at actual normal1, with unchanged
+120s/1GiB sampled-memory policy; outer elapsed8.532s/13.045s and peak sampled RSS
+318078976B/519454720B. Owned processes/groups are absent afterward. FreeCAD27.1.0,
+Python3.13.18,Qt6.11.3,arm64 observed. Native-01 has a wrapper FAIL for missing pid
+metadata despite its inner reconstruction PASS; corrected later. Native-02..05
+are superseded430-part iterations, retained as historical evidence.
+
+Use an InstituteEngineProxy organizer without an aggregate Shape;434 real leaves
+remain selectable while avoiding duplicate whole-engine tessellation. This is a
+FreeCAD adapter optimization, not a change to independent domain/command contracts.
+Exact annulus areas exclude blade blockage. Compressor exit/inlet0.338 and turbine
+exit/inlet1.883 are geometric area ratios, not pressure ratios. FAA/AP3456/NASA
+primary references inform qualified teaching labels. No CFD or pressure, massflow,
+force, performance or physical-operation result is invented.
+
+**PASS (actual same-project installation/native UI):** after the user unlocks the
+Mac, install the pinned accepted source at actual native normal1, preserving the
+existing original document/project JSON, terminal UUID and shell48769/Codex48823.
+Create model/Private-Jet-v1-before-institute.FCStd with saveCopy, then transactionally
+replace only owned revision1 engine objects and SaveAs model/Axial-Institute-
+assembly.FCStd. Existing v1 files/package and other projects/apps are preserved.
+Native receipt confirms434 leaves and19 anatomy rows. GUI sampled RSS270778368→
+815644672B, physical footprint915998664→1406847208B,pressure1 before/after. The
+console worker's1GiB sampled-memory cap is not a GUI footprint claim. Terra sees
+actual axial cutaway,1 assembly ·434parts, fan leaves and new anatomy plot/table.
+Fix initially poor dark-appearance table contrast with explicit table/header/
+selection colours; Terra separately confirms legibility. No restart/chat input.
+
+**PASS (portable/synthetic/static):**35 focused tests across institute anatomy,
+private kit/motion, engine motion, workspace, exploded layout and airflow. Ruff
+lint on changed institute/motion/flow/workspace sources and formatting on7 new
+institute scripts/sources/tests pass. Python3.10 grammar passes for17 source/macro
+files. These are portable/synthetic checks, distinct from the native receipts;
+the full suite is not claimed rerun.
+
+**PASS (local delivery):**99 independently checked STL/3MF design pairs,434assembly
+pieces plus4coupons =438shipped. StageA24pieces includes20 reusable production
+samples and4coupons; StageB414 after actual sample acceptance. CSV quantities,
+mesh topology/bounds/volume agreement and all archived bytes pass. Supplier ZIP
+has206files, SHA2569e11c01242ec2c8b1ff2847db2416e6ffcf3f58764110171a770768f5032d6c5,
+with verified identical Desktop copy Axial-Institute-PRINT-KIT-v2.zip. Hardware is
+a provisional fit plan; real screw/head/nut envelopes, tapping and retention are
+not qualified. The four-page teaching/assembly PDF is rendered and visually
+reviewed on every page; initial diagram-caption overlap corrected. Source PDF and
+package PDF hashes match. Isolated task venv uses ReportLab5.1.0/pypdf7.1.1; core
+project dependencies are unchanged. Native-08 actual tessellation and offline
+Matplotlib3.11.2/Numpy2.5.5 preview are labelled geometry renders, not CUA captures
+or manufacturing meshes. All heavy workers completed before GUI testing.
+
+**BLOCKED (actual timer acceptance):** manual native Coin rotations show164LP,
+152HP and118fixed parts with2shared nodes/316attachments and independent axes.
+Pressure then changes to warning2 before the Qt timer starts. Preserve initial
+refusal. One bounded GUI retry records60warning2samples over30.067s and never
+calls verification again; guards remain unchanged. Further manual-control/flow
+checks are separate and their final result follows below. Mac locks again during
+the final manual check; user explicitly unlocks again and authorizes temporary
+idle-sleep prevention during the demonstration. No permanent power setting is
+changed. Do not call revision2 actual timer playback passed from v1 evidence.
+
+Changed files: new domain/institute_axial; FreeCAD institute_axial/institute_panel;
+engine_motion/motion_panel/airflow_view/airflow_panel/workspace/workspace_document
+adapters; build_institute_axial/run_institute_axial_native/build_institute_delivery
+scripts; institute unit/native tests; task UI macros; axial-institute-v2 models,
+package/guide/evidence; project READMEs/index and these records. Physical fit,
+strength, wear, clearances with real hardware and student assembly remain PENDING;
+general mesh self-intersection and continuous motion collision sweep are UNRUN.
+No upload, supplier message, purchase, print command, commit or push. No numbered
+prompt follows42. Remaining acceptance is guarded v2 playback and physical samples.
+
+**PASS (final actual manual controls/air-path view):** after the second explicit
+unlock, the previously issued static macro finishes and writes its receipt. The
+initial missing receipt is not called a failure or a passed check before it exists.
+Read-only diagnostic subsequently finds the original document, no modal and no
+recent task traceback. No blind static rerun occurs. Manual-controls-airflow-native
+confirms selection/isolation, detached X/Y/Z single-part rotation,434transient
+explode nodes/Reassemble,19stage selection, complete/cutaway casing,104qualitative
+paths/208markers, actual manual Coin phase movement, complete overlay cleanup,
+unchanged shapes/placements/visibility, saving and original project/chat/PIDs.
+Final pressure2; no animation timer starts. Leave assembled with the paused
+illustrative overlay and anatomy tab. Terra observes blue intake/cyan bypass/
+orange core paths and compression/combustor/expansion labels in the live viewport.
+The offscreen native saveImage omits those transient path nodes; it is not used as
+evidence that the live paths were absent. Keep CUA observation distinct from that
+native image and the offline tessellation render.
+
+**PASS (independent saved-file cross-check):** current project ZIP/XML contains434
+typed Part::Feature objects and exact PrintPart quantities match PRINT_ORDER.csv;
+preservation backup contains128parts. CSV independently sums24StageA+414StageB=
+438pieces. Current saved project SHA256b084bea6e150776b7f331469afeb325d1ce79b8569969ec591eb40ac96fd4de1.
+This is not mislabelled a fresh native reopen of the mutable project; accepted
+source fresh reopening has its separate native-07 receipt. Actual revision2 Qt
+playback remains BLOCKED by the preserved pressure admission evidence. Remaining
+physical acceptance is PENDING; no numbered prompt follows42.
+
+**PASS (final CUA layout observation):** larger single-line COMPRESSION,
+COMBUSTOR and EXPANSION labels are separated vertically at the observed camera
+angle after correcting the combustor anchor for the axonometric projection.
+Terra observes small but readable captions, the paused104-path overlay and the
+readable anatomy table; native-ui-observation.json records actual CUA facts.
+Earlier two-line/anchor observations are retained, not relabelled passed. Final
+source/macro Python3.10 grammar and Ruff lint/format pass. Local ZIP/all206archived
+files, matching Desktop copy and reviewed PDF hashes are rechecked unchanged.
+No further geometry build or timer retry. Leave the user's model visible and the
+original terminal/applications open. Automatic playback remains the exact external
+memory-pressure blocker; next eligible action is v2 guarded playback at normal1.
+No numbered prompt follows42.
+
+### INSTITUTE_PLASTIC03 — 2026-11-21, all-plastic revision authorized
+
+**PENDING (new acceptance):** user accepts converting the axial institute model to
+all-printed connectors. Preserve v2 CAD/package and same-project terminal. No
+purchased nylon fastener is silently substituted. Use headed4mm/6mm printed pins
+with separate tapered keeper keys, wider case lugs/flanges, split positively
+captured HP collar, integral LP handwheel/sleeve, four LP and two HP D-coupled
+shaft sections, and printed closed support cradles. No metal screws/nuts/grub
+screws, inserts, glue, board hardware or motor in this prototype bill of materials.
+Keep hand-turned educational scope and physically unmeasured fit/retention explicit.
+
+Actual axial envelopes show v2 had as little as0.3mm behind a rotor, insufficient
+for robust printed locks. Choose axial scale1.8 for stage/case stations, retaining
+original airfoils, blade roots, fan diameter,19rotor rows and annulus ratios. Rebuild
+hub sleeves/cases and relocate rings without stretching their mating thicknesses.
+New nominal rotor connector axial margins exceed1.0mm before the fixed rows.
+Shaft sections and split135degree support straps target220x220x250mm printer beds.
+Full assembled envelope must be measured from final CAD, not assumed from a scale.
+All clearances and PETG process parameters remain prototype assumptions.
+
+**PASS (actual initial native construction):** native-03 and native-04 build774
+separate parts/133designs with168pin+keeper joints, LP220/HP218/fixed336. These are
+superseded candidates, not accepted supplier kits. Native-01 interface check FAIL
+finds0.00014538mm3keeper interference; trim nominal taper width. Native-02 actual
+pin/keeper solids then PASS. Audit narrows its API list: Matrix/Rotation/Placement
+were first exercised in native-03, not interface-only native-02. Initial collision
+batch finds a stand keeper touching FanCase. Tangential keeper orientation and
+relieved lap ears fix that observed pair; native-04 batch0 passes254exact common
+checks. Batch1 stops under actual warning2; no result means no check PASS. Stop
+coordinator; preserve refusal. Reduce later collision workload to32sequential
+bounded batches, retaining unchanged120s/1GiB/normal1/one-worker gates.
+
+Split each270degree cradle strap into two135degree pieces plus a printed top lap
+lock to fit the assumed bed. Native-05 candidate is under test: expected780assembly
+parts,170pin+keeper joints and135designs including18coupons. Do not call these
+acceptance counts until actual creation/export/reopen/collision receipts exist.
+Continue portable implementation, guides and manifests independently at resource
+refusals. Terra read-only observation sees user changed v2 to Exploded/Motion while
+this work runs; original434part project and terminal tab remain open, no UI changes
+were made by that observation. No application closure/restart, uploads or printing.
+
+### INSTITUTE_PLASTIC03 — final digital acceptance, 2026-11-21
+
+**PASS (actual final native model/fresh reopening):**780 self-contained App::Link
+physical instances and138 internal print definitions, including252 individual
+blades and170 pin+keeper joints (340connector pieces). LP220,HP218,fixed342. All
+are valid closed positive-volume single solids, with manifest volumes and actual
+world bounds matching their Link placements. The complete native envelope is
+725.506x278.400x284.200mm; all138 unique bed-oriented meshes fit220x220x250mm.
+No metal screws/nuts/grub screws, inserts, glue, board hardware or motor are in the
+prototype assembly BOM. Four LP/two HP shaft sections, grooved split HP collar,
+integral LP handwheel/sleeve and two-piece cradle straps implement the connections.
+Final native SHA256bd42290481c99c288ce6216a3e11272e59b3701d6443ac10c2f5b491d66e948b.
+
+Native-05 is BLOCKED during the large Part::Feature assembly save (335380480B
+sampled RSS); only its4.1MB unique library completes. Native-06 is refused before
+launch at warning2. Preserve both. Switch to built-in separately selectable
+App::Link instances with internal masters: native-07 passes, reducing the assembled
+file to4.4MB rather than duplicating780 shape payloads. This changes representation,
+not quantities or individual part geometry. Root remains an empty organizer.
+Versioned display bounds permit1024 pieces for this revision; native memory/time/
+pressure gates stay unchanged. A bounded30s admission window waits for actual1.
+
+Retain and fix observed rigid contacts at the unchanged1e-5mm3 tolerance:
+large keeper grip vs LPC case0.0009677mm3 (native-08 trims tab8→6.4mm); spinner pin
+head vs inner spoke0.24757mm3 and rear strap vs tapered case4.02459mm3 (native-09
+adds a small head pocket and conical0.5mm cradle clearance); exhaust seam keeper
+vs steep cone3.4331/0.3634mm3 (native-10 reverses16 exhaust/nozzle keeper instances
+for tail-side insertion). Native revision receipts prove material-removal subsets
+for relieved masters and preservation of untouched masters/placements. A diagnostic
+first assumes CenterOfMass on a compound and fails; use its actual bounds instead.
+No failed/partial collision receipt is promoted to acceptance.
+
+**PASS (final complete nominal collision coverage):** all32 fresh native-10 batches
+pass3,863 exact common checks.204 same-row blade-repeat pairs inherit the immutable
+source's accepted unchanged geometry/relative layout; all other broad-phase
+candidates are checked exactly. No reported intersection above1e-5mm3. Fresh reopen,
+6mesh phases and32collision phases are separate normal1 monitored runs. The final
+40 collected phases (including revision/save) keep one worker,120s and1GiB limits;
+maximum sampled RSS312852480B/footprint249398160B and owned workers/groups absent.
+FreeCAD27.1.0/Python3.13.18/Qt6.11.3 arm64 observed. This is nominal static geometry,
+not a continuous rotation/insertion sweep, friction/strength solver or physical fit.
+
+**PASS (local supplier delivery/PDF):**138 STL/3MF alternatives,780assembly pieces
+plus21coupons=801shipped. First73pieces contain52 reusable production samples and
+21coupons;728remaining only after actual acceptance. Three additional retention
+coupons cover the HP groove, LP spinner cross-hole and spinner boss. Independent
+mesh readers verify all formats, volume agreement against native records, bounds,
+closed/manifold one-component topology and preserved units. Initial writer call
+uses the existing helper's wrong signature; preserve its partial directory and fix
+the call/header before delivery. Final ZIP284entries byte/CRC verified with matching
+Desktop copy, SHA2564e04e84a6f2776ec28da453bd718407cbc668d8bdac1b6a44d5be0dd360ebb65.
+No private host paths in package text or nested3MF XML. Four-page assembly guide
+rendered and reviewed on every page; correct taper/arrow and add measured envelope;
+final package renders are pixel-identical to reviewed pages. PDF marker executes
+once for this creation operation. No new workbook is authored: CSVs are machine
+CAD quantity/joint/fit manifests. No source/native files or old supplier packages
+are overwritten.
+
+**PASS (portable/synthetic):**40 focused tests, including5new all-plastic tests for
+connector axial margins, preserved annuli, invalid dimensional inputs, explicit
+spool ownership of shared keeper geometry and nonoverlapping780-piece exploded
+layout. These remain separate from actual native geometry. Final static checks
+and pending GUI evidence are recorded separately; no full-suite claim.
+
+**BLOCKED (live installation/controls, current observation):** Terra reads original
+v2 project still open with434parts, user-selected Exploded/Motion and terminal tab;
+no GUI mutation during worker runs. Later CUA cgWindowNotFound is independently
+confirmed as IOConsoleLocked=Yes. User unlock request is pending. A guarded installer
+and native Link/controls/timer macro are prepared, requiring this final digital
+acceptance, original project/chat identity and actual normal1. Move live patching
+inside exact-target/evidence/budget gates after Terra review, so refusals do not
+clear the user's transient view. The installer has NOT run; do not claim v3 is in
+the current live project. Native v2 and its saved package remain preserved. Finish
+independent artifacts while awaiting unlock. Temporary idle-sleep prevention only.
+
+Changed files: domain/institute_plastic; native institute_plastic/institute_panel,
+engine_motion and airflow_view; exploded_layout;4all-plastic build/run/collect/
+delivery scripts; unit/native tests and task UI macros; all-plastic-v3 CAD,138design
+exports,801-piece supplier package, guide and evidence. Remaining physical fit,
+keeper retention, shaft endfloat/runout, wear, cradle stability and repeated
+assembly are PENDING; general mesh self-intersection and continuous motion sweep
+UNRUN. No upload, order, purchase, manufacturing, app closure/restart or PTY input.
+No numbered prompt follows42. Next eligible action: same-project native install
+and control/timer checks after unlock at actual normal memory, then physical samples.
+
+### INSTITUTE_FASTENERS04 — 2026-11-21, missing fasteners in exploded view
+
+**PASS (diagnosis; actual Terra CUA observation):** the accessible desktop still
+shows the434-part axial-v2 project, in assembled cutaway with Motion selected.
+V2 lists purchased screws separately; its CAD assembly does not model them. The
+accepted780-piece all-plastic V3 contains340 individual printed pins/keepers.
+Separately, code inspection finds exploded preview preserves cutaway-hidden
+stationary connectors, which would omit them from a V3 exploded view.
+
+**PASS (implementation and portable fake-host checks):** exploded preview now
+snapshots owner/part visibility, reveals all physical pieces, hides any aggregate
+owner, and restores the previous visibility on Reassemble/cleanup, including a
+failed native node insertion. Casing controls clear the preview before changing
+visibility. V3 display masters colour connectors magenta. Three new lifecycle/
+failure tests and three existing layout tests pass; CAD placement invariance is
+checked in the fake host. Ruff passes4changed source/test files and Python3.10
+grammar passes6source/macro files. These are not native display observations.
+Prepared live hotpatch includes ExplodedView; native QA now explicitly checks
+all780pieces/340fasteners visible from cutaway and original visibility restored.
+
+**BLOCKED (actual live installation):** Terra executes the guarded installer once.
+All60GUI-thread samples report memory pressure2 over30.027s. No installation,
+hotpatch, backup, target file or CAD mutation occurs. An independent sysctl and
+portable monitor also read2afterward. Preserve receipt as
+`all-plastic-v3/evidence/install-blocked-memory-01.json`; native Link controls and
+timers remain PENDING and the QA macro was not executed. No gate weakening,
+app closure/restart or terminal/Codex input. Earlier desktop-lock blocker is now
+cleared; normal memory1is the current prerequisite.
+
+Accepted V3 source, V3 supplier ZIP, V2 accepted source and V2 ZIP hashes remain
+unchanged. `fastener-visibility.json` separates portable PASS from live BLOCKED.
+Changed files: exploded_view, institute_panel, institute_plastic, lifecycle tests,
+installer/QA macros and workspace/project evidence records. Physical fit/keeper
+retention remain PENDING. Next eligible action is same-project installation and
+native visibility/control/timer verification at normal1. No numbered prompt
+follows42.
+
+### INSTITUTE_FASTENERS04 — resumed installation and native acceptance
+
+**PASS (actual same-project installation, 2026-11-21):** following the user's
+“do it”, Terra resumes native UI work. Memory initially reads2; it returns to1
+naturally, without closing applications. The optional garbage-collection macro
+is not executed. Native UI stale-state refusals delay menu delivery; no rejected
+action is counted as run. The guarded installer then observes1at22.120s and
+installs780App::Link instances/138internal definitions in AeroWorkbenchProject1.
+Original project JSON, terminal UUID and shell48769/Codex48823 remain unchanged.
+SaveAs creates `all-plastic-v3/model/All-Plastic-assembly.FCStd`; saveCopy preserves
+the434-part working V2 beside it. Normal1afterward. GUI point samples show RSS
+307232768→685178880B and physical footprint1324534040→1570474336B; these are not
+worker samples or a whole-system memory-cap claim. Existing gates stay unchanged.
+
+**FAIL then PASS (actual native controls):** first QA finds Complete casing leaves
+220stationary connectors and4strap pieces hidden. Diagnostic confirms the panel
+retains an older class object than its module export: direct V3 helper works,
+but the live slot still uses quarter-only dispatch. Refresh methods on both the
+module class and `type(actual_controller)`, preserving widget/terminal instances;
+native receipt `live-controls-refresh.json` confirms correct active methods.
+The next QA stops at stage selection because its table row5was already current:
+Qt emits no currentCellChanged for the same cell. Correct the QA trigger to clear
+the current cell before selecting row5. Preserve both failure receipts; no
+geometry change or acceptance assertion is weakened.
+
+**PASS (final native static/manual controls):** `manual-controls-native.json`
+confirms all780pieces and all340magenta printed fasteners visible in exploded
+view from cutaway, with220previously hidden connectors and all original visibility
+restored on Reassemble.780transient nodes; no aggregate duplicate. Actual Coin
+matrices prove independent LP/HP instance motion even when keeper instances share
+a master,438moving attachments/two spool transforms, fixed-part handling and
+single-link X/Y/Z inspection. Isolation,19-stage table/HPC1selection, complete/
+cutaway casing,104scaled qualitative paths and208moving markers pass. Native
+placements, targets, prototype Shape identity, hidden masters, original metadata
+and terminal/PIDs remain unchanged. Saved in reassembled coordinates.
+
+**PASS (actual Qt timers):** `timer-native.json` records6RPM motion advancing
+19.514degrees over0.650s and air-path phase advancing0.07236over0.652s, both with
+working Pause and unchanged CAD/chat. Actual pressure remains1. These are viewport
+kinematics/qualitative markers, not measured mechanical rotation or CFD.
+
+**PASS (separate actual Terra CUA observation):** final foreground exploded V3
+shows many distinct bright magenta pins/keepers across the model, Reassemble,
+780-part navigator and original terminal tab. Leave this view open. Receipt:
+`native-ui-observation.json`. No app closure/restart, user PTY input or supplier
+action. Earlier memory/lock refusals are historical, not current blockers.
+
+**PASS (independent saved-file/artifact checks):** saved XML has780self-contained
+links,138definitions,340fasteners and LP220/HP218/fixed342; V2 backup has434pieces
+and byte-identical project JSON. All link targets, roles and part identifiers
+match accepted source. Translation/quaternion differences after native merge/save
+are at most1.11e-16, below1e-10comparison tolerance. Raw serialized placement/BRep
+bytes are unsuitable as a geometry-equivalence assertion after native rewriting;
+do not infer a changed solid from serialization flags. Native in-session Shape
+identity is checked separately above. Five immutable source/package/Desktop
+hashes remain exact. `saved-project-checks.json` records this narrower evidence.
+
+Changed files: existing live CAD and V2 preservation copy; installer/QA/controller
+refresh macros, visibility diagnostic, saved-file verifier and project/evidence
+records. Earlier6portable tests/Ruff remain PASS; corrected macros pass Python3.10
+grammar and actual native execution. No further source/test change or full-suite
+rerun. The user's bearing question adds no purchased hardware: current hand-turned
+V3 includes printed plain-bearing supports. Physical fit, friction, wear, keeper
+retention, runout and stability remain PENDING; powered operation is unvalidated.
+Next eligible action is physical sample qualification when separately instructed;
+no numbered playbook prompt follows42.
+
+### Printer ZIP Desktop recovery — 2026-11-22
+
+**PASS (file/archive check):** user reports accidental deletion of the Desktop
+ZIP. Project's preserved supplier ZIP is present with the accepted SHA256
+f053a24ca7b64adc6457a04ad2666cbbf82f6368370b982dcbbc76522654a4f7.
+Restore that exact archive to Desktop using exclusive creation. Recheck copied
+hash,284archive entries/CRC and all283checksummed members. No CAD, mesh or PDF
+regeneration; prior physical-fit limitations remain. Evidence:
+`all-plastic-v3/supplier-release-v3/desktop-restore-2026-11-22.json`.
+No numbered prompt follows42; physical sample qualification remains separate.
+
+### FreeCAD project reopening — 2026-11-22
+
+**BLOCKED (actual Terra CUA/resource observation):** additional user request is
+to open the saved V3 project. Fresh CUA inventory shows FreeCAD not running.
+Five actual system-pressure readings over the bounded admission window all
+report2; independent root sysctl also reads2. Existing model startup requires1,
+so no launch/load is attempted and no app is closed. The native780-part project
+file is present. Evidence: `supplier-release-v3/freecad-open-2026-11-22.json`.
+Desktop ZIP recovery above is independently PASS. Next action is launching the
+existing modern workspace with saved V3 at actual normal1; no numbered prompt
+follows42.
+
+### Institute size clarification — 2026-11-21
+
+**PASS (record inspection):** the accepted V3 assembled envelope measures
+725.506mm overall length, including the rear handwheel. User briefly requests
+500mm, then cancels with “no no” / “its ok”. Only source/evidence inspection was
+performed; no resizing, worker, CAD/UI mutation or print-package regeneration
+was started. Keep the current accepted size and780-piece project. Physical
+qualification remains the next eligible action when separately instructed;
+no numbered prompt follows42.
+
+### INSTITUTE_PRINT05 — complete illustrated printer delivery, 2026-11-21
+
+**PASS (local artifacts):** user requests a sendable ZIP and PDF showing every
+quantity and assembly instructions. Keep the accepted725.506mm V3 geometry;
+do not resume the cancelled500mm resizing. Build
+`Aviation-Institute-PRINT-PACK-v3.zip` and the separate23-page
+`output/pdf/Aviation-Institute-Print-and-Assembly-v3.pdf`, with byte-identical
+copies on the Desktop. The ZIP also contains that exact PDF. Preserve the prior
+four-page guide, prior ZIP, CAD and live project/terminal unchanged.
+
+The new booklet has seven print/assembly pages, nine illustrated catalogue pages
+covering all138designs, and seven connector-register pages covering170joints.
+Show actual orthographic mesh previews (not a common scale), bed envelopes,
+model/coupon quantities and StageA/B quantities for every P-number. Include
+19rotor recipes,11numbered assembly steps, shaft-section/printed-lock diagrams,
+printed-bearing scope and all16tail-side keeper directions. Counts remain
+780assembly pieces+21coupons=801; first73=52reusable production pieces+21coupons,
+then728after actual fit approval. All IDs match the supplied file and bag names.
+
+**PASS (independent document/content checks):** parse the original verified CSVs
+and require every pin/keeper quantity to equal its170-joint usage count. Recheck
+all276STL/3MF hashes against accepted mesh receipts; no geometry is regenerated.
+Independent pdfplumber extraction checks all552printed quantity cells, all138
+catalogue names/IDs and every170pin/keeper/spool/target assignment against CSV.
+Printed column sums are780/21/73/728.16explicit tail-side notes; no private paths,
+unintended500mm instruction or black-square glyph. Nonwhite text stays within
+page margins. This is artifact validation, not a new native CAD/physical test.
+
+**PASS (visual PDF review):** render all23pages at100dpi with Poppler; inspect each
+full-page PNG. Refine cover/release wording, colour guidance and tail-side notes;
+rerender. Inspect all five changed pages; the other18renders are byte/pixel
+identical to the reviewed pages. No clipped/overlapping text, broken tables or
+unreadable glyphs observed. PDF skill operation marker executes successfully once
+for this creation operation. ReportLab4.4.9, pypdf6.21.1, pdfplumber0.11.10,
+NumPy2.2.3 and Pillow12.3.0 are observed in existing Python3.13; no installation.
+
+**PASS (archive/delivery):** one PDF,138STL and138alternative3MF files;284entries
+byte/CRC verified and fresh SHA256SUMS written. Desktop copies match. Current ZIP
+SHA256f053a24ca7b64adc6457a04ad2666cbbf82f6368370b982dcbbc76522654a4f7;
+PDF SHA256bf401d571d864f558958348398d8f5dd84e9ca9378a8421346319911687bfecf.
+Accepted CAD SHA and earlier ZIP4e04e84a... remain exact. Evidence is under
+`all-plastic-v3/supplier-release-v3/`, including preview provenance, visual/content
+review and delivery checks. Ruff lint/format and Python3.10 source grammar pass
+for the new builder. No full test suite, native worker, solver or GUI action.
+
+Changed files: `scripts/build_institute_supplier_booklet.py`, new PDF/ZIP/staged
+supplier folder, preview/render/evidence files and project/progress/decision
+records. Source print meshes, native models, app state and terminal remain intact.
+Physical fit, friction, retention, wear, strength and stability remain PENDING.
+No supplier contact, upload, purchase or printing. Next eligible action: the user
+may send the ZIP for quotation, with physical StageAqualification before StageB;
+no numbered playbook prompt follows42.
+
+### FreeCAD reopening retry — 2026-11-22
+
+**PASS (actual guarded launch and separate Terra CUA):** user asks to try again.
+Initial root pressure reads2; Terra's fresh reading is1. The existing workspace
+launcher opens saved `all-plastic-v3/model/All-Plastic-assembly.FCStd` normally.
+Fresh ready.json reports OPENED,PID4563,document All_Plastic_assembly and active
+modern workspace/header/navigator/inspector. Actual CUA shows the assembled
+cutaway engine in foreground,1assembly/780parts and Terminal available. This is
+a new session; no prior running PTY/PID preservation is claimed after the user
+had closed FreeCAD. No model edits, app closure or geometry regeneration.
+The earlier warning2refusal remains historical. Evidence:
+`supplier-release-v3/freecad-open-retry-2026-11-22.json`. Desktop ZIP restoration
+remains PASS; physical checks remain PENDING. No numbered prompt follows42.
+
+### FreeCAD reopening — 2026-11-23
+
+**BLOCKED (actual retry):** user requests opening the same project again. Initial
+root pressure is1but it rises to2before launch. Terra confirms FreeCAD is not
+running and seven fresh readings across the bounded admission window remain2;
+independent root recheck also reads2. The unchanged AeroWorkbench startup check
+requires normal1for model loading, so no app/model launch is attempted. Saved
+V3 is intact; no other app is closed, no geometry/package change. Evidence:
+`supplier-release-v3/freecad-open-2026-11-23.json`. Next eligible action is model
+opening at normal1; no numbered prompt follows42.
+
+### FreeCAD reopening retry — 2026-11-23
+
+**PASS (guarded startup and actual Terra CUA):** the user's next retry begins at
+actual normal1. Invoke the existing workspace launcher immediately; it returns0
+without changing any guard. Fresh ready.json reports OPENED,PID24177 and document
+All_Plastic_assembly with modern workspace/header/navigator/inspector active.
+Terra independently observes the assembled cutaway engine,780-part navigator,
+correct filename and Terminal button. No model edits, regeneration or closure
+of other applications. Evidence: `supplier-release-v3/freecad-open-retry-2026-11-23.json`.
+Previous warning2attempt is preserved as history. No numbered prompt follows42;
+physical qualification remains separate.
+
+### SPARKX i7 / CFS Nano compatibility inquiry — 2026-11-23
+
+**PASS (dimensional check and current manufacturer documentation):** distinguish
+the CFS Nano filament-feed accessory from the actual SPARKX i7 printer. Creality
+official product/support specifications show260x260x255mm build volume,0.4mm
+standard nozzle and PETG support. All138accepted design mesh envelopes fit in
+their supplied orientations; maximum single-axis extent is200.371mm. This is
+space/material capability, not a real slicer trial or physical fit pass. Actual
+listing contents are unknown beyond the user's title. No printer is selected,
+purchased or ordered; no model/package/slicer-profile change. Evidence and source
+URLs: `supplier-release-v3/sparkx-i7-compatibility-2026-11-23.json`. Physical73-piece
+first-batch qualification remains PENDING. No numbered prompt follows42.
+
+### Two-stage coaxial gearbox review — 2026-11-26
+
+**PASS (actual native geometry and separate analytic checks):** user supplies a
+gearbox sketch/specification, independent of the completed numbered playbook.
+Create `projects/two-stage-gearbox/model/Two-stage-gearbox.FCStd` with17named
+physical components, four native involute gear solids, three separate native
+360-degree shaft revolutions, six simplified catalogue bearing components and
+four preliminary housing/carrier components. Native18 is the accepted geometry;
+SHA256 a699be1aa6283b82f79bd9da6cf3555562e14da6e2aeafaeee6a50181bd138ae.
+Actual runtime27.1.0devR20261110/Python3.13.18/Qt6.11.3. Preserve prior projects
+and existing source changes; only new files and appended project records.
+
+Native20 passes valid/closed shapes, Z82/212gear planes, 200mm centre distances,
+5mm shaft-end gap, six bearing envelopes/seat alignment, stationary interference
+and housing clearance. Distinguish exact cylindrical/cavity containment proofs
+from actual BRep common checks. Nominal tip clearance5.5mm preserves the required
+minimum5mm. Native21 passes12sequential fresh-process gear-contact cases: input
+0/1.25/3.5/7/90/360degrees for each pair, with actual rigid-mount matrices and
+exact signed expression ratios. These are sampled digital checks, not exhaustive
+contact/load/physical qualification. Three independent analytic tests, scoped
+Ruff and Python3.10grammar checks pass. Full regression suite is not rerun.
+
+Initial attempts and failures are retained. Fix the gear-profile compound/face
+type, installed Float property access and explicit native feature placement.
+Replace full-wheel collision booleans after resource stops with actual BRep
+clipping to the shared AABB, which contains every possible common point. A
+reconstructed-sector diagnostic was unsuitable and is superseded. A1000mm
+construction-guide radius removes measured angular fitting error from the
+helical sweep; gear dimensions/profile shift/backlash stay as specified.
+
+**PASS (review artifacts, separate from native UI):** produce and inspect front
+X-Z, isometric cutaway and17-item exploded PNGs by depth-buffer rendering actual
+CAD tessellation. Bundle the saved model, exact feature-source copies, opening
+macro, parameters, lecturer assumptions and accepted check summaries in
+`Two-stage-gearbox-REVIEW-DRAFT.zip`;18members pass CRC/byte/hash checks. Native
+viewport screenshots are not claimed.
+
+**BLOCKED (overall delivery):** first STEP export traverses generic Source links
+and includes hidden definitions/meridians, duplicating95physical solids to190.
+Native23 rejects it. Preserve it only as
+`evidence/rejected-step-with-construction-definitions.step`; exclude it from
+delivery. Correct the exporter to create a clean17-leaf temporary assembly. Its
+actual execution/fresh STEP roundtrip are blocked by repeated unchanged30-second
+normal-memory admission windows at2(native25/26/27); native24 also stops on
+pressure2. No guard change or closure of the user's apps. Independent Terra
+inventory finds no FreeCAD surface and also measures2. No GUI host is launched.
+The standalone bundled-source edit/recompute proof and native UI review remain
+PENDING/BLOCKED, not inferred from cached geometry or the sampled motion cases.
+Native logs also retain scope/touched-property warnings for review during that
+remaining edit/recompute acceptance. Initial seal diagnostics identify a pre-existing unlisted ASCII cache. Final
+verification also exits1with a generic signature failure; its precise cause is
+not established by that final output. Vendor files are not repaired.
+
+Changed files: new domain/FreeCAD gearbox modules, native macro/runner, review
+renderer/opener/delivery builder, analytic tests and project artifacts/records.
+Evidence: project `CHECKS.json`, `DELIVERY_STATUS.txt`, `evidence/native20`,
+`native21`, `native23`–`native27`, `final-state.json` and `delivery.json`.
+Next eligible action: at actual normal1, run corrected export, fresh STEP
+roundtrip, standalone feature edit/recompute and separate Terra viewport review;
+then replace the draft delivery. No numbered prompt follows42. No publication,
+upload, purchase, solver rating or physical manufacturing.
+
+### Gearbox opening request — 2026-11-26
+
+**BLOCKED (actual bounded startup admission):** user requests opening the saved
+gearbox in FreeCAD. Root30-second admission samples all remain2; independent
+Terra samples also remain2and fresh inventory has no FreeCAD surface. Existing
+normal1model admission therefore starts no host. The5MBaccepted native model
+remains intact. Prepare an open-only safe-profile path, without save/recompute/
+render/export, using a fresh evidence directory and actual source-hash receipt
+when it can run. Two-file Ruff/Python3.10grammar pass; actual GUI remains unrun.
+Evidence: `projects/two-stage-gearbox/evidence/open-request-2026-11-26.json`.
+No other app is closed, no resource guard is changed, no model/package mutation.
+Next action is the open-only launcher at actual normal1; no numbered prompt
+follows42. Prior STEP/edit/UI acceptance limitations remain.
+
+### Gearbox incremental viewing, modern UI and animation — 2026-11-26
+
+**PASS (actual cached-part/native UI session):** user requests part-by-part
+opening after full-model pressure refusals. A separate bounded viewer extracts
+17byte-identical cached BReps from the accepted FCStd; displays one at a time
+without opening its parametric graph. Source SHA remains a699be1aa6283b82f79bd9da6cf3555562e14da6e2aeafaeee6a50181bd138ae.
+The explicit incremental strategy uses pressure1/2, <=8MiB per part and768MiB
+sampled GUI memory stop; heavy/full-graph normal1policies remain unchanged.
+Native PID62730 opens Shaft1 (11917bytes); Terra independently verifies Shaft1,
+Shaft2 and input helical gear plus part controls. Session records later include
+all17part loads. Automatic sequence ends in17-component cached-mesh overview.
+Retain initial ScreenCaptureKit stale-frame limitations: AX/API overview was
+current while screenshots briefly showed an older part. No crash is inferred.
+
+The prior host is subsequently absent, cause unassigned. The user's new-UI
+instruction starts fresh registered PID66290 with the same safe isolated
+profile and complete lightweight mechanism. Actual pressure is1through startup.
+Native receipt reports modern header/navigator/inspector visible and17components;
+Terra obtains a fresh screenshot of the whole gearbox in the modern workspace.
+Native Qt/viewport renders are separately labelled. Add generic native Mesh
+components/bounds to the navigator; retain the BRep optimal-bound path.10focused
+workspace tests pass, including3mesh boundary tests. No source assembly save.
+
+**PASS (animation):** user requests motion. Add modern inspector speed/Start/
+Pause/Reset controls and integrate the header Animate/Pause action. Three shared
+Coin rotations drive7parts at -37/156and-33/127;10bearing/housing components
+stay fixed. Default12RPM is display speed, not the sketch's operating speed or
+a rating. Four transient coloured dots show direction. No CAD placement or
+source file changes.17exploded translation nodes are also transient.
+Actual timer advances from14to77frames and input32.528to186.510degrees in the
+recorded capture interval. Three actual Coin matrices preserve their shaft axes
+and match analytic rotated test points; all17CAD placements and source hash
+remain exact. Two native viewport frame hashes differ. Source/domain3tests and
+workspace10tests pass; scoped Ruff/Python3.10grammar pass. Native snapshots
+observe roughly551MB maximum physical footprint at pressure1. Terra verifies
+advancing angles/markers, Pause state, Reset0andResume; leaves animation running.
+Independent timed Pause-freeze observation was not run and is not claimed.
+
+Evidence: `projects/two-stage-gearbox/evidence/gui-parts01/` and
+`gui-modern01/new-ui.json`, `animation.json`, native render images and
+`native-animation-observation.json`. Changed: part/overview launch macros,
+`open_gearbox_parts.py`, `gearbox_motion.py`, narrow mesh/navigation and motion
+dispatch additions in existing workspace modules, and `test_workspace_mesh.py`.
+Preserve earlier uncommitted work, original model and draft ZIP. Full editable
+graph GUI/edit verification and clean STEP export remain separate pending gates;
+the cached view does not clear them. No numbered prompt follows42.
+
+**PASS (user size question):** current actual tessellation envelope is
+551.908x353.316x402.000mm including shaft ends (Z-56..346). Housing envelope is
+551.908x353.316x290.000mm. Xwidth/Ydepth/Zheight; nominal manufacturing fits and
+external undetailed covers are not added to these model measurements.
+
+### Full-size printed gearbox kit — 2026-11-26
+
+User explicitly selects full size with parts split for a 220 mm printer, then
+printed bushings and connectors. Create an independent plastic hand-turn
+derivative; preserve the accepted Steel 45 assembly and earlier review archive.
+
+**PASS (individual print artifacts and native structure):** 110 distinct native
+single-solid designs; 110 STL and 110 millimetre 3MF files, already bed oriented.
+The BOM contains 590 assembly pieces and 18 fit coupons. The first batch has 36
+pieces / 30 designs; the remaining 572 pieces are explicitly on HOLD. Split
+156-tooth wheel into 39/39/39/39 teeth with helical seams; split 127 into
+32/32/32/31. Add square hubs, butterfly keys, keyed shaft coupling, 6 flanged
+plain bushings, modular housing, demountable carrier, pins/keepers and feet.
+Maintain 200 mm axes and nominal 5 mm coaxial shaft-end gap. Preserve gear
+pitch/addendum/root dimensions while thinning each gear by 0.10 mm normal tooth
+thickness (0.20 mm pair normal backlash), a print-only assumption.
+
+Every prototype passes actual native valid/closed/one-positive-solid checks.
+Both exported formats pass exact-coordinate topology checks: one outward,
+consistently oriented closed manifold component. A fresh independent Python
+parse rechecks all 220 files and bed bounds with 88,326,144-byte max RSS.
+Largest extent 190 mm; largest round part 188 mm; maximum height 206 mm. Each
+fits 220 x 220 with an 8 mm brim per side and the assumed 250 mm height. Native
+FCStd XML independently contains 590 PrintPart and ParametersJSON records.
+Six native gear-contact samples (two stages at input 0/3.5/90 degrees) have
+zero measured common volume. This is not continuous motion or loaded contact.
+
+**Actual development failures fixed:** preserve initial mesh facet-limit
+rejection; use 0.10 mm linear / 15 degree angular tessellation for subsequent
+exports without increasing the 100,000-facet limit (earlier shaft exports are
+finer). Preserve rejected interference receipts and superseded part caches.
+Fix gear-lock/spacer conflicts with aligned clearance notches, recess the three
+output inner retaining heads, orient retainer holes away from the rear arms,
+relieve the carrier bridge around the cap, provide foot pin insertion channels,
+and orient the rear-arm keepers to clear its stem. The heavy lease rejects an
+early overlapping runner attempt before starting another native host.
+
+**BLOCKED (complete native assembly interference):** the final geometry passes
+40 of 992 conservative overlapping-bounds candidate pairs; 952 remain unrun.
+`interference04-001` stops on runtime pressure 2; `interference05-001` and
+`interference06-001` each admit no host during their actual 30-second flag-2
+windows. Normal-1 admission, 1 GiB sampled memory, one-heavy-worker and 120 s
+limits stay unchanged. Accepted print-job samples reach max RSS 892,878,848
+and footprint 691,291,312 bytes; accepted owned processes/groups are absent.
+Do not infer a whole-kit pass from individual solids, the earlier superseded
+geometry, six gear samples or rendering. Portable selected-part regeneration in
+a fresh GUI remains PENDING; manufacturing/fit/wear/strength are NOT RUN.
+
+**PASS (supplier preparation, explicitly preliminary):** create a separate
+36-piece FIRST-FIT-BATCH ZIP (30 STL + 30 alternative 3MF meshes), quantities,
+fit checks and an 11-page print/assembly guide. Create the 477-member full
+PRELIMINARY kit with native assembly, source, BReps, all meshes, joint register,
+BOM, checks and hashes. Both ZIP CRCs pass; every full-kit member and every
+fit-batch manifest hash is independently checked. Latest guide renders for all
+11 pages are visually inspected, every part ID is present, and the incomplete
+scan is prominent on the cover/page 5. 16 focused unit tests, scoped Ruff and
+Python 3.10 grammar checks PASS. No slicer/G-code, printer trial, upload, order,
+purchase, powered operation or physical manufacturing is performed.
+
+Changed: new domain/FreeCAD print modules, native macro, build/finalize scripts,
+print-layout tests, optional text parameters in the existing gearbox renderer,
+and `projects/two-stage-gearbox/print-kit-v1/` plus two delivery ZIPs. Evidence:
+`print-kit-v1/evidence/delivery.json`, `final-audit.json`,
+`independent-mesh-check.json`, `pdf-qa.json`, `assembly04`, `contact01`, and
+`interference04`–`interference06`; `VALIDATION.json` preserves exact limits.
+Original FCStd SHA remains a699be1aa6283b82f79bd9da6cf3555562e14da6e2aeafaeee6a50181bd138ae.
+
+Next eligible action: at actual normal 1, resume
+`scripts/build_gearbox_print_kit.py checkall interference07 --ids 40`; resolve
+any remaining actual clashes, then regenerate the guide/CSV/package without
+preliminary status only after complete checks. Physical fit batch acceptance
+still precedes the remaining production. No numbered prompt follows 42.
+
+### Gearbox continuation — 2026-11-26
+
+**PASS (resolved print-kit collision blocker):** resume at actual normal memory
+pressure 1. `interference07` reaches the remaining carrier hardware and reports
+two genuine 0.48 mm3 keeper-tab/stem overlaps; `interference08` checks the rest
+of the unchanged assembly. Move the two rear carrier fastening axes from X
++/-25 to +/-26 mm, rebuild the arm and two affected rear tiles, and regenerate
+the native assembly/bounds (`build09`, `assembly05`). Preserve the previous
+files in `print-kit-v1/evidence/superseded-fit05/` and the delivered draft ZIPs.
+
+`interference09` reruns the complete revised assembly: all 992 candidate pairs
+PASS, maximum measured common volume 0 mm3. Each native report binds its exact
+layout and BRep input hashes, which packaging verifies. The broad phase accounts
+for all 173,755 possible part pairs; it also considers thin broad overlaps by
+volume bound rather than relying only on overlap thickness. The maximum AABB
+volume upper bound of any skipped pair is 0.000941665 mm3, below the 0.001 mm3
+collision tolerance. This strengthens the screening proof without adding
+candidates or repeating the accepted native cases. Evidence: `candidates03`,
+`checks/broad-phase-proof.json`, all 25 `interference09-*` cases/monitors.
+
+**PASS (actual native alignment/editing):** `alignment01` inspects cylindrical
+surface axes/radii in the saved print assembly for shafts, gear bores, six
+bushings and bearing seats; verifies all six support centres, 200 mm gear axis
+distances, nominal 5 mm shaft-end gap and 0.5 mm carrier/output-hub axial gap.
+`portable01` opens the 590-part native print assembly using the separately named
+bundled source, changes a bushing bore 30.6->30.8 mm, preserves its mounted pose,
+and exercises actual native undo/redo. Invalid oversized bore input is rejected
+without changing the part; the saved model is untouched. The GUI selection
+macro uses this same transactional regeneration function. Its GUI execution is
+NOT RUN and remains labelled; the actual console proof is not called a GUI pass.
+
+**PASS (completed engineering STEP/source gates):** `native28` exports clean
+17-leaf STEP; `native35` freshly imports its exact file hash as 95 valid closed
+physical solids, matching native count. Maximum bounds difference is
+8.2935e-11 mm. Preserve `native29`/`native32` failures at the earlier ad hoc
+1e-8 relative volume threshold: measured difference 0.917256 mm3 over
+18,794,959.43 mm3 is 4.88033e-8 relative. Use the established `exporting._step`
+criteria (1e-7 relative / 0.001 mm3 absolute) and tighten bounds from 0.01 to
+0.0001 mm; report actual measurements/tolerances. `native31` retains a runtime
+pressure-2 stop, not a pass. `native30` exposes cached repository imports in the
+standalone-source probe; isolate only the fresh console process's CAD namespace
+and repository search path. `native34` then proves delivered source provenance,
+actual spur-width 55->56->55 recompute and input-angle expressions, with the
+engineering FCStd hash unchanged. Full parametric-graph GUI editing remains
+NOT RUN. Prior cached native preview/animation observations stay distinct.
+
+**PASS (updated deliveries):** rebuild full print ZIP with 530 members, including
+native/source, 220 checked alternative mesh files, CSVs, geometry checks and
+11-page illustrated guide. Exclude historical FCBak files from supplier output;
+preserve them locally. The first-fit ZIP has 65 members, 30 designs / 36 pieces;
+remaining 572 pieces now wait only for physical fit approval. Build separate
+19-member ENGINEERING-REVIEW ZIP with accepted STEP, native model, bundled source,
+three views and lecturer assumptions. ZIP CRCs/member hashes and clean delivery
+copies are verified. All 11 latest PDF pages are visually inspected; every part
+ID is present. 16 focused unit tests, scoped Ruff and Python 3.10 grammar pass.
+
+Changed: print domain/carrier geometry, common regeneration function, native
+macros/build/packaging checks, engineering delivery builder and current project
+README/status/checks. Evidence: print `VALIDATION.json`, `evidence/delivery.json`,
+`pdf-qa.json`, `independent-mesh-check.json`, `finder-delivery.json`; engineering
+`evidence/native28`–`native35`, `CHECKS.json`, delivery receipt. The original
+Steel 45 FCStd remains a699be1aa6283b82f79bd9da6cf3555562e14da6e2aeafaeee6a50181bd138ae.
+No resource guard is relaxed, no other app is closed and no design is uploaded
+or physically manufactured.
+
+**PASS (user filesystem preference/native Finder observation):** the user asks
+for clickable output files to open in the filesystem. Put current files in
+`projects/two-stage-gearbox/DELIVERY-PRINT-KIT/`, use a local folder link and have
+Terra open/verify that directory in Finder. Terra's native AX observation reports
+all eight expected entries and leaves the folder visible; no ZIP is extracted,
+no print is launched and FreeCAD is untouched. This does not change the chat
+application's global link handling or macOS file associations.
+
+Next eligible action: inspect physical samples from the 36-piece fit batch when
+the user arranges printing; no purchase/upload/printing is implied. No numbered
+prompt follows 42. Digital delivery is complete; physical fit, strength, wear,
+retention and continuous motion remain untested.
+
+### Production STL files only — 2026-11-26
+
+**PASS:** user requests only files needed to print the complete reductor. Create
+`projects/two-stage-gearbox/PRINT-ONLY-REDUCTOR/` containing 590 STL files, one
+per physical assembly piece, covering the 92 production designs and all required
+repeated pins/keepers. The instruction is one print of each file, full-size mm.
+Exclude the 18 optional TEST coupon designs, alternate 3MF copies, CAD, PDFs,
+CSVs and other non-print files from this folder and its matching STL-only ZIP.
+All file bytes match the previously validated prototype meshes; the required
+counts equal the complete assembly layout's quantities. Every folder-copy hash,
+ZIP CRC/member hash and 590-file inventory pass. Evidence and per-file mapping
+remain outside the print folder in `print-kit-v1/evidence/production-only.json`.
+
+Terra opens this exact folder in Finder, reports 590 items and visible STL
+filenames, and leaves it frontmost. No STL is launched, no print is started and
+FreeCAD is untouched. Earlier delivery files and the user's extracted fit-batch
+folder are preserved; its 64 declared files also match the updated fit archive.
+No CAD geometry changes or repeated geometry tests are needed for these byte
+copies. Physical fit remains untested; no numbered prompt follows 42.
+
+### Correct the gearbox prototype part count — 2026-11-26
+
+User questions the brackets and states the overall model should have around
+20 parts. Explain that 32 L brackets were an added connector system for the
+tiled housing, acknowledge overcomplication, and explicitly withdraw the
+590-file print instruction for the current goal. Preserve all earlier geometry
+and files; mark the production-only receipt superseded and place a status note
+beside the old folder.
+
+**PENDING (new geometry, required constraint clarification):** ask which setup
+to use: full-size enclosed with a roughly 400 mm printer, half-size enclosed
+on the 220 mm printer, or full-size open frame on the 220 mm printer. The user's
+prior full-size/220 mm choices remain in force until they choose; do not silently
+scale the model or remove its enclosure. Independent envelope-only planning
+allocates 20 closed-housing pieces as four gears with integral hubs, three
+shafts, six bushes, one internal carrier and six housing/cover halves. This is
+not native geometry/fit acceptance. Evidence: `evidence/20-part-redesign/concept.json`.
+New solids, integral connections, retention and interference checks remain
+unrun. No purchase/upload/printing or numbered playbook advance is implied.
+
+### Half-size gearbox: twenty physical parts and all STEP files — 2026-11-28
+
+**PASS (authorized redesign and digital delivery):** user explicitly selects
+“Half size (~28 cm), enclosed housing, 220 mm printer,” replacing the former
+full-size print choice, then requests “continue and give me all step files.”
+Build `projects/two-stage-gearbox/print-kit-v2-20parts/` with exactly 20 physical
+pieces: 3 shafts, 4 whole involute gears with integral hubs, 6 plain flanged
+bushes, 1 internal carrier and 6 housing/front/top halves. Integral collars,
+D flats, tongues, dovetails and catches remove the added loose bracket/pin system.
+No additional stand or handwheel is included. Overall envelope is approximately
+275.954 x 180.658 x 201 mm. Original Steel 45 engineering master and all earlier
+print history are preserved; engineering FCStd SHA remains
+`a699be1aa6283b82f79bd9da6cf3555562e14da6e2aeafaeee6a50181bd138ae`.
+
+**PASS (native geometry, not physical acceptance):** all 20 parts are valid,
+closed, positive-volume single solids. All 20 STL files pass independent mesh
+closure/manifold/outward-orientation/component checks and fit 220 x 220 x 250 mm
+with 8 mm brim allowance each side. Largest bed span is 180.658 mm; largest
+height 177.158 mm. 190 initial-position part pairs are covered: 126 conservative
+native-box exclusions and 64 native candidates, checked in 34 small serialized
+children. Maximum actual common volume is zero; excluded volume bound is zero.
+The earlier monolithic validate01/02 attempts are BLOCKED by warning pressure
+and retained. No memory guard is relaxed and no unrelated app is closed.
+
+**PASS (native alignment/motion and source edit):** fresh saved-model import
+measures both gear centre distances at 100 mm, six coaxial journal/bush pairs,
+all specified housing/carrier seats and the 2.5 mm scaled shaft-end gap. Native
+expressions give theta2=-theta1*37/156 and theta3=-theta2*33/127, with all seven
+rotors linked to their corresponding shaft driver. Both gear pairs have zero
+common volume at input-angle samples 0, 3.5 and 90 degrees. A fresh isolated
+console loads the delivered Python sources, edits an actual bush bore, recomputes
+and verifies undo/redo and motion. Original saved model hash remains unchanged.
+Fresh GUI editing and a continuous physical motion test are unrun.
+
+**PASS (20 individual STEP files and separate assembly):** `STEP-PARTS/` contains
+exactly 20 STEP files, one per physical piece in assembly coordinates and mm;
+`model/Half-size-20-part-gearbox.step` has 20 physical closed solids, without
+hidden dependency duplication. All files reopen valid/closed with bounds within
+0.0001 mm. Nineteen meet the existing general-exporter volume tolerance. G1 has
+a measured 0.205953 mm3 / 5.38770e-6 relative volume discrepancy after STEP surface
+conversion. Retain the failed stricter tests and qualify this print prototype
+separately: relative volume <=1e-5 plus 10,758 bidirectional face-boundary samples
+within 0.0001 mm (observed max 2.47009e-11 mm). This is sampled geometry evidence,
+not a full Hausdorff proof. Do not modify the general exporter. Combined STEP
+bounds error is 4.17515e-11 mm; volume differs 1.69962e-8 relative to accepted
+individual STEP volumes. Historical exportcheck01 failure remains visible.
+
+**PASS (files, review and Finder):** `PRINT-20-PARTS/` has exactly 20 STL files;
+STEP/STL ZIPs each contain exactly 20 matching files, verified CRCs and SHA-256.
+Instructions/assumptions/sources/checks stay outside both part folders. Three
+actual-mesh review images (front, isometric cutaway, numbered exploded view) are
+rendered and visually inspected. Terra opens STEP-PARTS in Finder, observes all
+20 numbered STEP filenames and “20 items,” and leaves it frontmost. No STEP is
+opened, no association changed, and no print/upload/purchase is initiated.
+
+Changed: new `domain/gearbox_twenty.py`, FreeCAD adapter, bounded build/packaging/
+rendering scripts, native macro, focused tests, project README and v2 delivery.
+Checks: 7 gearbox/domain unit tests and scoped Ruff pass. Native host is the
+installed FreeCAD weekly 27.1.0devR20261110, using its bundled PartDesign fcgear.
+Primary API reference consulted: https://freecad.github.io/API/db/d71/classPart_1_1TopoShapePy.html.
+Evidence: v2 `VALIDATION.json`, `checks/`, `evidence/fit01*`, `assembly02`,
+`alignment01`, `portable01`, `contact01`, `step03*`, `exportcheck02`, delivery and
+Finder receipts. Physical snap force, tolerances, stiffness, wear and load/speed
+ratings remain untested. Next eligible playbook prompt: none after 42; the next
+prototype check is an actual printer fit trial when the user arranges it.

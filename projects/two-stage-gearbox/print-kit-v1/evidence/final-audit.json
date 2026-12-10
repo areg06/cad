@@ -1,0 +1,31 @@
+{
+  "status": "PASS current final artifact audit",
+  "archives": [
+    {
+      "name": "01_FIRST-FIT-BATCH.zip",
+      "sha256": "f22695e96da0b466dcb78eacdd2ee836bd09eb966c01a5772dbb449095cdf32b",
+      "members": 65,
+      "all_member_hashes": "PASS"
+    },
+    {
+      "name": "02_FULL-PRINT-KIT.zip",
+      "sha256": "1cafd0edc8036d0cecf33a1afae8067fb8eb79951ff18bc1991306f33023d610",
+      "members": 530,
+      "all_member_hashes": "PASS"
+    },
+    {
+      "name": "03_ENGINEERING-CAD-AND-STEP.zip",
+      "sha256": "1a2a56ed6f0232c6d1a70e9950b180bd5988cbfd0dfc1926c0829265030a9b4d",
+      "members": 19,
+      "all_member_hashes": "PASS"
+    }
+  ],
+  "print_part_instances": 590,
+  "fit_batch": 36,
+  "remaining_after_physical_fit": 572,
+  "all_native_collision_candidates": 992,
+  "max_common_mm3": 0,
+  "original_native_unchanged": true,
+  "pdf_matches_visual_qa": true,
+  "existing_extracted_fit_all_declared_files_match": true
+}

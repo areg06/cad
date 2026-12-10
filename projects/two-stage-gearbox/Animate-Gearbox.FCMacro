@@ -1,0 +1,156 @@
+"""Install native viewport motion into the current modern gearbox workspace."""
+
+import hashlib
+import importlib.util
+import json
+import math
+import os
+import traceback
+from pathlib import Path
+
+import FreeCADGui as Gui
+from PySide import QtCore
+
+import FreeCAD as App
+from aeroworkbench.adapters.freecad.workspace import current_workspace
+from aeroworkbench.domain.gearbox import AXIS_X, angles
+
+root = Path(os.environ["AWB_SOURCE_ROOT"])
+work = Path(os.environ["GEARBOX_PART_WORK"])
+snapshots = []
+
+
+def fail():
+    (work / "animation.json").write_text(
+        json.dumps({"status": "FAIL", "error": traceback.format_exc()}, indent=2) + "\n"
+    )
+
+
+def install():
+    try:
+        space = current_workspace()
+        doc = App.ActiveDocument
+        assert space is not None and space.active
+        assert all(
+            doc.getObject(name) is not None
+            for name in (
+                "Shaft1",
+                "Shaft2",
+                "Shaft3",
+                "G1_Input_37_RH",
+                "G2_Intermediate_156_LH",
+                "G3_Intermediate_33_Spur",
+                "G4_Output_127_Spur",
+            )
+        )
+        meta = doc.getObject("GearboxMotionPreview")
+        if meta is None:
+            meta = doc.addObject("App::FeaturePython", "GearboxMotionPreview")
+            source = json.loads((work / "manifest.json").read_text())
+            for key, value in (
+                ("SourceFile", source["source"]),
+                ("SourceSHA256", source["source_sha256"]),
+                (
+                    "ExplodedOffsetsJSON",
+                    json.dumps(
+                        json.loads(
+                            (
+                                root / "projects/two-stage-gearbox/evidence/views.json"
+                            ).read_text()
+                        )[-1]["exploded_offsets_mm"]
+                    ),
+                ),
+            ):
+                meta.addProperty("App::PropertyString", key, "Preview")
+                setattr(meta, key, value)
+        # Replace only the retained workspace's dispatcher method; preserve its
+        # widgets, context, terminal and all current user state.
+        name = "aeroworkbench.adapters.freecad._gearbox_workspace_update"
+        spec = importlib.util.spec_from_file_location(
+            name, root / "src/aeroworkbench/adapters/freecad/workspace.py"
+        )
+        updated = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(updated)
+        space.__class__._sync_mechanism = updated.Workspace._sync_mechanism
+        space.refresh()
+        controls = space.mechanism_controls
+        assert controls is not None
+        controls.reset_pose()
+        controls.toggle()
+        space.feedback("Gearbox animation · exact ratios · Pause / Reset in Inspector")
+        QtCore.QTimer.singleShot(500, lambda: capture(0))
+        QtCore.QTimer.singleShot(2700, lambda: capture(1))
+    except BaseException:
+        fail()
+
+
+def capture(index):
+    try:
+        from pivy import coin
+
+        space = current_workspace()
+        controls = space.mechanism_controls
+        view = controls.view
+        actual = {}
+        for shaft, node in view.rotations.items():
+            action = coin.SoGetMatrixAction(coin.SbViewportRegion(100, 100))
+            action.apply(node)
+            matrix = action.getMatrix()
+            axis = (AXIS_X[shaft], 0, 0)
+            center = tuple(matrix.multVecMatrix(coin.SbVec3f(*axis)).getValue())
+            point = tuple(
+                matrix.multVecMatrix(coin.SbVec3f(axis[0] + 10, 0, 0)).getValue()
+            )
+            theta = math.radians(angles(view.phi)[shaft - 1])
+            expected = (axis[0] + 10 * math.cos(theta), 10 * math.sin(theta), 0)
+            assert math.dist(center, axis) < 4e-5
+            assert math.dist(point, expected) < 4e-5
+            actual[str(shaft)] = {"axis": center, "point": point, "expected": expected}
+        placements = {
+            obj.Name: list(obj.Placement.toMatrix().A)
+            for obj, _, _, _ in view.attachments
+        }
+        assert placements == controls.baseline
+        assert len(view.rotations) == 3 and len(view.attachments) == 17
+        source = Path(view.doc.GearboxMotionPreview.SourceFile)
+        assert (
+            hashlib.sha256(source.read_bytes()).hexdigest()
+            == view.doc.GearboxMotionPreview.SourceSHA256
+        )
+        image = work / f"animation-frame-{index}.png"
+        Gui.activeDocument().activeView().saveImage(str(image), 1200, 850, "White")
+        snapshots.append(
+            {
+                "frames": controls.frames,
+                "input_degrees": view.phi,
+                "shaft_angles_degrees": angles(view.phi),
+                "actual_Coin_transforms": actual,
+                "image_sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
+            }
+        )
+        if index == 1:
+            assert (
+                len(snapshots) == 2 and snapshots[1]["frames"] > snapshots[0]["frames"]
+            )
+            assert snapshots[1]["input_degrees"] > snapshots[0]["input_degrees"] + 10
+            assert snapshots[0]["image_sha256"] != snapshots[1]["image_sha256"]
+            receipt = {
+                "status": "PASS",
+                "pid": os.getpid(),
+                "kind": "actual native Coin/timer/render; CUA separate",
+                "playing": controls.playing,
+                "input_preview_rpm": controls.speed.value(),
+                "snapshots": snapshots,
+                "all_17_CAD_placements_unchanged": True,
+                "source_unchanged": True,
+                "rotating_parts": 7,
+                "fixed_parts": 10,
+                "transient_marker_dots": 4,
+                "samples": controls.samples,
+            }
+            (work / "animation.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    except BaseException:
+        fail()
+
+
+QtCore.QTimer.singleShot(0, install)

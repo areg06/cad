@@ -1,0 +1,18 @@
+{
+  "kind": "live CUA observation",
+  "host_pid": 33019,
+  "prelaunch": {
+    "selected_host_absent": true,
+    "memory_pressure_flag": 1
+  },
+  "workspace": "AeroWorkbench header, left Components inventory with 42 components and right embedded mechanism Inspector visible.",
+  "animation": "Header Animate changed to Pause animation, then back on pause; screenshot after pause showed angle 65.5 degrees and slider travel 10.71 mm.",
+  "exploded": "Header Exploded view changed to Reassemble and live screenshot showed separated parts; Reassemble restored assembled view.",
+  "reset": "Inspector Reset pose returned visible angle 0.0 degrees and slider travel 0.00 mm, animation paused.",
+  "layout": "Long component labels are ellipsized; motion controls are visible.",
+  "limitations": [
+    "CUA screenshots appeared in tool output but were not archived.",
+    "This is UI verification, separate from native geometry and persistence tests."
+  ],
+  "final_state": "Model open, assembled and paused at zero; no save."
+}

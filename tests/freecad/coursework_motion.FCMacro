@@ -1,0 +1,119 @@
+"""Actual native linked preview and saved-pose restoration, CUA separate."""
+import json, math, os, sys, traceback
+from pathlib import Path
+import FreeCAD as App
+root = Path(os.environ['AWB_SOURCE_ROOT']); sys.path.insert(0, str(root/'src'))
+work = Path(os.environ['AWB_WORK_DIR']); phase = os.environ['AWB_PHASE']
+if App.GuiUp: (work/'host.pid').write_text(str(os.getpid()))
+report = {'status': 'FAIL', 'phase': phase, 'pid': os.getpid(), 'kind': 'native GUI API; live CUA separate'}
+
+def placements(doc):
+ return {o.Name: list(o.Placement.toMatrix().A) for o in doc.CourseworkMechanism.Group}
+
+def finish(error=None):
+ if error: report['error'] = error
+ else: report['status'] = 'PASS'
+ (work/(phase+'-result.json')).write_text(json.dumps(report, indent=2)+'\n')
+ if App.GuiUp and 'controls' in globals(): controls.close()
+ for name in list(App.listDocuments()): App.closeDocument(name)
+ if App.GuiUp:
+  from PySide import QtCore
+  QtCore.QCoreApplication.quit()
+
+if not App.GuiUp:
+ try:
+  baseline = json.loads((work/'baseline-model.json').read_text())
+  doc = App.openDocument(str(work/'motion-save.FCStd'))
+  current = placements(doc); assert current.keys() == baseline['placements'].keys()
+  worst = 0
+  for key in current:
+   for i, (a,b) in enumerate(zip(current[key], baseline['placements'][key])):
+    worst=max(worst, abs(a-b)); assert abs(a-b) < (1e-6 if i in (3,7,11) else 1e-10)
+  for obj in doc.CourseworkMechanism.Group:
+   assert abs(obj.Shape.Volume-baseline['volumes'][obj.Name]) < 1e-5
+  report.update(restored_parts=len(current), largest_matrix_delta=worst)
+  finish()
+ except Exception: finish(traceback.format_exc())
+else:
+ import FreeCADGui as Gui
+ from PySide import QtCore
+
+ def start():
+  global doc, controls, before, volumes, manifest, workspace
+  try:
+   from aeroworkbench.adapters.freecad.coursework_motion import show
+   controls = show(root/'projects/coursework-variant1/print-kit-v2/Variant1-assembly.FCStd')
+   from aeroworkbench.adapters.freecad.workspace import current_workspace
+   from aeroworkbench.adapters.freecad.workspace_document import document_kind
+   from PySide import QtWidgets
+   workspace = current_workspace()
+   assert workspace.active and document_kind(controls.view.doc) == 'mechanism'
+   assert workspace.header.isVisible() and workspace.navigator.isVisible() and workspace.inspector.isVisible()
+   assert workspace.inspector.isAncestorOf(controls)
+   assert not isinstance(controls, QtWidgets.QDockWidget)
+   assert len(workspace.items) == 42 and 'parts' in workspace.expanded
+   assert {p.name for p in workspace.items} == {o.Name for o in controls.view.doc.CourseworkMechanism.Group}
+   report['modern_workspace_and_42_component_inventory']='PASS'
+   doc=controls.view.doc; before=placements(doc)
+   volumes={o.Name:o.Shape.Volume for o in doc.CourseworkMechanism.Group}
+   assert len(before)==42
+   assert doc.CourseworkMechanism.DesignRevision == 2
+   assert 'fixed pivot centre' in controls.connection_note.text()
+   controls.angle.setValue(90)
+   assert controls.view.phi == 90 and controls.slider.value() == 900
+   from aeroworkbench.domain.coursework_mechanism import position
+   original=position(0, controls.view.spec); actual=position(90, controls.view.spec)
+   # Actual scene transforms must keep D fixed and move both rigid V arms to
+   # the solved C/E positions, in addition to driving the crank and slider.
+   for obj, _, node in controls.view.nodes:
+    if obj.Label.startswith(('08-bushing-short--D', 'HW-M4-nut--D')):
+     assert tuple(node.translation.getValue()) == (0,0,0)
+     from pivy import coin
+     rotation = node.rotation.getValue()
+     for basis in ((1,0,0),(0,1,0)):
+      assert math.dist(tuple(rotation.multVec(coin.SbVec3f(*basis))), basis) < 1e-8
+    keys = {'02-crank-wheel-AB': ('B',), '04-bell-crank-CDE': ('D','C','E'),
+            '06-captive-slider-F': ('F',)}.get(obj.PartKey, ())
+    for key in keys:
+     rotation=node.rotation.getValue(); from pivy import coin
+     point=rotation.multVec(coin.SbVec3f(*original[key], 0))
+     t=node.translation.getValue()
+     assert math.dist((point[0]+t[0],point[1]+t[1]),actual[key]) < 2e-5
+   assert placements(doc)==before
+   report['D_hardware_stationary_and_rigid_V_rotates']='PASS'
+   workspace.animate_button.click(); assert controls.playing and controls.timer.isActive()
+   QtCore.QTimer.singleShot(500, after_animation)
+  except Exception: finish(traceback.format_exc())
+
+ def after_animation():
+  try:
+   assert 90 < controls.view.phi < 110
+   workspace.animate_button.click(); assert not controls.playing and not controls.timer.isActive()
+   report['timer_start_pause']='PASS'
+   controls.angle.setValue(0)
+   Gui.activeDocument().activeView().fitAll(); Gui.updateGui()
+   Gui.getMainWindow().grab().save(str(work/'native-workspace-render.png'))
+   doc.saveAs(str(work/'motion-save.FCStd'))
+   workspace.explode_button.click(); assert controls.view.exploded
+   Gui.updateGui(); Gui.getMainWindow().grab().save(str(work/'native-exploded-render.png'))
+   workspace.explode_button.click(); assert not controls.view.exploded
+   controls.slider.setValue(1800); assert controls.view.phi==180
+   controls.reset.click(); assert controls.view.phi==0 and not controls.view.exploded
+   assert placements(doc)==before
+   (work/'baseline-model.json').write_text(json.dumps({'placements':before,'volumes':volumes},indent=2)+'\n')
+   report.update(parts=len(before), angle_slider_linked='PASS', explode_reassemble='PASS',
+                 rigid_scene_transform='PASS', unchanged_saved_placements='PASS')
+   # Switching documents releases the old preview; returning uses the same
+   # standard workspace path, without a separate macro or floating panel.
+   previous=controls
+   empty=App.newDocument('WorkspaceLifecycleProbe');workspace.refresh()
+   assert previous.closed and not previous.view.nodes and workspace.mechanism_controls is None
+   App.setActiveDocument(doc.Name);workspace.refresh()
+   assert workspace.mechanism_controls is not previous
+   assert workspace.mechanism_controls.isVisible() and len(workspace.items)==42
+   App.closeDocument(empty.Name)
+   report['automatic_document_switch_lifecycle']='PASS'
+   finish()
+  except Exception: finish(traceback.format_exc())
+
+ QtCore.QTimer.singleShot(500, start)

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "kind": "portable/static code checks and read-only installed CLI/process observations",
+  "ruff_check": "PASS: project_terminals.py, terminal_panel.py, test_project_terminals.py, build_print_company_package.py",
+  "ruff_format": "PASS: new project manager, focused tests, supplier builder",
+  "python_3_10_grammar": "PASS: all five listed task files",
+  "cli_version": "codex-cli 0.170.0",
+  "cli_help_options_verified": [
+    "--cd",
+    "--no-daemon",
+    "--no-alt-screen"
+  ],
+  "cli_help_sha256": "d38f0c75ef44deb9f6f3f40c3bed05aefc44e36905432361c4254a1d799a50bc",
+  "source_sha256": {
+    "src/aeroworkbench/adapters/freecad/project_terminals.py": "e00ab114d5dcc9e1ef4be3168ace742494e928a86e6b098e82952e1005fcdb2f",
+    "src/aeroworkbench/adapters/freecad/terminal_panel.py": "675c71f5aa7ecb313b822f72d4c96438701f8c9bdf85ee3fc5e7c0cd7294dda7",
+    "tests/test_project_terminals.py": "44e154cb61240f1bf4a9fee074d89d6dafc6d78ae5cf2270d60d4f56bd3e575b",
+    "scripts/build_print_company_package.py": "69c79c524cceb3c3237ee13676288ce4ca0e2a0ebff74cd409004d5d68acf3ee",
+    "freecad/enable_project_terminals.FCMacro": "c129fb99a35774182eb7d4d9f749421077d8004d18247b3415ddbc36ad0c95f1"
+  },
+  "preserved_process_observation": {
+    "host": 33019,
+    "shell": 33121,
+    "codex": 33175,
+    "method": "ps -p 33019,33121,33175 -o pid=,comm=",
+    "observed_alive": true
+  },
+  "second_live_codex_model_turn": "UNRUN",
+  "app_server_protocol_revalidation": "Not part of this terminal-mode change"
+}

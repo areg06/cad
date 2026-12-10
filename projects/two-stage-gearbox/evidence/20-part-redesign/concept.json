@@ -1,0 +1,48 @@
+{
+  "status": "CONCEPT ONLY - required size/printer/enclosure choice pending",
+  "target_physical_parts": 20,
+  "previous_590_piece_design": "SUPERSEDED for current user requirement",
+  "closed_housing_part_budget": {
+    "gears_with_integral_hubs": 4,
+    "shafts": 3,
+    "printed_bushings": 6,
+    "internal_bearing_carrier": 1,
+    "main_housing_halves": 2,
+    "front_cover_halves": 2,
+    "top_cover_halves": 2
+  },
+  "concepts": [
+    {
+      "name": "Full size enclosed",
+      "nominal_body_half_envelope_mm": [
+        275.95401554404145,
+        346.3160621761658,
+        359
+      ],
+      "printer_proposal_mm": [
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "name": "Half size enclosed",
+      "nominal_body_half_envelope_mm": [
+        137.97700777202073,
+        173.1580310880829,
+        179.5
+      ],
+      "printer_proposal_mm": [
+        220,
+        220,
+        250
+      ]
+    }
+  ],
+  "scope_notes": [
+    "Envelope calculations only; integral joint allowances and printable retention still need design",
+    "No separate L brackets, straps or loose pin/keeper system in the new target",
+    "Open-frame full-size 220-mm option also offered; part allocation not finalized",
+    "No new native solids, meshes, snap-fit mechanics or strength/physical-fit checks are accepted yet"
+  ]
+}

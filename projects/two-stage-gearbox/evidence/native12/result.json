@@ -1,0 +1,20 @@
+{
+  "status": "FAIL",
+  "pid": 58187,
+  "phase": "contact",
+  "host": {
+    "freecad": "27.1.0",
+    "python": "3.13.18",
+    "qt": "6.11.3",
+    "architecture": "arm64",
+    "gui_up": false
+  },
+  "model_sha256": "3a3ff03b97cb2fb37f6f31118e46aba36cb6adc65420a81150e1fcf17714de52",
+  "contact": {
+    "stage": 1,
+    "angle": 0.0,
+    "common_mm3": 87.34164159003372,
+    "method": "conservative exact swept tooth sectors"
+  },
+  "error": "Traceback (most recent call last):\n  File \"/Users/aregkhachatryan/Desktop/CAD/tests/freecad/gearbox.FCMacro\", line 59, in <module>\n    assert volume < 1e-4, report[\"contact\"]\n           ^^^^^^^^^^^^^\nAssertionError: {'stage': 1, 'angle': 0.0, 'common_mm3': 87.34164159003372, 'method': 'conservative exact swept tooth sectors'}\n"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "BLOCKED",
+  "scope": "Live native assistant prompt workflow, pre-edit",
+  "admission": "normal pressure 1 before model-start",
+  "prompt": "Create a CFM56-5B cutaway schematic for an A320ceo, then make one independent clone. Use the actual engine tools. Measure and validate both; report stable IDs and transactions. These are illustrative schematics.",
+  "source_id": "58d191eb-2c86-4b42-be32-ea7d1ae2de43",
+  "create_transaction_id": "a2ae99dc-9507-4f9f-8de5-597016475b61",
+  "clone_id": "3aaaadc3-103f-49a3-aef5-49d7afd16abb",
+  "clone_transaction_id": "29f06c76-2aa1-4d4e-bc4c-70f21a110262",
+  "revision": 2,
+  "validation": "Both measure_object and validate_geometry reported OK; 183 solids each, valid closed geometry, no findings; dimensions 2921.011236 x 1838.9092 x 1838.9092 mm; fan diameter 1734.82 mm.",
+  "visual_observation": "Detailed cutaway engine visibly rendered in axonometric viewport. Navigator showed two components. Original was hidden and clone remained visible because they overlap at origin.",
+  "save": "Native macOS menu bar File > Save As; selected projects/cfm56-5b/model and A320-CFM56-5B-demo.FCStd; native window title changed to A320-CFM56-5B-demo. This was native Save As, not the managed header save service.",
+  "stop": "Monitor terminated owned host on pressure 2 at 128.655 seconds; edit and undo were not submitted or verified."
+}

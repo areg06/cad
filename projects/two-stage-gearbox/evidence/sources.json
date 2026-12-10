@@ -1,0 +1,36 @@
+{
+  "observed_runtime": {
+    "FreeCAD": "27.1.0devR20261110",
+    "Python": "3.13.18",
+    "Qt": "6.11.3"
+  },
+  "sources": [
+    {
+      "path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/Mod/PartDesign/fcgear/involute.py",
+      "sha256": "b82efe3e1702ffb740de54c6e8da2dc918ae7bbbfbb2aa032a376de96b628bbb"
+    },
+    {
+      "path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/Mod/PartDesign/fcgear/fcgear.py",
+      "sha256": "e89ac029087c5a657eab5635ddf101cb7e948726e3cdee840b019ac3ef050399"
+    },
+    {
+      "path": "/Users/aregkhachatryan/Applications/FreeCAD-weekly-2026.11.11.app/Contents/Resources/Mod/PartDesign/InvoluteGearFeature.py",
+      "sha256": "e71031f902283dcf44cc83ba80ab56857a81dc7c892e9b0b68e8aa4a1f48a211"
+    },
+    {
+      "path": "projects/two-stage-gearbox/reference/eskiz_review.png",
+      "sha256": "830810d77c7757cda9d497323d0a838b7a86d706cb201cc08837655357fbd508"
+    },
+    {
+      "path": "projects/two-stage-gearbox/reference/freecad_gears_basegear.py",
+      "sha256": "c4c46ae1e295485c8587240fab11b722932841961428cdff7cb19a14563b4db2"
+    }
+  ],
+  "upstream_method": "https://github.com/looooo/freecad.gears/blob/master/freecad/gears/basegear.py",
+  "installed_primary_API": "https://github.com/FreeCAD/FreeCAD/tree/weekly-2026.11.11/src/Mod/PartDesign",
+  "reference_sketch": "https://areg06.github.io/UNI/meqenamaseri%20tesutyun/eskiz_review.png",
+  "construction_guide_radius_mm": 1000,
+  "nominal_backlash_mm": 0,
+  "profile_shift": 0,
+  "initial_vendor_seal": "FAIL: pre-existing unlisted encodings/__pycache__/ascii.cpython-313.pyc; vendor resources untouched"
+}

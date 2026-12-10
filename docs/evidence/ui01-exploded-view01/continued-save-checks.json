@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "native_manifest_hash_matches": true,
+  "project_exactly_unchanged": true,
+  "all_506_native_placements_exactly_unchanged": true,
+  "placement_count": 506,
+  "measurements_match_existing_native_persistence_tolerances": true,
+  "volume_deltas_mm3": {
+    "58d191eb-2c86-4b42-be32-ea7d1ae2de43": 0.0,
+    "3aaaadc3-103f-49a3-aef5-49d7afd16abb": 2.384185791015625e-07
+  },
+  "exact_measurements_equal": false,
+  "note": "Initial byte-for-byte measurement assertion was too strict; clone volume differs only by2ULP. Use pre-existing durability.compare_snapshot criteria: rel1e-10/abs1e-5volume and1e-6mm dimensions. No criteria changed.",
+  "source_exact": true
+}

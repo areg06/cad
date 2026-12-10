@@ -42,7 +42,7 @@ async def exercise(work, endpoint, report):
     )
     async with Client(transport, read_timeout_seconds=40) as client:
         tools = await client.list_tools()
-        assert len(tools.tools) == 8
+        assert len(tools.tools) == 10
         report["tools"] = [
             t.model_dump(by_alias=True, exclude_none=True) for t in tools.tools
         ]

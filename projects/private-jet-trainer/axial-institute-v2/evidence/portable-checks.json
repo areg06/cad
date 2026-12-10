@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "python310_grammar_files": [
+    "scripts/build_institute_axial.py",
+    "scripts/run_institute_axial_native.py",
+    "scripts/build_institute_delivery.py",
+    "src/aeroworkbench/domain/institute_axial.py",
+    "src/aeroworkbench/adapters/freecad/institute_axial.py",
+    "src/aeroworkbench/adapters/freecad/institute_panel.py",
+    "src/aeroworkbench/adapters/freecad/engine_motion.py",
+    "src/aeroworkbench/adapters/freecad/motion_panel.py",
+    "src/aeroworkbench/adapters/freecad/airflow_view.py",
+    "src/aeroworkbench/adapters/freecad/airflow_panel.py",
+    "src/aeroworkbench/adapters/freecad/workspace.py",
+    "src/aeroworkbench/adapters/freecad/workspace_document.py",
+    "tests/test_institute_axial.py",
+    "tests/freecad/institute_axial.FCMacro",
+    "tmp/private-jet01/install_institute_axial.FCMacro",
+    "tmp/private-jet01/verify_institute.FCMacro",
+    "tmp/private-jet01/retry_institute_qa.FCMacro"
+  ],
+  "focused_tests": 35,
+  "test_modules": [
+    "test_institute_axial",
+    "test_private_jet_kit",
+    "test_private_jet_motion",
+    "test_engine_motion",
+    "test_workspace",
+    "test_exploded_layout",
+    "test_engine_airflow"
+  ],
+  "ruff_lint": "PASS on changed institute/motion/flow/workspace sources",
+  "ruff_format": "PASS on seven new institute source/test scripts",
+  "scope": "Portable unit/synthetic checks, distinct from actual native evidence; full suite not rerun"
+}
